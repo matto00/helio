@@ -4,7 +4,7 @@
   "title": "WebhookTokenStatusResponse",
   "description": "HEL-604: body of 200 GET /api/data-sources/:id/ingest-token. Never the token or its hash. createdAt is present only while a token is active; lastDelivery outlives a revoked token.",
   "type": "object",
-  "required": ["active"],
+  "required": ["active", "stored"],
   "properties": {
     "active": { "type": "boolean" },
     "createdAt": { "type": "string" },
@@ -15,6 +15,18 @@
       "properties": {
         "receivedAt": { "type": "string" },
         "rowCount": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "stored": {
+      "type": "object",
+      "description": "HEL-606: what the source holds now. droppedRows counts the older rows dropped by the cap since the last replacing delivery.",
+      "required": ["rowCount", "byteCount", "droppedRows"],
+      "properties": {
+        "rowCount": { "type": "integer", "minimum": 0 },
+        "byteCount": { "type": "integer", "minimum": 0 },
+        "droppedRows": { "type": "integer", "minimum": 0 },
+        "lastDroppedAt": { "type": "string" }
       },
       "additionalProperties": false
     }

@@ -12,8 +12,9 @@ import { createConnector } from "../state/connectorsSlice";
 import { isGenericBrand } from "../brandOfConnector";
 import type { ConnectorBrand } from "../connectorBrands";
 import type { KeyValueEntry } from "../../sources/hooks/useRestSourceForm";
+import { buildConnectorConfig, credentialOf, credentialProblem } from "../connectorConfig";
 import { hasHeaderError, normalizeHeaders } from "../connectorHeaders";
-import type { Connector, ConnectorConfig } from "../types/connector";
+import type { Connector } from "../types/connector";
 import { ConnectorAdvancedSection } from "./ConnectorAdvancedSection";
 import "./CreateConnectorModal.css";
 import {
@@ -72,32 +73,16 @@ export function CreateConnectorModal({ brand, onClose, onCreated }: CreateConnec
     // ancestor form regardless of where it's mounted.
     e.stopPropagation();
     if (name.trim() === "" || baseUrl.trim() === "" || headersInvalid) return;
-    if (
-      credentialValue.authType !== "none" &&
-      credentialValue.authType !== "oauth2" &&
-      credentialValue.credential.trim() === ""
-    ) {
-      setError("A credential is required for this authentication type.");
+    const problem = credentialProblem(credentialValue);
+    if (problem) {
+      setError(problem);
       return;
     }
 
     setIsSubmitting(true);
     setError(null);
 
-    const defaultHeaders = normalizeHeaders(headerEntries);
-    const config: ConnectorConfig = {
-      authType: credentialValue.authType,
-      ...(oauthProvider ? { oauthProvider } : {}),
-      ...(isGenericBrand(brand) ? {} : { brand: brand.id }),
-      ...(credentialValue.authType === "api_key"
-        ? {
-            apiKeyName: credentialValue.apiKeyName,
-            apiKeyPlacement: credentialValue.apiKeyPlacement,
-          }
-        : {}),
-      ...(Object.keys(defaultHeaders).length > 0 ? { defaultHeaders } : {}),
-    };
-
+    const config = buildConnectorConfig(brand, credentialValue, normalizeHeaders(headerEntries));
     const result = await dispatch(
       createConnector({
         name: name.trim(),
@@ -105,10 +90,7 @@ export function CreateConnectorModal({ brand, onClose, onCreated }: CreateConnec
         baseUrl: baseUrl.trim(),
         config,
         // HEL-822 CR6: no-auth allows an explicitly-empty credential; an oauth2 connector holds none (its token is the user's grant).
-        credential:
-          credentialValue.authType === "none" || credentialValue.authType === "oauth2"
-            ? ""
-            : credentialValue.credential,
+        credential: credentialOf(credentialValue),
       }),
     );
 

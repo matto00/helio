@@ -1,0 +1,20 @@
+Run starting. Expected test count is: 0
+WebhookIncrementalSwitchSpec:
+a switch to incremental
+- should keep the stored rows, and later deliveries add to them
+- should keep the widest row stored in replace mode readable when map-like objects arrive at the same path
+- should answer 422 and stay in replace mode when the stored column names are too long to add to
+- should write a name sent with it
+a switch to replace
+- should keep the rows until the next delivery, which removes them all
+the config of a webhook source
+- should accept only syncMode, with a value it knows
+- should not be switched by another user
+- should not be switched while webhookSource is off for the owner
+- should survive a rename that read the source before the switch *** FAILED ***
+  {} was not equal to {"syncMode":"incremental"} (WebhookIncrementalSwitchSpec.scala:106)
+Run completed in 6 seconds, 791 milliseconds.
+Total number of tests run: 9
+Suites: completed 1, aborted 0
+Tests: succeeded 8, failed 1, canceled 0, ignored 0, pending 0
+*** 1 TEST FAILED ***

@@ -28,6 +28,9 @@ class ConnectorRepository(ctx: DbContext, credentialRepo: ConnectorCredentialRep
 
   private val addressWrites = new ConnectorAddressWrites(ctx, credentialRepo)
 
+  /** HEL-595: the checked writes to a client-credentials Connector. */
+  val signInWrites = new ConnectorSignInWrites(ctx, credentialRepo)
+
   private def rowToDomain(row: ConnectorRow): Connector = toDomain(row)
 
   /** Two-transaction-plus-compensation create (design.md Decision 2).

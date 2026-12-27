@@ -3,11 +3,12 @@ package com.helio.services.sources
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
 import com.helio.services.features.FeatureGate
-import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, S3ConnectorDriver, ConnectorResolveContext, SchemaUnit, SqlConnectorDriver, SqlRowsClaim, WeightedReadPool}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, S3ConnectorDriver, TwitchConnectorDriver, ConnectorResolveContext, SchemaUnit, SqlConnectorDriver, SqlRowsClaim, WeightedReadPool}
 import com.helio.domain.engine.{RequestNameLimits, SchemaField}
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, RestApiConfigPayload, SqlCreateSourceRequest}
 import com.helio.domain.model._
+import com.helio.infrastructure.persistence.twitch.TwitchGrantRepository
 import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository}
 import spray.json._
 
@@ -62,14 +63,20 @@ final class SourceService(
     // HEL-568: the S3 driver, likewise: `null` degrades every `s3` method to a curated 500.
     private[sources] val s3: S3ConnectorDriver = null,
     // HEL-604: the rows pool a webhook preview claims from; `null` is the instance's shared pool (a spec injects a full one).
-    private[sources] val webhookRowsPool: WeightedReadPool = null
+    private[sources] val webhookRowsPool: WeightedReadPool = null,
+    // HEL-606: between a mode switch's pricing and its write; only a spec injects one.
+    webhookBeforeModeWrite: DataSourceId => Unit = _ => (),
+    // HEL-2257: the Twitch driver and grant store, likewise `null` in fixtures that pass none.
+    private[sources] val twitch: TwitchConnectorDriver = null,
+    private[sources] val twitchGrants: TwitchGrantRepository = null
 )(implicit private[sources] val ec: ExecutionContext)
     extends SourceInferTestOps
     with SourceRefreshPreviewOps
     with SourceBigQueryOps
     with SourceGcsOps
     with SourceS3Ops
-    with SourceWebhookOps {
+    with SourceWebhookOps
+    with SourceTwitchOps {
 
   private[sources] def audit(resourceId: Option[String], user: AuthenticatedUser, action: String = "data_source.create"): Unit =
     if (auditService != null)
@@ -84,7 +91,7 @@ final class SourceService(
   private[services] val sheetsDerivation: SheetsRequestDerivation = new SheetsRequestDerivation(connectorRepo, featureGate)
 
   /** HEL-1907: the owner's config merge-patch over this service's own deps. */
-  lazy val configEdit: SourceConfigEditService = new SourceConfigEditService(dataSourceRepo, connector, auditService, sqlResolveHost, sqlIsBlocked, sqlRowsClaim, sheetsDerivation, featureGate)
+  lazy val configEdit: SourceConfigEditService = new SourceConfigEditService(dataSourceRepo, connector, auditService, sqlResolveHost, sqlIsBlocked, sqlRowsClaim, sheetsDerivation, featureGate, webhookRowsPool, webhookBeforeModeWrite)
 
   /** HEL-1475: lets `PipelineService` build its [[InlineSourceCleanup]] over the SAME connector repository this service
    *  synthesizes implicit Connectors through. */

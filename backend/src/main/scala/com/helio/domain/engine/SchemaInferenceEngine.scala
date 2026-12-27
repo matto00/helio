@@ -160,7 +160,10 @@ object SchemaInferenceEngine {
     // HEL-2215: the counts are known before `fieldsOver` builds anything, so the charge is taken (or refused) first.
     JsonFlattener.detectColumns(objects).flatMap(c => charge.around(c.columns, c.columnNameChars)(fieldsOver(objects, c.mapPaths)))
 
-  private def fieldsOver(objects: Seq[JsObject], mapPaths: Set[String]): Seq[InferredField] = {
+  private def fieldsOver(objects: Seq[JsObject], mapPaths: Set[String]): Seq[InferredField] = fieldsAndUntyped(objects, mapPaths)._1
+
+  /** HEL-606: the columns of a batch under map paths decided by the caller, and the names among them that were never anything but null. */
+  private[helio] def fieldsAndUntyped(objects: Seq[JsObject], mapPaths: Set[String]): (Seq[InferredField], Seq[String]) = {
     val accByPath = objects.foldLeft(Map.empty[String, PathAcc]) { (acc, obj) =>
       JsonFlattener.leaves(obj, mapPaths).foldLeft(acc) { case (m, (path, value)) =>
         val prior = m.getOrElse(path, PathAcc(None, presentNonNullCount = 0))
@@ -183,12 +186,14 @@ object SchemaInferenceEngine {
     }
     // design D4: `leaves` sorts per object, but the union spans many objects, so re-sort the
     // merged path set globally for a stable, order-independent field sequence.
-    accByPath.toSeq.sortBy(_._1).map { case (path, PathAcc(dataTypeOpt, presentNonNullCount)) =>
+    val sorted = accByPath.toSeq.sortBy(_._1)
+    val fields = sorted.map { case (path, PathAcc(dataTypeOpt, presentNonNullCount)) =>
       // A path that was only ever seen as JsNull (dataTypeOpt empty) infers StringType, matching
       // inferJsonType(JsNull) and the "all-null path is a nullable string" spec scenario.
       val nullable = presentNonNullCount < objects.size
       InferredField(path, displayName(path), dataTypeOpt.getOrElse(DataFieldType.StringType), nullable)
     }
+    (fields, sorted.collect { case (path, PathAcc(None, _)) => path })
   }
 
   // HEL-891 design D2/D8: a SHALLOW union across the TOP-LEVEL keys of each `JsObject` in

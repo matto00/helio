@@ -55,7 +55,9 @@ final case class TruncatedRead(
     pagesFetched: Option[Int],
     rowCap: Int,
     // HEL-583: `Some(n)` only for a multi-object read of `n` objects that left matching objects out (and that the row cap did not cut).
-    objectsRead: Option[Int] = None
+    objectsRead: Option[Int] = None,
+    // HEL-606: `Some(n)` for a webhook source in `incremental` mode that has dropped `n` older rows.
+    olderRowsDropped: Option[Long] = None
 )
 
 /** Caller-supplied, mutable output parameter mirroring [[AssertionSink]] exactly (design D8):

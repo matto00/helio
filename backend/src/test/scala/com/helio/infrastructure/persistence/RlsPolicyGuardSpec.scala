@@ -129,6 +129,9 @@ class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     // V165 — google_sheets_grants + google_sheets_grant_states, direct owner (HEL-492)
     "google_sheets_grants" -> None,
     "google_sheets_grant_states" -> None,
+    // V171 — twitch_grants + twitch_grant_states, direct owner (HEL-2257)
+    "twitch_grants" -> None,
+    "twitch_grant_states" -> None,
     // V80 — assistant_conversations, direct owner (HEL-663)
     "assistant_conversations" -> None,
     // V81 — agent_preferences, direct owner (user_id is itself the PK) (HEL-472 / 420-A)
@@ -171,6 +174,8 @@ class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     // V170 — webhook deliveries and ingest tokens, indirect owner via data_source_id (HEL-604)
     "webhook_payloads" -> None,
     "webhook_ingest_tokens" -> None,
+    // V172 — a source's flattening shape and dropped count, indirect owner via data_source_id (HEL-606)
+    "source_row_state" -> None,
     // V109 — pipeline_run_rate_window, direct owner (user_id is part of the composite PK),
     // V88 (assistant_daily_usage) pattern (HEL-505)
     "pipeline_run_rate_window" -> None,

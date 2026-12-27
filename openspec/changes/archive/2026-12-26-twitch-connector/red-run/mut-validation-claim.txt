@@ -1,0 +1,474 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/main/scala/com/helio/infrastructure/persistence/twitch/TwitchGrantRepository.scala:78:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Inserted(action: DBIO[Int], id: UUID)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/main/scala/com/helio/services/twitch/TwitchTokenProvider.scala:42:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Waiting(lease: Option[(UUID, UUID)] = None, claim: Option[UUID] = None)
+[warn]                            ^
+[warn] two warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+06:41:39,507 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+06:41:39,507 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3916d9c3 - No custom configurators were discovered as a service.
+06:41:39,507 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3916d9c3 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+06:41:39,508 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3916d9c3 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+06:41:39,509 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+06:41:39,511 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+06:41:39,542 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+06:41:39,544 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@73a8245d - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+06:41:39,544 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+06:41:39,547 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+06:41:39,548 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@73a8245d - value "plain" substituted for "${LOG_APPENDER}"
+06:41:39,548 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+06:41:39,548 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+06:41:39,548 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+06:41:39,552 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+06:41:39,564 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+06:41:39,564 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+06:41:39,564 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+06:41:39,564 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [slick] to INFO
+06:41:39,564 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@73a8245d - value "INFO" substituted for "${LOG_LEVEL}"
+06:41:39,564 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+06:41:39,564 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@73a8245d - value "plain" substituted for "${LOG_APPENDER}"
+06:41:39,564 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+06:41:39,565 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@4da54e84 - End of configuration.
+06:41:39,565 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@2635bf7 - Registering current configuration as safe fallback point
+06:41:39,567 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3916d9c3 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 57 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+06:41:39.569 INFO  [com-helio-services-twitch-TwitchValidationSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] TwitchValidationSpec:
+06:41:40.190 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+06:41:40.201 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+06:41:40.202 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+06:41:40.229 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+06:41:40.236 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+06:41:40.236 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+06:41:40.236 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:41:40.236 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+06:41:40.236 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+06:41:40.236 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:41:40.236 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+06:41:40.236 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:41:40.236 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg9389944789539258391 ... ok
+06:41:40.236 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+06:41:40.236 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+06:41:40.242 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+06:41:40.254 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+06:41:40.260 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+06:41:40.260 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+06:41:40.324 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+06:41:40.522 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+06:41:40.527 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+06:41:40.527 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:41:40.527 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+06:41:40.527 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:41:40.527 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg9389944789539258391 -l logfile start
+06:41:40.527 INFO  [initdb:pid(4190222)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:41:40.527 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - fa083d54-5d00-4526-9749-de0a9655f56f initdb completed in 00:00:00.297
+06:41:40.531 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - fa083d54-5d00-4526-9749-de0a9655f56f postmaster started as Process[pid=4190309, exitValue="not exited"] on port 37631.  Waiting up to PT10S for server startup to finish.
+06:41:40.547 INFO  [postgres:pid(4190309)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-25 06:41:40.547 PST [4190312] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+06:41:40.548 INFO  [postgres:pid(4190309)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 06:41:40.548 PST [4190312] LOG:  listening on IPv6 address "::1", port 37631
+06:41:40.548 INFO  [postgres:pid(4190309)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 06:41:40.548 PST [4190312] LOG:  listening on IPv4 address "127.0.0.1", port 37631
+06:41:40.548 INFO  [postgres:pid(4190309)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 06:41:40.548 PST [4190312] LOG:  listening on Unix socket "/tmp/.s.PGSQL.37631"
+06:41:40.549 INFO  [postgres:pid(4190309)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 06:41:40.549 PST [4190313] LOG:  database system was shut down at 2026-12-25 06:41:40 PST
+06:41:40.550 INFO  [postgres:pid(4190309)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 06:41:40.550 PST [4190312] LOG:  database system is ready to accept connections
+06:41:40.635 INFO  [postgres:pid(4190309)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+06:41:40.635 INFO  [postgres:pid(4190309)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+06:41:40.670 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - fa083d54-5d00-4526-9749-de0a9655f56f postmaster startup finished in 00:00:00.140
+06:41:40.758 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:37631/postgres?user=postgres (PostgreSQL 14.10)
+06:41:40.792 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+06:41:40.795 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 162 migrations (execution time 00:00.023s)
+06:41:40.800 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+06:41:40.819 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+06:41:40.824 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+06:41:40.833 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+06:41:40.838 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+06:41:40.842 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+06:41:40.847 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+06:41:40.850 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+06:41:40.853 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+06:41:40.857 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+06:41:40.860 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+06:41:40.863 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+06:41:40.866 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+06:41:40.870 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+06:41:40.872 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+06:41:40.874 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+06:41:40.877 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+06:41:40.879 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+06:41:40.883 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+06:41:40.886 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+06:41:40.888 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+06:41:40.890 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+06:41:40.892 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+06:41:40.894 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+06:41:40.897 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+06:41:40.899 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+06:41:40.902 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+06:41:40.904 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+06:41:40.906 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+06:41:40.908 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+06:41:40.910 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+06:41:40.913 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+06:41:40.915 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+06:41:40.917 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+06:41:40.921 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+06:41:40.929 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+06:41:40.933 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+06:41:40.939 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+06:41:40.944 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+06:41:40.947 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+06:41:40.952 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+06:41:40.954 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+06:41:40.958 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+06:41:40.962 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+06:41:40.965 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+06:41:40.968 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+06:41:40.970 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+06:41:40.972 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+06:41:40.974 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+06:41:40.976 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+06:41:40.978 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+06:41:40.979 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+06:41:40.981 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+06:41:40.982 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+06:41:40.984 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+06:41:40.986 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+06:41:40.987 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+06:41:40.989 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+06:41:40.991 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+06:41:40.993 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+06:41:40.994 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+06:41:40.995 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+06:41:40.997 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+06:41:41.001 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+06:41:41.004 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+06:41:41.007 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+06:41:41.009 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+06:41:41.011 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+06:41:41.012 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+06:41:41.014 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+06:41:41.015 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+06:41:41.017 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+06:41:41.018 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+06:41:41.020 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+06:41:41.021 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+06:41:41.023 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+06:41:41.025 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+06:41:41.027 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+06:41:41.030 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+06:41:41.032 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+06:41:41.035 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+06:41:41.036 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+06:41:41.039 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+06:41:41.042 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+06:41:41.044 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+06:41:41.046 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+06:41:41.048 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+06:41:41.051 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+06:41:41.052 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+06:41:41.054 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+06:41:41.056 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+06:41:41.058 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+06:41:41.063 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+06:41:41.067 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+06:41:41.071 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+06:41:41.074 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+06:41:41.084 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+06:41:41.109 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+06:41:41.112 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+06:41:41.115 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+06:41:41.119 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+06:41:41.131 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+06:41:41.135 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+06:41:41.137 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+06:41:41.142 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+06:41:41.144 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+06:41:41.148 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+06:41:41.150 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+06:41:41.156 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+06:41:41.163 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+06:41:41.165 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+06:41:41.168 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+06:41:41.172 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+06:41:41.176 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+06:41:41.178 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+06:41:41.181 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+06:41:41.188 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+06:41:41.192 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+06:41:41.196 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+06:41:41.201 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+06:41:41.203 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+06:41:41.206 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+06:41:41.208 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+06:41:41.211 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+06:41:41.214 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+06:41:41.214 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+06:41:41.217 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+06:41:41.219 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+06:41:41.221 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+06:41:41.224 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+06:41:41.226 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+06:41:41.229 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+06:41:41.231 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+06:41:41.233 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+06:41:41.235 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+06:41:41.238 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+06:41:41.243 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+06:41:41.247 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+06:41:41.250 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+06:41:41.255 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+06:41:41.261 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+06:41:41.264 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+06:41:41.271 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+06:41:41.273 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+06:41:41.275 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+06:41:41.278 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+06:41:41.280 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+06:41:41.283 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+06:41:41.286 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+06:41:41.291 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+06:41:41.293 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+06:41:41.297 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+06:41:41.300 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+06:41:41.303 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+06:41:41.306 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+06:41:41.308 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+06:41:41.311 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+06:41:41.312 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+06:41:41.314 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+06:41:41.316 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+06:41:41.318 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+06:41:41.321 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+06:41:41.328 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+06:41:41.333 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+06:41:41.335 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+06:41:41.340 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+06:41:41.346 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+06:41:41.348 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+06:41:41.350 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+06:41:41.352 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "171 - add twitch source"
+06:41:41.361 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 162 migrations to schema "public", now at version v171 (execution time 00:00.184s)
+06:41:41.391 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+06:41:41.400 INFO  [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@45a94522
+06:41:41.401 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+06:41:41.401 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+06:41:41.404 INFO  [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@3eaaa50b
+06:41:41.404 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+06:41:41.757 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+06:41:41.761 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+06:41:41.799 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+06:41:41.800 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+06:41:41.800 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+06:41:41.801 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] the background pass
+06:41:42.950 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Starting...
+06:41:42.952 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@12091fb3
+06:41:42.952 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Start completed.
+06:41:42.952 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Starting...
+06:41:42.954 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-4 - Added connection org.postgresql.jdbc.PgConnection@2bec364c
+06:41:42.954 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Start completed.
+06:41:42.958 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Starting...
+06:41:42.960 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-5 - Added connection org.postgresql.jdbc.PgConnection@8342d4f
+06:41:42.960 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Start completed.
+06:41:42.960 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-6 - Starting...
+06:41:42.962 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-6 - Added connection org.postgresql.jdbc.PgConnection@78d78aeb
+06:41:42.962 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-6 - Start completed.
+[info] - should validate each token exactly once across two instances with a slow Twitch *** FAILED ***
+[info]   100 was not equal to 12 (TwitchValidationSpec.scala:49)
+06:41:46.627 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-7 - Starting...
+06:41:46.629 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-7 - Added connection org.postgresql.jdbc.PgConnection@5223ad7c
+06:41:46.630 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-7 - Start completed.
+06:41:46.630 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-8 - Starting...
+06:41:46.631 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-8 - Added connection org.postgresql.jdbc.PgConnection@21a39ea8
+06:41:46.631 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-8 - Start completed.
+[info] - should drain a backlog of 120 at most 50 a pass *** FAILED ***
+[info]   Vector(FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0")), FakeRequest("GET", "/oauth2/validate", Map(), Map("authorization" -> "OAuth fake-access-token-2-DO-NOT-LEAK", "host" -> "127.0.0.1:43501", "user-agent" -> "pekko-http/1.1.0"))) had size 34 instead of expected size 50 (TwitchValidationSpec.scala:57)
+06:41:47.149 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-9 - Starting...
+06:41:47.151 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-9 - Added connection org.postgresql.jdbc.PgConnection@72d5375a
+06:41:47.151 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-9 - Start completed.
+06:41:47.151 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-10 - Starting...
+06:41:47.153 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-10 - Added connection org.postgresql.jdbc.PgConnection@23066257
+06:41:47.153 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-10 - Start completed.
+06:41:47.158 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-11 - Starting...
+06:41:47.160 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-11 - Added connection org.postgresql.jdbc.PgConnection@5c958954
+06:41:47.160 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-11 - Start completed.
+06:41:47.160 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-12 - Starting...
+06:41:47.162 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-12 - Added connection org.postgresql.jdbc.PgConnection@2a1df738
+06:41:47.162 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-12 - Start completed.
+06:41:47.162 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-13 - Starting...
+06:41:47.164 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-13 - Added connection org.postgresql.jdbc.PgConnection@21cc529b
+06:41:47.164 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-13 - Start completed.
+06:41:47.164 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-14 - Starting...
+06:41:47.165 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-14 - Added connection org.postgresql.jdbc.PgConnection@507c1dd2
+06:41:47.165 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-14 - Start completed.
+06:41:47.169 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-15 - Starting...
+06:41:47.171 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-15 - Added connection org.postgresql.jdbc.PgConnection@742a0d28
+06:41:47.171 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-15 - Start completed.
+06:41:47.171 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-16 - Starting...
+06:41:47.173 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-16 - Added connection org.postgresql.jdbc.PgConnection@35093650
+06:41:47.173 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-16 - Start completed.
+[info] - should skip expired tokens, fresh tokens and owners whose tier is off *** FAILED ***
+[info]   12 was not equal to 1 (TwitchValidationSpec.scala:72)
+06:41:47.310 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-17 - Starting...
+06:41:47.312 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-17 - Added connection org.postgresql.jdbc.PgConnection@3ba2adb8
+06:41:47.312 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-17 - Start completed.
+06:41:47.312 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-18 - Starting...
+06:41:47.314 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-18 - Added connection org.postgresql.jdbc.PgConnection@43f7e540
+06:41:47.314 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-18 - Start completed.
+[info] - should keep the grant on a 5xx and try again later *** FAILED ***
+[info]   50 was not equal to 1 (TwitchValidationSpec.scala:79)
+06:41:47.756 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-19 - Starting...
+06:41:47.758 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-19 - Added connection org.postgresql.jdbc.PgConnection@33470c7
+06:41:47.758 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-19 - Start completed.
+06:41:47.758 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-20 - Starting...
+06:41:47.760 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-20 - Added connection org.postgresql.jdbc.PgConnection@257a24ba
+06:41:47.761 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-20 - Start completed.
+[info] - should refresh once when Twitch refuses the token *** FAILED ***
+[info]   14 was not equal to 1 (TwitchValidationSpec.scala:91)
+[info] a read of a token last validated over 55 minutes ago
+[info] - should validate it before using it
+06:41:48.393 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-21 - Starting...
+06:41:48.396 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-21 - Added connection org.postgresql.jdbc.PgConnection@268169e2
+06:41:48.396 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-21 - Start completed.
+06:41:48.396 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-22 - Starting...
+06:41:48.398 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-22 - Added connection org.postgresql.jdbc.PgConnection@f4efb83
+06:41:48.398 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-22 - Start completed.
+06:41:48.398 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-23 - Starting...
+06:41:48.400 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-23 - Added connection org.postgresql.jdbc.PgConnection@30725d9f
+06:41:48.400 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-23 - Start completed.
+06:41:48.400 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-24 - Starting...
+06:41:48.402 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-24 - Added connection org.postgresql.jdbc.PgConnection@1cfea82a
+06:41:48.402 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-24 - Start completed.
+[info] - should fail with a check that got a 5xx, and the next read makes its own and succeeds
+06:41:54.375 WARN  [com-helio-services-twitch-TwitchValidationSpec-pekko.actor.default-dispatcher-19] c.helio.services.twitch.TwitchHttp - Twitch validate failed (com.helio.services.sources.PinnedExchange$DeadlinePassed)
+[info] - should fail with a check that timed out
+06:41:54.522 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-25 - Starting...
+06:41:54.524 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-25 - Added connection org.postgresql.jdbc.PgConnection@43969885
+06:41:54.524 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-25 - Start completed.
+06:41:54.524 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-26 - Starting...
+06:41:54.526 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-26 - Added connection org.postgresql.jdbc.PgConnection@2b1d0db1
+06:41:54.526 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-26 - Start completed.
+06:41:54.527 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-27 - Starting...
+06:41:54.528 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-27 - Added connection org.postgresql.jdbc.PgConnection@40081f53
+06:41:54.528 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-27 - Start completed.
+06:41:54.528 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-28 - Starting...
+06:41:54.530 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-28 - Added connection org.postgresql.jdbc.PgConnection@1754fc90
+06:41:54.530 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-28 - Start completed.
+[info] - should make one refresh for several waiting reads when the check gets a 401
+06:41:55.575 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-29 - Starting...
+06:41:55.580 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-29 - Added connection org.postgresql.jdbc.PgConnection@49f8b3e4
+06:41:55.580 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-29 - Start completed.
+06:41:55.580 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-30 - Starting...
+06:41:55.585 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-30 - Added connection org.postgresql.jdbc.PgConnection@be3e0b9
+06:41:55.585 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-30 - Start completed.
+06:41:55.585 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-31 - Starting...
+06:41:55.589 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-31 - Added connection org.postgresql.jdbc.PgConnection@2fd1377f
+06:41:55.589 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-31 - Start completed.
+06:41:55.589 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-32 - Starting...
+06:41:55.596 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-32 - Added connection org.postgresql.jdbc.PgConnection@6a61fb6f
+06:41:55.596 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-32 - Start completed.
+[info] - should give every waiting read the reconnect message when that refresh token is refused
+06:41:56.577 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-33 - Starting...
+06:41:56.579 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-33 - Added connection org.postgresql.jdbc.PgConnection@16adeaf
+06:41:56.580 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-33 - Start completed.
+06:41:56.580 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-34 - Starting...
+06:41:56.582 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.pool.HikariPool - HikariPool-34 - Added connection org.postgresql.jdbc.PgConnection@7490fce2
+06:41:56.582 INFO  [pool-1-thread-1-ScalaTest-running-TwitchValidationSpec] com.zaxxer.hikari.HikariDataSource - HikariPool-34 - Start completed.
+[info] - should leave a replaced grant alone when the old check answers late
+06:41:57.543 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-34 - Shutdown initiated...
+06:41:57.544 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-34 - Shutdown completed.
+06:41:57.545 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-33 - Shutdown initiated...
+06:41:57.545 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-33 - Shutdown completed.
+06:41:57.545 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-32 - Shutdown initiated...
+06:41:57.546 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-32 - Shutdown completed.
+06:41:57.546 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-31 - Shutdown initiated...
+06:41:57.547 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-31 - Shutdown completed.
+06:41:57.547 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-30 - Shutdown initiated...
+06:41:57.548 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-30 - Shutdown completed.
+06:41:57.548 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-29 - Shutdown initiated...
+06:41:57.549 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-29 - Shutdown completed.
+06:41:57.549 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-28 - Shutdown initiated...
+06:41:57.549 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-28 - Shutdown completed.
+06:41:57.550 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-27 - Shutdown initiated...
+06:41:57.551 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-27 - Shutdown completed.
+06:41:57.551 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-26 - Shutdown initiated...
+06:41:57.551 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-26 - Shutdown completed.
+06:41:57.552 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-25 - Shutdown initiated...
+06:41:57.553 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-25 - Shutdown completed.
+06:41:57.553 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-24 - Shutdown initiated...
+06:41:57.553 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-24 - Shutdown completed.
+06:41:57.554 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-23 - Shutdown initiated...
+06:41:57.555 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-23 - Shutdown completed.
+06:41:57.555 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-22 - Shutdown initiated...
+06:41:57.556 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-22 - Shutdown completed.
+06:41:57.556 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-21 - Shutdown initiated...
+06:41:57.557 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-21 - Shutdown completed.
+06:41:57.558 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-20 - Shutdown initiated...
+06:41:57.559 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-20 - Shutdown completed.
+06:41:57.559 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-19 - Shutdown initiated...
+06:41:57.560 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-19 - Shutdown completed.
+06:41:57.561 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-18 - Shutdown initiated...
+06:41:57.561 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-18 - Shutdown completed.
+06:41:57.562 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-17 - Shutdown initiated...
+06:41:57.563 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-17 - Shutdown completed.
+06:41:57.563 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-16 - Shutdown initiated...
+06:41:57.564 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-16 - Shutdown completed.
+06:41:57.564 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-15 - Shutdown initiated...
+06:41:57.565 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-15 - Shutdown completed.
+06:41:57.565 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-14 - Shutdown initiated...
+06:41:57.565 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-14 - Shutdown completed.
+06:41:57.566 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-13 - Shutdown initiated...
+06:41:57.566 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-13 - Shutdown completed.
+06:41:57.566 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-12 - Shutdown initiated...
+06:41:57.567 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-12 - Shutdown completed.
+06:41:57.567 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-11 - Shutdown initiated...
+06:41:57.567 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-11 - Shutdown completed.
+06:41:57.568 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-10 - Shutdown initiated...
+06:41:57.568 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-10 - Shutdown completed.
+06:41:57.568 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-9 - Shutdown initiated...
+06:41:57.569 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-9 - Shutdown completed.
+06:41:57.569 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-8 - Shutdown initiated...
+06:41:57.570 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-8 - Shutdown completed.
+06:41:57.570 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-7 - Shutdown initiated...
+06:41:57.570 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-7 - Shutdown completed.
+06:41:57.571 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-6 - Shutdown initiated...
+06:41:57.572 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-6 - Shutdown completed.
+06:41:57.572 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Shutdown initiated...
+06:41:57.573 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Shutdown completed.
+06:41:57.573 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Shutdown initiated...
+06:41:57.574 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Shutdown completed.
+06:41:57.575 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown initiated...
+06:41:57.575 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown completed.
+06:41:57.575 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
+06:41:57.576 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
+06:41:57.577 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+06:41:57.578 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+06:41:57.580 INFO  [postgres:pid(4190309)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 06:41:57.580 PST [4190312] LOG:  received fast shutdown request
+06:41:57.580 INFO  [postgres:pid(4190309)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 06:41:57.580 PST [4190312] LOG:  aborting any active transactions
+06:41:57.680 INFO  [pg_ctl:pid(4193361)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+06:41:57.680 INFO  [pg_ctl:pid(4193361)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+06:41:57.681 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - fa083d54-5d00-4526-9749-de0a9655f56f shut down postmaster in 00:00:00.102
+06:41:57.737 INFO  [com-helio-services-twitch-TwitchValidationSpec-pekko.actor.default-dispatcher-12] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=5 aborted=0 unreadable=0
+[info] Run completed in 18 seconds, 929 milliseconds.
+[info] Total number of tests run: 11
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 6, failed 5, canceled 0, ignored 0, pending 0
+[info] *** 5 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.twitch.TwitchValidationSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 21 s, cache 93%, 27 disk cache hits, 2 onsite tasks

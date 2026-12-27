@@ -262,11 +262,11 @@ describe("PipelineDetailPage desktop spine: per-step row counts", () => {
     await renderSpinePageSettled(storeWith({ pipeline }));
     expect(
       await within(spine()).findByRole("button", {
-        name: "Step 1: Filter rows, 1,000 rows, partial (source not fully read)",
+        name: "Step 1: Filter rows, 1,000 rows, partial (not all source data)",
       }),
     ).toBeInTheDocument();
     expect(
-      within(spine()).getByRole("img", { name: /^Partial: this run read only part/ }),
+      within(spine()).getByRole("img", { name: /^Partial: results cover only part/ }),
     ).toBeInTheDocument();
   });
 

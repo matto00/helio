@@ -75,7 +75,12 @@ export function WebhookTokenControls({
     try {
       const created = await createWebhookToken(sourceId);
       setToken(created.token);
-      onChange({ active: true, createdAt: created.createdAt, lastDelivery: status.lastDelivery });
+      onChange({
+        active: true,
+        createdAt: created.createdAt,
+        lastDelivery: status.lastDelivery,
+        stored: status.stored,
+      });
       setFocusTarget("token");
     } catch (err) {
       setError(extractErrorMessage(err, "Failed to create the token."));
@@ -91,7 +96,7 @@ export function WebhookTokenControls({
     setError(null);
     try {
       await revokeWebhookToken(sourceId);
-      onChange({ active: false, lastDelivery: status.lastDelivery });
+      onChange({ active: false, lastDelivery: status.lastDelivery, stored: status.stored });
       setFocusTarget(deliveriesOn ? "create" : "noToken");
     } catch (err) {
       setError(extractErrorMessage(err, "Failed to revoke the token."));

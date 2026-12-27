@@ -1,13 +1,13 @@
 package com.helio.domain.engine
 
-import com.helio.domain.connectors.{ClaimBudget, JsonValueScan, RestRowEstimate, RowsHold, RowsUnit, SourceRowsPool, SqlReadCaps, WeightedReadPool}
-import com.helio.domain.model.{BigQuerySource, GcsSource, S3Source, CsvSource, DataSource, DatasetSource, PdfSource, RestSource, SqlSource, TextSource, WebhookSource}
+import com.helio.domain.connectors.{ClaimBudget, RestRowEstimate, RowsHold, RowsUnit, SourceRowsPool, SqlReadCaps, WeightedReadPool}
+import com.helio.domain.model.{BigQuerySource, GcsSource, S3Source, CsvSource, DataSource, DatasetSource, PdfSource, RestSource, SqlSource, StoredShape, StoredWebhookRows, TextSource, WebhookSource}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.sources.{CsvLimits, WebhookPayloadReader}
 import PipelineRowJson.{Row, parseStaticRows}
-import org.apache.pekko.util.ByteString
-import spray.json.{JsArray, JsObject, JsString, JsonParser, ParserInput}
+import spray.json.{JsArray, JsObject, JsString, JsValue}
 
+import scala.collection.immutable.TreeSet
 import scala.concurrent.Future
 
 /** HEL-1987 D2: the raw input of a CSV, text, PDF or dataset load, read BEFORE the unit's claim (so a waiting unit holds nothing). */
@@ -17,9 +17,12 @@ object PreRead {
   final case class Bytes(bytes: Array[Byte]) extends PreRead
   /** The `{columns, rows}` object of a dataset source (`None`: the source row is gone). */
   final case class DatasetRows(obj: Option[JsObject]) extends PreRead
-  /** HEL-604: the stored deliveries of a webhook source, each the compact JSON array of its rows, oldest first. */
-  final case class WebhookRows(deliveries: Vector[String]) extends PreRead
+  /** HEL-604, HEL-606: the stored deliveries of a webhook source, oldest first, with the state they are read by. */
+  final case class WebhookRows(stored: StoredWebhookRows) extends PreRead
 }
+
+/** HEL-606 D7: what pricing a delivery stored without a price finds. */
+final case class StoredDeliveryFacts(shape: StoredShape, heapBytes: Long)
 
 /** The pre-read / claim / parse split of the file and dataset kinds (design D2, D4, D12.3) and the claim of every kind's load. */
 private[engine] trait EnginePreReadOps { this: InProcessPipelineEngine =>
@@ -42,7 +45,7 @@ private[engine] trait EnginePreReadOps { this: InProcessPipelineEngine =>
   /** The raw read of a CSV, text, PDF or dataset source; `None` for every other kind (REST and SQL claim inside their driver, an image is exempt). */
   def preRead(ds: DataSource, dataSourceRepo: DataSourceRepository): Future[Option[PreRead]] = ds match {
     case s: DatasetSource => dataSourceRepo.readDatasetRows(s.id).map(o => Some(PreRead.DatasetRows(o)))
-    case w: WebhookSource => dataSourceRepo.readWebhookRows(w.id).map(t => Some(PreRead.WebhookRows(t)))
+    case w: WebhookSource => dataSourceRepo.readStoredWebhookRows(w.id).map(t => Some(PreRead.WebhookRows(t)))
     case c: CsvSource     => fetchBytes("CSV", "csv", c.name, c.id.value, c.config.path, c.config.sourceUrl).map(Some(_))
     case t: TextSource    => fetchBytes("Text", "text", t.name, t.id.value, t.config.path, t.config.sourceUrl).map(Some(_))
     case p: PdfSource     => fetchBytes("PDF", "pdf", p.name, p.id.value, p.config.path, p.config.sourceUrl).map(Some(_))
@@ -62,15 +65,8 @@ private[engine] trait EnginePreReadOps { this: InProcessPipelineEngine =>
         case Some(JsArray(rows)) => RestRowEstimate.bytes(rows)
         case _                   => 0L
       }
-    // HEL-604: from an allocation-free scan of the stored text, before it is parsed: the parsed tree plus the rows kept from it (the scan
-    // counts no rows, so the value count stands in for them, which only over-states).
-    case (_, PreRead.WebhookRows(deliveries)) =>
-      deliveries.map { text =>
-        val bytes = ByteString(text)
-        val n     = JsonValueScan.scanWide(bytes, Long.MaxValue / 4)
-        SourceReadLimits.estimateParseBytes(n.values, n.keys, bytes.length.toLong, n.width) +
-          SourceReadLimits.restRowBytes(n.values, n.values, n.keys, bytes.length.toLong)
-      }.sum
+    // HEL-604, HEL-606: each delivery's stored price, or a scan of its text ([[StoredRowsPrice]]).
+    case (_, PreRead.WebhookRows(stored)) => stored.deliveries.map(StoredRowsPrice.readClaim(_, stored.incremental)).sum
     case _ => 0L
   }
 
@@ -97,17 +93,49 @@ private[engine] trait EnginePreReadOps { this: InProcessPipelineEngine =>
       if (SourceReadLimits.tooManySameHash(declared.collect { case JsString(n) => n }))
         Future.failed(new SourceReadLimitException(SourceReadLimits.forSource(ds.name, SourceReadLimits.HeaderSameHashMessage)))
       else Future.successful((parseStaticRows(obj), stats))
-    case (w: WebhookSource, PreRead.WebhookRows(deliveries)) =>
-      // The stored text is read with the settings ingest checked it against (`WebhookPayloadReader.StoredParserSettings`), never the defaults.
-      val rows = deliveries.flatMap(text => JsonParser(ParserInput(text), WebhookPayloadReader.StoredParserSettings) match {
-        case JsArray(elements) => elements
-        case _                 => Vector.empty
-      })
-      flattenedRows(w.name, rows).map(r => (r, stats))
+    case (w: WebhookSource, PreRead.WebhookRows(stored)) =>
+      val rows = stored.deliveries.flatMap(d => storedRowValues(d.rows).drop(d.skippedRows))
+      // Everything the source holds is read, so this is not `truncated`: rows dropped earlier are their own fact.
+      val read = SourceReadStats(truncated = false, availableRowCount = None, rowCap = stored.rowCap,
+        olderRowsDropped = Some(stored.droppedRows).filter(_ > 0))
+      // HEL-606 D4: with a stored shape every row is flattened by it, and nothing is classified or counted over the total (the repeated-name
+      // limit of one batch does not apply to several deliveries: their stored price pays for those names).
+      stored.shape
+        .fold(flattenedRows(w.name, rows))(s => Future.successful(rows.map(PipelineRowJson.jsRowToRow(_, s.mapPaths))))
+        .map(r => (r, read))
     case (c: CsvSource, PreRead.Bytes(b))                   => csvRowsWithinLimits(c, b)
     case (t: TextSource, PreRead.Bytes(b))                  => Future.successful((loadTextRowFromBytes(t.config.path, b), stats))
     case (p: PdfSource, PreRead.Bytes(b))                   => loadPdfRowsFromBytes(p, b).map(rows => (rows, stats))
     case _ => Future.failed(new IllegalArgumentException("Unexpected pre-read input for source " + ds.name))
+  }
+
+  /** The stored text is read as ingest checked it (`WebhookPayloadReader.parseStored`), never with the defaults. */
+  private def storedRowValues(text: String): Vector[JsValue] =
+    WebhookPayloadReader.parseStored(text) match {
+      case JsArray(elements) => elements
+      case _                 => Vector.empty
+    }
+
+  /** HEL-606 D7: the shape and price of a delivery stored without them, under the claim an ordinary read of it takes. The paths are its own
+   *  classification, which is how it reads today. `Left`: the busy refusal, or the reason the rows cannot be counted. */
+  def priceStoredDelivery(sourceName: String, text: String): Future[Either[SourceReadLimitException, StoredDeliveryFacts]] = {
+    val hold  = newRunHold(ClaimBudget.request())
+    val claim = StoredRowsPrice.textClaim(text)
+    def facts: Either[String, StoredDeliveryFacts] = {
+      val rows = storedRowValues(text).collect { case o: JsObject => o }
+      JsonFlattener.detectColumns(rows, Some(JsonFlattener.KnownPaths(Set.empty, Set.empty))).map { counted =>
+        val (_, untyped) = SchemaInferenceEngine.fieldsAndUntyped(rows, counted.mapPaths)
+        val shape = StoredShape(TreeSet.from(counted.structPaths), TreeSet.from(counted.mapPaths), TreeSet.from(untyped))
+        StoredDeliveryFacts(shape, StoredRowsPrice.heapBytes(text, counted.repeatedNameChars))
+      }
+    }
+    RowsUnit.run(hold, claim, pool = rowsPool) { acct =>
+      Future.successful(if (!acct.charge(claim)) Left(SourceReadLimits.SourceRowsBusyMessage) else Right(facts))
+    }.map {
+      case Left(busy)             => Left(new SourceReadLimitException(SourceReadLimits.forSource(sourceName, busy), busy = true))
+      case Right(Left(tooMany))   => Left(new SourceReadLimitException(SourceReadLimits.forSource(sourceName, tooMany)))
+      case Right(Right(found))    => Right(found)
+    }.transform { outcome => hold.close(); outcome }
   }
 
   /** Claims (waiting only while the unit holds nothing), charges the estimate and parses. A refusal is a busy `SourceReadLimitException`. */

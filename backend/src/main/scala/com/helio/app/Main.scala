@@ -24,10 +24,12 @@ import com.helio.infrastructure.persistence.dashboards.{DashboardRepository, Das
 import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository, ImageUploadRepository, StoredObjectDeletionRepository}
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import com.helio.infrastructure.persistence.googlesheets.GoogleSheetsGrantRepository
+import com.helio.services.twitch.TwitchSettings
 import com.helio.services.features.FeatureGate
 import com.helio.services.googlesheets.{GoogleSheetsSettings, GoogleSheetsTokenWiring, GoogleTokenClient}
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider, LoginThrottle, LoginThrottleConfig}
 import com.helio.services.sources.{ContentSourceSupport, RestSourceConnectorMigration, StoredObjectDeletionService}
+import com.helio.services.oauth.{ClientCredentialsTokens, OAuthTokenClient}
 import com.helio.infrastructure.storage.{GcsFileSystem, LocalFileSystem}
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.domain.history.PayloadHistoryConfig
@@ -241,7 +243,11 @@ object Main {
         credentialRepoOpt = Some(connectorCredentialRepo),
         resolveHost = ContentSourceSupport.defaultResolveHost,
         isBlocked = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
-        tokenSource = Some(sheetsTokenWiring.tokenSource)
+        tokenSource = Some(sheetsTokenWiring.tokenSource),
+        // HEL-595: the ONE client-credentials token cache of this process, in memory only, over the same egress guard.
+        clientCredentials = Some(new ClientCredentialsTokens(
+          new OAuthTokenClient(ContentSourceSupport.defaultResolveHost, (_, addr) => ContentSourceSupport.isBlockedAddress(addr)).fetch
+        )(context.executionContext))
       )
 
       // HEL-822 design.md Decision 7: idempotent startup migration, after Flyway
@@ -306,8 +312,11 @@ object Main {
         payloadHistoryConfig = payloadHistoryConfig,
         // HEL-492: optional; while this is unset the googleSheets flag resolves off for every tier (403 FEATURE_OFF), see FeatureFlagWiring.
         googleSheets = GoogleSheetsSettings(redirectUri = sheetsRedirectUri, tokenProvider = Some(sheetsTokenWiring.provider)),
-        featureFlags = featureFlags
+        featureFlags = featureFlags,
+        twitch = TwitchSettings.fromEnv(sys.env)
       )
+      // HEL-2257: the hourly-or-better token validation Twitch's rules ask for.
+      context.spawn(TwitchTokenValidationActor(apiRoutes.twitchValidationPass), "twitch-token-validation")
 
       // HEL-415: scheduler runtime — reuses apiRoutes.pipelineRunService so
       // scheduled runs share the manual-run path's PipelineRunCache/

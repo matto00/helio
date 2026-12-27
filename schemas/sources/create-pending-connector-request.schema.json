@@ -22,6 +22,18 @@
       "type": "string",
       "enum": ["header", "query"],
       "description": "Present only when authType = \"api_key\"."
+    },
+    "clientCredentials": {
+      "type": "object",
+      "description": "HEL-595: the sign-in settings, required when authType = \"oauth2_client_credentials\" and refused otherwise. Never the client secret: any other key here or beside it is a 400 for this authType. tokenUrl is absolute https without user-info, query or fragment; baseUrl must be https too. When the token URL's reply has no usable expires_in, the access token is taken to live 5 minutes.",
+      "properties": {
+        "tokenUrl": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "clientId": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "scope": { "type": "string", "maxLength": 2048 },
+        "clientAuth": { "type": "string", "enum": ["basic", "body"] }
+      },
+      "required": ["tokenUrl", "clientId"],
+      "additionalProperties": false
     }
   },
   "required": ["name", "kind", "baseUrl", "authType"],

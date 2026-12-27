@@ -37,9 +37,20 @@ when the request has ended, which after an abort that does not take effect is la
 
 **`push`** (HEL-604, the `webhook` kind, "Incoming webhook") fetches nothing: an outside system sends the rows to
 `POST /api/ingest/webhook/:sourceId` with the source's ingest token in `Authorization: Bearer`. There is no egress, so infer,
-connection test, refresh and config edit refuse with fixed text, and a run or preview reads the stored deliveries. A sender that
+connection test and refresh refuse with fixed text, and a run or preview reads the stored deliveries. A sender that
 can only sign its requests (HMAC) or cannot set a header is not supported. This is not the pipeline-run hook (`/api/hooks/run`),
 which starts a run and takes no data.
+
+**Sync mode** (HEL-606, `syncMode` in the config, the one key a config edit accepts). `replace`, the default and stored as absent:
+each delivery replaces the rows. `incremental`: each delivery adds its rows after the stored ones, up to `StoredRowsCap` (10,000
+rows, 16 MiB of stored text, 128 MiB of read memory), oldest dropped first and the newest delivery always kept whole; a delivery
+sent twice adds its rows twice. The store is `webhook_payloads` (one row per delivery, `skipped_rows`, `heap_bytes`) plus
+`source_row_state` (V172: nested-path shape, untyped columns, dropped count). A nested path's shape (separate columns or one map
+column) is decided by the delivery in which it is first an object and never changes, so a stored row keeps the columns, width and
+price it was accepted with; the column list only grows (`ColumnMerge`, with its limits). `StoredRowsPrice` is the one price of
+reading a delivery. Switching changes no rows; `WebhookSyncModeSwitch` prices a `replace` delivery before a source becomes
+`incremental`. The store is built for the pulled kinds to use unchanged: a sync is one payload with `run_armed = true`; a
+watermark is theirs to add.
 
 **`object_storage`** (HEL-564) reads one object of a bucket and parses it with `ObjectFormatParser` (CSV, JSON, NDJSON, Parquet). `ObjectStoreClient`
 / `ObjectStoreSession` is the provider seam: a second provider (S3, HEL-568) adds a client and a kind, not a second read path.
@@ -122,6 +133,7 @@ edit is refused for these kinds, so the mode is chosen when the source is create
 | `http`            | `RestApiConnectorDriver`, `RestRequestIssuer`, `RestRequestComposer`, `RestRetry`, `RestRateLimit`, `RestPagination`, `RestPagedFetch`, `PagingEarlyStop`, `RestResponseReads`, `RestRowEstimate`, `TemplateInterpolator`, `ConnectionTestFailure` (test deadline), `LargeReadGate` / `DefaultReadPools` / `ReadReservations`, `OpenWork`, `ReadTimeLimit`, `RestEphemeralReads`, and the SSRF guard and sender in `services/sources/` (`ContentSourceSupport`, `PinnedExchange`, `PinnedLane`, `PinnedPoolSettingsCache`) |
 | `sql`             | `SqlConnectorDriver`, `SqlConnectionPool`, `SqlPoolRegistry`, `SqlPooledAccess`, `SqlQueryGate`, `ReadOnlySqlGuard` / `ReadOnlySqlLexer`, `SqlReadOnlyTxn`, `SqlReadCaps`, `SqlRowReader`, `SqlRowsClaim`, `SqlTls`, `SqlEgressSocketFactories`, `SqlConnectionProbe`, `SqlClaimedRead`, `SqlConnectDeadline`, `SqlOpenConnection`, `SqlHelperPool`, `SqlLoginPlugins`                                                                                                                                                     |
 | `http` (BigQuery) | `BigQueryConnectorDriver`, `BigQueryReader`, `BigQueryTypes`, `ServiceAccountKey`                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `http` (Twitch)   | `TwitchConnectorDriver`, `TwitchReplies`, `TwitchMessages`; `services/twitch/`; `services/sources/SourceTwitchOps`                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `object_storage`  | `GcsConnectorDriver`, `GcsObjectStoreClient`, `GuardedObjectFetch`, `GoogleServiceAccountToken`, and the provider-neutral seam `ObjectStoreClient` / `ObjectStorageRead` (HEL-564); `S3ConnectorDriver`, `S3ObjectStoreClient`, `AwsSigV4`, `S3AccessKey`, `ObjectStorageDriverCore` (HEL-568); `services/sources/SourceGcsOps`, `SourceS3Ops`                                                                                                                                                                             |
 | `file`            | uploads and URL fetches read in `services/sources/` (CSV, text, PDF, image); no `ConnectorDriver`                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `push`            | the `webhook` kind: `api/routes/sources/WebhookIngestRoutes`, `services/sources/WebhookIngestService` and `WebhookPayloadReader`; nothing is fetched                                                                                                                                                                                                                                                                                                                                                                       |
@@ -160,10 +172,24 @@ socket timeout is set.
 ## Where auth lives
 
 `ConnectorAuthType` is the vocabulary: `none`, `bearer`, `api_key`, `basic`, `oauth2`, `service_account` (HEL-527, BigQuery
-only). `oauth2` is implemented for the `google_sheets` provider ONLY (HEL-504; `config.oauthProvider`, any other provider is refused at create, update and read).
+only), `access_key` (S3) and `oauth2_client_credentials`. For a Connector, `oauth2` is implemented for the `google_sheets` provider ONLY
+(HEL-504; `config.oauthProvider`, any other provider is refused at create, update and read).
 Its token is never stored on the connector: `RestConnectorResolver` asks a `ConnectorTokenSource` for the connector OWNER's
-HEL-492 grant token on every read. Generic REST OAuth2 is HEL-595. A stored `oauth2` row with no provider fails the read
+HEL-492 grant token on every read. A stored `oauth2` row with no provider fails the read
 with a clear error.
+
+The `twitch` kind (HEL-2257) is `oauth2` with no Connector: `services/twitch/` holds the user's own grant, refreshes it under a
+database lease (one refresh at a time across instances) and validates it hourly, `TwitchConnectorDriver` reads with it, and every
+request goes through `TwitchHttp` over `PinnedExchange`. Its texts are `TwitchMessages`; the flag is `twitchSource`.
+
+`oauth2_client_credentials` (HEL-595, REST only) is a type of its own: its client secret IS a stored credential, and
+`config.clientCredentials` (`tokenUrl`, `clientId`, `scope`, `clientAuth`) says where it goes. `services/oauth` fetches the
+access token (`OAuthTokenClient`, over `PinnedExchange`) and keeps it in process memory only (`ClientCredentialsTokens`, one
+entry per Connector and version of credential row plus settings); `ClientCredentialsTokenSource` is the domain seam. A read
+whose cached token the API answers `401` is repeated once (`RestSignInRepeat`). Sign-in failures are the fixed
+`OAuthTokenMessages`; nothing of the token URL's reply is shown or logged. The secret goes only where its owner sent it:
+`ClientCredentialsRules` validates the shape, and changing the token URL, client id, another sign-in setting or the base
+URL's origin takes the secret again (`ClientCredentialsConnectorOps`, `ConnectorSignInWrites`).
 
 - REST: a stored `Connector` (`connectors` row). `ConnectorAuthShape` reads `config` (`authType` none | bearer |
   api_key | oauth2, `apiKeyName`, `apiKeyPlacement`, `oauthProvider`, `brand`, `defaultHeaders`, `implicit`); the secret is encrypted in
@@ -265,8 +291,9 @@ The caller contract (the layer cannot bound bytes its caller already holds):
 
 `SyncMarker` (`Since(Instant)` or `Cursor(String)`) is an optional trailing parameter, default none, on SPI `fetch`,
 `fetchInUnit` and `fetchPooled`. The engine passes none. No driver uses it: a read with a marker sends the same
-request or runs the same query as one without (`SyncMarkerRunPathSpec`). Incremental sync (HEL-606) reads the marker
-from the source and fills it in without changing these signatures again.
+request or runs the same query as one without (`SyncMarkerRunPathSpec`). Incremental pulls (SQL and REST, the tickets after
+HEL-606) read the marker from the source and fill it in without changing these signatures again. A webhook source in
+`incremental` mode uses no marker: a push source resumes from nothing.
 
 ## How to add a connector
 
@@ -353,7 +380,7 @@ Background on the token, kept from before:
    access token, refreshing it when it expires within 60 s, or `NotConnected` / `ReauthorizationRequired` /
    `Unavailable`. The grant is per user (`google_sheets_grants`), not per connector, and is made through
    `POST /api/google-sheets/oauth/start`; its tokens are `connector_credentials` rows named `google-sheets:refresh` and
-   `google-sheets:access`. HEL-595 is generic REST OAuth2 and does not supply this token. A BigQuery source's
+   `google-sheets:access`. The client-credentials sign-in (HEL-595) does not supply this token. A BigQuery source's
    service-account key (HEL-527) is also a `connector_credentials` row, named `bigquery:<sourceId>` (one per source, so
    the name is a prefix, not a fixed pair). A future credentials list route must filter those two names AND every
    `bigquery:` row out: none of them belongs to a Connector.

@@ -7,13 +7,23 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import "./WebhookSourceForm.css";
 import { useAppDispatch } from "../../../../hooks/reduxHooks";
 import { extractErrorMessage } from "../../../../services/extractErrorMessage";
-import { FormField, TextField } from "../../../../shared/ui/index";
+import { FormField, SegmentedRadioGroup, TextField } from "../../../../shared/ui/index";
 import { useToast } from "../../../toasts/hooks/useToast";
 import { createWebhookSource } from "../../services/dataSourceServiceWebhook";
 import { fetchSources, setSelectedSourceId } from "../../state/sourcesSlice";
+import {
+  WEBHOOK_CAP_NOTE,
+  WEBHOOK_REPEAT_NOTE,
+  type WebhookSyncMode,
+} from "../../types/webhookSourceConfig";
 import type { BrandFormProps } from "../brandForms";
 
 const MAX_ROW_PATH = 200;
+
+const MODE_OPTIONS = [
+  { value: "replace", label: "Replace all rows" },
+  { value: "incremental", label: "Add to the existing rows" },
+] as const;
 
 /** The server's rule (non-empty dot-separated segments, at most 200 characters), checked here to save the round trip. */
 function rowPathProblem(value: string): string | null {
@@ -37,6 +47,7 @@ export function WebhookSourceForm({
   const { push: pushToast } = useToast();
   const [rowPath, setRowPath] = useState("");
   const [rowPathError, setRowPathError] = useState<string | null>(null);
+  const [mode, setMode] = useState<WebhookSyncMode>("replace");
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
@@ -62,7 +73,11 @@ export function WebhookSourceForm({
 
     setCreating(true);
     try {
-      const { source } = await createWebhookSource(name.trim(), selector || undefined);
+      const path = selector || undefined;
+      // `replace` is the default and is not sent.
+      const { source } = await (mode === "incremental"
+        ? createWebhookSource(name.trim(), path, mode)
+        : createWebhookSource(name.trim(), path));
       void dispatch(fetchSources());
       dispatch(setSelectedSourceId(source.id));
       pushToast({
@@ -105,6 +120,17 @@ export function WebhookSourceForm({
           placeholder="data.items"
           autoComplete="off"
           spellCheck={false}
+        />
+      </FormField>
+      <FormField
+        label="Each delivery"
+        hint={mode === "incremental" ? `${WEBHOOK_CAP_NOTE} ${WEBHOOK_REPEAT_NOTE}` : undefined}
+      >
+        <SegmentedRadioGroup
+          label="Each delivery"
+          value={mode}
+          onChange={setMode}
+          options={MODE_OPTIONS}
         />
       </FormField>
       {error && (

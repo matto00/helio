@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://helio.local/schemas/sources/patch-data-source-request.schema.json",
   "title": "PatchDataSourceRequest",
-  "description": "HEL-1907: request body of `PATCH /api/data-sources/:id`. `name` renames (unchanged). `config`, for a `rest_api` or `sql` source only, is a merge-patch over the STORED config: an absent key keeps its stored value; an explicit `null` clears an optional key, so a cleared `rowCap`, `maxResponseBytes`, `pagination` or `rateLimit` falls back to its default (`null` on `endpoint`, `method` or `query` is a 400). The merged config is validated by the same rules source create applies; a failure is a 400 naming the field and nothing is written, never clamped. Fixed after create (a 400 naming the key): `connectorId`, `url`, `auth`, `dialect`, `host`, `port`, `database`, `user`, `password`. A change to a data-shaping key (`endpoint`, `method`, `queryParams`, `headers`, `body`, `bodyContentType`, `rootSelector`, `parameters`, SQL `query`) re-infers the schema and re-detects every column type; the response then has the create response shape (`create-source-response.schema.json`). Owner only; an editor or viewer grantee, a stranger and an unknown id get the same 404. Refinement patch-sets stay name-only. At least one of `name` or `config` makes the request meaningful; `config: {}` is a 400.",
+  "description": "HEL-1907: request body of `PATCH /api/data-sources/:id`. `name` renames (unchanged). `config` on a `webhook` source accepts only `syncMode` (HEL-606: `replace` or `incremental`; 403 FEATURE_OFF while `webhookSource` is off; the switch changes no stored rows; 422 when the stored rows are already past what a source can add to; a name sent with it is written too); any other config on it is a 400. `config`, for a `rest_api` or `sql` source, is a merge-patch over the STORED config: an absent key keeps its stored value; an explicit `null` clears an optional key, so a cleared `rowCap`, `maxResponseBytes`, `pagination` or `rateLimit` falls back to its default (`null` on `endpoint`, `method` or `query` is a 400). The merged config is validated by the same rules source create applies; a failure is a 400 naming the field and nothing is written, never clamped. Fixed after create (a 400 naming the key): `connectorId`, `url`, `auth`, `dialect`, `host`, `port`, `database`, `user`, `password`. A change to a data-shaping key (`endpoint`, `method`, `queryParams`, `headers`, `body`, `bodyContentType`, `rootSelector`, `parameters`, SQL `query`) re-infers the schema and re-detects every column type; the response then has the create response shape (`create-source-response.schema.json`). Owner only; an editor or viewer grantee, a stranger and an unknown id get the same 404. Refinement patch-sets stay name-only. At least one of `name` or `config` makes the request meaningful; `config: {}` is a 400.",
   "type": "object",
   "properties": {
     "name": { "type": "string" },
@@ -38,6 +38,11 @@
           "type": ["string", "null"],
           "enum": ["header_row", null],
           "description": "HEL-504: REST only; `null` clears it (the value at the root selector is read as before)."
+        },
+        "syncMode": {
+          "type": "string",
+          "enum": ["replace", "incremental"],
+          "description": "HEL-606: webhook only."
         },
         "query": { "type": "string" },
         "tlsMode": {

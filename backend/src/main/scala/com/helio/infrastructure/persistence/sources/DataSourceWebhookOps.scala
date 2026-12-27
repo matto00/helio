@@ -8,6 +8,7 @@ import slick.jdbc.PostgresProfile.api._
 import java.sql.Timestamp
 import java.time.Instant
 import java.util.UUID
+import scala.collection.immutable.TreeSet
 import scala.concurrent.Future
 
 /** HEL-604: what a token hash resolves to. `config` is the source's stored config text. */
@@ -16,7 +17,14 @@ final case class WebhookAdmission(sourceId: DataSourceId, ownerId: UserId, token
 /** HEL-604: one accepted delivery. `rows` is the compact JSON array of the selected row objects; `schema` is `None` for an empty one, which
  *  keeps the columns the source already has. `id` becomes the stored payload's id, which marks its auto-run arming. */
 final case class WebhookDelivery(rows: String, rowCount: Int, byteCount: Int, schema: Option[Vector[SchemaField]], receivedAt: Instant,
-                                 id: UUID = UUID.randomUUID())
+                                 id: UUID = UUID.randomUUID(), incremental: Option[IncrementalFacts] = None)
+
+/** HEL-606: what parsing a delivery for an `incremental` source leaves besides the text and columns: the names that were only null, the paths
+ *  it decides if they are new, and what a read of it claims. */
+final case class IncrementalFacts(untyped: TreeSet[String], structPaths: TreeSet[String], mapPaths: TreeSet[String], heapBytes: Long)
+
+/** HEL-606: what a source holds now; `droppedRows` is since the last replacing delivery. */
+final case class WebhookStoredSummary(rowCount: Long, byteCount: Long, droppedRows: Long, lastDroppedAt: Option[Instant])
 
 /** HEL-604: a stored delivery whose auto-run arming never completed. */
 final case class UnarmedWebhookDelivery(payloadId: UUID, sourceId: DataSourceId, ownerId: UserId)
@@ -52,55 +60,37 @@ private[sources] trait DataSourceWebhookOps { self: DataSourceRepository =>
     )
   }
 
-  /** Replaces the source's rows (and, unless the delivery is empty, its columns) in ONE transaction under the owner's RLS context. `false`, with
-   *  nothing written, when `tokenHash` is no longer the source's token (rotated or revoked since admission). */
-  def replaceWebhookDelivery(owner: UserId, id: DataSourceId, tokenHash: String, delivery: WebhookDelivery): Future[Boolean] = {
-    val at     = Timestamp.from(delivery.receivedAt)
-    val source = table.filter(_.id === id.value)
-    val write = for {
-      seq <- sql"SELECT COALESCE(MAX(seq), 0) + 1 FROM webhook_payloads WHERE data_source_id = ${id.value}".as[Long].head
-      _   <- sqlu"DELETE FROM webhook_payloads WHERE data_source_id = ${id.value}"
-      _   <- sqlu"""INSERT INTO webhook_payloads (id, data_source_id, seq, received_at, row_count, byte_count, rows)
-                    VALUES (${delivery.id.toString}::uuid, ${id.value}, $seq, $at, ${delivery.rowCount}, ${delivery.byteCount}, ${delivery.rows})"""
-      _   <- delivery.schema.fold(source.map(_.updatedAt).update(delivery.receivedAt))(fields =>
-               source.map(r => (r.inferredSchema, r.updatedAt)).update((fields, delivery.receivedAt)))
-    } yield true
-    val action = lockSource(id)
-      .andThen(sqlu"UPDATE webhook_ingest_tokens SET last_used_at = $at WHERE data_source_id = ${id.value} AND token_hash = $tokenHash")
-      .flatMap(current => if (current == 1) write else DBIO.successful(false))
-    ctx.withUserContext(owner.value)(action.transactionally)
-  }
-
-  /** Marks ONE delivery as armed, by its payload id: a later delivery that replaced it stays unarmed. Privileged callsite:
-   *  the arming runs after the delivery's transaction, outside any request. */
+  /** Marks a delivery as armed, by its payload id, with every earlier one of its source (the run it arms reads them all); a later delivery
+   *  stays unarmed. Privileged callsite: the arming runs after the delivery's transaction, outside any request. */
   def markWebhookRunArmed(payloadId: UUID): Future[Unit] =
-    ctx.withSystemContext(sqlu"UPDATE webhook_payloads SET run_armed = true WHERE id = ${payloadId.toString}::uuid").map(_ => ())
+    ctx.withSystemContext(
+      sqlu"""UPDATE webhook_payloads p SET run_armed = true FROM webhook_payloads armed
+             WHERE armed.id = ${payloadId.toString}::uuid AND p.data_source_id = armed.data_source_id AND p.seq <= armed.seq AND NOT p.run_armed"""
+    ).map(_ => ())
 
-  /** Unarmed deliveries received in `(after, atOrBefore]`, oldest first. Privileged callsite: the scheduler tick has no user. */
+  /** For each source, its newest unarmed delivery received in `(after, atOrBefore]`, oldest first. Privileged callsite: the scheduler tick
+   *  has no user. */
   def unarmedWebhookDeliveries(after: Instant, atOrBefore: Instant): Future[Vector[UnarmedWebhookDelivery]] = {
     implicit val read: GetResult[UnarmedWebhookDelivery] =
       GetResult(r => UnarmedWebhookDelivery(UUID.fromString(r.nextString()), DataSourceId(r.nextString()), UserId(r.nextString())))
     val from = Timestamp.from(after)
     val to   = Timestamp.from(atOrBefore)
     ctx.withSystemContext(
-      sql"""SELECT p.id::text, p.data_source_id, ds.owner_id::text
-            FROM webhook_payloads p JOIN data_sources ds ON ds.id = p.data_source_id
-            WHERE NOT p.run_armed AND p.received_at > $from AND p.received_at <= $to
-            ORDER BY p.received_at""".as[UnarmedWebhookDelivery]
+      sql"""SELECT id, data_source_id, owner FROM (
+              SELECT DISTINCT ON (p.data_source_id) p.id::text AS id, p.data_source_id, ds.owner_id::text AS owner, p.received_at
+              FROM webhook_payloads p JOIN data_sources ds ON ds.id = p.data_source_id
+              WHERE NOT p.run_armed AND p.received_at > $from AND p.received_at <= $to
+              ORDER BY p.data_source_id, p.seq DESC) newest
+            ORDER BY received_at""".as[UnarmedWebhookDelivery]
     )
   }
-
-  /** The stored deliveries of a source, oldest first, read by ONE statement so a concurrent replace is seen whole or not at all. Privileged
-   *  callsite: the engine reads rows for an already authorized preview or run, whose caller need not be the owner. */
-  def readWebhookRows(id: DataSourceId): Future[Vector[String]] =
-    ctx.withSystemContext(sql"SELECT rows FROM webhook_payloads WHERE data_source_id = ${id.value} ORDER BY seq".as[String])
 
   /** Stored row count per source (absent: no delivery yet). Privileged callsite: the run cost estimate, over already authorized roots. */
   def webhookRowCounts(ids: Set[String]): Future[Map[String, Long]] =
     if (ids.isEmpty) Future.successful(Map.empty)
     else {
       val counts = ids.toVector.map { id =>
-        sql"SELECT COALESCE(SUM(row_count), -1) FROM webhook_payloads WHERE data_source_id = $id".as[Long].head.map(id -> _)
+        sql"SELECT COALESCE(SUM(row_count - skipped_rows), -1) FROM webhook_payloads WHERE data_source_id = $id".as[Long].head.map(id -> _)
       }
       ctx.withSystemContext(DBIO.sequence(counts)).map(_.filter(_._2 >= 0).toMap)
     }
@@ -131,14 +121,21 @@ private[sources] trait DataSourceWebhookOps { self: DataSourceRepository =>
       lockSource(id).andThen(sqlu"DELETE FROM webhook_ingest_tokens WHERE data_source_id = ${id.value}").transactionally
     ).map(_ => ())
 
-  def webhookTokenStatus(user: AuthenticatedUser, id: DataSourceId): Future[(Option[WebhookTokenInfo], Option[WebhookLastDelivery])] = {
+  def webhookTokenStatus(user: AuthenticatedUser, id: DataSourceId)
+      : Future[(Option[WebhookTokenInfo], Option[WebhookLastDelivery], WebhookStoredSummary)] = {
     implicit val token: GetResult[WebhookTokenInfo] =
       GetResult(r => WebhookTokenInfo(r.nextTimestamp().toInstant, r.nextTimestampOption().map(_.toInstant)))
     implicit val delivery: GetResult[WebhookLastDelivery] = GetResult(r => WebhookLastDelivery(r.nextTimestamp().toInstant, r.nextInt()))
-    ctx.withUserContext(user.id.value)(
-      sql"SELECT created_at, last_used_at FROM webhook_ingest_tokens WHERE data_source_id = ${id.value}".as[WebhookTokenInfo].headOption.zip(
-        sql"SELECT received_at, row_count FROM webhook_payloads WHERE data_source_id = ${id.value} ORDER BY seq DESC LIMIT 1".as[WebhookLastDelivery].headOption
-      )
-    )
+    implicit val summary: GetResult[WebhookStoredSummary] =
+      GetResult(r => WebhookStoredSummary(r.nextLong(), r.nextLong(), r.nextLong(), r.nextTimestampOption().map(_.toInstant)))
+    ctx.withUserContext(user.id.value)(for {
+      t <- sql"SELECT created_at, last_used_at FROM webhook_ingest_tokens WHERE data_source_id = ${id.value}".as[WebhookTokenInfo].headOption
+      d <- sql"SELECT received_at, row_count FROM webhook_payloads WHERE data_source_id = ${id.value} ORDER BY seq DESC LIMIT 1"
+             .as[WebhookLastDelivery].headOption
+      s <- sql"""SELECT p.live, p.bytes, COALESCE(s.dropped_rows, 0), s.last_dropped_at
+                 FROM (SELECT COALESCE(SUM(row_count - skipped_rows), 0)::bigint AS live, COALESCE(SUM(byte_count), 0)::bigint AS bytes
+                       FROM webhook_payloads WHERE data_source_id = ${id.value}) p
+                 LEFT JOIN source_row_state s ON s.data_source_id = ${id.value}""".as[WebhookStoredSummary].head
+    } yield (t, d, s))
   }
 }

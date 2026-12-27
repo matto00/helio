@@ -1,0 +1,43 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] RestRedactionRoundTripSpec:
+[info] a value at the very end of the text
+[info] - should be redacted whole: Pass12%
+[info] - should not reach a test message: Pass12%
+[info] - should be redacted whole: Pass12\
+[info] - should not reach a test message: Pass12\
+[info] - should be redacted whole: Pas%2f1%
+[info] - should not reach a test message: Pas%2f1%
+[info] - should be redacted whole: Pass%2
+[info] - should not reach a test message: Pass%2
+[info] - should be redacted whole: a%
+[info] - should not reach a test message: a%
+[info] - should be redacted when cut inside one of its characters
+[info] - should be redacted when the body read cut one of its raw characters in half *** FAILED ***
+[info]   "t [abcdefgh�]" was not equal to "t [[redacted]]" (RestRedactionRoundTripSpec.scala:47)
+[info] a value under two layers of escaping
+[info] - should be redacted
+[info] - should never be left readable, whatever the value, the two encoders and the place
+[info] the cost of one scrub
+[info] - should stay small for the largest token over the longest error body, built to be hard
+[info] a request with no value to protect
+[info] - should read exactly as before, for a bearer and an api_key request
+[info] - should show one [redacted] for an echoed header of a request that carries the token, as before
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 815 milliseconds.
+[info] Total number of tests run: 17
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 16, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestRedactionRoundTripSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 93%, 27 disk cache hits, 2 onsite tasks
