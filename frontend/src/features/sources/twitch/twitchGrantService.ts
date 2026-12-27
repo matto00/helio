@@ -11,6 +11,8 @@ export interface TwitchGrantStatus {
   login?: string;
   scopes?: string[];
   connectedAt?: string;
+  /** The channel's Twitch id, present with `login`; absent from an older backend. */
+  broadcasterId?: string;
 }
 
 /** `unavailable`: the server answered `503 TWITCH_UNAVAILABLE`. The error carries no server text. */

@@ -124,10 +124,14 @@ and deleting them stay allowed. Turning it on for production is the owner's call
 
 ## Twitch (`twitchSource`, HEL-2257)
 
-`twitchSource` gates the Twitch tile, connecting and the grant status, create/infer/test, a config edit and every read of a `twitch` source
+`twitchSource` gates the Twitch tile, connecting and reconnecting, create/infer/test, a config edit and every read of a `twitch` source
 (preview, refresh, sample, and manual, scheduled and automatic runs). It is off for every tier. It resolves off while any of
 `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `TWITCH_REDIRECT_URI`, `CONNECTOR_MASTER_KEY` or `CONNECTOR_MASTER_KEY_ID` is unset. Off keeps
 sources and data, and disconnect, rename and delete still work. While it is off for a user, no token of theirs is validated or used.
+
+Where a user acts on a grant (HEL-2283): **reconnect** (or connect) on the Twitch source's page under Sources, or in Add source; only while
+the flag is on. **Disconnect** in Settings > Connected accounts, whether the flag is on or off (and in Add source while it is on). So the
+grant status `GET /api/twitch/oauth` answers while the flag is off; it reads the caller's own row and calls nobody.
 
 **The flag must not be on in a release without HEL-2265.** Without it, deleting a pipeline leaves its saved rows, so follower names would
 outlive the pipeline and the user.
@@ -147,8 +151,7 @@ The owner's steps before turning it on, in order:
    `HELIO_APP_URL` set (without it Connect answers `503 TWITCH_UNAVAILABLE`).
 6. Turn the flag on: `twitchSource=owner` first. **Before it goes on for users, account deletion and data export (HEL-562) must be live**
    (owner decision, 2026-12-25). The e2e backend runs with `twitchSource=owner` and placeholder `TWITCH_*` values.
-   **HEL-2283 must also be done before it goes on for users**, next to HEL-562 and HEL-2272: nothing yet tells a user where to reconnect,
-   and the Disconnect button is hidden while the flag is off.
+   HEL-2272 also stands before users. The HEL-2283 precondition (say where to reconnect; disconnect while off) is met.
 
 ## Running the e2e specs that need Google Sheets
 

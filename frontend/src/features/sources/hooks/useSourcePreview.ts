@@ -11,6 +11,7 @@ import {
 } from "../services/dataSourceService";
 import type { DataSource } from "../types/dataSource";
 import { labelForKind } from "../utils/labelForKind";
+import { reportSourceReadFailed } from "./sourceReadFailures";
 
 /** One source's preview. HEL-587: the rows and the file they came from are one value, tagged with the source they are
  *  of, so they are cleared together and an answer for a source that is no longer shown is dropped. */
@@ -82,6 +83,7 @@ export function useSourcePreview(source: DataSource) {
         });
       }
     } catch (err) {
+      reportSourceReadFailed(sourceId);
       const classified = classifyRequestError(err, "Failed to fetch preview.");
       settle({
         error: classified.message,

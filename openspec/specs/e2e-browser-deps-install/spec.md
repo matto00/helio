@@ -57,7 +57,8 @@ No job `timeout-minutes` value SHALL be changed by this requirement.
 
 ### Requirement: The apt archive cache is written from main by one job
 The e2e apt archive cache SHALL be saved only by a workflow run for a push to `refs/heads/main`, only by the one job
-that is designated to save the e2e `node_modules` cache, and only when that job had to download at least one archive
+that is designated to save the e2e `node_modules` cache in that run (`e2e` leg 1, or `main-caches` when the run reuses a
+pull-request result), and only when that job had to download at least one archive
 that the restored cache did not hold. Every other job, and every pull-request, scheduled or tag run, SHALL only
 restore it.
 

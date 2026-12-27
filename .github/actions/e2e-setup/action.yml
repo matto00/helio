@@ -5,10 +5,12 @@
 # HEL-1699: `node_modules` + `frontend/node_modules` are cached under an exact lockfile/Node-major-keyed entry (no restore-keys);
 # on a hit both `npm ci` steps are skipped, because the `~/.npm` download cache alone did not bound `npm ci` (run
 # 39711300255: cache hit, then a 7 min install). Per ci-actions-cache-budget the entry is saved only on a main push, by
-# the one job that passes `save-node-modules-cache: true` (ci.yml `e2e` leg 1); every other job only restores.
+# the one job that passes `save-node-modules-cache: true` (ci.yml `e2e` leg 1, or `main-caches` when a main run reuses a
+# PR result, HEL-2294); every other job only restores.
 # HEL-1700: chromium's apt dependencies come from scripts/e2e-apt-deps.sh (cached .debs, Ubuntu-only sources, bounded retried
 # fetch), not `playwright install --with-deps`. The .deb cache follows the same rule: saved only on a main push by the one
-# job that passes `save-apt-cache: true` (ci.yml `e2e` leg 1), and only when a package was actually downloaded.
+# job that passes `save-apt-cache: true` (ci.yml `e2e` leg 1, or `main-caches` under reuse), and only when a package was
+# actually downloaded.
 name: e2e-setup
 description: Java, sbt cache, background backend, Node, npm ci, Playwright chromium and its apt deps, backend health wait, optional Vite dev server.
 
@@ -18,11 +20,15 @@ inputs:
     required: false
     default: "true"
   save-node-modules-cache:
-    description: 'Save the node_modules cache after install ("true" for exactly one job per run; it still saves only on a main push with a restore miss).'
+    description: 'Save the node_modules cache after install ("true" for exactly one job per run: e2e leg 1, or main-caches under reuse; it still saves only on a main push with a restore miss).'
     required: false
     default: "false"
   save-apt-cache:
-    description: 'Save the apt .deb archive cache after install ("true" for exactly one job per run, the one that saves node_modules; it still saves only on a main push and only when a .deb was downloaded).'
+    description: 'Save the apt .deb archive cache after install ("true" for exactly one job per run, the one that saves node_modules (e2e leg 1, or main-caches under reuse); it still saves only on a main push and only when a .deb was downloaded).'
+    required: false
+    default: "false"
+  caches-only:
+    description: '"true" for ci.yml `main-caches` (HEL-2294): run only what the node_modules and apt cache saves need. Java, sbt, the backend, the browser download, the health wait and Vite are skipped.'
     required: false
     default: "false"
   node-major:
@@ -34,20 +40,24 @@ runs:
   using: composite
   steps:
     - uses: actions/setup-java@v6
+      if: inputs.caches-only != 'true'
       with:
         distribution: temurin
         java-version: 21
     - uses: sbt/setup-sbt@v1
+      if: inputs.caches-only != 'true'
     # HEL-1758 D1: the key comes from git's index (scripts/ci-backend-cache-key.sh), not `hashFiles('**/build.sbt')`, which
     # walks the whole workspace under the runner's 120 s limit. The caller has already checked out, so the index exists.
     - name: Compute backend cache keys
       id: backend-key
+      if: inputs.caches-only != 'true'
       shell: bash
       run: |
         git rev-parse HEAD
         scripts/ci-backend-cache-key.sh
     # HEL-1299 D1: every job only RESTORES the sbt dependency cache; the one save is backend shard 0 on a main push.
     - name: Restore sbt dependency cache
+      if: inputs.caches-only != 'true'
       uses: actions/cache/restore@v6
       with:
         path: |
@@ -61,6 +71,7 @@ runs:
     # browser steps below; the health wait is a separate, later step that still fails loudly
     # and dumps the log.
     - name: Start backend (sbt run, background)
+      if: inputs.caches-only != 'true'
       shell: bash
       run: scripts/e2e-backend.sh start
     - uses: actions/setup-node@v7
@@ -133,15 +144,17 @@ runs:
     # HEL-1288 measured an `~/.cache/ms-playwright` cache and dropped it: the dominant cost was apt, not the browser
     # download, and a hit (restore 5-10 s + install 21-27 s) was no faster than the uncached baseline (22-23 s).
     - name: Install Playwright browsers
+      if: inputs.caches-only != 'true'
       shell: bash
       run: npx playwright install chromium
     # Fail-fast health wait (HEL-1288): detects a dead sbt group or one hung before compile/run within
     # seconds and dumps /tmp/backend.log on failure (no restart). See scripts/e2e-backend.sh.
     - name: Wait for backend health
+      if: inputs.caches-only != 'true'
       shell: bash
       run: scripts/e2e-backend.sh wait
     - name: Start frontend (Vite dev server)
-      if: inputs.start-dev-frontend == 'true'
+      if: inputs.start-dev-frontend == 'true' && inputs.caches-only != 'true'
       shell: bash
       working-directory: frontend
       run: |

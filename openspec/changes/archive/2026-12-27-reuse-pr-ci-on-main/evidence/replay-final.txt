@@ -1,0 +1,15 @@
+# Replay of the newest 5 merges with the FINAL code (R4 now reads pulls/<n>). The 30-merge answers in replay.txt were not repeated.
+8c5e5b1c2 REUSE HEL-606 Webhook sources can add rows instead of replacing them, up to 
+    answer: every rule holds: PR #1595, run 52128448128
+eafddcf19 REUSE HEL-595 Sign in to REST APIs with OAuth 2.0 client credentials (#1605)
+    answer: every rule holds: PR #1605, run 52091251913
+9a5696e64 FULL  HEL-2257 Twitch connector: sign in with Twitch and read live, channel 
+    answer: R7: the merge changes scripts/check-schema-drift/case-classes.mjs
+19936da84 REUSE Bump lucide-react from 1.89.0 to 1.96.0 in /frontend (#1602)
+    answer: every rule holds: PR #1602, run 52048424829
+3e0b46921 REUSE HEL-2270 Refuse dataset values that can't be read back, and read store
+    answer: every rule holds: PR #1594, run 52020530004
+
+replayed 5 merges, 60 GETs
+totals by first failing rule: {"reuse":4,"R7":1}
+exit=0

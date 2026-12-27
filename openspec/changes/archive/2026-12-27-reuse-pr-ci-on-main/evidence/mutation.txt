@@ -1,0 +1,51 @@
+
+> helio@0.7.4 selftest:ci-main-reuse
+> node scripts/ci-main-reuse.selftest.mjs --mutate
+
+without R1: 2 of 2 own case(s) fail
+  FAIL R1: switch set to off (got reuse)
+  FAIL R1: switch set to an unknown value (got reuse)
+without R2: 5 of 5 own case(s) fail
+  FAIL R2: not a push (got reuse)
+  FAIL R2: not main (got reuse)
+  FAIL R2: forced push (got reuse)
+  FAIL R2: forced is unknown (got reuse)
+  FAIL R2: re-run of all jobs (got reuse)
+without R3: 5 of 5 own case(s) fail
+  FAIL R3: base in another repository (got reuse)
+  FAIL R3: the PR was never merged (got reuse)
+  FAIL R3: head in a fork (got reuse)
+  FAIL R3: base is not main (got reuse)
+  FAIL R3: two merged PRs claim the commit (got reuse)
+without R4: 6 of 6 own case(s) fail
+  FAIL R4: the PR is part of a stack (got reuse)
+  FAIL R4: a second PR from the same branch (got reuse)
+  FAIL R4: base_ref_changed (got reuse)
+  FAIL R4: automatic_base_change_succeeded (got reuse)
+  FAIL R4: a full page of issue events (got reuse)
+  FAIL R4: an issue event without a name (got reuse)
+without R5: 2 of 2 own case(s) fail
+  FAIL R5: main moved past the PR head (got reuse)
+  FAIL R5: compare without behind_by (got reuse)
+without R7: 5 of 5 own case(s) fail
+  FAIL R7: workflow changed (got reuse)
+  FAIL R7: a composite action changed (got reuse)
+  FAIL R7: file renamed out of scripts/ (got reuse)
+  FAIL R7: root package.json changed (got reuse)
+  FAIL R7: 300 changed files (got reuse)
+without R10: 1 of 1 own case(s) fail
+  FAIL R10: an unarchived change from an earlier merge (got reuse)
+without R8: 3 of 3 own case(s) fail
+  FAIL R8: a newer run is still in progress (got reuse)
+  FAIL R8: a newer run failed (got reuse)
+  FAIL R8: a newer run was cancelled (got reuse)
+without R6: 1 of 1 own case(s) fail
+  FAIL R6: tree differs from the tested tree (got reuse)
+without R9: 6 of 6 own case(s) fail
+  FAIL R9: one leg skipped (got reuse)
+  FAIL R9: one leg missing (got reuse)
+  FAIL R9: an extra job (got reuse)
+  FAIL R9: a main-only job that ran (got reuse)
+  FAIL R9: a job listed twice (got reuse)
+  FAIL R9: a job not completed (got reuse)
+mutation: 10 of 10 rules are proven by their cases

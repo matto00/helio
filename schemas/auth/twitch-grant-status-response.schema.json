@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://helio.local/schemas/auth/twitch-grant-status-response.schema.json",
   "title": "TwitchGrantStatusResponse",
-  "description": "HEL-2257: GET /api/twitch/oauth. Never a token. reconnectNeeded keeps the channel's login.",
+  "description": "HEL-2257: GET /api/twitch/oauth, answered whether or not twitchSource is on. Never a token. login and broadcasterId are present whenever a grant row exists, also when reconnectNeeded.",
   "type": "object",
   "required": ["connected", "reconnectNeeded"],
   "properties": {
@@ -10,7 +10,8 @@
     "reconnectNeeded": { "type": "boolean" },
     "login": { "type": "string" },
     "scopes": { "type": "array", "items": { "type": "string" } },
-    "connectedAt": { "type": "string" }
+    "connectedAt": { "type": "string" },
+    "broadcasterId": { "type": "string" }
   },
   "additionalProperties": false
 }

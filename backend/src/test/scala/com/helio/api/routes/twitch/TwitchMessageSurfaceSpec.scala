@@ -14,6 +14,9 @@ import java.util.UUID
  *  gates every read; disconnect and user deletion leave nothing. */
 class TwitchMessageSurfaceSpec extends AnyWordSpec with Matchers with TwitchFixture {
 
+  private val RevokedText =
+    "Twitch access was revoked or expired. The source's owner can reconnect Twitch on the source's page, under Sources"
+
   private def pipelineOver(sourceId: String): (String, String) = {
     val body = JsObject(
       "name" -> JsString("p"), "roots" -> JsArray(JsObject("sourceId" -> JsString(sourceId))),
@@ -52,16 +55,53 @@ class TwitchMessageSurfaceSpec extends AnyWordSpec with Matchers with TwitchFixt
   }
 
   "a Twitch message" should {
-    "show for a revoked grant" in surfaces(422, "Twitch access was revoked or expired: reconnect your Twitch account") { () =>
+    "show for a revoked grant" in surfaces(422, RevokedText) { () =>
       fake.revokeAll(); expireAccess()
     }
 
-    "show for a disconnected account" in surfaces(422, "Twitch is not connected: connect your Twitch account") { () =>
+    "show for a disconnected account" in surfaces(
+      422,
+      "Twitch is not connected. The source's owner can connect Twitch on the source's page, under Sources"
+    ) { () =>
       send(request(HttpMethods.DELETE, "/api/twitch/oauth")).status shouldBe 204
     }
 
-    "show for another connected account" in surfaces(422, "This source reads the Twitch channel streamer_one") { () =>
+    "show for another connected account" in surfaces(
+      422,
+      "This source reads the Twitch channel streamer_one, but another Twitch account is connected. The source's owner can reconnect " +
+        "Twitch as streamer_one on the source's page, under Sources"
+    ) { () =>
       fake.userId = "2002"; fake.login = "streamer_two"; connect()
+    }
+
+    "tell an editor of a shared pipeline that the source's owner can reconnect" in {
+      connect()
+      val source           = createSource()
+      val (pipeline, step) = pipelineOver(source)
+      post(s"/api/pipelines/$pipeline/permissions", Some(s"""{"granteeId":"$ownerB","role":"editor"}""")).status shouldBe 201
+      fake.revokeAll(); expireAccess()
+      Seq(
+        post(s"/api/pipelines/$pipeline/run?dry=true", session = "s-b"),
+        get(s"/api/pipelines/$pipeline/steps/$step/preview", "s-b")
+      ).foreach { answer =>
+        withClue(answer.body) {
+          answer.status shouldBe 422
+          answer.body should include(RevokedText)
+        }
+      }
+    }
+
+    "name Add source when a create is refused for want of a grant" in {
+      def refused(message: String): Unit = {
+        val answer = post("/api/sources", Some(createBody("current_stream")))
+        answer.status shouldBe 400
+        answer.json.fields("message") shouldBe JsString(message)
+      }
+      refused("Twitch is not connected. Connect Twitch in Add source, under Twitch")
+      connect()
+      sql(sqlu"UPDATE twitch_grants SET refresh_credential_id = NULL")
+      refused("Twitch access was revoked or expired. Reconnect Twitch in Add source, under Twitch")
+      count("data_sources") shouldBe 0
     }
 
     "show for a rate limit" in surfaces(422, "Twitch is limiting how often Helio can read") { () =>
@@ -86,10 +126,9 @@ class TwitchMessageSurfaceSpec extends AnyWordSpec with Matchers with TwitchFixt
   }
 
   "the flag off" should {
-    "refuse create, connect and status with 403 and send Twitch nothing" in {
+    "refuse create and connect with 403 and send Twitch nothing" in {
       Seq(
         post("/api/twitch/oauth/start", session = "s-c"),
-        get("/api/twitch/oauth", "s-c"),
         post("/api/sources", Some(createBody("current_stream")), "s-c"),
         post("/api/sources/infer", Some(createBody("current_stream")), "s-c"),
         post("/api/sources/test", Some(createBody("current_stream")), "s-c")
@@ -133,6 +172,8 @@ class TwitchMessageSurfaceSpec extends AnyWordSpec with Matchers with TwitchFixt
       count("data_sources") shouldBe 1
       viaOff(HttpMethods.DELETE, "/api/twitch/oauth").status shouldBe 204
       count("twitch_grants") shouldBe 0
+      count("connector_credentials") shouldBe 0
+      fake.seenAt("/oauth2/revoke") should have size 1
     }
   }
 

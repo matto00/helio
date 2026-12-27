@@ -22,6 +22,7 @@ import * as apiTokenService from "../services/apiTokenService";
 // HEL-488: `AuditHistorySection` (mounted unconditionally by `SettingsPage`)
 // dispatches `fetchAuditEvents` on mount, same reason as the mocks above.
 import * as auditEventService from "../../audit/services/auditEventService";
+import * as twitchGrantService from "../../sources/twitch/twitchGrantService";
 import { renderWithStore } from "../../../test/renderWithStore";
 import type { AgentPreferences } from "../types/preferences";
 import { SettingsPage } from "./SettingsPage";
@@ -48,6 +49,13 @@ jest.mock("../../audit/services/auditEventService", () => ({
   fetchAuditEvents: jest.fn(),
 }));
 
+// HEL-2283: Connected accounts reads the Twitch grant on mount; without a grant it shows nothing.
+jest.mock("../../sources/twitch/twitchGrantService", () => ({
+  ...jest.requireActual("../../sources/twitch/twitchGrantService"),
+  getTwitchGrantStatus: jest.fn(),
+}));
+
+const getTwitchGrantStatusMock = jest.mocked(twitchGrantService.getTwitchGrantStatus);
 const getPreferencesMock = jest.mocked(settingsService.getPreferences);
 const listAgentMemoryMock = jest.mocked(settingsService.listAgentMemory);
 const mfaStatusRequestMock = jest.mocked(authService.mfaStatusRequest);
@@ -74,6 +82,8 @@ beforeEach(() => {
   listApiTokensMock.mockResolvedValue([]);
   fetchAuditEventsMock.mockReset();
   fetchAuditEventsMock.mockResolvedValue({ items: [], total: 0, offset: 0, limit: 200 });
+  getTwitchGrantStatusMock.mockReset();
+  getTwitchGrantStatusMock.mockResolvedValue({ connected: false, reconnectNeeded: false });
 });
 
 describe("SettingsPage", () => {
@@ -232,5 +242,26 @@ describe("SettingsPage", () => {
     );
     // Preferences' own fetch succeeded -- it must still render.
     expect(screen.getByRole("button", { name: "Save preferences" })).toBeInTheDocument();
+  });
+
+  it("scrolls to Connected accounts, placed after the tokens, when the hash names it", async () => {
+    getPreferencesMock.mockResolvedValue(testPreferences);
+    listAgentMemoryMock.mockResolvedValue([]);
+    getTwitchGrantStatusMock.mockResolvedValue({
+      connected: true,
+      reconnectNeeded: false,
+      login: "streamer_one",
+    });
+    const scrolled: string[] = [];
+    Element.prototype.scrollIntoView = function scrollIntoView(this: Element) {
+      scrolled.push(this.id);
+    };
+    renderWithStore(<SettingsPage />, {}, "/settings#connected-accounts");
+
+    const section = await screen.findByRole("region", { name: "Connected accounts" });
+    await waitFor(() => expect(scrolled).toContain("connected-accounts"));
+    const order = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    expect(order[order.indexOf("Personal access tokens") + 1]).toBe("Connected accounts");
+    expect(section).toHaveAttribute("id", "connected-accounts");
   });
 });
