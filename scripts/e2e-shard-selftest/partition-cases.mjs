@@ -28,19 +28,30 @@ test("LPT is deterministic and balanced", () => {
   const one = partition(files, weights, 2);
   const two = partition([...files].reverse(), weights, 2);
   assert.deepEqual(one, two);
-  // order a(100) b(40) e(35, defaulted) c(30) d(30): a->0, b->1, e->1(75<100), c->1(75<100), d->0(100<105)
+  // order a(100) b(40) e(40, defaulted) c(30) d(30): a->0, b->1, e->1(40<100), c->1(80<100), d->0(100<110)
   assert.deepEqual(one[0].files, ["a.spec.ts", "d.spec.ts"]);
   assert.equal(one[0].load, 130);
   assert.deepEqual(one[1].files, ["b.spec.ts", "c.spec.ts", "e.spec.ts"]);
-  assert.equal(one[1].load, 105);
+  assert.equal(one[1].load, 110);
   verifyExactlyOnce(files, one);
 });
 
-test("unknown file defaults to the median of rows for discovered files; stale rows ignored", () => {
+test("unknown file defaults to the 75th percentile of rows for discovered files; stale rows ignored", () => {
   const { weights, defaulted, stale } = resolveWeights(files, table);
-  assert.equal(weights.get("e.spec.ts"), 35); // median of 100,40,30,30 -- stale 999 excluded
+  assert.equal(weights.get("e.spec.ts"), 40); // of 30,30,40,100 -- stale 999 excluded
   assert.deepEqual(defaulted, ["e.spec.ts"]);
   assert.deepEqual(stale, ["stale.spec.ts"]);
+});
+
+test("the default is the nearest-rank 75th percentile: index ceil(0.75 x n) - 1; no rows gives 0", () => {
+  const fallbackFor = (...secs) => {
+    const rows = new Map(secs.map((s, i) => [`k${i}`, s]));
+    return resolveWeights([...rows.keys(), "new"], rows).weights.get("new");
+  };
+  assert.equal(fallbackFor(7), 7);
+  assert.equal(fallbackFor(5, 1, 4, 2, 3), 4);
+  assert.equal(fallbackFor(8, 7, 6, 5, 4, 3, 2, 1), 6);
+  assert.equal(fallbackFor(), 0);
 });
 
 test("equal weights tie-break by path then lowest leg index", () => {

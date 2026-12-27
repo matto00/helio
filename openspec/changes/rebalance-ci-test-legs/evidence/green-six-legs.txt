@@ -1,0 +1,10 @@
+# TestShards.select over the test classes declared under src/test/scala of the merged tree, six legs
+$ sbt -J-Xmx6g "$(cat probe-six.scala)" shutdown
+--- probe-six.scala
+eval { val root = new java.io.File("src/test/scala"); def walk(f: java.io.File): Seq[java.io.File] = if (f.isDirectory) f.listFiles.toSeq.flatMap(walk) else Seq(f); val pkgRe = """(?m)^package\s+([\w.]+)""".r; val clsRe = """(?m)^(?:final\s+)?class\s+(\w+(?:Spec|Test|Suite))\b""".r; val names = walk(root).filter(_.getName.endsWith(".scala")).flatMap { f => val s = scala.io.Source.fromFile(f, "UTF-8"); val text = try s.mkString finally s.close(); val pkg = pkgRe.findAllMatchIn(text).map(_.group(1)).mkString("."); clsRe.findAllMatchIn(text).map(m => if (pkg.isEmpty) m.group(1) else s"$pkg.${m.group(1)}").toList }; val t = TestShards.loadWeights(new java.io.File("project/test-suite-weights.tsv")); val legs = (0 until 6).map(i => TestShards.select(names, t, i, 6).fold(e => sys.error(e), identity)); val all = legs.flatten; s"suites ${names.size}, without a row ${names.count(n => !t.contains(n))}; select(i, 6): suites ${legs.map(_.size).mkString("/")}, weight-s ${legs.map(g => math.round(g.map(n => t.getOrElse(n, TestShards.defaultWeight(t))).sum)).mkString("/")}; assigned ${all.size}, distinct ${all.distinct.size}, missing ${names.toSet.diff(all.toSet).size}" }
+---
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/task/rebalance-ci-test-legs/HEL-2263/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/task/rebalance-ci-test-legs/HEL-2263/backend/)
+[info] ans: String = suites 1531, without a row 0; select(i, 6): suites 251/256/255/256/256/257, weight-s 891/891/890/891/890/891; assigned 1531, distinct 1531, missing 0
+exit=0

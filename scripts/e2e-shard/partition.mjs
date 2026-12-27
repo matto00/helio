@@ -7,6 +7,13 @@ export function median(nums) {
   return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
 }
 
+/** Nearest-rank 75th percentile (index ceil(0.75 x n) - 1); 0 for no values. Mirrors TestShards.defaultWeight. */
+export function percentile75(nums) {
+  if (nums.length === 0) return 0;
+  const s = [...nums].sort((a, b) => a - b);
+  return s[Math.ceil(0.75 * s.length) - 1];
+}
+
 /** Parse `<file>\t<seconds>` rows; `#` comments and blanks ignored. */
 export function parseWeights(text) {
   const out = new Map();
@@ -22,10 +29,13 @@ export function parseWeights(text) {
   return out;
 }
 
-/** Weight per discovered file; unknown = median of table rows for DISCOVERED files. */
+/**
+ * Weight per discovered file; unknown = 75th percentile of the table rows for DISCOVERED files. Set above the median so
+ * that a new spec is more likely to leave its leg slack than to overload it.
+ */
 export function resolveWeights(files, table) {
   const known = files.filter((f) => table.has(f)).map((f) => table.get(f));
-  const fallback = median(known);
+  const fallback = percentile75(known);
   const weights = new Map();
   const defaulted = [];
   for (const f of files) {
