@@ -35,5 +35,5 @@
 
 ## 5. 17 legs (commit 2)
 
-- [ ] 5.1 `ci.yml` strategy block: 17 legs, `max-parallel: 17`, comment with the ruling and the 17 + 5 = 22 total; the number, ruling and delivery note in the spec delta
-- [ ] 5.2 evidence/plan-17.txt from `plan`; spread at most 15 s; selftest passes; commit 2
+- [x] 5.1 `ci.yml` strategy block: 17 legs, `max-parallel: 17`, comment with the ruling and the 17 + 5 = 22 total; the number, ruling and delivery note in the spec delta
+- [x] 5.2 evidence/plan-17.txt from `plan`; spread at most 15 s; selftest passes; commit 2

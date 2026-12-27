@@ -38,8 +38,8 @@ file is no longer discovered SHALL be left out of the table and named on the reg
 ### Requirement: e2e CI legs keep headroom under the job timeout
 The e2e CI matrix SHALL have enough legs that, across 5 consecutive main-branch CI runs in which every e2e leg
 succeeded, the slowest e2e leg's wall time (job `completedAt - startedAt` from the GitHub API) is at most 20 minutes.
-The leg count is an owner decision recorded with the change that sets it (14 legs since the HEL-2093 owner ruling of
-2026-12-12, up from 12 under HEL-2087). It SHALL be set by the e2e job's matrix list in the CI workflow; the planning
+The leg count is an owner decision recorded with the change that sets it (17 legs since the HEL-2263 owner ruling of
+2026-12-25, up from 14 under HEL-2093). It SHALL be set by the e2e job's matrix list in the CI workflow; the planning
 command SHALL take its default from that list, and a check SHALL fail when `max-parallel` differs from the list's length; the job `timeout-minutes` SHALL NOT be raised to meet this requirement. A change to the leg count SHALL
 also be measured on at least 5 counting CI runs of that change (every e2e leg succeeded and every leg's test report
 and runner record is present), reporting per run the slowest and mean leg wall time and, per leg, the CPU model from
@@ -65,6 +65,9 @@ it as measured.
 > counting attempt) ran leg 5 on a 7763 at 1319 s (1.40x that run's mean leg of 940 s, 181 s under the 25-minute timeout)
 > and the owner accepted that too (accept-and-deliver). The post-merge main watch is the confirming measurement and is not claimed by
 > this change.
+
+> Delivery note (HEL-2263, 17 legs, 2026-12-26): not measured yet. The owner asked for no CI runs that night, so both
+> the five counting runs of this change and the five consecutive main runs after it are still to come.
 
 #### Scenario: Headroom measured on main
 - **WHEN** 5 consecutive all-green main runs complete after a change to the leg count
