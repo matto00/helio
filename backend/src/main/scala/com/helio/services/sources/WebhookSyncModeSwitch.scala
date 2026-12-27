@@ -60,7 +60,8 @@ final class WebhookSyncModeSwitch(
               case Left(e) =>
                 Left(SourceReadRefusal.fromThrowable(e, e.getMessage).getOrElse(cannotAdd(e.getMessage)))
               case Right(facts) =>
-                unstorableName(stored.columns, facts.shape).orElse(ColumnMerge.violation(stored.columns, facts.shape)) match {
+                if (hasUnstorableName(stored.columns, facts.shape)) Left(unstorableName())
+                else ColumnMerge.violation(stored.columns, facts.shape) match {
                   case Some(reason) => Left(cannotAdd(reason))
                   case None         => Right(Some(PricedDelivery(stored.payloadId, facts.shape, facts.heapBytes)))
                 }
@@ -71,9 +72,14 @@ final class WebhookSyncModeSwitch(
 
   /** The switch writes a shape built from the stored names, so they pass the rule a delivery's names pass ([[StorableJson]]). Only here: a
    *  later delivery's own names are checked at ingest, and what the source already holds is read, not judged again. */
-  private def unstorableName(columns: Vector[SchemaField], shape: StoredShape): Option[String] = {
+  private def hasUnstorableName(columns: Vector[SchemaField], shape: StoredShape): Boolean = {
     val names = columns.iterator.map(_.name) ++ shape.structPaths.iterator ++ shape.mapPaths.iterator ++ shape.untyped.iterator
-    Option.when(!names.forall(StorableJson.storableText))(UnstorableNameMessage)
+    !names.forall(StorableJson.storableText)
+  }
+
+  private def unstorableName(): ServiceError = {
+    log.info("Switch to incremental refused: a stored field name cannot be stored and read back")
+    ServiceError.UnprocessableEntity(UnstorableNameMessage)
   }
 
   private def cannotAdd(reason: String): ServiceError = {
@@ -86,7 +92,8 @@ object WebhookSyncModeSwitch {
   private val MaxAttempts = 3
 
   private val UnstorableNameMessage: String =
-    "A field name holds U+0000, U+FFFF or an unpaired surrogate and could not be stored and read back."
+    "A field name in the rows this source holds has U+0000, U+FFFF or an unpaired surrogate, which cannot be stored and read back. " +
+      "Switch again after a delivery has replaced these rows, or create a new source."
 
   private val Gone: ServiceError = ServiceError.NotFound("Data source not found")
   private val Moving: ServiceError =

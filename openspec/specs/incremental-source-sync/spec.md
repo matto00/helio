@@ -90,6 +90,13 @@ columns or counts. After a switch to `incremental`, deliveries SHALL add to the 
 delivery, which replaces them all. When rows are stored, the page SHALL ask for confirmation first and say what the next delivery will do to them. Any other config key
 SHALL be refused.
 
+A switch to `incremental` SHALL be refused with `422`, changing nothing, when a column or nested object path it would write back holds U+0000, U+FFFF or an unpaired
+surrogate, which could not be stored and read back. The message SHALL say that this is the reason. No accepted delivery stores such a name.
+
+#### Scenario: A stored field name that cannot be stored
+- **WHEN** a source in `replace` mode whose stored rows hold a nested object under a field name with U+0000 or an unpaired surrogate is switched to `incremental`
+- **THEN** the switch answers `422` with a message saying the name cannot be stored and read back, and the source stays in `replace` mode with no row state written
+
 #### Scenario: Replace to incremental
 - **WHEN** a source holding 3 rows, stored before or after this capability existed, is switched to `incremental` and receives 2 rows
 - **THEN** a run reads all 5

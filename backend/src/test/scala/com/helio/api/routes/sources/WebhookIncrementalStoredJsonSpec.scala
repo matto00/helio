@@ -69,7 +69,10 @@ class WebhookIncrementalStoredJsonSpec extends WebhookIncrementalFixture {
         overwriteRows(id, s"""[{"$name":{"a":1}}]""")
         val reply = switchMode(id, "incremental")
         withClue(reply.body)(reply.status shouldBe 422)
-        reply.body should include("could not be stored and read back")
+        reply.json.fields("message") shouldBe JsString(
+          "A field name in the rows this source holds has U+0000, U+FFFF or an unpaired surrogate, which cannot be stored and read back. " +
+            "Switch again after a delivery has replaced these rows, or create a new source."
+        )
         storedConfig(id) shouldBe JsObject.empty
         stateRows(id) shouldBe 0
       }
