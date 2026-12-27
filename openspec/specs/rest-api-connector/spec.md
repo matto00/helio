@@ -123,9 +123,11 @@ as a JSON array. No DataSource or inferred schema records are created or modifie
 ### Requirement: Auth injection
 The `RestApiConnectorDriver` SHALL inject authentication into outgoing requests based on the
 auth material stored on the source's *referenced Connector*, never on the source itself.
-Supported types (unchanged from the Connector's own stored shape): `none`, `bearer` (adds
+Supported types (the Connector's own stored shape): `none`, `bearer` (adds
 `Authorization: Bearer <token>` header), `api_key` (adds a custom header or query parameter by
-`name` and `value`, placement controlled by `in: "header"|"query"`).
+`name` and `value`, placement controlled by `in: "header"|"query"`), `oauth2` (the owner's Google
+Sheets grant token as a Bearer header) and `oauth2_client_credentials` (an access token fetched at the
+Connector's token URL as a Bearer header; see `rest-oauth2-client-credentials`).
 
 When the API key is placed in the query, the injected pair SHALL take precedence over any
 source-configured query pair of the same name: every such source pair SHALL be removed before

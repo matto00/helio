@@ -7,6 +7,7 @@ import type { ComponentType } from "react";
 
 import { GcsSourceForm } from "./forms/GcsSourceForm";
 import { S3SourceForm } from "./forms/S3SourceForm";
+import { TwitchSourceForm } from "../twitch/TwitchSourceForm";
 import { SnowflakeForm } from "./forms/SnowflakeForm";
 import { WebhookSourceForm } from "./forms/WebhookSourceForm";
 import {
@@ -14,7 +15,7 @@ import {
   type GoogleSheetsSourceFormProps,
 } from "../googleSheets/GoogleSheetsSourceForm";
 
-/** What the modal hands a brand form (today the Sheets form's props; a second brand form would share or widen this). */
+/** What the modal hands a brand form (the Sheets form's props; its `initial` carries any sign-in form's restored values). */
 export type BrandFormProps = GoogleSheetsSourceFormProps;
 
 export interface BrandFormEntry {
@@ -52,5 +53,11 @@ export const BRAND_FORMS: Readonly<Record<string, BrandFormEntry>> = {
     ownsFooter: true,
     feature: "webhookSource",
     namePlaceholder: "e.g. Order events",
+  },
+  twitch: {
+    Form: TwitchSourceForm,
+    ownsFooter: true,
+    feature: "twitchSource",
+    namePlaceholder: "e.g. My channel",
   },
 };

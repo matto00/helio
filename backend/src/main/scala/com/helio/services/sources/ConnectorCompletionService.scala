@@ -1,12 +1,15 @@
 package com.helio.services.sources
 
-import com.helio.domain.connectors.{ConnectorAuthShape, SecretDestination}
+import com.helio.domain.connectors.{ClientCredentialsRules, ConnectorAuthShape, SecretDestination}
 import com.helio.domain.model._
 import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.infrastructure.crypto.TokenHashing
 import com.helio.infrastructure.persistence.sources.{ConnectorCompletionTokenRepository, ConnectorRepository}
 import com.helio.services.ServiceError
 
+import spray.json._
+
+import java.net.InetAddress
 import java.security.SecureRandom
 import java.time.{Duration, Instant}
 import java.util.Base64
@@ -26,7 +29,10 @@ final class ConnectorCompletionService(
     // and is the worst case the Risks statement is argued against.
     defaultExpiry: Duration = Duration.ofMinutes(60),
     maxExpiry:     Duration = Duration.ofHours(24),
-    clock:         Clock = SystemClock
+    clock:         Clock = SystemClock,
+    // HEL-595: the egress guard of a pending client-credentials Connector's URLs, the same seam `ConnectorEntityService` uses.
+    resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
+    isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
 )(implicit ec: ExecutionContext) {
 
   import ConnectorCompletionService._
@@ -39,6 +45,46 @@ final class ConnectorCompletionService(
    *  rather than duplicating; a differing auth shape forks a separate pending Connector. On
    *  multiple matches the most recently created wins (repo already sorts by `createdAt.desc`). */
   def createOrRemintPending(
+      name: String,
+      kind: String,
+      baseUrl: String,
+      authShape: ConnectorAuthShape,
+      user: AuthenticatedUser,
+      // HEL-595: the request's own config fields, for a client-credentials request.
+      rawConfig: Option[JsObject] = None
+  ): Future[Either[ServiceError, MintedToken]] =
+    withSignInSettings(kind.trim, baseUrl.trim, authShape, rawConfig) match {
+      case Left(message) => Future.successful(Left(ServiceError.BadRequest(message)))
+      case Right(shape)  => createOrRemint(name, kind, baseUrl, shape, user)
+    }
+
+  /** HEL-595 D7: a client-credentials shape is validated by the same rules and egress check as a create; its block is normalised so a re-mint
+   *  matches it. No secret is taken here. */
+  private def withSignInSettings(
+      kind: String,
+      baseUrl: String,
+      authShape: ConnectorAuthShape,
+      rawConfig: Option[JsObject]
+  ): Either[String, ConnectorAuthShape] = {
+    val config = rawConfig.getOrElse(authShape.toJson.asJsObject)
+    if (!ClientCredentialsRules.concerns(config)) Right(authShape)
+    else
+      for {
+        valid <- ClientCredentialsRules.validate(kind, baseUrl, config)
+        _     <- egress(baseUrl)
+        _     <- egress(valid.settings.tokenUrl)
+      } yield authShape.copy(clientCredentials = Some(valid.settings))
+  }
+
+  /** As at create (HEL-879): an unresolvable host is accepted at write time; the read's own guard is authoritative. */
+  private def egress(url: String): Either[String, Unit] =
+    ContentSourceSupport.checkEgress(url, resolveHost, isBlocked) match {
+      case EgressCheck.Allowed(_) | EgressCheck.Unresolvable(_) => Right(())
+      case EgressCheck.Invalid(msg)                             => Left(msg)
+      case EgressCheck.Disallowed(msg)                          => Left(msg)
+    }
+
+  private def createOrRemint(
       name: String,
       kind: String,
       baseUrl: String,
@@ -127,8 +173,18 @@ final class ConnectorCompletionService(
    *
    *  HEL-2274: with the origin of the base URL, so the person asked for the credential sees where it goes; `None` when the
    *  stored address does not parse. A pending Connector cannot move to another origin, so it still holds at the submit. */
-  def describePending(rawToken: String, requestingUser: Option[AuthenticatedUser]): Future[Either[ServiceError, (ConnectorAuthShape, Option[String])]] =
-    resolveValidToken(rawToken, requestingUser).map(_.map(c => (ConnectorAuthShape.parse(c.config), SecretDestination.printableOrigin(c.baseUrl))))
+  def describePending(
+      rawToken: String,
+      requestingUser: Option[AuthenticatedUser]
+  ): Future[Either[ServiceError, (ConnectorAuthShape, Option[String], Option[String])]] =
+    resolveValidToken(rawToken, requestingUser).map(_.map { c =>
+      val shape = ConnectorAuthShape.parse(c.config)
+      val base  = SecretDestination.printableOrigin(c.baseUrl)
+      // HEL-595: here a client secret typed on the page goes to the token URL, and the access token it gets there to the base URL.
+      if (shape.authType == ClientCredentialsRules.AuthType)
+        (shape, shape.clientCredentials.flatMap(s => SecretDestination.printableOrigin(s.tokenUrl)), base)
+      else (shape, base, None)
+    })
 
   /** Anonymous completion submission (design.md D5): every failure mode -- unknown/expired/
    *  consumed/superseded token, empty credential, encryption failure, an authenticated

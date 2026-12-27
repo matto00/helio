@@ -52,6 +52,7 @@ test.describe("HEL-2216 Google Sheets feature flag", () => {
       bigquerySource: false,
       s3Source: false,
       webhookSource: false,
+      twitchSource: false,
       snowflakeSource: false,
     });
 
@@ -68,6 +69,7 @@ test.describe("HEL-2216 Google Sheets feature flag", () => {
       bigquerySource: true,
       s3Source: true,
       webhookSource: true,
+      twitchSource: true,
       snowflakeSource: true,
     });
     await page.reload();

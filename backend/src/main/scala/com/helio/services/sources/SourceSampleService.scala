@@ -2,7 +2,7 @@ package com.helio.services.sources
 
 import com.helio.api.protocols.pipelines.PipelineStepConfigCodec
 import com.helio.api.protocols.sources.SourceSampleResponse
-import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, RestApiConnectorDriver, S3ConnectorDriver, SnowflakeConnectorDriver, WeightedReadPool}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, RestApiConnectorDriver, S3ConnectorDriver, SnowflakeConnectorDriver, TwitchConnectorDriver, WeightedReadPool}
 import com.helio.domain.engine.{InProcessPipelineEngine, PipelineAnalyzeService, SourceReadLimitException}
 import com.helio.domain.model._
 import com.helio.domain.util.{Clock, SystemClock}
@@ -60,6 +60,7 @@ final class SourceSampleService(
     gcs: GcsConnectorDriver = null,
     // HEL-568: the driver a sample of an `s3` source reads through (the engine's `s3`).
     s3: S3ConnectorDriver = null,
+    twitch: TwitchConnectorDriver = null,
     // HEL-542: the driver a sample of a `snowflake` source reads through; an instance with the interactive deadline.
     snowflake: SnowflakeConnectorDriver = null
 )(implicit ec: ExecutionContext) {
@@ -76,6 +77,7 @@ final class SourceSampleService(
     bigQuery = bigQuery,
     gcs = gcs,
     s3 = s3,
+    twitch = twitch,
     snowflake = snowflake
   )
 
@@ -194,6 +196,7 @@ object SourceSampleService {
     case _: BigQuerySource => true
     case _: GcsSource  => true
     case _: S3Source   => true
+    case _: TwitchSource => true
     case _: SnowflakeSource => true
     case c: CsvSource  => c.config.sourceUrl.isDefined
     case t: TextSource => t.config.sourceUrl.isDefined

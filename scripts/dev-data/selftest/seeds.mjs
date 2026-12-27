@@ -253,6 +253,32 @@ export function seeder(cluster, db) {
         refresh_credential_id: credential,
         scopes: "s",
       });
+      add("twitch_grant_states", {
+        state: id(),
+        user_id: user,
+        code_verifier: "v",
+        expires_at: now,
+      });
+      // Its own two token rows, as a real grant has, so the delete is shown to remove them too.
+      const token_row = (name) =>
+        add("connector_credentials", {
+          id: id(),
+          user_id: user,
+          name,
+          key_id: "k",
+          wrapped_data_key: "\\x00",
+          nonce_dek: "\\x00",
+          ciphertext: "\\x00",
+          nonce_value: "\\x00",
+        });
+      add("twitch_grants", {
+        user_id: user,
+        twitch_user_id: "1",
+        login: "l",
+        scopes: "s",
+        refresh_credential_id: token_row("twitch:refresh"),
+        access_credential_id: token_row("twitch:access"),
+      });
     },
   };
 }

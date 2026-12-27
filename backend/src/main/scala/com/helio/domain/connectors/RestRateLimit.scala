@@ -19,6 +19,7 @@ final case class RestRateLimit(
 object RestRateLimit {
   val DefaultMaxRetries    = 3
   val DefaultMaxWaitSeconds = 60
+  val MaxMaxWaitSeconds     = 120
 
   /** What an absent `rateLimit` means. */
   val Defaults: RestRateLimit = RestRateLimit()
@@ -33,7 +34,7 @@ object RestRateLimit {
         case None =>
           for {
             retries  <- optInt(fields, "maxRetries", 0, 10)
-            wait     <- optInt(fields, "maxWaitSeconds", 1, 120)
+            wait     <- optInt(fields, "maxWaitSeconds", 1, MaxMaxWaitSeconds)
             on503    <- optBool(fields, "retryOn503")
             interval <- optInt(fields, "minIntervalMs", 0, 60000)
           } yield RestRateLimit(retries, wait, on503, interval)

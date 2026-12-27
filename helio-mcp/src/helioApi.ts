@@ -20,6 +20,7 @@
  */
 
 import type {
+  ClientCredentialsInput,
   ConnectorMetadataResponse,
   ConnectorSummary,
   CreateConnectorResult,
@@ -116,6 +117,7 @@ export class HelioApi extends HelioApiGoogleSheets {
     authType: string;
     apiKeyName?: string;
     apiKeyPlacement?: string;
+    clientCredentials?: ClientCredentialsInput;
   }): Promise<CreatePendingConnectorResult> {
     return this.http
       .post<{ connectorId: string; token: string; expiresAt: string }>("/api/connectors/pending", {
@@ -125,6 +127,7 @@ export class HelioApi extends HelioApiGoogleSheets {
         authType: input.authType,
         apiKeyName: input.apiKeyName,
         apiKeyPlacement: input.apiKeyPlacement,
+        clientCredentials: input.clientCredentials,
       })
       .then((r) => ({
         connectorId: r.connectorId,

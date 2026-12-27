@@ -1,0 +1,126 @@
+FAIL src/features/sources/twitch/TwitchSourceForm.test.tsx
+  ● TwitchSourceForm › asks to reconnect when the grant needs it
+
+    Unable to find role="button" and name "Reconnect Twitch"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"twitch-source-form"[39m
+          [33mid[39m=[32m"twitch-test-form"[39m
+          [33mnovalidate[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[39m
+            [33mclass[39m=[32m"twitch-grant"[39m
+            [33mtabindex[39m=[32m"-1"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"twitch-grant__text"[39m
+            [36m>[39m
+              [0mYour Twitch access for streamer_one was revoked or expired. Reconnect to keep reading it.[0m
+            [36m</p>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mConnect [0m
+              [0mTwitch[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"twitch-dataset"[39m
+            [36m>[39m
+              [0mData[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_3_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"twitch-dataset"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mCurrent stream[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mOne row: whether you are live, your viewer count, the title, the category and when the stream started. Offline is a row with no viewers.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"twitch-source-form__note"[39m
+            [33mdata-testid[39m=[32m"twitch-privacy-note"[39m
+          [36m>[39m
+            [0mRecent followers are other people's names. Anyone a dashboard is shared with can see them, and rows a pipeline has already saved stay until you delete the pipeline or dataset that holds them, or their history expires. Disconnecting does not delete saved rows.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"add-source-modal__actions add-source-modal__wrap"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mCreate source[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      108 |     });
+      109 |     renderForm();
+    > 110 |     expect(await screen.findByRole("button", { name: "Reconnect Twitch" })).toBeInTheDocument();
+          |                         ^
+      111 |     expect(screen.queryByRole("button", { name: "Connect Twitch" })).not.toBeInTheDocument();
+      112 |     expect(createButton()).toBeDisabled();
+      113 |   });
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/twitch/TwitchSourceForm.test.tsx:110:25)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 8 passed, 9 total
+Snapshots:   0 total
+Time:        5.329 s
+Ran all test suites matching src/features/sources/twitch/TwitchSourceForm.test.tsx.

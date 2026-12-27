@@ -9,6 +9,7 @@
     "bigquerySource": false,
     "s3Source": false,
     "webhookSource": false,
+    "twitchSource": false,
     "snowflakeSource": false
   },
   "preferences": { "zoomLevels": {} },

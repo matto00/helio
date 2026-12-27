@@ -6,6 +6,8 @@ import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.domain.model.{AuthenticatedUser, UserId}
 import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.infrastructure.persistence.DbContext
+import com.helio.infrastructure.persistence.audit.AuditEventRepository
+import com.helio.infrastructure.persistence.pipelines.PipelineRunRepository
 import com.helio.infrastructure.persistence.auth.{ResourcePermissionRepository, UserPreferenceRepository, UserRepository, UserSessionRepository}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.panels.PanelRepository
@@ -88,6 +90,13 @@ abstract class CorsExposeApiBase
     def list(prefix: String, cursor: Option[String] = None, pageSize: Int = 1000): Future[ListPage] = Future.successful(ListPage(Seq.empty, None))
   }
 
+  /** The REST driver of the assembled routes; a spec that serves real reads from a fake overrides it (HEL-595). */
+  protected def restDriver: RestApiConnectorDriver = new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP"))))
+
+  /** Null (not wired) unless a spec needs run history or the audit trail. */
+  protected def runRepo: PipelineRunRepository   = null
+  protected def auditRepo: AuditEventRepository = null
+
   /** A new assembled route tree; every parameter is an existing `ApiRoutes` constructor argument. */
   protected def newRoutes(
       // Pinned (not `fromEnv()`): an exported RATE_LIMIT_REQUESTS_PER_WINDOW of 3 or less would make request-count checks ambiguous.
@@ -101,9 +110,11 @@ abstract class CorsExposeApiBase
     val pipelineRepo   = new PipelineRepository(ctx, dataSourceRepo)
     new ApiRoutes(
       new DashboardRepository(ctx), new PanelRepository(ctx), dataSourceRepo, new ResourcePermissionRepository(ctx), stubFileSystem,
-      new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP")))),
+      restDriver,
       new UserRepository(db), sessionRepo, new UserPreferenceRepository(db), pipelineRepo, new PipelineStepRepository(ctx),
       new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo),
+      pipelineRunRepo = runRepo,
+      auditEventRepo = auditRepo,
       rateLimitConfig = rateLimitConfig,
       pipelineRunGuardConfig = guardConfig,
       productTelemetryConfig = telemetryConfig,

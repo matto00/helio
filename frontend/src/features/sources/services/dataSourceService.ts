@@ -32,6 +32,7 @@ export type { RestApiConfigBody, TestConnectionResult } from "./dataSourceServic
 export { createBigQuerySource, inferBigQuerySource } from "./dataSourceServiceBigQuery";
 export { createGcsSource, inferGcsSource } from "./dataSourceServiceGcs";
 export { createS3Source } from "./dataSourceServiceS3";
+export { createTwitchSource } from "./dataSourceServiceTwitch";
 export { createSnowflakeSource, inferSnowflakeSource } from "./dataSourceServiceSnowflake";
 export {
   appendSourceRows,
@@ -84,6 +85,7 @@ const SOURCES_ROUTE_KINDS: ReadonlySet<DataSourceKind> = new Set<DataSourceKind>
   "bigquery",
   "gcs",
   "s3",
+  "twitch",
   "snowflake",
 ]);
 

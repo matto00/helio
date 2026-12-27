@@ -60,6 +60,8 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
   implicit val webhookLastDeliveryResponseFormat: RootJsonFormat[WebhookLastDeliveryResponse] = jsonFormat2(WebhookLastDeliveryResponse.apply)
   implicit val webhookTokenStatusResponseFormat: RootJsonFormat[WebhookTokenStatusResponse] = jsonFormat4(WebhookTokenStatusResponse.apply)
   implicit val webhookDeliveryResponseFormat: RootJsonFormat[WebhookDeliveryResponse] = jsonFormat2(WebhookDeliveryResponse.apply)
+  implicit val twitchSourceConfigPayloadFormat: RootJsonFormat[TwitchSourceConfigPayload] = jsonFormat3(TwitchSourceConfigPayload.apply)
+  implicit val twitchCreateSourceRequestFormat: RootJsonFormat[TwitchCreateSourceRequest] = jsonFormat3(TwitchCreateSourceRequest.apply)
   implicit val restApiAuthPayloadFormat: RootJsonFormat[RestApiAuthPayload]           = jsonFormat5(RestApiAuthPayload.apply)
   implicit val restApiConfigPayloadFormat: RootJsonFormat[RestApiConfigPayload]       = jsonFormat16(RestApiConfigPayload.apply)
   implicit val fieldOverridePayloadFormat: RootJsonFormat[FieldOverridePayload]       = jsonFormat3(FieldOverridePayload.apply)
@@ -83,6 +85,7 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
   private val s3SourceResponseFormat: RootJsonFormat[S3SourceResponse] = jsonFormat7(S3SourceResponse.apply)
   private val snowflakeSourceResponseFormat: RootJsonFormat[SnowflakeSourceResponse] = jsonFormat7(SnowflakeSourceResponse.apply)
   private val webhookSourceResponseFormat: RootJsonFormat[WebhookSourceResponse] = jsonFormat7(WebhookSourceResponse.apply)
+  private val twitchSourceResponseFormat: RootJsonFormat[TwitchSourceResponse] = jsonFormat7(TwitchSourceResponse.apply)
   private val staticSourceResponseFormat: RootJsonFormat[StaticSourceResponse] = jsonFormat6(StaticSourceResponse.apply)
   private val textSourceResponseFormat: RootJsonFormat[TextSourceResponse]     = jsonFormat7(TextSourceResponse.apply)
   private val pdfSourceResponseFormat: RootJsonFormat[PdfSourceResponse]       = jsonFormat7(PdfSourceResponse.apply)
@@ -104,6 +107,7 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
         case g: GcsSourceResponse    => gcsSourceResponseFormat.write(g).asJsObject
         case s3: S3SourceResponse    => s3SourceResponseFormat.write(s3).asJsObject
         case w: WebhookSourceResponse => webhookSourceResponseFormat.write(w).asJsObject
+        case tw: TwitchSourceResponse => twitchSourceResponseFormat.write(tw).asJsObject
         case f: SnowflakeSourceResponse => snowflakeSourceResponseFormat.write(f).asJsObject
         case s: StaticSourceResponse => staticSourceResponseFormat.write(s).asJsObject
         case t: TextSourceResponse   => textSourceResponseFormat.write(t).asJsObject
@@ -121,6 +125,7 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
       case Some(JsString(DataSourceKind.Gcs))      => gcsSourceResponseFormat.read(json)
       case Some(JsString(DataSourceKind.S3))       => s3SourceResponseFormat.read(json)
       case Some(JsString(DataSourceKind.Webhook))  => webhookSourceResponseFormat.read(json)
+      case Some(JsString(DataSourceKind.Twitch))   => twitchSourceResponseFormat.read(json)
       case Some(JsString(DataSourceKind.Snowflake)) => snowflakeSourceResponseFormat.read(json)
       case Some(JsString(DataSourceKind.Static | DataSourceKind.Dataset)) => staticSourceResponseFormat.read(json)
       case Some(JsString(DataSourceKind.Text))    => textSourceResponseFormat.read(json)

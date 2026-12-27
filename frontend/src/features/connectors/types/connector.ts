@@ -9,9 +9,25 @@
  *  `features/connectors/`, not re-exported from `features/sources/`, so a
  *  future SQL/S3/GCS/BigQuery/Sheets connector kind doesn't have to retrofit
  *  this module's shape. */
-export type ConnectorAuthType = "none" | "bearer" | "api_key" | "oauth2";
+export type ConnectorAuthType =
+  | "none"
+  | "bearer"
+  | "api_key"
+  | "oauth2"
+  | "oauth2_client_credentials";
 
 export type ApiKeyPlacement = "header" | "query";
+
+/** HEL-595: how the client signs in at the token URL. */
+export type ClientAuthMethod = "basic" | "body";
+
+/** HEL-595: the sign-in settings of an `oauth2_client_credentials` connector. The client secret is never among them. */
+export interface ClientCredentialsSettings {
+  tokenUrl: string;
+  clientId: string;
+  scope?: string;
+  clientAuth: ClientAuthMethod;
+}
 
 export interface ConnectorConfig {
   authType: ConnectorAuthType;
@@ -20,6 +36,8 @@ export interface ConnectorConfig {
   apiKeyPlacement?: ApiKeyPlacement;
   /** HEL-504: the token provider of an `oauth2` connector (`google_sheets`); such a connector holds no credential of its own. */
   oauthProvider?: string;
+  /** HEL-595: present for `oauth2_client_credentials`. */
+  clientCredentials?: ClientCredentialsSettings;
   /** HEL-514: the non-generic brand the connector was created from; absent on generic and pre-brand connectors. */
   brand?: string;
   /** HEL-1717: extra, non-secret request headers sent on every request to the host (validated server-side). */
@@ -74,4 +92,8 @@ export interface RotateConnectorCredentialRequest {
   baseUrl?: string;
   /** HEL-2274: the stored address the person saw; nothing is written when it is no longer the stored one. */
   expectedBaseUrl?: string;
+  /** HEL-595: only for `oauth2_client_credentials`: new sign-in settings, applied together with the secret. */
+  clientCredentials?: ClientCredentialsSettings;
+  /** HEL-595: the stored token URL the person saw, as `expectedBaseUrl` is for the base URL. */
+  expectedTokenUrl?: string;
 }

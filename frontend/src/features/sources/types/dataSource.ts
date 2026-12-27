@@ -21,6 +21,7 @@ import type { SnowflakeSourceConfig, SnowflakeSourceConfigBody } from "./snowfla
 import type { GcsSourceConfig, GcsSourceConfigBody, GcsObjectFormat } from "./gcsSourceConfig";
 import type { RestApiSourceConfig, SqlSourceConfig } from "./restSqlSourceConfig";
 import type { S3ObjectFormat, S3SourceConfig, S3SourceConfigBody } from "./s3SourceConfig";
+import type { TwitchSourceConfig } from "./twitchSourceConfig";
 import type { WebhookSourceConfig } from "./webhookSourceConfig";
 
 // HEL-1073: the API returns "dataset" on read; "static" is still accepted on
@@ -37,6 +38,7 @@ export type DataSourceKind =
   | "gcs"
   | "s3"
   | "webhook"
+  | "twitch"
   | "snowflake";
 
 export type { CsvSourceConfig, ImageSourceConfig, PdfSourceConfig, TextSourceConfig };
@@ -112,6 +114,12 @@ export interface WebhookSource extends DataSourceBase {
   config: WebhookSourceConfig;
 }
 
+// HEL-2257: a Twitch source (config in `twitchSourceConfig.ts`).
+export interface TwitchSource extends DataSourceBase {
+  type: "twitch";
+  config: TwitchSourceConfig;
+}
+
 // HEL-527: a Google BigQuery source (config in `bigQuerySourceConfig.ts`).
 export interface BigQuerySource extends DataSourceBase {
   type: "bigquery";
@@ -149,6 +157,7 @@ export type DataSource =
   | GcsSource
   | S3Source
   | WebhookSource
+  | TwitchSource
   | SnowflakeSource;
 
 // Used by multiple consumers (SourceDetailPanel, refresh dispatcher) so we

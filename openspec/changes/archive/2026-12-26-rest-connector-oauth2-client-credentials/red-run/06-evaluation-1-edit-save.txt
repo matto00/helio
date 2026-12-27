@@ -1,0 +1,27 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=ClientCredentialsConnector
+
+FAIL src/features/connectors/ui/ClientCredentialsConnector.test.tsx
+  ● editing a client-credentials connector › cannot save a base URL on another host from this form
+
+    expect(element).toBeDisabled()
+
+    Received element is not disabled:
+      <button class="connectors-page__btn connectors-page__btn--primary" form="edit-connector-form" type="submit" />
+
+      161 |     expect(save).toBeEnabled();
+      162 |     type("Base URL", "https://other.example.test/v1");
+    > 163 |     expect(save).toBeDisabled();
+          |                  ^
+      164 |     fireEvent.submit(save.closest("dialog")!.querySelector("form")!);
+      165 |     expect(updateMock).not.toHaveBeenCalled();
+      166 |   });
+
+      at Object.<anonymous> (src/features/connectors/ui/ClientCredentialsConnector.test.tsx:163:18)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 9 passed, 10 total
+Snapshots:   0 total
+Time:        5.49 s
+Ran all test suites matching ClientCredentialsConnector.

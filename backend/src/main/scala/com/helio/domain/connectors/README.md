@@ -136,6 +136,7 @@ edit is refused for these kinds, so the mode is chosen when the source is create
 | `http`             | `RestApiConnectorDriver`, `RestRequestIssuer`, `RestRequestComposer`, `RestRetry`, `RestRateLimit`, `RestPagination`, `RestPagedFetch`, `PagingEarlyStop`, `RestResponseReads`, `RestRowEstimate`, `TemplateInterpolator`, `ConnectionTestFailure` (test deadline), `LargeReadGate` / `DefaultReadPools` / `ReadReservations`, `OpenWork`, `ReadTimeLimit`, `RestEphemeralReads`, and the SSRF guard and sender in `services/sources/` (`ContentSourceSupport`, `PinnedExchange`, `PinnedLane`, `PinnedPoolSettingsCache`) |
 | `sql`              | `SqlConnectorDriver`, `SqlConnectionPool`, `SqlPoolRegistry`, `SqlPooledAccess`, `SqlQueryGate`, `ReadOnlySqlGuard` / `ReadOnlySqlLexer`, `SqlReadOnlyTxn`, `SqlReadCaps`, `SqlRowReader`, `SqlRowsClaim`, `SqlTls`, `SqlEgressSocketFactories`, `SqlConnectionProbe`, `SqlClaimedRead`, `SqlConnectDeadline`, `SqlOpenConnection`, `SqlHelperPool`, `SqlLoginPlugins`                                                                                                                                                     |
 | `http` (BigQuery)  | `BigQueryConnectorDriver`, `BigQueryReader`, `BigQueryTypes`, `ServiceAccountKey`                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `http` (Twitch)    | `TwitchConnectorDriver`, `TwitchReplies`, `TwitchMessages`; `services/twitch/`; `services/sources/SourceTwitchOps`                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `http` (Snowflake) | `SnowflakeConnectorDriver`, `SnowflakeStatements`, `SnowflakeHttp`, `SnowflakeReplyReader`, `SnowflakeHeldRows`, `SnowflakeTypes`, `SnowflakeSqlGuard` / `SnowflakeSqlLexer`, `SnowflakeAccount`, `SnowflakePrivateKey`; `services/sources/SourceSnowflakeOps`                                                                                                                                                                                                                                                             |
 | `object_storage`   | `GcsConnectorDriver`, `GcsObjectStoreClient`, `GuardedObjectFetch`, `GoogleServiceAccountToken`, and the provider-neutral seam `ObjectStoreClient` / `ObjectStorageRead` (HEL-564); `S3ConnectorDriver`, `S3ObjectStoreClient`, `AwsSigV4`, `S3AccessKey`, `ObjectStorageDriverCore` (HEL-568); `services/sources/SourceGcsOps`, `SourceS3Ops`                                                                                                                                                                             |
 | `file`             | uploads and URL fetches read in `services/sources/` (CSV, text, PDF, image); no `ConnectorDriver`                                                                                                                                                                                                                                                                                                                                                                                                                          |
@@ -174,12 +175,25 @@ socket timeout is set.
 
 ## Where auth lives
 
-`ConnectorAuthType` is the vocabulary: `none`, `bearer`, `api_key`, `basic`, `oauth2`, `access_key` (S3), `key_pair`
-(Snowflake), `service_account` (HEL-527, BigQuery
-only). `oauth2` is implemented for the `google_sheets` provider ONLY (HEL-504; `config.oauthProvider`, any other provider is refused at create, update and read).
+`ConnectorAuthType` is the vocabulary: `none`, `bearer`, `api_key`, `basic`, `oauth2`, `service_account` (HEL-527, BigQuery
+only), `access_key` (S3), `oauth2_client_credentials` and `key_pair` (Snowflake). For a Connector, `oauth2` is implemented for the
+`google_sheets` provider ONLY (HEL-504; `config.oauthProvider`, any other provider is refused at create, update and read).
 Its token is never stored on the connector: `RestConnectorResolver` asks a `ConnectorTokenSource` for the connector OWNER's
-HEL-492 grant token on every read. Generic REST OAuth2 is HEL-595. A stored `oauth2` row with no provider fails the read
+HEL-492 grant token on every read. A stored `oauth2` row with no provider fails the read
 with a clear error.
+
+The `twitch` kind (HEL-2257) is `oauth2` with no Connector: `services/twitch/` holds the user's own grant, refreshes it under a
+database lease (one refresh at a time across instances) and validates it hourly, `TwitchConnectorDriver` reads with it, and every
+request goes through `TwitchHttp` over `PinnedExchange`. Its texts are `TwitchMessages`; the flag is `twitchSource`.
+
+`oauth2_client_credentials` (HEL-595, REST only) is a type of its own: its client secret IS a stored credential, and
+`config.clientCredentials` (`tokenUrl`, `clientId`, `scope`, `clientAuth`) says where it goes. `services/oauth` fetches the
+access token (`OAuthTokenClient`, over `PinnedExchange`) and keeps it in process memory only (`ClientCredentialsTokens`, one
+entry per Connector and version of credential row plus settings); `ClientCredentialsTokenSource` is the domain seam. A read
+whose cached token the API answers `401` is repeated once (`RestSignInRepeat`). Sign-in failures are the fixed
+`OAuthTokenMessages`; nothing of the token URL's reply is shown or logged. The secret goes only where its owner sent it:
+`ClientCredentialsRules` validates the shape, and changing the token URL, client id, another sign-in setting or the base
+URL's origin takes the secret again (`ClientCredentialsConnectorOps`, `ConnectorSignInWrites`).
 
 - REST: a stored `Connector` (`connectors` row). `ConnectorAuthShape` reads `config` (`authType` none | bearer |
   api_key | oauth2, `apiKeyName`, `apiKeyPlacement`, `oauthProvider`, `brand`, `defaultHeaders`, `implicit`); the secret is encrypted in
@@ -254,7 +268,7 @@ Row shaping from a response sits in the connector package: `RestRootSelector.bou
 is the row-shape seam. The in-unit run path calls it with the rows it was asked for; schema inference and the source
 preview call `RestRootSelector.read(json, config)`, which picks the source's row cap; the paged path (through
 `toRowsEither`) and the ephemeral infer use `rows`, the form with no row limit. A row-shape option has to go through
-`bounded`, so its bounds are checked before a row is built (see "Row shape" under the Google Sheets notes below).
+`bounded`, so its bounds are checked before a row is built (see "Row shape" in `GOOGLE-SHEETS.md`).
 Nested-JSON flattening is not here: it is `domain/engine/JsonFlattener`.
 
 ## Parsing object bytes (HEL-578)
@@ -341,58 +355,10 @@ it; pre-brand rows read as `brand = None` and re-encode without a `brand` key (`
 `oauthProvider` the matching `authType`/provider; a generic brand id is dropped, not stored), and `update` carries the
 stored brand into a replacement `config` that omits it, exactly as it carries `implicit`.
 
-## Worked example: Google Sheets (HEL-504 and HEL-514, built; a brand with a tile)
+## Worked example: Google Sheets
 
-Sheets is a `rest_api` Connector, not a new kind, and a `ConnectorBrandRegistry` brand (`google_sheets`: `oauth2` only,
-pinned `defaultBaseUrl`, `oauthProvider` `google_sheets`, the generic `sheet` icon with `LogoUsage.NoThirdPartyMark`
-because Google's product icons need an approval form). Its tile opens `GoogleSheetsSourceForm`, and the MCP tool
-`create_google_sheets_data_source` creates the same connector and source. The flow is off in production for now
-(the `googleSheets` feature flag, `FeatureFlags.scala`, is off for every tier): the brand is left out of the list and the Sheets routes answer
-`403 FEATURE_OFF`. With the flag on and `HELIO_APP_URL` unset, Connect answers "Google Sheets is not available yet".
-
-1. Connector: `POST /api/connectors` with `baseUrl` `https://sheets.googleapis.com/v4` and
-   `config {authType: "oauth2", oauthProvider: "google_sheets"}`, no credential. `GoogleSheetsConnectorRules` validates it.
-2. Source: `parameters {spreadsheetId, tab, range}` on a source of that connector; `GoogleSheetsSourceConfig.normalize`
-   derives the endpoint `/spreadsheets/{id}/values/'{tab}'!{range}`, the query, `rootSelector` `values` and `rowShape`
-   `header_row`, so a client never chooses the request. HEL-2227: `SheetsRequestDerivation` is the ONE caller of `normalize`
-   (owner-scoped connector lookup, the `googleSheets` flag, then `normalize`) and every path goes through it: source create
-   (and the inline-root create, dry run and proposal apply that call it), the config edit (`PATCH /api/data-sources/:id`),
-   `POST /api/sources/infer` and `/test` with a `connectorId`, and analyze-proposal's inline `connectorId` root. A config edit of a
-   Sheets source answers `403 FEATURE_OFF` while the flag is off (after the request checks, before any parameter check), refuses an
-   edit of a derived key (`endpoint`, `method`, `queryParams`, `body`, `bodyContentType`, `rootSelector`, `rowShape`, `pagination`,
-   `rateLimit`) with a `400` unless it equals the derived value, and rebuilds the request when `parameters` is sent (so a row whose
-   stored request disagrees is repaired by its next `parameters` edit; a tuning-only edit leaves it untouched). With no connector
-   repository wired, a `connectorId` edit, infer or test fails closed with `400`.
-3. Read-only guard: `GoogleSheetsRequestGuard` (GET, no body, no pagination, pinned base URL, `google_sheets` provider) runs
-   before the token is read and again in `RestRequestComposer.composeRequest`.
-4. Token wiring: `GoogleSheetsTokenWiring.build` makes the ONE provider of the process (`Main`); the driver gets its
-   `ConnectorTokenSource` adapter and `ApiRoutes`/`GoogleSheetsWiring` the same provider.
-5. Row shape: `RowShape.HeaderRow` (`header_row`) in `RestRowShape`: the first array names the columns, later arrays are
-   rows, short rows pad with null, a `""` row cell (Google's blank cell inside a row) reads as null in inference, preview and
-   run reads alike, a missing last selector segment is zero rows. Not combinable with pagination.
-   The row seam is `RestRootSelector.bounded(json, selector, shape, maxRows)`, returning a `RowsRead`: the rows built (at most
-   `maxRows`) and the reply's own row count; `RestRootSelector.read(json, config)` picks the limit for a config's own reads
-   (inference, preview): the source's `rowCap` (default 1,000; a stored value out of range is a read-limit error, never clamped),
-   or no limit for a paged source. A run read passes the `maxRows` it was given. A source without `rowShape` is untouched.
-   Bounds, all in `SourceReadLimits` and all checked before a row is built, in this order: at most 1,000 columns; each
-   name at most 1,000 characters (a number's plain length is computed, not written out); no duplicate names; at most 8
-   names sharing one `String.hashCode`; columns x rows to build at most 750,000 (`MaxJsonValues`); name characters x
-   rows to build at most 16,777,216. "Rows to build" is the smaller of the row limit and the rows in the reply. Each
-   refusal is a read-limit error (422, `fetchError` on create). Rows are `VectorMap`s, so a wide row is not built or
-   looked up in quadratic time. Because inference reads only the rows a run would read, raising a source's `rowCap`
-   does not widen its stored schema: refresh the source to infer from the larger batch.
-6. Errors: an `oauth2` read's upstream error text has the access token replaced (`RestTokenRedaction`).
-
-Background on the token, kept from before:
-
-4. The user's Google token (HEL-492, built): `GoogleSheetsTokenProvider.accessTokenFor(userId)` returns a valid read-only
-   access token, refreshing it when it expires within 60 s, or `NotConnected` / `ReauthorizationRequired` /
-   `Unavailable`. The grant is per user (`google_sheets_grants`), not per connector, and is made through
-   `POST /api/google-sheets/oauth/start`; its tokens are `connector_credentials` rows named `google-sheets:refresh` and
-   `google-sheets:access`. HEL-595 is generic REST OAuth2 and does not supply this token. A BigQuery source's
-   service-account key (HEL-527) is also a `connector_credentials` row, named `bigquery:<sourceId>` (one per source, so
-   the name is a prefix, not a fixed pair). A future credentials list route must filter those two names AND every
-   `bigquery:` row out: none of them belongs to a Connector.
+A brand with a tile on an existing kind, step by step (connector, derived request, read-only guard, token, row shape):
+[`GOOGLE-SHEETS.md`](GOOGLE-SHEETS.md).
 
 Flattening stays in `JsonFlattener`.
 

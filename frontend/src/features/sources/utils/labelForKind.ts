@@ -30,6 +30,8 @@ export function labelForKind(kind: DataSourceKind): string {
       return "Amazon S3";
     case "webhook":
       return "Incoming webhook";
+    case "twitch":
+      return "Twitch";
     case "snowflake":
       return "Snowflake";
   }

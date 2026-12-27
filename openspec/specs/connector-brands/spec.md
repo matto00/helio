@@ -15,15 +15,16 @@ be either a generic icon (a plain icon key) or a third-party logo (an asset key)
 carry a logo-usage record naming the brand's published usage guidelines (URL) and the date they were checked; a brand
 with a generic icon SHALL record that no third-party mark is used. The auth-type vocabulary SHALL include
 `service_account` (implemented), used only by the `bigquery` and `gcs` brands, `access_key` (implemented), used
-only by the `s3` brand, and `key_pair` (implemented), used only by the `snowflake` brand. The transport vocabulary SHALL include `object_storage`, used only by the `gcs` and `s3`
-brands, and `push`, used only by the `webhook` brand.
+only by the `s3` brand, `oauth2_client_credentials` (implemented), used only by the `rest_api` brand, and `key_pair`
+(implemented), used only by the `snowflake` brand. The transport vocabulary SHALL include `object_storage`, used only by
+the `gcs` and `s3` brands, and `push`, used only by the `webhook` brand.
 
 #### Scenario: The shipped brands are generic
 - **WHEN** the brand list is enumerated
 - **THEN** it starts with 8 generic brands, one per pre-existing kind (`rest_api`, `csv`, `dataset`, `sql`, `text`,
   `pdf`, `image`, `bigquery`), in that order, each with a generic icon and a "no third-party mark" logo-usage record;
-  auth types are `none`, `bearer`, `api_key` for `rest_api`, `basic` for `sql`, `service_account` for `bigquery`, and
-  `none` for the other five
+  auth types are `none`, `bearer`, `api_key`, `oauth2_client_credentials` for `rest_api`, `basic` for `sql`,
+  `service_account` for `bigquery`, and `none` for the other five
 
 #### Scenario: The Google Cloud Storage brand
 - **WHEN** the brand list is enumerated
@@ -44,12 +45,12 @@ brands, and `push`, used only by the `webhook` brand.
 
 #### Scenario: The Snowflake brand
 - **WHEN** the brand list is enumerated
-- **THEN** after the `webhook` brand it holds `snowflake` ("Snowflake", kind `snowflake`, transport `http`, auth types
+- **THEN** after the `twitch` brand it holds `snowflake` ("Snowflake", kind `snowflake`, transport `http`, auth types
   `key_pair`, no default base URL), tied to the `snowflakeSource` flag, with a generic icon and a "no third-party mark" record
 
 #### Scenario: The Google Sheets brand
 - **WHEN** the brand list is enumerated
-- **THEN** after the `snowflake` brand it holds `google_sheets` ("Google Sheets", kind `rest_api`, transport `http`, auth
+- **THEN** after the `snowflake` brand, which follows `twitch` and `webhook`, it holds `google_sheets` ("Google Sheets", kind `rest_api`, transport `http`, auth
   types `oauth2`, `oauthProvider` `google_sheets`, default base URL `https://sheets.googleapis.com/v4`), whose icon is
   either the official logo with a checked usage record or a generic icon
 
@@ -194,3 +195,22 @@ SHALL equal the list the server returns to a caller with every flag off.
 #### Scenario: No flash of the tile
 - **WHEN** a user with `bigquerySource` off, or with no answer for it, opens Add source
 - **THEN** no BigQuery tile is shown, before or after the brand list loads, even if the received list carries it
+
+### Requirement: The Twitch brand is behind its flag
+The brand list SHALL hold `twitch` after the `webhook` brand and directly before `snowflake`, the last brand whose id is its kind: ("Twitch", kind `twitch`, transport `http`, auth types `oauth2`, no default base URL, no
+`oauthProvider`), tied to the `twitchSource` flag, with a generic icon and a "no third-party mark" record. Twitch's logo SHALL NOT be used
+until its published rules have been checked.
+
+The registry invariant SHALL require an `oauthProvider` and a pinned base URL of an `oauth2`-only brand only when its kind is `rest_api`, the kind that reads through a Connector, and SHALL refuse an `oauthProvider` on a brand of any other kind.
+
+#### Scenario: Invariant
+- **WHEN** the brand invariant is checked
+- **THEN** the `twitch` entry passes with no `oauthProvider`, and a `rest_api` brand that is `oauth2` with no `oauthProvider` is reported
+
+#### Scenario: Hidden while off
+- **WHEN** a client whose tier has `twitchSource` off sends `GET /api/connector-brands`, or opens Add source
+- **THEN** there is no Twitch element and no Twitch tile
+
+#### Scenario: Shown while on
+- **WHEN** a client whose tier has `twitchSource` on opens Add source
+- **THEN** a "Twitch" tile with a generic icon is shown and opens the Twitch form

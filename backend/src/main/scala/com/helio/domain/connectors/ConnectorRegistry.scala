@@ -107,6 +107,7 @@ object ConnectorRegistry {
     GcsConnectorDriver.metadata,
     S3ConnectorDriver.metadata,
     webhookMetadata,
+    TwitchConnectorDriver.metadata,
     SnowflakeConnectorDriver.metadata
   )
 }

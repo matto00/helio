@@ -8,6 +8,7 @@
 
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import type { HelioApi } from "../helioApi.js";
+import type { ClientCredentialsInput } from "../types.js";
 import { HelioApiError } from "../httpClient.js";
 
 function jsonResult(value: unknown): CallToolResult {
@@ -42,8 +43,18 @@ export async function createConnectorHandler(
     authType?: string;
     apiKeyName?: string;
     apiKeyPlacement?: string;
+    clientCredentials?: ClientCredentialsInput;
   },
 ): Promise<CallToolResult> {
+  // HEL-595: the no-credential path would drop the block silently, so it is refused before any call.
+  if (input.clientCredentials && input.authType !== "oauth2_client_credentials") {
+    return {
+      content: [
+        { type: "text", text: "clientCredentials requires authType 'oauth2_client_credentials'." },
+      ],
+      isError: true,
+    };
+  }
   if (input.authType === undefined || input.authType === "none") {
     return guarded(async () => {
       const connector = await api.createConnector({
@@ -68,6 +79,7 @@ export async function createConnectorHandler(
       authType: input.authType as string,
       apiKeyName: input.apiKeyName,
       apiKeyPlacement: input.apiKeyPlacement,
+      clientCredentials: input.clientCredentials,
     });
     return {
       ...pending,
@@ -93,8 +105,8 @@ export function augmentFetchErrorWithConnectorsHint(fetchError: string | null): 
   if (!/\b(401|403)\b/.test(fetchError)) return fetchError;
   return (
     fetchError +
-    " This host appears to require authentication — a human must create a credentialed " +
-    "Connector at the in-app /connectors page; create_connector only creates unauthenticated " +
-    "Connectors."
+    " This host appears to require authentication — a human must supply the secret: call " +
+    "create_connector with that authType for a completion URL, or create the Connector at the " +
+    "in-app /connectors page."
   );
 }

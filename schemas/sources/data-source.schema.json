@@ -15,6 +15,7 @@
     { "$ref": "gcs-source-response.schema.json" },
     { "$ref": "s3-source-response.schema.json" },
     { "$ref": "webhook-source-response.schema.json" },
+    { "$ref": "twitch-source-response.schema.json" },
     { "$ref": "snowflake-source-response.schema.json" }
   ],
   "$defs": {
