@@ -1,6 +1,6 @@
 package com.helio.domain.engine
 
-import com.helio.domain.model.{DataFieldType, DatasetFieldDeclaration}
+import com.helio.domain.model.{DataFieldType, DatasetFieldDeclaration, StorableJson, StoredJson}
 import spray.json._
 
 /** HEL-1076 design.md Decision 3: a pure, side-effect-free write-time validator for a `dataset`
@@ -50,16 +50,44 @@ object DatasetRowValidator {
   private def isIntegral(n: BigDecimal): Boolean =
     n.scale <= 0 || n.remainder(BigDecimal(1)) == BigDecimal(0)
 
-  /** Validates one non-missing value against a field's declared type, per design.md Decision 3's
+  private val UnstorableCharacter = "a character that cannot be stored (U+0000, U+FFFF or an unpaired surrogate)"
+
+  /** HEL-2270: why `value` could not be read back once stored, at any depth; never quotes it. */
+  def unstorableReason(value: JsValue): Option[String] =
+    StorableJson.problem(value, StorableJson.numberFits).map {
+      case StorableJson.Character => s"contains $UnstorableCharacter"
+      case StorableJson.Number    =>
+        s"is a number that cannot be stored (too large, or over ${StoredJson.MaxNumberChars} characters when written out in full)"
+    }
+
+  /** The refusal of the first field name that could not be read back: by position, never quoting it. Call before any message
+   *  that quotes a field name. */
+  def unstorableName(names: Iterable[String]): Option[String] =
+    names.iterator.zipWithIndex.collectFirst {
+      case (name, i) if !StorableJson.storableText(name) => s"field ${i + 1}: the name contains $UnstorableCharacter"
+    }
+
+  /** Only the storability half of [[validate]], for a write that declares its columns from the rows themselves. */
+  def unstorableCells(names: Vector[String], rows: Vector[Vector[JsValue]]): Vector[String] =
+    rows.zipWithIndex.flatMap { case (row, rowIndex) =>
+      val errors = names.zip(row).flatMap { case (name, v) => unstorableReason(v).map(FieldError(name, _)) }
+      renderRowFailures(rowIndex, errors, None)
+    }
+
+  /** Validates one non-missing value. A value that could not be read back is refused first ([[unstorableReason]]), so no type
+   *  check computes on an extreme number. Then the field's declared type, per design.md Decision 3's
    *  exact per-type acceptance rules. `Right(())` on acceptance, `Left(reason)` on rejection —
-   *  EVERY rejection (skeptic-final-1.md CR1: code must conform to the pinned template literally,
+   *  every TYPE rejection (skeptic-final-1.md CR1: code must conform to the pinned template literally,
    *  no bespoke wording per case) uses the single pinned template `"expected <declaredType>, got
    *  <actualKind>"`, where `<actualKind>` is `jsonKind`'s own JSON-kind name of the actual value —
    *  including for a non-integral number given to an `integer` field, or an unparseable string
    *  given to a `timestamp` field: both report `"expected integer, got number"` /
    *  `"expected timestamp, got string"`, exactly like every other mismatch, rather than a
    *  differently-worded explanation. */
-  def validateValue(fieldType: DataFieldType, value: JsValue): Either[String, Unit] = {
+  def validateValue(fieldType: DataFieldType, value: JsValue): Either[String, Unit] =
+    unstorableReason(value).toLeft(()).flatMap(_ => validateType(fieldType, value))
+
+  private def validateType(fieldType: DataFieldType, value: JsValue): Either[String, Unit] = {
     val declaredName = DataFieldType.asString(fieldType)
     def reject: Left[String, Unit] = Left(s"expected $declaredName, got ${jsonKind(value)}")
 
@@ -142,7 +170,8 @@ object DatasetRowValidator {
           }
         } else {
           field.default match {
-            case Some(d) => Right(d)
+            // A default stored before the check may hold what a write refuses.
+            case Some(d) => unstorableReason(d).map(reason => FieldError(field.name, s"default $reason")).toLeft(d)
             case None =>
               if (field.required) Left(FieldError(field.name, "required"))
               else Right(JsNull)

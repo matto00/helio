@@ -34,8 +34,12 @@ function emptySourceState(): DatasetRowsSourceState {
   return {
     schema: null,
     schemaStatus: "idle",
+    schemaError: null,
     rows: [],
+    rowsLoaded: false,
+    rowsError: null,
     total: 0,
+    totalStale: false,
     nextCursor: undefined,
     cursorStack: [undefined],
     rowsStatus: "idle",
@@ -53,34 +57,49 @@ function ensureSource(state: DatasetRowsState, sourceId: string): DatasetRowsSou
   return state.bySource[sourceId] ?? (state.bySource[sourceId] = emptySourceState());
 }
 
+/** A request is the latest one unless a newer request's `pending` has replaced its id. */
+function isLatest(latestId: string | undefined, requestId: string): boolean {
+  return latestId === undefined || latestId === requestId;
+}
+
+/** HEL-2286: a row that has now been read or changed ends the "current value couldn't be loaded" error about it. */
+function clearConflictLoadError(src: DatasetRowsSourceState, rowId: string): void {
+  if (src.rowsError?.during === "after-conflict" && src.rowsError.rowId === rowId) {
+    src.rowsError = null;
+  }
+}
+
 export const appendDatasetRow = createAsyncThunk<
   { sourceId: string },
   { sourceId: string; data: unknown[] },
   { rejectValue: { sourceId: string; message: string } }
 >("datasetRows/appendRow", async ({ sourceId, data }, { rejectWithValue, dispatch }) => {
+  const startEpoch = getSessionEpoch();
   try {
-    const startEpoch = getSessionEpoch();
     await appendSourceRows(sourceId, [data]);
-    // design.md Decision 0a / tasks.md 3.6: page forward to the last page so the user sees the
-    // row they just added, following `nextCursor` until it's absent -- skeptic-final-2.md CR-C:
-    // the stack is reset first (an append can shift page boundaries for every page after the
-    // first) and each followed cursor is pushed, so `cursorStack.length` (the page label) and
-    // Prev/Next's enabled state stay consistent with the page actually being shown.
-    dispatch(resetCursorStack({ sourceId }));
-    let cursor: number | undefined;
-    for (;;) {
-      const result = await dispatch(fetchDatasetRowsPage({ sourceId, cursor })).unwrap();
-      if (result.page.nextCursor === undefined) break;
-      cursor = result.page.nextCursor;
-      dispatchIfSameSession(dispatch, startEpoch, pushCursorStack({ sourceId, cursor }));
-    }
-    return { sourceId };
   } catch (err) {
     return rejectWithValue({
       sourceId,
       message: extractErrorMessage(err, "Failed to add the row."),
     });
   }
+  dispatchIfSameSession(dispatch, startEpoch, rowAppended({ sourceId }));
+  // design.md Decision 0a / tasks.md 3.6: page forward to the last page so the user sees the row they just added,
+  // following `nextCursor` until it's absent. Page one's arrival resets the stack and each later cursor is pushed only
+  // once its page arrived, so the page label and Prev/Next match the rows on screen. HEL-2286: the row is saved by now,
+  // so a failed reload does not reject this thunk; the reload's own rejection records it (`after-add`).
+  try {
+    const during = "after-add" as const;
+    let result = await dispatch(fetchDatasetRowsPage({ sourceId, during })).unwrap();
+    while (result.page.nextCursor !== undefined) {
+      const cursor = result.page.nextCursor;
+      result = await dispatch(fetchDatasetRowsPage({ sourceId, cursor, during })).unwrap();
+      dispatchIfSameSession(dispatch, startEpoch, pushCursorStack({ sourceId, cursor }));
+    }
+  } catch {
+    // Recorded by `fetchDatasetRowsPage.rejected`.
+  }
+  return { sourceId };
 });
 
 const datasetRowsSlice = createSlice({
@@ -109,6 +128,7 @@ const datasetRowsSlice = createSlice({
       action: PayloadAction<{ sourceId: string; rowId: string; action: "edit" | "delete" }>,
     ) {
       const src = ensureSource(state, action.payload.sourceId);
+      clearConflictLoadError(src, action.payload.rowId);
       src.conflicts[action.payload.rowId] = {
         rowId: action.payload.rowId,
         current: null,
@@ -128,42 +148,55 @@ const datasetRowsSlice = createSlice({
     pushCursorStack(state, action: PayloadAction<{ sourceId: string; cursor: number }>) {
       ensureSource(state, action.payload.sourceId).cursorStack.push(action.payload.cursor);
     },
-    /** skeptic-final-2.md CR-C: `appendDatasetRow` calls this before re-paging to the last page --
-     *  an append can shift what "page N" even means for every page after the first, so the OLD
-     *  stack must be discarded (back to just the first page's absent cursor) before rebuilding it
-     *  from the fresh set of `nextCursor`s actually followed. */
-    resetCursorStack(state, action: PayloadAction<{ sourceId: string }>) {
-      ensureSource(state, action.payload.sourceId).cursorStack = [undefined];
+    /** HEL-2286: the server saved a row; only the latest page request's answer makes `total` current again. */
+    rowAppended(state, action: PayloadAction<{ sourceId: string }>) {
+      ensureSource(state, action.payload.sourceId).totalStale = true;
     },
   },
   extraReducers: (builder) => {
     builder
       .addCase(fetchDatasetSchemaThunk.pending, (state, action) => {
-        ensureSource(state, action.meta.arg.sourceId).schemaStatus = "loading";
+        const src = ensureSource(state, action.meta.arg.sourceId);
+        src.schemaStatus = "loading";
+        src.schemaRequestId = action.meta.requestId;
       })
       .addCase(fetchDatasetSchemaThunk.fulfilled, (state, action) => {
         const src = ensureSource(state, action.payload.sourceId);
         src.schema = action.payload.schema;
+        if (!isLatest(src.schemaRequestId, action.meta.requestId)) return;
         src.schemaStatus = "succeeded";
+        src.schemaError = null;
       })
       .addCase(fetchDatasetSchemaThunk.rejected, (state, action) => {
-        ensureSource(state, action.meta.arg.sourceId).schemaStatus = "failed";
+        const src = ensureSource(state, action.meta.arg.sourceId);
+        if (!isLatest(src.schemaRequestId, action.meta.requestId)) return;
+        src.schemaStatus = "failed";
+        src.schemaError = action.payload ?? { kind: "error", reason: null, during: "load" };
       })
       .addCase(fetchDatasetRowsPage.pending, (state, action) => {
-        ensureSource(state, action.meta.arg.sourceId).rowsStatus = "loading";
+        const src = ensureSource(state, action.meta.arg.sourceId);
+        src.rowsStatus = "loading";
+        src.rowsRequestId = action.meta.requestId;
       })
       .addCase(fetchDatasetRowsPage.fulfilled, (state, action) => {
         const src = ensureSource(state, action.payload.sourceId);
         src.rows = action.payload.page.rows;
         src.total = action.payload.page.total;
         src.nextCursor = action.payload.page.nextCursor;
+        src.rowsLoaded = true;
+        // Page one resets the pager in the same step as its rows, so the label never outlives the page it names.
+        if (action.payload.cursor === undefined) src.cursorStack = [undefined];
+        if (!isLatest(src.rowsRequestId, action.meta.requestId)) return;
         src.rowsStatus = "succeeded";
+        src.totalStale = false;
+        src.rowsError = null;
         src.error = null;
       })
       .addCase(fetchDatasetRowsPage.rejected, (state, action) => {
         const src = ensureSource(state, action.meta.arg.sourceId);
+        if (!isLatest(src.rowsRequestId, action.meta.requestId)) return;
         src.rowsStatus = "failed";
-        src.error = extractErrorMessage(action.error, "Failed to load rows.");
+        src.rowsError = action.payload ?? { kind: "error", reason: null, during: "load" };
       })
       .addCase(patchDatasetRow.pending, (state, action) => {
         ensureSource(state, action.meta.arg.sourceId).pending[action.meta.arg.rowId] = true;
@@ -172,6 +205,7 @@ const datasetRowsSlice = createSlice({
         const src = ensureSource(state, action.payload.sourceId);
         delete src.pending[action.payload.row.id];
         delete src.conflicts[action.payload.row.id];
+        clearConflictLoadError(src, action.payload.row.id);
         const idx = src.rows.findIndex((r) => r.id === action.payload.row.id);
         if (idx !== -1) src.rows[idx] = action.payload.row;
       })
@@ -189,6 +223,7 @@ const datasetRowsSlice = createSlice({
         const src = ensureSource(state, action.payload.sourceId);
         delete src.pending[action.payload.rowId];
         delete src.conflicts[action.payload.rowId];
+        clearConflictLoadError(src, action.payload.rowId);
         src.rows = src.rows.filter((r) => r.id !== action.payload.rowId);
         src.total = Math.max(0, src.total - 1);
       })
@@ -204,8 +239,15 @@ const datasetRowsSlice = createSlice({
         if (!payload) return;
         ensureSource(state, payload.sourceId).error = payload.message;
       })
+      .addCase(refetchConflict.rejected, (state, action) => {
+        // Not a page request: it sets no status and supersedes none, so its failure is always recorded.
+        if (action.payload) {
+          ensureSource(state, action.meta.arg.sourceId).rowsError = action.payload;
+        }
+      })
       .addCase(refetchConflict.fulfilled, (state, action) => {
         const src = ensureSource(state, action.payload.sourceId);
+        clearConflictLoadError(src, action.payload.rowId);
         src.conflicts[action.payload.rowId] = {
           rowId: action.payload.rowId,
           current: action.payload.current,
@@ -237,7 +279,7 @@ export const {
   markRowDeleted,
   popCursorStack,
   pushCursorStack,
-  resetCursorStack,
+  rowAppended,
 } = datasetRowsSlice.actions;
 export const datasetRowsReducer = datasetRowsSlice.reducer;
 export type { DatasetRowsSourceState };

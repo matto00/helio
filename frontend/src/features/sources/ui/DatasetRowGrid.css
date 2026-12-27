@@ -28,12 +28,14 @@
 }
 
 @media (hover: hover) {
-  .dataset-row-grid__toolbar button:hover {
+  .dataset-row-grid__toolbar button:hover:not([aria-disabled="true"]) {
     border-color: var(--app-border-strong);
     background: var(--app-surface-soft);
   }
 }
 
+/* HEL-2286: "Add row" is marked with `aria-disabled` (it must keep focus), and has to look unavailable too. */
+.dataset-row-grid__toolbar button[aria-disabled="true"],
 .dataset-row-grid__toolbar button:disabled {
   opacity: 0.5;
   cursor: not-allowed;

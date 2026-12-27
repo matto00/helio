@@ -1,12 +1,12 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{CreateConnectorRequest, UpdateConnectorRequest}
-import com.helio.domain.connectors.{ConnectorAuthShape, ConnectorBrand, ConnectorBrandRegistry, ConnectorCredentialUse, ConnectorHeaders, GoogleSheetsApi}
+import com.helio.domain.connectors.{ConnectorAuthShape, ConnectorBrand, ConnectorBrandRegistry, ConnectorHeaders, GoogleSheetsApi}
 import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model._
 import com.helio.services.auth.AuthRefusal
 import com.helio.services.features.FeatureGate
-import com.helio.infrastructure.persistence.sources.{ConnectorHasDependents, ConnectorRepository, ConnectorRotationNotFound, ConnectorRotationPending}
+import com.helio.infrastructure.persistence.sources.{ConnectorHasDependents, ConnectorMoveByToken, ConnectorMoveNeedsCredential, ConnectorMovePending, ConnectorRepository, ConnectorRotationByToken, ConnectorRotationNotFound, ConnectorRotationPending, ConnectorRotationRowChanged, ConnectorUpdateNotFound, ConnectorUpdateRefusal}
 import com.helio.services.ServiceError
 import spray.json._
 
@@ -132,7 +132,7 @@ final class ConnectorEntityService(
     // Sheets connector (or makes a connector one) goes through the flag first. Rows and the connector itself are kept either way.
     connectorRepo.findByIdOwned(id, user).flatMap { found =>
       val touchesSheets = (req.config.isDefined || req.baseUrl.isDefined) && (
-        found.exists(c => Try(GoogleSheetsConnectorRules.isSheets(c.config.parseJson.asJsObject)).getOrElse(false)) ||
+        found.exists(c => Try(GoogleSheetsConnectorRules.isSheets(StoredJson.parse(c.config).asJsObject)).getOrElse(false)) ||
           req.config.exists(c => Try(GoogleSheetsConnectorRules.isSheets(c.asJsObject)).getOrElse(false))
       )
       requireSheetsOn(touchesSheets, user).flatMap {
@@ -166,9 +166,9 @@ final class ConnectorEntityService(
           .getOrElse(existing.config)
         // HEL-504 D3: the rules apply to the MERGED connector (stored values overlaid by the patch), so a baseUrl-only patch is checked too. A
         // connector that is `oauth2` stays `oauth2`: switching it away would leave a credential-less connector sending an empty token.
-        val merged         = Try(config.parseJson.asJsObject).getOrElse(JsObject.empty)
+        val merged         = Try(StoredJson.parse(config).asJsObject).getOrElse(JsObject.empty)
         val oauthRules     = GoogleSheetsConnectorRules.validate(existing.kind, baseUrl, merged, hasCredential = false, sheetsBaseUrl)
-        val leavesOAuth    = Try(existing.config.parseJson.asJsObject).toOption.exists(GoogleSheetsConnectorRules.isOAuth2) && !GoogleSheetsConnectorRules.isOAuth2(merged)
+        val leavesOAuth    = Try(StoredJson.parse(existing.config).asJsObject).toOption.exists(GoogleSheetsConnectorRules.isOAuth2) && !GoogleSheetsConnectorRules.isOAuth2(merged)
         if (name.isEmpty)
           Future.successful(Left(ServiceError.BadRequest("name must not be empty")))
         else if (baseUrl.isEmpty)
@@ -186,18 +186,30 @@ final class ConnectorEntityService(
           checkCreateTimeEgress(baseUrl) match {
             case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
             case Right(()) =>
-              // HEL-2228: a PATCH that SENDS a config naming none/oauth2 leaves no secret bound: the repository retires a bound one in the
-              // same transaction (decided on the locked row, not the stored authType). A PATCH without a config never does.
-              val written =
-                if (req.config.isDefined && ConnectorCredentialUse.namesSecretFreeKind(merged))
-                  connectorRepo.updateRetiringCredential(id, name, baseUrl, config, Instant.now(), user)
-                else connectorRepo.update(id, name, baseUrl, config, Instant.now(), user)
-              written.flatMap {
-                case Some(updated) => dependentCount(id).map(n => Right((updated, n)))
-                case None          => Future.successful(Left(ServiceError.NotFound("Connector not found")))
-              }
+              // HEL-2228 / HEL-2274: whether this edit may move the Connector and whether a bound secret is retired are decided on the
+              // locked row. Only the fields the request names are written, so an edit cannot restore a value it read earlier.
+              connectorRepo
+                .patch(id, req.name.map(_ => name), req.baseUrl.map(_ => baseUrl), req.config.map(_ => config), Instant.now(), user)
+                .flatMap {
+                  case Right(updated) => dependentCount(id).map(n => Right((updated, n)))
+                  case Left(refusal)  => Future.successful(Left(updateRefusal(refusal)))
+                }
           }
     }
+
+  private def updateRefusal(refusal: ConnectorUpdateRefusal): ServiceError = refusal match {
+    case ConnectorUpdateNotFound => ServiceError.NotFound("Connector not found")
+    case ConnectorMovePending    =>
+      ServiceError.BadRequest("This connector is waiting for its credential, so it cannot move to another address: delete it and create another")
+    case ConnectorMoveByToken => ServiceError.Forbidden(TokenCannotMove)
+    case ConnectorMoveNeedsCredential(storedOrigin) =>
+      ServiceError.BadRequest(
+        s"This connector's credential was entered for $storedOrigin. To move it to another address, enter the credential again: " +
+          "PUT /api/connectors/:id/credential with credential and baseUrl"
+      )
+  }
+
+  private val TokenCannotMove = "Moving a connector that has a credential to another address needs a signed-in session, not an access token"
 
   /** Credential rotation (HEL-824 design.md Decision 1) -- stays thin, matching every other
    *  method in this class: validates the new value is non-empty, delegates straight to
@@ -207,33 +219,65 @@ final class ConnectorEntityService(
   def rotateCredential(
       id: ConnectorId,
       newCredentialPlaintext: String,
-      user: AuthenticatedUser
+      user: AuthenticatedUser,
+      // HEL-2274: moves the Connector in the same transaction as the credential entered for the new address.
+      newBaseUrl: Option[String] = None,
+      // HEL-2274: the stored address the caller saw. A request names this, a new base URL, or both.
+      expectedBaseUrl: Option[String] = None
   ): Future[Either[ServiceError, (Connector, Int)]] =
     if (newCredentialPlaintext.trim.isEmpty)
       Future.successful(Left(ServiceError.BadRequest("credential is required")))
     else
       // HEL-504 D3: an `oauth2` connector's token comes from the owner's Google grant, so a rotated credential would be silently ignored.
       connectorRepo.findByIdOwned(id, user).flatMap {
-        case Some(c) if Try(c.config.parseJson.asJsObject).toOption.exists(GoogleSheetsConnectorRules.isOAuth2) =>
+        case None => Future.successful(Left(ServiceError.NotFound("Connector not found")))
+        case Some(c) if Try(StoredJson.parse(c.config).asJsObject).toOption.exists(GoogleSheetsConnectorRules.isOAuth2) =>
           Future.successful(Left(ServiceError.BadRequest("This connector has no credential to rotate: its token comes from the owner's Google grant")))
-        case _ =>
-          connectorRepo
-            .rotateCredential(
-              id                     = id,
-              newCredentialPlaintext = newCredentialPlaintext,
-              credentialName         = "Connector credential (rotated)",
-              user                   = user
-            )
-            .flatMap {
-              case Right(connector)                => dependentCount(id).map(n => Right((connector, n)))
-              case Left(ConnectorRotationNotFound) => Future.successful(Left(ServiceError.NotFound("Connector not found")))
-              // HEL-955 design.md D4a: rotation refuses a pending Connector -- named 400-class error
-              // directing the caller to the completion path (rotation is not completion).
-              case Left(ConnectorRotationPending) =>
-                Future.successful(Left(ServiceError.BadRequest(
-                  "This Connector is pending completion; use the completion link to bind its credential, not rotation"
-                )))
-            }
+        // HEL-2274: a credential is only bound when the request says which address it is for. A pending Connector goes on to its own
+        // refusal below.
+        case Some(existing) if !existing.isPending && newBaseUrl.isEmpty && expectedBaseUrl.isEmpty =>
+          Future.successful(Left(ServiceError.BadRequest(
+            "Say which address this credential is for: reload the page and try again, or send expectedBaseUrl with the connector's base URL"
+          )))
+        case Some(existing) =>
+          val baseUrl = newBaseUrl.map(_.trim)
+          val checked = baseUrl.fold[Either[String, Unit]](Right(()))(url =>
+            if (url.isEmpty) Left("baseUrl must not be empty") else checkCreateTimeEgress(url)
+          )
+          checked match {
+            case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
+            case Right(()) => rotateChecked(id, newCredentialPlaintext, user, baseUrl, expectedBaseUrl.getOrElse(existing.baseUrl))
+          }
+      }
+
+  private def rotateChecked(
+      id: ConnectorId,
+      newCredentialPlaintext: String,
+      user: AuthenticatedUser,
+      newBaseUrl: Option[String],
+      checkedBaseUrl: String
+  ): Future[Either[ServiceError, (Connector, Int)]] =
+    connectorRepo
+      .rotateCredential(
+        id                     = id,
+        newCredentialPlaintext = newCredentialPlaintext,
+        credentialName         = "Connector credential (rotated)",
+        user                   = user,
+        newBaseUrl             = newBaseUrl,
+        expectedBaseUrl        = Some(checkedBaseUrl)
+      )
+      .flatMap {
+        case Right(connector)                => dependentCount(id).map(n => Right((connector, n)))
+        case Left(ConnectorRotationNotFound) => Future.successful(Left(ServiceError.NotFound("Connector not found")))
+        // HEL-955 design.md D4a: rotation refuses a pending Connector -- named 400-class error
+        // directing the caller to the completion path (rotation is not completion).
+        case Left(ConnectorRotationPending) =>
+          Future.successful(Left(ServiceError.BadRequest(
+            "This Connector is pending completion; use the completion link to bind its credential, not rotation"
+          )))
+        case Left(ConnectorRotationRowChanged) =>
+          Future.successful(Left(ServiceError.Conflict("This connector changed while you were editing it: reload and try again")))
+        case Left(ConnectorRotationByToken) => Future.successful(Left(ServiceError.Forbidden(TokenCannotMove)))
       }
 
   def delete(id: ConnectorId, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =

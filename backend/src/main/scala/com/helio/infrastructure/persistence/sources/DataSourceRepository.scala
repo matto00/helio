@@ -117,7 +117,7 @@ class DataSourceRepository(
     for {
       raw <- row.pagingWarning
       at  <- row.pagingObservedAt
-      stop <- Try(PagingEarlyStop.fromFacts(raw.parseJson.asJsObject)).toOption
+      stop <- Try(PagingEarlyStop.fromFacts(StoredJson.parse(raw).asJsObject)).toOption
     } yield PagingWarning(stop, at)
 
   /** HEL-1901: sets or clears each REST source's paging warning from a run's conclusive observations, on the privileged
@@ -263,7 +263,7 @@ object DataSourceRepository {
   implicit val schemaFieldsColumnType: BaseColumnType[Vector[SchemaField]] =
     MappedColumnType.base[Vector[SchemaField], String](
       _.toJson.compactPrint,
-      { text => SchemaParseCounters.fullParseHook(text); text.parseJson.convertTo[Vector[SchemaField]] }
+      { text => SchemaParseCounters.fullParseHook(text); StoredJson.parse(text).convertTo[Vector[SchemaField]] }
     )
 
   case class DataSourceRow(
@@ -340,7 +340,7 @@ object DataSourceRepository {
    *  as a small parsing helper for tests (and for `PipelineRowJson.parseStaticRows`'s
    *  `raw: String`-taking overload, which pre-migration test fixtures still exercise). */
   def parseStaticPayload(raw: String): JsObject =
-    JsonParser(raw) match {
+    StoredJson.parse(raw) match {
       case obj: JsObject => obj
       case _             => JsObject.empty
     }
@@ -349,7 +349,7 @@ object DataSourceRepository {
    *  current `path` key and the legacy `filePath` key (HEL-237 regression
    *  fix). Returns `None` if neither is present. */
   def csvPathFromRawConfig(raw: String): Option[String] =
-    JsonParser(raw) match {
+    StoredJson.parse(raw) match {
       case obj: JsObject =>
         obj.fields.get("path").orElse(obj.fields.get("filePath")).collect {
           case JsString(p) => p

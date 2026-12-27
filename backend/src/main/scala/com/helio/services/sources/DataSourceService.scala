@@ -295,7 +295,9 @@ object DataSourceService {
     if (req.name.trim.isEmpty) Left(ServiceError.BadRequest("name is required"))
     else if (req.rows.size > maxRows) Left(ServiceError.BadRequest(s"Payload exceeds the maximum of $maxRows rows"))
     else if (RequestNameLimits.problem(req.columns.map(_.name)).isDefined) Left(ServiceError.BadRequest(RequestNameLimits.Message)) // HEL-2221
-    else RequestValidation.validateTag(req.tag).left.map(ServiceError.BadRequest(_)).flatMap { tag =>
+    // HEL-2270: the names first, before any message that quotes one.
+    else DatasetRowValidator.unstorableName(req.columns.map(_.name)).toLeft(()).flatMap(_ => RequestValidation.validateTag(req.tag))
+      .left.map(ServiceError.BadRequest(_)).flatMap { tag =>
       // HEL-906 cycle 5: every column's `type` must resolve to a canonical DataFieldType; every bad column is named at once.
       val invalidColumns = req.columns.flatMap { col =>
         DataFieldType.validateAndCanonicalize(col.`type`) match {

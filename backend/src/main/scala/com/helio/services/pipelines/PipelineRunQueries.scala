@@ -3,7 +3,7 @@ package com.helio.services.pipelines
 import com.helio.services.ServiceError
 import com.helio.api.protocols.pipelines.{AssertionFailureDetail, AssertionSummary, LatestRunResponse, PipelineRunRecord, PagingStopResponse, RunResultResponse, RunTruncationRecord, TruncatedReadResponse}
 import com.helio.domain.connectors.PagingEarlyStop
-import com.helio.domain.model.{AuthenticatedUser, Pipeline, PipelineId, PipelineRunId, TruncatedRead}
+import com.helio.domain.model.{AuthenticatedUser, Pipeline, PipelineId, PipelineRunId, StoredJson, TruncatedRead}
 import com.helio.domain.engine.{PipelineRowJson, SourceReadLimits}
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunRepository}
 import com.helio.infrastructure.persistence.pipelines.PipelineRunRepository.{PipelineRunAssertionRow, PipelineRunRow}
@@ -179,7 +179,7 @@ private[pipelines] final class PipelineRunQueries(
     * request for every other run. */
   private def parseTruncationRecord(json: String): Option[RunTruncationRecord] =
     Try {
-      val obj = json.parseJson.asJsObject
+      val obj = StoredJson.parse(json).asJsObject
       val primaryAvailableRowCount = obj.fields.get("primaryAvailableRowCount").flatMap {
         case JsNull => None
         case other  => Some(other.convertTo[Long])

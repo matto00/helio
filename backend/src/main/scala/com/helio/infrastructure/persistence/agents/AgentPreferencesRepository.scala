@@ -1,7 +1,7 @@
 package com.helio.infrastructure.persistence.agents
 
 import com.helio.infrastructure.persistence.DbContext
-import com.helio.domain.model.{AgentPreferences, UserId}
+import com.helio.domain.model.{AgentPreferences, StoredJson, UserId}
 import slick.jdbc.PostgresProfile.api._
 import spray.json.DefaultJsonProtocol._
 import spray.json._
@@ -53,7 +53,7 @@ class AgentPreferencesRepository(ctx: DbContext)(implicit ec: ExecutionContext) 
    *  deliberately hardcoded, never `sys.env`-read, mirroring `extras`'s own hardcoded
    *  `JsObject.empty` fallback. */
   private def rowToDomain(row: AgentPreferencesRow): AgentPreferences = {
-    val fields = row.preferences.parseJson.asJsObject.fields
+    val fields = StoredJson.parse(row.preferences).asJsObject.fields
     AgentPreferences(
       userId              = UserId(row.userId.toString),
       defaultSeriesColors = fields.get("defaultSeriesColors").map(_.convertTo[Vector[String]]),

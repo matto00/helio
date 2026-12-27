@@ -1,7 +1,6 @@
 package com.helio.domain.connectors
 
-import com.helio.domain.model.TwitchDataset
-import com.helio.services.sources.WebhookPayloadReader
+import com.helio.domain.model.{StorableJson, TwitchDataset}
 import spray.json._
 
 import java.time.Instant
@@ -24,7 +23,7 @@ private[connectors] object TwitchReplies {
   private val Replacement = 0xfffd.toChar
 
   /** `None` when the reply does not hold what the dataset needs. Follower names and titles are other people's free text: a character storage
-   *  cannot hold (see [[WebhookPayloadReader.storableText]]) is replaced, so one viewer's name can never break the source. */
+   *  cannot hold (see [[StorableJson.storableText]]) is replaced, so one viewer's name can never break the source. */
   def rows(dataset: TwitchDataset, channel: String, body: String): Option[Vector[JsValue]] =
     // spray reads a raw U+FFFF as the end of its input, so it goes before the parse.
     Try(body.replace(0xffff.toChar, Replacement).parseJson.asJsObject.fields).toOption.flatMap { f =>
@@ -58,7 +57,7 @@ private[connectors] object TwitchReplies {
     f.get("data").collect { case JsArray(elements) if elements.forall(_.isInstanceOf[JsObject]) => elements.map(_.asJsObject.fields) }
 
   private def text(f: Map[String, JsValue], name: String): Option[JsString] =
-    f.get(name).collect { case JsString(s) => JsString(if (WebhookPayloadReader.storableText(s)) s else clean(s)) }
+    f.get(name).collect { case JsString(s) => JsString(if (StorableJson.storableText(s)) s else clean(s)) }
 
   /** A surrogate pair is one code point and stays; U+0000, U+FFFF and a lone surrogate are replaced. */
   private def clean(s: String): String = {

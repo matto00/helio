@@ -11,7 +11,7 @@ import com.helio.api.protocols.patchsets.{EditOutcome, PatchSet, PatchSetApplyRe
 import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.panels.PanelConfigCodec
-import com.helio.domain.model.{AuthenticatedUser, DataSourceId, OutputId, PatchSetApplicationId, PipelineId}
+import com.helio.domain.model.{AuthenticatedUser, DataSourceId, OutputId, PatchSetApplicationId, PipelineId, StoredJson}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.services.sources.SourceService
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -20,7 +20,7 @@ import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.patchsets.PatchSetApplicationRepository
 import PatchSetApplicationRepository.{JournaledCreatedChildren, JournaledCreatedDataset, JournaledEdit, JournaledInlineSource, PatchSetApplicationRecord}
 import org.slf4j.LoggerFactory
-import spray.json.{JsValue, JsonParser}
+import spray.json.JsValue
 
 import java.time.Instant
 import java.util.UUID
@@ -257,7 +257,7 @@ final class PatchSetApplyService(
     (edit.action, outcome.newId) match {
       case (_: ResolvedAction.DataSourceCreate, Some(id)) =>
         dataSourceRepo.readCreatedDatasetStamp(DataSourceId(id), user).map {
-          case Some((createdAt, schemaText)) => Some(JournaledCreatedDataset(Some(createdAt), schemaText.map(JsonParser(_))))
+          case Some((createdAt, schemaText)) => Some(JournaledCreatedDataset(Some(createdAt), schemaText.map(StoredJson.parse)))
           case None =>
             log.warn(s"edit ${edit.index}: could not read back the data source the create made; undo will fall back to the apply time")
             None
@@ -338,7 +338,7 @@ final class PatchSetApplyService(
         Future.traverse(list) { source =>
           dataSourceRepo.readCreatedDatasetStamp(DataSourceId(source.id), user).map {
             case Some((createdAt, Some(schemaText))) =>
-              source.copy(createdDataset = Some(JournaledCreatedDataset(Some(createdAt), Some(JsonParser(schemaText)))))
+              source.copy(createdDataset = Some(JournaledCreatedDataset(Some(createdAt), Some(StoredJson.parse(schemaText)))))
             case _ => source
           }.recover { case NonFatal(ex) =>
             log.warn(s"could not record the dataset an inline root source made: ${ex.getClass.getSimpleName}")

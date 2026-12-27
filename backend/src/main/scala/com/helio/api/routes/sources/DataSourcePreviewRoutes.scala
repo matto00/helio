@@ -1,6 +1,6 @@
 package com.helio.api.routes.sources
 
-import com.helio.api.http.{CsvUploadGate, RateLimitDirective}
+import com.helio.api.http.{CsvUploadGate, DatasetBody, RateLimitDirective}
 import com.helio.api.routes.{SchemaResponse, SchemaShells, ServiceResponse}
 import com.helio.api.routes.SchemaHold.schemaHold
 import com.helio.domain.connectors.SchemaUnits
@@ -65,7 +65,7 @@ final class DataSourcePreviewRoutes(
                 ServiceResponse.run(dataSourceService.refresh(sourceId, payload, user, unit))(ds =>
                   SchemaResponse(StatusCodes.OK, SchemaShells.source(DataSourceResponse.fromDomain(ds, ds.inferredSchema))))
               concat(
-                entity(as[StaticDataPayload])(payload => refreshed(Some(payload))),
+                entity(DatasetBody.of[StaticDataPayload])(payload => refreshed(Some(payload))),
                 refreshed(None)
               )
             }

@@ -298,11 +298,12 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
         <>
           <section className="source-detail-panel__schema-edit" aria-label="Schema">
             <h4 className="eyebrow source-detail-panel__section-title">Schema</h4>
-            <DatasetSchemaEditor sourceId={source.id} />
+            {/* HEL-2286: keyed by id, so no form, error or edit of one dataset is carried to another. */}
+            <DatasetSchemaEditor key={source.id} sourceId={source.id} />
           </section>
           <section className="source-detail-panel__rows" aria-label="Rows">
             <h4 className="eyebrow source-detail-panel__section-title">Rows</h4>
-            <DatasetRowGrid sourceId={source.id} />
+            <DatasetRowGrid key={source.id} sourceId={source.id} />
           </section>
         </>
       ) : (

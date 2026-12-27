@@ -157,10 +157,7 @@ test.describe("HEL-1717 connector Advanced headers", () => {
         (r) => r.method() === "PATCH" && r.url().includes(`/api/connectors/${connectorId}`),
       );
       await rename.getByRole("button", { name: "Save changes" }).click();
-      expect((await patch).postDataJSON() as unknown).toStrictEqual({
-        name: `${name}-r`,
-        baseUrl: "https://hel1717-guard.invalid",
-      });
+      expect((await patch).postDataJSON() as unknown).toStrictEqual({ name: `${name}-r` });
       expect(storedConfig(connectorId, userId)).toMatchObject({
         defaultHeaders: { "Content-Type": "application/json", "apollo-require-preflight": "true" },
       });

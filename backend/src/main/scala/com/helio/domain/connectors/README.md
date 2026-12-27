@@ -69,7 +69,12 @@ present). The flag is `s3Source` (off for every tier).
 ### Prefix and glob sources (HEL-583)
 
 With `objectMatch: "prefix" | "glob"` a `gcs` or `s3` source reads every matching object as one row set. `ObjectStorageDriverCore` branches to
-`ObjectUnionRead` on the same owner gate, deadline, permit and rows pool; the single-object path is unchanged.
+`ObjectUnionRead` on the same owner gate, deadline, permit and rows pool; a single-object source does not go through it.
+
+**Preview columns** (HEL-2268). Every preview shows the first 10 rows, flattened. A prefix or glob source previews the union a run reads. A
+single-object source reads the first 100 rows, as schema inference does, and `ObjectPreviewRows` classifies nested objects over all of them; a column
+none of the 10 shown rows holds is null in the first. So its preview has the schema's columns and is refused by the same nested-name limits. A run
+reads up to the row cap, so past 100 rows it can have columns the schema and preview do not.
 
 - **Permission.** Listing needs `storage.objects.list` / `s3:ListBucket`, which a key that only reads objects does not have. The clients'
   `openBucket` gives an `ObjectBucketSession` (list, stat, pinned read) whose failures are typed (`ObjectFailure`), so a refused listing names the
@@ -202,6 +207,15 @@ with a clear error.
   the run's CSV and `dataset` loads (a `SourceReadLimitException` naming the source). Code that holds names a source chose uses `DistinctNames`/`ColumnPositions`
   (`java.util` hashed collections), never `distinct` or a Scala `mutable` hashed collection.
 - File kinds and `dataset`: none.
+
+### The credential stays with its address (HEL-2274)
+
+A REST Connector's stored credential belongs to the origin (scheme, host, effective port; `SecretDestination.sameOrigin`) it was
+entered for. Moving to another origin means entering it again: `PATCH` refuses the move while a secret is bound, and
+`PUT .../credential` takes the new `baseUrl` with the credential. A credential is only bound when the request names the address
+it is for (`expectedBaseUrl`, `baseUrl`, or both), or when the address cannot have changed (create, and a pending Connector).
+Both writes lock the row and decide on it
+(`ConnectorAddressWrites`); any new write of `connectors.base_url` belongs there.
 
 ### Custom request headers (`defaultHeaders`, HEL-1717)
 

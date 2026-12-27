@@ -146,6 +146,8 @@ The owner's steps before turning it on, in order:
    `HELIO_APP_URL` set (without it Connect answers `503 TWITCH_UNAVAILABLE`).
 6. Turn the flag on: `twitchSource=owner` first. **Before it goes on for users, account deletion and data export (HEL-562) must be live**
    (owner decision, 2026-12-25). The e2e backend runs with `twitchSource=owner` and placeholder `TWITCH_*` values.
+   **HEL-2283 must also be done before it goes on for users**, next to HEL-562 and HEL-2272: nothing yet tells a user where to reconnect,
+   and the Disconnect button is hidden while the flag is off.
 
 ## Running the e2e specs that need Google Sheets
 
