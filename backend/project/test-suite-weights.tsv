@@ -1,4 +1,4 @@
-# SuiteName<TAB>seconds (regenerated from CI JUnit artifacts by gen-test-suite-weights.py; mean of 11 runs: 51866728757 51872088642 51899300766 51907297012 52001111270 52009742991 52016547302 52023564505 52077697853 52096747191 52137452251; + max(1.0, setup) s/suite, setup from test-suite-setup.tsv (143 rows; absent suite = 1.0)). A suite added later gets its row from a run that includes it: fresh JUnit time + max(1.0, measured setup).
+# SuiteName<TAB>seconds (regenerated from CI JUnit artifacts by gen-test-suite-weights.py; mean of 13 runs: 51866728757 51872088642 51899300766 51907297012 52001111270 52009742991 52016547302 52023564505 52077697853 52096747191 52137452251 51988566645 52059620493; + max(1.0, setup) s/suite, setup from test-suite-setup.tsv (143 rows; absent suite = 1.0)). A suite added later gets its row from a run that includes it: fresh JUnit time + max(1.0, measured setup).
 DevEnvSpec	1.008
 ScalaTestSummaryGuardSpec	1.013
 com.helio.api.ApiRoutesAclAndMeSpec	8.079
@@ -149,6 +149,7 @@ com.helio.api.routes.auth.PasswordResetLogSpec	13.539
 com.helio.api.routes.auth.PasswordResetRequestRoutesSpec	7.073
 com.helio.api.routes.auth.PasswordResetRevocationSpec	16.290
 com.helio.api.routes.auth.PasswordResetSeamSpec	1.967
+com.helio.api.routes.auth.PasswordResetSigningSecretSpec	4.269
 com.helio.api.routes.auth.PasswordResetTimingSpec	12.825
 com.helio.api.routes.auth.PasswordResetWebhookSpec	6.403
 com.helio.api.routes.auth.RegisterGoogleHintRoutesSpec	1.477
@@ -318,6 +319,7 @@ com.helio.api.routes.pipelines.OutputRoutesSortFilterSpec	1.892
 com.helio.api.routes.pipelines.OutputRoutesSpec	3.257
 com.helio.api.routes.pipelines.OutputSameHashRoutesSpec	1.179
 com.helio.api.routes.pipelines.OutputWriteGrantPatchSetRlsSpec	1.512
+com.helio.api.routes.pipelines.PartDeleteDraftSaveRowsSpec	4.446
 com.helio.api.routes.pipelines.PipelineAclSpec	1.904
 com.helio.api.routes.pipelines.PipelineAnalyzeCanRunRoutesSpec	1.951
 com.helio.api.routes.pipelines.PipelineAnalyzeProposalRoutesSpec	1.896
@@ -470,6 +472,7 @@ com.helio.api.routes.sources.SourceScopedSampleRoutesSpec	7.827
 com.helio.api.routes.sources.SqlTlsRoutesSpec	4.784
 com.helio.api.routes.sources.UploadRoutesSpec	4.048
 com.helio.api.routes.sources.WebhookAutoRunWiringSpec	3.539
+com.helio.api.routes.sources.WebhookBodyReaderSpec	2.301
 com.helio.api.routes.sources.WebhookDensestDeliverySpec	2.873
 com.helio.api.routes.sources.WebhookIncrementalAppendSpec	7.000
 com.helio.api.routes.sources.WebhookIncrementalAutoRunLimitSpec	3.345
@@ -496,6 +499,16 @@ com.helio.api.routes.sources.WebhookPipelineRunSpec	8.758
 com.helio.api.routes.sources.WebhookRoundTripSpec	22.942
 com.helio.api.routes.sources.WebhookRowWidthSpec	9.569
 com.helio.api.routes.sources.WebhookSchemaSeamSpec	1.913
+com.helio.api.routes.sources.WebhookSignedAddressLimitSpec	8.221
+com.helio.api.routes.sources.WebhookSignedExposureSpec	16.729
+com.helio.api.routes.sources.WebhookSignedNoteSpec	10.065
+com.helio.api.routes.sources.WebhookSignedSchemaSeamSpec	3.305
+com.helio.api.routes.sources.WebhookSignedSharedSenderSpec	7.181
+com.helio.api.routes.sources.WebhookSignedStatusRowsSpec	13.594
+com.helio.api.routes.sources.WebhookSignedUniformitySpec	9.865
+com.helio.api.routes.sources.WebhookSignedWorkSpec	3.422
+com.helio.api.routes.sources.WebhookSigningSecretBodySpec	24.948
+com.helio.api.routes.sources.WebhookSigningSecretSpec	13.182
 com.helio.api.routes.sources.WideSchemaListMeasureSpec	1.001
 com.helio.api.routes.telemetry.ProductEventRoutesSpec	2.701
 com.helio.api.routes.twitch.TwitchAccountDeletionSpec	2.987
@@ -954,6 +967,8 @@ com.helio.infrastructure.persistence.V150DashboardWriteAccessMigrationSpec	6.104
 com.helio.infrastructure.persistence.V170WebhookIngestNonSuperuserSpec	1.056
 com.helio.infrastructure.persistence.V171TwitchGrantNonSuperuserSpec	1.056
 com.helio.infrastructure.persistence.V172IncrementalSyncNonSuperuserSpec	1.042
+com.helio.infrastructure.persistence.V173SigningSecretsNonSuperuserSpec	1.060
+com.helio.infrastructure.persistence.V174DeleteUnreadSnapshotsMigrationSpec	1.624
 com.helio.infrastructure.persistence.V96CanonicalizeInferredSchemaTypeMigrationSpec	3.027
 com.helio.infrastructure.persistence.V98PipelineRootsGuardSpec	10.008
 com.helio.infrastructure.persistence.V98PipelineRootsMigrationSpec	3.256
@@ -995,12 +1010,14 @@ com.helio.infrastructure.persistence.pipelines.AutoRunDebounceWriteGenerationGra
 com.helio.infrastructure.persistence.pipelines.BinaryRefRepositorySpec	1.091
 com.helio.infrastructure.persistence.pipelines.CsvBlankCellsNullSnapshotSpec	1.130
 com.helio.infrastructure.persistence.pipelines.MultiRootIsolationSpec	1.203
+com.helio.infrastructure.persistence.pipelines.NodeSnapshotBatchStatementSpec	1.422
 com.helio.infrastructure.persistence.pipelines.NodeSnapshotBatchedWriteSpec	4.025
 com.helio.infrastructure.persistence.pipelines.NodeSnapshotCardinalityBatchSpec	1.095
 com.helio.infrastructure.persistence.pipelines.NodeSnapshotOverwriteRowsWithSpec	1.081
 com.helio.infrastructure.persistence.pipelines.OutputDeleteRacesPanelCreateSpec	1.478
 com.helio.infrastructure.persistence.pipelines.OutputHistoryBatchedThinSpec	43.564
 com.helio.infrastructure.persistence.pipelines.OutputHistoryRepositorySpec	1.822
+com.helio.infrastructure.persistence.pipelines.PartDeleteSnapshotRowsSpec	1.925
 com.helio.infrastructure.persistence.pipelines.PipelineAutoRunDebounceRepositorySpec	1.129
 com.helio.infrastructure.persistence.pipelines.PipelineCascadeLockOrderRaceSpec	1.349
 com.helio.infrastructure.persistence.pipelines.PipelineCycleGraphQueriesSpec	1.281
@@ -1262,6 +1279,7 @@ com.helio.services.pipelines.NewestObjectRunSpec	1.720
 com.helio.services.pipelines.NodeCapabilitiesParitySpec	1.015
 com.helio.services.pipelines.NodePayloadHistoryRetentionSpec	1.989
 com.helio.services.pipelines.NodePayloadHistoryWriteSpec	4.397
+com.helio.services.pipelines.NodeSnapshotWriterGuardSpec	1.257
 com.helio.services.pipelines.ObjectSourceRunGuardSpec	1.438
 com.helio.services.pipelines.OrphanedRunReaperSpec	1.960
 com.helio.services.pipelines.OutputBackfillGrantRecheckSpec	1.277
@@ -1280,6 +1298,7 @@ com.helio.services.pipelines.OutputHistoryRetentionPrivilegedSpec	1.103
 com.helio.services.pipelines.OutputHistoryRetentionServiceSpec	1.586
 com.helio.services.pipelines.OutputInsightRetentionSpec	1.445
 com.helio.services.pipelines.OutputPatchGrantRecheckSpec	2.074
+com.helio.services.pipelines.PartDeleteLateWriteRaceSpec	3.162
 com.helio.services.pipelines.PayloadOptInWriteValidationSpec	1.279
 com.helio.services.pipelines.PipelineAnalyzeAnalyzeWithAiSpec	1.152
 com.helio.services.pipelines.PipelineAnalyzeConciseByteBudgetSpec	1.759
@@ -1492,6 +1511,8 @@ com.helio.services.sources.formats.ParquetChildProcessSpec	13.672
 com.helio.services.sources.formats.ParquetHostileFileSpec	23.391
 com.helio.services.sources.formats.ParquetParentChecksSpec	1.693
 com.helio.services.sources.formats.ParquetRowsSpec	13.787
+com.helio.services.sources.signing.UnverifiedBodyPoolSpec	1.045
+com.helio.services.sources.signing.WebhookSignatureSchemeSpec	1.022
 com.helio.services.telemetry.AdminUsageServiceSpec	1.195
 com.helio.services.telemetry.AdminUsageTotalsSpec	2.764
 com.helio.services.telemetry.ProductEventRegistrySpec	1.012
