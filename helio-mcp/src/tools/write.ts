@@ -74,19 +74,21 @@ export function registerWriteTools(server: McpServer, api: HelioApi): void {
   server.registerTool(
     "create_connector",
     {
-      title: "Create connector (unauthenticated hosts only)",
+      title: "Create connector",
       description:
-        "Create a Connector for an UNAUTHENTICATED host only (authType: none) — the one gap that " +
-        "blocks an MCP-only client from authoring a REST source from a clean workspace (HEL-886). " +
-        "This tool accepts NO credential under any key: `auth`/`apiKey`/`token`/`password`/" +
-        "`credential` are all REJECTED with a validation error, and credentials are never returned " +
-        'by this or any tool. If the host actually needs a credential, pass `authType: "bearer"` ' +
-        'or `"api_key"` to get an actionable refusal naming the human-completed path — no ' +
-        "Connector is created in that case. `kind` defaults to `rest_api`. On success the result " +
-        "carries a constant `note`: if the host in fact requires authentication, requests through " +
-        "it will fail with 401/403 and a human must create a credentialed Connector at " +
-        "/connectors — this applies even when `authType` was omitted and defaulted to `none`. " +
-        "Use the returned `id` as `connectorId` for create_rest_data_source.",
+        "Create a Connector (a saved API host), e.g. to author a REST source from a clean workspace. " +
+        "This tool accepts NO secret under any key: `auth`/`apiKey`/`token`/`password`/`credential` " +
+        "are all REJECTED with a validation error, and no tool returns a stored secret. " +
+        "`authType` omitted or `none` creates a ready Connector for an unauthenticated host: use the " +
+        "returned `id` as `connectorId` for create_rest_data_source. If that host does require " +
+        "authentication, requests fail with 401/403. " +
+        "Any other `authType` creates a PENDING Connector and returns `connectorId`, `completionUrl` " +
+        "and `expiresAt` (no `id`): give the URL to a human, who types the secret on that page; the " +
+        "Connector cannot be used until then. `bearer`: a token. `api_key`: also pass `apiKeyName` " +
+        "and `apiKeyPlacement` (header|query). `oauth2_client_credentials` (the API signs in with " +
+        "OAuth 2.0 client credentials): also pass `clientCredentials` {tokenUrl, clientId, scope?, " +
+        "clientAuth?: basic|body}, with `https` for both tokenUrl and baseUrl; the human types the " +
+        "client secret. `kind` defaults to `rest_api`.",
       inputSchema: createConnectorSchema,
     },
     (input) => createConnectorHandler(api, input),
@@ -98,8 +100,8 @@ export function registerWriteTools(server: McpServer, api: HelioApi): void {
       title: "Create data source (REST API)",
       description:
         "Create a `rest_api` data source against an existing Connector — call list_connectors first " +
-        "to obtain a connectorId, or create_connector if none exist yet (unauthenticated hosts " +
-        "only). This tool accepts NO url or auth/credential field of any kind — " +
+        "to obtain a connectorId, or create_connector if none exist yet. " +
+        "This tool accepts NO url or auth/credential field of any kind — " +
         "the Connector's configured auth is resolved and applied server-side, never passed through " +
         "this call, and credentials are never returned by this or any tool. An `auth`/`apiKey`/`token`/" +
         "`password`/`credential` field is REJECTED with a validation error naming connectorId, not " +

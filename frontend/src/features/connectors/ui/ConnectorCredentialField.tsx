@@ -5,13 +5,20 @@
 // can mount it directly rather than extracting it retroactively later.
 
 import { FormField, Select, TextField } from "../../../shared/ui/index";
+import {
+  CLIENT_CREDENTIALS,
+  emptyClientCredentialsFields,
+  type ClientCredentialsFields,
+} from "../clientCredentials";
 import type { ApiKeyPlacement, ConnectorAuthType } from "../types/connector";
+import { ClientCredentialsInputs } from "./ClientCredentialsInputs";
 import "./ConnectorCredentialField.css";
 
 const AUTH_TYPE_OPTIONS = [
   { value: "none", label: "No auth" },
   { value: "bearer", label: "Bearer token" },
   { value: "api_key", label: "API key" },
+  { value: CLIENT_CREDENTIALS, label: "OAuth 2.0 client credentials" },
 ];
 
 const PLACEMENT_OPTIONS = [
@@ -24,10 +31,18 @@ export interface ConnectorCredentialFieldValue {
   credential: string;
   apiKeyName: string;
   apiKeyPlacement: ApiKeyPlacement;
+  /** HEL-595: used only for `oauth2_client_credentials`; `credential` is then the client secret. */
+  clientCredentials: ClientCredentialsFields;
 }
 
 export function emptyConnectorCredentialFieldValue(): ConnectorCredentialFieldValue {
-  return { authType: "none", credential: "", apiKeyName: "", apiKeyPlacement: "header" };
+  return {
+    authType: "none",
+    credential: "",
+    apiKeyName: "",
+    apiKeyPlacement: "header",
+    clientCredentials: emptyClientCredentialsFields(),
+  };
 }
 
 interface ConnectorCredentialFieldProps {
@@ -64,9 +79,18 @@ export function ConnectorCredentialField({
   // strings per mode instead of `.toLowerCase()`-ing an acronym label
   // ("API key value" -> "api key value" reads as a typo, not a lowered
   // sentence).
-  const credentialLabel = value.authType === "api_key" ? "API key value" : "Bearer token value";
-  const newCredentialLabel =
-    value.authType === "api_key" ? "New API key value" : "New bearer token value";
+  const clientCredentials = value.authType === CLIENT_CREDENTIALS;
+  const credentialLabel = clientCredentials
+    ? "Client secret"
+    : value.authType === "api_key"
+      ? "API key value"
+      : "Bearer token value";
+  // HEL-595: a client secret is asked for again when the sign-in settings change, so it is not necessarily a new one.
+  const newCredentialLabel = clientCredentials
+    ? "Client secret"
+    : value.authType === "api_key"
+      ? "New API key value"
+      : "New bearer token value";
   const credentialRequired = value.authType !== "none";
 
   // Rotation replaces the credential value only (design.md Decision 1) — the
@@ -122,13 +146,22 @@ export function ConnectorCredentialField({
         </>
       )}
 
+      {clientCredentials && (
+        <ClientCredentialsInputs
+          value={value.clientCredentials}
+          onChange={(next) => onChange({ ...value, clientCredentials: next })}
+          idPrefix={idPrefix}
+          disabled={disabled}
+        />
+      )}
+
       {credentialRequired && (
         <FormField
           label={mode === "rotate" ? newCredentialLabel : credentialLabel}
           htmlFor={`${idPrefix}-credential`}
           hint={
             mode === "rotate"
-              ? "The old credential is permanently deleted once this is saved — this cannot be undone."
+              ? `The old ${clientCredentials ? "client secret" : "credential"} is permanently deleted once this is saved — this cannot be undone.`
               : // HEL-824 skeptic-final-1.md non-blocking suggestion: this is a
                 // type="password" input, so "shown once" is inaccurate -- it is
                 // never shown/displayed at all, only entered.

@@ -55,7 +55,7 @@ private[api] final class ApiRoutesPipelineWiring(
     panelRepo: PanelRepository,
     dataSourceRepo: DataSourceRepository,
     fileSystem: FileSystem,
-    connector: RestApiConnectorDriver,
+    private[api] val connector: RestApiConnectorDriver,
     userRepo: UserRepository,
     pipelineRepo: PipelineRepository,
     pipelineStepRepo: PipelineStepRepository,

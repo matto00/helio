@@ -12,7 +12,8 @@ private[connectors] final class RestConnectorResolver(
     connectorRepoOpt: Option[ConnectorRepository],
     credentialRepoOpt: Option[ConnectorCredentialRepository],
     tokenSource: Option[ConnectorTokenSource] = None,
-    sheetsBaseUrl: String = GoogleSheetsApi.BaseUrl
+    sheetsBaseUrl: String = GoogleSheetsApi.BaseUrl,
+    clientCredentials: Option[ClientCredentialsTokenSource] = None
 )(implicit ec: ExecutionContext) {
 
   /** Resolves `config.connectorId` per `resolveContext` (design.md Decision 11): `Owned`
@@ -48,11 +49,25 @@ private[connectors] final class RestConnectorResolver(
         }
     }
 
-  /** The decrypted credential value for `connector` (`Left` when absent). Shared by [[buildResolvedRequest]] and the
-   *  HEL-1638 dry run's owned-connector path. */
-  def credentialFor(connector: Connector, config: RestApiConfig): Future[Either[String, String]] =
-    if (ConnectorAuthShape.parse(connector.config).authType == "oauth2") oauthToken(connector, config)
-    else storedCredentialFor(connector)
+  /** The credential a read of `connector` sends (`Left` when absent): the decrypted stored value, or a token. Shared by the driver's
+   *  request building and the HEL-1638 dry run's owned-connector path. */
+  def credentialFor(connector: Connector, config: RestApiConfig): Future[Either[String, ResolvedCredential]] = {
+    val shape = ConnectorAuthShape.parse(connector.config)
+    if (shape.authType == "oauth2") oauthToken(connector, config).map(_.map(ResolvedCredential(_)))
+    else if (shape.authType == ClientCredentialsRules.AuthType) clientCredentialsToken(connector, shape)
+    else storedCredentialFor(connector).map(_.map(ResolvedCredential(_)))
+  }
+
+  /** HEL-595 D4: the access token of the Connector's current settings and credential. The secret is decrypted only if one has to be fetched. */
+  private def clientCredentialsToken(connector: Connector, shape: ConnectorAuthShape): Future[Either[String, ResolvedCredential]] =
+    (shape.clientCredentials, clientCredentials) match {
+      case (None, _)    => Future.successful(Left(OAuthTokenMessages.Incomplete))
+      case (_, None)    => Future.successful(Left("OAuth client credentials reads are not configured on this server"))
+      case (Some(settings), Some(source)) =>
+        source.token(connector, settings, () => storedCredentialFor(connector))
+          .map(_.map(issued => ResolvedCredential(issued.value, Some(issued))))
+          .recover { case NonFatal(_) => Left(OAuthTokenMessages.Unavailable) }
+    }
 
   /** HEL-504 D5/D7: an `oauth2` Connector's credential is the OWNER's access token from the token source, never a stored one. The guard runs
    *  first, so a refused config (another method, a body, paging, another base URL, an unsupported provider) never reads or refreshes a token.

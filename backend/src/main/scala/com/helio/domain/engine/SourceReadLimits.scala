@@ -1,6 +1,6 @@
 package com.helio.domain.engine
 
-import com.helio.domain.connectors.{LargeReadGate, MultiObjectMessages, SqlTls, TwitchMessages}
+import com.helio.domain.connectors.{LargeReadGate, MultiObjectMessages, OAuthTokenMessages, SqlTls, TwitchMessages}
 import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model.{BigQuerySource, DataSource, GcsSource, RestApiConfig, RestSource, S3Source, SqlSource}
 import spray.json.{JsNull, JsNumber, JsValue}
@@ -120,7 +120,7 @@ object SourceReadLimits {
   def isLimitError(err: String): Boolean = {
     val e = withoutPagePrefix(err)
     e == FeatureFlags.GoogleSheetsOffMessage || e == FeatureFlags.GcsSourceOffMessage || e == FeatureFlags.BigQuerySourceOffMessage || e == FeatureFlags.S3SourceOffMessage || e.contains(ObjectTooLargeMarker) || e == TooManyValuesMessage || e == SqlTls.RefusedMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage ||
-    e == NestedNamesTooLongMessage || SchemaReadLimits.isLimitError(e) || MultiObjectMessages.isMessage(e) || TwitchMessages.isMessage(e) || e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
+    e == NestedNamesTooLongMessage || SchemaReadLimits.isLimitError(e) || MultiObjectMessages.isMessage(e) || OAuthTokenMessages.isMessage(e) || TwitchMessages.isMessage(e) || e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
     e.startsWith(BodyTooLargePrefix) || e.startsWith(MaxRequestsPrefix) || e.startsWith(StoredBodyLimitPrefix) ||
     e.startsWith(SqlPostgresFetchPrefix) || e.startsWith(SqlMysqlFetchPrefix) || e.startsWith(SqlBudgetPrefix) || isHeaderRowLimit(e) || e.startsWith(StoredRowCapPrefix) || e.startsWith(BigQueryTotalPrefix)
   }
@@ -206,11 +206,11 @@ object SourceReadLimits {
   /** `Retry-After` of a busy refusal (503): the bounded busy wait is 30 s, so the pool was full that long; 10 s spaces a retry without stranding the caller. */
   val BusyRetryAfterSeconds: Long = 10L
 
-  /** True for the busy refusals (the read pools, the owner's slots), with or without a `Page n: ` prefix, and for Twitch failing (HEL-2257): the
-   *  transient refusals that are not the caller's configuration, so the only ones answered 503 instead of 422. */
+  /** True for the busy refusals (the read pools, the owner's slots), with or without a `Page n: ` prefix, for an unavailable token URL (HEL-595)
+   *  and for Twitch failing (HEL-2257): transient, not the caller's configuration, so the only ones answered 503 instead of 422. */
   def isBusyError(err: String): Boolean = {
     val e = withoutPagePrefix(err)
-    e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage || TwitchMessages.isUpstream(e)
+    e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage || OAuthTokenMessages.isUnavailable(e) || TwitchMessages.isUpstream(e)
   }
 
   // ---- HEL-1987: the per-instance rows pool (owner ruling 2026-12-06, design D12; measurements.md) -----------------------------------

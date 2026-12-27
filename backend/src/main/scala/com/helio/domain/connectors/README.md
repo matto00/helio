@@ -172,13 +172,24 @@ socket timeout is set.
 ## Where auth lives
 
 `ConnectorAuthType` is the vocabulary: `none`, `bearer`, `api_key`, `basic`, `oauth2`, `service_account` (HEL-527, BigQuery
-only). For a Connector, `oauth2` is implemented for the `google_sheets` provider ONLY (HEL-504; `config.oauthProvider`, any other provider is
-refused at create, update and read). The `twitch` kind (HEL-2257) is `oauth2` with no Connector: `services/twitch/` holds the user's own grant,
-refreshes it under a database lease (one refresh at a time across instances) and validates it hourly, `TwitchConnectorDriver` reads with it, and
-every request goes through `TwitchHttp` over `PinnedExchange`. Its texts are `TwitchMessages`; the flag is `twitchSource`.
+only), `access_key` (S3) and `oauth2_client_credentials`. For a Connector, `oauth2` is implemented for the `google_sheets` provider ONLY
+(HEL-504; `config.oauthProvider`, any other provider is refused at create, update and read).
 Its token is never stored on the connector: `RestConnectorResolver` asks a `ConnectorTokenSource` for the connector OWNER's
-HEL-492 grant token on every read. Generic REST OAuth2 is HEL-595. A stored `oauth2` row with no provider fails the read
+HEL-492 grant token on every read. A stored `oauth2` row with no provider fails the read
 with a clear error.
+
+The `twitch` kind (HEL-2257) is `oauth2` with no Connector: `services/twitch/` holds the user's own grant, refreshes it under a
+database lease (one refresh at a time across instances) and validates it hourly, `TwitchConnectorDriver` reads with it, and every
+request goes through `TwitchHttp` over `PinnedExchange`. Its texts are `TwitchMessages`; the flag is `twitchSource`.
+
+`oauth2_client_credentials` (HEL-595, REST only) is a type of its own: its client secret IS a stored credential, and
+`config.clientCredentials` (`tokenUrl`, `clientId`, `scope`, `clientAuth`) says where it goes. `services/oauth` fetches the
+access token (`OAuthTokenClient`, over `PinnedExchange`) and keeps it in process memory only (`ClientCredentialsTokens`, one
+entry per Connector and version of credential row plus settings); `ClientCredentialsTokenSource` is the domain seam. A read
+whose cached token the API answers `401` is repeated once (`RestSignInRepeat`). Sign-in failures are the fixed
+`OAuthTokenMessages`; nothing of the token URL's reply is shown or logged. The secret goes only where its owner sent it:
+`ClientCredentialsRules` validates the shape, and changing the token URL, client id, another sign-in setting or the base
+URL's origin takes the secret again (`ClientCredentialsConnectorOps`, `ConnectorSignInWrites`).
 
 - REST: a stored `Connector` (`connectors` row). `ConnectorAuthShape` reads `config` (`authType` none | bearer |
   api_key | oauth2, `apiKeyName`, `apiKeyPlacement`, `oauthProvider`, `brand`, `defaultHeaders`, `implicit`); the secret is encrypted in
@@ -369,7 +380,7 @@ Background on the token, kept from before:
    access token, refreshing it when it expires within 60 s, or `NotConnected` / `ReauthorizationRequired` /
    `Unavailable`. The grant is per user (`google_sheets_grants`), not per connector, and is made through
    `POST /api/google-sheets/oauth/start`; its tokens are `connector_credentials` rows named `google-sheets:refresh` and
-   `google-sheets:access`. HEL-595 is generic REST OAuth2 and does not supply this token. A BigQuery source's
+   `google-sheets:access`. The client-credentials sign-in (HEL-595) does not supply this token. A BigQuery source's
    service-account key (HEL-527) is also a `connector_credentials` row, named `bigquery:<sourceId>` (one per source, so
    the name is a prefix, not a fixed pair). A future credentials list route must filter those two names AND every
    `bigquery:` row out: none of them belongs to a Connector.

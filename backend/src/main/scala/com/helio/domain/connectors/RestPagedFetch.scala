@@ -40,13 +40,17 @@ final class RestPagedFetch(
     reads: ReadReservations = ReadReservations.Off,
     // HEL-1987 D2: the read's rows account. Each page's kept rows are charged (non-waiting) as they are extracted, BEFORE the page's parse
     // reservation or the opt-in permit is released at the next `begin`/`finish`, so extracted rows are never priced by neither.
-    account: RowsAccount = null
+    account: RowsAccount = null,
+    // HEL-595: the source's own paging budget, when `totalTimeout` is only what a repeated read has left of it.
+    reportedTimeout: Option[FiniteDuration] = None
 )(implicit ec: ExecutionContext) {
 
   private def originOf(uri: Uri): (String, String, Int) = (uri.scheme.toLowerCase, uri.authority.host.address.toLowerCase, uri.effectivePort)
 
-  private def budgetText: String =
-    if (totalTimeout.toMillis % 1000 == 0) s"${totalTimeout.toSeconds} s" else s"${totalTimeout.toMillis} ms"
+  private def budgetText: String = {
+    val budget = reportedTimeout.getOrElse(totalTimeout)
+    if (budget.toMillis % 1000 == 0) s"${budget.toSeconds} s" else s"${budget.toMillis} ms"
+  }
 
   def fetch(request: HttpRequest, pagination: RestPagination, cap: Int): Future[Either[String, PagedRows]] = {
     val deadlineAt = nowMillis() + totalTimeout.toMillis

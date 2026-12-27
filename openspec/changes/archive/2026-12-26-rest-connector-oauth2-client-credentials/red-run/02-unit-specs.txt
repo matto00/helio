@@ -1,0 +1,237 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 4 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:19:5: not found: value ClientCredentialsRules
+[error]     ClientCredentialsRules.validate(kind, baseUrl, c)
+[error]     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:40:7: not found: value ClientCredentialsRules
+[error]       ClientCredentialsRules.validate("rest_api", "http://a.test", plain).isLeft shouldBe true
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:41:7: not found: value ClientCredentialsRules
+[error]       ClientCredentialsRules.validate("rest_api", "http://a.test", plain, Set("http", "https")).isRight shouldBe true
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:53:7: not found: value SecretDestination
+[error]       SecretDestination.sameOrigin("https://api.test/v1", "https://API.test:443/v2?x=1") shouldBe true
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:54:7: not found: value SecretDestination
+[error]       SecretDestination.sameOrigin("https://api.test", "http://api.test") shouldBe false
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:55:7: not found: value SecretDestination
+[error]       SecretDestination.sameOrigin("https://api.test", "https://api.test:8443") shouldBe false
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:56:7: not found: value SecretDestination
+[error]       SecretDestination.sameOrigin("https://api.test", "https://api.test.other.test") shouldBe false
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:57:7: not found: value SecretDestination
+[error]       SecretDestination.sameOrigin("https://api.test", "https://api.test@other.test") shouldBe false
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:60:7: not found: value SecretDestination
+[error]       SecretDestination.sameOrigin("not a url", "not a url") shouldBe false
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:61:7: not found: value SecretDestination
+[error]       SecretDestination.sameOrigin("/relative", "/relative") shouldBe false
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:67:25: not found: value OAuthTokenMessages
+[error]       val kept = Vector(OAuthTokenMessages.Refused, OAuthTokenMessages.ScopeRefused, OAuthTokenMessages.GrantNotAllowed, OAuthTokenMessages.status(404),
+[error]                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:67:53: not found: value OAuthTokenMessages
+[error]       val kept = Vector(OAuthTokenMessages.Refused, OAuthTokenMessages.ScopeRefused, OAuthTokenMessages.GrantNotAllowed, OAuthTokenMessages.status(404),
+[error]                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:67:86: not found: value OAuthTokenMessages
+[error]       val kept = Vector(OAuthTokenMessages.Refused, OAuthTokenMessages.ScopeRefused, OAuthTokenMessages.GrantNotAllowed, OAuthTokenMessages.status(404),
+[error]                                                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:67:122: not found: value OAuthTokenMessages
+[error]       val kept = Vector(OAuthTokenMessages.Refused, OAuthTokenMessages.ScopeRefused, OAuthTokenMessages.GrantNotAllowed, OAuthTokenMessages.status(404),
+[error]                                                                                                                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:68:9: not found: value OAuthTokenMessages
+[error]         OAuthTokenMessages.Unusable, OAuthTokenMessages.Unavailable, OAuthTokenMessages.EgressRefused, OAuthTokenMessages.Incomplete)
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:68:38: not found: value OAuthTokenMessages
+[error]         OAuthTokenMessages.Unusable, OAuthTokenMessages.Unavailable, OAuthTokenMessages.EgressRefused, OAuthTokenMessages.Incomplete)
+[error]                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:68:70: not found: value OAuthTokenMessages
+[error]         OAuthTokenMessages.Unusable, OAuthTokenMessages.Unavailable, OAuthTokenMessages.EgressRefused, OAuthTokenMessages.Incomplete)
+[error]                                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:68:104: not found: value OAuthTokenMessages
+[error]         OAuthTokenMessages.Unusable, OAuthTokenMessages.Unavailable, OAuthTokenMessages.EgressRefused, OAuthTokenMessages.Incomplete)
+[error]                                                                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:76:7: not found: value ClientCredentialsTokenSource
+[error]       ClientCredentialsTokenSource.LongestRead should be >= RestPagination.TotalTimeout
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:77:7: not found: value ClientCredentialsTokenSource
+[error]       ClientCredentialsTokenSource.LongestRead should be >= PinnedExchange.RequestTimeout + RestRateLimit.MaxMaxWaitSeconds.seconds
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:77:107: value MaxMaxWaitSeconds is not a member of object com.helio.domain.connectors.RestRateLimit
+[error]       ClientCredentialsTokenSource.LongestRead should be >= PinnedExchange.RequestTimeout + RestRateLimit.MaxMaxWaitSeconds.seconds
+[error]                                                                                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:83:85: unknown parameter name: clientCredentials
+[error]       val shape = ConnectorAuthShape("oauth2_client_credentials", clientCredentials = Some(ClientCredentialsSettings("https://t.test/x", "id", Some("a b"), "body")))
+[error]                                                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/ClientCredentialsRulesSpec.scala:85:117: value clientCredentials is not a member of com.helio.domain.connectors.ConnectorAuthShape
+[error]       ConnectorAuthShape.parse("""{"authType":"oauth2_client_credentials","clientCredentials":{"clientId":"x"}}""").clientCredentials shouldBe None
+[error]                                                                                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/RestClientCredentialsDriverSpec.scala:6:8: object ClientCredentialsTokens is not a member of package com.helio.services.oauth
+[error] import com.helio.services.oauth.{ClientCredentialsTokens, OAuthTokenClient}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/RestClientCredentialsDriverSpec.scala:48:22: not found: type OAuthTokenClient
+[error]     val client = new OAuthTokenClient(Loopback, Unblocked, Set("http"))
+[error]                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/RestClientCredentialsDriverSpec.scala:51:64: unknown parameter name: clientCredentials
+[error]       connectionTestDeadline = testDeadline, clientCredentials = Some(new ClientCredentialsTokens(client.fetch)(ec))
+[error]                                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/RestClientCredentialsDriverSpec.scala:95:86: not enough arguments for method testConnection: (implicit ec: scala.concurrent.ExecutionContext): scala.concurrent.Future[Either[String,Unit]].
+[error] Unspecified value parameter ec.
+[error]            "connection test"  -> (d => Await.result(d.testConnection(config(), owned)()(ec), 30.seconds))
+[error]                                                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/RestClientCredentialsDriverSpec.scala:101:13: Any does not take parameters
+[error]         read(driver).isRight shouldBe true
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/RestClientCredentialsDriverSpec.scala:104:13: Any does not take parameters
+[error]         read(driver).isRight shouldBe true
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/RestClientCredentialsDriverSpec.scala:112:13: Any does not take parameters
+[error]         read(driverWith()).left.toOption.get should include("401")
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/RestClientCredentialsDriverSpec.scala:121:13: Any does not take parameters
+[error]         read(driver)
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/RestClientCredentialsDriverSpec.scala:124:13: Any does not take parameters
+[error]         read(driver).left.toOption.get should include("401")
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/RestClientCredentialsDriverSpec.scala:148:46: not found: value OAuthTokenMessages
+[error]       singleRead(driverWith()) shouldBe Left(OAuthTokenMessages.Refused)
+[error]                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/RestClientCredentialsDriverSpec.scala:149:66: not found: value OAuthTokenMessages
+[error]       engineRead(driverWith(), config(linkPaging)) shouldBe Left(OAuthTokenMessages.Refused)
+[error]                                                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/RestClientCredentialsDriverSpec.scala:157:74: not enough arguments for expression of type (implicit ec: scala.concurrent.ExecutionContext): scala.concurrent.Future[Either[String,Unit]].
+[error] Unspecified value parameter ec.
+[error]       Await.result(driverWith(700.millis).testConnection(config(), owned)()(ec), 20.seconds) shouldBe
+[error]                                                                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/RestClientCredentialsDriverSpec.scala:166:58: not enough arguments for method testConnection: (implicit ec: scala.concurrent.ExecutionContext): scala.concurrent.Future[Either[String,Unit]].
+[error] Unspecified value parameter ec.
+[error]       Await.result(driver.testConnection(config(), owned)()(ec), 20.seconds) shouldBe Right(())
+[error]                                                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/domain/connectors/RestClientCredentialsDriverSpec.scala:170:58: not enough arguments for method testConnection: (implicit ec: scala.concurrent.ExecutionContext): scala.concurrent.Future[Either[String,Unit]].
+[error] Unspecified value parameter ec.
+[error]       Await.result(driver.testConnection(config(), owned)()(ec), 20.seconds) shouldBe Left(ConnectionTestFailure.timeoutMessage(1500.millis))
+[error]                                                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/ClientCredentialsTokensSpec.scala:3:8: object ClientCredentialsSettings is not a member of package com.helio.domain.connectors
+[error] import com.helio.domain.connectors.{ClientCredentialsSettings, ClientCredentialsTokenSource, IssuedToken}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/ClientCredentialsTokensSpec.scala:19:26: not found: value ClientCredentialsSettings
+[error]   private val settings = ClientCredentialsSettings("https://t.test/x", "id", None, "basic")
+[error]                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/ClientCredentialsTokensSpec.scala:24:68: not found: type FetchedToken
+[error]     val pending = new ConcurrentLinkedQueue[Promise[Either[String, FetchedToken]]]()
+[error]                                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/ClientCredentialsTokensSpec.scala:28:22: not found: type ClientCredentialsTokens
+[error]     val tokens = new ClientCredentialsTokens(
+[error]                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/ClientCredentialsTokensSpec.scala:31:52: not found: type FetchedToken
+[error]         if (hold) { val p = Promise[Either[String, FetchedToken]](); pending.add(p); p.future }
+[error]                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/ClientCredentialsTokensSpec.scala:32:38: not found: value FetchedToken
+[error]         else Future.successful(Right(FetchedToken(s"tok-$n-$secret", 1.hour)))
+[error]                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/ClientCredentialsTokensSpec.scala:40:105: not found: type IssuedToken
+[error]     def ask(c: Connector = connector(), s: ClientCredentialsSettings = settings): Future[Either[String, IssuedToken]] =
+[error]                                                                                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/ClientCredentialsTokensSpec.scala:40:44: not found: type ClientCredentialsSettings
+[error]     def ask(c: Connector = connector(), s: ClientCredentialsSettings = settings): Future[Either[String, IssuedToken]] =
+[error]                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/ClientCredentialsTokensSpec.scala:43:83: not found: type IssuedToken
+[error]     def get(c: Connector = connector(), s: ClientCredentialsSettings = settings): IssuedToken = Await.result(ask(c, s), 5.seconds).toOption.get
+[error]                                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/ClientCredentialsTokensSpec.scala:43:44: not found: type ClientCredentialsSettings
+[error]     def get(c: Connector = connector(), s: ClientCredentialsSettings = settings): IssuedToken = Await.result(ask(c, s), 5.seconds).toOption.get
+[error]                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/ClientCredentialsTokensSpec.scala:58:26: not found: value ClientCredentialsTokenSource
+[error]       h.advance(1.hour - ClientCredentialsTokenSource.LongestRead - 1.second)
+[error]                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/ClientCredentialsTokensSpec.scala:67:23: not found: type ClientCredentialsTokens
+[error]       val short = new ClientCredentialsTokens((_, _, _) => { h.calls.incrementAndGet(); Future.successful(Right(FetchedToken("t", 100.seconds))) }, () => h.now.get)
+[error]                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/ClientCredentialsTokensSpec.scala:67:113: not found: value FetchedToken
+[error]       val short = new ClientCredentialsTokens((_, _, _) => { h.calls.incrementAndGet(); Future.successful(Right(FetchedToken("t", 100.seconds))) }, () => h.now.get)
+[error]                                                                                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:3:8: object ClientCredentialsSettings is not a member of package com.helio.domain.connectors
+[error] import com.helio.domain.connectors.{ClientCredentialsSettings, OAuthTokenMessages}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:32:33: not found: type OAuthTokenClient
+[error]   private lazy val client = new OAuthTokenClient(Loopback, Unblocked, Both)
+[error]                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:37:5: not found: value ClientCredentialsSettings
+[error]     ClientCredentialsSettings(url, "my id:x", scope, clientAuth)
+[error]     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:39:110: not found: type FetchedToken
+[error]   private def fetch(s: ClientCredentialsSettings = settings(), c: OAuthTokenClient = client): Either[String, FetchedToken] =
+[error]                                                                                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:39:24: not found: type ClientCredentialsSettings
+[error]   private def fetch(s: ClientCredentialsSettings = settings(), c: OAuthTokenClient = client): Either[String, FetchedToken] =
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:39:67: not found: type OAuthTokenClient
+[error]   private def fetch(s: ClientCredentialsSettings = settings(), c: OAuthTokenClient = client): Either[String, FetchedToken] =
+[error]                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:105:47: not found: value OAuthTokenMessages
+[error]       (400, """{"error":"invalid_client"}""", OAuthTokenMessages.Refused),
+[error]                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:106:29: not found: value OAuthTokenMessages
+[error]       (401, """whatever""", OAuthTokenMessages.Refused),
+[error]                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:107:46: not found: value OAuthTokenMessages
+[error]       (400, """{"error":"invalid_scope"}""", OAuthTokenMessages.ScopeRefused),
+[error]                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:108:52: not found: value OAuthTokenMessages
+[error]       (400, """{"error":"unauthorized_client"}""", OAuthTokenMessages.GrantNotAllowed),
+[error]                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:109:55: not found: value OAuthTokenMessages
+[error]       (400, """{"error":"unsupported_grant_type"}""", OAuthTokenMessages.GrantNotAllowed),
+[error]                                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:110:48: not found: value OAuthTokenMessages
+[error]       (400, """{"error":"invalid_request"}""", OAuthTokenMessages.status(400)),
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:111:17: not found: value OAuthTokenMessages
+[error]       (404, "", OAuthTokenMessages.status(404)),
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:112:17: not found: value OAuthTokenMessages
+[error]       (429, "", OAuthTokenMessages.Unavailable),
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:113:47: not found: value OAuthTokenMessages
+[error]       (500, """{"error":"invalid_client"}""", OAuthTokenMessages.Unavailable)
+[error]                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:133:25: not found: type OAuthTokenClient
+[error]       val guarded = new OAuthTokenClient(Loopback, (_, a: InetAddress) => ContentSourceSupport.isBlockedAddress(a), Both)
+[error]                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:142:25: not found: type OAuthTokenClient
+[error]       val quick   = new OAuthTokenClient(Loopback, Unblocked, Both, timeout = 300.millis)
+[error]                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:142:69: not found: value timeout
+[error]       val quick   = new OAuthTokenClient(Loopback, Unblocked, Both, timeout = 300.millis)
+[error]                                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:152:28: not found: value OAuthTokenMessages
+[error]       result shouldBe Left(OAuthTokenMessages.Refused)
+[error]                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:153:23: value filter is not a member of Any
+[error]       val own = lines.filter(_.contains("conn-1"))
+[error]                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:157:13: value foreach is not a member of Any
+[error]       lines.foreach(l => { l should not include Secret; l should not include "ECHO" })
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:161:7: not found: value FetchedToken
+[error]       FetchedToken("tok-xyz", 1.minute).toString should not include "tok-xyz"
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala:162:15: not found: value FetchedToken
+[error]       Success(FetchedToken("tok-xyz", 1.minute)).toString should not include "tok-xyz"
+[error]               ^
+[error] 73 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] No tests match the patterns: com.helio.domain.connectors.ClientCredentialsRulesSpec, com.helio.services.oauth.OAuthTokenClientSpec, com.helio.services.oauth.ClientCredentialsTokensSpec, com.helio.domain.connectors.RestClientCredentialsDriverSpec
+[error] The following patterns were specified but no tests were found in any subproject:
+[error]   - com.helio.domain.connectors.ClientCredentialsRulesSpec
+[error]   - com.helio.services.oauth.OAuthTokenClientSpec
+[error]   - com.helio.services.oauth.ClientCredentialsTokensSpec
+[error]   - com.helio.domain.connectors.RestClientCredentialsDriverSpec
+[error] Available tests:

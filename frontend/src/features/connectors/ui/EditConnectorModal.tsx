@@ -18,6 +18,7 @@ import {
   updateConnector,
 } from "../state/connectorsSlice";
 import type { KeyValueEntry } from "../../sources/hooks/useRestSourceForm";
+import { CLIENT_CREDENTIALS, clientCredentialsFieldsOf } from "../clientCredentials";
 import {
   hasHeaderError,
   headerEntriesFromConfig,
@@ -27,6 +28,8 @@ import {
 } from "../connectorHeaders";
 import { isAnotherOrigin, originOf, sameOrigin } from "../connectorOrigin";
 import type { Connector, UpdateConnectorRequest } from "../types/connector";
+import { ChangeSignInModal } from "./ChangeSignInModal";
+import { ClientCredentialsInputs } from "./ClientCredentialsInputs";
 import { ConnectorAdvancedSection } from "./ConnectorAdvancedSection";
 // The Add connector form's field stack (`.create-connector-form`): the edit form is spaced the same way.
 import "./CreateConnectorModal.css";
@@ -60,6 +63,8 @@ export function EditConnectorModal({ connector: opened, onClose }: EditConnector
   const authType = connector.config.authType;
   // HEL-504: an oauth2 connector reads with its owner's Google grant, so it has no credential to rotate.
   const canRotate = authType !== "none" && authType !== "oauth2";
+  // HEL-595: its sign-in settings and the base URL's host change only together with the client secret.
+  const signsIn = authType === CLIENT_CREDENTIALS;
 
   const typedName = name.trim();
   const typedUrl = baseUrl.trim();
@@ -67,7 +72,9 @@ export function EditConnectorModal({ connector: opened, onClose }: EditConnector
   const urlChanged = typedUrl !== baseline.baseUrl && typedUrl !== connector.baseUrl;
   const moves = urlChanged && isAnotherOrigin(connector.baseUrl, typedUrl);
   const pendingMove = moves && connector.pending;
-  const asksCredential = moves && canRotate && !connector.pending;
+  const asksCredential = moves && canRotate && !connector.pending && !signsIn;
+  // HEL-595: this type needs both its addresses named with the secret, so the move is made in "Change sign-in settings".
+  const signInMove = moves && signsIn && !connector.pending;
 
   // HEL-1717 D6: headers are sent only when they changed (compared normalised), so a rename never rewrites the stored config and a
   // legacy row holding a now-reserved header can still be renamed. A row error blocks Save only for an edit that changes the headers.
@@ -87,6 +94,7 @@ export function EditConnectorModal({ connector: opened, onClose }: EditConnector
     typedUrl === "" ||
     headersBlocked ||
     pendingMove ||
+    signInMove ||
     (asksCredential && credential.trim() === "");
 
   function changeBaseUrl(value: string) {
@@ -174,6 +182,20 @@ export function EditConnectorModal({ connector: opened, onClose }: EditConnector
     if (result !== null) saved(result);
   }
 
+  if (rotating && signsIn) {
+    return (
+      <ChangeSignInModal
+        connector={connector}
+        // An address typed here carries over; an untouched field shows the stored one.
+        initialBaseUrl={urlChanged ? typedUrl : connector.baseUrl}
+        onSaved={(saved) => {
+          setBaseUrl(saved.baseUrl);
+          setBaseline((previous) => ({ ...previous, baseUrl: saved.baseUrl }));
+        }}
+        onClose={() => setRotating(false)}
+      />
+    );
+  }
   if (rotating) {
     return (
       <RotateCredentialModal
@@ -227,6 +249,11 @@ export function EditConnectorModal({ connector: opened, onClose }: EditConnector
         <FormField
           label="Base URL"
           htmlFor="edit-connector-base-url"
+          hint={
+            signInMove
+              ? "Another host needs the client secret again: use Change sign-in settings."
+              : undefined
+          }
           errorId="edit-connector-base-url-error"
           error={
             pendingMove
@@ -243,6 +270,14 @@ export function EditConnectorModal({ connector: opened, onClose }: EditConnector
             aria-describedby={pendingMove ? "edit-connector-base-url-error" : undefined}
           />
         </FormField>
+        {signsIn && (
+          <ClientCredentialsInputs
+            value={clientCredentialsFieldsOf(connector)}
+            onChange={() => undefined}
+            idPrefix="edit-connector"
+            readOnly
+          />
+        )}
         {asksCredential ? (
           <FormField
             label="Credential"
@@ -263,10 +298,12 @@ export function EditConnectorModal({ connector: opened, onClose }: EditConnector
           </FormField>
         ) : (
           <FormField
-            label="Credential"
+            label={signsIn ? "Client secret" : "Credential"}
             hint={
               canRotate
-                ? "The credential is never shown after creation."
+                ? signsIn
+                  ? "The client secret is never shown again."
+                  : "The credential is never shown after creation."
                 : authType === "oauth2"
                   ? "This connector reads with your connected Google account; it holds no credential."
                   : "This connector has no authentication configured."
@@ -284,7 +321,7 @@ export function EditConnectorModal({ connector: opened, onClose }: EditConnector
                     className="connectors-page__btn connectors-page__btn--secondary"
                     onClick={() => setRotating(true)}
                   >
-                    Replace credential
+                    {signsIn ? "Change sign-in settings" : "Replace credential"}
                   </button>
                 </>
               )}

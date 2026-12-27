@@ -19,7 +19,7 @@ import { InlineError } from "../../../shared/chrome/InlineError";
 import { createConnector } from "../state/connectorsSlice";
 import { isGenericBrand } from "../brandOfConnector";
 import type { ConnectorBrand } from "../connectorBrands";
-import type { ConnectorConfig } from "../types/connector";
+import { buildConnectorConfig, credentialOf, credentialProblem } from "../connectorConfig";
 import type { UnresolvedConnectorRef } from "../../proposals/utils/unresolvedConnectorRefs";
 import {
   ConnectorCredentialField,
@@ -70,29 +70,16 @@ export function InlineConnectorSetup({ brand, reference, onResolved }: InlineCon
     e.preventDefault();
     e.stopPropagation();
     if (name.trim() === "" || baseUrl.trim() === "") return;
-    if (
-      credentialValue.authType !== "none" &&
-      credentialValue.authType !== "oauth2" &&
-      credentialValue.credential.trim() === ""
-    ) {
-      setError("A credential is required for this authentication type.");
+    const problem = credentialProblem(credentialValue);
+    if (problem) {
+      setError(problem);
       return;
     }
 
     setIsSubmitting(true);
     setError(null);
 
-    const config: ConnectorConfig = {
-      authType: credentialValue.authType,
-      ...(oauthProvider ? { oauthProvider } : {}),
-      ...(isGenericBrand(brand) ? {} : { brand: brand.id }),
-      ...(credentialValue.authType === "api_key"
-        ? {
-            apiKeyName: credentialValue.apiKeyName,
-            apiKeyPlacement: credentialValue.apiKeyPlacement,
-          }
-        : {}),
-    };
+    const config = buildConnectorConfig(brand, credentialValue);
 
     // The ONLY place the credential value travels: directly into this one
     // thunk's payload, straight to POST /api/connectors. Never assigned to
@@ -103,10 +90,7 @@ export function InlineConnectorSetup({ brand, reference, onResolved }: InlineCon
         kind: brand.kind,
         baseUrl: baseUrl.trim(),
         config,
-        credential:
-          credentialValue.authType === "none" || credentialValue.authType === "oauth2"
-            ? ""
-            : credentialValue.credential,
+        credential: credentialOf(credentialValue),
       }),
     );
 
