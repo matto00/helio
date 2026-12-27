@@ -1,0 +1,12 @@
+newest main run 52137452251 suites 1531 | without a row in the given table 0 | judged from main because no PR run has them 0
+MEASURED (5 groups) main runs 11 slowest step per run: median 661 max 749 over 700: 2 over 840: 0
+MEASURED (5 groups) PR runs 30 slowest step per run: median 660 max 790 over 700: 3 over 840: 0
+local to CI factor 1.46 | suites not on main 42 seconds 265 | growth of existing suites on open branches 17
+main | given table | 5 groups [1079, 1076, 1076, 1089, 1070] heaviest/mean 1.01 | slowest step per run: median 684 max 825, over 700: 15 of 41, over 840: 0
+main | given table | 6 groups [902, 895, 907, 894, 899, 893] heaviest/mean 1.01 | slowest step per run: median 575 max 698, over 700: 0 of 41, over 840: 0
+open branches landed | given table (p75 for new suites) | 5 groups [1140, 1119, 1155, 1127, 1131] heaviest/mean 1.018 | slowest step per run: median 720 max 870, over 700: 28 of 41, over 840: 1
+open branches landed | given table (p75 for new suites) | 6 groups [991, 925, 939, 930, 934, 953] heaviest/mean 1.048 | slowest step per run: median 609 max 724, over 700: 1 of 41, over 840: 0
+open branches landed | table with rows for them | 5 groups [1137, 1138, 1136, 1135, 1127] heaviest/mean 1.003 | slowest step per run: median 722 max 867, over 700: 27 of 41, over 840: 1
+open branches landed | table with rows for them | 6 groups [952, 947, 951, 933, 938, 951] heaviest/mean 1.007 | slowest step per run: median 606 max 727, over 700: 1 of 41, over 840: 0
+MERGED BATCH TREE | 1553 suites, no row: 1 | 5 groups [1109, 1099, 1104, 1113, 1104] heaviest/mean 1.007 | slowest step per run: median 701 max 850, over 700: 21 of 41, over 840: 1
+MERGED BATCH TREE | 1553 suites, no row: 1 | 6 groups [928, 920, 921, 921, 920, 921] heaviest/mean 1.007 | slowest step per run: median 591 max 713, over 700: 1 of 41, over 840: 0

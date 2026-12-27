@@ -45,3 +45,16 @@ heaviest group at most 5% over the mean, replayed slowest step under 840 s.
 
 Six groups meet the budget. Limits of this figure: the new suites are judged on the same runs that gave their rows, and the
 one suite without a CI run is judged at the default.
+
+## Again after merging main at ab6773942 (HEL-2283, HEL-2294), 2026-12-27
+
+e2e: the runs above plus `main` push run 52170120636 (178e3862a, HEL-2283; 14 legs, leg 8 green on attempt 2, its newest
+report used), with `--list` of the merged tree; run twice, byte-identical. New rows:
+`hel1774-modal-scroll-settings.spec.ts` 52 s and `hel2283-twitch-reconnect-disconnect.spec.ts` 236 s, one run each.
+`batch-plan-17-r8.txt`: 17 legs of 1453 to 1456 s, nothing defaulted or stale.
+
+Backend: the same inputs regenerate the same table; neither merged change adds a suite. `batch-judge6-r8.txt`: six groups
+0.7% over the mean, slowest step median 591 s and max 713 s against 840 s, 1 of 41 over 700 s.
+
+Reuse on `main` (HEL-2294): a reused `main` run has no test reports, so later regenerations take PR runs or full `main`
+runs (`docs/ci-main-reuse.md`, "Timing data").

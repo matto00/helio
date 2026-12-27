@@ -103,6 +103,7 @@ the planned spread being bounded and the measured imbalance only being reported,
 ### Requirement: e2e CI legs keep headroom under the job timeout
 The e2e CI matrix SHALL have enough legs that, across 5 consecutive main-branch CI runs in which every e2e leg
 succeeded, the slowest e2e leg's wall time (job `completedAt - startedAt` from the GitHub API) is at most 20 minutes.
+A `main` run that reused a PR result (`ci-main-result-reuse`) runs no e2e leg and is not one of them.
 The leg count is an owner decision recorded with the change that sets it (17 legs since the HEL-2263 owner ruling of
 2026-12-25, up from 14 under HEL-2093). It SHALL be set by the e2e job's matrix list in the CI workflow; the planning
 command SHALL take its default from that list, and a check SHALL fail when `max-parallel` differs from the list's length; the job `timeout-minutes` SHALL NOT be raised to meet this requirement. A change to the leg count SHALL
