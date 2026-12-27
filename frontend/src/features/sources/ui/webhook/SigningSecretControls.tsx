@@ -72,7 +72,7 @@ export function SigningSecretControls({
 
   /** A new secret has no results yet: the server clears them. */
   function stored(createdAt: string) {
-    onChange({ active: true, createdAt, lastDelivery: status.lastDelivery });
+    onChange({ active: true, createdAt, lastDelivery: status.lastDelivery, stored: status.stored });
   }
 
   async function save(secret?: string) {
@@ -100,7 +100,7 @@ export function SigningSecretControls({
     setError(null);
     try {
       await removeWebhookSigningSecret(sourceId);
-      onChange({ active: false, lastDelivery: status.lastDelivery });
+      onChange({ active: false, lastDelivery: status.lastDelivery, stored: status.stored });
       setFocusTarget(!deliveriesOn ? "noSecret" : pasted ? "paste" : "create");
     } catch (err) {
       setError(extractErrorMessage(err, "Failed to remove the signing secret."));

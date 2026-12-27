@@ -1,0 +1,522 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] RestRedactionRoundTripSpec:
+[info] a value at the very end of the text
+[info] - should be redacted whole: Pass12%
+[info] - should not reach a test message: Pass12%
+[info] - should be redacted whole: Pass12\
+[info] - should not reach a test message: Pass12\
+[info] - should be redacted whole: Pas%2f1%
+[info] - should not reach a test message: Pas%2f1%
+[info] - should be redacted whole: Pass%2
+[info] - should not reach a test message: Pass%2
+[info] - should be redacted whole: a%
+[info] - should not reach a test message: a%
+[info] - should be redacted when cut inside one of its characters
+[info] a value under two layers of escaping
+[info] - should be redacted *** FAILED ***
+[info]   "{"m":"{\"e\":\"[tok-AAAABBBB\\u003d\\u003d]\"}"}" was not equal to "{"m":"{\"e\":\"[[redacted]]\"}"}" (RestRedactionRoundTripSpec.scala:45)
+[info] - should never be left readable, whatever the value, the two encoders and the place *** FAILED ***
+[info]   value=é/=>>b/< u<n€\n€ HTML-safe JSON then every byte percent encoded: "[%C3%A9%2F%5C%75%30%30%33%64%5C%75%30%30%33%65%5C%75%30%30%33%65%62%2F%5C%75%30%30%33%63%20%75%5C%75%30%30%33%63%6E%E2%82%AC%5C%5C%6E%E2%82%AC]~~" was not equal to "[[redacted]]~~" (RestRedactionRoundTripSpec.scala:62)
+[info] the cost of one scrub
+[info] - should stay small for the largest token over the longest error body, built to be hard
+[info] a request with no value to protect
+[info] - should read exactly as before, for a bearer and an api_key request
+[info] - should show one [redacted] for an echoed header of a request that carries the token, as before
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+21:02:47,735 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+21:02:47,736 |-INFO in ch.qos.logback.classic.util.ContextInitializer@447c52d0 - No custom configurators were discovered as a service.
+21:02:47,736 |-INFO in ch.qos.logback.classic.util.ContextInitializer@447c52d0 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+21:02:47,736 |-INFO in ch.qos.logback.classic.util.ContextInitializer@447c52d0 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+21:02:47,737 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+21:02:47,739 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+21:02:47,770 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+21:02:47,771 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7e0085a8 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+21:02:47,771 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+21:02:47,774 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+21:02:47,774 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7e0085a8 - value "plain" substituted for "${LOG_APPENDER}"
+21:02:47,775 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+21:02:47,775 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+21:02:47,775 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+21:02:47,778 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+21:02:47,789 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+21:02:47,789 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+21:02:47,789 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+21:02:47,789 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7e0085a8 - value "INFO" substituted for "${LOG_LEVEL}"
+21:02:47,790 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+21:02:47,790 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7e0085a8 - value "plain" substituted for "${LOG_APPENDER}"
+21:02:47,790 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+21:02:47,790 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@25d4ad5b - End of configuration.
+21:02:47,790 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@5ca37b5d - Registering current configuration as safe fallback point
+21:02:47,792 |-INFO in ch.qos.logback.classic.util.ContextInitializer@447c52d0 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 54 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+21:02:47.794 INFO  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] ClientCredentialsReadApiSpec:
+21:02:48.370 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+21:02:48.383 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+21:02:48.384 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+21:02:48.411 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+21:02:48.418 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+21:02:48.419 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+21:02:48.419 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+21:02:48.419 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+21:02:48.419 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+21:02:48.419 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+21:02:48.419 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+21:02:48.419 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+21:02:48.419 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg11127616292593668812 ... ok
+21:02:48.419 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+21:02:48.419 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+21:02:48.426 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+21:02:48.436 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+21:02:48.443 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+21:02:48.443 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+21:02:48.505 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+21:02:48.700 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+21:02:48.705 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+21:02:48.705 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+21:02:48.705 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+21:02:48.705 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+21:02:48.705 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg11127616292593668812 -l logfile start
+21:02:48.705 INFO  [initdb:pid(491318)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+21:02:48.706 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - e4fe7ca0-7ad6-4af5-8eb8-1527be63724d initdb completed in 00:00:00.293
+21:02:48.709 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - e4fe7ca0-7ad6-4af5-8eb8-1527be63724d postmaster started as Process[pid=491354, exitValue="not exited"] on port 45109.  Waiting up to PT10S for server startup to finish.
+21:02:48.725 INFO  [postgres:pid(491354)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-25 21:02:48.725 PST [491357] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+21:02:48.725 INFO  [postgres:pid(491354)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 21:02:48.725 PST [491357] LOG:  listening on IPv6 address "::1", port 45109
+21:02:48.725 INFO  [postgres:pid(491354)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 21:02:48.725 PST [491357] LOG:  listening on IPv4 address "127.0.0.1", port 45109
+21:02:48.725 INFO  [postgres:pid(491354)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 21:02:48.725 PST [491357] LOG:  listening on Unix socket "/tmp/.s.PGSQL.45109"
+21:02:48.726 INFO  [postgres:pid(491354)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 21:02:48.726 PST [491358] LOG:  database system was shut down at 2026-12-25 21:02:48 PST
+21:02:48.728 INFO  [postgres:pid(491354)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 21:02:48.728 PST [491357] LOG:  database system is ready to accept connections
+21:02:48.813 INFO  [postgres:pid(491354)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+21:02:48.814 INFO  [postgres:pid(491354)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+21:02:48.849 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - e4fe7ca0-7ad6-4af5-8eb8-1527be63724d postmaster startup finished in 00:00:00.141
+21:02:48.955 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:45109/postgres?user=postgres (PostgreSQL 14.10)
+21:02:48.996 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+21:02:49.000 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 162 migrations (execution time 00:00.027s)
+21:02:49.008 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+21:02:49.031 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+21:02:49.036 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+21:02:49.046 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+21:02:49.051 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+21:02:49.055 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+21:02:49.061 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+21:02:49.064 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+21:02:49.069 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+21:02:49.073 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+21:02:49.077 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+21:02:49.082 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+21:02:49.087 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+21:02:49.093 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+21:02:49.096 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+21:02:49.099 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+21:02:49.102 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+21:02:49.105 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+21:02:49.110 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+21:02:49.115 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+21:02:49.118 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+21:02:49.121 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+21:02:49.124 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+21:02:49.126 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+21:02:49.129 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+21:02:49.132 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+21:02:49.135 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+21:02:49.137 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+21:02:49.139 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+21:02:49.142 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+21:02:49.144 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+21:02:49.148 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+21:02:49.150 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+21:02:49.153 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+21:02:49.157 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+21:02:49.164 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+21:02:49.169 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+21:02:49.176 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+21:02:49.183 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+21:02:49.187 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+21:02:49.191 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+21:02:49.193 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+21:02:49.198 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+21:02:49.202 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+21:02:49.206 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+21:02:49.210 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+21:02:49.213 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+21:02:49.215 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+21:02:49.218 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+21:02:49.222 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+21:02:49.224 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+21:02:49.226 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+21:02:49.228 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+21:02:49.230 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+21:02:49.232 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+21:02:49.234 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+21:02:49.236 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+21:02:49.239 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+21:02:49.241 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+21:02:49.243 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+21:02:49.245 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+21:02:49.246 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+21:02:49.249 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+21:02:49.253 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+21:02:49.258 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+21:02:49.262 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+21:02:49.265 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+21:02:49.267 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+21:02:49.270 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+21:02:49.272 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+21:02:49.275 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+21:02:49.277 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+21:02:49.280 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+21:02:49.282 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+21:02:49.284 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+21:02:49.286 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+21:02:49.289 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+21:02:49.292 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+21:02:49.295 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+21:02:49.297 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+21:02:49.300 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+21:02:49.302 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+21:02:49.304 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+21:02:49.308 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+21:02:49.310 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+21:02:49.313 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+21:02:49.315 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+21:02:49.319 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+21:02:49.321 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+21:02:49.324 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+21:02:49.326 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+21:02:49.329 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+21:02:49.335 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+21:02:49.339 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+21:02:49.345 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+21:02:49.348 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+21:02:49.357 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+21:02:49.387 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+21:02:49.390 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+21:02:49.393 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+21:02:49.400 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+21:02:49.413 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+21:02:49.416 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+21:02:49.420 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+21:02:49.425 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+21:02:49.427 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+21:02:49.432 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+21:02:49.435 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+21:02:49.439 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+21:02:49.445 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+21:02:49.447 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+21:02:49.450 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+21:02:49.454 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+21:02:49.457 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+21:02:49.460 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+21:02:49.462 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+21:02:49.470 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+21:02:49.473 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+21:02:49.478 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+21:02:49.484 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+21:02:49.487 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+21:02:49.490 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+21:02:49.492 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+21:02:49.494 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+21:02:49.497 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+21:02:49.497 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+21:02:49.501 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+21:02:49.503 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+21:02:49.506 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+21:02:49.510 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+21:02:49.512 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+21:02:49.515 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+21:02:49.517 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+21:02:49.519 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+21:02:49.522 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+21:02:49.526 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+21:02:49.532 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+21:02:49.536 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+21:02:49.540 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+21:02:49.545 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+21:02:49.552 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+21:02:49.556 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+21:02:49.563 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+21:02:49.566 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+21:02:49.568 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+21:02:49.572 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+21:02:49.574 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+21:02:49.576 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+21:02:49.580 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+21:02:49.586 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+21:02:49.589 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+21:02:49.595 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+21:02:49.598 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+21:02:49.603 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+21:02:49.606 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+21:02:49.608 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+21:02:49.611 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+21:02:49.613 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+21:02:49.615 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+21:02:49.618 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+21:02:49.620 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+21:02:49.623 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+21:02:49.631 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+21:02:49.634 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+21:02:49.636 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+21:02:49.640 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+21:02:49.644 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+21:02:49.646 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+21:02:49.648 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+21:02:49.650 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+21:02:49.659 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 162 migrations to schema "public", now at version v170 (execution time 00:00.224s)
+[info] a REST source over a client-credentials Connector
+21:02:50.160 WARN  [pool-1-thread-1-ScalaTest-running-ClientCredentialsReadApiSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+21:02:50.160 WARN  [pool-1-thread-1-ScalaTest-running-ClientCredentialsReadApiSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+21:02:50.304 WARN  [pool-1-thread-1-ScalaTest-running-ClientCredentialsReadApiSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+21:02:50.310 WARN  [pool-1-thread-1-ScalaTest-running-ClientCredentialsReadApiSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+21:02:50.361 WARN  [pool-1-thread-1-ScalaTest-running-ClientCredentialsReadApiSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+21:02:50.362 WARN  [pool-1-thread-1-ScalaTest-running-ClientCredentialsReadApiSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+21:02:50.362 WARN  [pool-1-thread-1-ScalaTest-running-ClientCredentialsReadApiSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+21:02:50.363 WARN  [pool-1-thread-1-ScalaTest-running-ClientCredentialsReadApiSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should read with a Bearer token it fetched once, and replace a revoked one
+21:02:51.843 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-10] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=7d43d99d-fbeb-459b-873d-48a6ec8d2bd6 host=token.fake.test status=401
+21:02:51.944 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-10] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=7d43d99d-fbeb-459b-873d-48a6ec8d2bd6 host=token.fake.test status=401
+21:02:52.050 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-10] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=7d43d99d-fbeb-459b-873d-48a6ec8d2bd6 host=token.fake.test status=401
+21:02:52.144 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-10] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=7d43d99d-fbeb-459b-873d-48a6ec8d2bd6 host=token.fake.test status=401
+21:02:52.420 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-4] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=7d43d99d-fbeb-459b-873d-48a6ec8d2bd6 host=token.fake.test status=401
+21:02:52.421 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-4] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 36065d11-da66-4e92-9cf9-96d9c0395bac, run 7dc31f6b-55be-4f43-802a-1deb254f5438: source read refused: Source "cc source": Sign-in to the API's token URL was refused: check the client ID, the client secret and how they are sent
+[info] - should give one fixed message everywhere when the token URL refuses the client, echoing the secret
+21:02:52.767 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-4] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=25f9741a-d8c0-4f05-8797-565154cd29de host=token.fake.test status=502
+21:02:52.843 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-4] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=25f9741a-d8c0-4f05-8797-565154cd29de host=token.fake.test status=502
+[info] - should say the token URL is unavailable with 503 and Retry-After
+21:02:53.016 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=api.fake.test connector=111c682a-c0d3-459d-8f5f-5d290207a4ca status=403 contentType="application/json" excerpt="{"message":"[redacted] [redacted] [redacted]"}"
+21:02:53.194 ERROR [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-10] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 8195269a-f07c-4c71-a733-54638ba30d78, run 5fad49cb-d58b-4766-ab56-8a1e303f9092
+java.lang.IllegalArgumentException: HTTP 403: {"message":"[redacted] [redacted] [redacted]"}
+	at com.helio.domain.engine.EngineSourceLoadOps.$anonfun$loadInUnit$8(EngineSourceLoadOps.scala:114)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+21:02:53.439 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=api.fake.test connector=78df29e3-4f25-471a-be0b-c432f521d736 status=403 contentType="application/json" excerpt="{"message":"[redacted] [redacted] [redacted]"}"
+21:02:53.609 ERROR [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-4] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline f9c18552-509b-4c8b-b979-6e2fbe861293, run 9de1b77b-5673-4c82-9b81-35c17b2e01ea
+java.lang.IllegalArgumentException: HTTP 403: {"message":"[redacted] [redacted] [redacted]"}
+	at com.helio.domain.engine.EngineSourceLoadOps.$anonfun$loadInUnit$8(EngineSourceLoadOps.scala:114)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+21:02:53.872 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=api.fake.test connector=5e2ae59e-09b0-4ae2-ae6e-71d920140593 status=403 contentType="application/json" excerpt="{"message":"[redacted] [redacted] [redacted]"}"
+21:02:54.036 ERROR [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-4] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline e7ca2c61-5e90-4561-b1d5-a0f3b5cb604b, run 316d1d0e-8c55-4b05-9d48-78711aa88d3e
+java.lang.IllegalArgumentException: HTTP 403: {"message":"[redacted] [redacted] [redacted]"}
+	at com.helio.domain.engine.EngineSourceLoadOps.$anonfun$loadInUnit$8(EngineSourceLoadOps.scala:114)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+21:02:54.270 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=api.fake.test connector=b0c513f5-6e29-419d-9f3f-48d878c26afe status=403 contentType="application/json" excerpt="{"message":"[redacted] [redacted] [redacted]"}"
+21:02:54.458 ERROR [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-26] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 4886d2e2-5a56-4aae-80c0-268c9ea09f46, run 7dd0e7c3-91cd-425b-8d6e-f5d9c4aa56d1
+java.lang.IllegalArgumentException: HTTP 403: {"message":"[redacted] [redacted] [redacted]"}
+	at com.helio.domain.engine.EngineSourceLoadOps.$anonfun$loadInUnit$8(EngineSourceLoadOps.scala:114)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+21:02:54.697 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-10] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=api.fake.test connector=b812a7d1-1d0f-4ba7-909c-c0922cd90411 status=403 contentType="application/json" excerpt="{"message":"[redacted] [redacted] [redacted]"}"
+21:02:54.868 ERROR [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-10] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 6c16d55f-bbe1-429e-bc39-7639ae3762b6, run f311b710-af96-4290-8db6-6801d90c79f7
+java.lang.IllegalArgumentException: HTTP 403: {"message":"[redacted] [redacted] [redacted]"}
+	at com.helio.domain.engine.EngineSourceLoadOps.$anonfun$loadInUnit$8(EngineSourceLoadOps.scala:114)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+21:02:55.091 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=api.fake.test connector=9b07222b-4e52-4b72-b4b9-05014f398734 status=403 contentType="application/json" excerpt="{"message":"[redacted] [redacted] [redacted]"}"
+21:02:55.261 ERROR [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-4] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 3691eca8-c221-4671-9d14-f6d5f50f80fd, run e311a4ea-008b-4a9e-9d1d-7b9038523063
+java.lang.IllegalArgumentException: HTTP 403: {"message":"[redacted] [redacted] [redacted]"}
+	at com.helio.domain.engine.EngineSourceLoadOps.$anonfun$loadInUnit$8(EngineSourceLoadOps.scala:114)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+21:02:55.503 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-10] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=api.fake.test connector=0824dcf6-e60c-42cc-a603-0eda0384d504 status=403 contentType="application/json" excerpt="{"message":"[redacted] [redacted] [redacted]"}"
+21:02:55.652 ERROR [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-10] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 4f15cd8c-e712-4f31-aac8-008f28fed9df, run 739c779f-d664-4e1f-a74f-a20629d6299e
+java.lang.IllegalArgumentException: HTTP 403: {"message":"[redacted] [redacted] [redacted]"}
+	at com.helio.domain.engine.EngineSourceLoadOps.$anonfun$loadInUnit$8(EngineSourceLoadOps.scala:114)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+21:02:55.875 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-10] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=api.fake.test connector=574ca5b8-2152-4107-82ac-624676a9efda status=403 contentType="application/json" excerpt="{"message":"[redacted] [redacted] [redacted]"}"
+21:02:56.028 ERROR [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-4] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline f500efc0-4c34-4b50-ab64-c1fcac67212d, run b52a0af4-7477-481e-83bc-8c863ccf2c95
+java.lang.IllegalArgumentException: HTTP 403: {"message":"[redacted] [redacted] [redacted]"}
+	at com.helio.domain.engine.EngineSourceLoadOps.$anonfun$loadInUnit$8(EngineSourceLoadOps.scala:114)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+21:02:56.230 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-26] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=api.fake.test connector=fce254e6-a86f-4d3f-a4ce-38e926550eef status=403 contentType="application/json" excerpt="{"message":"[redacted] [redacted] [redacted]"}"
+21:02:56.392 ERROR [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-26] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 93ce6adf-c351-4bdb-b388-b7702acea201, run 9ad4c313-4337-4c40-81f6-619779a519e5
+java.lang.IllegalArgumentException: HTTP 403: {"message":"[redacted] [redacted] [redacted]"}
+	at com.helio.domain.engine.EngineSourceLoadOps.$anonfun$loadInUnit$8(EngineSourceLoadOps.scala:114)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+21:02:56.616 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-26] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=api.fake.test connector=e3941fc7-babc-49a1-8a63-f58927b320c1 status=403 contentType="application/json" excerpt="{"message":"[redacted] [redacted] [redacted]"}"
+21:02:56.788 ERROR [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-26] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline a662438f-32a8-4c4d-9431-e728d7283f09, run 5d8ff73a-98ce-49fb-afa2-25a746d553bb
+java.lang.IllegalArgumentException: HTTP 403: {"message":"[redacted] [redacted] [redacted]"}
+	at com.helio.domain.engine.EngineSourceLoadOps.$anonfun$loadInUnit$8(EngineSourceLoadOps.scala:114)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should keep a secret and a token that JSON and URLs escape out of everything, however the API spells them
+21:02:57.210 WARN  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=api.fake.test connector=b24b9988-fa91-4594-9b13-a2a9169ce687 status=400 contentType="application/json" excerpt="{"message":"bad [redacted] [redacted] Basic [redacted]"}"
+21:02:57.374 ERROR [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-10] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 03a6ec15-cdb3-442d-86c4-ae43ee870e46, run 0947d222-1bf9-4d75-aa56-b4ea160efa9f
+java.lang.IllegalArgumentException: HTTP 400: {"message":"bad Bearer [redacted] [redacted] Basic [redacted]"}
+	at com.helio.domain.engine.EngineSourceLoadOps.$anonfun$loadInUnit$8(EngineSourceLoadOps.scala:114)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should keep the secret and the token out of everything when the API echoes them
+21:02:57.461 INFO  [postgres:pid(491354)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 21:02:57.461 PST [491357] LOG:  received fast shutdown request
+21:02:57.461 INFO  [postgres:pid(491354)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 21:02:57.461 PST [491357] LOG:  aborting any active transactions
+21:02:57.562 INFO  [pg_ctl:pid(493078)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+21:02:57.562 INFO  [pg_ctl:pid(493078)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+21:02:57.562 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - e4fe7ca0-7ad6-4af5-8eb8-1527be63724d shut down postmaster in 00:00:00.103
+21:02:57.623 INFO  [com-helio-api-ClientCredentialsReadApiSpec-pekko.actor.default-dispatcher-26] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] RestTokenRedactionSpec:
+[info] RestTokenRedaction.scrub
+[info] - should redact a value written as it is
+[info] - should redact a value written JSON
+[info] - should redact a value written JSON with escaped slashes
+[info] - should redact a value written HTML-safe JSON
+[info] - should redact a value written all \u escapes, lower hex
+[info] - should redact a value written all \u escapes, upper hex
+[info] - should redact a value written URL encoded
+[info] - should redact a value written URL encoded, lower hex
+[info] - should redact a value written URL encoded with %20 spaces
+[info] - should redact a value written every byte percent encoded
+[info] - should redact a value whose own characters look like escapes, written either way
+[info] - should redact every value, one inside or across another included
+[info] - should redact a value cut off at the very end, inside an escape included
+[info] - should leave a text without a value as it was
+[info] - should take a long repetition cut off at the end, and leave one that cannot be the value
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 11 seconds, 664 milliseconds.
+[info] Total number of tests run: 36
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 34, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestRedactionRoundTripSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 14 s, cache 87%, 27 disk cache hits, 4 onsite tasks

@@ -26,8 +26,8 @@ trait CompletionTokenApiFixture extends OutputInsightApiHarness {
   protected val BearerConfig: String = """{"authType":"bearer"}"""
 
   /** A pending Connector owned by `ownerId`. */
-  protected def pendingConnector(ownerId: String, config: String = BearerConfig): Connector =
-    awaitDb(connectorRepo.createPending(UserId(ownerId), s"c-${UUID.randomUUID()}", "rest_api", "http://example.invalid", config))
+  protected def pendingConnector(ownerId: String, config: String = BearerConfig, baseUrl: String = "http://example.invalid"): Connector =
+    awaitDb(connectorRepo.createPending(UserId(ownerId), s"c-${UUID.randomUUID()}", "rest_api", baseUrl, config))
 
   /** Mints a real raw token for `c` (superseding any prior live one) and returns it. */
   protected def mintToken(c: Connector, expiresAt: Instant = Instant.now().plusSeconds(3600)): String = {

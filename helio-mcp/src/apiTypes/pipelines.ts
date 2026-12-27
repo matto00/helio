@@ -38,6 +38,8 @@ export interface RunTruncationRead {
   rowCap: number;
   /** HEL-583: present only when a prefix/glob source left matching objects out; the objects read. */
   objectsRead?: number;
+  /** HEL-606: present only for an incremental webhook source that had dropped older rows. */
+  olderRowsDropped?: number;
 }
 
 /** HEL-873/HEL-1901: the persisted truncation record on a run-history entry. `pagingStops` absent

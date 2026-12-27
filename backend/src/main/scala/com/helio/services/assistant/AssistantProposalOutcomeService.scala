@@ -5,7 +5,7 @@ import com.helio.api.protocols.patchsets.{PatchSet, PatchSetApplyResponse}
 import com.helio.api.protocols.pipelines.PipelineProposal
 import com.helio.api.protocols.proposals.{CombinedProposal, DashboardProposal}
 import com.helio.domain.connectors.{SchemaUnit, SchemaUnits}
-import com.helio.domain.model.{AssistantConversationId, AuthenticatedUser}
+import com.helio.domain.model.{AssistantConversationId, AuthenticatedUser, StoredJson}
 import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.infrastructure.ai.ClaudeToolMessage
 import com.helio.infrastructure.persistence.assistant.AssistantConversationRepository._
@@ -170,7 +170,7 @@ final class AssistantProposalOutcomeService(
 
   private def applyPatch(user: AuthenticatedUser, proposal: AssistantProposalTranscript.Proposal, ps: PatchSet, unit: SchemaUnit): Future[Result] = {
     // the server REPLACES any body proposalId with the one it minted (when that is a UUID): the body is the client's copy
-    val minted = Try(proposal.resultContent.parseJson.asJsObject.fields.get("proposalId")).toOption.flatten
+    val minted = Try(StoredJson.parse(proposal.resultContent).asJsObject.fields.get("proposalId")).toOption.flatten
       .collect { case JsString(s) if Try(UUID.fromString(s)).isSuccess => s }
     patchSets.apply(ps.copy(proposalId = minted), user, unit).flatMap {
       case Left(err: ServiceError.PatchSetAlreadyApplied) => Future.successful(Failed(err.message, retryable = false))
@@ -218,8 +218,8 @@ final class AssistantProposalOutcomeService(
       status        = if (interrupted) "interrupted" else row.status,
       retryable     = row.retryable,
       reason        = if (interrupted) Some(InterruptedReason) else row.reason,
-      links         = Try(row.links.parseJson.convertTo[Vector[ProposalOutcomeLink]]).getOrElse(Vector.empty),
-      notes         = Try(row.notes.parseJson.convertTo[Vector[String]]).getOrElse(Vector.empty),
+      links         = Try(StoredJson.parse(row.links).convertTo[Vector[ProposalOutcomeLink]]).getOrElse(Vector.empty),
+      notes         = Try(StoredJson.parse(row.notes).convertTo[Vector[String]]).getOrElse(Vector.empty),
       applicationId = row.applicationId,
       updatedAt     = row.updatedAt.toString
     )

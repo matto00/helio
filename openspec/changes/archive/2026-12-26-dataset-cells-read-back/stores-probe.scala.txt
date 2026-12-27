@@ -1,0 +1,133 @@
+package com.helio.domain.connectors
+
+import com.helio.domain.engine.PipelineRowJson
+import com.helio.domain.model._
+import com.helio.domain.steps.LimitConfig
+import com.helio.infrastructure.persistence.DbContext
+import com.helio.infrastructure.persistence.pipelines.{NodePayloadHistoryRepository, NodeSnapshotRepository}
+import com.helio.infrastructure.persistence.sources.SchemaScope
+import com.helio.services.sources.formats.ObjectFormat
+import com.helio.services.sources.formats.ObjectFormatParser
+import com.helio.testsupport.RunServiceHarness
+import org.apache.pekko.actor.typed.ActorSystem
+import org.apache.pekko.actor.typed.scaladsl.Behaviors
+import org.apache.pekko.http.scaladsl.Http
+import org.apache.pekko.http.scaladsl.model._
+import org.apache.pekko.http.scaladsl.server.Directives._
+import org.scalatest.wordspec.AnyWordSpec
+import slick.jdbc.PostgresProfile.api._
+import spray.json._
+
+import java.net.InetAddress
+import java.nio.charset.StandardCharsets
+import java.util.UUID
+import scala.concurrent.Await
+import scala.concurrent.duration.DurationInt
+import scala.util.{Failure, Success, Try}
+
+/** HEL-2270 D8: a one-off probe. It asserts nothing; it prints what each store and read path does. */
+class StoreProbeSpec extends AnyWordSpec with RunServiceHarness {
+
+  private val Raw     = 0xffff.toChar.toString
+  private val Escaped = "\\uffff"
+
+  private def shown(s: String): String = s.replace(Raw, "<U+FFFF>").replace(0.toChar.toString, "<U+0000>").take(150)
+
+  private def observe(label: String)(work: => Any): Unit = {
+    val outcome = Try(work) match {
+      case Success(v) => s"ok: ${shown(v.toString)}"
+      case Failure(e) => s"fail: ${e.getClass.getSimpleName}: ${shown(Option(e.getMessage).getOrElse("").linesIterator.nextOption().getOrElse(""))}"
+    }
+    println(s"PROBE | $label | $outcome")
+  }
+
+  private val inputs: Seq[(String, String)] =
+    Seq("raw U+FFFF" -> s"""[{"a":"x${Raw}y"}]""", "escaped U+FFFF" -> s"""[{"a":"x${Escaped}y"}]""", "1e500" -> """[{"a":1e500}]""",
+      "escaped U+0000" -> s"""[{"a":"x${"\\"}u0000y"}]""")
+
+  "probe" should {
+    "print the fetch parsers" in {
+      implicit val system: ActorSystem[Nothing] = ActorSystem(Behaviors.empty, "store-probe")
+      try {
+        val bodies  = inputs.toMap
+        val binding = Await.result(Http().newServerAt("127.0.0.1", 0).bind(
+          path(Segment)(i => get(complete(HttpEntity(ContentTypes.`application/json`, bodies(inputs(i.toInt)._1)))))
+        ), 10.seconds)
+        val issuer = new RestRequestIssuer(h => Try(InetAddress.getAllByName(h)), (_, _) => false)
+        inputs.indices.foreach { i =>
+          val name = inputs(i)._1
+          observe(s"REST fetch | $name") {
+            val request = HttpRequest(uri = s"http://127.0.0.1:${binding.localAddress.getPort}/$i")
+            Await.result(issuer.issueAndParse(request), 20.seconds).map(json => rowsOf(json))
+          }
+        }
+        Await.result(binding.unbind(), 10.seconds)
+      } finally { system.terminate(); Await.result(system.whenTerminated, 10.seconds) }
+
+      inputs.foreach { case (name, text) =>
+        Seq("GCS/S3 json" -> ObjectFormat.Json, "GCS/S3 ndjson" -> ObjectFormat.Ndjson).foreach { case (label, format) =>
+          val body = if (format == ObjectFormat.Ndjson) text.drop(1).dropRight(1) else text
+          observe(s"$label | $name")(ObjectFormatParser.parse(body.getBytes(StandardCharsets.UTF_8), format).map(rows => rows.map(_.compactPrint)))
+        }
+      }
+      Seq("raw U+FFFF" -> s"a\nx${Raw}y\n", "1e500" -> "a\n1e500\n", "raw U+0000" -> s"a\nx${0.toChar}y\n").foreach { case (name, csv) =>
+        observe(s"GCS/S3/CSV text | $name")(ObjectFormatParser.parse(csv.getBytes(StandardCharsets.UTF_8), ObjectFormat.Csv).map(_.map(_.compactPrint)))
+      }
+      observe("run row conversion of a parsed 1e500 (REST, JSON objects, webhook)") {
+        PipelineRowJson.anyToJsValue(PipelineRowJson.jsValueToAny(JsNumber(BigDecimal("1e500"))))
+      }
+    }
+
+    "print the SQL read" in {
+      val config = SqlSourceConfig("postgresql", "127.0.0.1", embeddedPostgres.getPort, "postgres", "postgres", "postgres",
+        "SELECT 1", tlsMode = SqlTlsMode.Insecure)
+      Seq("U+FFFF" -> "SELECT 'x' || chr(65535) || 'y' AS a", "numeric 1e500" -> "SELECT 1e500::numeric AS a",
+        "U+0000" -> "SELECT chr(0) AS a").foreach { case (name, query) =>
+        observe(s"SQL read | $name")(Await.result(
+          SqlConnectorDriver.execute(config.copy(query = query), 10, h => Try(InetAddress.getAllByName(h)), (_, _) => false), 30.seconds))
+      }
+    }
+
+    "print a run over CSV text" in {
+      Seq("U+FFFF" -> s"x${Raw}y", "1e500" -> "1e500", "U+0000" -> s"x${0.toChar}y").foreach { case (name, cell) =>
+        val source = seedCsvSource(1, 1, (_, _) => cell)
+        val pid    = seedPipeline(source)
+        val step   = addStep(pid, "limit", LimitConfig(10))
+        addOutput(pid, step, "out")
+        observe(s"run over CSV | $name | run")(awaitDb(service.submit(pid, isDry = false, owner)).map(_ => "succeeded"))
+        observe(s"run over CSV | $name | node_snapshots read")(
+          awaitDb(new NodeSnapshotRepository(new DbContext(db, db)).listRows(pid.value, Some(step.id.value), explicitRootId = None)))
+      }
+    }
+
+    "print what stored jsonb reads back as" in {
+      val source = seedCsvSource(1, 1, (_, _) => "a")
+      val pid    = seedPipeline(source)
+      val step   = addStep(pid, "limit", LimitConfig(10))
+      val ctx    = new DbContext(db, db)
+      inputs.zipWithIndex.foreach { case ((name, stored), i) =>
+        val id     = UUID.randomUUID()
+        val object0 = stored.drop(1).dropRight(1)
+        observe(s"node_snapshots store | $name")(awaitDb(db.run(
+          sqlu"""INSERT INTO node_snapshots (pipeline_id, node_step_id, row_index, data) VALUES (${pid.value}, ${step.id.value}, 0, $object0::jsonb)""")))
+        observe(s"node_snapshots read | $name")(awaitDb(new NodeSnapshotRepository(ctx).listRows(pid.value, Some(step.id.value), explicitRootId = None)))
+        awaitDb(db.run(sqlu"DELETE FROM node_snapshots WHERE pipeline_id = ${pid.value}"))
+        observe(s"node_payload_history store | $name")(awaitDb(db.run(
+          sqlu"""INSERT INTO node_payload_history (id, pipeline_id, node_step_id, run_id, trigger_source, captured_at, row_count, byte_size, rows)
+                 VALUES (${id.toString}::uuid, ${pid.value}, ${step.id.value}, 'r', 'manual', now(), 1, 1, $stored::jsonb)""")))
+        observe(s"node_payload_history read | $name")(awaitDb(new NodePayloadHistoryRepository(ctx).findById(id)).map(_.rows))
+        val schema = s"""[{"name":${object0.drop(5).dropRight(1)},"type":"string"}]"""
+        if (name.contains("U+")) {
+          val dsId = seedCsvSource(1, 1, (_, _) => "a")
+          observe(s"inferred_schema store | $name, in a column name")(
+            awaitDb(db.run(sqlu"""UPDATE data_sources SET inferred_schema = $schema::jsonb WHERE id = $dsId""")))
+          observe(s"inferred_schema read | $name, in a column name")(
+            awaitDb(dataSourceRepo.readStoredSchemaColumn(DataSourceId(dsId), SchemaScope.Internal)).map(_.map(_.name)))
+        }
+        val _ = i
+      }
+    }
+  }
+
+  private def rowsOf(json: JsValue): String = json.compactPrint
+}

@@ -240,6 +240,7 @@ final class DataSourceService(
               case g: GcsSource    => g.copy(name = newName, updatedAt = now)
               case x: S3Source     => x.copy(name = newName, updatedAt = now)
               case w: WebhookSource => w.copy(name = newName, updatedAt = now)
+              case tw: TwitchSource => tw.copy(name = newName, updatedAt = now)
               case s: DatasetSource => s.copy(name = newName, updatedAt = now)
               case t: TextSource   => t.copy(name = newName, updatedAt = now)
               case p: PdfSource    => p.copy(name = newName, updatedAt = now)
@@ -294,7 +295,9 @@ object DataSourceService {
     if (req.name.trim.isEmpty) Left(ServiceError.BadRequest("name is required"))
     else if (req.rows.size > maxRows) Left(ServiceError.BadRequest(s"Payload exceeds the maximum of $maxRows rows"))
     else if (RequestNameLimits.problem(req.columns.map(_.name)).isDefined) Left(ServiceError.BadRequest(RequestNameLimits.Message)) // HEL-2221
-    else RequestValidation.validateTag(req.tag).left.map(ServiceError.BadRequest(_)).flatMap { tag =>
+    // HEL-2270: the names first, before any message that quotes one.
+    else DatasetRowValidator.unstorableName(req.columns.map(_.name)).toLeft(()).flatMap(_ => RequestValidation.validateTag(req.tag))
+      .left.map(ServiceError.BadRequest(_)).flatMap { tag =>
       // HEL-906 cycle 5: every column's `type` must resolve to a canonical DataFieldType; every bad column is named at once.
       val invalidColumns = req.columns.flatMap { col =>
         DataFieldType.validateAndCanonicalize(col.`type`) match {

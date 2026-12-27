@@ -4,12 +4,25 @@
 /** HEL-2271: a service that signs its deliveries. */
 export type WebhookService = "github" | "stripe";
 
+/** HEL-606: what a delivery does to the stored rows. */
+export type WebhookSyncMode = "replace" | "incremental";
+
 /** The source's config. It holds no secret. */
 export interface WebhookSourceConfig {
   /** Dot-separated path to the rows inside each delivery; absent means the whole body. */
   rootSelector?: string;
+  /** Present only when deliveries add their rows; absent means each delivery replaces them. */
+  syncMode?: "incremental";
   /** HEL-2271: set at create for a signed source; absent means the source takes an ingest token. */
   service?: WebhookService;
+}
+
+/** What the source holds now. `droppedRows` counts the older rows dropped since the last replacing delivery. */
+export interface WebhookStoredRows {
+  rowCount: number;
+  byteCount: number;
+  droppedRows: number;
+  lastDroppedAt?: string;
 }
 
 /** What became of the last verified delivery of a signed source. */
@@ -26,6 +39,8 @@ export interface WebhookTokenStatus {
   createdAt?: string;
   lastUsedAt?: string;
   lastDelivery?: { receivedAt: string; rowCount: number };
+  /** Always sent by this server; optional so a page served against an older one still renders. */
+  stored?: WebhookStoredRows;
   lastResult?: WebhookLastResult;
   /** When a delivery was last refused by the per-source limit. */
   lastLimitedAt?: string;
@@ -42,3 +57,11 @@ export interface WebhookSigningSecretStored {
   createdAt: string;
   secret?: string;
 }
+
+/** The row cap of a source in `incremental` mode, as the server enforces it (`StoredRowsCap.Default`). */
+export const WEBHOOK_STORED_ROW_CAP = 10_000;
+
+export const WEBHOOK_REPEAT_NOTE =
+  "If a sender repeats a delivery, for example after a timeout, its rows are added twice.";
+
+export const WEBHOOK_CAP_NOTE = `Keeps the newest rows, up to ${WEBHOOK_STORED_ROW_CAP.toLocaleString("en-US")}; fewer when the rows are large.`;

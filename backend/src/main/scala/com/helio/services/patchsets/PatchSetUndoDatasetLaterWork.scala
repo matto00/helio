@@ -1,9 +1,8 @@
 package com.helio.services.patchsets
 
-import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind}
+import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind, StoredJson}
 import com.helio.infrastructure.persistence.patchsets.PatchSetApplicationRepository.{JournaledCreatedDataset, JournaledEdit}
 import com.helio.infrastructure.persistence.sources.DataSourceReferenceRepository.SourceReferences
-import spray.json.{JsValue, JsonParser}
 
 import java.time.Instant
 import scala.concurrent.{ExecutionContext, Future}
@@ -45,7 +44,7 @@ private[services] object PatchSetUndoDatasetLaterWork {
       case Some(w) =>
         journaled match {
           case Some((_, declared)) =>
-            val live = w.schemaText.flatMap(t => Try(JsonParser(t): JsValue).toOption)
+            val live = w.schemaText.flatMap(t => Try(StoredJson.parse(t)).toOption)
             Found(w.appended, w.edited, schemaEdited = declared.isDefined && live != declared, changedSinceApply = false)
           case None =>
             Found(w.appended, w.edited, schemaEdited = false, changedSinceApply = w.sourceUpdatedAt.isAfter(appliedAt))

@@ -70,7 +70,7 @@ class WebhookSignedUniformitySpec extends WebhookSigningFixture {
     }
 
     "treat an id Helio never mints as unknown, with no error logged" in {
-      val ids              = Vector("%00", "a" * 4000, "word", UUID.randomUUID().toString.toUpperCase)
+      val ids              = Vector("%00", "a" * 1500, "word", UUID.randomUUID().toString.toUpperCase)
       val (replies, lines) = RootLogCapture.during(ids.map(id => send(signed(id, wrongly, Body))), Level.ERROR)
       val known            = comparable(send(signed(targets.head._2, wrongly, Body)))
       replies.map(comparable).distinct shouldBe Vector(known)

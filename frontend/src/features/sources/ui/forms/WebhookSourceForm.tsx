@@ -12,7 +12,12 @@ import { FormField, SegmentedRadioGroup, TextField } from "../../../../shared/ui
 import { useToast } from "../../../toasts/hooks/useToast";
 import { createWebhookSource } from "../../services/dataSourceServiceWebhook";
 import { fetchSources, setSelectedSourceId } from "../../state/sourcesSlice";
-import type { WebhookService } from "../../types/webhookSourceConfig";
+import {
+  WEBHOOK_CAP_NOTE,
+  WEBHOOK_REPEAT_NOTE,
+  type WebhookService,
+  type WebhookSyncMode,
+} from "../../types/webhookSourceConfig";
 import type { BrandFormProps } from "../brandForms";
 import { SIGNING_SERVICES } from "../webhook/signingServices";
 
@@ -28,6 +33,11 @@ const SENDERS: readonly { value: Sender; label: string }[] = [
     label: SIGNING_SERVICES[value].label,
   })),
 ];
+
+const MODE_OPTIONS = [
+  { value: "replace", label: "Replace all rows" },
+  { value: "incremental", label: "Add to the existing rows" },
+] as const;
 
 /** The server's rule (non-empty dot-separated segments, at most 200 characters), checked here to save the round trip. */
 function rowPathProblem(value: string): string | null {
@@ -53,6 +63,7 @@ export function WebhookSourceForm({
   const signing = sender === "own" ? undefined : SIGNING_SERVICES[sender];
   const [rowPath, setRowPath] = useState("");
   const [rowPathError, setRowPathError] = useState<string | null>(null);
+  const [mode, setMode] = useState<WebhookSyncMode>("replace");
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
@@ -78,10 +89,14 @@ export function WebhookSourceForm({
 
     setCreating(true);
     try {
-      const { source } =
-        sender === "own"
-          ? await createWebhookSource(name.trim(), selector || undefined)
-          : await createWebhookSource(name.trim(), selector || undefined, sender);
+      const path = selector || undefined;
+      // `replace` is the default and is not sent.
+      const syncMode = mode === "incremental" ? mode : undefined;
+      const { source } = await (sender !== "own"
+        ? createWebhookSource(name.trim(), path, syncMode, sender)
+        : syncMode
+          ? createWebhookSource(name.trim(), path, syncMode)
+          : createWebhookSource(name.trim(), path));
       void dispatch(fetchSources());
       dispatch(setSelectedSourceId(source.id));
       pushToast({
@@ -147,6 +162,22 @@ export function WebhookSourceForm({
           placeholder={signing?.rowPathPlaceholder ?? "data.items"}
           autoComplete="off"
           spellCheck={false}
+        />
+      </FormField>
+      <FormField
+        label="Each delivery"
+        hint={
+          mode === "incremental"
+            ? `${WEBHOOK_CAP_NOTE} ${signing?.repeatNote ?? WEBHOOK_REPEAT_NOTE}`
+            : signing &&
+              `${signing.label} sends one event in each delivery, so only the newest is kept. To keep every event, choose “Add to the existing rows”.`
+        }
+      >
+        <SegmentedRadioGroup
+          label="Each delivery"
+          value={mode}
+          onChange={setMode}
+          options={MODE_OPTIONS}
         />
       </FormField>
       {error && (

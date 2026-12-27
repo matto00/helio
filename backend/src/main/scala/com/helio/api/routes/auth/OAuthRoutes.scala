@@ -8,6 +8,7 @@ import org.apache.pekko.http.scaladsl.server.Directives
 import org.apache.pekko.http.scaladsl.server.Route
 import org.apache.pekko.http.scaladsl.unmarshalling.Unmarshal
 import com.helio.api._
+import com.helio.infrastructure.http.OutboundClientSettings
 import com.helio.api.http._
 import com.helio.api.protocols.auth.{AuthErrorResponse, GoogleOAuthStartResponse}
 import com.helio.api.routes.ServiceResponse
@@ -74,7 +75,7 @@ class OAuthRoutes(
       uri    = tokenEndpoint,
       entity = formData.toEntity
     )
-    Http()(system.classicSystem).singleRequest(request).flatMap { response =>
+    Http()(system.classicSystem).singleRequest(request, settings = OutboundClientSettings.pool(system.classicSystem)).flatMap { response =>
       Unmarshal(response.entity).to[String].flatMap { body =>
         if (response.status.isSuccess()) {
           val json        = body.parseJson.asJsObject
@@ -98,7 +99,7 @@ class OAuthRoutes(
         RawHeader("Authorization", s"Bearer $accessToken")
       )
     )
-    Http()(system.classicSystem).singleRequest(request).flatMap { response =>
+    Http()(system.classicSystem).singleRequest(request, settings = OutboundClientSettings.pool(system.classicSystem)).flatMap { response =>
       Unmarshal(response.entity).to[String].flatMap { body =>
         if (response.status.isSuccess()) {
           Future.successful(body.parseJson.convertTo[GoogleProfile])

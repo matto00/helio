@@ -1,6 +1,7 @@
 package com.helio.services.assistant
 
 import com.helio.infrastructure.ai.{ClaudeContentBlock, FailedToolCall, ToolFailureBudget}
+import com.helio.domain.model.StoredJson
 import spray.json._
 
 import scala.util.Try
@@ -29,7 +30,7 @@ private[assistant] object AssistantStopMessages {
     else None
 
   private def testConnectionFailure(content: String): Option[String] =
-    Try(content.parseJson).toOption.collect { case o: JsObject => o }.flatMap { o =>
+    Try(StoredJson.parse(content)).toOption.collect { case o: JsObject => o }.flatMap { o =>
       o.fields.get("ok") match {
         case Some(JsBoolean(false)) =>
           Some(o.fields.get("error").collect { case JsString(e) if e.trim.nonEmpty => e }.getOrElse(SourceDidNotRespond))

@@ -1,5 +1,6 @@
 package com.helio.api.routes.sources
 
+import com.helio.api.http.BodyDecodeErrors
 import com.helio.api.routes.ServiceResponse
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.StatusCodes
@@ -7,11 +8,13 @@ import org.apache.pekko.http.scaladsl.server.{Directives, MalformedRequestConten
 import com.helio.api._
 import com.helio.api.protocols.IdParsing.ConnectorIdSegment
 import com.helio.api.protocols.sources.{CompletionLookupRequest, CompletionRequest, CompletionTokenResponse, CreatePendingConnectorRequest, PendingConnectorAuthShapeResponse}
-import com.helio.domain.connectors.ConnectorAuthShape
+import com.helio.domain.connectors.{ClientCredentialsRules, ConnectorAuthShape}
 import com.helio.domain.model.AuthenticatedUser
 import com.helio.services.sources.ConnectorCompletionService
+import spray.json._
 
 import scala.concurrent.ExecutionContextExecutor
+import scala.util.{Failure, Success, Try}
 
 /** `POST /api/connectors/completion` (submit) and `POST /api/connectors/completion/lookup` (read the pending
  *  Connector's intended auth shape) -- anonymous/optional-auth (HEL-955 design.md D5). Mounted by
@@ -65,8 +68,9 @@ final class ConnectorCompletionRoutes(
         handleRejections(malformedBodyHandler) {
           post {
             entity(as[CompletionLookupRequest]) { request =>
-              ServiceResponse.run(completionService.describePending(request.token, userOpt)) { shape =>
-                PendingConnectorAuthShapeResponse(shape.authType, shape.apiKeyName, shape.apiKeyPlacement)
+              ServiceResponse.run(completionService.describePending(request.token, userOpt)) { case (shape, destination, apiDestination) =>
+                PendingConnectorAuthShapeResponse(shape.authType, shape.apiKeyName, shape.apiKeyPlacement, destination,
+                  shape.clientCredentials.map(_.clientId), apiDestination)
               }
             }
           }
@@ -117,16 +121,38 @@ final class ConnectorPendingRoutes(
   val routes: Route =
     path("connectors" / "pending") {
       post {
-        entity(as[CreatePendingConnectorRequest]) { request =>
-          val authShape = ConnectorAuthShape(
-            authType        = request.authType,
-            apiKeyName      = request.apiKeyName,
-            apiKeyPlacement = request.apiKeyPlacement
-          )
-          ServiceResponse.run(completionService.createOrRemintPending(request.name, request.kind, request.baseUrl, authShape, user)) {
-            minted => CompletionTokenResponse(minted.connectorId.value, minted.rawToken, minted.expiresAt.toString)
+        entity(as[JsValue]) { json =>
+          Try(json.convertTo[CreatePendingConnectorRequest]) match {
+            case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
+            case Success(request) => mint(request, json.asJsObject)
           }
         }
       }
     }
+
+  private def mint(request: CreatePendingConnectorRequest, body: JsObject): Route = {
+    val authShape = ConnectorAuthShape(
+      authType        = request.authType,
+      apiKeyName      = request.apiKeyName,
+      apiKeyPlacement = request.apiKeyPlacement
+    )
+    // HEL-595 D7: a client-credentials request is validated as the client sent it, so a key it must not carry (a pasted secret) is a 400
+    // instead of being dropped by the decoder. Every other auth type keeps ignoring unknown keys.
+    val signIn = request.authType == ClientCredentialsRules.AuthType || request.clientCredentials.isDefined
+    val unknown = if (signIn) body.fields.keys.toVector.sorted.find(!CreatePendingConnectorRequest.Fields(_)) else None
+    val rawConfig =
+      if (signIn) Some(JsObject(body.fields.filter { case (k, _) => ConnectorPendingRoutes.ConfigFields(k) })) else None
+    unknown match {
+      case Some(key) => complete(StatusCodes.BadRequest, ErrorResponse(s"$key is not accepted for authType '${ClientCredentialsRules.AuthType}'"))
+      case None =>
+        ServiceResponse.run(completionService.createOrRemintPending(request.name, request.kind, request.baseUrl, authShape, user, rawConfig)) {
+          minted => CompletionTokenResponse(minted.connectorId.value, minted.rawToken, minted.expiresAt.toString)
+        }
+    }
+  }
+}
+
+object ConnectorPendingRoutes {
+  /** The body's fields that describe the Connector's `config`. */
+  private val ConfigFields = Set("authType", "apiKeyName", "apiKeyPlacement", "clientCredentials")
 }

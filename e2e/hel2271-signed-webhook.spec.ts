@@ -49,13 +49,22 @@ async function deliver(
 
 const section = (page: Page) => page.getByRole("region", { name: "Incoming webhook" });
 
+const storedRows = (page: Page) => page.getByRole("group", { name: "Stored rows" });
+
 /** Creates a source through the add-source form and opens its page; answers its delivery URL. */
-async function createInTheForm(page: Page, service: "GitHub" | "Stripe", name: string) {
+async function createInTheForm(
+  page: Page,
+  service: "GitHub" | "Stripe",
+  name: string,
+  mode: "Replace all rows" | "Add to the existing rows" = "Replace all rows",
+) {
   await page.goto("/sources");
   await page.locator("#app-main-content").getByRole("button", { name: "Add source" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("radio", { name: "Incoming webhook" }).click();
   await dialog.getByRole("radio", { name: service }).click();
+  await expect(dialog.getByText(/so only the newest is kept/)).toBeVisible();
+  await dialog.getByRole("radio", { name: mode }).click();
   await dialog.getByLabel("Source name").fill(name);
   await dialog.getByRole("button", { name: "Create source" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -126,7 +135,15 @@ test.describe("HEL-2271 signed webhook deliveries", () => {
     await registerAndLogin(page, request, { ...AUTH, label: "stripe" });
     const userId = await currentUserId(request);
     setUserTierForTest(userId, "owner");
-    const url = await createInTheForm(page, "Stripe", "HEL-2271 payments");
+    const url = await createInTheForm(
+      page,
+      "Stripe",
+      "HEL-2271 payments",
+      "Add to the existing rows",
+    );
+    await expect(storedRows(page)).toContainText("Adds to the existing rows · Rows stored: 0");
+    await expect(storedRows(page)).toContainText("If Stripe retries an event");
+    await expect(section(page)).not.toContainText("only the newest event is kept");
 
     const secret = ["whsec", randomBytes(24).toString("hex")].join("_");
     const field = page.getByLabel("Stripe signing secret");
@@ -145,8 +162,11 @@ test.describe("HEL-2271 signed webhook deliveries", () => {
     expect(sent.body.rowCount).toBe(1);
     const old = stripeHeaders(secret, event, Math.floor(Date.now() / 1000) - 600);
     expect((await deliver(playwright, url, old, event)).status).toBe(401);
+    const next = JSON.stringify({ id: "evt_2", object: "event", data: { object: { a: 2 } } });
+    expect((await deliver(playwright, url, stripeHeaders(secret, next), next)).status).toBe(200);
     await page.reload();
     await expect(section(page).getByText(/^Stored, /)).toBeVisible();
+    await expect(storedRows(page)).toContainText("Rows stored: 2");
 
     // The flag is on for the owner tier only.
     setUserTierForTest(userId, "beta");
@@ -170,7 +190,11 @@ test.describe("HEL-2271 signed webhook deliveries", () => {
     for (const service of ["github", "stripe"]) {
       const created = await request.post("/api/sources", {
         headers: CSRF,
-        data: { name: `HEL-2271 ${service}`, type: "webhook", config: { service } },
+        data: {
+          name: `HEL-2271 ${service}`,
+          type: "webhook",
+          config: { service, ...(service === "stripe" ? { syncMode: "incremental" } : {}) },
+        },
       });
       expect(created.status()).toBe(201);
       ids[service] = ((await created.json()) as { source: { id: string } }).source.id;
@@ -191,30 +215,31 @@ test.describe("HEL-2271 signed webhook deliveries", () => {
     expect(sent.status).toBe(200);
 
     for (const theme of ["light", "dark"] as const) {
-      for (const [width, height] of [
-        [1280, 900],
-        [390, 844],
-      ]) {
-        const tag = `${theme}-${width}`;
-        await page.setViewportSize({ width, height });
-        await page.evaluate((t) => window.localStorage.setItem("helio-theme", t), theme);
+      // Each page is loaded once per theme and resized: a load per width would pass the API's rate limit.
+      const atEveryWidth = async (name: string) => {
+        for (const width of [1280, 390, 375, 360]) {
+          await page.setViewportSize({ width, height: 900 });
+          await shot(section(page), `${name}-${theme}-${width}`);
+          await expectNoSidewaysScroll(page, width, `${name} ${theme}-${width}`);
+        }
+      };
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await page.evaluate((t) => window.localStorage.setItem("helio-theme", t), theme);
 
-        await page.goto(`/sources/${ids.github}`);
-        await expect(section(page).getByText("Secret stored")).toBeVisible();
-        await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-        await shot(section(page), `github-${tag}`);
-        await page.getByRole("button", { name: "Replace secret" }).click();
-        await shot(section(page), `github-confirm-${tag}`);
-        await page.getByRole("button", { name: "Confirm replace secret" }).click();
-        await expect(page.getByRole("textbox", { name: "New signing secret" })).toBeFocused();
-        await shot(section(page), `github-reveal-${tag}`);
-        await expectNoSidewaysScroll(page, width, `github ${tag}`);
+      await page.goto(`/sources/${ids.github}`);
+      await expect(section(page).getByText("Secret stored")).toBeVisible();
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      await atEveryWidth("github");
+      await page.getByRole("button", { name: "Replace secret" }).click();
+      await atEveryWidth("github-confirm");
+      await page.getByRole("button", { name: "Confirm replace secret" }).click();
+      await expect(page.getByRole("textbox", { name: "New signing secret" })).toBeFocused();
+      await atEveryWidth("github-reveal");
 
-        await page.goto(`/sources/${ids.stripe}`);
-        await expect(page.getByLabel("Stripe signing secret")).toBeVisible();
-        await shot(section(page), `stripe-${tag}`);
-        await expectNoSidewaysScroll(page, width, `stripe ${tag}`);
-      }
+      await page.goto(`/sources/${ids.stripe}`);
+      await expect(page.getByLabel("Stripe signing secret")).toBeVisible();
+      await expect(storedRows(page)).toContainText("If Stripe retries an event");
+      await atEveryWidth("stripe");
 
       await page.setViewportSize({ width: 1280, height: 900 });
       await page.goto("/sources");
@@ -222,21 +247,26 @@ test.describe("HEL-2271 signed webhook deliveries", () => {
       const dialog = page.getByRole("dialog");
       await dialog.getByRole("radio", { name: "Incoming webhook" }).click();
       await dialog.getByRole("radio", { name: "Stripe" }).click();
-      for (const width of [1280, 390, 375, 360]) {
-        await page.setViewportSize({ width, height: 900 });
-        const tag = `${theme}-${width}`;
-        // The choice's highlight slides to the pressed option: shoot and measure it at rest.
-        await expect
-          .poll(() => page.evaluate(() => document.getAnimations().length), { timeout: 5_000 })
-          .toBe(0);
-        await shot(page, `form-${tag}`);
-        await expectOptionsInside(dialog.getByRole("radiogroup", { name: SENDERS }), tag);
-        const past = await dialog.evaluate((root) =>
-          [...root.querySelectorAll("*")]
-            .filter((el) => el.getBoundingClientRect().right > window.innerWidth + 0.5)
-            .map((el) => el.getAttribute("class")),
-        );
-        expect(past, `form elements past the right edge at ${tag}`).toEqual([]);
+      for (const mode of ["Replace all rows", "Add to the existing rows"]) {
+        await dialog.getByRole("radio", { name: mode }).click();
+        for (const width of [1280, 390, 375, 360]) {
+          await page.setViewportSize({ width, height: 900 });
+          const tag = `${theme}-${width}-${mode.split(" ")[0]}`;
+          // Each choice's highlight slides to the pressed option: shoot and measure it at rest.
+          await expect
+            .poll(() => page.evaluate(() => document.getAnimations().length), { timeout: 5_000 })
+            .toBe(0);
+          await shot(page, `form-${tag}`);
+          for (const name of [SENDERS, "Each delivery"]) {
+            await expectOptionsInside(dialog.getByRole("radiogroup", { name }), tag);
+          }
+          const past = await dialog.evaluate((root) =>
+            [...root.querySelectorAll("*")]
+              .filter((el) => el.getBoundingClientRect().right > window.innerWidth + 0.5)
+              .map((el) => el.getAttribute("class")),
+          );
+          expect(past, `form elements past the right edge at ${tag}`).toEqual([]);
+        }
       }
       await page.keyboard.press("Escape");
     }

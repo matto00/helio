@@ -3,7 +3,7 @@ package com.helio.services.pipelines
 import com.helio.services.ServiceError
 import com.helio.api.protocols.pipelines.{AssertionFailureDetail, AssertionSummary, LatestRunResponse, PipelineRunRecord, PagingStopResponse, RunResultResponse, RunTruncationRecord, TruncatedReadResponse}
 import com.helio.domain.connectors.PagingEarlyStop
-import com.helio.domain.model.{AuthenticatedUser, Pipeline, PipelineId, PipelineRunId, TruncatedRead}
+import com.helio.domain.model.{AuthenticatedUser, Pipeline, PipelineId, PipelineRunId, StoredJson, TruncatedRead}
 import com.helio.domain.engine.{PipelineRowJson, SourceReadLimits}
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunRepository}
 import com.helio.infrastructure.persistence.pipelines.PipelineRunRepository.{PipelineRunAssertionRow, PipelineRunRow}
@@ -179,7 +179,7 @@ private[pipelines] final class PipelineRunQueries(
     * request for every other run. */
   private def parseTruncationRecord(json: String): Option[RunTruncationRecord] =
     Try {
-      val obj = json.parseJson.asJsObject
+      val obj = StoredJson.parse(json).asJsObject
       val primaryAvailableRowCount = obj.fields.get("primaryAvailableRowCount").flatMap {
         case JsNull => None
         case other  => Some(other.convertTo[Long])
@@ -212,10 +212,16 @@ private[pipelines] final class PipelineRunQueries(
           objectsRead = readObj.fields.get("objectsRead").flatMap {
             case JsNull => None
             case other  => Some(other.convertTo[Int])
+          },
+          // HEL-606: absent unless an incremental source had dropped rows, and on every earlier record.
+          olderRowsDropped = readObj.fields.get("olderRowsDropped").flatMap {
+            case JsNull => None
+            case other  => Some(other.convertTo[Long])
           }
         )
       }.toVector
-      val domainReads = reads.map(r => TruncatedRead(r.dataSourceName, r.rowsRead, r.availableRowCount, r.pagesFetched, r.rowCap, r.objectsRead))
+      val domainReads = reads.map(r =>
+        TruncatedRead(r.dataSourceName, r.rowsRead, r.availableRowCount, r.pagesFetched, r.rowCap, r.objectsRead, r.olderRowsDropped))
       RunTruncationRecord(
         truncated                = reads.nonEmpty,
         primaryAvailableRowCount = primaryAvailableRowCount,

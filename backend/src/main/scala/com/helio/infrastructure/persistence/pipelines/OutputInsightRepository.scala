@@ -5,7 +5,6 @@ import com.helio.domain.model.{StoredJson, UserTier}
 import com.helio.infrastructure.persistence.DbContext
 import slick.jdbc.PostgresProfile.api._
 import slick.jdbc.{GetResult, SetParameter}
-import spray.json._
 
 import java.sql.{Timestamp, Types}
 import java.time.{Duration, Instant}
@@ -160,7 +159,7 @@ object OutputInsightRepository {
     val triggerRaw  = r.nextString()
     val statusRaw   = r.nextString()
     val markdown    = r.nextStringOption()
-    val citations   = StoredInsightCitation.fromJsonArray(r.nextString().parseJson(StoredJson.ParserSettings))
+    val citations   = StoredInsightCitation.fromJsonArray(StoredJson.parse(r.nextString()))
     val digest      = r.nextStringOption()
     val model       = r.nextStringOption()
     val inTok       = r.nextIntOption()

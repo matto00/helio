@@ -136,20 +136,20 @@ object AuthoringConversationRepository {
   implicit val claudeMessageFormat: RootJsonFormat[ClaudeMessage] = jsonFormat2(ClaudeMessage.apply)
 
   implicit val apiHistoryColumnType: BaseColumnType[Vector[ClaudeMessage]] =
-    MappedColumnType.base[Vector[ClaudeMessage], String](_.toJson.compactPrint, _.parseJson.convertTo[Vector[ClaudeMessage]])
+    MappedColumnType.base[Vector[ClaudeMessage], String](_.toJson.compactPrint, StoredJson.parse(_).convertTo[Vector[ClaudeMessage]])
 
   implicit val displayTurnsColumnType: BaseColumnType[Vector[AuthoringDisplayTurn]] =
-    MappedColumnType.base[Vector[AuthoringDisplayTurn], String](_.toJson.compactPrint, _.parseJson.convertTo[Vector[AuthoringDisplayTurn]])
+    MappedColumnType.base[Vector[AuthoringDisplayTurn], String](_.toJson.compactPrint, StoredJson.parse(_).convertTo[Vector[AuthoringDisplayTurn]])
 
   implicit val latestProposalColumnType: BaseColumnType[DashboardProposal] =
-    MappedColumnType.base[DashboardProposal, String](_.toJson.compactPrint, _.parseJson.convertTo[DashboardProposal])
+    MappedColumnType.base[DashboardProposal, String](_.toJson.compactPrint, StoredJson.parse(_).convertTo[DashboardProposal])
 
   /** HEL-411 design.md D3 — the refinement flow's own outcome column, mirroring
    *  `latestProposalColumnType` exactly. `PatchSet`'s format comes from `PatchSetProtocol`, mixed
    *  into `AuthoringConversationProtocol` (see that trait's `extends` clause) so it's in scope here
    *  via the same `proto._` import above. */
   implicit val latestPatchSetColumnType: BaseColumnType[PatchSet] =
-    MappedColumnType.base[PatchSet, String](_.toJson.compactPrint, _.parseJson.convertTo[PatchSet])
+    MappedColumnType.base[PatchSet, String](_.toJson.compactPrint, StoredJson.parse(_).convertTo[PatchSet])
 
   /** The repository-facing shape — value-class-typed, mirrors the same repository-facing/wire
    *  boundary split every other owner-scoped repository in this package uses (HEL-904 cycle 29:

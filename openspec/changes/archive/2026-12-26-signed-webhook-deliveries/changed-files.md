@@ -33,6 +33,19 @@
 - `backend/src/main/scala/com/helio/services/auth/PasswordResetMessages.scala` — notice text
 - `backend/src/main/scala/com/helio/infrastructure/persistence/audit/AuditEventLabels.scala` — two audit actions
 
+## Merge with HEL-606
+
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookStoreOps.scala` — the write takes the
+  `WebhookCredential` and re-checks it on every try; `replaceWebhookDelivery` is gone
+- `frontend/src/features/sources/ui/forms/WebhookSourceForm.tsx` — both choices, and the hints for a signed source
+- `frontend/src/features/sources/ui/webhook/{WebhookDeliverySection,WebhookStoredRowsPanel,SigningSecretControls}.tsx` — mode
+  wording, stored rows for signed sources, each service's repeat note
+- `backend/src/test/scala/com/helio/api/routes/sources/WebhookSignedSyncModeSpec.scala`,
+  `frontend/src/features/sources/ui/webhook/SignedSyncMode.test.tsx`,
+  `frontend/src/features/sources/ui/forms/WebhookSourceForm.signedMode.test.tsx` — the merged behaviour
+- `backend/src/test/scala/com/helio/infrastructure/persistence/RlsStructureChecks.scala` — the RLS guard's catalog checks,
+  split out of `RlsPolicyGuardSpec` (same 176 test names before and after)
+
 ## Frontend
 
 - `frontend/src/features/sources/ui/webhook/signingServices.ts` — the service registry and its words

@@ -1,5 +1,6 @@
 import { isAxiosError } from "axios";
 
+import type { RequestErrorKind } from "../../../services/classifyRequestError";
 import type { DatasetSchemaResponse, RowResponseRow } from "../types/dataSource";
 
 // HEL-1080 design.md Decision 0a: a fixed page size for the row grid -- a UX/perf choice (a page
@@ -26,11 +27,65 @@ export interface DatasetRowConflict {
   editedValue?: unknown;
 }
 
+/** HEL-2286: why a dataset's rows or schema could not be loaded. */
+export interface DatasetLoadError {
+  kind: RequestErrorKind;
+  /** The server's message, for a 4xx answer only. */
+  reason: string | null;
+  /** Which request failed, and so what Retry repeats. */
+  during: "load" | "next" | "prev" | "after-add" | "after-conflict";
+  /** `after-conflict` only: the row whose current value could not be read. */
+  rowId?: string;
+}
+
+/** What the text is about. `schema-blocking-rows`: the grid holds no schema, so it can show no rows. */
+export type DatasetLoadSubject = "rows" | "schema" | "schema-blocking-rows";
+
+const LOAD_TEXT: Record<DatasetLoadSubject, string> = {
+  rows: "Failed to load this dataset's rows.",
+  schema: "Failed to load this dataset's schema.",
+  "schema-blocking-rows": "Failed to load this dataset's schema, so its rows can't be shown.",
+};
+
+const ADDED_FACT = "The row was added.";
+const CONFLICT_FACT = "This row changed since you loaded it, so your change wasn't applied.";
+
+export function datasetLoadErrorText(error: DatasetLoadError, subject: DatasetLoadSubject): string {
+  if (error.kind !== "error") {
+    const text =
+      error.kind === "forbidden"
+        ? "You don't have access to this dataset."
+        : "We couldn't find this dataset. It may have been deleted, or you may not have access to it.";
+    if (error.during === "after-add") return `${ADDED_FACT} ${text}`;
+    if (error.during === "after-conflict") return `${CONFLICT_FACT} ${text}`;
+    return text;
+  }
+  const text = {
+    load: LOAD_TEXT[subject],
+    next: "Failed to load the next page.",
+    prev: "Failed to load the previous page.",
+    "after-add": "The row was added, but the rows couldn't be reloaded.",
+    "after-conflict": `${CONFLICT_FACT} Its current value couldn't be loaded.`,
+  }[error.during];
+  return error.reason ? `${text.slice(0, -1)}: ${error.reason}` : text;
+}
+
 export interface DatasetRowsSourceState {
   schema: DatasetSchemaResponse | null;
   schemaStatus: "idle" | "loading" | "succeeded" | "failed";
+  /** Kept while a retry runs; cleared by the answer of the latest schema request. */
+  schemaError: DatasetLoadError | null;
+  /** Id of the latest schema request: an older one's failure is ignored. */
+  schemaRequestId?: string;
   rows: RowResponseRow[];
+  /** False until the server has answered a page request: before that, no rows means "unknown". */
+  rowsLoaded: boolean;
+  rowsError: DatasetLoadError | null;
+  rowsRequestId?: string;
   total: number;
+  /** A row was saved and no page has been answered since, so `total` is out of date, whichever requests failed or
+   *  were overtaken in between. */
+  totalStale: boolean;
   /** The CURRENT page's own `nextCursor`, as returned by the last `fetchDatasetRowsPage` --
    *  `undefined` at the end of the row set. Lets "Next" push+fetch directly without a wasteful
    *  refetch of the page already on screen just to learn its `nextCursor` again. */

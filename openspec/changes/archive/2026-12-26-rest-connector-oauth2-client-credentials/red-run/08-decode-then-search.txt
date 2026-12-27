@@ -1,0 +1,76 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] 1 deprecation (since 2.13.2); re-run with -deprecation for details
+[warn] one warning found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] RestRedactionRoundTripSpec:
+[info] a value at the very end of the text
+[info] - should be redacted whole: Pass12% *** FAILED ***
+[info]   "bad secret [Pass12%]" was not equal to "bad secret [[redacted]]" (RestRedactionRoundTripSpec.scala:26)
+[info] - should not reach a test message: Pass12% *** FAILED ***
+[info]   "The server answered HTTP 403 (Forbidden). Check the connector's credential. It said: "bad secret Pass12%"." included substring "Pass12%" (RestRedactionRoundTripSpec.scala:32)
+[info] - should be redacted whole: Pass12\ *** FAILED ***
+[info]   "bad secret [Pass12\]" was not equal to "bad secret [[redacted]]" (RestRedactionRoundTripSpec.scala:26)
+[info] - should not reach a test message: Pass12\ *** FAILED ***
+[info]   "The server answered HTTP 403 (Forbidden). Check the connector's credential. It said: "bad secret Pass12\"." included substring "Pass12\" (RestRedactionRoundTripSpec.scala:32)
+[info] - should be redacted whole: Pas%2f1% *** FAILED ***
+[info]   "bad secret [Pas%2f1%]" was not equal to "bad secret [[redacted]]" (RestRedactionRoundTripSpec.scala:26)
+[info] - should not reach a test message: Pas%2f1% *** FAILED ***
+[info]   "The server answered HTTP 403 (Forbidden). Check the connector's credential. It said: "bad secret Pas%2f1%"." included substring "Pas%2f1%" (RestRedactionRoundTripSpec.scala:32)
+[info] - should be redacted whole: Pass%2 *** FAILED ***
+[info]   "bad secret [Pass%2]" was not equal to "bad secret [[redacted]]" (RestRedactionRoundTripSpec.scala:26)
+[info] - should not reach a test message: Pass%2 *** FAILED ***
+[info]   "The server answered HTTP 403 (Forbidden). Check the connector's credential. It said: "bad secret Pass%2"." included substring "Pass%2" (RestRedactionRoundTripSpec.scala:32)
+[info] - should be redacted whole: a% *** FAILED ***
+[info]   "bad secret [a%]" was not equal to "bad secret [[redacted]]" (RestRedactionRoundTripSpec.scala:26)
+[info] - should not reach a test message: a% *** FAILED ***
+[info]   "The server answered HTTP 403 (Forbidden). Check the connector's credential. It said: "bad secret a%"." included substring "a%" (RestRedactionRoundTripSpec.scala:32)
+[info] - should be redacted when cut inside one of its characters *** FAILED ***
+[info]   "t [abcdefgh%C3]" was not equal to "t [[redacted]]" (RestRedactionRoundTripSpec.scala:37)
+[info] a value under two layers of escaping
+[info] - should be redacted *** FAILED ***
+[info]   "{"m":"{\"e\":\"[tok-AAAABBBB\\u003d\\u003d]\"}"}" was not equal to "{"m":"{\"e\":\"[[redacted]]\"}"}" (RestRedactionRoundTripSpec.scala:45)
+[info] - should never be left readable, whatever the value, the two encoders and the place *** FAILED ***
+[info]   value=é/=>>b/< u<n€\n€ HTML-safe JSON then every byte percent encoded: "[%C3%A9%2F%5C%75%30%30%33%64%5C%75%30%30%33%65%5C%75%30%30%33%65%62%2F%5C%75%30%30%33%63%20%75%5C%75%30%30%33%63%6E%E2%82%AC%5C%5C%6E%E2%82%AC] ~~" was not equal to "[[redacted]] ~~" (RestRedactionRoundTripSpec.scala:61)
+[info] the cost of one scrub
+[info] - should stay small for the largest token over the longest error body, built to be hard *** FAILED ***
+[info]   10/20 took 183 ms: 183 was not less than 100 (RestRedactionRoundTripSpec.scala:83)
+[info] a request with no value to protect
+[info] - should read exactly as before, for a bearer and an api_key request
+[info] - should show one [redacted] for an echoed header of a request that carries the token, as before *** FAILED ***
+[info]   "got [redacted] [[redacted] ]here" was not equal to "got [redacted] []here" (RestRedactionRoundTripSpec.scala:110)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] RestTokenRedactionSpec:
+[info] RestTokenRedaction.scrub
+[info] - should redact a value written as it is
+[info] - should redact a value written JSON
+[info] - should redact a value written JSON with escaped slashes
+[info] - should redact a value written HTML-safe JSON
+[info] - should redact a value written all \u escapes, lower hex
+[info] - should redact a value written all \u escapes, upper hex
+[info] - should redact a value written URL encoded
+[info] - should redact a value written URL encoded, lower hex
+[info] - should redact a value written URL encoded with %20 spaces
+[info] - should redact a value written every byte percent encoded
+[info] - should redact a value whose own characters look like escapes, written either way
+[info] - should redact every value, one inside or across another included
+[info] - should redact a value cut off at the very end, inside an escape included
+[info] - should leave a text without a value as it was
+[info] - should take a long repetition cut off at the end, and leave one that cannot be the value
+[info] [hel1468-guard] ScalaTest summary: failed=15 aborted=0 unreadable=0
+[info] Run completed in 1 second, 550 milliseconds.
+[info] Total number of tests run: 31
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 16, failed 15, canceled 0, ignored 0, pending 0
+[info] *** 15 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestRedactionRoundTripSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 90%, 27 disk cache hits, 3 onsite tasks

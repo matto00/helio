@@ -82,7 +82,9 @@ private[sources] trait DataSourceRefreshOps { self: DataSourceService =>
         case Right(_) => None
       }
     }
-    if (invalidColumns.nonEmpty) {
+    val badName = DatasetRowValidator.unstorableName(payload.columns.map(_.name)) // HEL-2270: before any message that quotes a name
+    if (badName.isDefined) Future.successful(Left(ServiceError.BadRequest(badName.mkString)))
+    else if (invalidColumns.nonEmpty) {
       val detail = invalidColumns.map { case (name, badType) => s"'$name': '$badType'" }.mkString(", ")
       Future.successful(Left(ServiceError.BadRequest(
         s"Invalid column type(s): $detail. Valid types: ${DataFieldType.CanonicalWireValues.mkString(", ")}"

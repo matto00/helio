@@ -2,10 +2,11 @@ package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{WebhookConfigCodec, WebhookDeliveryResponse}
 import com.helio.domain.connectors.ReadReservations
+import com.helio.domain.engine.JsonFlattener
 import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model.{DataSourceId, UserId}
 import com.helio.infrastructure.crypto.TokenHashing
-import com.helio.infrastructure.persistence.sources.{DataSourceRepository, WebhookAdmission, WebhookCredential, WebhookDelivery}
+import com.helio.infrastructure.persistence.sources.{DataSourceRepository, WebhookAdmission, WebhookCredential, WebhookDelivery, WebhookStoreResult}
 import com.helio.services.features.FeatureGate
 import com.helio.services.ratelimit.{InMemoryRateLimiter, RateLimitResult}
 import org.apache.pekko.util.ByteString
@@ -189,20 +190,39 @@ final class WebhookIngestService(
   }
 
   private def parseAndStore(admitted: WebhookAdmission, bytes: ByteString): Future[Either[WebhookRefusal, WebhookDeliveryResponse]] =
-    WebhookPayloadReader.read(bytes, WebhookConfigCodec.decode(admitted.config).rootSelector) match {
-      case Left(rejection) => refused(WebhookRefusal.of(rejection))
-      case Right(payload) =>
-        val receivedAt = Instant.now().truncatedTo(ChronoUnit.MICROS)
-        val delivery   = WebhookDelivery(payload.rows, payload.rowCount, payload.byteCount, payload.schema, receivedAt)
-        dataSourceRepo.replaceWebhookDelivery(admitted.ownerId, admitted.sourceId, admitted.credential, delivery).map {
-          case false => Left(WebhookRefusal.Unauthorized)
-          case true =>
-            log.info(s"Webhook delivery stored: source=${admitted.sourceId.value} rows=${payload.rowCount} bytes=${payload.byteCount}")
-            committed(admitted.sourceId, admitted.ownerId, delivery.id)
-            Right(WebhookDeliveryResponse(payload.rowCount, receivedAt.toString))
-        }.recover { case NonFatal(e) =>
-          log.error(s"Webhook delivery write failed for source ${admitted.sourceId.value}: ${e.getClass.getName}")
-          Left(WebhookRefusal.StoreFailed)
+    attempt(admitted, bytes, 1).recover { case NonFatal(e) =>
+      log.error(s"Webhook delivery write failed for source ${admitted.sourceId.value}: ${e.getClass.getName}")
+      Left(WebhookRefusal.StoreFailed)
+    }
+
+  /** HEL-606 D3: parses under the mode and paths the source has now, then writes only if they still hold under the source lock. A change in
+   *  between parses the held body again, under the same reservation. */
+  private def attempt(admitted: WebhookAdmission, bytes: ByteString, tries: Int): Future[Either[WebhookRefusal, WebhookDeliveryResponse]] =
+    dataSourceRepo.webhookPlan(admitted.ownerId, admitted.sourceId).flatMap {
+      case None => refused(WebhookRefusal.Unauthorized)
+      case Some(plan) =>
+        val selector = WebhookConfigCodec.decode(admitted.config).rootSelector
+        val parsed =
+          if (plan.incremental) WebhookPayloadReader.readIncremental(bytes, selector, JsonFlattener.KnownPaths(plan.structPaths, plan.mapPaths))
+          else WebhookPayloadReader.read(bytes, selector)
+        parsed match {
+          case Left(rejection) => refused(WebhookRefusal.of(rejection))
+          case Right(payload) =>
+            val receivedAt = Instant.now().truncatedTo(ChronoUnit.MICROS)
+            val delivery = WebhookDelivery(payload.rows, payload.rowCount, payload.byteCount, payload.schema, receivedAt,
+              incremental = payload.incremental)
+            settings.beforeDeliveryWrite(admitted.sourceId)
+            // HEL-2271: the credential (token or signing secret) that admitted the delivery is re-checked under the lock, on every try.
+            dataSourceRepo.storeWebhookDelivery(admitted.ownerId, admitted.sourceId, admitted.credential, delivery, plan).flatMap {
+              case WebhookStoreResult.Stored(storedPayload) =>
+                log.info(s"Webhook delivery stored: source=${admitted.sourceId.value} rows=${payload.rowCount} bytes=${payload.byteCount}")
+                if (storedPayload) committed(admitted.sourceId, admitted.ownerId, delivery.id)
+                Future.successful(Right(WebhookDeliveryResponse(payload.rowCount, receivedAt.toString)))
+              case WebhookStoreResult.TokenGone        => refused(WebhookRefusal.Unauthorized)
+              case WebhookStoreResult.Refused(message) => refused(WebhookRefusal(422, message))
+              case WebhookStoreResult.Changed =>
+                if (tries < MaxParseTries) attempt(admitted, bytes, tries + 1) else refused(WebhookRefusal.Busy)
+            }
         }
     }
 
@@ -217,6 +237,9 @@ object WebhookIngestService {
 
   /** Distinct from every other Helio credential; `AuthDirectives` resolves only `helio_pat_`, so this token is anonymous on other routes. */
   val TokenPrefix = "helio_whk_"
+
+  /** HEL-606: how often a delivery is parsed again because the source's mode or paths changed under it, before it is answered busy. */
+  private[sources] val MaxParseTries = 3
 
   private val DummyHash: String = TokenHashing.sha256Hex("no-webhook-token")
 

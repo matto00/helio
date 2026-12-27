@@ -113,6 +113,21 @@ delivery again; Stripe retries for up to 3 days. Published address ranges prove 
   | busy, `400`, `422` | + source, owner bytes, shared pools | nothing |
   | stored | + source, owner bytes, shared pools | the shared reservation, as for a token |
 
+Exits HEL-606 added (the merge of 2026-12-27). All of them are after verification, so the unverified slot and the owner's
+bytes are already released: that happens when the shared reservation is taken, before the first statement of the write
+path, the mode read included. Each delivery counts once against the address and once against the source, however often it
+is parsed again.
+
+| HEL-606 exit after verification | Held until the answer | Noted for the owner |
+| --- | --- | --- |
+| mode or paths changed three times: busy `503` | the shared reservation | `refused`, with the busy text |
+| merged columns or recorded paths past their limits: `422` | the shared reservation | `refused`, with its text |
+| empty delivery in `incremental` mode: `200` | the shared reservation | `stored` (no rows stored, no run) |
+| secret replaced or removed before any try, or source gone: `401` | the shared reservation | nothing |
+
+A refusing try rolls its transaction back, the secret's `last_used_at` and `stored` result included, so only the note
+above remains.
+
 The 4 slots limit a shared address to 4 divided by the time one body is held; `measurements.md` has the number for a 20 KiB event.
 What remains: someone who gets GitHub to send 6,000 requests a minute from one address can stop other users' GitHub deliveries from it,
 and four owners who all wait at their 8 MiB fill the pool, so signed deliveries get `503` meanwhile. One delivery
@@ -193,3 +208,20 @@ V173 would refuse to start on a later V171 or V172: this change must merge after
 
 Self-approved: precedence of `Authorization`; service fixed at create; secrets deleted on reset; no replay memory; 5 s, 32 MiB,
 4 bodies, 64 KiB; D4a's 6,000 and 8 MiB. HEL-606: whichever merges second adapts; its mode text replaces ours on the page.
+
+## Merge with HEL-606
+
+HEL-606 merged first (with V171 and V172, so the merge-order concern above is closed: V173 is above both). What changed:
+
+- **Write path.** `replaceWebhookDelivery` is gone. A verified signed delivery goes through `storeWebhookDelivery`, which now
+  takes the `WebhookCredential` and calls its `claim` under the source lock on every try, for both credential kinds.
+- **Config.** `WebhookSourceConfig(rootSelector, syncMode, service)`. Create takes `syncMode` and `service` together. The
+  config edit still accepts only `syncMode`, and keeps `service`; a rename no longer writes the config.
+- **Exits.** The second table under D4a.
+- **Specs.** `webhook-ingest-source` now says what replaces and what adds by mode: Purpose, the credential re-check, service
+  with `syncMode`, "Signed deliveries" (four new scenarios), the ping, and the signed page's "only the newest event is kept",
+  which holds in `replace` mode only.
+- **UI.** The form keeps both choices; for a service in `replace` mode it points to adding rows. A signed page shows HEL-606's
+  stored and dropped rows and mode switch, with each service's own repeat note in `incremental` mode. Setting or removing a
+  secret keeps the stored rows on the page.
+- **Status.** `stored` is present for signed sources too.

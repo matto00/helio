@@ -1,7 +1,7 @@
 package com.helio.infrastructure.persistence.sources
 
 import com.helio.infrastructure.persistence.panels.PanelRowLocks
-import com.helio.api.protocols.sources.{BigQueryConfigCodec, DataSourceConfigCodec, GcsConfigCodec, S3ConfigCodec, WebhookConfigCodec}
+import com.helio.api.protocols.sources.{BigQueryConfigCodec, DataSourceConfigCodec, GcsConfigCodec, S3ConfigCodec, TwitchConfigCodec, WebhookConfigCodec}
 import com.helio.infrastructure.persistence.auth.{ConnectorCredentialEncryptionFailed, ConnectorCredentialRepository}
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.engine.PipelineAnalyzeService.schemaFieldJsonFormat
@@ -56,16 +56,21 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
       case g: GcsSource      => GcsConfigCodec.encode(g.config)
       case x: S3Source       => S3ConfigCodec.encode(x.config)
       case w: WebhookSource  => WebhookConfigCodec.encode(w.config)
+      case tw: TwitchSource  => TwitchConfigCodec.encode(tw.config)
       case _: DatasetSource => "{}"
       case t: TextSource   => DataSourceConfigCodec.encodeText(t.config)
       case p: PdfSource    => DataSourceConfigCodec.encodePdf(p.config)
       case i: ImageSource  => DataSourceConfigCodec.encodeImage(i.config)
     }
-    val action = table
-      .filter(_.id === source.id.value)
-      .map(r => (r.name, r.config, r.updatedAt))
-      .update((source.name, configJson, source.updatedAt))
-      .andThen(table.filter(_.id === source.id.value).result.headOption)
+    val target = table.filter(_.id === source.id.value)
+    // HEL-606 D1: a webhook source's config is only written by the mode switch, under the source lock. Writing back the copy this caller read
+    // earlier (a rename) could put an old mode back.
+    val write = source match {
+      case _: WebhookSource => target.map(r => (r.name, r.updatedAt)).update((source.name, source.updatedAt))
+      case _                => target.map(r => (r.name, r.config, r.updatedAt)).update((source.name, configJson, source.updatedAt))
+    }
+    val action = write
+      .andThen(target.result.headOption)
       .map(_.map(rowToDomain))
     ctx.withUserContext(user.id.value)(action)
   }

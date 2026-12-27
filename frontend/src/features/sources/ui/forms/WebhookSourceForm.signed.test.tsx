@@ -1,6 +1,6 @@
 // HEL-2271: the service choice of the Incoming webhook form.
 
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 
 import brandsOn from "../../../../../../shared-test-fixtures/connector-brands/brands.json";
 import { renderWithStore } from "../../../../test/renderWithStore";
@@ -43,7 +43,7 @@ describe("WebhookSourceForm, who sends the data", () => {
     const group = screen.getByRole("radiogroup", { name: "Who sends the data?" });
     expect(group).toHaveTextContent("Your own system");
     expect(screen.getByRole("radio", { name: "Your own system" })).toBeChecked();
-    expect(screen.getAllByRole("radio")).toHaveLength(3);
+    expect(within(group).getAllByRole("radio")).toHaveLength(3);
   });
 
   it.each([
@@ -84,6 +84,6 @@ describe("WebhookSourceForm, who sends the data", () => {
     choose(label);
     fireEvent.click(screen.getByRole("button", { name: "Create source" }));
     await waitFor(() => expect(onCreated).toHaveBeenCalledWith("w1"));
-    expect(createMock).toHaveBeenCalledWith("Events", undefined, service);
+    expect(createMock).toHaveBeenCalledWith("Events", undefined, undefined, service);
   });
 });

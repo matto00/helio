@@ -27,7 +27,9 @@ source kinds.
 ### Requirement: A row write is validated against the dataset's declared schema before persisting
 The backend SHALL validate every row written to `dataset_rows` (on dataset create with initial
 rows, and on dataset refresh/replace) against the owning source's declared schema before the write
-commits. Per declared type, a value is valid when: `string`/`string-body` is any JSON string;
+commits. A value that could not be read back is refused first, for every type, by the requirement "A
+dataset write refuses a value that cannot be read back" and with its own reasons. Of the values that
+can be read back, per declared type, a value is valid when: `string`/`string-body` is any JSON string;
 `integer` is a JSON number with an integral value; `float` is any JSON number (integral or not);
 `boolean` is a JSON boolean; `timestamp` is a JSON string parseable as ISO date-time, ISO local
 date-time, ISO local date, or `MM/dd/yyyy`; `binary-ref` is any JSON object. A value whose JSON
@@ -49,7 +51,7 @@ validation.
   `"expected integer, got string"` (the pinned template is `"expected <declaredType>, got
   <actualKind>"`, where `<actualKind>` is one of `string`, `number`, `boolean`, `object`, `array`,
   or `null`, using the declared type's canonical wire name and the JSON value's kind, not its
-  Scala runtime type). This is the ONE reason template used for every rejection this requirement
+  Scala runtime type). This is the ONE reason template used for every type mismatch this requirement
   describes — a non-integral number given to an `integer` field and an unparseable string given to
   a `timestamp` field use this exact same template (`"expected integer, got number"` /
   `"expected timestamp, got string"`), never a differently-worded explanation, so a caller
@@ -120,3 +122,78 @@ validation.
   — default <reason>"`, where `<reason>` is the same per-type reason template row validation uses,
   e.g. `"expected integer, got string"`) — this format has no `row <rowIndex>` prefix because a
   default is checked at declaration time, before any row exists
+
+### Requirement: A dataset write refuses a value that cannot be read back
+Every write into a `dataset` source (create, refresh, append, replace, row edit, form submission, pipeline write) SHALL
+be refused with a `400` (for a pipeline write, a failed run) when a cell holds a value the store could not hand back
+unchanged, or that has no finite double-precision form. At any depth inside a cell, that is:
+- a string or an object's name holding U+0000, U+FFFF or an unpaired surrogate. This SHALL be the same rule a webhook
+  delivery is checked by.
+- a number larger in magnitude than the largest double (`1e309`), or more than 400 characters long when written out in
+  full (`1e-500`).
+
+A cell filled from a declared default SHALL be checked the same way. The message SHALL use the pinned row template,
+naming the row and the field. It SHALL NOT quote the value. Nothing of the refused write SHALL be stored. The check SHALL
+take no more time or memory for a number with an extreme exponent than for any other. Every value a write accepts SHALL
+read back equal through the row list and the preview; a pipeline run SHALL read a number as its nearest double.
+
+#### Scenario: U+FFFF in an appended row
+- **WHEN** rows are appended and row 1's `note` cell holds U+FFFF
+- **THEN** the response is `400` with the message `row 1: field 'note' — contains a character that cannot be stored
+  (U+0000, U+FFFF or an unpaired surrogate)`, and the stored rows are unchanged
+
+#### Scenario: An extreme number in a new dataset
+- **WHEN** a dataset is created with `1e500` or `1e309` in row 0's `amount` cell
+- **THEN** the response is `400` naming row 0 and `amount` without the number, and no source is created
+
+#### Scenario: An extreme number inside an object cell
+- **WHEN** a row is written whose `binary-ref` cell is `{"sizeBytes": 1e500}`
+- **THEN** the response is `400` naming the row and the field
+
+#### Scenario: Numbers in a double's range are accepted
+- **WHEN** a cell holds `1.7976931348623157e308` or `5e-324`
+- **THEN** the write succeeds, and the row list, the preview and a pipeline run read the same number
+
+#### Scenario: A form submission
+- **WHEN** a form's text field is submitted with U+FFFF in it
+- **THEN** the submission is refused as a field error on that field and no row is added
+
+#### Scenario: The character sent raw, as a browser sends it
+- **WHEN** a dataset create, refresh, append, replace, row edit, schema change or form submission (with or without a file)
+  carries U+FFFF as the raw character in its JSON, up to 1,000 times
+- **THEN** the answer is the same as for the escaped form
+
+#### Scenario: A form submission with a file whose values are not JSON
+- **WHEN** the `values` part of a multipart form submission is not a JSON object
+- **THEN** the response is `400`, and no log line holds the submitted text
+
+#### Scenario: A number whose exponent is in the billions
+- **WHEN** a cell holds `1e2000000000`
+- **THEN** the write is refused with a `400` as fast as any other refusal
+
+#### Scenario: A default stored before the check
+- **WHEN** a field's stored default holds U+FFFF and a row is appended without that field
+- **THEN** the write is refused naming the row and the field, and it succeeds after a schema change replaces the default
+
+### Requirement: A dataset's declaration refuses names and defaults that cannot be read back
+Creating, refreshing or changing the schema of a `dataset` source SHALL be refused with a `400` when a field's `default`
+could not be read back, with the message `field '<name>' — default <reason>`, or when a field's name holds U+0000,
+U+FFFF or an unpaired surrogate, with a message that gives the field's position and does not quote the name. A default
+that is accepted SHALL read back equal everywhere the declaration is stored or copied, a long number included.
+
+#### Scenario: A name holding U+FFFF
+- **WHEN** a dataset is created whose second field's name holds U+FFFF
+- **THEN** the response is `400` saying that field 2's name contains a character that cannot be stored, and no source is
+  created
+
+#### Scenario: A long number as a default
+- **WHEN** a field is declared with the default `1e150`
+- **THEN** the declaration is stored, and the schema, the rows and the source list still read
+
+#### Scenario: Undoing a change that created such a dataset
+- **WHEN** an applied patch set created a dataset with the default `1e150` and it is undone
+- **THEN** the undo succeeds as it does for any other default
+
+#### Scenario: A form over a long number
+- **WHEN** a form field's initial value or option is `1e150`
+- **THEN** the form is stored and the dashboard still reads

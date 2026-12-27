@@ -96,7 +96,10 @@ final class ConnectorEntityRoutes(
                 case Success(request) if request.credential.trim.isEmpty =>
                   complete(StatusCodes.BadRequest, ErrorResponse("credential is required"))
                 case Success(request) =>
-                  ServiceResponse.run(connectorService.rotateCredential(id, request.credential, user)) { case (connector, count) =>
+                  ServiceResponse.run(
+                    connectorService.rotateCredential(id, request.credential, user, request.baseUrl, request.expectedBaseUrl,
+                      request.clientCredentials, request.expectedTokenUrl)
+                  ) { case (connector, count) =>
                     ConnectorMeta.fromDomain(connector, count)
                   }
                 case Failure(e) =>

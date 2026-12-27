@@ -1,0 +1,55 @@
+/* The address the credential will be sent to. A long host name has no break points of its own. */
+.connector-completion__destination {
+  margin: 0 0 var(--space-4);
+  color: var(--app-text);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+/* HEL-595: the client-credentials page's labelled rows. */
+.connector-completion__rows {
+  margin: 0 0 var(--space-4);
+  color: var(--app-text);
+  font-size: var(--text-sm);
+}
+
+.connector-completion__rows dl {
+  margin: 0;
+}
+
+.connector-completion__rows dt {
+  color: var(--app-text-muted);
+}
+
+.connector-completion__rows dd {
+  margin: var(--space-1) 0 var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+/* The client ID is text someone else chose: boxed and monospace, so none of it can pass for the page's own words. Its spaces are kept.
+   The box is the row and the clamp the text inside it, so no part of a third line shows in the padding. */
+.connector-completion__rows .connector-completion__client-id {
+  margin-bottom: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-soft);
+  font-family: var(--font-mono);
+  /* `break-spaces`, not `pre-wrap`: a run of spaces wraps inside the box instead of hanging past its edge. */
+  white-space: break-spaces;
+}
+
+.connector-completion__clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* The shared plain button, at its own width and against the box above it. */
+.auth-link-btn.connector-completion__show-all {
+  width: auto;
+  margin-top: var(--space-2);
+  text-align: left;
+}

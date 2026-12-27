@@ -1,11 +1,11 @@
 package com.helio.infrastructure.persistence.sources
 
+import com.helio.domain.model.StoredJson
 import com.helio.domain.steps.{SecondaryInput, UpsertTarget}
 import com.helio.infrastructure.persistence.DbContext
 import org.slf4j.LoggerFactory
 import slick.jdbc.PostgresProfile.api._
 import slick.jdbc.SQLActionBuilder
-import spray.json._
 
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.Try
@@ -100,7 +100,7 @@ class DataSourceReferenceRepository(ctx: DbContext)(implicit ec: ExecutionContex
   /** The source id a step's config references, or None (lane/newSource/empty draft/undecodable). Only the
    *  reference sub-object is decoded. */
   private def referencedSource(op: String, config: String): Option[String] =
-    Try(config.parseJson.asJsObject).toOption.flatMap { obj =>
+    Try(StoredJson.parse(config).asJsObject).toOption.flatMap { obj =>
       if (op == "upsertsource")
         obj.fields.get("target").flatMap(v => Try(UpsertTarget.format.read(v)).toOption).collect {
           case UpsertTarget.ExistingSource(id) if id.nonEmpty => id

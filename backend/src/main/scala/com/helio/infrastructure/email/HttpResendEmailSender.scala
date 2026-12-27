@@ -4,6 +4,7 @@ import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.Http
 import org.apache.pekko.http.scaladsl.model._
 import org.apache.pekko.http.scaladsl.model.headers.RawHeader
+import com.helio.infrastructure.http.OutboundClientSettings
 import org.apache.pekko.http.scaladsl.settings.{ClientConnectionSettings, ConnectionPoolSettings}
 import org.apache.pekko.stream.Materializer
 import org.slf4j.LoggerFactory
@@ -27,10 +28,10 @@ class HttpResendEmailSender(config: EmailConfig)(implicit system: ActorSystem[_]
   private implicit val ec: ExecutionContext = system.executionContext
   private implicit val mat: Materializer    = Materializer(system)
 
-  private val poolSettings: ConnectionPoolSettings =
+  private[helio] val poolSettings: ConnectionPoolSettings =
     ConnectionPoolSettings(system.classicSystem)
       .withConnectionSettings(
-        ClientConnectionSettings(system.classicSystem)
+        OutboundClientSettings.quiet(ClientConnectionSettings(system.classicSystem))
           .withConnectingTimeout(10.seconds)
           .withIdleTimeout(60.seconds)
       )

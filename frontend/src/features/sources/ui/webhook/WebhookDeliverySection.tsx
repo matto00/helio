@@ -8,15 +8,18 @@ import { useFeature } from "../../../featureFlags/useFeature";
 import { Spinner } from "../../../../shared/ui/Spinner";
 import type { WebhookService } from "../../types/webhookSourceConfig";
 import { CopyButton } from "./CopyButton";
+import type { WebhookSyncMode } from "../../types/webhookSourceConfig";
 import { exampleRequest, TOKEN_PLACEHOLDER } from "./exampleRequest";
 import { SignedDeliveryDetails } from "./SignedDeliveryDetails";
 import { SIGNING_SERVICES } from "./signingServices";
 import { useWebhookTokenStatus } from "./useWebhookTokenStatus";
+import { WebhookStoredRowsPanel } from "./WebhookStoredRowsPanel";
 import { WebhookTokenControls } from "./WebhookTokenControls";
 
 interface WebhookDeliverySectionProps {
   sourceId: string;
   rootSelector?: string;
+  syncMode?: WebhookSyncMode;
   /** HEL-2271: set for a source whose deliveries are signed by a service. */
   service?: WebhookService;
 }
@@ -24,6 +27,7 @@ interface WebhookDeliverySectionProps {
 export function WebhookDeliverySection({
   sourceId,
   rootSelector,
+  syncMode = "replace",
   service,
 }: WebhookDeliverySectionProps) {
   const credential = service ? "signing secret" : "token";
@@ -40,10 +44,13 @@ export function WebhookDeliverySection({
       <h4 className="eyebrow source-detail-panel__section-title">Incoming webhook</h4>
       <p className="webhook-delivery__text">
         {signing ? signing.label : "Another system"} sends rows to this source with an HTTP POST,
-        and each delivery replaces all of them
-        {signing
-          ? ", so only the newest event is kept: choose one event type per source in the service"
-          : ""}
+        and each delivery{" "}
+        {syncMode === "incremental" ? "adds its rows to the stored ones" : "replaces all of them"}
+        {!signing
+          ? ""
+          : syncMode === "incremental"
+            ? ". Choose one event type per source in the service"
+            : ", so only the newest event is kept: choose one event type per source in the service, or add to the existing rows below"}
         . This is not the pipeline run hook, which starts a run and takes no data.
       </p>
 
@@ -93,6 +100,16 @@ export function WebhookDeliverySection({
               : "No deliveries yet."}
           </p>
         </>
+      )}
+      {status?.stored && (
+        <WebhookStoredRowsPanel
+          sourceId={sourceId}
+          syncMode={syncMode}
+          repeatNote={signing?.repeatNote}
+          stored={status.stored}
+          canSwitch={deliveriesOn}
+          onStatus={setStatus}
+        />
       )}
 
       {!signing && (

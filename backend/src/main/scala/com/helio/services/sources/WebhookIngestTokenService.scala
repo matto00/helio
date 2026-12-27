@@ -1,6 +1,7 @@
 package com.helio.services.sources
 
-import com.helio.api.protocols.sources.{WebhookLastDeliveryResponse, WebhookLastResultResponse, WebhookTokenCreatedResponse, WebhookTokenStatusResponse}
+import com.helio.api.protocols.sources.{WebhookLastDeliveryResponse, WebhookLastResultResponse, WebhookStoredRowsResponse,
+  WebhookTokenCreatedResponse, WebhookTokenStatusResponse}
 import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, WebhookSource}
 import com.helio.infrastructure.crypto.TokenHashing
@@ -80,14 +81,16 @@ final class WebhookIngestTokenService(
   /** The state of either kind of credential: a signed source's (HEL-2271) also says what became of its last verified delivery. */
   def status(id: DataSourceId, user: AuthenticatedUser): Future[Either[ServiceError, WebhookTokenStatusResponse]] =
     owned(id, user) { source =>
-      dataSourceRepo.webhookTokenStatus(user, id).flatMap { case (token, delivery) =>
+      dataSourceRepo.webhookTokenStatus(user, id).flatMap { case (token, delivery, stored) =>
         val lastDelivery = delivery.map(d => WebhookLastDeliveryResponse(d.receivedAt.toString, d.rowCount))
+        val rows = WebhookStoredRowsResponse(stored.rowCount, stored.byteCount, stored.droppedRows, stored.lastDroppedAt.map(_.toString))
         if (source.config.service.isEmpty)
           Future.successful(Right(WebhookTokenStatusResponse(
             active = token.isDefined,
             createdAt = token.map(_.createdAt.toString),
             lastUsedAt = token.flatMap(_.lastUsedAt).map(_.toString),
-            lastDelivery = lastDelivery
+            lastDelivery = lastDelivery,
+            stored = rows
           )))
         else
           dataSourceRepo.webhookSigningStatus(user, id).map { secret =>
@@ -96,6 +99,7 @@ final class WebhookIngestTokenService(
               createdAt = secret.map(_.createdAt.toString),
               lastUsedAt = secret.flatMap(_.lastUsedAt).map(_.toString),
               lastDelivery = lastDelivery,
+              stored = rows,
               lastResult = for {
                 s      <- secret
                 result <- s.lastResult

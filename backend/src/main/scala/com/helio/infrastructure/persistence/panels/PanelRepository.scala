@@ -270,7 +270,7 @@ object PanelRepository {
   implicit val panelAppearanceColumnType: BaseColumnType[PanelAppearance] =
     MappedColumnType.base[PanelAppearance, String](
       _.toJson.compactPrint,
-      _.parseJson.convertTo[PanelAppearance]
+      StoredJson.parse(_).convertTo[PanelAppearance]
     )
 
   /** Single source of truth for "the typed-config columns" — every column a

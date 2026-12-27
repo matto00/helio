@@ -252,6 +252,14 @@ object ExistenceNotLeakedRows {
     "MfaService.scala"               -> 1,
     "AccessCheckerImpl.scala"        -> 1,
     "AutoLayoutService.scala"        -> 1,
+    // HEL-2274: `ConnectorEntityService` answers a PAT's move of a credentialed Connector with 403, on `PATCH` and on the credential
+    // `PUT` (one construction each). Both are reached only from a write on the row locked `FOR UPDATE` by id AND owner, after an
+    // owner-scoped read, so only the Connector's own owner gets it; another user's id and an absent id are the same 404. Legitimate.
+    // Pinned by `ConnectorOriginRoutesSpec` ("answer another user's Connector exactly as an absent one").
+    "ConnectorEntityService.scala"   -> 2,
+    // HEL-595: `ClientCredentialsConnectorOps.MovedByToken`, the same 403 for a client-credentials Connector (base URL or token URL, by
+    // `PATCH` or rotation). Reached only after an owner-scoped read of the Connector, so another user's id and an absent id are the same 404.
+    "ClientCredentialsConnectorOps.scala" -> 1,
     "DashboardContentsService.scala" -> 1,
     "DashboardService.scala"         -> 5,
     // HEL-1889: `DashboardWriteRefusal.apply` -- the in-transaction owner-or-editor re-check of a privileged panel / dashboard-contents

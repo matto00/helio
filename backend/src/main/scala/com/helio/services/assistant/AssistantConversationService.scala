@@ -2,7 +2,7 @@ package com.helio.services.assistant
 
 import com.helio.services.ServiceError
 import com.helio.infrastructure.ai.{ClaudeContentBlock, ClaudeToolMessage}
-import com.helio.domain.model.{AssistantConversationId, AuthenticatedUser}
+import com.helio.domain.model.{AssistantConversationId, AuthenticatedUser, StoredJson}
 import com.helio.infrastructure.persistence.assistant.AssistantConversationRepository._
 import com.helio.infrastructure.persistence.assistant.AssistantConversationRepository
 import com.helio.infrastructure.storage.FileSystem
@@ -194,7 +194,7 @@ final class AssistantConversationService(
     transcript.toJson.compactPrint.getBytes(StandardCharsets.UTF_8)
 
   private def deserialize(bytes: Array[Byte]): Seq[ClaudeToolMessage] =
-    new String(bytes, StandardCharsets.UTF_8).parseJson.convertTo[Seq[ClaudeToolMessage]]
+    StoredJson.parse(new String(bytes, StandardCharsets.UTF_8)).convertTo[Seq[ClaudeToolMessage]]
 
   private def conversationNotFound: ServiceError = ServiceError.NotFound("Conversation not found")
 }

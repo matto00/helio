@@ -2,28 +2,31 @@ package com.helio.domain.connectors
 
 import org.apache.pekko.http.scaladsl.model.{AttributeKey, HttpRequest}
 
-/** HEL-504 D9: an `oauth2` Connector's request carries its access token as an attribute, so the one place that builds an upstream error text
- *  (the issuer, where the request is known) can replace it with `[redacted]`. A request without the attribute (every other connector) leaves
- *  its error text byte-identical. The attribute is never sent: it lives on the in-memory request only. */
+/** HEL-504 D9: a request with an OAuth token carries the values an error text must not show (the token; HEL-595: also the client secret in the
+ *  forms it travels in) as an attribute, so the one place that builds an upstream error text (the issuer, where the request is known) can
+ *  replace them with `[redacted]`. A request without the attribute (every other connector) leaves its error text byte-identical. The
+ *  attribute is never sent: it lives on the in-memory request only. */
 private[connectors] object RestTokenRedaction {
 
   private val Redacted = "[redacted]"
 
-  /** The shortest tail of the text that is taken for the start of a token cut off by the body-prefix limit. */
-  private val MinPartial = 8
+  /** What a request carries. It prints nothing of them, wherever the request or its attributes are printed. */
+  final class Values(val all: Vector[String]) {
+    override def toString: String = "<redacted>"
+  }
 
-  val Key: AttributeKey[String] = AttributeKey[String]("helio-redact-token")
+  val Key: AttributeKey[Values] = AttributeKey[Values]("helio-redact-token")
 
-  def attach(request: HttpRequest, token: String): HttpRequest =
-    if (token.isEmpty) request else request.addAttribute(Key, token)
+  def attach(request: HttpRequest, token: String, more: Vector[String] = Vector.empty): HttpRequest = {
+    val values = (token +: more).filter(_.nonEmpty).distinct.sortBy(-_.length)
+    if (values.isEmpty) request else request.addAttribute(Key, new Values(values))
+  }
 
-  /** Replaces every occurrence of the request's token in `text`, and a leading part of it left at the very end by a cut-off body. */
+  /** The values `request` carries, longest first. */
+  def valuesOf(request: HttpRequest): Vector[String] = request.attribute(Key).fold(Vector.empty[String])(_.all)
+
+  /** Replaces every occurrence of the request's values in `text`, in any escaped or encoded spelling, and a leading part of one left at
+   *  the very end by a cut-off body ([[RedactionMatcher]]). */
   def scrub(request: HttpRequest, text: String): String =
-    request.attribute(Key).filter(_.nonEmpty).fold(text)(token => dropPartialTail(text.replace(token, Redacted), token))
-
-  private def dropPartialTail(text: String, token: String): String =
-    (token.length - 1 to MinPartial by -1).iterator
-      .map(token.take)
-      .collectFirst { case partial if text.endsWith(partial) => text.stripSuffix(partial) + Redacted }
-      .getOrElse(text)
+    RedactionMatcher.replaceAll(text, valuesOf(request), Redacted)
 }

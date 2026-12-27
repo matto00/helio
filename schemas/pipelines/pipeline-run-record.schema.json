@@ -69,6 +69,10 @@
           "type": "integer",
           "description": "HEL-583: present only for a Cloud Storage or S3 prefix/glob read that left matching objects out (or may have) and that the row cap did not cut; the number of objects read."
         },
+        "olderRowsDropped": {
+          "type": "integer",
+          "description": "HEL-606: present only for a webhook source in incremental mode that had dropped older rows; how many it had dropped. rowCap is then the number of rows such a source keeps."
+        },
         "rowCap": {
           "type": "integer",
           "description": "HEL-1012: the row cap this read was held to: the source's own rowCap, or the default 1000. Always present; a record written before this field existed reads as 1000."
@@ -79,7 +83,7 @@
     },
     "RunTruncationRecord": {
       "type": "object",
-      "description": "HEL-873: the persisted three-state truncation signal. `truncated` is run-wide and derived from `reads.nonEmpty` -- never an independently-writable flag. `reads` is ALWAYS present on this object (present-and-empty beats absent, HEL-890) -- empty on a recorded, complete run. This whole object being ABSENT from `PipelineRunRecord.truncation` is the distinct NOT-RECORDED state, never confusable with `truncated: false`.",
+      "description": "HEL-873: the persisted three-state truncation signal. `truncated` is run-wide and derived from `reads.nonEmpty` -- never an independently-writable flag. It means the run's results cover only part of the data: a read left rows unread, or (HEL-606, `olderRowsDropped`) read a source that had already dropped older rows. `reads` is ALWAYS present on this object (present-and-empty beats absent, HEL-890) -- empty on a recorded, complete run. This whole object being ABSENT from `PipelineRunRecord.truncation` is the distinct NOT-RECORDED state, never confusable with `truncated: false`.",
       "properties": {
         "truncated": {
           "type": "boolean"

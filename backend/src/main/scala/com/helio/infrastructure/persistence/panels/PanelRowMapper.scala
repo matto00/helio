@@ -116,7 +116,7 @@ object PanelRowMapper extends PanelProtocol {
     row.outputControls match {
       case None       => Vector.empty
       case Some(json) =>
-        try json.parseJson match {
+        try StoredJson.parse(json) match {
           case JsArray(items) => items.map(_.convertTo[OutputControlSpec])
           case _               => Vector.empty
         } catch {
@@ -157,7 +157,7 @@ object PanelRowMapper extends PanelProtocol {
     row.formConfig match {
       case None       => FormPanelConfig.Empty
       case Some(json) =>
-        try FormPanelConfig.decode(json.parseJson)
+        try FormPanelConfig.decode(StoredJson.parse(json))
         catch {
           case e: DeserializationException =>
             log.warn(s"panel ${row.id}: form_config failed to decode (${e.getMessage}); falling back to Empty")
@@ -170,7 +170,7 @@ object PanelRowMapper extends PanelProtocol {
     row.groupConfig match {
       case None       => GroupPanelConfig.Empty
       case Some(json) =>
-        try GroupPanelConfig.decode(json.parseJson)
+        try GroupPanelConfig.decode(StoredJson.parse(json))
         catch {
           case e: DeserializationException =>
             log.warn(s"panel ${row.id}: group_config failed to decode (${e.getMessage}); falling back to Empty")

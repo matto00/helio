@@ -92,7 +92,7 @@ class ConnectionTestFailureWireSpec extends AnyWordSpec with Matchers with Helio
       result shouldBe Left("The server answered HTTP 301 (Moved Permanently). It redirects to another address: check the base URL.")
       val failure = lines.filter(_.startsWith("REST connection test failed"))
       failure should have size 1
-      failure.head shouldBe """REST connection test failed: host=localhost connector=conn-42 status=301 contentType="text/html" excerpt="Moved wire-html-marker""""
+      failure.head shouldBe """REST connection test failed: host=localhost connector=conn-42 status=301 contentType="html" excerpt="Moved wire-html-marker""""
       failure.head should not include Token
       failure.head should not include "Authorization"
     }

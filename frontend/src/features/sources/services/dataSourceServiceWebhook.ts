@@ -6,6 +6,7 @@ import type { DataSource } from "../types/dataSource";
 import type {
   WebhookService,
   WebhookSigningSecretStored,
+  WebhookSyncMode,
   WebhookTokenCreated,
   WebhookTokenStatus,
 } from "../types/webhookSourceConfig";
@@ -13,14 +14,27 @@ import type {
 export async function createWebhookSource(
   name: string,
   rootSelector?: string,
+  syncMode?: WebhookSyncMode,
   service?: WebhookService,
 ): Promise<{ source: DataSource }> {
   const response = await httpClient.post<{ source: DataSource }>("/api/sources", {
     name,
     type: "webhook",
-    config: { ...(rootSelector ? { rootSelector } : {}), ...(service ? { service } : {}) },
+    config: {
+      ...(rootSelector ? { rootSelector } : {}),
+      ...(syncMode ? { syncMode } : {}),
+      ...(service ? { service } : {}),
+    },
   });
   return response.data;
+}
+
+/** HEL-606: the one editable setting of a webhook source. It changes no stored row. */
+export async function switchWebhookSyncMode(
+  sourceId: string,
+  syncMode: WebhookSyncMode,
+): Promise<void> {
+  await httpClient.patch(`/api/data-sources/${sourceId}`, { config: { syncMode } });
 }
 
 /** Sets a signed source's secret, replacing (and stopping) any earlier one. `secret` is the pasted value; without

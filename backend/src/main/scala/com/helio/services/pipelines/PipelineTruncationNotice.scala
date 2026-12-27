@@ -3,6 +3,8 @@ package com.helio.services.pipelines
 import com.helio.domain.connectors.MultiObjectMessages
 import com.helio.domain.model.TruncatedRead
 
+import java.util.Locale
+
 /** HEL-861 (design D4/task 3.2): the ONE server-side truncation notice composer, so the API, MCP and UI surfaces all read the identical sentence
  *  rather than each composing wording that could drift. A live run result and a stored run record both use it. */
 private[pipelines] object PipelineTruncationNotice {
@@ -12,7 +14,17 @@ private[pipelines] object PipelineTruncationNotice {
       "that partial population, not the full source."
 
   /** One truncated source's clause, per design.md Decision 4's exact wording (both branches). */
-  private def clause(read: TruncatedRead): String = {
+  private def clause(read: TruncatedRead): String =
+    read.olderRowsDropped.fold(cutClause(read))(droppedClause(read, _))
+
+  /** HEL-606: an incremental source read all it holds; what is missing was dropped as newer rows arrived. */
+  private def droppedClause(read: TruncatedRead, dropped: Long): String = {
+    def count(n: Long)  = String.format(Locale.US, "%,d", Long.box(n))
+    val older           = if (dropped == 1L) "1 older row has been dropped" else s"${count(dropped)} older rows have been dropped"
+    s"""Source "${read.dataSourceName}" keeps only its newest rows: this run read ${count(read.rowsRead)}, and $older."""
+  }
+
+  private def cutClause(read: TruncatedRead): String = {
     val cap = read.rowCap
     read.objectsRead match {
       // HEL-583: a multi-object read that left matching objects out. The row cap did not cut it, so it is not blamed.

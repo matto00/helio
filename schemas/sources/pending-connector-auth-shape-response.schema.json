@@ -2,12 +2,21 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://helio.local/schemas/sources/pending-connector-auth-shape-response.schema.json",
   "title": "PendingConnectorAuthShapeResponse",
-  "description": "Response of POST /api/connectors/completion/lookup, body {token} (HEL-955 evaluation-1.md CR4, design.md D9; moved off the query string by HEL-1010) -- the pending Connector's INTENDED auth shape ONLY, so the completion page can render its credential field from the actual persisted shape instead of asking the human to guess. Never the credential itself (there isn't one yet) and never defaultHeaders/implicit (HEL-828's concern). Every invalid-token failure mode returns the same byte-identical curated refusal as POST /api/connectors/completion.",
+  "description": "Response of POST /api/connectors/completion/lookup, body {token} (HEL-955 evaluation-1.md CR4, design.md D9; moved off the query string by HEL-1010) -- the pending Connector's INTENDED auth shape, so the completion page can render its credential field from the actual persisted shape instead of asking the human to guess, and the origin the credential will be sent to (HEL-2274, `destination`: scheme, host and port, never user info, path or query; absent when the stored address does not parse). Never the credential itself (there isn't one yet) and never defaultHeaders/implicit (HEL-828's concern). Every invalid-token failure mode returns the same byte-identical curated refusal as POST /api/connectors/completion.",
   "type": "object",
   "properties": {
     "authType": { "type": "string" },
     "apiKeyName": { "type": "string" },
-    "apiKeyPlacement": { "type": "string", "enum": ["header", "query"] }
+    "apiKeyPlacement": { "type": "string", "enum": ["header", "query"] },
+    "destination": { "type": "string" },
+    "clientId": {
+      "type": "string",
+      "description": "HEL-595: present only when authType = \"oauth2_client_credentials\": the client id the secret belongs to. `destination` is then the token URL's origin."
+    },
+    "apiDestination": {
+      "type": "string",
+      "description": "HEL-595: present only when authType = \"oauth2_client_credentials\": the base URL's origin (scheme, host, port), where the access token got with the secret is sent."
+    }
   },
   "required": ["authType"],
   "additionalProperties": false

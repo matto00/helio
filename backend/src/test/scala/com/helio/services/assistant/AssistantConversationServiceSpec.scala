@@ -1,6 +1,7 @@
 package com.helio.services.assistant
 
 import com.helio.testkit.TempDirectorySupport
+import com.helio.testsupport.StorableValues
 
 import com.helio.services.ServiceError
 import com.helio.services.assistant.AssistantConversationService
@@ -96,6 +97,17 @@ class AssistantConversationServiceSpec extends AnyWordSpec with Matchers with Be
       val listedEntry = listed.find(_.id == detail.record.id).get
       listedEntry.updatedAt shouldBe appendedRecord.updatedAt
       listedEntry.updatedAt.isAfter(detail.record.createdAt) shouldBe true
+    }
+
+    "open and continue a transcript whose tool result quotes a U+FFFF cell (HEL-2270)" in {
+      cleanDb()
+      val quoted = s"""{"rows":[["x${StorableValues.RawChar}y"]]}"""
+      val result = ClaudeToolMessage(ClaudeRole.User, Seq(ClaudeContentBlock.ToolResult("t1", quoted)))
+      val detail = await(service.create(user, Some(result), title = None))
+      await(service.appendTurn(user, detail.record.id, Seq(userText("Again")))) shouldBe a[Right[_, _]]
+      val transcript = await(service.get(user, detail.record.id)).toOption.get.transcript.convertTo[Vector[ClaudeToolMessage]]
+      transcript should have size 2
+      transcript.head.content shouldBe Seq(ClaudeContentBlock.ToolResult("t1", quoted))
     }
 
     "append persists the WHOLE rewritten transcript, readable back via get" in {

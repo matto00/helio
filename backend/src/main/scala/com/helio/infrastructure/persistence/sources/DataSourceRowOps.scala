@@ -51,7 +51,7 @@ private[sources] trait DataSourceRowOps { self: DataSourceRepository =>
         case None => DBIO.successful(None)
         case Some(schemaCol) =>
           val effectiveDeclaration = declaration.getOrElse(
-            schemaCol.map(_.parseJson.convertTo[Vector[DatasetFieldDeclaration]]).getOrElse(Vector.empty)
+            schemaCol.map(StoredJson.parseDeclaration).getOrElse(Vector.empty)
           )
           if (rows.size > maxRows)
             DBIO.successful(Some(Left(s"Payload exceeds the maximum of $maxRows rows")))
@@ -106,7 +106,7 @@ private[sources] trait DataSourceRowOps { self: DataSourceRepository =>
         case None => DBIO.successful(Left(RowMutationFailure.SourceNotFound))
         case Some(schemaCol) =>
           val declaration = schemaCol
-            .map(_.parseJson.convertTo[Vector[DatasetFieldDeclaration]])
+            .map(StoredJson.parseDeclaration)
             .getOrElse(Vector.empty)
           rowsTable.filter(r => r.id === rowId && r.dataSourceId === sourceId.value).result.headOption.flatMap {
             case None => DBIO.successful(Left(RowMutationFailure.RowNotFound))
@@ -154,7 +154,7 @@ private[sources] trait DataSourceRowOps { self: DataSourceRepository =>
         case None => DBIO.successful(Left(RowMutationFailure.SourceNotFound))
         case Some(schemaCol) =>
           val declaration = schemaCol
-            .map(_.parseJson.convertTo[Vector[DatasetFieldDeclaration]])
+            .map(StoredJson.parseDeclaration)
             .getOrElse(Vector.empty)
           rowsTable.filter(r => r.id === rowId && r.dataSourceId === sourceId.value).result.headOption.flatMap {
             case None => DBIO.successful(Left(RowMutationFailure.RowNotFound))
@@ -185,7 +185,7 @@ private[sources] trait DataSourceRowOps { self: DataSourceRepository =>
     val rowsTable = TableQuery[DatasetRowTable]
     for {
       remainingRows <- rowsTable.filter(_.dataSourceId === sourceId.value).result
-      allCells       = remainingRows.map(r => r.data.parseJson(StoredJson.ParserSettings).asInstanceOf[JsArray].elements)
+      allCells       = remainingRows.map(r => StoredJson.parse(r.data).asInstanceOf[JsArray].elements)
       inferredSchema = declaration.zipWithIndex.map { case (field, i) =>
         val cells = allCells.map(_.lift(i).getOrElse(JsNull))
         SchemaField(field.name, PipelineRowJson.staticColumnRuntimeType(DataFieldType.asString(field.fieldType), cells))
@@ -255,8 +255,8 @@ private[sources] trait DataSourceRowOps { self: DataSourceRepository =>
       .map { case (ds, drOpt) => (ds.datasetSchema, drOpt.map(_.data)) }
     ctx.withSystemContext(query.result).map { rows =>
       rows.headOption.map { case (schemaJsonOpt, _) =>
-        val columns  = schemaJsonOpt.map(_.parseJson).getOrElse(JsArray.empty)
-        val dataRows = rows.flatMap(_._2).map(_.parseJson(StoredJson.ParserSettings))
+        val columns  = schemaJsonOpt.map(StoredJson.parse).getOrElse(JsArray.empty)
+        val dataRows = rows.flatMap(_._2).map(StoredJson.parse)
         JsObject("columns" -> columns, "rows" -> JsArray(dataRows.toVector))
       }
     }

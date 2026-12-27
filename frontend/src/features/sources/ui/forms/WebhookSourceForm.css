@@ -5,6 +5,17 @@
   gap: var(--space-4);
 }
 
+/* HEL-606: on a phone the two sync-mode labels do not fit on one line each, so they wrap inside the control. */
+.webhook-source-form .ui-segmented {
+  align-self: flex-start;
+}
+
+.webhook-source-form .ui-segmented__option {
+  height: auto;
+  min-height: var(--control-md);
+  white-space: normal;
+}
+
 .webhook-source-form__intro {
   margin: 0;
   font-size: var(--text-xs);

@@ -1,5 +1,6 @@
 package com.helio.services.googlesheets
 
+import com.helio.infrastructure.http.OutboundClientSettings
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.Http
 import org.apache.pekko.http.scaladsl.model.{FormData, HttpMethods, HttpRequest}
@@ -75,7 +76,7 @@ class GoogleTokenClient(clientId: String, clientSecret: String, redirectUri: Str
 
   private def post(fields: (String, String)*): Future[GoogleTokenGrant] = {
     val request = HttpRequest(method = HttpMethods.POST, uri = tokenEndpoint, entity = FormData(fields: _*).toEntity)
-    Http()(system.classicSystem).singleRequest(request).flatMap { response =>
+    Http()(system.classicSystem).singleRequest(request, settings = OutboundClientSettings.pool(system.classicSystem)).flatMap { response =>
       Unmarshal(response.entity).to[String].flatMap { body =>
         val status = response.status.intValue
         if (response.status.isSuccess()) parseGrant(body).fold[Future[GoogleTokenGrant]](Future.failed(GoogleTokenException.unparseable(status)))(Future.successful)

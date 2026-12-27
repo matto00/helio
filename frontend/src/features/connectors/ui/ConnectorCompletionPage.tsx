@@ -33,10 +33,18 @@ import {
   getPendingConnectorAuthShape,
 } from "../services/connectorCompletionService";
 import "../../auth/ui/auth.css";
+import "./ConnectorCompletionPage.css";
+import { ClientCredentialsDestinations, describedByRows } from "./ClientCredentialsDestinations";
 
 type ShapeStatus =
   | { kind: "loading" }
-  | { kind: "loaded"; authType: string }
+  | {
+      kind: "loaded";
+      authType: string;
+      destination?: string;
+      clientId?: string;
+      apiDestination?: string;
+    }
   | { kind: "error" }
   | { kind: "busy" };
 
@@ -90,7 +98,9 @@ function CompletionForm({ token }: { token: string }) {
     let cancelled = false;
     getPendingConnectorAuthShape(token)
       .then((result) => {
-        if (!cancelled) setShape({ kind: "loaded", authType: result.authType });
+        const { authType, destination, clientId, apiDestination } = result;
+        if (!cancelled)
+          setShape({ kind: "loaded", authType, destination, clientId, apiDestination });
       })
       .catch((failure: unknown) => {
         if (!cancelled) setShape(isTooManyRequests(failure) ? { kind: "busy" } : { kind: "error" });
@@ -115,10 +125,17 @@ function CompletionForm({ token }: { token: string }) {
     }
   }
 
-  const credentialLabel =
-    shape.kind === "loaded" && shape.authType === "api_key"
+  // HEL-595: the person typing a client secret chose neither where it goes nor where the access token goes, so the page says both, and
+  // asks for nothing when it cannot.
+  const signIn =
+    shape.kind === "loaded" && shape.authType === "oauth2_client_credentials" ? shape : null;
+  const unusable = signIn !== null && !(signIn.destination && signIn.apiDestination);
+  const credentialLabel = signIn
+    ? "Client secret"
+    : shape.kind === "loaded" && shape.authType === "api_key"
       ? "API key value"
       : "Bearer token value";
+  const destination = shape.kind === "loaded" ? shape.destination : undefined;
 
   return (
     <div className="auth-page">
@@ -135,7 +152,8 @@ function CompletionForm({ token }: { token: string }) {
           </p>
         ) : submitStatus === "success" ? (
           <p className="auth-card__subtitle">
-            Credential submitted. The Connector is now ready to use — you can close this page.
+            {signIn ? "Client secret" : "Credential"} submitted. The Connector is now ready to use —
+            you can close this page.
           </p>
         ) : shape.kind === "loading" ? (
           <p className="auth-card__subtitle">Loading…</p>
@@ -159,12 +177,31 @@ function CompletionForm({ token }: { token: string }) {
           <p role="alert" className="auth-error">
             This completion link is invalid or has expired. Ask for a new one.
           </p>
+        ) : unusable ? (
+          <p role="alert" className="auth-error">
+            This completion link cannot be used. Ask for a new one.
+          </p>
         ) : (
           <>
             <p className="auth-card__subtitle">
-              A credential is needed to finish setting up this Connector.
+              A {signIn ? "client secret" : "credential"} is needed to finish setting up this
+              Connector.
             </p>
             <form onSubmit={(e) => void handleSubmit(e)} noValidate>
+              {signIn?.destination && signIn.apiDestination ? (
+                <ClientCredentialsDestinations
+                  id="completion-destination"
+                  secretDestination={signIn.destination}
+                  tokenDestination={signIn.apiDestination}
+                  clientId={signIn.clientId ?? ""}
+                />
+              ) : (
+                destination && (
+                  <p id="completion-destination" className="connector-completion__destination">
+                    Helio will send this credential to {destination}.
+                  </p>
+                )
+              )}
               <div className="auth-field">
                 <label className="eyebrow" htmlFor="completion-credential">
                   {credentialLabel}
@@ -174,6 +211,13 @@ function CompletionForm({ token }: { token: string }) {
                   type="password"
                   mono
                   autoComplete="off"
+                  aria-describedby={
+                    signIn
+                      ? describedByRows("completion-destination")
+                      : destination
+                        ? "completion-destination"
+                        : undefined
+                  }
                   value={credential}
                   onChange={(e) => setCredential(e.target.value)}
                   required
@@ -194,7 +238,11 @@ function CompletionForm({ token }: { token: string }) {
                 className="auth-submit"
                 disabled={submitStatus === "loading" || credential.trim().length === 0}
               >
-                {submitStatus === "loading" ? "Submitting…" : "Submit credential"}
+                {submitStatus === "loading"
+                  ? "Submitting…"
+                  : signIn
+                    ? "Submit client secret"
+                    : "Submit credential"}
               </button>
             </form>
           </>

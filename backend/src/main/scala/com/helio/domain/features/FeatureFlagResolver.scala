@@ -37,6 +37,9 @@ final class FeatureFlagResolver private (flags: Vector[FeatureFlag], effective: 
   def forTier(tier: UserTier): Map[String, Boolean] = flags.map(f => f.name -> isOn(f, tier)).toMap
 
   def onForAnyTier(flag: FeatureFlag): Boolean = effective.get(flag.name).exists(_.nonEmpty)
+
+  /** The tiers `flag` is on for (HEL-2257: the background Twitch validation claims only their grants). */
+  def tiersOn(flag: FeatureFlag): Set[UserTier] = effective.getOrElse(flag.name, Set.empty)
 }
 
 object FeatureFlagResolver {

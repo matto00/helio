@@ -1,7 +1,7 @@
 package com.helio.infrastructure.persistence.patchsets
 
 import com.helio.infrastructure.persistence.DbContext
-import com.helio.domain.model.{AuthenticatedUser, PatchSetApplicationId, UserId}
+import com.helio.domain.model.{AuthenticatedUser, PatchSetApplicationId, StoredJson, UserId}
 import slick.jdbc.PostgresProfile.api._
 import spray.json._
 
@@ -170,7 +170,7 @@ object PatchSetApplicationRepository extends DefaultJsonProtocol {
   implicit val journaledEditsColumnType: BaseColumnType[Vector[JournaledEdit]] =
     MappedColumnType.base[Vector[JournaledEdit], String](
       _.toJson.compactPrint,
-      _.parseJson.convertTo[Vector[JournaledEdit]]
+      StoredJson.parse(_).convertTo[Vector[JournaledEdit]]
     )
 
   /** The repository-facing shape — value-class-typed, mirrors `AuthoringConversationRecord`'s

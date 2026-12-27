@@ -103,12 +103,31 @@ object JsonFlattener {
   /** The map paths of a batch and what its columns will cost (HEL-2215 D1/D2), counted by the same pass: the number of different column names (where the
    *  flattener records a column, not a parent-only name) and their JSON-counted characters, top-level names included. A batch over
    *  [[SchemaReadLimits.MaxReplyColumns]] columns is a `Left` carrying [[SchemaReadLimits.TooManyColumnsMessage]] before anything is built. */
-  final case class ColumnCounts(mapPaths: Set[String], columns: Int, columnNameChars: Long)
+  final case class ColumnCounts(
+      mapPaths: Set[String],
+      columns: Int,
+      columnNameChars: Long,
+      /** HEL-606: the object paths read as separate columns; empty unless `known` paths were given. Sorted, never hashed: these are a
+       *  sender's names, and unlike map paths they are not columns, so the same-hash limit does not bound them (HEL-2212). */
+      structPaths: immutable.TreeSet[String] = immutable.TreeSet.empty[String],
+      /** The repeated text of the names `leaves` visits, past [[SourceReadLimits.NestedNameFreeChars]] of each, over every row. */
+      repeatedNameChars: Long = 0L
+  )
 
-  def detectColumns(objects: Seq[JsObject]): Either[String, ColumnCounts] = {
-    val mapPaths = new JHashSet[String]
-    val counts   = new NameCounts
-    val hashes   = new ColumnHashes
+  /** HEL-606 design D4: object paths whose shape is already decided. A path in either set keeps it, whatever this batch looks like. */
+  final case class KnownPaths(struct: Set[String], map: Set[String])
+
+  def detectColumns(objects: Seq[JsObject], known: Option[KnownPaths] = None): Either[String, ColumnCounts] = {
+    val mapPaths    = new JHashSet[String]
+    val structPaths = new JHashSet[String]
+    val counts      = new NameCounts
+    val hashes      = new ColumnHashes
+
+    def isMapPath(path: String, rows: collection.Seq[JsObject]): Boolean = known match {
+      case Some(k) if k.map.contains(path)    => true
+      case Some(k) if k.struct.contains(path) => false
+      case _                                  => rows.size >= MinObjectRowsForMapClassification && looksLikeMap(rows)
+    }
 
     def classify(rowsAtLevel: collection.Seq[JsObject], prefix: String, prefixCounted: Long, prefixHash: Int, depth: Int): Unit = {
       if (rowsAtLevel.isEmpty || depth >= MaxDepth) return
@@ -137,13 +156,13 @@ object JsonFlattener {
         if (presentRows.nonEmpty) {
           counts.addRepeatedWhileClassifying(nameCounted)
           val fullPath = if (prefix.isEmpty) key else s"$prefix.$key"
-          val isMap    = presentRows.size >= MinObjectRowsForMapClassification && looksLikeMap(presentRows)
-          if (isMap) {
+          if (isMapPath(fullPath, presentRows)) {
             mapPaths.add(fullPath)
             hashes.add(nameHash, columnChars)
             // Outermost-wins (D2a): a path classified MAP is one leaf under D4 -- nothing
             // beneath it is classified or emitted.
           } else {
+            if (known.isDefined) structPaths.add(fullPath)
             if (entry.hasNonObject) hashes.add(nameHash, columnChars)
             classify(presentRows, fullPath, if (prefix.isEmpty) keyCounted else nameCounted, nameHash, depth + 1)
           }
@@ -171,7 +190,9 @@ object JsonFlattener {
       else {
         val maps = mapPaths.asScala.toSet
         objects.foreach(charge(_, prefix = "", prefixCounted = 0L, depth = 0, maps))
-        Right(ColumnCounts(maps, hashes.size, hashes.chars))
+        // A path that is a map by one route (a literal dotted key) is a map by every route.
+        structPaths.removeAll(mapPaths)
+        Right(ColumnCounts(maps, hashes.size, hashes.chars, immutable.TreeSet.from(structPaths.asScala), counts.walked))
       }
     } catch {
       case _: ColumnLimitExceeded => Left(SchemaReadLimits.TooManyColumnsMessage)
@@ -247,6 +268,8 @@ object JsonFlattener {
     private var repeatedClassifying = 0L
     private var repeatedWalking     = 0L
     private var distinct            = 0L
+
+    def walked: Long = repeatedWalking
 
     def addDistinct(counted: Long): Unit = {
       distinct += counted

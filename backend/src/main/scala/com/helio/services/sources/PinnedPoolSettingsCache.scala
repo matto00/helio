@@ -1,5 +1,6 @@
 package com.helio.services.sources
 
+import com.helio.infrastructure.http.OutboundClientSettings
 import org.apache.pekko.actor.{ActorSystem => ClassicSystem, ExtendedActorSystem, Extension, ExtensionId, ExtensionIdProvider}
 import org.apache.pekko.http.scaladsl.settings.{ClientConnectionSettings, ConnectionPoolSettings}
 
@@ -77,7 +78,8 @@ object PinnedPoolSettingsCache extends ExtensionId[PinnedPoolSettingsCache] with
   private def build(system: ClassicSystem, address: InetAddress): ConnectionPoolSettings =
     ConnectionPoolSettings(system)
       .withConnectionSettings(
-        ClientConnectionSettings(system)
+        // HEL-595: outbound replies are never quoted in the log (see `OutboundClientSettings`). `GuardedObjectFetch` takes its connection settings from here too.
+        OutboundClientSettings.quiet(ClientConnectionSettings(system))
           .withConnectingTimeout(10.seconds)
           .withIdleTimeout(30.seconds)
       )

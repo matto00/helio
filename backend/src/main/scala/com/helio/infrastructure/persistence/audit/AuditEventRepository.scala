@@ -4,7 +4,6 @@ import com.helio.infrastructure.persistence.DbContext
 import com.helio.domain.model._
 import com.helio.domain.model.AuditEvent.NewAuditEvent
 import slick.jdbc.PostgresProfile.api._
-import spray.json._
 
 import java.sql.Timestamp
 import java.time.Instant
@@ -141,7 +140,7 @@ class AuditEventRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
       action       = row.action,
       resourceType = row.resourceType,
       resourceId   = row.resourceId,
-      metadata     = row.metadata.parseJson,
+      metadata     = StoredJson.parse(row.metadata),
       createdAt    = row.createdAt
     )
 }

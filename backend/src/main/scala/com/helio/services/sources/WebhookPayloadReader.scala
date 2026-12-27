@@ -1,12 +1,15 @@
 package com.helio.services.sources
 
 import com.helio.domain.connectors.{JsonValueScan, RestRootSelector}
-import com.helio.domain.engine.{JsonFlattener, JsonTextLength, PipelineRowJson, RunLimits, SchemaField, SchemaInferenceEngine, SourceReadLimits}
+import com.helio.domain.engine.{JsonFlattener, JsonTextLength, PipelineRowJson, RunLimits, SchemaField, SchemaInferenceEngine, SourceReadLimits, StoredRowsPrice}
+import com.helio.domain.model.{DataFieldType, StorableJson, StoredJson}
+import com.helio.infrastructure.persistence.sources.IncrementalFacts
 import org.apache.pekko.util.ByteString
 import spray.json._
 
 import java.nio.charset.{CodingErrorAction, StandardCharsets}
 import java.security.MessageDigest
+import scala.collection.immutable.TreeSet
 import scala.util.Try
 import scala.util.control.NonFatal
 
@@ -33,11 +36,16 @@ object WebhookPayloadReader {
   val StoredParserSettings: JsonParserSettings =
     JsonParserSettings.default.withMaxNumberCharacters(MaxNumberChars + 14).withMaxDepth(MaxDepth + 2)
 
+  /** THE parse of stored rows: [[StoredParserSettings]] (this store's own limits, not [[StoredJson.parse]]'s wider ones, which bound a
+   *  `jsonb` column) with [[StoredJson.readable]]'s reading of a raw U+FFFF. */
+  def parseStored(text: String): JsValue = JsonParser(ParserInput(StoredJson.readable(text)), StoredParserSettings)
+
   private val BodyParserSettings: JsonParserSettings =
     JsonParserSettings.default.withMaxNumberCharacters(MaxNumberChars).withMaxDepth(MaxDepth + 1)
 
-  /** `schema` is `None` for an empty delivery, which keeps the source's columns. */
-  final case class Payload(rows: String, rowCount: Int, byteCount: Int, schema: Option[Vector[SchemaField]])
+  /** `schema` is `None` for an empty delivery, which keeps the source's columns. `incremental` only from [[readIncremental]]. */
+  final case class Payload(rows: String, rowCount: Int, byteCount: Int, schema: Option[Vector[SchemaField]],
+                           incremental: Option[IncrementalFacts] = None)
 
   sealed abstract class Rejection(val status: Int, val message: String)
   case object NotJson extends Rejection(400, s"The body is not valid JSON, is not UTF-8, or is nested more than $MaxDepth levels deep")
@@ -71,22 +79,34 @@ object WebhookPayloadReader {
   /** THIS IS WHAT GUARANTEES A STORED DELIVERY CAN BE READ: the exact text to be stored is parsed back with the readers' own settings and
    *  must be the rows it came from, whatever made it differ. It adds nothing to the claim: [[extract]] returns no reference to the first
    *  parsed tree, so the second one takes its place under the same [[estimate]] (which is also why the two are compared by a digest). */
-  def read(body: ByteString, rootSelector: Option[String]): Either[Rejection, Payload] =
-    extract(body, rootSelector).flatMap { found =>
+  def read(body: ByteString, rootSelector: Option[String]): Either[Rejection, Payload] = readWith(body, rootSelector, None)
+
+  /** HEL-606: [[read]] for a source in `incremental` mode, whose decided paths shape the columns and the width check, and which also needs
+   *  the facts the stored delivery is merged and priced by. */
+  def readIncremental(body: ByteString, rootSelector: Option[String], known: JsonFlattener.KnownPaths): Either[Rejection, Payload] =
+    readWith(body, rootSelector, Some(known))
+
+  private def readWith(body: ByteString, rootSelector: Option[String], known: Option[JsonFlattener.KnownPaths]): Either[Rejection, Payload] =
+    extract(body, rootSelector, known).flatMap { found =>
       Either.cond(readsBack(found.stored, found.digest), Payload(found.stored, found.rowCount,
-        found.stored.getBytes(StandardCharsets.UTF_8).length, found.schema), Unreadable)
+        found.stored.getBytes(StandardCharsets.UTF_8).length, found.schema,
+        known.map(_ => IncrementalFacts(found.untyped, found.structPaths, found.mapPaths,
+          StoredRowsPrice.heapBytes(found.stored, found.repeatedNameChars)))), Unreadable)
     }
 
-  /** What is kept of a parsed body: the text to store, and the digest of the rows it must read back as. */
-  private final case class Extracted(stored: String, rowCount: Int, schema: Option[Vector[SchemaField]], digest: Array[Byte])
+  /** What is kept of a parsed body: the text to store, the digest of the rows it must read back as, and the column facts. */
+  private final case class Extracted(stored: String, rowCount: Int, schema: Option[Vector[SchemaField]], digest: Array[Byte],
+                                     untyped: TreeSet[String], structPaths: TreeSet[String], mapPaths: TreeSet[String], repeatedNameChars: Long)
+
+  private final case class Columns(fields: Option[Vector[SchemaField]], untyped: TreeSet[String], counted: Option[JsonFlattener.ColumnCounts])
 
   private[sources] def readsBack(stored: String, digest: Array[Byte]): Boolean =
-    orNotJson(JsonParser(ParserInput(stored), StoredParserSettings)) match {
+    orNotJson(parseStored(stored)) match {
       case Right(JsArray(rows)) => MessageDigest.isEqual(JsonValueDigest.of(rows), digest)
       case _                    => false
     }
 
-  private def extract(body: ByteString, rootSelector: Option[String]): Either[Rejection, Extracted] =
+  private def extract(body: ByteString, rootSelector: Option[String], known: Option[JsonFlattener.KnownPaths]): Either[Rejection, Extracted] =
     for {
       json    <- parse(body)
       read    <- RestRootSelector.bounded(json, rootSelector, rowShape = None, maxRows = Int.MaxValue, readerName = "Webhook source",
@@ -94,8 +114,12 @@ object WebhookPayloadReader {
       rows    <- objectRows(read.rows)
       _       <- Either.cond(rows.size <= MaxRows, (), TooManyRows)
       _       <- Either.cond(rows.forall(storable), (), BadCharacters)
-      schema  <- schemaOf(rows)
-    } yield Extracted(JsArray(rows).compactPrint, rows.size, schema, JsonValueDigest.of(rows))
+      columns <- columnsOf(rows, known)
+    } yield {
+      def sorted(paths: Option[Set[String]]) = TreeSet.from(paths.getOrElse(Set.empty))
+      Extracted(JsArray(rows).compactPrint, rows.size, columns.fields, JsonValueDigest.of(rows), columns.untyped,
+        sorted(columns.counted.map(_.structPaths)), sorted(columns.counted.map(_.mapPaths)), columns.counted.fold(0L)(_.repeatedNameChars))
+    }
 
   private def parse(body: ByteString): Either[Rejection, JsValue] =
     for {
@@ -122,46 +146,36 @@ object WebhookPayloadReader {
     Either.cond(objects.size == rows.size, objects, NotRows)
   }
 
-  /** No U+0000 (jsonb refuses it, in a column name and in a run's snapshot of a value), no U+FFFF (spray's parser reads it as end of input, so
-   *  the stored text could not be parsed again) and no unpaired surrogate (encoding turns it into `?`, which can merge two names) in any name
-   *  or value. Recursion is bounded by the parser's depth limit. */
-  private def storable(value: JsValue): Boolean = value match {
-    case JsString(s)  => storableText(s)
-    case JsObject(fs) => fs.forall { case (k, v) => storableText(k) && storable(v) }
-    case JsArray(es)  => es.forall(storable)
-    case _            => true
-  }
+  /** [[StorableJson]]'s rule. No number is refused here: the column is `text`, and [[readsBack]] covers numbers. */
+  private def storable(value: JsValue): Boolean = StorableJson.problem(value, _ => true).isEmpty
 
-  /** Also the create's check of a root selector. */
-  private[helio] def storableText(s: String): Boolean = {
-    var i  = 0
-    var ok = true
-    while (ok && i < s.length) {
-      val c = s.charAt(i)
-      if (c == 0.toChar || c == 0xffff.toChar || Character.isLowSurrogate(c)) ok = false
-      else if (Character.isHighSurrogate(c)) {
-        ok = i + 1 < s.length && Character.isLowSurrogate(s.charAt(i + 1))
-        i += 1
-      }
-      i += 1
-    }
-    ok
-  }
-
-  private def schemaOf(rows: Vector[JsObject]): Either[Rejection, Option[Vector[SchemaField]]] =
-    if (rows.isEmpty) Right(None)
+  private def columnsOf(rows: Vector[JsObject], known: Option[JsonFlattener.KnownPaths]): Either[Rejection, Columns] =
+    if (rows.isEmpty) Right(Columns(None, TreeSet.empty[String], None))
     else
-      JsonFlattener.detectColumns(rows).left.map {
+      JsonFlattener.detectColumns(rows, known).left.map {
         case SourceReadLimits.FlattenSameHashMessage    => TooManySameHash
         case SourceReadLimits.NestedNamesTooLongMessage => NamesTooLong
         case _                                          => TooManyColumns
       }.flatMap { counted =>
         if (counted.columns > MaxColumns) Left(TooManyColumns)
         else
-          SchemaInferenceEngine.fromJson(JsArray(rows)).left.map(_ => NamesTooLong: Rejection).flatMap { s =>
-            Either.cond(fitsARun(rows, counted.mapPaths), Some(SchemaInferenceFacade.toSchemaFields(s)), RowTooWide)
+          fieldsOf(rows, known, counted).flatMap { case (fields, untyped) =>
+            Either.cond(fitsARun(rows, counted.mapPaths), Columns(Some(fields), untyped, Some(counted)), RowTooWide)
           }
       }
+
+  /** `replace` infers as every JSON source does. `incremental` infers under the paths just counted, records which columns may be null, and
+   *  names those that were only null. */
+  private def fieldsOf(rows: Vector[JsObject], known: Option[JsonFlattener.KnownPaths], counted: JsonFlattener.ColumnCounts)
+      : Either[Rejection, (Vector[SchemaField], TreeSet[String])] =
+    if (known.isEmpty)
+      SchemaInferenceEngine.fromJson(JsArray(rows)).left.map(_ => NamesTooLong: Rejection)
+        .map(s => SchemaInferenceFacade.toSchemaFields(s) -> TreeSet.empty[String])
+    else {
+      val (inferred, untyped) = SchemaInferenceEngine.fieldsAndUntyped(rows, counted.mapPaths)
+      val fields = inferred.map(f => SchemaField(f.name, DataFieldType.asString(f.dataType), Some(f.nullable))).toVector
+      Right(fields -> TreeSet.from(untyped))
+    }
 
   /** No row may be wider than a run can write, judged by what the run itself does: the engine flattens the row and measures it. One flattened
    *  row is alive at a time, and the first too wide ends the walk. */

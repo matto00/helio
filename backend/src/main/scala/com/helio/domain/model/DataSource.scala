@@ -140,6 +140,20 @@ final case class WebhookSource(
   override val kind: String = "webhook"
 }
 
+/** HEL-2257: one dataset of a user's own Twitch channel, read with the owner's Twitch grant. See [[TwitchSourceConfig]]. */
+final case class TwitchSource(
+    id: DataSourceId,
+    name: String,
+    ownerId: UserId,
+    createdAt: Instant,
+    updatedAt: Instant,
+    config: TwitchSourceConfig,
+    tag: Option[String] = None,
+    inferredSchema: Vector[SchemaField] = Vector.empty
+) extends DataSource {
+  override val kind: String = "twitch"
+}
+
 /** HEL-564: one object in a user's own Google Cloud Storage bucket, read with a stored service-account key. See [[GcsSourceConfig]]. */
 final case class GcsSource(
     id: DataSourceId,
@@ -324,6 +338,7 @@ object DataSourceKind {
   val Gcs: String      = "gcs"
   val S3: String       = "s3"
   val Webhook: String  = "webhook"
+  val Twitch: String   = "twitch"
 
   /** HEL-1073: the retired `"static"` wire literal. Kept as a named public
    *  constant solely for [[canonicalize]] and the `DataSourceProtocol.scala`

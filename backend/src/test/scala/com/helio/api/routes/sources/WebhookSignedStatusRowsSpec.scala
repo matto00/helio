@@ -4,7 +4,7 @@ import com.helio.domain.connectors.{DefaultReadPools, PrincipalSlots, WeightedRe
 import com.helio.domain.model.{DataSourceId, UserId}
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.pipelines.PipelineRunRepository
-import com.helio.infrastructure.persistence.sources.{DataSourceRepository, WebhookCredential, WebhookDelivery}
+import com.helio.infrastructure.persistence.sources.{DataSourceRepository, WebhookCredential, WebhookDelivery, WebhookPlan, WebhookStoreResult}
 import com.helio.services.sources.WebhookIngestSettings
 import com.helio.testsupport.WebhookSigningFixture
 import org.apache.pekko.http.scaladsl.model.HttpMethods
@@ -42,7 +42,7 @@ class WebhookSignedStatusRowsSpec extends WebhookSigningFixture {
   "the status of a signed source" should {
     "show the last verified delivery as stored, then as refused with the sender's reason, keeping the stored one" in {
       val (id, secret) = newSigned("github", Some("items"))
-      statusOf(id).fields.keySet shouldBe Set("active", "createdAt")
+      statusOf(id).fields.keySet shouldBe Set("active", "createdAt", "stored")
       postSigned("github", id, secret, Good).status shouldBe 200
       field(lastResult(id), "result") shouldBe "stored"
       val delivered = statusOf(id).fields("lastDelivery")
@@ -74,8 +74,8 @@ class WebhookSignedStatusRowsSpec extends WebhookSigningFixture {
       // The write a later delivery makes (the limit's window is a minute, so it is made at the repository).
       val credential = privileged(sql"SELECT credential_id::text FROM webhook_signing_secrets WHERE data_source_id = $id".as[String].head)
       val repo       = new DataSourceRepository(ctx)(ExecutionContext.global)
-      await(repo.replaceWebhookDelivery(UserId(userA), DataSourceId(id), WebhookCredential.SigningSecret(UUID.fromString(credential)),
-        WebhookDelivery("[]", 0, 2, None, Instant.now()))) shouldBe true
+      await(repo.storeWebhookDelivery(UserId(userA), DataSourceId(id), WebhookCredential.SigningSecret(UUID.fromString(credential)),
+        WebhookDelivery("[]", 0, 2, None, Instant.now()), WebhookPlan(false, Set.empty, Set.empty))) shouldBe WebhookStoreResult.Stored(true)
       limitedAt(id) shouldBe first
 
       // Within the minute no statement is sent at all, whatever the row says.
@@ -107,7 +107,7 @@ class WebhookSignedStatusRowsSpec extends WebhookSigningFixture {
     "record nothing of a request that was not verified" in {
       val (id, _) = newSigned("github")
       send(signed(id, githubHeaders("wrong", Good), Good)).status shouldBe 401
-      statusOf(id).fields.keySet shouldBe Set("active", "createdAt")
+      statusOf(id).fields.keySet shouldBe Set("active", "createdAt", "stored")
     }
   }
 
@@ -127,7 +127,7 @@ class WebhookSignedStatusRowsSpec extends WebhookSigningFixture {
     "be the 401 when it is not verified, and change nothing" in {
       val (id, _) = newSigned("github")
       send(signed(id, githubHeaders("wrong", "{}", "ping"), "{}")).status shouldBe 401
-      statusOf(id).fields.keySet shouldBe Set("active", "createdAt")
+      statusOf(id).fields.keySet shouldBe Set("active", "createdAt", "stored")
     }
   }
 
