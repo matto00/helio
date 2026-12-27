@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { ConfirmInline } from "../../../shared/ui/ConfirmInline";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
+import { reportSourceReadFailed } from "../hooks/sourceReadFailures";
 import { refreshSource } from "../services/dataSourceService";
 import {
   deleteSource,
@@ -51,6 +52,7 @@ export function EmptySchemaAffordance({ source }: EmptySchemaAffordanceProps) {
       await refreshSource(source.id, source.type);
       await dispatch(fetchSources());
     } catch (err: unknown) {
+      reportSourceReadFailed(source.id);
       const serverMessage =
         isAxiosError(err) && typeof err.response?.data?.message === "string"
           ? err.response.data.message

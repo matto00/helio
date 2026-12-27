@@ -5,6 +5,7 @@ import "./SourceDetailPanel.css";
 import { useAppDispatch } from "../../../hooks/reduxHooks";
 import { updateSource } from "../state/sourcesSlice";
 import type { DataSource } from "../types/dataSource";
+import { TwitchConnectionNotice } from "../twitch/TwitchConnectionNotice";
 import { twitchDatasetLabel } from "../twitch/twitchDatasets";
 import { WebhookDeliverySection } from "./webhook/WebhookDeliverySection";
 import { InlineError } from "../../../shared/chrome/InlineError";
@@ -243,6 +244,7 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
         />
       ) : null}
 
+      {source.type === "twitch" && <TwitchConnectionNotice key={source.id} source={source} />}
       {source.inferredSchema.length > 0 ? (
         <section className="source-detail-panel__schema" aria-label="Inferred schema">
           {/* HEL-1022: a REST source's schema can carry ~200 dotted-path

@@ -94,7 +94,7 @@ export const STORAGE_KEYS_CLEARED_BY_HOOK: readonly StorageKeyEntry[] = [
     key: "helio.twitch.return",
     store: "session",
     reason:
-      "HEL-2257: the Add source values (name, dataset) kept across the round trip to Twitch belong to the signed-out user; the record also names its user and is ignored for anyone else.",
+      "HEL-2257: the Add source values (name, dataset), or (HEL-2283) the id and name of the source page, kept across the round trip to Twitch belong to the signed-out user; the record also names its user and is ignored for anyone else.",
     clearedBy: "twitchReturn",
   },
   {
