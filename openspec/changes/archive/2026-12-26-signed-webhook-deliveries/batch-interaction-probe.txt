@@ -1,0 +1,30 @@
+throwaway user helio_hel2271/389c025b-0484-4456-9d74-0f63a6ffcc49
+before  source=1 link=1 credential=1 payloads=1 state=1 outputs=1 savedRows=1 pipeline=1
+source delete while read by the pipeline 409
+root removal 200
+after root removal source=1 link=1 credential=1 payloads=13 state=1 outputs=0 savedRows=0 pipeline=1
+removal 204 deliveries 200,200,200,200,200,200,200,200,200,200,200,200 then 401
+after   source=0 link=0 credential=0 payloads=0 state=0 outputs=0 savedRows=0 pipeline=1
+before  source=1 link=1 credential=1 payloads=1 state=1 outputs=1 savedRows=1 pipeline=1
+source delete while read by the pipeline 409
+root removal 200
+after root removal source=1 link=1 credential=1 payloads=13 state=1 outputs=0 savedRows=0 pipeline=1
+removal 204 deliveries 200,200,200,200,200,200,200,200,200,200,200,200 then 401
+after   source=0 link=0 credential=0 payloads=0 state=0 outputs=0 savedRows=0 pipeline=1
+before  source=1 link=1 credential=1 payloads=1 state=1 outputs=1 savedRows=1 pipeline=1
+source delete while read by the pipeline 409
+root removal 200
+after root removal source=1 link=1 credential=1 payloads=13 state=1 outputs=0 savedRows=0 pipeline=1
+removal 204 deliveries 200,200,200,200,200,200,200,200,200,200,200,200 then 401
+after   source=0 link=0 credential=0 payloads=0 state=0 outputs=0 savedRows=0 pipeline=1
+before  source=1 link=1 credential=1 payloads=1 state=1 outputs=1 savedRows=1 pipeline=1
+removal 200 deliveries 200,200,200,200,200,200,200,200,200,200,200,200 then 401
+after   source=0 link=0 credential=0 payloads=0 state=0 outputs=0 savedRows=0 pipeline=0
+before  source=1 link=1 credential=1 payloads=1 state=1 outputs=1 savedRows=1 pipeline=1
+removal 200 deliveries 200,200,200,200,200,200,200,200,200,200,200,200 then 401
+after   source=0 link=0 credential=0 payloads=0 state=0 outputs=0 savedRows=0 pipeline=0
+before  source=1 link=1 credential=1 payloads=1 state=1 outputs=1 savedRows=1 pipeline=1
+removal 200 deliveries 200,200,200,200,200,200,200,200,200,200,200,200 then 401
+after   source=0 link=0 credential=0 payloads=0 state=0 outputs=0 savedRows=0 pipeline=0
+orphaned webhook credentials of this user: 0
+backend log after the run: 0 deadlock lines, 0 ERROR lines

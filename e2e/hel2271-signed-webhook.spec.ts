@@ -220,6 +220,8 @@ test.describe("HEL-2271 signed webhook deliveries", () => {
       const atEveryWidth = async (name: string) => {
         for (const width of [1280, 390, 375, 360]) {
           await page.setViewportSize({ width, height: 900 });
+          // A resize starts CSS transitions; a width read while they run can be a few pixels off.
+          await atRest(page);
           await shot(section(page), `${name}-${theme}-${width}`);
           await expectNoSidewaysScroll(page, width, `${name} ${theme}-${width}`);
         }
@@ -259,9 +261,7 @@ test.describe("HEL-2271 signed webhook deliveries", () => {
           await page.setViewportSize({ width, height: 900 });
           const tag = `${theme}-${width}-${mode.split(" ")[0]}`;
           // Each choice's highlight slides to the pressed option: shoot and measure it at rest.
-          await expect
-            .poll(() => page.evaluate(() => document.getAnimations().length), { timeout: 5_000 })
-            .toBe(0);
+          await atRest(page);
           await shot(page, `form-${tag}`);
           for (const name of [SENDERS, "Each delivery"]) {
             await expectOptionsInside(dialog.getByRole("radiogroup", { name }), tag);
@@ -283,6 +283,13 @@ test.describe("HEL-2271 signed webhook deliveries", () => {
 async function shot(target: Page | Locator, name: string) {
   if (!process.env.HEL2271_SHOT) return;
   await target.screenshot({ path: evidencePath("HEL-2271", `${name}.png`) });
+}
+
+/** No CSS transition or animation is running. */
+async function atRest(page: Page) {
+  await expect
+    .poll(() => page.evaluate(() => document.getAnimations().length), { timeout: 5_000 })
+    .toBe(0);
 }
 
 const SENDERS = "Who sends the data?";
