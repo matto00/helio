@@ -42,7 +42,6 @@ function makeDraft(over: Partial<OutputSheetDraft> = {}): OutputSheetDraft {
   return {
     pipelineName: "Revenue rollup",
     roots,
-    frames: null,
     onNodeChange: jest.fn(),
     ...over,
   };

@@ -109,7 +109,6 @@ const group = () => screen.queryByText("Ask about this Output");
 const DRAFT: OutputSheetDraft = {
   pipelineName: "Revenue rollup",
   roots: [{ id: "root-1", dataSourceId: "src-1", dataSourceName: "Sales" }],
-  frames: null,
   onNodeChange: jest.fn(),
 };
 

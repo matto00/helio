@@ -43,6 +43,8 @@ export interface PipelinesState {
   runHistoryOpenId: Record<string, number>;
   runHistoryLoadedOpenId: Record<string, number>;
   currentPipeline: PipelineSummary | null;
+  /** HEL-2288: the pipeline whose billed source ids are being read again. */
+  billedRefreshing?: string | null;
   currentPipelineStatus: "idle" | "loading" | "succeeded" | "failed";
   // HEL-1483: the pipeline id the singleton `currentPipeline*` status/error describe — the id of
   // the LATEST `fetchPipelineById` request. A status or error belongs to the page only when this

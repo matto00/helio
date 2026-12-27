@@ -5,6 +5,7 @@ import type { StepPreviewDraft } from "../ui/spine/StepPreviewTable";
 import type { PipelinePageState } from "../ui/spine/PipelineSpineLayout";
 import type { SchemaField } from "../types/pipelineStep";
 import type { Step } from "../types/step";
+import { refreshBilledSources } from "../state/refreshBilledSources";
 import { usePipelineDraftFrames } from "./usePipelineDraftFrames";
 import type { StepPreviewResponse } from "../services/pipelineService";
 
@@ -43,6 +44,7 @@ export function usePipelineDraftPresentation(
     memory: page.draftFrameMemory,
     sourceSchemas: page.analyzeSourceSchemas,
     savedOutputNames,
+    canEdit: page.canEdit,
   });
   const { views, baseCounts, baseRows, sampleTruncated } = frames;
 
@@ -86,6 +88,7 @@ export function usePipelineDraftPresentation(
         count: view.count,
         baseCount: baseCounts?.get(stepId) ?? null,
         sample: sampleTruncated,
+        reason: view.reason,
       };
     };
   }, [hasDraft, views, baseCounts, sampleTruncated]);
@@ -97,20 +100,33 @@ export function usePipelineDraftPresentation(
     if (hasDraft) for (const key of savedPreviews.keys()) held.add(key);
   }, [hasDraft, savedPreviews, held]);
 
+  const { dispatch, id: pipelineId } = page;
+  // HEL-2288: the server knew of a billed source the page did not; one re-read brings its id.
+  const onReadRefused = useCallback(() => {
+    if (pipelineId) void dispatch(refreshBilledSources(pipelineId));
+  }, [dispatch, pipelineId]);
+
   const previewDraftFor = useCallback(
-    (stepId: string): StepPreviewDraft => ({
-      active: hasDraft,
-      view: hasDraft ? views?.get(stepId) : undefined,
-      savedStep: savedById.get(stepId),
-      baseRows: hasDraft ? baseRows?.get(stepId) : undefined,
-      columnOrder: hasDraft ? frames.columnOrderOf(stepId) : undefined,
-      savedCache: {
-        store: savedPreviews,
-        key: `${savedEpoch}#${stepId}`,
-        held,
-      },
-    }),
-    [hasDraft, views, savedById, baseRows, savedPreviews, savedEpoch, held, frames],
+    (stepId: string): StepPreviewDraft => {
+      // HEL-2288: a billed step shows its evaluated view with or without a draft.
+      const billed = frames.billed.get(stepId);
+      const evaluated = hasDraft || billed !== undefined;
+      return {
+        active: hasDraft,
+        billed,
+        onReadRefused,
+        view: evaluated ? views?.get(stepId) : undefined,
+        savedStep: savedById.get(stepId),
+        baseRows: hasDraft ? baseRows?.get(stepId) : undefined,
+        columnOrder: evaluated ? frames.columnOrderOf(stepId) : undefined,
+        savedCache: {
+          store: savedPreviews,
+          key: `${savedEpoch}#${stepId}`,
+          held,
+        },
+      };
+    },
+    [hasDraft, views, savedById, baseRows, savedPreviews, savedEpoch, held, frames, onReadRefused],
   );
 
   /** The input columns the step's editor offers: the draft's own (from the parent's current frame) while a draft exists. */
@@ -122,10 +138,10 @@ export function usePipelineDraftPresentation(
 
   const previewErrorFor = useCallback(
     (stepId: string): string | null => {
-      const view = views?.get(stepId);
+      const view = hasDraft || frames.billed.has(stepId) ? views?.get(stepId) : undefined;
       return view?.status === "error" ? view.message : null;
     },
-    [views],
+    [views, hasDraft, frames],
   );
 
   return {

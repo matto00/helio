@@ -51,6 +51,8 @@ interface DataSourceBase {
   /** HEL-909: the source's inferred schema, moved onto the source payload
    *  itself now that the standalone DataType concept is retired. */
   inferredSchema: InferredField[];
+  /** HEL-2288: present (and true) only for a source that bills its owner for every read. */
+  billedPerRead?: boolean;
 }
 
 export interface CsvSource extends DataSourceBase {

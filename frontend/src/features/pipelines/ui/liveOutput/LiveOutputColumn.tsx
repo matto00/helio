@@ -3,9 +3,11 @@
 // a caption, two summary tiles and the one-time last-run baseline. It writes nothing and reads nothing per edit.
 
 import { ChevronDown, ChevronRight } from "lucide-react";
-import { memo, useEffect, useMemo } from "react";
+import { memo, useEffect, useMemo, useRef } from "react";
 
 import { Select } from "../../../../shared/ui/Select";
+import { useSampleSourceNames } from "../../../sources/hooks/useSampleOffer";
+import { billedRunNote, LiveOutputSampleOffer } from "./LiveOutputSampleOffer";
 import type { usePipelineDraftPresentation } from "../../hooks/usePipelineDraftPresentation";
 import { useIdleCoalesced } from "../../hooks/useIdleCoalesced";
 import { useLiveOutputBaseline } from "../../hooks/useLiveOutputBaseline";
@@ -136,6 +138,11 @@ const LiveOutputColumnView = memo(function LiveOutputColumnView({
 
   const { frames, hasDraft } = presentation;
   const sample = useLiveSampleState(page.roots, page.id ?? "");
+  // HEL-2288: the sample state of the Output's node, when it reads a billed source.
+  const nodeId = output?.nodeStepId ?? output?.rootId;
+  const billed = nodeId === undefined ? undefined : frames.billed?.get(nodeId);
+  const nameOf = useSampleSourceNames(page.id ?? "");
+  const billedNote = billedRunNote(billed, nameOf);
   const source = useMemo(
     () =>
       output === undefined
@@ -152,9 +159,11 @@ const LiveOutputColumnView = memo(function LiveOutputColumnView({
               output.rootId === undefined ? null : (frames.rootRows.get(output.rootId) ?? null),
             view:
               output.nodeStepId === undefined ? undefined : frames.views?.get(output.nodeStepId),
+            billed: billed === undefined ? undefined : { state: billed.state, note: billedNote },
           }),
-    [output, hasDraft, sample, frames],
+    [output, hasDraft, sample, frames, billed, billedNote],
   );
+  const eyebrowRef = useRef<HTMLSpanElement>(null);
 
   // A created Output has no server row: never a request naming its client id (HEL-1733 D10).
   const serverOutputId = output !== undefined && !isDraftOutput(output) ? output.id : null;
@@ -195,7 +204,9 @@ const LiveOutputColumnView = memo(function LiveOutputColumnView({
       Output
     </button>
   ) : (
-    <span className="live-output__eyebrow eyebrow">Output</span>
+    <span ref={eyebrowRef} className="live-output__eyebrow eyebrow" tabIndex={-1}>
+      Output
+    </span>
   );
 
   if (output === undefined || source === null) {
@@ -240,6 +251,9 @@ const LiveOutputColumnView = memo(function LiveOutputColumnView({
           <p className="live-output__caption">{model.source.caption}</p>
           {model.source.note !== null && <p className="live-output__note">{model.source.note}</p>}
         </>
+      )}
+      {open && billed !== undefined && (
+        <LiveOutputSampleOffer pipelineId={page.id ?? ""} sample={billed} focusRef={eyebrowRef} />
       )}
     </section>
   );

@@ -10,17 +10,25 @@
 // that were not in the step's previous frame flashed once. No step-preview request is sent then; the saved-config fetch is
 // keyed on the SAVED step only, so a draft edit and Discard never refetch.
 //
+// HEL-2288: a step that reads a source billed per read shows the rows evaluated over the loaded sample (header word "sample",
+// never "live" without a draft), or the offer to load it, and sends no step-preview request.
+//
 // The component is keyed by the selected step id, so every selection mounts it fresh and fetches fresh.
 
 import { isDraftClientId } from "../../state/draftOps";
-import { useMemo, useState } from "react";
+import { useMemo, useRef } from "react";
 
 import { DataGrid, Skeleton } from "../../../../shared/ui/index";
 import type { ColumnDef } from "../../../../shared/ui/index";
 import { SCHEMA_FIELD_VIEWER_SMALL_THRESHOLD } from "../../../../shared/ui/useSchemaFieldSearch";
 import { orderColumns } from "../../../panels/state/columnOrder";
-import { frameSchema, toJsonRows } from "../../evaluator";
+import { frameSchema } from "../../evaluator";
 import type { Frame } from "../../evaluator";
+import { SampleNotLoaded } from "../../../sources/ui/SampleNotLoaded";
+import { isSourceReadBilled } from "../../../sources/services/sourceReadBilled";
+import type { NodeSample } from "../../state/nodeSample";
+import { JoinedSampleLines } from "./JoinedSampleLines";
+import { rowKey, useRowFlash } from "./useRowFlash";
 import { useStepPreviewFetch, type SavedPreviewCache } from "../../hooks/useStepPreviewFetch";
 import { fetchStepPreview } from "../../services/pipelineService";
 import { foldOrderRenamesOf } from "../../state/draftColumnOrder";
@@ -48,26 +56,11 @@ export interface StepPreviewDraft {
   savedCache: SavedPreviewCache;
   /** HEL-1732: the column order the draft frame is shown in (see `draftColumnOrder`); `undefined` falls back to the frame's own. */
   columnOrder?: readonly string[];
+  /** HEL-2288: set when the step reads a source billed per read; `view` is then given with or without a draft. */
+  billed?: NodeSample;
+  /** HEL-2288: the server refused a saved preview as a billed read the page did not know about. */
+  onReadRefused?: () => void;
 }
-
-/** At most this many draft rows are rendered; the count above shows the whole frame. */
-const DRAFT_ROWS_SHOWN = 50;
-/** A frame this much new is whole-table churn, not a change worth flashing. */
-const FLASH_ROW_CAP = 200;
-/** How many rows of a frame the flash compares (the cap counts new rows among these). */
-const FLASH_SCAN_ROWS = 1000;
-
-const rowKey = (row: Record<string, unknown>): string => JSON.stringify(row);
-
-interface FlashState {
-  source: Frame | null;
-  keys: ReadonlySet<string>;
-  shown: Array<Record<string, null | boolean | string | number>>;
-  /** `rowKey`s of the rows new in this frame. */
-  changed: ReadonlySet<string>;
-}
-
-const NO_FLASH: FlashState = { source: null, keys: new Set(), shown: [], changed: new Set() };
 
 interface StepPreviewTableProps {
   pipelineId: string;
@@ -112,8 +105,17 @@ export function StepPreviewTable({
   // The saved-config fetch follows the SAVED step (HEL-1631 D7a): a draft edit never changes what it asks for.
   const fetchStep = draft?.savedStep ?? step;
   const draftActive = draft !== undefined && draft.active;
+  const billed = draft?.billed;
+  // Whether the rows are the ones evaluated in the browser rather than the saved preview.
+  const evaluated = draftActive || billed !== undefined;
   // A step the draft created has no saved rows to fetch: its rows are the draft's (HEL-1684).
-  const canFetch = fetchStep.enabled && !isCreating && !isDraft && !isDraftClientId(step.id);
+  const canFetch =
+    fetchStep.enabled &&
+    !isCreating &&
+    !isDraft &&
+    !isDraftClientId(step.id) &&
+    billed === undefined;
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const configFingerprint = `${stepIndex}:${enabledBits}:${JSON.stringify(fetchStep.config)}`;
 
   const { previewRows, previewRowCount, previewError } = useStepPreviewFetch({
@@ -125,7 +127,12 @@ export function StepPreviewTable({
     cache: draft?.savedCache,
     configFingerprint,
     fetcher: (pid, sid) =>
-      dedupe.run(`${sid}:${configFingerprint}`, () => fetchStepPreview(pid, sid)),
+      dedupe
+        .run(`${sid}:${configFingerprint}`, () => fetchStepPreview(pid, sid))
+        .catch((err: unknown) => {
+          if (isSourceReadBilled(err)) draft?.onReadRefused?.();
+          throw err;
+        }),
     beforeFetch,
   });
 
@@ -137,36 +144,23 @@ export function StepPreviewTable({
     [analyzeOutputSchema],
   );
 
-  const view = draft !== undefined && draft.active ? draft.view : undefined;
+  const view = evaluated ? draft?.view : undefined;
   const draftFrame = view?.rows ?? null;
-
-  // The flash (design.md D8): rows of this step's new frame that were not in its previous frame. State, set while rendering
-  // when the frame object changes; the first frame is compared with the saved pipeline's frame for the same step.
-  const [flash, setFlash] = useState<FlashState>(NO_FLASH);
-  if (draft !== undefined && draftActive && draftFrame !== flash.source) {
-    // The comparison scans the first FLASH_SCAN_ROWS rows (not just the ones shown), so the cap sees a real churn.
-    const scanned = draftFrame === null ? [] : toJsonRows(draftFrame.slice(0, FLASH_SCAN_ROWS));
-    const shown = scanned.slice(0, DRAFT_ROWS_SHOWN);
-    const previousKeys =
-      flash.source !== null
-        ? flash.keys
-        : new Set(toJsonRows((draft.baseRows ?? []).slice(0, FLASH_SCAN_ROWS)).map(rowKey));
-    const comparable = flash.source !== null || draft.baseRows !== undefined;
-    const scannedKeys = scanned.map(rowKey);
-    const newCount = comparable ? scannedKeys.filter((k) => !previousKeys.has(k)).length : 0;
-    const newKeys =
-      comparable && newCount <= FLASH_ROW_CAP
-        ? scannedKeys.slice(0, DRAFT_ROWS_SHOWN).filter((k) => !previousKeys.has(k))
-        : [];
-    setFlash({ source: draftFrame, keys: new Set(scannedKeys), shown, changed: new Set(newKeys) });
-  }
+  // The flash (design.md D8): rows of this step's new frame that were not in its previous frame.
+  const flash = useRowFlash(draftActive, draftFrame, draft?.baseRows);
+  // HEL-2288: nothing to show until someone asks for the read.
+  const offersSample =
+    step.enabled &&
+    billed !== undefined &&
+    (billed.state === "waiting" || billed.state === "failed" || billed.offer.length > 0);
 
   // HEL-1777: the draft grid's real render condition, read by the grid and the schema chips so they cannot drift.
   const showsDraftGrid =
     step.enabled &&
     !isCreating &&
     !isDraft &&
-    draftActive &&
+    evaluated &&
+    !offersSample &&
     draftFrame !== null &&
     view?.status !== "notPreviewed";
 
@@ -201,19 +195,21 @@ export function StepPreviewTable({
 
   const showDiff = !isDraft && hasOwnAnalyze && !draftActive;
   const draftCount = view?.count ?? null;
-  const countText = draftActive
+  const countText = evaluated
     ? draftCount === null
       ? null
       : `${draftCount.toLocaleString()} ${draftCount === 1 ? "row" : "rows"}`
     : canFetch && previewRowCount !== null && previewError === null
       ? `${previewRowCount.toLocaleString()} ${previewRowCount === 1 ? "row" : "rows"}`
       : null;
+  // "live" is only for a draft (DESIGN.md §11); a billed step without one reads "sample".
+  const current = draftActive ? "live" : "sample";
   const caption =
-    draftActive && step.enabled && view !== undefined
+    evaluated && step.enabled && !offersSample && view !== undefined
       ? view.status === "pending"
         ? "updating"
         : view.status === "ok" && !view.frameStale
-          ? "live"
+          ? current
           : view.status === "ok" || view.status === "stale" || view.status === "error"
             ? "stale"
             : null
@@ -224,7 +220,9 @@ export function StepPreviewTable({
     body = <p className="step-preview__note">This step is off, so rows pass through unchanged.</p>;
   } else if (isCreating || isDraft) {
     body = <p className="step-preview__note">Saving step… rows appear once it is saved.</p>;
-  } else if (draftActive) {
+  } else if (offersSample && billed !== undefined) {
+    body = <SampleNotLoaded pipelineId={pipelineId} sample={billed} forStep focusRef={titleRef} />;
+  } else if (evaluated) {
     // The grid carries `PREVIEW_GRID_KEY`, shared with the saved grid below, so it is the same child whichever branch shows it.
     body = (
       <>
@@ -258,7 +256,7 @@ export function StepPreviewTable({
         )}
         {view === undefined && (
           <p className="step-preview__note" role="status">
-            Computing the draft preview…
+            {draftActive ? "Computing the draft preview…" : "Computing the preview…"}
           </p>
         )}
       </>
@@ -299,7 +297,9 @@ export function StepPreviewTable({
   return (
     <section className="step-preview" aria-label={`Rows after step ${stepNumber}`}>
       <header className="step-preview__header">
-        <h2 className="step-preview__title">Rows after step {stepNumber}</h2>
+        <h2 ref={titleRef} className="step-preview__title" tabIndex={-1}>
+          Rows after step {stepNumber}
+        </h2>
         {countText !== null && <span className="step-preview__count">{countText}</span>}
         {caption !== null && (
           <span
@@ -331,6 +331,9 @@ export function StepPreviewTable({
             <OutputSchemaDisclosure fields={chipFields} />
           ))}
       </header>
+      {billed !== undefined && step.enabled && (
+        <JoinedSampleLines pipelineId={pipelineId} sourceIds={billed.reads.joinedSourceIds} />
+      )}
       <div className="step-preview__body">{body}</div>
     </section>
   );

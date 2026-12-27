@@ -3,7 +3,9 @@
 // as before) and "Remove from pipeline". Removing removes the ROOT from this pipeline, not the data
 // source, so it is not the Delete the owner ruling reserves for the overview rows (design.md D3).
 
-import { memo } from "react";
+import { memo, useCallback, useMemo, useRef } from "react";
+
+import { SampleReadButton, VIEWER_SAMPLE_TEXT } from "../../../sources/ui/SampleReadButton";
 
 import { ActionsMenu, type ActionsMenuItem } from "../../../../shared/chrome/ActionsMenu";
 import { labelForKind } from "../../../sources/utils/labelForKind";
@@ -48,6 +50,12 @@ export const SpineSourceCard = memo(function SpineSourceCard({
   // only when the rendered label text starts with the kind (loading / unavailable / truncated keep it).
   const sampleLabel = useSourceSampleLabel(root.dataSourceId, pipelineId);
   const sampleText = sampleLabel.text;
+  // The name takes the focus when the offer to load goes away: a button on the phone, a span otherwise.
+  const nameRef = useRef<HTMLElement | null>(null);
+  const setName = useCallback((element: HTMLElement | null) => {
+    nameRef.current = element;
+  }, []);
+  const sourceIds = useMemo(() => [root.dataSourceId], [root.dataSourceId]);
   const kind = source ? labelForKind(source.type) : null;
   const labelNamesKind = kind !== null && sampleText !== null && sampleText.startsWith(kind);
   const nameContent = (
@@ -82,6 +90,7 @@ export const SpineSourceCard = memo(function SpineSourceCard({
         {variant === "phone" && source && !readOnly ? (
           // The button itself must not clip (overflow would cut off its hit expander); the name inside ellipsizes.
           <button
+            ref={setName}
             type="button"
             className="spine-card__name-btn"
             aria-label={`Edit source ${root.dataSourceName}`}
@@ -90,7 +99,9 @@ export const SpineSourceCard = memo(function SpineSourceCard({
             <span className="spine-card__name">{nameContent}</span>
           </button>
         ) : (
-          <span className="spine-card__name">{nameContent}</span>
+          <span ref={setName} className="spine-card__name" tabIndex={-1}>
+            {nameContent}
+          </span>
         )}
         {kind !== null && !labelNamesKind && <span className="spine-card__meta">{kind}</span>}
         {isDraftClientId(root.id) && <span className="spine-card__meta">New · not saved</span>}
@@ -100,6 +111,12 @@ export const SpineSourceCard = memo(function SpineSourceCard({
           sourceName={root.dataSourceName}
           pipelineId={pipelineId}
         />
+        {sampleLabel.notLoaded &&
+          (sampleLabel.canLoad ? (
+            <SampleReadButton pipelineId={pipelineId} sourceIds={sourceIds} focusRef={nameRef} />
+          ) : (
+            <span className="spine-card__meta">{VIEWER_SAMPLE_TEXT}</span>
+          ))}
       </div>
       {!readOnly && (
         <div className="spine-card__menu">

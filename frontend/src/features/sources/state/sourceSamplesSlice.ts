@@ -8,6 +8,7 @@ import { decodeRow } from "../../pipelines/evaluator/wire";
 import type { PipelineRoot } from "../../pipelines/types/pipelineStep";
 import { fetchSourceSample as fetchSourceSampleRequest } from "../services/dataSourceService";
 import type { SourceSample } from "../types/dataSource";
+import { isSourceReadBilled } from "../services/sourceReadBilled";
 
 // HEL-1628 (owner ruling C, `client-memory`): the in-memory sample store behind the pipeline editor's draft
 // preview. Nothing here is persisted -- no localStorage, no sessionStorage, no redux-persist -- so a page reload
@@ -15,7 +16,8 @@ import type { SourceSample } from "../types/dataSource";
 // refresh (`force`) re-fetches it. Never fetched per edit.
 
 export interface SourceSampleEntry {
-  status: "loading" | "ready" | "error";
+  /** `waiting` (HEL-2288): an automatic read was refused because the source bills for every read. */
+  status: "loading" | "ready" | "error" | "waiting";
   /** The last good sample: kept while a refresh is loading, and after a failed refresh. */
   sample?: SourceSample;
   error?: string;
@@ -28,6 +30,8 @@ export interface SourceSamplesState {
   /** Bumped on sign-out. A request sent in an earlier epoch is dropped when it settles, so a response that lands
    *  after sign-out can never repopulate the store with the previous user's rows. */
   epoch: number;
+  /** HEL-2288: sources the server refused to read unasked. */
+  billed?: Record<string, true>;
 }
 
 const initialState: SourceSamplesState = { entries: {}, epoch: 0 };
@@ -43,6 +47,10 @@ export interface FetchSourceSampleArg {
   /** HEL-1648: the pipeline page the request is made from, so a source the caller does not own can be sampled
    *  through a pipeline that uses it. Never remembered per entry: each request names the CURRENT page's pipeline. */
   pipelineId?: string;
+  /** HEL-2288: the user asked for this read; needed for a source that bills for every read. */
+  load?: boolean;
+  /** HEL-2288: read again when the held entry was requested before this time (once per page visit). */
+  staleBefore?: number;
 }
 
 interface FetchFulfilled {
@@ -54,6 +62,8 @@ interface FetchFulfilled {
 interface FetchRejected {
   sourceId: string;
   message: string;
+  /** HEL-2288: refused as a billed read nobody asked for: not a failure. */
+  refused: boolean;
   epoch: number;
 }
 
@@ -63,14 +73,18 @@ export const fetchSourceSample = createAsyncThunk<
   { state: SamplesRootState; rejectValue: FetchRejected }
 >(
   "sourceSamples/fetch",
-  async ({ sourceId, pipelineId }, { getState, rejectWithValue }) => {
+  async ({ sourceId, pipelineId, load }, { getState, rejectWithValue }) => {
     const epoch = getState().sourceSamples.epoch;
     try {
-      return { sourceId, sample: await fetchSourceSampleRequest(sourceId, pipelineId), epoch };
+      const sample = load
+        ? await fetchSourceSampleRequest(sourceId, pipelineId, true)
+        : await fetchSourceSampleRequest(sourceId, pipelineId);
+      return { sourceId, sample, epoch };
     } catch (err) {
       return rejectWithValue({
         sourceId,
         message: extractErrorMessage(err, "Sample unavailable."),
+        refused: !load && isSourceReadBilled(err),
         epoch,
       });
     }
@@ -79,10 +93,15 @@ export const fetchSourceSample = createAsyncThunk<
     // One request at a time per source, and capture-once: an existing entry (ready OR failed) is not
     // re-fetched unless the refresh control forced it. A failed first capture is not retried automatically,
     // so a source that always fails cannot burn the 30/min source-fetch budget.
-    condition: ({ sourceId, force }, { getState }) => {
-      const entry = getState().sourceSamples.entries[sourceId];
+    // HEL-2288: a source known to bill per read is never read without `load`; `staleBefore` re-reads an entry from an
+    // earlier page visit, once.
+    condition: ({ sourceId, force, load, staleBefore }, { getState }) => {
+      const { entries, billed } = getState().sourceSamples;
+      const entry = entries[sourceId];
       if (entry?.status === "loading") return false;
-      return force === true || entry === undefined;
+      if (!load && billed?.[sourceId]) return false;
+      if (force === true || entry === undefined) return true;
+      return staleBefore !== undefined && entry.requestedAt < staleBefore;
     },
   },
 );
@@ -112,12 +131,13 @@ const sourceSamplesSlice = createSlice({
       })
       .addCase(fetchSourceSample.rejected, (state, action) => {
         if (action.meta.condition || action.payload === undefined) return;
-        const { sourceId, message, epoch } = action.payload;
+        const { sourceId, message, refused, epoch } = action.payload;
         if (epoch !== state.epoch) return;
+        if (refused) state.billed = { ...state.billed, [sourceId]: true };
         state.entries[sourceId] = {
-          status: "error",
+          status: refused ? "waiting" : "error",
           sample: state.entries[sourceId]?.sample,
-          error: message,
+          error: refused ? undefined : message,
           requestedAt: state.entries[sourceId]?.requestedAt ?? Date.now(),
         };
       })
