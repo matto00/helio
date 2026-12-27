@@ -39,7 +39,8 @@ class BigQueryFlagRoutesSpec extends AnyWordSpec with Matchers with GoogleSheets
   private def reads(id: String): Seq[(String, () => HttpRequest)] = Seq(
     "preview" -> (() => Get(s"/api/sources/$id/preview")),
     "refresh" -> (() => Post(s"/api/sources/$id/refresh")),
-    "sample"  -> (() => Get(s"/api/data-sources/$id/sample"))
+    // HEL-2288: a billed source's sample is read only on request.
+    "sample"  -> (() => Get(s"/api/data-sources/$id/sample?load=true"))
   )
 
   private def answerOf(req: HttpRequest, routes: Route): (Int, String) =

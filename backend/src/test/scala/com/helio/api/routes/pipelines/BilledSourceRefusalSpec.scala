@@ -213,9 +213,10 @@ class BilledSourceRefusalSpec extends AnyWordSpec with Matchers with BilledReads
       val onBq = limitStep(p, "rootId" -> str(p.rootIds(0)))
       val free = limitStep(p, "rootId" -> str(p.rootIds(1)))
       sendOk(POST, s"/api/pipelines/${p.id}/run")
+      // Counted from before the creates: a create that read would also fill the node, and hide every later way in.
+      resetReads()
       val onBqOut = output(p, "nodeStepId" -> str(onBq))
       val rootOut = output(p, "rootId" -> str(p.rootIds(0)))
-      resetReads()
       sendOk(PATCH, s"/api/outputs/$onBqOut", Some(obj("name" -> str("edited"))))
       sendOk(PATCH, s"/api/outputs/$rootOut", Some(obj("name" -> str("edited"))))
       awaitBackfill(onBqOut)
