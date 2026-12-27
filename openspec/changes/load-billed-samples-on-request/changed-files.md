@@ -1,4 +1,28 @@
-Groups 1, 2 and 4 (red runs, backend, MCP and docs). No frontend source changed; group 3 is not started.
+Groups 1 to 5 are done. Groups 6 and 7 (merge main, `twitch`, Snowflake) are not started.
+
+## Frontend (group 3), under `frontend/src/features/`
+
+- `pipelines/state/{billedNodes,billedSources,nodeSample}.ts` — node rule, billed ids, per-node sample state (D2, D5)
+- `pipelines/hooks/{useBilledNodeSamples,useBilledTransportDefs,usePipelineSampleCapture}.ts` — that state on the page, which steps `/draft-preview` gets, what is captured by itself (D5, D6)
+- `pipelines/hooks/{usePipelineDraftFrames,usePipelineDraftPresentation,useDraftPreviewTransport,useLiveSampleState,usePipelineDetailAnalyze,usePipelineStepStructure}.ts` — evaluate billed nodes without a draft, wording without a draft
+- `pipelines/state/{billedPreviewGate,refreshBilledSources,outputsSlice,pipelinesSlice,pipelinesState}.ts`, `types/pipelineStepWire.ts` — thunk gate, one re-read after a 409
+- `pipelines/state/{draftStepView,draftViewText}.ts`, `state/liveOutput/liveOutputSource.ts` — `waiting`, the reason of `notPreviewed`
+- `pipelines/ui/spine/{StepPreviewTable,JoinedSampleLines,SpineSourceCard,SpineStepRow}.tsx`, `useRowFlash.ts` (split out of the table), `StepPreviewTable.css`
+- `pipelines/ui/liveOutput/{LiveOutputColumn,LiveOutputSampleOffer}.tsx`, `LiveOutputColumn.css`
+- `pipelines/ui/outputEditor/{OutputEditorSheet,OutputSheetPreviewCard,BilledPreviewNotice}.tsx`, `useOutputSheetNode.ts`, `outputSheetDraft.ts`, `ui/PipelineDetailDialogs.tsx` — frames separate from the draft, the Output's own root
+- `sources/state/sourceSamplesSlice.ts`, `hooks/{useSourceSamples,useSourceSampleLabel,useSampleOffer}.ts`, `services/{dataSourceService,sourceReadBilled}.ts`, `types/dataSource.ts` — `load=true`, 409 to `waiting`, re-capture
+- `sources/ui/{SampleNotLoaded,SampleReadButton,SourceSampleLabel}.tsx`, `SampleNotLoaded.css` — the offer (D7)
+- `shared/ui/tableScrollerInventory.ts` (under `frontend/src/`) — the two new scrollers
+- Tests: `pipelines/ui/PipelineDetailPage.billed{Source,Join}.test.tsx`, `test/billedPipelineFakeApi.ts`, `state/{billedNodes,billedPreviewGate,draftStepView.billed}.test.ts`, `billedKindGuard.test.ts`; two sheet tests lose the removed `draft.frames` field
+- `e2e/hel2288-billed-samples-on-request.spec.ts` — reuse walk, themes and widths
+
+Frontend mutations are `red-run/mutation-f-*` (gate, refused, stale, once, enabled, evaluate, load, livesample, toolarge,
+rootid, viewer, focus, transport, ownsources, image, tracker, waiting, kindlist, wrap); each turns a test red.
+Frontend guards (no mutation): "is busy while reading, and a second press sends nothing" (the thunk condition and the button
+both stop a second request), "still writes at once on Save without a draft" (a mutation of the sheet's `draft` input stayed
+green: the page's routing decides the write), "survive a saved definition replacing the roots".
+
+## Groups 1, 2 and 4
 
 - `backend/src/test/scala/com/helio/api/routes/sources/BigQueryFlagRoutesSpec.scala`, `services/sources/BigQuerySourceServiceSpec.scala` — sample with `load=true`
 - `openspec/changes/load-billed-samples-on-request/red-run/` — red runs on unchanged code (`backend.txt`, `e2e.txt`) and mutations (C2)

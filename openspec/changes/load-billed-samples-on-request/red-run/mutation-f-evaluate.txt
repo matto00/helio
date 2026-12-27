@@ -1,0 +1,805 @@
+FAIL src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx (15.422 s)
+  ● a pipeline over a billed source › reads nothing on open and on step selection, and offers the read in each place
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "GET /api/pipelines/pipe-1/steps/s1/preview",
+    +   "GET /api/pipelines/pipe-1/steps/s2/preview",
+    + ]
+
+      66 |
+      67 |     expect(api.sampleRequests()).toEqual([]);
+    > 68 |     expect(api.unaskedReads()).toEqual([]);
+         |                                ^
+      69 |     expect(within(card()).getByText("Sample not loaded")).toBeInTheDocument();
+      70 |     expect(within(card()).getByRole("button", { name: READ })).toBeInTheDocument();
+      71 |     expect(within(rows()).getByRole("button", { name: READ })).toBeInTheDocument();
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:68:32)
+
+  ● a pipeline over a billed source › sends one request for one press and shows the sample everywhere, under StrictMode
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Read a sample of events"
+
+    Here are the accessible roles:
+
+      banner:
+
+      Name "":
+      [36m<header[39m
+        [33mclass[39m=[32m"step-preview__header"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Rows after step 1":
+      [36m<h2[39m
+        [33mclass[39m=[32m"step-preview__title"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m/>[39m
+
+      --------------------------------------------------alert:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"step-preview__error"[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<section[39m
+      [33maria-label[39m=[32m"Rows after step 1"[39m
+      [33mclass[39m=[32m"step-preview"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"step-preview__header"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"step-preview__title"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0mRows after step [0m
+          [0m1[0m
+        [36m</h2>[39m
+        [36m<span[39m
+          [33maria-label[39m=[32m"Output schema"[39m
+          [33mclass[39m=[32m"step-preview__schema"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mdate[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mstatus[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mduration_s[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"step-preview__body"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"step-preview__error"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0mPreview failed — try again.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+
+      52 | const press = async (region: HTMLElement, name = READ) => {
+      53 |   await act(async () => {
+    > 54 |     fireEvent.click(within(region).getByRole("button", { name }));
+         |                                    ^
+      55 |   });
+      56 |   await quiet();
+      57 | };
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:54:36
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at press (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:53:12)
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:81:11)
+
+  ● a pipeline over a billed source › moves the focus to the region's heading when the pressed button goes away
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Read a sample of events"
+
+    Here are the accessible roles:
+
+      banner:
+
+      Name "":
+      [36m<header[39m
+        [33mclass[39m=[32m"step-preview__header"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Rows after step 1":
+      [36m<h2[39m
+        [33mclass[39m=[32m"step-preview__title"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m/>[39m
+
+      --------------------------------------------------alert:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"step-preview__error"[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<section[39m
+      [33maria-label[39m=[32m"Rows after step 1"[39m
+      [33mclass[39m=[32m"step-preview"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"step-preview__header"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"step-preview__title"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0mRows after step [0m
+          [0m1[0m
+        [36m</h2>[39m
+        [36m<span[39m
+          [33maria-label[39m=[32m"Output schema"[39m
+          [33mclass[39m=[32m"step-preview__schema"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mdate[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mstatus[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mduration_s[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"step-preview__body"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"step-preview__error"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0mPreview failed — try again.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+
+      102 |   it("moves the focus to the region's heading when the pressed button goes away", async () => {
+      103 |     await open(oneBilled);
+    > 104 |     within(rows()).getByRole("button", { name: READ }).focus();
+          |                    ^
+      105 |     await press(rows());
+      106 |     expect(screen.getByRole("heading", { name: "Rows after step 1" })).toHaveFocus();
+      107 |   });
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:104:20)
+
+  ● a pipeline over a billed source › is busy while reading, and a second press sends nothing
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Read a sample of events"
+
+    Here are the accessible roles:
+
+      banner:
+
+      Name "":
+      [36m<header[39m
+        [33mclass[39m=[32m"step-preview__header"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Rows after step 1":
+      [36m<h2[39m
+        [33mclass[39m=[32m"step-preview__title"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m/>[39m
+
+      --------------------------------------------------alert:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"step-preview__error"[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<section[39m
+      [33maria-label[39m=[32m"Rows after step 1"[39m
+      [33mclass[39m=[32m"step-preview"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"step-preview__header"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"step-preview__title"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0mRows after step [0m
+          [0m1[0m
+        [36m</h2>[39m
+        [36m<span[39m
+          [33maria-label[39m=[32m"Output schema"[39m
+          [33mclass[39m=[32m"step-preview__schema"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mdate[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mstatus[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mduration_s[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"step-preview__body"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"step-preview__error"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0mPreview failed — try again.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+
+      52 | const press = async (region: HTMLElement, name = READ) => {
+      53 |   await act(async () => {
+    > 54 |     fireEvent.click(within(region).getByRole("button", { name }));
+         |                                    ^
+      55 |   });
+      56 |   await quiet();
+      57 | };
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:54:36
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at press (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:53:12)
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:113:11)
+
+  ● a pipeline over a billed source › shows the server's message after a failure and reads again only on a press
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Read a sample of events"
+
+    Here are the accessible roles:
+
+      banner:
+
+      Name "":
+      [36m<header[39m
+        [33mclass[39m=[32m"step-preview__header"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Rows after step 1":
+      [36m<h2[39m
+        [33mclass[39m=[32m"step-preview__title"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m/>[39m
+
+      --------------------------------------------------alert:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"step-preview__error"[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<section[39m
+      [33maria-label[39m=[32m"Rows after step 1"[39m
+      [33mclass[39m=[32m"step-preview"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"step-preview__header"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"step-preview__title"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0mRows after step [0m
+          [0m1[0m
+        [36m</h2>[39m
+        [36m<span[39m
+          [33maria-label[39m=[32m"Output schema"[39m
+          [33mclass[39m=[32m"step-preview__schema"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mdate[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mstatus[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mduration_s[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"step-preview__body"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"step-preview__error"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0mPreview failed — try again.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+
+      52 | const press = async (region: HTMLElement, name = READ) => {
+      53 |   await act(async () => {
+    > 54 |     fireEvent.click(within(region).getByRole("button", { name }));
+         |                                    ^
+      55 |   });
+      56 |   await quiet();
+      57 | };
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:54:36
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at press (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:53:12)
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:124:11)
+
+  ● a pipeline over a billed source › keeps the rows while a refresh runs and after it fails
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Read a sample of events"
+
+    Here are the accessible roles:
+
+      banner:
+
+      Name "":
+      [36m<header[39m
+        [33mclass[39m=[32m"step-preview__header"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Rows after step 1":
+      [36m<h2[39m
+        [33mclass[39m=[32m"step-preview__title"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m/>[39m
+
+      --------------------------------------------------alert:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"step-preview__error"[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<section[39m
+      [33maria-label[39m=[32m"Rows after step 1"[39m
+      [33mclass[39m=[32m"step-preview"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"step-preview__header"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"step-preview__title"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0mRows after step [0m
+          [0m1[0m
+        [36m</h2>[39m
+        [36m<span[39m
+          [33maria-label[39m=[32m"Output schema"[39m
+          [33mclass[39m=[32m"step-preview__schema"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mdate[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mstatus[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mduration_s[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"step-preview__body"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"step-preview__error"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0mPreview failed — try again.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+
+      52 | const press = async (region: HTMLElement, name = READ) => {
+      53 |   await act(async () => {
+    > 54 |     fireEvent.click(within(region).getByRole("button", { name }));
+         |                                    ^
+      55 |   });
+      56 |   await quiet();
+      57 | };
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:54:36
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at press (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:53:12)
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:139:11)
+
+  ● a pipeline over a billed source › keeps the billed ids and the sample through a rename
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Read a sample of events"
+
+    Here are the accessible roles:
+
+      banner:
+
+      Name "":
+      [36m<header[39m
+        [33mclass[39m=[32m"step-preview__header"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Rows after step 1":
+      [36m<h2[39m
+        [33mclass[39m=[32m"step-preview__title"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m/>[39m
+
+      --------------------------------------------------alert:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"step-preview__error"[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<section[39m
+      [33maria-label[39m=[32m"Rows after step 1"[39m
+      [33mclass[39m=[32m"step-preview"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"step-preview__header"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"step-preview__title"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0mRows after step [0m
+          [0m1[0m
+        [36m</h2>[39m
+        [36m<span[39m
+          [33maria-label[39m=[32m"Output schema"[39m
+          [33mclass[39m=[32m"step-preview__schema"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mdate[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mstatus[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mduration_s[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"step-preview__body"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"step-preview__error"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0mPreview failed — try again.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+
+      52 | const press = async (region: HTMLElement, name = READ) => {
+      53 |   await act(async () => {
+    > 54 |     fireEvent.click(within(region).getByRole("button", { name }));
+         |                                    ^
+      55 |   });
+      56 |   await quiet();
+      57 | };
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:54:36
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at press (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:53:12)
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:159:11)
+
+  ● a pipeline over a billed source › drops the draft's rows on Discard
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Read a sample of events"
+
+    Here are the accessible roles:
+
+      banner:
+
+      Name "":
+      [36m<header[39m
+        [33mclass[39m=[32m"step-preview__header"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Rows after step 1":
+      [36m<h2[39m
+        [33mclass[39m=[32m"step-preview__title"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m/>[39m
+
+      --------------------------------------------------alert:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"step-preview__error"[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<section[39m
+      [33maria-label[39m=[32m"Rows after step 1"[39m
+      [33mclass[39m=[32m"step-preview"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"step-preview__header"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"step-preview__title"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0mRows after step [0m
+          [0m1[0m
+        [36m</h2>[39m
+        [36m<span[39m
+          [33maria-label[39m=[32m"Output schema"[39m
+          [33mclass[39m=[32m"step-preview__schema"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mdate[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mstatus[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mduration_s[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"step-preview__body"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"step-preview__error"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0mPreview failed — try again.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+
+      52 | const press = async (region: HTMLElement, name = READ) => {
+      53 |   await act(async () => {
+    > 54 |     fireEvent.click(within(region).getByRole("button", { name }));
+         |                                    ^
+      55 |   });
+      56 |   await quiet();
+      57 | };
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:54:36
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at press (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:53:12)
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:172:11)
+
+  ● a pipeline over a billed source › tells a viewer who can load it, with no button and no request
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "GET /api/pipelines/pipe-1/steps/s1/preview",
+    + ]
+
+      197 |
+      198 |     expect(api.sampleRequests()).toEqual([]);
+    > 199 |     expect(api.unaskedReads()).toEqual([]);
+          |                                ^
+      200 |     expect(screen.queryByRole("button", { name: /^Read/ })).toBeNull();
+      201 |     expect(
+      202 |       within(rows()).getByText(/People who can edit this pipeline can load one\./),
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:199:32)
+
+  ● a pipeline over a billed source › offers nothing where a root that is never sampled sits beside the billed one
+
+    TestingLibraryElementError: Unable to find an element with the text: Rows of this step are shown only after a run.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<section[39m
+      [33maria-label[39m=[32m"Rows after step 2"[39m
+      [33mclass[39m=[32m"step-preview"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"step-preview__header"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"step-preview__title"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0mRows after step [0m
+          [0m2[0m
+        [36m</h2>[39m
+        [36m<span[39m
+          [33maria-label[39m=[32m"Output schema"[39m
+          [33mclass[39m=[32m"step-preview__schema"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mdate[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mstatus[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mduration_s[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"step-preview__body"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"step-preview__error"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0mPreview failed — try again.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+
+      224 |     await quiet();
+      225 |
+    > 226 |     expect(within(rows()).getByText("Rows of this step are shown only after a run.")).toBeVisible();
+          |                           ^
+      227 |     expect(within(rows()).queryByRole("button", { name: /^Read/ })).toBeNull();
+      228 |     expect(within(rows()).queryByRole("alert")).toBeNull();
+      229 |     expect(api.unaskedReads()).toEqual([]);
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:226:27)
+
+Test Suites: 1 failed, 1 total
+Tests:       10 failed, 1 passed, 11 total
+Snapshots:   0 total
+Time:        16.066 s
+Ran all test suites matching billedSource.

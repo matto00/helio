@@ -1,0 +1,5 @@
+--- a/frontend/src/features/pipelines/state/billedPreviewGate.ts
++++ b/frontend/src/features/pipelines/state/billedPreviewGate.ts
+@@ -21 +21 @@
+-  if (billed.size === 0) return false;
++  if (billed.size >= 0) return false;

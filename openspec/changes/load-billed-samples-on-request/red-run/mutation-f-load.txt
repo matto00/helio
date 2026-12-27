@@ -1,0 +1,139 @@
+FAIL src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx (24.904 s)
+  ● a pipeline over a billed source › sends one request for one press and shows the sample everywhere, under StrictMode
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "GET /api/data-sources/bq/sample?pipelineId=pipe-1&load=true",
+    +   "GET /api/data-sources/bq/sample?pipelineId=pipe-1",
+      ]
+
+      81 |     await press(rows());
+      82 |
+    > 83 |     expect(api.sampleRequests()).toEqual([LOADED]);
+         |                                  ^
+      84 |     expect(within(rows()).getByRole("cell", { name: "south" })).toBeInTheDocument();
+      85 |     expect(within(rows()).getByRole("status", { name: "Preview is sample" })).toBeInTheDocument();
+      86 |     expect(within(rows()).queryByText("live")).toBeNull();
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:83:34)
+
+  ● a pipeline over a billed source › is busy while reading, and a second press sends nothing
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "GET /api/data-sources/bq/sample?pipelineId=pipe-1&load=true",
+    +   "GET /api/data-sources/bq/sample?pipelineId=pipe-1",
+      ]
+
+      115 |     expect(busy).toHaveAttribute("aria-disabled", "true");
+      116 |     fireEvent.click(busy);
+    > 117 |     expect(api.sampleRequests()).toEqual([LOADED]);
+          |                                  ^
+      118 |     await act(async () => answer(sampleOf(["north"])));
+      119 |   });
+      120 |
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:117:34)
+
+  ● a pipeline over a billed source › shows the server's message after a failure and reads again only on a press
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "GET /api/data-sources/bq/sample?pipelineId=pipe-1&load=true",
+    +   "GET /api/data-sources/bq/sample?pipelineId=pipe-1",
+      ]
+
+      127 |
+      128 |     expect(within(rows()).getByRole("alert")).toHaveTextContent("BigQuery refused the query.");
+    > 129 |     expect(api.sampleRequests()).toEqual([LOADED]);
+          |                                  ^
+      130 |
+      131 |     api.samples.bq = sampleOf(["west"]);
+      132 |     await press(rows());
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:129:34)
+
+  ● a pipeline over a billed source › keeps the rows while a refresh runs and after it fails
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "GET /api/data-sources/bq/sample?pipelineId=pipe-1&load=true",
+    +   "GET /api/data-sources/bq/sample?pipelineId=pipe-1",
+        "GET /api/data-sources/bq/sample?pipelineId=pipe-1&load=true",
+      ]
+
+      142 |     await press(card(), "Refresh sample of events");
+      143 |
+    > 144 |     expect(api.sampleRequests()).toEqual([LOADED, LOADED]);
+          |                                  ^
+      145 |     expect(within(rows()).getByRole("cell", { name: "south" })).toBeInTheDocument();
+      146 |     await act(async () => answer(sampleOf(["west"])));
+      147 |     await quiet();
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:144:34)
+
+  ● a pipeline over a billed source › keeps the billed ids and the sample through a rename
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "GET /api/data-sources/bq/sample?pipelineId=pipe-1&load=true",
+    +   "GET /api/data-sources/bq/sample?pipelineId=pipe-1",
+      ]
+
+      163 |     await quiet();
+      164 |
+    > 165 |     expect(api.sampleRequests()).toEqual([LOADED]);
+          |                                  ^
+      166 |     expect(api.unaskedReads()).toEqual([]);
+      167 |     expect(within(rows()).getByRole("cell", { name: "south" })).toBeInTheDocument();
+      168 |   });
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:165:34)
+
+  ● a pipeline over a billed source › drops the draft's rows on Discard
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "GET /api/data-sources/bq/sample?pipelineId=pipe-1",
+    + ]
+
+      181 |     expect(within(rows()).getByRole("cell", { name: "south" })).toBeInTheDocument();
+      182 |     expect(within(rows()).getByRole("status", { name: "Preview is sample" })).toBeInTheDocument();
+    > 183 |     expect(api.unaskedReads()).toEqual([]);
+          |                                ^
+      184 |     expect(api.sampleRequests()).toEqual([LOADED]);
+      185 |   });
+      186 |
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:183:32)
+
+Test Suites: 1 failed, 1 total
+Tests:       6 failed, 5 passed, 11 total
+Snapshots:   0 total
+Time:        25.518 s
+Ran all test suites matching billedSource.

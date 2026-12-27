@@ -1,0 +1,40 @@
+FAIL src/features/pipelines/state/draftStepView.billed.test.ts
+  ● a billed node that is waiting is shown as waiting, never as an error
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "waiting"
+    Received: "error"
+
+      57 | ] as const)("a billed node that is %s is shown as %s, never as an error", (state, status, reason) => {
+      58 |   const view = viewOf(state);
+    > 59 |   expect(view.status).toBe(status);
+         |                       ^
+      60 |   expect(view.reason).toBe(reason);
+      61 |   expect(view.message ?? "").not.toMatch(/AI step|Save & run|draft/);
+      62 | });
+
+      at src/features/pipelines/state/draftStepView.billed.test.ts:59:23
+
+  ● a billed node that is failed is shown as waiting, never as an error
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "waiting"
+    Received: "error"
+
+      57 | ] as const)("a billed node that is %s is shown as %s, never as an error", (state, status, reason) => {
+      58 |   const view = viewOf(state);
+    > 59 |   expect(view.status).toBe(status);
+         |                       ^
+      60 |   expect(view.reason).toBe(reason);
+      61 |   expect(view.message ?? "").not.toMatch(/AI step|Save & run|draft/);
+      62 | });
+
+      at src/features/pipelines/state/draftStepView.billed.test.ts:59:23
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 5 passed, 7 total
+Snapshots:   0 total
+Time:        4.222 s
+Ran all test suites matching draftStepView.billed.

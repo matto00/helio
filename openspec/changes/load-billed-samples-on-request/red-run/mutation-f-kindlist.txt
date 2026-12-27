@@ -1,0 +1,28 @@
+FAIL src/features/pipelines/billedKindGuard.test.ts
+  ● billed kinds › are not named by any comparison that could decide a read
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "sources/hooks/useSourceSamples.ts",
+    + ]
+
+      38 |       .map((f) => path.relative(FEATURES, f))
+      39 |       .filter((f) => !NOT_A_READ.has(f));
+    > 40 |     expect(offenders).toEqual([]);
+         |                       ^
+      41 |   });
+      42 | });
+      43 |
+
+      at Object.<anonymous> (src/features/pipelines/billedKindGuard.test.ts:40:23)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 passed, 2 total
+Snapshots:   0 total
+Time:        2.882 s
+Ran all test suites matching billedKindGuard.

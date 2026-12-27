@@ -1,0 +1,5 @@
+--- a/frontend/src/features/sources/ui/SampleNotLoaded.css
++++ b/frontend/src/features/sources/ui/SampleNotLoaded.css
+@@ -19 +19 @@
+-  overflow-wrap: anywhere;
++  overflow-wrap: normal;

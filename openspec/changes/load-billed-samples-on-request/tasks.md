@@ -26,14 +26,14 @@
 
 ## 3. Frontend
 
-- [ ] 3.1 Types, the billed ids and the node rule against `nodes.json` (D2), in one hook.
-- [ ] 3.2 Sample store: billed sources wait for a request, `load=true`, a 409 to an automatic request becomes `waiting`, secondaries of billed nodes, re-capture of the other samples on page open (D5, D6).
-- [ ] 3.3 Per-node sample state used by `usePipelineDraftFrames` and `useLiveSampleState`; `tooLargeJoin`, `waiting` view status, reasons on `notPreviewed`, tracker reset at the end of a draft, `previewErrorFor`, `SpineStepRow`; `evaluate`; transport conditions (D5). Split a file before it passes 400 lines (`StepPreviewTable.tsx` has 337, `usePipelineDraftFrames.ts` 279).
-- [ ] 3.4 Step table, `liveOutputSource`, Output editor with frames separate from the draft and by the Output's own root (D5).
-- [ ] 3.5 Thunk conditions for the previews and the one re-read of the pipeline on `SOURCE_READ_BILLED` (D5).
-- [ ] 3.6 `SampleNotLoaded` and its places, the joined-source sample line, texts without draft wording, focus, viewer text (D7). Checked against the running app in both themes at 1280 and 390 px, by keyboard and accessible name.
-- [ ] 3.7 Guard test: no source-kind comparison decides a read (D1).
-- [ ] 3.8 Jest, one test per point of D5 plus: one press sends one request per source under StrictMode; draft that adds a billed root or join; failure and retry; rename keeps the billed ids and the sample; joined dataset is re-captured on page open; an Output fed by a CSV is not held up by a waiting BigQuery root; editor Save without a draft still writes at once; a root-bound Output of the second root in the editor; join with a truncated source in both directions, with no button when a free source blocks; joined-source label: age, refresh, failed capture; Discard drops the draft's last good rows; a running or failed refresh keeps the rows already held; an image source beside a billed one (`noSample`, no button); no editor error and no red spine row while a sample is not loaded; viewer.
+- [x] 3.1 Types, the billed ids and the node rule against `nodes.json` (D2), in one hook.
+- [x] 3.2 Sample store: billed sources wait for a request, `load=true`, a 409 to an automatic request becomes `waiting`, secondaries of billed nodes, re-capture of the other samples on page open (D5, D6).
+- [x] 3.3 Per-node sample state used by `usePipelineDraftFrames` and `useLiveSampleState`; `tooLargeJoin`, `waiting` view status, reasons on `notPreviewed`, tracker reset at the end of a draft, `previewErrorFor`, `SpineStepRow`; `evaluate`; transport conditions (D5). Split a file before it passes 400 lines (`StepPreviewTable.tsx` has 337, `usePipelineDraftFrames.ts` 279).
+- [x] 3.4 Step table, `liveOutputSource`, Output editor with frames separate from the draft and by the Output's own root (D5).
+- [x] 3.5 Thunk conditions for the previews and the one re-read of the pipeline on `SOURCE_READ_BILLED` (D5).
+- [x] 3.6 `SampleNotLoaded` and its places, the joined-source sample line, texts without draft wording, focus, viewer text (D7). Checked against the running app in both themes at 1280 and 390 px, by keyboard and accessible name.
+- [x] 3.7 Guard test: no source-kind comparison decides a read (D1).
+- [x] 3.8 Jest, one test per point of D5 plus: one press sends one request per source under StrictMode; draft that adds a billed root or join; failure and retry; rename keeps the billed ids and the sample; joined dataset is re-captured on page open; an Output fed by a CSV is not held up by a waiting BigQuery root; editor Save without a draft still writes at once; a root-bound Output of the second root in the editor; join with a truncated source in both directions, with no button when a free source blocks; joined-source label: age, refresh, failed capture; Discard drops the draft's last good rows; a running or failed refresh keeps the rows already held; an image source beside a billed one (`noSample`, no button); no editor error and no red spine row while a sample is not loaded; viewer.
 
 ## 4. MCP and docs
 
@@ -42,7 +42,7 @@
 
 ## 5. End to end
 
-- [ ] 5.1 The e2e of 1.2 green, with the loaded-sample reuse walk, both themes and both widths, and the CSV control.
+- [x] 5.1 The e2e of 1.2 green, with the loaded-sample reuse walk, both themes and both widths, and the CSV control.
 
 ## 6. First merge from main
 

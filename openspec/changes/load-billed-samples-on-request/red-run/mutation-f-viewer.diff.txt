@@ -1,0 +1,5 @@
+--- a/frontend/src/features/pipelines/state/nodeSample.ts
++++ b/frontend/src/features/pipelines/state/nodeSample.ts
+@@ -68 +68 @@
+-  if (!billedDenied && missing.some(blocked)) return { ...base, state: "noSample" };
++  if (billedDenied || missing.some(blocked)) return { ...base, state: "noSample" };

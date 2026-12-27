@@ -1,0 +1,48 @@
+FAIL src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx (26.894 s)
+  ● a pipeline over a billed source › does not hold up an Output fed only by a CSV for a billed root nobody has asked for
+
+    Unable to find role="cell" and name "east"
+
+    Ignored nodes: comments, script, style
+    [36m<section[39m
+      [33maria-label[39m=[32m"Live Output"[39m
+      [33mclass[39m=[32m"live-output live-output--column"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"live-output__header"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"live-output__eyebrow eyebrow"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0mOutput[0m
+        [36m</span>[39m
+      [36m</header>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"live-output__name"[39m
+      [36m>[39m
+        [0mfree[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"live-output__hint"[39m
+      [36m>[39m
+        [0mLoading the Output…[0m
+      [36m</p>[39m
+    [36m</section>[39m
+
+      237 |     });
+      238 |
+    > 239 |     await waitFor(() =>
+          |                  ^
+      240 |       expect(within(output()).getByRole("cell", { name: "east" })).toBeInTheDocument(),
+      241 |     );
+      242 |     expect(within(output()).queryByRole("button", { name: /^Read/ })).toBeNull();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:239:18)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 10 passed, 11 total
+Snapshots:   0 total
+Time:        27.472 s
+Ran all test suites matching billedSource.
