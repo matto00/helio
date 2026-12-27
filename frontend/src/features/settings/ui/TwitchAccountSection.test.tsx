@@ -89,7 +89,7 @@ describe("TwitchAccountSection", () => {
       await screen.findByText("Access for streamer_one was revoked or expired."),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("You can reconnect on the page of a Twitch source."),
+      screen.getByText("You can reconnect on the page of a Twitch source, or in Add source."),
     ).toBeInTheDocument();
     expect(disconnectButton()).toBeInTheDocument();
   });

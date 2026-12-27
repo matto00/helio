@@ -114,7 +114,7 @@ export function TwitchAccountSection({ settledFlags }: TwitchAccountSectionProps
               )}
               {twitchOn && details?.reconnectNeeded && (
                 <p className="connected-account__note">
-                  You can reconnect on the page of a Twitch source.
+                  You can reconnect on the page of a Twitch source, or in Add source.
                 </p>
               )}
               {confirming ? (

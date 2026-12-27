@@ -87,7 +87,7 @@ A new `SettingsSection` (`id="connected-accounts"`, "Connected accounts", placed
   Cancel, and after success to the row's "Twitch is disconnected.", which follows the DELETE's own success (a failed status read after it does not hide it) and
   stays until the page is left. A failure shows the existing
   "Could not disconnect Twitch. Try again." and keeps the button.
-- No Connect or Reconnect here. With the flag on, a grant that needs a reconnect adds "You can reconnect on the page of a Twitch source."
+- No Connect or Reconnect here. With the flag on, a grant that needs a reconnect adds "You can reconnect on the page of a Twitch source, or in Add source." (the user may have no Twitch source left).
 - The hash link scrolls to the section once it exists (`useScrollToHashSection`, which gains no new behaviour, only a second use).
 
 The Add source form shows the first two sentences of the same effect text while a grant is connected, because its Disconnect sits there too.

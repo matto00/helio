@@ -8,5 +8,4 @@ registerModalScrollSuite("shell", [
   "command-palette",
   "quick-launcher",
   "create-connector",
-  "mfa-enroll",
 ]);

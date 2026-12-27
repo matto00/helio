@@ -290,7 +290,7 @@ test.describe("HEL-2283 Twitch reconnect and disconnect", () => {
           section.getByText("Access for streamer_one was revoked or expired."),
         ).toBeVisible();
         await expect(
-          section.getByText("You can reconnect on the page of a Twitch source."),
+          section.getByText("You can reconnect on the page of a Twitch source, or in Add source."),
         ).toBeVisible();
         await expect(section).toBeInViewport();
         await shot(page, `settings-revoked-${theme}-${viewport.width}`);

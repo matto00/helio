@@ -6,6 +6,7 @@ Backend
 - `backend/src/main/scala/com/helio/services/sources/SourceTwitchOps.scala` - create's `400`s use the create texts.
 - `backend/src/main/scala/com/helio/api/routes/twitch/TwitchOAuthRoutes.scala` - status answers while the flag is off and carries `broadcasterId`.
 - `backend/src/main/scala/com/helio/api/protocols/auth/AuthProtocol.scala` - `broadcasterId` on `TwitchGrantStatusResponse`.
+- `backend/src/main/scala/com/helio/services/auth/AuthRefusal.scala` - comment only: the status is no longer among the refused actions.
 - `schemas/auth/twitch-grant-status-response.schema.json`, `shared-test-fixtures/twitch/wire.json` - the new field.
 - `backend/src/test/scala/com/helio/{api/routes/twitch/TwitchConnectSpec,api/routes/twitch/TwitchMessageSurfaceSpec,api/protocols/sources/TwitchWireSeamSpec,domain/connectors/TwitchMessagesSpec}.scala` - texts, shared-pipeline editor, create refusals, status while off, revoke and credential removal while off.
 
@@ -29,6 +30,7 @@ Browser specs and docs
 
 - `e2e/hel2283-twitch-reconnect-disconnect.spec.ts` - new.
 - `e2e/hel2257-twitch-source.spec.ts` - status with the flag off is `200` with nothing connected; start is `403`.
+- `e2e/hel1774-modal-scroll-settings.spec.ts` (new), `e2e/hel1774-modal-scroll-shell.spec.ts` - `mfa-enroll` is its own group with its own user: Settings now asks the Twitch grant status (twice under StrictMode), which took "shell" from 90 to 92 requests against a budget of 90.
 - `.claude/skills/helio-api-contract/SKILL.md`, `docs/feature-flags.md`, `frontend/src/features/settings/README.md` - contract and where to act.
 
 ## Mutation checks
@@ -55,12 +57,15 @@ component test files and mutations 2 to 5 were run again.
 - `backend/src/main/scala/com/helio/api/protocols/auth/AuthProtocol.scala`
 - `backend/src/main/scala/com/helio/api/routes/twitch/TwitchOAuthRoutes.scala`
 - `backend/src/main/scala/com/helio/domain/connectors/TwitchMessages.scala`
+- `backend/src/main/scala/com/helio/services/auth/AuthRefusal.scala`
 - `backend/src/main/scala/com/helio/services/sources/SourceTwitchOps.scala`
 - `backend/src/test/scala/com/helio/api/protocols/sources/TwitchWireSeamSpec.scala`
 - `backend/src/test/scala/com/helio/api/routes/twitch/TwitchConnectSpec.scala`
 - `backend/src/test/scala/com/helio/api/routes/twitch/TwitchMessageSurfaceSpec.scala`
 - `backend/src/test/scala/com/helio/domain/connectors/TwitchMessagesSpec.scala`
 - `docs/feature-flags.md`
+- `e2e/hel1774-modal-scroll-settings.spec.ts`
+- `e2e/hel1774-modal-scroll-shell.spec.ts`
 - `e2e/hel2257-twitch-source.spec.ts`
 - `e2e/hel2283-twitch-reconnect-disconnect.spec.ts`
 - `frontend/src/features/settings/README.md`
