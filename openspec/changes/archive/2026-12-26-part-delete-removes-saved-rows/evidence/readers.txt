@@ -1,0 +1,73 @@
+Task 3.2: the two tables of design.md, confirmed against the code at this branch. Raw greps follow the findings.
+
+Readers of node_snapshots (all confirmed: each starts from an Output's node, so a node with no Output is unreadable)
+- OutputRowReads (rows, distinct values), OutputFilteredMetric, OutputFilterCapability, OutputControlsValidator,
+  PanelCapabilityService: output.node / a cardinality key built from an Output.
+- PublicPanelRowsResolver, PublicPanelListResolver (cardinalityCounts over an Output's controls): the panel's Output.
+- WorkspaceContextEntryOps: output.node. ProvenanceService: output.node. InsightInputsBuilder: insight.node (an insight
+  row cascades with its Output).
+- NodeSnapshotCardinalityOps: reads the (pipeline, step, root) keys it is handed, all from Outputs (above).
+- PipelineRunBackfill:78 existence probe: runs for an Output just created or edited.
+- StoredObjectDeletionRepository.derivedAction: scans node_snapshots, node_payload_history, alert_events and dataset_rows
+  for quoted storage keys (table-wide, not by node); fewer rows only release a file sooner.
+- AskReads, PublicDashboardRoutes, PanelService and the wiring files hold the repository type or read through the
+  services above; they issue no node_snapshots read of their own.
+
+Writers and deleters: replaceForOutputs/overwriteRows (the two production writers use replaceForOutputs only), PipelineDeletion,
+PipelineDraftWrites.deleteRoots, PipelineStepTopologyOps.removeRootCascadeAction, and the V174 trigger.
+
+Neighbouring tables (from the foreign keys below): output_snapshot_history (V115), output_insights (V145), alert_rules and
+alert_events (V94) cascade with the Output; binary_refs cascades with its step or root (V94, V98); node_payload_history is
+linked from output_snapshot_history and left to the retention pass; dataset_rows belongs to the dataset.
+
+# calls of the node_snapshots read methods outside the repository
+$ git grep -nE "(listRows|listRowsPaged|listFieldCells|hasAnyRow|countRows|distinctValueCountCapped|topDistinctValues)\(" -- scala
+scala/com/helio/api/routes/dashboards/PublicPanelRowsResolver.scala:84:                                .listRowsPaged(
+scala/com/helio/api/routes/dashboards/PublicPanelRowsResolver.scala:149:                    .topDistinctValues(
+scala/com/helio/services/panels/OutputControlsValidator.scala:96:    nodeSnapshotRepo.distinctValueCountCapped(
+scala/com/helio/services/panels/PanelCapabilityService.scala:50:    else nodeSnapshotRepo.listRows(output.node.pipelineId.value, output.node.stepId.map(_.value), explicitRootId = output.node.rootId.map(_.value)).map(_.size)
+scala/com/helio/services/pipelines/OutputFilterCapability.scala:115:            .distinctValueCountCapped(
+scala/com/helio/services/pipelines/OutputFilterCapability.scala:150:          .distinctValueCountCapped(key.pipelineId, key.nodeStepId, key.explicitRootId, key.column, CardinalityCapPlusOne)
+scala/com/helio/services/pipelines/OutputFilteredMetric.scala:36:              .listFieldCells(output.node.pipelineId.value, output.node.stepId.map(_.value), output.node.rootId.map(_.value), field, resolvedFilter)
+scala/com/helio/services/pipelines/OutputRowReads.scala:55:                  .listRowsPaged(
+scala/com/helio/services/pipelines/OutputRowReads.scala:103:              .topDistinctValues(
+scala/com/helio/services/pipelines/OutputRowReads.scala:125:      else nodeSnapshotRepo.hasAnyRow(output.node.pipelineId.value, output.node.stepId.map(_.value), output.node.rootId.map(_.value))
+scala/com/helio/services/pipelines/PipelineRunBackfill.scala:78:      nodeSnapshotRepo.listRows(pipelineId.value, nodeStepId.map(_.value), limit = Some(1), explicitRootId = explicitRootId.map(_.value)).flatMap { existing =>
+scala/com/helio/services/pipelines/ProvenanceService.scala:71:      count            <- nodeSnapshotRepo.countRows(pipelineId.value, output.node.stepId.map(_.value), output.node.rootId.map(_.value))
+
+$ git grep -nE "(FROM|JOIN|INTO) node_snapshots" -- scala resources (statements)
+resources/db/migration/V174__delete_unread_node_snapshots.sql:43:    DELETE FROM node_snapshots s
+resources/db/migration/V174__delete_unread_node_snapshots.sql:47:    DELETE FROM node_snapshots s
+scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotCardinalityOps.scala:44:                    SELECT s.data FROM node_snapshots s
+scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotCardinalityOps.scala:47:                    SELECT s.data FROM node_snapshots s
+scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotCardinalityOps.scala:51:                    SELECT s.data FROM node_snapshots s
+scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotRepository.scala:113:        sqlu"DELETE FROM node_snapshots WHERE pipeline_id = $pipelineId AND node_step_id = $stepId"
+scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotRepository.scala:115:        sqlu"DELETE FROM node_snapshots WHERE pipeline_id = $pipelineId AND node_step_id IS NULL AND root_id = $rid"
+scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotRepository.scala:117:        sqlu"DELETE FROM node_snapshots WHERE pipeline_id = $pipelineId AND node_step_id IS NULL"
+scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotRepository.scala:134:        sqlu"""INSERT INTO node_snapshots (pipeline_id, node_step_id, root_id, row_index, data)
+scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotRepository.scala:171:      sql"SELECT (".concat(dataExpr).concat(sql")::text FROM node_snapshots WHERE pipeline_id = $pipelineId")
+scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotRepository.scala:223:      sql"SELECT count(*) FROM node_snapshots ".concat(baseWhere)
+scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotRepository.scala:229:      sql"SELECT (".concat(dataExpr).concat(sql")::text FROM node_snapshots ")
+scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotRepository.scala:260:      sql"SELECT (data -> $field)::text FROM node_snapshots ".concat(where).concat(sql" ORDER BY row_index ASC")
+scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotRepository.scala:274:      sql"SELECT EXISTS(SELECT 1 FROM node_snapshots WHERE pipeline_id = $pipelineId"
+scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotRepository.scala:297:      sql"SELECT count(*) FROM (SELECT 1 FROM node_snapshots WHERE pipeline_id = $pipelineId"
+scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotRepository.scala:323:      sql"SELECT (data ->> $column) AS value, count(*) AS freq FROM node_snapshots WHERE pipeline_id = $pipelineId"
+scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotRepository.scala:335:      sql"SELECT count(*) FROM node_snapshots WHERE pipeline_id = $pipelineId"
+scala/com/helio/infrastructure/persistence/pipelines/PipelineDeletion.scala:31:        sqlu"DELETE FROM node_snapshots WHERE pipeline_id = ANY($locked)" andThen
+scala/com/helio/infrastructure/persistence/pipelines/PipelineDraftWrites.scala:267:          sqlu"DELETE FROM node_snapshots WHERE pipeline_id = $pipelineId AND node_step_id = $sid"))
+scala/com/helio/infrastructure/persistence/pipelines/PipelineDraftWrites.scala:269:          sqlu"DELETE FROM node_snapshots WHERE pipeline_id = $pipelineId AND root_id = $rid AND node_step_id IS NULL"))
+scala/com/helio/infrastructure/persistence/pipelines/PipelineStepTopologyOps.scala:177:        sqlu"DELETE FROM node_snapshots WHERE pipeline_id = ${pipelineId.value} AND node_step_id = $sid"
+scala/com/helio/infrastructure/persistence/pipelines/PipelineStepTopologyOps.scala:179:      _ <- sqlu"DELETE FROM node_snapshots WHERE pipeline_id = ${pipelineId.value} AND root_id = ${rootId.value} AND node_step_id IS NULL"
+
+$ git grep -nE "REFERENCES outputs|REFERENCES pipeline_steps|REFERENCES pipeline_roots" -- resources/db/migration
+resources/db/migration/V115__output_snapshot_history.sql:24:  output_id      TEXT NOT NULL REFERENCES outputs(id) ON DELETE CASCADE,
+resources/db/migration/V145__output_insights.sql:28:  output_id             TEXT NOT NULL REFERENCES outputs(id) ON DELETE CASCADE,
+resources/db/migration/V94__outputs_model.sql:172:ALTER TABLE pipeline_steps ADD COLUMN parent_step_id TEXT NULL REFERENCES pipeline_steps(id);
+resources/db/migration/V94__outputs_model.sql:209:    node_step_id  TEXT NULL REFERENCES pipeline_steps(id) ON DELETE CASCADE,
+resources/db/migration/V94__outputs_model.sql:344:ALTER TABLE panels ADD COLUMN output_id TEXT NULL REFERENCES outputs(id) ON DELETE CASCADE;
+resources/db/migration/V94__outputs_model.sql:391:ALTER TABLE alert_rules ADD COLUMN target_output_id TEXT NULL REFERENCES outputs(id) ON DELETE CASCADE;
+resources/db/migration/V94__outputs_model.sql:394:ALTER TABLE alert_events ADD COLUMN target_output_id TEXT NULL REFERENCES outputs(id) ON DELETE CASCADE;
+resources/db/migration/V94__outputs_model.sql:426:ALTER TABLE binary_refs ADD COLUMN node_step_id TEXT NULL REFERENCES pipeline_steps(id) ON DELETE CASCADE;
+resources/db/migration/V98__pipeline_roots.sql:119:ALTER TABLE pipeline_steps ADD COLUMN root_id TEXT REFERENCES pipeline_roots(id) ON DELETE CASCADE;
+resources/db/migration/V98__pipeline_roots.sql:145:ALTER TABLE outputs        ADD COLUMN root_id TEXT REFERENCES pipeline_roots(id) ON DELETE CASCADE;
+resources/db/migration/V98__pipeline_roots.sql:147:ALTER TABLE binary_refs    ADD COLUMN root_id TEXT REFERENCES pipeline_roots(id) ON DELETE CASCADE;

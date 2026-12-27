@@ -95,8 +95,8 @@ private[pipelines] trait OutputWriteOps { self: OutputRepository =>
       _          <- PanelRowLocks.lockForDeletion(outputs = Seq(id.value))
       // HEL-1629 (evidence probe 1.5): lock (3) after (1). A draft save locks an Output's alert rules before the Output
       // itself, and this delete holds the Output first and then cascades into its rules; only taking the pipeline row
-      // first, as the save does, serializes the two.
-      _          <- locks.lockPipelines(LockSite.OutputDelete, pipelineId.toSeq)
+      // first, as the save does, serializes the two. HEL-2272: `FOR UPDATE`, so a run's write is not in flight.
+      _          <- locks.lockPipelinesForDelete(LockSite.OutputDelete, pipelineId.toSeq)
       // HEL-1707 D5 (R2): still pipeline owner or editor, right after lock (3). An Output already gone has no pipeline to check.
       _          <- pipelineId.fold[DBIO[Unit]](DBIO.successful(()))(pid => PipelineWriteAccess.requireAction(pid, actor))
       removed    <- deleteOutputsCoreAction(Seq(id.value))
@@ -114,7 +114,7 @@ private[pipelines] trait OutputWriteOps { self: OutputRepository =>
     val action = for {
       pipelineId <- table.filter(_.id === id.value).map(_.pipelineId).result.headOption
       _          <- PanelRowLocks.lockForDeletion(outputs = Seq(id.value))
-      _          <- locks.lockPipelines(LockSite.OutputDelete, pipelineId.toSeq)
+      _          <- locks.lockPipelinesForDelete(LockSite.OutputDelete, pipelineId.toSeq)
       // HEL-1707 D5 (R2): still pipeline owner or editor, right after lock (3). An Output already gone has no pipeline to check.
       _          <- pipelineId.fold[DBIO[Unit]](DBIO.successful(()))(pid => PipelineWriteAccess.requireAction(pid, actor))
       _          <- sql"SELECT 1 FROM outputs WHERE id = ${id.value} FOR UPDATE".as[Int]

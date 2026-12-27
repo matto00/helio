@@ -23,8 +23,8 @@ class LateFinisherSeamIsolationSpec extends LateFinisherSpecBase {
 
   private val rows = Seq(JsObject("label" -> JsString("a")))
 
-  private def heldWrite(repo: HookSnapshotRepo, fx: Fx, release: Promise[Unit]): Future[Unit] =
-    repo.overwriteRowsWith(fx.pid.value, Some(fx.p.stepId.value), rows, None, DBIO.from(release.future))
+  private def heldWrite(repo: HookSnapshotRepo, fx: Fx, release: Promise[Unit]): Future[Set[String]] =
+    repo.replaceForOutputs(fx.pid.value, Some(fx.p.stepId.value), rows, None, None, _ => DBIO.from(release.future))
 
   "a seam call that outlives its test" should {
 
@@ -110,9 +110,9 @@ class LateFinisherSeamIsolationSpec extends LateFinisherSpecBase {
       val fx        = seed()
       val oldFailed = nodeWriteFailed
       val release   = Promise[Unit]()
-      val call      = new HookSnapshotRepo(ctx).overwriteRowsWith(
-        fx.pid.value, Some(fx.p.stepId.value), rows, None, DBIO.successful(()),
-        Some(DBIO.from(release.future).flatMap(_ => DBIO.failed(new IllegalStateException("guard")))))
+      val call      = new HookSnapshotRepo(ctx).replaceForOutputs(
+        fx.pid.value, Some(fx.p.stepId.value), rows, None,
+        Some(DBIO.from(release.future).flatMap(_ => DBIO.failed(new IllegalStateException("guard")))), _ => DBIO.successful(()))
       resetSeams()
       release.success(())
       Await.ready(call, 20.seconds)

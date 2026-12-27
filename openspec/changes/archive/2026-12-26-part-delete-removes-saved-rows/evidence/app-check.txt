@@ -1,0 +1,24 @@
+Task 4.2: remove a step with an Output (no panel), Save & run, Undo, in the running app (dev port 7704, backend 10611, lane
+database, headless Chromium at 1440x900). Raw script output: app-check-output.txt. Ids created: helio_hel2272/2e11ad9f-be57-4a23-be4d-801a8783d415
+(user; the lane database is dropped at Delivery).
+
+What the app said
+- Before: the Output's rows endpoint answered 4 items, materialized=true.
+- Save & run: the existing confirmation listed "Step: Limit rows, Output: Limited rows"; after "Remove and save" (the first
+  request is the 422 that asks for it) the toast read "Saved." with Undo. Neither message mentions saved rows.
+- Undo: "Undone.". The Output is back under its id; its rows endpoint answers 0 items, materialized=false.
+- The Output editor's Preview card: "This output hasn't been included in a saved run yet, so any dashboard panel bound to it
+  currently shows "No data available." Run the pipeline to populate it." with a Run pipeline button, above the live preview.
+- The live column: it drew the restored Output from the saved pipeline over the cached source sample ("Rendered from the saved
+  pipeline over the cached sample.", 4 rows). That is computed in the browser, not read from saved rows, so it is not the old
+  rows. The "No saved data yet" text (design D5) shows only when the column has to fall back on saved rows; that path is covered
+  by the jest specs, not by this run.
+- The "same as last run" note under Rows out came from the history the page had cached before the save. The server had
+  deleted those points. Fixed after review (change request 1), see below.
+
+After the review fixes (same steps, same ports and database). Raw output: app-check-review-output.txt. User ids created by the
+review-fix runs: helio_hel2272/4d608b03-157c-4877-bd8a-a42d0f7fa1fd, one from a second run that printed it only in a log since
+overwritten, and helio_hel2272/106469fa-21f1-41c9-970b-f1a0f2026e8e (the lane database is dropped at Delivery).
+- After Undo, live column: the table computed over the sample, "Rows out 4", with no "same as last run".
+- After Undo, with the source sample request refused (HTTP 500, set by the check) and the page reloaded: the column reads
+  "OUTPUT Limited rows No saved data yet. Save & run to populate it." and nothing else: no "Showing the last run.", no marker.

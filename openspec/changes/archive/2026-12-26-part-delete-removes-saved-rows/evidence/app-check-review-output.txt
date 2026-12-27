@@ -1,0 +1,14 @@
+created user "106469fa-21f1-41c9-970b-f1a0f2026e8e"
+created source 4fff7620-171c-4ab9-9bf7-44e1148120e6 pipeline 977d84b9-420f-4386-a89c-766c3b4e13bb
+steps 976abcbe-1d35-4cc6-b7c7-2d45211e0d32 b2ed5491-45a3-4305-b6b6-c48bbb60d27d output 0a0ccc64-6dfd-41e9-b17e-8c5e1b461ae9
+[before] rows endpoint: items=4 total=4 materialized=true
+[save] dialog: This save removes other things Confirm to save the draft and remove everything listed here. Step: Limit rows Output: Limited rows Keep editing Remove and save
+[save] status 422
+[after Save & run] toasts: ["Search currently covers dashboards, sources, pipelines. Still loading: outputs.","Saved. Undo","Saved.","Saved."]
+[after Save & run] live column: OUTPUT No Output yet. Add one from the spine.
+[undo] status 200
+[after Undo] toasts: ["Search currently covers dashboards, sources, pipelines. Still loading: outputs.","Undone.","Undone.","Undone."]
+[after Undo] rows endpoint: items=0 total=0 materialized=false
+[after Undo] live column: OUTPUT Limited rows amount name 100 row 0 101 row 1 102 row 2 103 row 3 ROWS OUT 4 Rendered from the saved pipeline over the cached sample.
+[after Undo, no sample] live column: OUTPUT Limited rows No saved data yet. Save & run to populate it.
+[after Undo] Output editor: Edit Limited rows Name Kind Table An Output's kind can't be changed after it's created. Create a new Output for a different kind. CONFIGURATION Cell density Normal Columns name None ↑ ↓ amount None ↑ ↓ Reset column widths Conditional formatting Colour values by threshold. Rules compare the raw value (before number formatting) and the first matching rule wins. Each coloured value also shows a symbol, so colour is never the only signal. Add rule HISTORY Keep each run's rows Stores the full rows of every run from the next run on, so History can show what changed. A run over 1,000 rows or 1 MiB keeps only its summary. Beta keeps the last 10 runs for 7 days; Owner keeps 30 runs for 30 days. Turning this off stops storing rows; rows already kept expire on the normal schedule. Free stores run summaries only Request Beta access (opens in a new tab) PREVIEW This output hasn’t been included in a saved run yet, so any dashboard panel bound to it currently shows “No data available.” Run the pipeline to populate it. Run pipeline name amount row 0 100 row 1 101 row 2 102 row 3 103 Ask about this Output Placements (0) Not placed on any dashboard yet. Delete Cancel Save

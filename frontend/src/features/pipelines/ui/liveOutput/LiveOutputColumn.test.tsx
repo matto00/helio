@@ -220,6 +220,47 @@ describe("LiveOutputColumn", () => {
     ).toBeInTheDocument();
   });
 
+  // HEL-2272: an Output restored by an Undo has no saved rows until the next run; an empty result would read as "the run
+  // returned none".
+  it("says there is no saved data when the server answers materialized: false, never an empty result", async () => {
+    getOutputRows.mockResolvedValue({
+      items: [],
+      total: 0,
+      offset: 0,
+      limit: 500,
+      materialized: false,
+    });
+    sampleState = "unusable";
+    renderWithStore(column());
+    expect(
+      await screen.findByText("No saved data yet. Save & run to populate it."),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Rows out")).not.toBeInTheDocument();
+    expect(screen.queryByText("Showing the last run.")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/^Output is /)).not.toBeInTheDocument();
+  });
+
+  it("does not claim the last run's data for a not-previewed node with no saved data", async () => {
+    getOutputRows.mockResolvedValue({
+      items: [],
+      total: 0,
+      offset: 0,
+      limit: 500,
+      materialized: false,
+    });
+    renderWithStore(
+      column({
+        hasDraft: true,
+        views: new Map([["s1", view({ status: "notPreviewed", rows: null })]]),
+      }),
+    );
+    expect(
+      await screen.findByText("No saved data yet. Save & run to populate it."),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/showing the last run/)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/^Output is /)).not.toBeInTheDocument();
+  });
+
   it("shows the sample marker and no difference when the sample is truncated", async () => {
     renderWithStore(column({ truncated: true }));
     expect(await screen.findByText("sample")).toBeInTheDocument();

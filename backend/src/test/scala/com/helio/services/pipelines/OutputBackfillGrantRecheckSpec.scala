@@ -19,9 +19,9 @@ import scala.concurrent.Future
  *  before it evaluates and inside the snapshot write's transaction.
  *
  *  Deterministic, no sleeps: the racer commits (on a SEPARATE superuser connection) at a named point of the backfill.
- *  (a) fires AFTER `findByIdShared` returned and BEFORE the start check; (b) fires inside `overwriteRows`, as the write begins
+ *  (a) fires AFTER `findByIdShared` returned and BEFORE the start check; (b) fires inside `replaceForOutputs`, as the write begins
  *  (the guard, when passed, runs as the transaction's first action, after the racer's commit). A backfill that was refused
- *  writes no `node_snapshots` row and leaves the Output's schema empty; variant (a) also records ZERO `overwriteRows` calls,
+ *  writes no `node_snapshots` row and leaves the Output's schema empty; variant (a) also records ZERO write calls,
  *  which only the start check can produce. A revoke BEFORE `findByIdShared` is a GUARD (the read already refuses it). */
 class OutputBackfillGrantRecheckSpec extends DraftSaveApiFixture {
 
@@ -52,15 +52,16 @@ class OutputBackfillGrantRecheckSpec extends DraftSaveApiFixture {
       }
   }
 
-  /** Counts `overwriteRows` calls; races the write itself when armed (the racer commits before the delegate's transaction). */
+  /** Counts the backfill's write calls (`replaceForOutputs`); races the write itself when armed (the racer commits before the delegate's transaction). */
   private final class SpySnapshotRepo(c: DbContext) extends NodeSnapshotRepository(c) {
     val calls = new AtomicInteger(0)
     @volatile var racer: Option[() => Future[Any]] = None
-    override def overwriteRows(pipelineId: String, nodeStepId: Option[String], rows: Seq[JsObject], explicitRootId: Option[String], guard: Option[DBIO[Unit]]): Future[Unit] = {
+    override def replaceForOutputs(pipelineId: String, nodeStepId: Option[String], rows: Seq[JsObject], explicitRootId: Option[String], guard: Option[DBIO[Unit]], andThen: Set[String] => DBIO[Unit]): Future[Set[String]] = {
       calls.incrementAndGet()
+      def write() = super.replaceForOutputs(pipelineId, nodeStepId, rows, explicitRootId, guard, andThen)
       racer match {
-        case Some(r) => racer = None; r().flatMap(_ => super.overwriteRows(pipelineId, nodeStepId, rows, explicitRootId, guard))
-        case None    => super.overwriteRows(pipelineId, nodeStepId, rows, explicitRootId, guard)
+        case Some(r) => racer = None; r().flatMap(_ => write())
+        case None    => write()
       }
     }
   }
@@ -104,7 +105,7 @@ class OutputBackfillGrantRecheckSpec extends DraftSaveApiFixture {
       r.pipelineRacer = () => racer(r.seed); r.pipelineArmed = true
       await(r.backfill(afterRead = true, editorB))
       withClue(s"snapshot rows written: ${snapshotRows(r.seed)}")(snapshotRows(r.seed) shouldBe Vector.empty)
-      withClue(s"overwriteRows calls")(r.snapshots.calls.get shouldBe 0)
+      withClue(s"write calls")(r.snapshots.calls.get shouldBe 0)
       schemaOf(r.seed) shouldBe "[]"
     }
     raceCases("(b) writes nothing when the grant changes while the snapshot write begins") { (r, racer) =>
