@@ -22,7 +22,7 @@ Artifacts are in `$N/art/<run>/` (`$N` is `.concertino/scratch/HEL-2263/new` in 
 ```bash
 runs="$(git show <base>:e2e/shard-weights.tsv | sed -n 's/^# Runs: //p') 51721806017 51729167983 51739010059 51750891981 51866728757 51872088642 51899300766 52009742991 52016547302 52023564505"
 dirs=""; for r in $runs; do dirs="$dirs $N/art/$r"; done
-node scripts/e2e-shard.mjs weights --list $N/list.json $dirs > e2e/shard-weights.tsv
+node scripts/e2e-shard.mjs weights --legs 14 --list $N/list.json $dirs > e2e/shard-weights.tsv
 ```
 
 Run twice into two files: byte-identical (`cmp` exit 0). Generator stderr was empty both times (no result re-attributed
