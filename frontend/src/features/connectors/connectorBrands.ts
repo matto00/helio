@@ -36,7 +36,13 @@ function generic(
 }
 
 export const FALLBACK_CONNECTOR_BRANDS: readonly ConnectorBrand[] = [
-  generic("rest_api", "REST API", "http", ["none", "bearer", "api_key"], "globe"),
+  generic(
+    "rest_api",
+    "REST API",
+    "http",
+    ["none", "bearer", "api_key", "oauth2_client_credentials"],
+    "globe",
+  ),
   generic("csv", "CSV File", "file", ["none"], "file-spreadsheet"),
   generic("dataset", "Manual", "manual", ["none"], "table"),
   generic("sql", "SQL Database", "sql", ["basic"], "database"),

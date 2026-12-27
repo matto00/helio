@@ -184,3 +184,35 @@ describe("augmentFetchErrorWithConnectorsHint (HEL-886 design.md Decision 4b(ii)
     expect(result).toContain("/connectors");
   });
 });
+
+describe("createConnectorHandler with clientCredentials (HEL-595)", () => {
+  const clientCredentials = { tokenUrl: "https://auth.example.test/token", clientId: "id" };
+  const input = { name: "Billing", baseUrl: "https://api.example.test", clientCredentials };
+
+  it("prepares a pending Connector with the block and answers with the completion URL", async () => {
+    const { api, calls, pendingCalls } = makeFakeApi();
+
+    const result = await createConnectorHandler(api, {
+      ...input,
+      authType: "oauth2_client_credentials",
+    });
+
+    expect(calls).toHaveLength(0);
+    expect(pendingCalls[0]).toMatchObject({
+      authType: "oauth2_client_credentials",
+      clientCredentials,
+    });
+    expect(textOf(result)).toContain("/connectors/complete");
+  });
+
+  it("refuses the block under any other authType, before any call", async () => {
+    const { api, calls, pendingCalls } = makeFakeApi();
+
+    for (const authType of [undefined, "none", "bearer"]) {
+      const result = await createConnectorHandler(api, { ...input, authType });
+      expect(result.isError).toBe(true);
+    }
+    expect(calls).toHaveLength(0);
+    expect(pendingCalls).toHaveLength(0);
+  });
+});

@@ -22,7 +22,7 @@ object ConnectorBrandRegistry {
     ConnectorBrand(kind, displayName, kind, transport, authTypes, BrandIcon.Generic(iconKey), None, LogoUsage.NoThirdPartyMark)
 
   val all: Vector[ConnectorBrand] = Vector(
-    generic("rest_api", "REST API", ConnectorTransport.Http, Vector(Auth.NoAuth, Auth.Bearer, Auth.ApiKey), "globe"),
+    generic("rest_api", "REST API", ConnectorTransport.Http, Vector(Auth.NoAuth, Auth.Bearer, Auth.ApiKey, Auth.OAuth2ClientCredentials), "globe"),
     generic("csv", "CSV File", ConnectorTransport.File, Vector(Auth.NoAuth), "file-spreadsheet"),
     generic("dataset", "Manual", ConnectorTransport.Manual, Vector(Auth.NoAuth), "table"),
     generic("sql", "SQL Database", ConnectorTransport.Sql, Vector(Auth.Basic), "database"),

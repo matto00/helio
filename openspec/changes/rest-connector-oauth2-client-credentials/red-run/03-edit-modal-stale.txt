@@ -1,0 +1,29 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=ClientCredentialsConnector
+
+FAIL src/features/connectors/ui/ClientCredentialsConnector.test.tsx
+  ● the edit form after its sign-in settings were saved › shows the saved settings and base URL, not the ones it was opened with
+
+    expect(element).toHaveValue(https://auth2.example.test/token)
+
+    Expected the element to have value:
+      https://auth2.example.test/token
+    Received:
+      https://auth.example.test/oauth/token
+
+      206 |
+      207 |     expect(await screen.findByRole("button", { name: "Save changes" })).toBeVisible();
+    > 208 |     expect(screen.getByLabelText("Token URL")).toHaveValue(tokenUrl);
+          |                                                ^
+      209 |     expect(screen.getByLabelText("Base URL")).toHaveValue(baseUrl);
+      210 |     expect(screen.queryByText(/Another host needs the client secret/)).toBeNull();
+      211 |   });
+
+      at Object.<anonymous> (src/features/connectors/ui/ClientCredentialsConnector.test.tsx:208:48)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 8 passed, 9 total
+Snapshots:   0 total
+Time:        4.075 s
+Ran all test suites matching ClientCredentialsConnector.

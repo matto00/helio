@@ -69,6 +69,18 @@ private[connectors] final class RestRequestIssuer(
 
   private def refusal(message: String): PageOutcome = PageOutcome.Completed(Left(message))
 
+  /** HEL-595: the repeat of a single (unpaged) request, in the time `left` of its limit; out of time it says so, not the paging text. */
+  private[connectors] def issueRepeat(
+      request: HttpRequest,
+      left: () => Option[FiniteDuration],
+      limit: Long,
+      reads: ReadReservations
+  ): Future[Either[String, PageResponse]] =
+    issueOutcome(limit, reads, budgetPassed = "Read time limit exceeded")(request, _ => Right(()), left, _ => false).map {
+      case PageOutcome.Completed(result)  => result
+      case PageOutcome.Retryable(code, _) => Left(s"HTTP $code")
+    }
+
   /** [[issuePage]] with HEL-597's seam: a status `retryable` accepts is returned as a [[PageOutcome.Retryable]] with its
    *  body discarded unread, so no body can reach a message; everything else is exactly [[issuePage]].
    *
@@ -93,7 +105,7 @@ private[connectors] final class RestRequestIssuer(
         val started = System.nanoTime()
         // Only the lookup's failure is mapped here: `send` maps its own, and a failed reservation propagates as it always has.
         guard(request, within.min(requestTimeout)).transformWith {
-          case Failure(e) => Future.successful(failed(e, limit))
+          case Failure(e) => Future.successful(failed(request, e, limit))
           case Success(guarded) =>
             val lookup = (System.nanoTime() - started).nanos
             guarded.flatMap(address => afterGuard(request).map(_ => address)) match {
@@ -129,15 +141,26 @@ private[connectors] final class RestRequestIssuer(
           }
       }
 
-  private def failed(e: Throwable, limit: Long): PageOutcome =
+  /** HEL-595: outbound replies are never quoted in the log. What a failure line says of an exception is its class and those of its causes (at
+   *  most [[MaxCauses]] classes in all): no message and no throwable. */
+  private def failureLine(what: String, request: HttpRequest, connectorId: Option[String], e: Throwable): String = {
+    val classes = Iterator.iterate(e)(_.getCause).takeWhile(_ != null).take(MaxCauses).map(_.getClass.getName).toList
+    val causes  = if (classes.sizeIs > 1) classes.tail.mkString(" causedBy=", ",", "") else ""
+    val id      = connectorId.fold("")(c => s" connector=$c")
+    s"$what failed: host=${request.uri.authority.host.address}$id exception=${classes.head}$causes"
+  }
+
+  private val MaxCauses = 5
+
+  private def failed(request: HttpRequest, e: Throwable, limit: Long): PageOutcome =
     // HEL-1964: a body over its size limit is the caller's configuration (maxResponseBytes), so it names the limit and how to raise it.
     if (RestResponseReads.isBodyTooLarge(e)) {
       log.warn(s"REST source body over its $limit-byte limit")
       PageOutcome.Completed(Left(SourceReadLimits.bodyTooLargeMessage(limit)))
     } else {
       // HEL-311: keep the "Request failed" category prefix, drop the raw
-      // exception tail; log the cause.
-      log.error("REST source request failed", e)
+      // exception tail; log the cause's class.
+      log.error(failureLine("REST source request", request, None, e))
       PageOutcome.Completed(Left("Request failed"))
     }
 
@@ -165,7 +188,7 @@ private[connectors] final class RestRequestIssuer(
             case Left(finished)            => Future.successful(finished)
             case Right((entity, response)) => decode(entity, response, limit, hold, bodyTimeout, budgetPassed)
           }
-          .recover { case e => failed(e, limit) }
+          .recover { case e => failed(request, e, limit) }
         PinnedExchange.Running(outcome, exchange.ended)
     }
 
@@ -190,6 +213,7 @@ private[connectors] final class RestRequestIssuer(
     // `HttpSuccess` marker as `Success`), which would otherwise parse
     // a redirect stub's body as though it were the real response.
     val code = response.status.intValue()
+    RestSignIn.mark(request, code)
     if (code >= 200 && code < 300) {
       hold.foreach(_.shrinkBody(response.entity.contentLengthOption))
       bodyTimeout() match {
@@ -280,13 +304,14 @@ private[connectors] final class RestRequestIssuer(
   private def runTest(request: HttpRequest, address: InetAddress, timeout: FiniteDuration, limit: Long, connectorId: Option[String]): Future[Either[String, Unit]] =
     PinnedExchange[Either[String, Unit]](request, address, timeout) { response =>
       val code = response.status.intValue()
+      RestSignIn.mark(request, code)
       if (code >= 200 && code < 300) RestResponseReads.countWithinLimit(response.entity, limit).map(_ => Right(()))
       else
         RemoteErrorText.readBodyPrefix(response.entity.dataBytes, RemoteErrorText.MaxBodyBytes, 30.seconds).map { prefix =>
           val body        = prefix.utf8String
           val contentType = response.entity.contentType.mediaType.toString
           val location    = response.headers.find(_.lowercaseName == "location").map(_.value)
-          logFailure(request, connectorId, code.toString, contentType, ConnectionTestFailure.excerpt(body, prefix.length >= RemoteErrorText.MaxBodyBytes, request))
+          logFailure(request, connectorId, code.toString, contentKind(response.entity.contentType), ConnectionTestFailure.excerpt(body, prefix.length >= RemoteErrorText.MaxBodyBytes, request))
           Left(ConnectionTestFailure.forStatus(code, contentType, body, location, request))
         }
     }.answer.recover {
@@ -294,11 +319,22 @@ private[connectors] final class RestRequestIssuer(
         log.warn(s"REST source body over its $limit-byte limit")
         Left(SourceReadLimits.bodyTooLargeMessage(limit))
       case e if !e.isInstanceOf[PinnedExchange.DeadlinePassed] =>
-        log.warn(s"REST connection test failed: host=${request.uri.authority.host.address} connector=${connectorId.getOrElse("-")} exception=${e.getClass.getName}", e)
+        log.warn(failureLine("REST connection test", request, Some(connectorId.getOrElse("-")), e))
         Left(ConnectionTestFailure.forException(e))
     }
 
-  /** The one warn line of a failed test (never request headers, the credential or the URL's user-info). */
-  private def logFailure(request: HttpRequest, connectorId: Option[String], status: String, contentType: String, excerpt: String): Unit =
-    log.warn(s"""REST connection test failed: host=${request.uri.authority.host.address} connector=${connectorId.getOrElse("-")} status=$status contentType="$contentType" excerpt="$excerpt"""")
+  /** The kind of a reply's body, as one of a fixed set of words: the log names it without any text of the reply's own header. */
+  private def contentKind(contentType: ContentType): String = {
+    val media = contentType.mediaType
+    if (contentType == ContentTypes.NoContentType) "none"
+    else if (media.subType == "json" || media.subType.endsWith("+json")) "json"
+    else if (media.subType == "html" || media.subType == "xhtml+xml") "html"
+    else if (media.mainType == "text") "text"
+    else "other"
+  }
+
+  /** The one warn line of a failed test (never request headers, the credential or the URL's user-info). Of the reply it holds the status,
+   *  the body's kind (HEL-595: a fixed word) and the redacted excerpt. */
+  private def logFailure(request: HttpRequest, connectorId: Option[String], status: String, kind: String, excerpt: String): Unit =
+    log.warn(s"""REST connection test failed: host=${request.uri.authority.host.address} connector=${connectorId.getOrElse("-")} status=$status contentType="$kind" excerpt="$excerpt"""")
 }

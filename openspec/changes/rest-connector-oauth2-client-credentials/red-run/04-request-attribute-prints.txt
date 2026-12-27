@@ -1,0 +1,163 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+18:08:40,134 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+18:08:40,135 |-INFO in ch.qos.logback.classic.util.ContextInitializer@750b1a13 - No custom configurators were discovered as a service.
+18:08:40,135 |-INFO in ch.qos.logback.classic.util.ContextInitializer@750b1a13 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+18:08:40,135 |-INFO in ch.qos.logback.classic.util.ContextInitializer@750b1a13 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+18:08:40,138 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+18:08:40,140 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+18:08:40,184 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+18:08:40,186 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4626fb68 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+18:08:40,186 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+18:08:40,188 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+18:08:40,189 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4626fb68 - value "plain" substituted for "${LOG_APPENDER}"
+18:08:40,190 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+18:08:40,190 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+18:08:40,190 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+18:08:40,194 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+18:08:40,213 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+18:08:40,213 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+18:08:40,213 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+18:08:40,213 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4626fb68 - value "INFO" substituted for "${LOG_LEVEL}"
+18:08:40,213 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+18:08:40,213 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4626fb68 - value "plain" substituted for "${LOG_APPENDER}"
+18:08:40,214 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+18:08:40,214 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@f9752d6 - End of configuration.
+18:08:40,214 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@748b691f - Registering current configuration as safe fallback point
+18:08:40,217 |-INFO in ch.qos.logback.classic.util.ContextInitializer@750b1a13 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 79 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+18:08:40.220 INFO  [com-helio-domain-connectors-RestSignInPrintingSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] RestSignInPrintingSpec:
+[info] the values a redaction string rides on
+[info] - should not print one from their own toString
+[info] - should not print one from the composed request, its attributes included *** FAILED ***
+[info]   "Map(AttributeKey(helio-redact-token,class scala.collection.immutable.Vector) -> Vector(cHJpbnRpbmctY2xpZW50OnByMW50LXMzY3JldCUyQnYlM0FsdWU=, pr1nt-s3cret%2Bv%3Alue, pr1nt-s3cret+v:lue, tok-printed), AttributeKey(helio-sign-in-refused,class java.util.concurrent.atomic.AtomicBoolean) -> false)" included substring "pr1nt-s3cret+v:lue" (RestSignInPrintingSpec.scala:66)
+[info] a client-credentials read
+18:08:41.043 WARN  [com-helio-domain-connectors-RestSignInPrintingSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=api.fake.test connector=print status=400 contentType="application/json" excerpt="{"message":"[redacted] [redacted] [redacted]"}"
+18:08:41.063 WARN  [com-helio-domain-connectors-RestSignInPrintingSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=api.fake.test connector=print status=401 contentType="application/json" excerpt="{}"
+18:08:41.075 ERROR [com-helio-domain-connectors-RestSignInPrintingSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - Failed to parse JSON response from REST source: spray.json.JsonParser$ParsingException, 27 body bytes
+18:08:43.110 ERROR [com-helio-domain-connectors-RestSignInPrintingSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:62)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:62)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$shortCircuitBatch(ActorGraphInterpreter.scala:800)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:832)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+18:08:45.135 WARN  [com-helio-domain-connectors-RestSignInPrintingSpec-pekko.actor.default-dispatcher-30] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=print host=token.fake.test status=401
+18:08:45.137 WARN  [com-helio-domain-connectors-RestSignInPrintingSpec-pekko.actor.default-dispatcher-10] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=print host=token.fake.test status=401
+18:08:45.375 WARN  [com-helio-domain-connectors-RestSignInPrintingSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=api.fake.test connector=print status=deadline contentType="" excerpt=""
+18:08:47.156 ERROR [com-helio-domain-connectors-RestSignInPrintingSpec-pekko.actor.default-dispatcher-28] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:62)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:62)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$shortCircuitBatch(ActorGraphInterpreter.scala:800)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:832)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should write no secret spelling and no token to any log line or error, whatever goes wrong
+18:08:47.184 INFO  [com-helio-domain-connectors-RestSignInPrintingSpec-pekko.actor.default-dispatcher-26] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 7 seconds, 973 milliseconds.
+[info] Total number of tests run: 3
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 2, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestSignInPrintingSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 10 s, cache 93%, 27 disk cache hits, 2 onsite tasks

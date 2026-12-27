@@ -28,6 +28,7 @@ import com.helio.services.features.FeatureGate
 import com.helio.services.googlesheets.{GoogleSheetsSettings, GoogleSheetsTokenWiring, GoogleTokenClient}
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider, LoginThrottle, LoginThrottleConfig}
 import com.helio.services.sources.{ContentSourceSupport, RestSourceConnectorMigration, StoredObjectDeletionService}
+import com.helio.services.oauth.{ClientCredentialsTokens, OAuthTokenClient}
 import com.helio.infrastructure.storage.{GcsFileSystem, LocalFileSystem}
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.domain.history.PayloadHistoryConfig
@@ -241,7 +242,11 @@ object Main {
         credentialRepoOpt = Some(connectorCredentialRepo),
         resolveHost = ContentSourceSupport.defaultResolveHost,
         isBlocked = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
-        tokenSource = Some(sheetsTokenWiring.tokenSource)
+        tokenSource = Some(sheetsTokenWiring.tokenSource),
+        // HEL-595: the ONE client-credentials token cache of this process, in memory only, over the same egress guard.
+        clientCredentials = Some(new ClientCredentialsTokens(
+          new OAuthTokenClient(ContentSourceSupport.defaultResolveHost, (_, addr) => ContentSourceSupport.isBlockedAddress(addr)).fetch
+        )(context.executionContext))
       )
 
       // HEL-822 design.md Decision 7: idempotent startup migration, after Flyway

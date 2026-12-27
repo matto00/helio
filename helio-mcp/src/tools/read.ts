@@ -46,8 +46,9 @@ export function buildListConnectorsResult(items: ConnectorSummary[]): CallToolRe
         text:
           "No Connectors exist yet. Call create_connector to create one — for an unauthenticated " +
           "host use authType: none (or omit it); for a credentialed host, supply the intended " +
-          "authType (and apiKeyName/apiKeyPlacement for api_key) to mint a PENDING Connector and " +
-          "a completion URL a human must open to supply the actual credential.",
+          "authType (plus apiKeyName/apiKeyPlacement for api_key, or clientCredentials for " +
+          "oauth2_client_credentials) to mint a PENDING Connector and a completion URL a human " +
+          "must open to supply the actual credential.",
       },
     ],
   };
@@ -190,7 +191,7 @@ export function registerReadTools(server: McpServer, api: HelioApi): void {
         "instances. Credentials are NEVER returned by this or any tool, in any form, including " +
         "partially masked — do not waste turns trying to retrieve one. Call this before " +
         "create_rest_data_source to obtain a connectorId to author against. If this returns " +
-        "empty, call create_connector to create one (unauthenticated hosts only).",
+        "empty, call create_connector to create one.",
       inputSchema: {},
     },
     async () => {

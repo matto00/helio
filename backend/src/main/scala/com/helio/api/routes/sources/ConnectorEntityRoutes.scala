@@ -97,7 +97,8 @@ final class ConnectorEntityRoutes(
                   complete(StatusCodes.BadRequest, ErrorResponse("credential is required"))
                 case Success(request) =>
                   ServiceResponse.run(
-                    connectorService.rotateCredential(id, request.credential, user, request.baseUrl, request.expectedBaseUrl)
+                    connectorService.rotateCredential(id, request.credential, user, request.baseUrl, request.expectedBaseUrl,
+                      request.clientCredentials, request.expectedTokenUrl)
                   ) { case (connector, count) =>
                     ConnectorMeta.fromDomain(connector, count)
                   }

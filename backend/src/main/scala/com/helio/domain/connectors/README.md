@@ -160,10 +160,19 @@ socket timeout is set.
 ## Where auth lives
 
 `ConnectorAuthType` is the vocabulary: `none`, `bearer`, `api_key`, `basic`, `oauth2`, `service_account` (HEL-527, BigQuery
-only). `oauth2` is implemented for the `google_sheets` provider ONLY (HEL-504; `config.oauthProvider`, any other provider is refused at create, update and read).
+only), `access_key` (S3) and `oauth2_client_credentials`. `oauth2` is implemented for the `google_sheets` provider ONLY (HEL-504; `config.oauthProvider`, any other provider is refused at create, update and read).
 Its token is never stored on the connector: `RestConnectorResolver` asks a `ConnectorTokenSource` for the connector OWNER's
-HEL-492 grant token on every read. Generic REST OAuth2 is HEL-595. A stored `oauth2` row with no provider fails the read
+HEL-492 grant token on every read. A stored `oauth2` row with no provider fails the read
 with a clear error.
+
+`oauth2_client_credentials` (HEL-595, REST only) is a type of its own: its client secret IS a stored credential, and
+`config.clientCredentials` (`tokenUrl`, `clientId`, `scope`, `clientAuth`) says where it goes. `services/oauth` fetches the
+access token (`OAuthTokenClient`, over `PinnedExchange`) and keeps it in process memory only (`ClientCredentialsTokens`, one
+entry per Connector and version of credential row plus settings); `ClientCredentialsTokenSource` is the domain seam. A read
+whose cached token the API answers `401` is repeated once (`RestSignInRepeat`). Sign-in failures are the fixed
+`OAuthTokenMessages`; nothing of the token URL's reply is shown or logged. The secret goes only where its owner sent it:
+`ClientCredentialsRules` validates the shape, and changing the token URL, client id, another sign-in setting or the base
+URL's origin takes the secret again (`ClientCredentialsConnectorOps`, `ConnectorSignInWrites`).
 
 - REST: a stored `Connector` (`connectors` row). `ConnectorAuthShape` reads `config` (`authType` none | bearer |
   api_key | oauth2, `apiKeyName`, `apiKeyPlacement`, `oauthProvider`, `brand`, `defaultHeaders`, `implicit`); the secret is encrypted in

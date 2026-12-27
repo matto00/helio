@@ -139,9 +139,16 @@ object ConnectionTestFailure {
     (headerValues ++ parts ++ basic ++ queryDecoded ++ queryRaw ++ userInfo).filter(_.length >= MinSecretLength).distinct.sortBy(-_.length).toVector
   }
 
-  /** Replaces every secret of `request` in `text` (longest first) with `[redacted]`. */
-  def redact(text: String, request: HttpRequest): String =
-    secretsOf(request).foldLeft(text)((acc, s) => acc.replace(s, Redacted))
+  /** Replaces every secret of `request` in `text` with `[redacted]`, longest first. For an OAuth request (HEL-595) the protected values are
+   *  also found however they are escaped, together with the literal secrets, so that a header echoed whole stays one `[redacted]`. */
+  def redact(text: String, request: HttpRequest): String = {
+    val protectedValues = RestTokenRedaction.valuesOf(request)
+    if (protectedValues.isEmpty) secretsOf(request).foldLeft(text)((acc, s) => acc.replace(s, Redacted))
+    else {
+      val spans = RedactionMatcher.spans(text, protectedValues) ++ RedactionMatcher.literalSpans(text, secretsOf(request))
+      RedactionMatcher.replace(text, spans, Redacted)
+    }
+  }
 
   /** The operator's view of a body prefix: redacted, markup removed, whitespace collapsed, at most 200 code points. `cut` says the
    *  prefix ended mid-body, so its last (possibly partial) token is dropped before redaction (a secret half-inside could not match). */

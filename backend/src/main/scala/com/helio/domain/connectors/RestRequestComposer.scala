@@ -29,7 +29,9 @@ private[connectors] object RestRequestComposer {
       config: RestApiConfig,
       connector: Connector,
       credentialValue: String,
-      sheetsBaseUrl: String = GoogleSheetsApi.BaseUrl
+      sheetsBaseUrl: String = GoogleSheetsApi.BaseUrl,
+      // HEL-595: the token this credential came from, for a client-credentials Connector.
+      signIn: Option[ResolvedCredential] = None
   ): Either[String, HttpRequest] = {
     val authShape = ConnectorAuthShape.parse(connector.config)
     // HEL-826 design.md Decision 3 — the structural safety guards, checked FIRST,
@@ -84,7 +86,13 @@ private[connectors] object RestRequestComposer {
       val baseRequest = HttpRequest(method = method, uri = uri, headers = authHeaders ++ baseHeaders)
       val request = resolvedBody.fold(baseRequest)(b => baseRequest.withEntity(HttpEntity(entityContentType, b.getBytes(StandardCharsets.UTF_8))))
       // HEL-504 D9: the token travels with the request (in memory only) so an upstream error text can have it removed where it is built.
-      if (authShape.authType == "oauth2") RestTokenRedaction.attach(request, credentialValue) else request
+      authShape.authType match {
+        case "oauth2" => RestTokenRedaction.attach(request, credentialValue)
+        case ClientCredentialsRules.AuthType =>
+          val redacted = RestTokenRedaction.attach(request, credentialValue, signIn.flatMap(_.issued).fold(Vector.empty[String])(_.redact))
+          signIn.fold(redacted)(s => RestSignIn.attach(redacted, s.refused))
+        case _ => request
+      }
     }
   }
 
@@ -144,8 +152,9 @@ private[connectors] object RestRequestComposer {
 
   private def buildAuthHeaders(authShape: ConnectorAuthShape, credentialValue: String): List[HttpHeader] =
     authShape.authType match {
-      // HEL-504: an `oauth2` credential is the owner's access token from the token source; sent exactly like a bearer one.
-      case "bearer" | "oauth2" => List(Authorization(OAuth2BearerToken(credentialValue)))
+      // HEL-504: an `oauth2` credential is the owner's access token from the token source; sent exactly like a bearer one. HEL-595: so is a
+      // client-credentials access token.
+      case "bearer" | "oauth2" | ClientCredentialsRules.AuthType => List(Authorization(OAuth2BearerToken(credentialValue)))
       case "api_key" if authShape.apiKeyPlacement.contains("header") =>
         List(RawHeader(authShape.apiKeyName.getOrElse(""), credentialValue))
       case _ => Nil
