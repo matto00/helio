@@ -133,6 +133,15 @@ so only the self-test's seeds changed.
 - `scripts/dev-data/selftest/seeds.mjs` — seeds `twitch_grant_states`, and `twitch_grants` with its own two `connector_credentials` rows
 - `openspec/changes/archive/2026-12-26-twitch-connector/changed-files.md` — this note
 
+## Run 6: main merged (v0.10.7; HEL-2274, 2286, 2268, 2270)
+
+- `backend/src/main/scala/com/helio/domain/connectors/TwitchReplies.scala` — `storableText` now comes from `domain/model/StorableJson`
+- `docs/feature-flags.md` — HEL-2283 added as a condition before `twitchSource` goes on for users
+- `openspec/changes/archive/2026-12-26-twitch-connector/changed-files.md` — this note
+
+No new source-kind, user-table or flag list on main needed Twitch added. `TwitchConfigCodec` keeps a plain `JsonParser`, as the
+other kinds' codecs under `api/protocols` do on main; the `StoredJson` guard covers `infrastructure/persistence` only.
+
 ## Contracts, tests, docs
 
 - `schemas/auth/twitch-*.schema.json`, `schemas/sources/{twitch-source-response,data-source}.schema.json`, `scripts/check-schema-drift/case-classes.mjs`
