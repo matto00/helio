@@ -27,11 +27,11 @@ Comment on the ticket (Matt, Dec 26), part of the scope: also spread the backend
 
 - OWNER (2026-12-25): 17 e2e legs. OWNER (2026-12-26): rebalance the backend tests over the existing five groups with
   fresh timings; target 700 s for the slowest group's test step over five main runs.
-- OWNER (2026-12-26, night, relayed by the driver): the job layout may change tomorrow. Tonight: no push, no pull
-  request, no CI runs. Stop after the evaluator's review, before the final gate.
-- AC1: backend weights regenerated from finished main runs; the split over five groups is even in measured seconds.
+- No push, no pull request and no CI run until the driver gives a slot; stop after the evaluator's review.
+- OWNER (2026-12-27, relayed by the driver): six backend groups, and keep 17 e2e legs. This replaces "five groups".
+- AC1: backend weights regenerated from finished main runs; the split over six groups is even in measured seconds.
 - AC2: every e2e spec the `dev` project discovers has a measured weight; a spec without a row gets a cautious default.
-- AC3: 17 e2e legs, as its own small commit, with the workflow and the e2e-ci-sharding spec updated together.
+- AC3: 17 e2e legs and six backend legs, with the workflow and both specs updated together.
 - AC4: the leg count is easy to change: one place where the code allows it, and a check that fails where it does not.
 - AC5: the record of HEL-2152 is extended with the main runs that used its weights.
 - Not reachable in this pull request, reported as MINOR: "at least 5 main runs are profiled" after the change.

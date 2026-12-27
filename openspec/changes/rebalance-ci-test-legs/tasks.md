@@ -3,12 +3,12 @@
 ## Standing Constraints
 
 - [C1] No push, no pull request, no CI run until the driver says so.
-- [C2] The leg-count change is its own commit (D5); the first commit is green with 14 legs.
+- [C2] (retired 2026-12-27, the layout is settled) The leg-count change is its own commit (D5); the first commit is green with 14 legs.
 - [C3] Never read, search or print a secrets file (.env, .env.<name>, scripts/concertino/.concertino.env, .claude/settings.local.json) or dump an environment.
 - [C4] At most two test workers, `nice -n 19` on heavy commands, sbt with -J-Xmx6g, one at a time.
 - [C5] Weight tables are written by their generators, never by hand.
 - [C6] A split is judged on runs that built no table, and measured counts come before modelled ones.
-- [C7] Right before any push: merge main, regenerate both tables, rerun judge.py; if the headroom budget is missed, do not push, report it.
+- [C7] Right before any push: merge main, regenerate both tables, rerun judge6.py; if the headroom budget is missed, do not push, report it.
 
 ## 1. Red first
 
@@ -37,3 +37,14 @@
 
 - [x] 5.1 `ci.yml` strategy block: 17 legs, `max-parallel: 17`, comment with the ruling and the 17 + 5 = 22 total; the number, ruling and delivery note in the spec delta
 - [x] 5.2 evidence/plan-17.txt from `plan`; spread at most 15 s; selftest passes; commit 2
+
+## 6. Six backend legs, on current main
+
+- [x] 6.1 `ci.yml` backend job: six legs, `max-parallel: 6`, last-leg condition; comments give the measured reason and the total of 23, and do not repeat the count elsewhere; `check:ci-sbt-guard` passes, and evidence/red-six-legs.txt shows it failing with only the list changed
+- [x] 6.2 `check-ci-backend-selftest-leg.selftest.mjs`: numbers taken from the workflow (D8); it still names both values in each failing case
+- [x] 6.3 MISTAKES.md and other prose point to the matrix instead of repeating the count; update evidence/leg-count-places.md
+- [x] 6.4 Regenerate the backend table (D1) and the e2e table (D2, `--legs 14`), each twice and byte-identical; update both regeneration files; every suite and spec on the merged tree has a row, `plan` shows no `defaulted` or `stale` line; refresh evidence/plan-17.txt
+- [x] 6.5 evidence/backend-split.txt: `judge6.py` on main's table and on the new one; six groups meet the headroom budget
+- [x] 6.6 sbt `eval`: `TestShards.select` over the merged tree's suites puts each on exactly one of six legs; evidence/green-six-legs.txt
+- [x] 6.7 evidence/profile.md: add the three newer main runs
+- [x] 6.8 Run the task 4.1 checks again and commit

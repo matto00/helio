@@ -1,70 +1,27 @@
-# judge.py (scratch copy; runs it judges on built no table: 27 pull request runs)
-# 'current table' below is whatever file is passed.
+# judge6.py (scratch copy): replays 41 finished runs on 5 and 6 groups. 'given table' is the file passed.
 
-$ python3 -I judge.py new/ new/old/test-suite-weights.tsv    # the table before this change
-main suites 1489 judged 1489 PR runs 27
-no row in current table 15 median 1.43 p75 3.03
-current table, median default 5 groups: judged seconds [1047, 1033, 1022, 1025, 974] heaviest/mean 1.026
-current table, median default 6 groups: judged seconds [869, 870, 827, 842, 844, 849] heaviest/mean 1.023
-8 main runs 5 groups: judged seconds [1026, 1021, 1018, 1019, 1018] heaviest/mean 1.005
-8 main runs 6 groups: judged seconds [853, 856, 852, 848, 848, 845] heaviest/mean 1.007
-13 main runs (8 + HEL-2267's 5) 5 groups: judged seconds [1035, 1012, 1020, 1013, 1021] heaviest/mean 1.015
-13 main runs (8 + HEL-2267's 5) 6 groups: judged seconds [850, 853, 848, 856, 851, 843] heaviest/mean 1.007
-MEASURED main runs 8 mean step per group [579, 558, 530, 559, 551] slowest step per run: median 642 max 692 over 700: 0 over 840: 0
-MEASURED PR runs 27 mean step per group [586, 573, 543, 555, 540] slowest step per run: median 659 max 790 over 700: 2 over 840: 0
---- open pull requests: suites not on main, by run
-51927481639 suites 14 judged seconds 127
-51934308199 suites 14 judged seconds 127
-51983123837 suites 14 judged seconds 74
-52046655965 suites 11 judged seconds 79
-52052719561 suites 14 judged seconds 127
-52057458115 suites 13 judged seconds 77
-52059620493 suites 6 judged seconds 14
-51988566645 suites 15 judged seconds 120
-all open pull requests: suites 73 judged seconds 490 mean 6.7
---- replays
-today's tree | current table, median default | 5 groups [1047, 1033, 1022, 1025, 974] heaviest/mean 1.026 | slowest step per run: median 659 max 751, over 700: 2 of 35, over 840: 0
-today's tree | current table, median default | 6 groups [869, 870, 827, 842, 844, 849] heaviest/mean 1.023 | slowest step per run: median 555 max 655, over 700: 0 of 35, over 840: 0
-today's tree | regenerated from 8 main runs, p75 default | 5 groups [1026, 1021, 1018, 1019, 1018] heaviest/mean 1.005 | slowest step per run: median 652 max 784, over 700: 2 of 35, over 840: 0
-today's tree | regenerated from 8 main runs, p75 default | 6 groups [853, 856, 852, 848, 848, 845] heaviest/mean 1.007 | slowest step per run: median 548 max 658, over 700: 0 of 35, over 840: 0
-open pull requests landed | current table, median default | 5 groups [1150, 1125, 1141, 1126, 1050] heaviest/mean 1.028 | slowest step per run: median 718 max 810, over 700: 21 of 35, over 840: 0
-open pull requests landed | current table, median default | 6 groups [976, 930, 892, 949, 885, 960] heaviest/mean 1.047 | slowest step per run: median 610 max 685, over 700: 0 of 35, over 840: 0
-open pull requests landed | regenerated from 8 main runs, p75 default | 5 groups [1144, 1125, 1095, 1129, 1098] heaviest/mean 1.023 | slowest step per run: median 720 max 843, over 700: 20 of 35, over 840: 1
-open pull requests landed | regenerated from 8 main runs, p75 default | 6 groups [919, 930, 943, 921, 962, 916] heaviest/mean 1.032 | slowest step per run: median 593 max 742, over 700: 1 of 35, over 840: 0
-open pull requests landed | regenerated after they land | 5 groups [1122, 1124, 1116, 1118, 1113] heaviest/mean 1.005 | slowest step per run: median 711 max 854, over 700: 20 of 35, over 840: 1
-open pull requests landed | regenerated after they land | 6 groups [931, 932, 927, 939, 926, 937] heaviest/mean 1.008 | slowest step per run: median 595 max 716, over 700: 1 of 35, over 840: 0
+$ python3 -I judge6.py new/ new/base/test-suite-weights.tsv    # main 8c5e5b1c2's table
+newest main run 52137452251 suites 1531 | without a row in the given table 57 | judged from main because no PR run has them 0
+MEASURED (5 groups) main runs 11 slowest step per run: median 661 max 749 over 700: 2 over 840: 0
+MEASURED (5 groups) PR runs 30 slowest step per run: median 660 max 790 over 700: 3 over 840: 0
+local to CI factor 1.46 | suites not on main 42 seconds 265 | growth of existing suites on open branches 17
+main | given table | 5 groups [1106, 1105, 1062, 1088, 1030] heaviest/mean 1.026 | slowest step per run: median 696 max 795, over 700: 18 of 41, over 840: 0
+main | given table | 6 groups [893, 920, 893, 918, 878, 888] heaviest/mean 1.024 | slowest step per run: median 571 max 682, over 700: 0 of 41, over 840: 0
+open branches landed | given table (p75 for new suites) | 5 groups [1170, 1128, 1149, 1163, 1062] heaviest/mean 1.032 | slowest step per run: median 726 max 819, over 700: 25 of 41, over 840: 0
+open branches landed | given table (p75 for new suites) | 6 groups [954, 934, 899, 970, 962, 952] heaviest/mean 1.026 | slowest step per run: median 604 max 745, over 700: 1 of 41, over 840: 0
+open branches landed | table with rows for them | 5 groups [1143, 1103, 1149, 1121, 1156] heaviest/mean 1.019 | slowest step per run: median 718 max 889, over 700: 27 of 41, over 840: 1
+open branches landed | table with rows for them | 6 groups [936, 955, 971, 935, 970, 905] heaviest/mean 1.027 | slowest step per run: median 607 max 751, over 700: 1 of 41, over 840: 0
 exit=0
 
-$ python3 -I judge.py new/ new/regen/test-suite-weights.tsv    # the regenerated table
-main suites 1489 judged 1489 PR runs 27
-no row in current table 0 median 1.48 p75 3.2
-current table, median default 5 groups: judged seconds [1026, 1020, 1019, 1020, 1016] heaviest/mean 1.006
-current table, median default 6 groups: judged seconds [852, 854, 851, 848, 849, 848] heaviest/mean 1.004
-8 main runs 5 groups: judged seconds [1026, 1021, 1018, 1019, 1018] heaviest/mean 1.005
-8 main runs 6 groups: judged seconds [853, 856, 852, 848, 848, 845] heaviest/mean 1.007
-13 main runs (8 + HEL-2267's 5) 5 groups: judged seconds [1035, 1012, 1020, 1013, 1021] heaviest/mean 1.015
-13 main runs (8 + HEL-2267's 5) 6 groups: judged seconds [850, 853, 848, 856, 851, 843] heaviest/mean 1.007
-MEASURED main runs 8 mean step per group [579, 558, 530, 559, 551] slowest step per run: median 642 max 692 over 700: 0 over 840: 0
-MEASURED PR runs 27 mean step per group [586, 573, 543, 555, 540] slowest step per run: median 659 max 790 over 700: 2 over 840: 0
---- open pull requests: suites not on main, by run
-51927481639 suites 14 judged seconds 127
-51934308199 suites 14 judged seconds 127
-51983123837 suites 14 judged seconds 74
-52046655965 suites 11 judged seconds 79
-52052719561 suites 14 judged seconds 127
-52057458115 suites 13 judged seconds 77
-52059620493 suites 6 judged seconds 14
-51988566645 suites 15 judged seconds 120
-all open pull requests: suites 73 judged seconds 490 mean 6.7
---- replays
-today's tree | current table, median default | 5 groups [1026, 1020, 1019, 1020, 1016] heaviest/mean 1.006 | slowest step per run: median 653 max 782, over 700: 2 of 35, over 840: 0
-today's tree | current table, median default | 6 groups [852, 854, 851, 848, 849, 848] heaviest/mean 1.004 | slowest step per run: median 547 max 659, over 700: 0 of 35, over 840: 0
-today's tree | regenerated from 8 main runs, p75 default | 5 groups [1026, 1021, 1018, 1019, 1018] heaviest/mean 1.005 | slowest step per run: median 652 max 784, over 700: 2 of 35, over 840: 0
-today's tree | regenerated from 8 main runs, p75 default | 6 groups [853, 856, 852, 848, 848, 845] heaviest/mean 1.007 | slowest step per run: median 548 max 658, over 700: 0 of 35, over 840: 0
-open pull requests landed | current table, median default | 5 groups [1142, 1131, 1117, 1104, 1098] heaviest/mean 1.021 | slowest step per run: median 719 max 843, over 700: 20 of 35, over 840: 1
-open pull requests landed | current table, median default | 6 groups [914, 936, 918, 924, 942, 957] heaviest/mean 1.027 | slowest step per run: median 588 max 728, over 700: 1 of 35, over 840: 0
-open pull requests landed | regenerated from 8 main runs, p75 default | 5 groups [1144, 1125, 1095, 1129, 1098] heaviest/mean 1.023 | slowest step per run: median 720 max 843, over 700: 20 of 35, over 840: 1
-open pull requests landed | regenerated from 8 main runs, p75 default | 6 groups [919, 930, 943, 921, 962, 916] heaviest/mean 1.032 | slowest step per run: median 593 max 742, over 700: 1 of 35, over 840: 0
-open pull requests landed | regenerated after they land | 5 groups [1122, 1124, 1116, 1118, 1113] heaviest/mean 1.005 | slowest step per run: median 711 max 854, over 700: 20 of 35, over 840: 1
-open pull requests landed | regenerated after they land | 6 groups [931, 932, 927, 939, 926, 937] heaviest/mean 1.008 | slowest step per run: median 595 max 716, over 700: 1 of 35, over 840: 0
+$ python3 -I judge6.py new/ new/regen/test-suite-weights.tsv    # the regenerated table
+newest main run 52137452251 suites 1531 | without a row in the given table 0 | judged from main because no PR run has them 0
+MEASURED (5 groups) main runs 11 slowest step per run: median 661 max 749 over 700: 2 over 840: 0
+MEASURED (5 groups) PR runs 30 slowest step per run: median 660 max 790 over 700: 3 over 840: 0
+local to CI factor 1.46 | suites not on main 42 seconds 265 | growth of existing suites on open branches 17
+main | given table | 5 groups [1079, 1076, 1076, 1089, 1070] heaviest/mean 1.01 | slowest step per run: median 684 max 825, over 700: 15 of 41, over 840: 0
+main | given table | 6 groups [902, 895, 907, 894, 899, 893] heaviest/mean 1.01 | slowest step per run: median 575 max 698, over 700: 0 of 41, over 840: 0
+open branches landed | given table (p75 for new suites) | 5 groups [1149, 1110, 1141, 1134, 1137] heaviest/mean 1.013 | slowest step per run: median 722 max 875, over 700: 27 of 41, over 840: 1
+open branches landed | given table (p75 for new suites) | 6 groups [938, 926, 951, 979, 951, 927] heaviest/mean 1.035 | slowest step per run: median 598 max 737, over 700: 1 of 41, over 840: 0
+open branches landed | table with rows for them | 5 groups [1137, 1138, 1136, 1135, 1127] heaviest/mean 1.003 | slowest step per run: median 722 max 867, over 700: 27 of 41, over 840: 1
+open branches landed | table with rows for them | 6 groups [952, 947, 951, 933, 938, 951] heaviest/mean 1.007 | slowest step per run: median 606 max 727, over 700: 1 of 41, over 840: 0
 exit=0

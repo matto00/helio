@@ -19,7 +19,24 @@ Left as they are: `openspec/specs/e2e-ci-sharding` (the requirement states the n
 change's delta), dated delivery notes, and archived change documents. `scripts/e2e-backend.sh` names "e2e legs 2, 12,
 14" of a past incident, which is not a leg count.
 
-## Search used
+## Backend leg count (six legs)
+
+The one source is `jobs.backend.strategy.matrix.shard` in `.github/workflows/ci.yml`; the shard count passed to the
+build is `strategy.job-total`.
+
+| Place | Before | Now |
+| --- | --- | --- |
+| `ci.yml` `backend` job, `max-parallel` and the last-leg condition | 5 and `matrix.shard == 4` | 6 and `== 5`; `check-ci-backend-selftest-leg.mjs` fails when either does not follow the list |
+| `ci.yml` `backend` job, comment above `max-parallel` | "Five legs" and per-leg figures | the owner decision, the measured reason and the total of 23 |
+| `ci.yml` comment above the diagnostics selftest step | repeated the list and the leg number | points to the guard |
+| `ci.yml` `e2e` job, `strategy` comment | "backend 5 + e2e 17 = 22" | "with the backend job's legs that makes 23" |
+| `check-ci-backend-selftest-leg.selftest.mjs` | literal list, 5 and 4 | numbers taken from the workflow |
+| `MISTAKES.md` | "a 5-leg matrix" and "~1/5 of the suites" | points to the matrix; line count unchanged |
+
+Left as they are: dated measurements in `ci.yml` comments that describe earlier layouts ("four legs", "no fifth shard
+(added later)").
+
+## Search used (e2e count)
 
 ```
 $ git grep -n -i -E '(\b14\b.{0,30}\b(legs?|shards?)\b)|(\b(legs?|shards?)\b.{0,30}\b14\b)|e2e 14|14 by default|14 since' -- . ':!openspec/changes' ':!openspec/specs' ':!*.tsv' ':!*.sql'    # after the edits

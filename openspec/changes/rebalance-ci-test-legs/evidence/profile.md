@@ -5,9 +5,9 @@ Extends the record in `openspec/changes/archive/2026-12-24-reweight-e2e-shards-a
 excluded); step = its "Run e2e suite" step. CPU model from the leg's runner record. Every figure is from **attempt 1**.
 
 Runs: every `main` push run of CI from a3fb755b5 (the merge of HEL-2152) that had finished when this was written,
-15 runs, 210 legs. Run 52077697853 (9a5696e64) was still queued and is not included.
-9 runs count (green on attempt 1); 6 do not. No 5 counting runs are strictly consecutive, so the counting set is
-read in commit order with the other runs skipped. The tree grew during the window, and specs added after a3fb755b5
+18 runs, 252 legs. 
+11 runs count (green on attempt 1); 7 do not. The longest unbroken stretch of counting runs is 5 (52009742991 to 52096747191).
+The counting set below is every counting run, in commit order. The tree grew during the window, and specs added after a3fb755b5
 had no weight row. For a rerun leg, the attempt-1 runner record is the older of the two artifacts of that name.
 
 ## Every run
@@ -29,41 +29,44 @@ had no weight row. For a rerun leg, the attempt-1 runner record is the older of 
 | 52009742991 | 79437e2f6 | yes | - | 7 | 1407 | AMD EPYC 7763 | 1183 | 1.19 | 8 | - |
 | 52016547302 | 01776fa43 | yes | - | 4 | 1401 | AMD EPYC 7763 | 1189 | 1.18 | 6 | - |
 | 52023564505 | 3e0b46921 | yes | - | 1 | 1461 | Intel Xeon Platinum 8370C CPU @ 2.80GHz | 1164 | 1.26 | 5 | - |
+| 52077697853 | 9a5696e64 | yes | - | 1 | 1477 | AMD EPYC 7763 | 1240 | 1.19 | 8 | - |
+| 52096747191 | eafddcf19 | yes | - | 2 | 1404 | AMD EPYC 7763 | 1139 | 1.23 | 5 | - |
+| 52137452251 | 8c5e5b1c2 | no | e2e (13) failure | 1 | 1487 | AMD EPYC 7763 | 1209 | 1.23 | 7 | - |
 
-**2 e2e legs were stopped at the 25-minute limit**, in 2 of 15 runs. HEL-2152 counted 6 of 28 runs in its window.
-In 6 runs the whole run was green only on attempt 2. Failed legs are test failures or cancellations; this profile does not diagnose them.
+**2 e2e legs were stopped at the 25-minute limit**, in 2 of 18 runs. HEL-2152 counted 6 of 28 runs in its window.
+In 7 runs the whole run was green only on attempt 2. Failed legs are test failures or cancellations; this profile does not diagnose them.
 
-**The 20-minute line is not met:** the slowest leg passed 1200 s in 9 of 9 counting runs.
+**The 20-minute line is not met:** the slowest leg passed 1200 s in 11 of 11 counting runs.
 
-## Per CPU model: counting runs (9 runs, 126 legs)
+## Per CPU model: counting runs (11 runs, 154 legs)
 
 | CPU model | legs | share | mean job | max job | mean step | legs with job > 1200 |
 | --- | --- | --- | --- | --- | --- | --- |
-| AMD EPYC 7763 | 34 | 27% | 1359 | 1452 | 1138 | 34 |
-| AMD EPYC 9V74 | 25 | 20% | 1154 | 1276 | 961 | 5 |
-| Intel Xeon 6975P-C | 23 | 18% | 984 | 1091 | 806 | 0 |
-| AMD EPYC 9V45 | 20 | 16% | 993 | 1220 | 829 | 1 |
-| INTEL XEON PLATINUM 8573C | 17 | 13% | 1218 | 1338 | 1019 | 12 |
-| Intel Xeon 6973P-C | 5 | 4% | 1086 | 1251 | 912 | 1 |
-| Intel Xeon Platinum 8370C CPU @ 2.80GHz | 2 | 2% | 1392 | 1461 | 1166 | 2 |
+| AMD EPYC 7763 | 42 | 27% | 1369 | 1477 | 1146 | 42 |
+| AMD EPYC 9V74 | 29 | 19% | 1153 | 1276 | 960 | 5 |
+| AMD EPYC 9V45 | 27 | 18% | 987 | 1220 | 823 | 1 |
+| Intel Xeon 6975P-C | 26 | 17% | 986 | 1091 | 810 | 0 |
+| INTEL XEON PLATINUM 8573C | 20 | 13% | 1225 | 1338 | 1024 | 15 |
+| Intel Xeon 6973P-C | 6 | 4% | 1098 | 1251 | 921 | 1 |
+| Intel Xeon Platinum 8370C CPU @ 2.80GHz | 4 | 3% | 1359 | 1461 | 1137 | 4 |
 
-Slowest CPU model by mean job: Intel Xeon Platinum 8370C CPU @ 2.80GHz (1392 s).
+Slowest CPU model by mean job: AMD EPYC 7763 (1369 s).
 
-## Per CPU model: all runs, attempt 1 (15 runs, 210 legs)
+## Per CPU model: all runs, attempt 1 (18 runs, 252 legs)
 
 Includes legs that failed or were stopped, so their times are cut short or cut off at the limit.
 
 | CPU model | legs | share | mean job | max job | mean step | legs with job > 1200 |
 | --- | --- | --- | --- | --- | --- | --- |
-| AMD EPYC 9V74 | 51 | 24% | 1152 | 1341 | 961 | 10 |
-| AMD EPYC 7763 | 50 | 24% | 1370 | 1513 | 1149 | 50 |
-| Intel Xeon 6975P-C | 47 | 22% | 976 | 1091 | 800 | 0 |
-| AMD EPYC 9V45 | 27 | 13% | 993 | 1220 | 829 | 1 |
-| INTEL XEON PLATINUM 8573C | 24 | 11% | 1222 | 1385 | 1023 | 16 |
-| Intel Xeon 6973P-C | 6 | 3% | 1097 | 1251 | 918 | 1 |
-| Intel Xeon Platinum 8370C CPU @ 2.80GHz | 5 | 2% | 1319 | 1461 | 1100 | 5 |
+| AMD EPYC 7763 | 62 | 25% | 1379 | 1513 | 1157 | 62 |
+| AMD EPYC 9V74 | 56 | 22% | 1152 | 1341 | 960 | 10 |
+| Intel Xeon 6975P-C | 51 | 20% | 977 | 1091 | 801 | 0 |
+| AMD EPYC 9V45 | 36 | 14% | 990 | 1220 | 826 | 1 |
+| INTEL XEON PLATINUM 8573C | 30 | 12% | 1228 | 1385 | 1027 | 21 |
+| Intel Xeon 6973P-C | 9 | 4% | 1090 | 1251 | 913 | 1 |
+| Intel Xeon Platinum 8370C CPU @ 2.80GHz | 8 | 3% | 1318 | 1461 | 1098 | 8 |
 
-Slowest CPU model by mean job: AMD EPYC 7763 (1370 s).
+Slowest CPU model by mean job: AMD EPYC 7763 (1379 s).
 
 HEL-2152's set B, on the table before (quoted): EPYC 7763 36 legs, mean 1347, max 1499, 36 over 1200; Xeon 6975P-C 52 legs, mean 961, max 1066.
 The two sets are different trees, so this is not a controlled comparison.
@@ -72,25 +75,25 @@ The two sets are different trees, so this is not a controlled comparison.
 
 | leg | job median | job max | step median | step max |
 | --- | --- | --- | --- | --- |
-| 1 | 1251 | 1461 | 1053 | 1239 |
-| 2 | 1258 | 1402 | 1045 | 1177 |
+| 1 | 1251 | 1477 | 1053 | 1252 |
+| 2 | 1258 | 1404 | 1045 | 1185 |
 | 3 | 1156 | 1440 | 970 | 1199 |
-| 4 | 1061 | 1401 | 889 | 1184 |
-| 5 | 1250 | 1378 | 1050 | 1166 |
-| 6 | 1133 | 1431 | 942 | 1208 |
-| 7 | 1259 | 1452 | 1061 | 1231 |
+| 4 | 1296 | 1444 | 1081 | 1218 |
+| 5 | 1263 | 1400 | 1055 | 1178 |
+| 6 | 1133 | 1436 | 942 | 1208 |
+| 7 | 1257 | 1452 | 1051 | 1231 |
 | 8 | 1154 | 1384 | 947 | 1170 |
 | 9 | 1160 | 1332 | 971 | 1117 |
-| 10 | 1252 | 1301 | 1038 | 1082 |
-| 11 | 987 | 1167 | 827 | 970 |
-| 12 | 1212 | 1372 | 1014 | 1162 |
-| 13 | 1052 | 1217 | 876 | 1014 |
-| 14 | 1001 | 1266 | 818 | 1053 |
+| 10 | 1252 | 1309 | 1038 | 1091 |
+| 11 | 987 | 1167 | 826 | 970 |
+| 12 | 1148 | 1372 | 954 | 1162 |
+| 13 | 1117 | 1300 | 936 | 1074 |
+| 14 | 1025 | 1467 | 865 | 1213 |
 
-Measured imbalance (slowest leg's median step minus the mean of the 14 medians): **97 s** (leg 7). HEL-2152 had 108 s in set B.
+Measured imbalance (slowest leg's median step minus the mean of the 14 medians): **100 s** (leg 4). HEL-2152 had 108 s in set B.
 A leg draws a different CPU each run, so this measures the runner draw as well as the weights.
 
-## Why six runs do not count
+## Why seven runs do not count
 
 - 51780865229: `e2e (1)` was stopped at the 25-minute job limit after all its tests passed (129 passed in 21.2 min).
   `backend (0)` was cancelled in "Compile and test" after 1106 s, past that job's 18-minute limit.
@@ -100,7 +103,7 @@ A leg draws a different CPU each run, so this measures the runner draw as well a
 - 51853657116: one failing test on each of `e2e (1)` and `e2e (4)`; the `security` job was cancelled in its SBOM step.
 - 51907297012: one failing test on `e2e (12)`.
 - 52001111270: one failing test on `e2e (11)`.
-
+- 52137452251: one failing test on `e2e (13)`.
 Lines from the attempt-1 job logs (ANSI codes and timestamps removed, cut at 260 columns):
 
 ```
@@ -153,5 +156,10 @@ userCleanup: removed 0 of 127 conversation folders, 0 failed
 userCleanup: removed 0 of 142 conversation folders, 0 failed
   1 failed
   163 passed (13.6m)
+##[error]Process completed with exit code 1.
+== 52137452251 e2e (13) failure
+  ✘   15 [dev] › e2e/hel1574-shell-rail-rail-and-list.spec.ts:181:7 › HEL-1574 shell rail and context list › creates a folder, files a dashboard in it, and both survive a reload (11.4s)
+  1 failed
+  126 passed (14.1m)
 ##[error]Process completed with exit code 1.
 ```
