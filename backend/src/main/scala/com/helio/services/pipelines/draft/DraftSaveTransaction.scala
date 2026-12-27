@@ -82,7 +82,7 @@ private[draft] final class DraftSaveTransaction(
       _        <- hooks.at(Begin)
       // Lock (0): the sources this save adds as roots, before any other lock. A source gone by now is an answer, never an FK error.
       _        <- if (writes.sourcesFirst) lockSources(preLockPlan, mode) else DBIO.successful(())
-      locked   <- writes.lockDefinition(pipelineId, preLockPlan.needsAdvisory, site => hooks.at(AfterLock(site)))
+      locked   <- writes.lockDefinition(pipelineId, preLockPlan.needsAdvisory, preLockPlan.removesAnything, site => hooks.at(AfterLock(site)))
       _        <- if (writes.sourcesFirst) DBIO.successful(()) else lockSources(preLockPlan, mode)
       _        <- abortIf(!locked, ServiceError.NotFound(s"Pipeline not found: $pipelineId"))
       // HEL-1707 D2: the actor must still be the owner or an editor, re-read right after lock (3); the undo restore comes here too.
@@ -96,6 +96,8 @@ private[draft] final class DraftSaveTransaction(
       // The advisory lock must come before the pipeline row and never after it, so a plan that now needs it when the
       // pre-lock plan did not means the state moved under us: refuse (the base is stale) instead of locking out of order.
       _        <- abortIf(plan.needsAdvisory && !preLockPlan.needsAdvisory, staleError(pipelineId, priorFp))
+      // HEL-2272: the pipeline row was locked for the pre-lock plan; one that now removes something needs FOR UPDATE.
+      _        <- abortIf(plan.removesAnything && !preLockPlan.removesAnything, staleError(pipelineId, priorFp))
       _        <- abortIf(!plan.checkedKeys.toSet.subsetOf(preLockPlan.checkedKeys.toSet), staleError(pipelineId, priorFp))
       // Lock (0) was taken for the pre-lock plan's added sources only: a re-plan that adds one more cannot lock it in order.
       _        <- abortIf(!plan.addedSourceIds.toSet.subsetOf(preLockPlan.addedSourceIds.toSet), staleError(pipelineId, priorFp))

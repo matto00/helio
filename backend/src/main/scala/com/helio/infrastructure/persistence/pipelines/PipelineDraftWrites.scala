@@ -101,11 +101,16 @@ final class PipelineDraftWrites(
 
   /** Takes the save's locks in the verified order O* and returns `false` when the pipeline no longer exists (the caller
    *  answers 404). (1) panels then dashboards, once, first; (2) the cycle advisory lock, only when the plan adds or changes
-   *  an `upsertsource` write edge; (3) the pipeline row; (4) the alert rules targeting its Outputs; (5) its Outputs by
+   *  an `upsertsource` write edge; (3) the pipeline row, `FOR UPDATE` when `removes` (the plan removes a step, an Output or a
+   *  root: HEL-2272), else `FOR NO KEY UPDATE`; (4) the alert rules targeting its Outputs; (5) its Outputs by
    *  `(position, id)`. Each can be switched off in a spec ([[LockSite]]), and two of the orderings can be reverted to the
    *  order the probes proved deadlocks, so the race and deadlock specs can be shown to fail. */
-  def lockDefinition(pipelineId: String, takeAdvisory: Boolean, afterLock: LockSite => DBIO[Unit] = _ => DBIO.successful(())): DBIO[Boolean] = {
+  def lockDefinition(pipelineId: String, takeAdvisory: Boolean, removes: Boolean, afterLock: LockSite => DBIO[Unit] = _ => DBIO.successful(())): DBIO[Boolean] = {
     val unit: DBIO[Unit] = DBIO.successful(())
+    // Chosen before any lock and never upgraded later: after the Outputs lock (5) an upgrade could deadlock with a run's history insert.
+    def pipelineRow: DBIO[Boolean] =
+      if (removes) locks.lockPipelinesForDelete(LockSite.SavePipeline, Seq(pipelineId))
+      else locks.lockPipelines(LockSite.SavePipeline, Seq(pipelineId))
     def taken(site: LockSite, lock: DBIO[Unit]): DBIO[Unit] = locks.choose(site, lock, unit).andThen(afterLock(site))
     val panels   = taken(LockSite.SavePanels, PanelRowLocks.lockForDeletion(pipelines = Seq(pipelineId)))
     val advisory = if (takeAdvisory) taken(LockSite.SaveAdvisory, PipelineCycleGuard.lockAction) else unit
@@ -118,7 +123,7 @@ final class PipelineDraftWrites(
       for {
         _  <- panels
         _  <- advisory
-        ok <- locks.lockPipelines(LockSite.SavePipeline, Seq(pipelineId))
+        ok <- pipelineRow
         _  <- afterLock(LockSite.SavePipeline)
         _  <- if (ok) bodyAfterPipeline else unit
       } yield ok
@@ -127,7 +132,7 @@ final class PipelineDraftWrites(
       // switched LockSite.SavePanelsFirst off, to show the deadlock it causes against a concurrent panel create.
       for {
         _  <- advisory
-        ok <- locks.lockPipelines(LockSite.SavePipeline, Seq(pipelineId))
+        ok <- pipelineRow
         _  <- afterLock(LockSite.SavePipeline)
         _  <- if (ok) bodyAfterPipeline.andThen(panels) else unit
       } yield ok

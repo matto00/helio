@@ -1,0 +1,126 @@
+package com.helio.api.routes.pipelines
+
+import com.helio.domain.model._
+import com.helio.infrastructure.persistence.pipelines.{NodeSnapshotRepository, OutputRepository}
+import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import com.helio.testsupport.{DraftSaveApiFixture, DraftSaveSeed}
+import org.apache.pekko.http.scaladsl.model.{HttpMethods, StatusCodes}
+import org.apache.pekko.http.scaladsl.testkit.RouteTestTimeout
+import slick.jdbc.PostgresProfile.api._
+import spray.json._
+
+import scala.concurrent.{Await, Future}
+import scala.concurrent.duration._
+
+/** HEL-2272 task 3.1, TEMPORARY measurement probe (not committed to the test tree; its source and output are in the change's
+ *  evidence). Embedded Postgres, V174 applied, every application connection on the NOSUPERUSER / NOBYPASSRLS app pool or the
+ *  privileged pool, exactly as the draft-save specs run. */
+class Hel2272TimingProbeSpec extends DraftSaveApiFixture {
+
+  override implicit def routeTestTimeout: RouteTestTimeout = RouteTestTimeout(120.seconds)
+
+  private val owner = AuthenticatedUser(UserId(userA))
+  private def long[T](f: Future[T]): T = Await.result(f, 600.seconds)
+
+  private def ms[T](body: => T): (T, Long) = {
+    val start  = System.nanoTime()
+    val result = body
+    (result, (System.nanoTime() - start) / 1000000L)
+  }
+
+  private def fill(pipelineId: String, stepId: String, n: Int): Unit = {
+    long(superDb.run(sqlu"""INSERT INTO node_snapshots (pipeline_id, node_step_id, row_index, data)
+      SELECT $pipelineId, $stepId, r, jsonb_build_object('id', r, 'name', 'synthetic row ' || r, 'value', r * 1.5, 'at', '2026-12-26T00:00:00Z')
+      FROM generate_series(0, $n - 1) r"""))
+    ()
+  }
+
+  private def total(pipelineId: String): String = queryStrings(s"SELECT count(*) FROM node_snapshots WHERE pipeline_id='$pipelineId'").head
+
+  private def bareSeed(): DraftSaveSeed = {
+    val seed = seedPipeline()
+    exec(s"DELETE FROM panels WHERE id IN ('${seed.pa}','${seed.pb}')")
+    exec(s"DELETE FROM alert_rules WHERE id IN ('${seed.ra}','${seed.rb}')")
+    seed
+  }
+
+  "the measurements" should {
+    "report the role posture" in {
+      info("app role (super, bypassrls): " + queryStrings("SELECT rolsuper::text || ' ' || rolbypassrls::text FROM pg_roles WHERE rolname='helio_app_test'").head)
+      info(queryStrings("SELECT version()").head)
+    }
+
+    "time DELETE /api/outputs/:id of an Output whose node has 100,000 rows (whole request, through COMMIT)" in {
+      (1 to 3).foreach { run =>
+        val seed = bareSeed()
+        fill(seed.pipeline, seed.t3, 100000)
+        exec("ANALYZE node_snapshots")
+        val (_, took) = ms(req(HttpMethods.DELETE, s"/api/outputs/${seed.oc}", userA) ~> routes ~> check { status shouldBe StatusCodes.OK })
+        info(s"run $run: request $took ms; saved rows left ${total(seed.pipeline)}")
+      }
+    }
+
+    "time a source delete reaching 5 nodes with 500,000 rows (repository call on the app pool, through COMMIT)" in {
+      (1 to 3).foreach { run =>
+        val seed  = bareSeed()
+        val steps = (1 to 5).map { i =>
+          val id = seed.id(s"big$i")
+          exec(s"INSERT INTO pipeline_steps (id,pipeline_id,position,op,config,created_at,updated_at,enabled,parent_step_id,root_id) VALUES ('$id','${seed.pipeline}',$i,'limit','{\"count\":1}',now(),now(),true,NULL,'${seed.r2}')")
+          exec(s"INSERT INTO outputs (id,pipeline_id,node_step_id,owner_id,name,kind,config,schema,position,created_at,updated_at,root_id) VALUES ('${id}o','${seed.pipeline}','$id','$userA','o','table','{}','[]',${10 + i},now(),now(),NULL)")
+          fill(seed.pipeline, id, 100000)
+          id
+        }
+        // t4 is root2's other root-level step; it has no rows.
+        exec("ANALYZE node_snapshots")
+        val (deleted, took) = ms(long(new DataSourceRepository(ctx).delete(DataSourceId(seed.ds2), owner)))
+        deleted shouldBe true
+        info(s"run $run: ${steps.size} nodes, source delete $took ms; saved rows left ${total(seed.pipeline)}")
+      }
+    }
+
+    "time the trigger's delete statement's plan under the privileged role" in {
+      val seed = bareSeed()
+      // A small node among a million rows of other pipelines, which is what the table looks like in use.
+      fill(seed.pipeline, seed.t3, 2000)
+      (1 to 10).foreach(i => fill(s"other-$i", s"other-step-$i", 100000))
+      exec(s"""INSERT INTO node_snapshots (pipeline_id, node_step_id, root_id, row_index, data) SELECT '${seed.pipeline}', NULL, '${seed.r2}', r, '{}' FROM generate_series(0, 1999) r""")
+      exec("ANALYZE node_snapshots")
+      info("rows in node_snapshots: " + queryStrings("SELECT count(*) FROM node_snapshots").head)
+      long(privilegedDb.run(sql"""EXPLAIN (ANALYZE, COSTS OFF) DELETE FROM node_snapshots s
+        WHERE s.pipeline_id = ${seed.pipeline} AND s.node_step_id = ${seed.t2}
+          AND NOT EXISTS (SELECT 1 FROM outputs o WHERE o.pipeline_id = ${seed.pipeline} AND o.node_step_id = ${seed.t2} AND false)""".as[String])).foreach(info(_))
+      long(privilegedDb.run(sql"""EXPLAIN (COSTS OFF) DELETE FROM node_snapshots s
+        WHERE s.pipeline_id = ${seed.pipeline} AND s.node_step_id = ${seed.t3}""".as[String])).foreach(info(_))
+      long(privilegedDb.run(sql"""EXPLAIN (COSTS OFF) DELETE FROM node_snapshots s
+        WHERE s.pipeline_id = ${seed.pipeline} AND s.node_step_id IS NULL AND s.root_id = ${seed.r2}""".as[String])).foreach(info(_))
+      exec("DELETE FROM node_snapshots WHERE pipeline_id LIKE 'other-%'")
+    }
+
+    "time the longest wait: an Output delete started while a 100,000-row node is being written" in {
+      exec("CREATE TABLE IF NOT EXISTS probe_statements (n serial)")
+      exec("GRANT INSERT ON probe_statements TO helio_privileged")
+      exec("GRANT USAGE ON SEQUENCE probe_statements_n_seq TO helio_privileged")
+      exec("CREATE OR REPLACE FUNCTION probe_count() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN INSERT INTO probe_statements DEFAULT VALUES; RETURN NULL; END $$")
+      exec("CREATE TRIGGER probe_count AFTER INSERT ON node_snapshots FOR EACH STATEMENT EXECUTE FUNCTION probe_count()")
+      val repo    = new NodeSnapshotRepository(ctx)
+      val outputs = new OutputRepository(ctx)
+      val rows    = Vector.tabulate(100000)(i => JsObject("id" -> JsNumber(i), "name" -> JsString(s"synthetic row $i"), "value" -> JsNumber(i * 1.5), "at" -> JsString("2026-12-26T00:00:00Z")))
+      (1 to 3).foreach { run =>
+        val seed = bareSeed()
+        exec("TRUNCATE probe_statements")
+        val guard = com.helio.infrastructure.persistence.pipelines.PipelineWriteAccess.requireLockedAction(seed.pipeline, owner)
+        val writeStart = System.nanoTime()
+        val write      = repo.replaceForOutputs(seed.pipeline, Some(seed.t3), rows, None, Some(guard))
+        // The write holds the pipeline row from its first statement; its uncommitted first batch shows as a relation lock.
+        while (queryStrings("SELECT count(*) FROM pg_stat_activity WHERE state <> 'idle' AND query ILIKE 'INSERT INTO node_snapshots%'").head == "0" && !write.isCompleted)
+          Thread.sleep(1)
+        val running   = !write.isCompleted
+        val (_, took) = ms(long(outputs.deleteWithPanelsInternal(OutputId(seed.oc), owner)))
+        long(write)
+        val writeMs = (System.nanoTime() - writeStart) / 1000000L
+        val statements = queryStrings("SELECT count(*) FROM probe_statements").head
+        info(s"run $run: delete started while the write ran=$running; delete waited and ran $took ms; write ended after $writeMs ms; insert statements $statements; saved rows left ${total(seed.pipeline)}")
+      }
+    }
+  }
+}

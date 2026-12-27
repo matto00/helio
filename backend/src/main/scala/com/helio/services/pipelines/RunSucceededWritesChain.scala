@@ -62,7 +62,7 @@ private[pipelines] trait RunSucceededWritesChain { this: PipelineRunSucceededWri
       val committedSchemas = new ConcurrentLinkedQueue[(OutputId, Vector[SchemaField])]()
       // HEL-905 (design.md Decisions 3, 4): a materialized node is one carrying >= 1 `outputs`
       // row. For each materialized node, `node_snapshots` is replaced atomically (per-node, via
-      // `overwriteRows`'s existing delete-then-insert-in-one-transaction), sequenced only after the
+      // `replaceForOutputs`'s delete-then-insert-in-one-transaction), sequenced only after the
       // whole tree walk has already completed successfully -- cross-node atomicity is explicitly
       // NOT provided (see design.md Decision 3): a mid-sequence failure leaves earlier nodes
       // updated and later ones untouched.
@@ -95,8 +95,9 @@ private[pipelines] trait RunSucceededWritesChain { this: PipelineRunSucceededWri
                   case RootKey(rid) => (None, Some(rid))
                 }
                 val nodeOutputs = outputsByNodeKey.getOrElse(nodeKey, Vector.empty)
-                val replace: Future[Unit] =
-                  if (outputHistoryRepo == null) nodeSnapshotRepo.overwriteRows(pipelineId.value, nodeStepIdOpt, nodeJsRows, explicitRootIdOpt, guard)
+                // HEL-2272: the write re-reads which Outputs are still on the node, under the guard's lock; it answers their ids.
+                val replace: Future[Set[String]] =
+                  if (outputHistoryRepo == null) nodeSnapshotRepo.replaceForOutputs(pipelineId.value, nodeStepIdOpt, nodeJsRows, explicitRootIdOpt, guard)
                   else {
                     // HEL-1271 (D9): the summary insert shares this node's replace transaction -- NOT
                     // best-effort; a failure here fails the node exactly like a snapshot-insert failure.
@@ -115,17 +116,20 @@ private[pipelines] trait RunSucceededWritesChain { this: PipelineRunSucceededWri
                     }
                     // HEL-1276 (D9): when an Output on this node opted in, the payload insert joins the same
                     // transaction and only the opted-in Outputs' points link to it. With no opt-in nothing
-                    // is built or measured.
+                    // is built or measured. HEL-2272: both are worked out from the Outputs still on the node, so
+                    // an Output deleted mid-run gets no history point and leaves no unlinked payload.
                     val optedIn = nodeOutputs.filter(o => PayloadOptIn.enabled(configsById.getOrElse(o.id.value, JsObject.empty))).map(_.id.value).toSet
-                    val historyAction: DBIO[Unit] =
-                      if (nodePayloadRepo == null || optedIn.isEmpty) outputHistoryRepo.insertAction(entries)
+                    def historyAction(present: Set[String]): DBIO[Unit] = {
+                      val kept = entries.filter(e => present(e.outputId))
+                      if (nodePayloadRepo == null || !optedIn.exists(present)) outputHistoryRepo.insertAction(kept)
                       else
                         nodePayloadRepo
                           .writeAction(pipelineId.value, nodeStepIdOpt, explicitRootIdOpt, Some(runId.value), triggerSource, now, nodeJsRows, payloadConfig)
-                          .flatMap(pid => outputHistoryRepo.insertAction(entries.map(e => if (optedIn(e.outputId)) e.copy(payloadId = pid) else e)))
-                    nodeSnapshotRepo.overwriteRowsWith(pipelineId.value, nodeStepIdOpt, nodeJsRows, explicitRootIdOpt, historyAction, guard)
+                          .flatMap(pid => outputHistoryRepo.insertAction(kept.map(e => if (optedIn(e.outputId)) e.copy(payloadId = pid) else e)))
+                    }
+                    nodeSnapshotRepo.replaceForOutputs(pipelineId.value, nodeStepIdOpt, nodeJsRows, explicitRootIdOpt, guard, historyAction)
                   }
-                replace.map { _ =>
+                replace.map { present =>
                   // HEL-905 (design.md Decision 4): per-Output shallow-union schema derivation
                   // over this node's own row set. Two Outputs on the same node get independently
                   // derived (but identical) schemas -- no sharing/caching needed at this scale.
@@ -133,7 +137,7 @@ private[pipelines] trait RunSucceededWritesChain { this: PipelineRunSucceededWri
                   // `succeeded` write won, so a run reaped after this node's commit never overwrites an Output schema.
                   val inferredFields = SchemaInferenceEngine.inferShallowFromJsObjects(nodeJsRows)
                   val schema = inferredFields.map(f => SchemaField(f.name, DataFieldType.asString(f.dataType), Some(f.nullable))).toVector
-                  nodeOutputs.foreach(o => committedSchemas.add(o.id -> schema))
+                  nodeOutputs.filter(o => present(o.id.value)).foreach(o => committedSchemas.add(o.id -> schema))
                 }
               }
             }

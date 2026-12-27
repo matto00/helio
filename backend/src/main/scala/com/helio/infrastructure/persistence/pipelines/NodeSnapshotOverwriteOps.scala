@@ -1,6 +1,7 @@
 package com.helio.infrastructure.persistence.pipelines
 
 import com.helio.domain.engine.JsonTextLength
+import org.slf4j.LoggerFactory
 import slick.jdbc.PostgresProfile.api._
 import spray.json._
 
@@ -9,6 +10,8 @@ import scala.concurrent.Future
 private[pipelines] trait NodeSnapshotOverwriteOps { self: NodeSnapshotRepository =>
 
   import NodeSnapshotFilterSql.{filterWhereFragment, orderByFragment}
+
+  private val log = LoggerFactory.getLogger(classOf[NodeSnapshotRepository])
 
   /** Atomically replace the snapshot for `(pipelineId, nodeStepId)` with
    *  `rows`. Deletes all existing rows for that node first, then bulk-inserts
@@ -29,6 +32,35 @@ private[pipelines] trait NodeSnapshotOverwriteOps { self: NodeSnapshotRepository
       guard: Option[DBIO[Unit]] = None
   ): Future[Unit] =
     ctx.withSystemContext(overwriteRowsAction(pipelineId, nodeStepId, rows, explicitRootId, guard))
+
+  /** HEL-2272 (design.md D3): the write of BOTH production writers (the run's success chain and the Output backfill), which
+   *  use no other (`NodeSnapshotWriterGuardSpec`). In one transaction: `guard` first (it takes the pipeline row
+   *  `FOR KEY SHARE`, which a delete's `FOR UPDATE` conflicts with), then the ids of the Outputs on the node NOW. With none,
+   *  nothing is written (rows of a node no Output is on are unreadable); otherwise the rows are replaced and `andThen` gets
+   *  those ids, so it links history to Outputs that still exist. Returns the ids, empty when nothing was written. */
+  def replaceForOutputs(
+      pipelineId: String,
+      nodeStepId: Option[String],
+      rows: Seq[JsObject],
+      explicitRootId: Option[String],
+      guard: Option[DBIO[Unit]],
+      andThen: Set[String] => DBIO[Unit] = _ => DBIO.successful(())
+  ): Future[Set[String]] = {
+    // Each node kind names its own column, so each read can use that column's index.
+    val outputIds = (nodeStepId, explicitRootId) match {
+      case (Some(stepId), _) => sql"SELECT id FROM outputs WHERE pipeline_id = $pipelineId AND node_step_id = $stepId".as[String]
+      case (None, Some(rid)) => sql"SELECT id FROM outputs WHERE pipeline_id = $pipelineId AND node_step_id IS NULL AND root_id = $rid".as[String]
+      case (None, None)      => sql"SELECT id FROM outputs WHERE pipeline_id = $pipelineId AND node_step_id IS NULL".as[String]
+    }
+    val action = guard.getOrElse(DBIO.successful(())).andThen(outputIds).flatMap { found =>
+      val ids = found.toSet
+      if (ids.isEmpty) {
+        log.info(s"HEL-2272: no Output is on node ${nodeStepId.orElse(explicitRootId).getOrElse("(root)")} of pipeline $pipelineId any more; its rows are not written")
+        DBIO.successful(ids)
+      } else overwriteRowsAction(pipelineId, nodeStepId, rows, explicitRootId).andThen(andThen(ids)).map(_ => ids)
+    }
+    ctx.withSystemContext(action)
+  }
 
   /** `overwriteRows` plus `andThen` (HEL-1271: the per-Output history insert) in ONE transaction,
    *  so a failing `andThen` rolls back the replace. Run as two separate `withSystemContext` calls

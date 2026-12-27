@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import { subscribeToPipelineTerminal } from "../services/pipelineRunFanout";
 import {
   getCachedHistory,
+  getForgottenCount,
   invalidateHistory,
   loadHistory,
   outputHistoryKey,
@@ -51,10 +52,11 @@ export function useOutputHistory(
 
   const history = useSyncExternalStore(subscribeHistory, () => getCachedHistory(key));
 
+  const forgotten = useSyncExternalStore(subscribeHistory, getForgottenCount);
   useEffect(() => {
     if (!enabled || getCachedHistory(key)) return;
     loadHistory(key, fetcher).catch(() => undefined);
-  }, [enabled, key, fetcher]);
+  }, [enabled, key, fetcher, forgotten]);
 
   const refetchedFor = useRef<{ key: string; compare: string | null } | null>(null);
   useEffect(() => {

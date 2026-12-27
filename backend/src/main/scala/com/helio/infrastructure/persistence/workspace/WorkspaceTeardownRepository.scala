@@ -161,8 +161,8 @@ class WorkspaceTeardownRepository(
           val pipelineIds  = taggedPipelines.map(_.id).toSet
           val sourceIds    = taggedSources.map(_.id).toSet
           val dashboardIds = taggedDashboards.map(_.id).toSet
-          // HEL-2265: locks the pipeline rows FOR UPDATE (lock (3) below does not hold a run's write off), then removes
-          // their saved rows and the pipelines.
+          // HEL-2265: locks the pipeline rows FOR UPDATE (already held from lock (3) below), then removes their saved rows
+          // and the pipelines.
           val deletePipelines  = PipelineDeletion.deleteOwnedAction(pipelineIds.toSeq, ownerUuid)
           // HEL-527/HEL-564: a tagged keyed source's (BigQuery, gcs) encrypted key goes in the same transaction as its row (no orphaned key).
           val bigQueryCredentialIds = taggedSources.flatMap(s => SourceCredentialLinks.credentialUuid(s.sourceType, s.config)).toSet

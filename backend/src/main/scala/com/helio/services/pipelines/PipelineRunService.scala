@@ -78,7 +78,7 @@ final class PipelineRunService(
     nodeSnapshotRepo: NodeSnapshotRepository = null,
     // HEL-1271 (design.md D-4): nullable-default convention mirrors nodeSnapshotRepo. When set, each
     // materialized node's per-Output history point is inserted in that node's own snapshot
-    // transaction; when null, the snapshot write is the unchanged history-free `overwriteRows`.
+    // transaction; when null, the snapshot write is the history-free `replaceForOutputs`.
     outputHistoryRepo: OutputHistoryRepository = null,
     // HEL-1276: nullable-default convention mirrors outputHistoryRepo; only consulted inside the
     // history branch of `PipelineRunSucceededWrites`, so a fixture without a payload repo writes summaries exactly as before.

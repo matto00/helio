@@ -88,9 +88,9 @@ private[pipelines] trait PipelineStepDeleteOps { self: PipelineStepRepository =>
             _ <-
               if (locks.active(LockSite.StepDeletePanelsFirst))
                 PanelRowLocks.lockForDeletion(steps = preRemoval.tailDescendants + preRow.id)
-                  .andThen(locks.lockPipelines(LockSite.StepDelete, Seq(preRow.pipelineId)))
+                  .andThen(locks.lockPipelinesForDelete(LockSite.StepDelete, Seq(preRow.pipelineId)))
               else
-                locks.lockPipelines(LockSite.StepDelete, Seq(preRow.pipelineId))
+                locks.lockPipelinesForDelete(LockSite.StepDelete, Seq(preRow.pipelineId))
                   .andThen(PanelRowLocks.lockForDeletion(steps = preRemoval.tailDescendants + preRow.id))
             // HEL-1707 D2: still owner or editor, right after lock (3); a refusal is a final answer (never retried).
             _         <- PipelineWriteAccess.requireAction(preRow.pipelineId, actor)

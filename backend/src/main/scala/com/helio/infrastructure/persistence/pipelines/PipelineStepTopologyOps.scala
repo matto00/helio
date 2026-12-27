@@ -166,9 +166,9 @@ private[pipelines] trait PipelineStepTopologyOps { self: PipelineStepRepository 
       // (`RootRemovePanelsFirst` inactive is the deadlock spec's recorded control: (3) before (1).)
       _    <-
         if (locks.active(LockSite.RootRemovePanelsFirst))
-          PanelRowLocks.lockForDeletion(roots = Seq(rootId.value)).andThen(locks.lockPipelines(LockSite.RootRemove, Seq(pipelineId.value)))
+          PanelRowLocks.lockForDeletion(roots = Seq(rootId.value)).andThen(locks.lockPipelinesForDelete(LockSite.RootRemove, Seq(pipelineId.value)))
         else
-          locks.lockPipelines(LockSite.RootRemove, Seq(pipelineId.value)).andThen(PanelRowLocks.lockForDeletion(roots = Seq(rootId.value)))
+          locks.lockPipelinesForDelete(LockSite.RootRemove, Seq(pipelineId.value)).andThen(PanelRowLocks.lockForDeletion(roots = Seq(rootId.value)))
       // HEL-1707 D2: still owner or editor, right after lock (3) and before any write.
       _    <- PipelineWriteAccess.requireAction(pipelineId.value, actor)
       rows <- stepsTable.filter(_.pipelineId === pipelineId.value).result
