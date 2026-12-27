@@ -7,7 +7,7 @@ import { memo, useEffect, useMemo, useRef } from "react";
 
 import { Select } from "../../../../shared/ui/Select";
 import { useSampleSourceNames } from "../../../sources/hooks/useSampleOffer";
-import { billedRunNote, LiveOutputSampleOffer } from "./LiveOutputSampleOffer";
+import { billedRunNote, LiveOutputSampleOffer, noSavedDataText } from "./LiveOutputSampleOffer";
 import type { usePipelineDraftPresentation } from "../../hooks/usePipelineDraftPresentation";
 import { useIdleCoalesced } from "../../hooks/useIdleCoalesced";
 import { useLiveOutputBaseline } from "../../hooks/useLiveOutputBaseline";
@@ -187,6 +187,15 @@ const LiveOutputColumnView = memo(function LiveOutputColumnView({
     [output, source, saved, history, frames.sampleTruncated],
   );
 
+  // HEL-2288: a billed node's saved rows are only worth showing once a run has saved some. Until the read says so there is
+  // no "last run" to caption; when it says never, the column says that instead of drawing an empty table.
+  const billedSaved = billed !== undefined && source?.kind === "saved";
+  const unsaved = billedSaved && !(saved?.status === "ready" && saved.materialized !== false);
+  const noSavedData =
+    billedSaved && saved?.status === "ready" && saved.materialized === false
+      ? noSavedDataText(page.canEdit, hasDraft)
+      : undefined;
+
   const collapsible = layout === "disclosure";
   const open = !collapsible || expanded;
   const eyebrow = collapsible ? (
@@ -224,7 +233,7 @@ const LiveOutputColumnView = memo(function LiveOutputColumnView({
     <section className={`live-output live-output--${layout}`} aria-label="Live Output">
       <header className="live-output__header">
         {eyebrow}
-        <Marker marker={markerOf(model.source, settling)} />
+        <Marker marker={unsaved ? "none" : markerOf(model.source, settling)} />
       </header>
       {!open ? null : outputs.length >= 2 ? (
         <Select
@@ -244,11 +253,12 @@ const LiveOutputColumnView = memo(function LiveOutputColumnView({
           saved={model.saved}
           history={model.history}
           sampleTruncated={model.sampleTruncated}
+          noSavedData={noSavedData}
         />
       )}
       {open && model.source !== null && model.source.kind !== "loading" && (
         <>
-          <p className="live-output__caption">{model.source.caption}</p>
+          {!unsaved && <p className="live-output__caption">{model.source.caption}</p>}
           {model.source.note !== null && <p className="live-output__note">{model.source.note}</p>}
         </>
       )}

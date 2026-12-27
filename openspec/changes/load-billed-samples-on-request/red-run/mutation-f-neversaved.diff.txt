@@ -1,0 +1,5 @@
+--- a/frontend/src/features/pipelines/hooks/useSavedOutputRows.ts
++++ b/frontend/src/features/pipelines/hooks/useSavedOutputRows.ts
+@@ -74 +74 @@
+-        materialized: result?.materialized,
++        materialized: undefined,

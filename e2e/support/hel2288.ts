@@ -171,16 +171,28 @@ export async function walk(page: Page, pipelineId: string, requests: Recorder): 
   await name.press("Tab");
   await page.getByRole("button", { name: "Save pipeline" }).click();
   await expect(page).toHaveURL(/\/pipelines$/);
+  // The URL changes before React commits the list. A Back in that gap never unmounts the editor, so it would not load
+  // again and the walk would count one page load short.
+  await expect(page.getByRole("region", { name: /^Rows after step/ })).toHaveCount(0);
   await page.goBack();
   await expect(page.getByRole("region", { name: /^Rows after step 1/ })).toBeVisible();
   await requests.settle();
 
   await stepRow(1).click();
+  await expect(page.getByRole("heading", { name: /^Step 1 / })).toBeVisible();
   await page.locator("#limit-count-input").fill("50");
   await requests.settle();
   // The desktop editor's only way to save a draft; the run it asks for is a read the user requested.
+  // The page opens the run stream just before it sends the save. A fast run can finish before the stream is connected, and
+  // then one of the two run-history reads never happens. The save is held until the stream has answered.
+  const streaming = page.waitForResponse(/\/run-events(\?|$)/);
+  await page.route(/\/draft\/save$/, async (route) => {
+    await streaming;
+    await route.continue();
+  });
   await page.getByRole("button", { name: "Save and run" }).click();
   await requests.settle();
+  await page.unroute(/\/draft\/save$/);
   await page.getByRole("button", { name: "Undo" }).click();
   await requests.settle();
 

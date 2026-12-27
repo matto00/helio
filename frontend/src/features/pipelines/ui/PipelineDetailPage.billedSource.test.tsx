@@ -125,13 +125,51 @@ describe("a pipeline over a billed source", () => {
     fireEvent.click(stepRow(2));
     await quiet();
 
-    expect(within(rows()).getByRole("alert")).toHaveTextContent("BigQuery refused the query.");
+    // Still shown on the other step, and not announced a second time.
+    expect(within(rows()).getByText("BigQuery refused the query.")).toBeInTheDocument();
+    expect(screen.queryAllByRole("alert")).toEqual([]);
     expect(api.sampleRequests()).toEqual([LOADED]);
 
     api.samples.bq = sampleOf(["west"]);
     await press(rows());
     expect(api.sampleRequests()).toEqual([LOADED, LOADED]);
     expect(within(rows()).getByRole("cell", { name: "west" })).toBeInTheDocument();
+  });
+
+  it("says there is no saved data, not an empty last run, before the first run", async () => {
+    await open(oneBilled);
+
+    expect(
+      within(output()).getByText("No saved data yet. Run the pipeline to populate it."),
+    ).toBeInTheDocument();
+    expect(within(output()).queryByText("Showing the last run.")).toBeNull();
+    expect(within(output()).queryByText("Rows out")).toBeNull();
+    expect(within(output()).queryByRole("table")).toBeNull();
+    expect(within(output()).queryByRole("status")).toBeNull();
+    expect(within(output()).getByRole("button", { name: READ })).toBeInTheDocument();
+  });
+
+  it("keeps the last-run caption when a run saved no rows", async () => {
+    await open({ ...oneBilled, materialized: true });
+
+    expect(within(output()).getByText("Showing the last run.")).toBeInTheDocument();
+    expect(within(output()).getByText("Rows out")).toBeInTheDocument();
+    expect(within(output()).queryByText(/No saved data yet/)).toBeNull();
+  });
+
+  it("announces a failed load once, from the button that was pressed", async () => {
+    const { api } = await open(oneBilled);
+    api.samples.bq = "BigQuery refused the query.";
+    await press(rows());
+
+    // All three places show it; only the step table's, which was pressed, is an alert.
+    expect(screen.getAllByText("BigQuery refused the query.")).toHaveLength(3);
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+    expect(within(rows()).getByRole("alert")).toHaveTextContent("BigQuery refused the query.");
+
+    await press(card());
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+    expect(within(card()).getByRole("alert")).toHaveTextContent("BigQuery refused the query.");
   });
 
   it("keeps the rows while a refresh runs and after it fails", async () => {

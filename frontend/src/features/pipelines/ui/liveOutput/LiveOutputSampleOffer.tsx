@@ -19,6 +19,12 @@ export function billedRunNote(
   return null;
 }
 
+/** A billed node whose Output no run has saved rows for: what to do about it, in words the caller can act on. */
+export function noSavedDataText(canEdit: boolean, hasDraft: boolean): string {
+  if (!canEdit) return "No saved data yet.";
+  return `No saved data yet. ${hasDraft ? "Save & run" : "Run the pipeline"} to populate it.`;
+}
+
 export function LiveOutputSampleOffer({
   pipelineId,
   sample,

@@ -21,6 +21,8 @@ export interface SourceSampleEntry {
   /** The last good sample: kept while a refresh is loading, and after a failed refresh. */
   sample?: SourceSample;
   error?: string;
+  /** HEL-2288: the read button that was pressed for the latest request: the one place that announces its failure. */
+  announcer?: string;
   /** `Date.now()` when the latest request was sent. */
   requestedAt: number;
 }
@@ -49,6 +51,8 @@ export interface FetchSourceSampleArg {
   pipelineId?: string;
   /** HEL-2288: the user asked for this read; needed for a source that bills for every read. */
   load?: boolean;
+  /** HEL-2288: the pressed button's id (see `SourceSampleEntry.announcer`). */
+  announcer?: string;
   /** HEL-2288: read again when the held entry was requested before this time (once per page visit). */
   staleBefore?: number;
 }
@@ -117,6 +121,7 @@ const sourceSamplesSlice = createSlice({
         state.entries[sourceId] = {
           status: "loading",
           sample: state.entries[sourceId]?.sample,
+          announcer: action.meta.arg.announcer,
           requestedAt: Date.now(),
         };
       })
@@ -138,6 +143,7 @@ const sourceSamplesSlice = createSlice({
           status: refused ? "waiting" : "error",
           sample: state.entries[sourceId]?.sample,
           error: refused ? undefined : message,
+          announcer: state.entries[sourceId]?.announcer,
           requestedAt: state.entries[sourceId]?.requestedAt ?? Date.now(),
         };
       })

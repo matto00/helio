@@ -70,6 +70,8 @@ test.describe("HEL-2288 samples of billed sources load on request", () => {
     await page.getByRole("button", { name: /^Step 2:/ }).click();
     await expect(rows.getByRole("cell", { name: "row-4" })).toBeVisible();
     await page.getByRole("button", { name: /^Step 1:/ }).click();
+    // Both steps' editors have this input: wait for step 1's, or the value can land in step 2's.
+    await expect(page.getByRole("heading", { name: /^Step 1 / })).toBeVisible();
     await page.locator("#limit-count-input").fill("2");
     await expect(rows.getByRole("cell", { name: "row-1" })).toBeVisible();
     await expect(rows.getByRole("cell", { name: "row-4" })).toBeHidden();

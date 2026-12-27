@@ -109,7 +109,7 @@ describe("a billed joined source", () => {
   });
 
   it("says after its read that a joined source over 1,000 rows needs a run", async () => {
-    const { api } = await open(billedJoin);
+    const { api } = await open({ ...billedJoin, materialized: true });
     api.samples.bq = sampleOf(["north"], { truncated: true, sourceRowCount: 5000 });
     await click(stepRow(2));
     await click(within(rows()).getByRole("button", { name: "Read a sample of events" }));

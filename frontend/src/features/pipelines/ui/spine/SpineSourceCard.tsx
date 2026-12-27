@@ -115,7 +115,7 @@ export const SpineSourceCard = memo(function SpineSourceCard({
           (sampleLabel.canLoad ? (
             <SampleReadButton pipelineId={pipelineId} sourceIds={sourceIds} focusRef={nameRef} />
           ) : (
-            <span className="spine-card__meta">{VIEWER_SAMPLE_TEXT}</span>
+            <span className="spine-card__meta spine-card__meta--wrap">{VIEWER_SAMPLE_TEXT}</span>
           ))}
       </div>
       {!readOnly && (

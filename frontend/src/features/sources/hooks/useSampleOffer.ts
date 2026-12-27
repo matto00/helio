@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useId } from "react";
 
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { useBilledSourceIds } from "../../pipelines/state/billedSources";
@@ -27,6 +27,8 @@ export interface SampleOffer {
   reading: boolean;
   /** The server's curated messages of the sources whose last read failed. */
   errors: string[];
+  /** This button was the one pressed for a failed read, so its message is announced. */
+  announce: boolean;
   /** One request for each offered source that is not already being read. */
   load: () => void;
 }
@@ -50,13 +52,16 @@ export function useSampleOffer(pipelineId: string, sourceIds: readonly string[])
       ? `Read a sample of ${name}`
       : `Read samples of ${sourceIds.length} sources`;
 
+  // Several places offer the same read; only the one that was pressed announces how it went.
+  const announcer = useId();
+  const announce = sourceIds.some((id) => entries[id]?.announcer === announcer);
+
   const load = useCallback(() => {
     for (const sourceId of sourceIds) {
-      void dispatch(
-        fetchSourceSample({ sourceId, pipelineId, force: true, load: billed.has(sourceId) }),
-      );
+      const arg = { sourceId, pipelineId, force: true, load: billed.has(sourceId), announcer };
+      void dispatch(fetchSourceSample(arg));
     }
-  }, [dispatch, sourceIds, pipelineId, billed]);
+  }, [dispatch, sourceIds, pipelineId, billed, announcer]);
 
-  return { label, reading, errors: [...new Set(errors)], load };
+  return { label, reading, errors: [...new Set(errors)], announce, load };
 }

@@ -53,6 +53,8 @@ export interface FakeOptions {
   outputs?: Output[];
   billedSourceIds?: string[];
   callerRole?: PipelineCallerRole;
+  /** Whether a run has saved the Outputs' rows (none, when it has). */
+  materialized?: boolean;
 }
 
 export interface FakeApi {
@@ -127,7 +129,9 @@ export function installFakeApi(options: FakeOptions): FakeApi {
     if (path === "/api/pipelines/pipe-1/outputs") return ok({ items: outputs });
     if (path.endsWith("/capabilities")) return ok({ columns: [], capabilities: {} });
     if (path.endsWith("/panels")) return ok([]);
-    if (path.endsWith("/rows")) return ok({ items: [], total: 0 });
+    if (path.endsWith("/rows")) {
+      return ok({ items: [], total: 0, materialized: options.materialized ?? false });
+    }
     if (path.endsWith("/history")) return ok({ points: [] });
     if (path === "/api/pipeline-step-catalog" || path === "/api/pipeline-shapes") {
       return ok({ items: [] });

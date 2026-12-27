@@ -83,6 +83,11 @@
   white-space: nowrap;
 }
 
+/* HEL-2288: a sentence on a card (who can load a billed sample) wraps instead of being cut. */
+.spine-card__meta--wrap {
+  white-space: normal;
+}
+
 .spine-card__menu {
   flex: none;
   margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) 0 0;

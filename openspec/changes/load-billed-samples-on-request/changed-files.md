@@ -22,6 +22,19 @@ Frontend guards (no mutation): "is busy while reading, and a second press sends 
 both stop a second request), "still writes at once on Save without a draft" (a mutation of the sheet's `draft` input stayed
 green: the page's routing decides the write), "survive a saved definition replacing the roots".
 
+## Fixes before evaluation
+
+- `LiveOutputColumn`/`LiveOutputBody`/`useSavedOutputRows`: a billed node whose Output was never saved says so (the rows
+  read's `materialized`), with no empty table and no "last run" caption.
+- `sourceSamplesSlice`/`useSampleOffer`/`SampleReadButton`: only the pressed button announces a failed load.
+- `SpineSourceCard`, `PipelineSpine.layout.css`: the viewer sentence wraps.
+- `e2e/support/hel2288.ts`, the spec: three races in the walk, each reproduced or seen in a page snapshot, fixed without
+  changing an expected count. (1) `goBack` before React committed the list left the editor mounted: forced, it gives the
+  failing counts. (2) A run stream that connects after a fast run finished drops one `run-history` read: forced with a
+  late stream, it gives 1 instead of 2; the save now waits for the stream. This race is in the page on main too.
+  (3) A fill could land in step 2's editor before step 1's had rendered.
+- Mutations: `red-run/mutation-f-{neversaved,zerorows,announce}`.
+
 ## Groups 1, 2 and 4
 
 - `backend/src/test/scala/com/helio/api/routes/sources/BigQueryFlagRoutesSpec.scala`, `services/sources/BigQuerySourceServiceSpec.scala` — sample with `load=true`

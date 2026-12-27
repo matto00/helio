@@ -75,6 +75,8 @@ Billed nodes are shown from samples in the browser, with or without a draft. The
 - Messages that are written for a draft ("runs on Save & run", "Too large to preview before saving", "It will retry on your next change") get a wording without a draft. An AI step is not evaluated, as in a draft.
 - Samples: on a pipeline with a billed node, the sources those nodes read are captured, secondaries included (the sample endpoint already allows them). Billed ones wait for the button.
 
+A viewer and `noSample`: a billed source the viewer may not sample keeps the node `waiting`, with the explanation and no button (D4, D7); only a free source that cannot be sampled, or an image, makes a node `noSample`.
+
 A pipeline without a billed source takes none of these branches.
 
 ### D6. When a loaded sample is still correct
@@ -100,7 +102,7 @@ Reload and sign-out start empty.
 | Live Output | the Output's node is `waiting` | the last run's saved rows with their caption, plus one line and the button |
 | Output editor preview | the node is `waiting` | the empty state with the button |
 
-Button: "Read a sample of <name>"; with several missing for that place "Read samples of <n> sources", one request each. The name wraps. It is a root's name or the caller's own source's, else "Read a sample of the joined source". It is a real `<button>` and its accessible name is its text. While loading it is disabled and says "Reading <name>…". A failure shows the server's curated message in the same place with the button again; nothing retries by itself. When the button disappears, focus moves to the region's heading. A viewer gets the text of D4 and no button. A viewer who owns the source may load it; steps that only the server can evaluate then show the calm "after a run" text, because `/draft-preview` needs an editor.
+Button: "Read a sample of <name>"; with several missing for that place "Read samples of <n> sources", one request each. The name wraps. It is a root's name or the caller's own source's, else "Read a sample of the joined source". It is a real `<button>` and its accessible name is its text. While loading it is disabled and says "Reading <name>…". A failure shows the server's curated message in the same place with the button again; nothing retries by itself. When the button disappears, focus moves to the region's heading. For a billed node whose Output no run has ever saved rows for (`materialized: false` on the rows read it already makes), the live Output says "No saved data yet" in place of an empty table and the "last run" caption, and a failed load is shown in every place but announced as an alert only by the button that was pressed. A viewer gets the text of D4 and no button. A viewer who owns the source may load it; steps that only the server can evaluate then show the calm "after a run" text, because `/draft-preview` needs an editor.
 
 The name in every text, label and accessible name is "the joined source" when the caller cannot see the source. A joined source that was not loaded yet reads "Sample not loaded", not "Sample unavailable".
 

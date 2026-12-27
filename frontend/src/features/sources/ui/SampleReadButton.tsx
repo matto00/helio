@@ -15,7 +15,7 @@ interface SampleReadButtonProps {
 /** HEL-2288 (design.md D7): the one button that reads a source which bills for every read, with the reason of a failed
  *  read above it. Nothing is read again until it is pressed. */
 export function SampleReadButton({ pipelineId, sourceIds, focusRef }: SampleReadButtonProps) {
-  const { label, reading, errors, load } = useSampleOffer(pipelineId, sourceIds);
+  const { label, reading, errors, announce, load } = useSampleOffer(pipelineId, sourceIds);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   useLayoutEffect(() => {
@@ -29,7 +29,7 @@ export function SampleReadButton({ pipelineId, sourceIds, focusRef }: SampleRead
   return (
     <div className="sample-read">
       {errors.map((message) => (
-        <p key={message} className="sample-read__error" role="alert">
+        <p key={message} className="sample-read__error" role={announce ? "alert" : undefined}>
           {message}
         </p>
       ))}
