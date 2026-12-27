@@ -88,6 +88,14 @@
     "icon": { "type": "generic", "key": "webhook" }
   },
   {
+    "id": "twitch",
+    "displayName": "Twitch",
+    "kind": "twitch",
+    "transport": "http",
+    "authTypes": ["oauth2"],
+    "icon": { "type": "generic", "key": "radio" }
+  },
+  {
     "id": "google_sheets",
     "displayName": "Google Sheets",
     "kind": "rest_api",

@@ -17,6 +17,7 @@ describe("connector brands (HEL-2181)", () => {
       "gcs",
       "s3",
       "webhook",
+      "twitch",
       "google_sheets",
     ]);
   });

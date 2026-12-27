@@ -8,7 +8,8 @@
     "gcsSource": false,
     "bigquerySource": false,
     "s3Source": false,
-    "webhookSource": false
+    "webhookSource": false,
+    "twitchSource": false
   },
   "preferences": { "zoomLevels": {} },
   "emailVerification": "unavailable"

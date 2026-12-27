@@ -1,0 +1,147 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1686 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/api/protocols/sources/TwitchWireSeamSpec.scala:4:8: object TwitchGrantStatusResponse is not a member of package com.helio.api.protocols.auth
+[error] import com.helio.api.protocols.auth.TwitchGrantStatusResponse
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/api/protocols/sources/TwitchWireSeamSpec.scala:5:8: object TwitchDataset is not a member of package com.helio.domain.model
+[error] import com.helio.domain.model.TwitchDataset
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/api/protocols/sources/TwitchWireSeamSpec.scala:20:7: not found: value TwitchGrantStatusResponse
+[error]       TwitchGrantStatusResponse(true, false, Some("streamer_one"), Some(Vector("moderator:read:followers")), Some("2026-12-25T12:00:00Z")).toJson shouldBe
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/api/protocols/sources/TwitchWireSeamSpec.scala:22:7: not found: value TwitchGrantStatusResponse
+[error]       TwitchGrantStatusResponse(false, true, Some("streamer_one"), None, None).toJson shouldBe wire.fields("grantStatusReconnect")
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/api/protocols/sources/TwitchWireSeamSpec.scala:23:46: not found: type TwitchCreateSourceRequest
+[error]       wire.fields("createRequest").convertTo[TwitchCreateSourceRequest].config.dataset shouldBe Some("current_stream")
+[error]                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/api/protocols/sources/TwitchWireSeamSpec.scala:24:7: not found: value TwitchSourceConfigPayload
+[error]       TwitchSourceConfigPayload(Some("current_stream"), Some("1001"), Some("streamer_one")).toJson shouldBe wire.fields("sourceConfig")
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/api/protocols/sources/TwitchWireSeamSpec.scala:25:7: not found: value TwitchDataset
+[error]       TwitchDataset.all.map(_.id) shouldBe wire.fields("datasets").convertTo[Vector[String]]
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/api/routes/twitch/TwitchConnectSpec.scala:84:86: object TokenHashing is not a member of package com.helio.services.auth
+[error]                  VALUES (gen_random_uuid(), $ownerA::uuid, ${com.helio.services.auth.TokenHashing.sha256Hex(pat)}, 'pat', now())""")
+[error]                                                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:19:8: object TwitchHttp is not a member of package com.helio.services.twitch
+[error] import com.helio.services.twitch.{TwitchHttp, TwitchSettings, TwitchTokenClient, TwitchTokenProvider}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:117:78: not found: type TwitchSettings
+[error]   protected def buildRoutes(resolver: FeatureFlagResolver = flags(), twitch: TwitchSettings = settings()): ApiRoutes = {
+[error]                                                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:86:29: not found: type TwitchSettings
+[error]   protected def settings(): TwitchSettings = TwitchSettings(
+[error]                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/domain/connectors/TwitchBrandSpec.scala:24:48: value TwitchSource is not a member of object com.helio.domain.features.FeatureFlags
+[error]       brand.feature shouldBe Some(FeatureFlags.TwitchSource)
+[error]                                                ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/infrastructure/persistence/V114BackfillSignupEventsSpec.scala:103:9: A try without a catch or finally is equivalent to putting its body in a block; no exceptions are handled.
+[warn]         try {
+[warn]         ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/infrastructure/persistence/dashboards/DashboardLayoutRepairRlsSpec.scala:165:17: reference to ctx is ambiguous;
+[warn] it is both defined in the enclosing class DashboardLayoutRepairRlsSpec and inherited in the enclosing anonymous class as value ctx (defined in class DashboardRepository)
+[warn] In Scala 2, symbols inherited from a superclass shadow symbols defined in an outer scope.
+[warn] Such references are ambiguous in Scala 3. To continue using the inherited symbol, write `this.ctx`.
+[warn] Or use `-Wconf:msg=legacy-binding:s` to silence this warning. [quickfixable]
+[warn]           await(ctx.withSystemContext(sqlu"""UPDATE dashboards SET layout = $concurrent WHERE id = ${i.value}"""))
+[warn]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/services/twitch/TwitchRefreshSpec.scala:6:45: object twitch is not a member of package com.helio.infrastructure.persistence
+[error] import com.helio.infrastructure.persistence.twitch.TwitchGrantRepository
+[error]                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/services/twitch/TwitchRefreshSpec.scala:22:25: not found: type TwitchTokenProvider
+[error]   private def access(p: TwitchTokenProvider, within: FiniteDuration = 10.seconds) = p.access(user, within.fromNow)
+[error]                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/services/twitch/TwitchRefreshSpec.scala:25:15: not found: type TwitchGrantRepository
+[error]       extends TwitchGrantRepository(context, new ConnectorCredentialRepository(context, keyedBackend)(testEc))(testEc) {
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/services/twitch/TwitchRefreshSpec.scala:25:37: no arguments allowed for nullary constructor Object: (): Object
+[error]       extends TwitchGrantRepository(context, new ConnectorCredentialRepository(context, keyedBackend)(testEc))(testEc) {
+[error]                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/services/twitch/TwitchRefreshSpec.scala:28:56: value storeRefreshed is not a member of AnyRef
+[error]       hook(attempts.incrementAndGet()).getOrElse(super.storeRefreshed(u, startedFrom, accessToken, refreshToken, expiresIn))
+[error]                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:144:56: not found: type TwitchTokenProvider
+[error]   protected def provider(repo: TwitchGrantRepository): TwitchTokenProvider = new TwitchTokenProvider(repo, tokenClient())(typedSystem)
+[error]                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:16:45: object twitch is not a member of package com.helio.infrastructure.persistence
+[error] import com.helio.infrastructure.persistence.twitch.TwitchGrantRepository
+[error]                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:144:32: not found: type TwitchGrantRepository
+[error]   protected def provider(repo: TwitchGrantRepository): TwitchTokenProvider = new TwitchTokenProvider(repo, tokenClient())(typedSystem)
+[error]                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:138:48: not found: type TwitchGrantRepository
+[error]   protected def grantRepo(context: DbContext): TwitchGrantRepository =
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/services/twitch/TwitchRefreshSpec.scala:50:30: no type parameters for method sequence: (in: CC[scala.concurrent.Future[A]])(implicit bf: scala.collection.BuildFrom[CC[scala.concurrent.Future[A]],A,To], executor: scala.concurrent.ExecutionContext): scala.concurrent.Future[To] exist so that it can be applied to arguments (IndexedSeq[Nothing])
+[error]  --- because ---
+[error] argument expression's type is not compatible with formal parameter type;
+[error]  found   : IndexedSeq[Nothing]
+[error]  required: ?CC[scala.concurrent.Future[?A]]
+[error]       val all = await(Future.sequence((1 to 8).map(i => access(if (i % 2 == 0) one else two))))
+[error]                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/services/twitch/TwitchRefreshSpec.scala:50:51: type mismatch;
+[error]  found   : IndexedSeq[Nothing]
+[error]  required: CC[scala.concurrent.Future[A]]
+[error]       val all = await(Future.sequence((1 to 8).map(i => access(if (i % 2 == 0) one else two))))
+[error]                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/services/twitch/TwitchValidationSpec.scala:18:65: not found: type TwitchValidationPass
+[error]   private def pass(tiers: Set[UserTier] = Set(UserTier.Owner)): TwitchValidationPass = {
+[error]                                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/services/twitch/TwitchValidationSpec.scala:20:9: not found: type TwitchValidationPass
+[error]     new TwitchValidationPass(repo, provider(repo), () => tiers)
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/services/twitch/TwitchValidationSpec.scala:23:23: not found: type TwitchTokenProvider
+[error]   private def read(p: TwitchTokenProvider) = p.access(user, 12.seconds.fromNow)
+[error]                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:81:31: not found: type TwitchHttp
+[error]   protected def twitchHttp(): TwitchHttp = new TwitchHttp(fake.base, fake.base, onlyLoopback, (_, _) => false)
+[error]                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:81:48: not found: type TwitchHttp
+[error]   protected def twitchHttp(): TwitchHttp = new TwitchHttp(fake.base, fake.base, onlyLoopback, (_, _) => false)
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:81:81: missing argument list for method onlyLoopback in trait TwitchFixture
+[error] Unapplied methods are only converted to functions when a function type is expected.
+[error] You can make this conversion explicit by writing `onlyLoopback _` or `onlyLoopback(_)` instead of `onlyLoopback`.
+[error]   protected def twitchHttp(): TwitchHttp = new TwitchHttp(fake.base, fake.base, onlyLoopback, (_, _) => false)
+[error]                                                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:86:46: not found: value TwitchSettings
+[error]   protected def settings(): TwitchSettings = TwitchSettings(
+[error]                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:87:5: not found: value clientId
+[error]     clientId = Some(fake.ClientId), clientSecret = Some(fake.ClientSecret),
+[error]     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:87:37: not found: value clientSecret
+[error]     clientId = Some(fake.ClientId), clientSecret = Some(fake.ClientSecret),
+[error]                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:88:5: not found: value redirectUri
+[error]     redirectUri = Some("https://api.helio.test/api/twitch/oauth/callback"), http = Some(twitchHttp()), secretBackend = Some(keyedBackend)
+[error]     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:88:77: not found: value http
+[error]     redirectUri = Some("https://api.helio.test/api/twitch/oauth/callback"), http = Some(twitchHttp()), secretBackend = Some(keyedBackend)
+[error]                                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:88:104: not found: value secretBackend
+[error]     redirectUri = Some("https://api.helio.test/api/twitch/oauth/callback"), http = Some(twitchHttp()), secretBackend = Some(keyedBackend)
+[error]                                                                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:134:14: unknown parameter name: twitch
+[error]       twitch = twitch
+[error]              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:139:9: not found: type TwitchGrantRepository
+[error]     new TwitchGrantRepository(context, new ConnectorCredentialRepository(context, keyedBackend)(testEc))(testEc)
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:141:32: not found: type TwitchTokenClient
+[error]   protected def tokenClient(): TwitchTokenClient =
+[error]                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:142:9: not found: type TwitchTokenClient
+[error]     new TwitchTokenClient(twitchHttp(), fake.ClientId, fake.ClientSecret, "https://api.helio.test/api/twitch/oauth/callback")(testEc)
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala:144:82: not found: type TwitchTokenProvider
+[error]   protected def provider(repo: TwitchGrantRepository): TwitchTokenProvider = new TwitchTokenProvider(repo, tokenClient())(typedSystem)
+[error]                                                                                  ^
+[warn] two warnings found
+[error] 40 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] elapsed time: 32 s, cache 94%, 16 disk cache hits, 1 onsite task
