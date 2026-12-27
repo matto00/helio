@@ -11,6 +11,13 @@
 // verbatim -- see that type's own doc for why (one shape, one deny-copy mapping).
 import type { CostReason } from "../../pipelines/types/pipelineStep";
 import type { BigQuerySourceConfig, BigQuerySourceConfigBody } from "./bigQuerySourceConfig";
+import type {
+  CsvSourceConfig,
+  ImageSourceConfig,
+  PdfSourceConfig,
+  TextSourceConfig,
+} from "./fileSourceConfig";
+import type { SnowflakeSourceConfig, SnowflakeSourceConfigBody } from "./snowflakeSourceConfig";
 import type { GcsSourceConfig, GcsSourceConfigBody, GcsObjectFormat } from "./gcsSourceConfig";
 import type { RestApiSourceConfig, SqlSourceConfig } from "./restSqlSourceConfig";
 import type { S3ObjectFormat, S3SourceConfig, S3SourceConfigBody } from "./s3SourceConfig";
@@ -29,11 +36,10 @@ export type DataSourceKind =
   | "bigquery"
   | "gcs"
   | "s3"
-  | "webhook";
+  | "webhook"
+  | "snowflake";
 
-export interface CsvSourceConfig {
-  path: string;
-}
+export type { CsvSourceConfig, ImageSourceConfig, PdfSourceConfig, TextSourceConfig };
 
 export type {
   RestApiAuth,
@@ -93,6 +99,13 @@ export interface S3Source extends DataSourceBase {
   config: S3SourceConfig;
 }
 
+// HEL-542: a Snowflake source (config in `snowflakeSourceConfig.ts`).
+export type { SnowflakeSourceConfig, SnowflakeSourceConfigBody };
+export interface SnowflakeSource extends DataSourceBase {
+  type: "snowflake";
+  config: SnowflakeSourceConfig;
+}
+
 // HEL-604: an incoming webhook source, which receives rows (config in `webhookSourceConfig.ts`).
 export interface WebhookSource extends DataSourceBase {
   type: "webhook";
@@ -109,33 +122,9 @@ export interface DatasetSource extends DataSourceBase {
   type: "dataset";
 }
 
-// HEL-215: plain text / Markdown connector. `sourceUrl` is present only for
-// URL-ingested sources (refresh re-fetches); absent for uploads (refresh
-// re-reads the stored file).
-export interface TextSourceConfig {
-  path: string;
-  sourceUrl?: string;
-}
-
 export interface TextSource extends DataSourceBase {
   type: "text";
   config: TextSourceConfig;
-}
-
-// HEL-214: PDF connector. Same shape as TextSourceConfig — `sourceUrl` is
-// present only for URL-ingested sources (refresh re-fetches); absent for
-// uploads (refresh re-reads the stored file).
-export interface PdfSourceConfig {
-  path: string;
-  sourceUrl?: string;
-}
-
-// HEL-216: image connector. Config shape is identical to `TextSourceConfig`
-// — `sourceUrl` is present only for URL-ingested sources (refresh
-// re-fetches); absent for uploads (refresh re-reads the stored file).
-export interface ImageSourceConfig {
-  path: string;
-  sourceUrl?: string;
 }
 
 export interface PdfSource extends DataSourceBase {
@@ -159,7 +148,8 @@ export type DataSource =
   | BigQuerySource
   | GcsSource
   | S3Source
-  | WebhookSource;
+  | WebhookSource
+  | SnowflakeSource;
 
 // Used by multiple consumers (SourceDetailPanel, refresh dispatcher) so we
 // lift them out of the call sites.

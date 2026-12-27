@@ -9,5 +9,6 @@ export type SourceType =
   | "bigquery"
   | "gcs"
   | "s3"
+  | "snowflake"
   | "webhook";
 export type Step = "configure" | "preview";

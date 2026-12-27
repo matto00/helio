@@ -1,8 +1,8 @@
 package com.helio.domain.engine
 
-import com.helio.domain.connectors.{LargeReadGate, MultiObjectMessages, SqlTls}
+import com.helio.domain.connectors.{LargeReadGate, MultiObjectMessages, SnowflakeMessages, SqlTls}
 import com.helio.domain.features.FeatureFlags
-import com.helio.domain.model.{BigQuerySource, DataSource, GcsSource, RestApiConfig, RestSource, S3Source, SqlSource}
+import com.helio.domain.model.{BigQuerySource, DataSource, GcsSource, RestApiConfig, RestSource, S3Source, SnowflakeSource, SqlSource}
 import spray.json.{JsNull, JsNumber, JsValue}
 
 import java.util.{HashMap => JHashMap}
@@ -120,7 +120,7 @@ object SourceReadLimits {
   def isLimitError(err: String): Boolean = {
     val e = withoutPagePrefix(err)
     e == FeatureFlags.GoogleSheetsOffMessage || e == FeatureFlags.GcsSourceOffMessage || e == FeatureFlags.BigQuerySourceOffMessage || e == FeatureFlags.S3SourceOffMessage || e.contains(ObjectTooLargeMarker) || e == TooManyValuesMessage || e == SqlTls.RefusedMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage ||
-    e == NestedNamesTooLongMessage || SchemaReadLimits.isLimitError(e) || MultiObjectMessages.isMessage(e) || e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
+    e == NestedNamesTooLongMessage || SchemaReadLimits.isLimitError(e) || MultiObjectMessages.isMessage(e) || SnowflakeMessages.isLimitError(e) || e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
     e.startsWith(BodyTooLargePrefix) || e.startsWith(MaxRequestsPrefix) || e.startsWith(StoredBodyLimitPrefix) ||
     e.startsWith(SqlPostgresFetchPrefix) || e.startsWith(SqlMysqlFetchPrefix) || e.startsWith(SqlBudgetPrefix) || isHeaderRowLimit(e) || e.startsWith(StoredRowCapPrefix) || e.startsWith(BigQueryTotalPrefix)
   }
@@ -354,6 +354,7 @@ object SourceReadLimits {
       case b: BigQuerySource => b.config.rowCap
       case g: GcsSource      => g.config.rowCap
       case x: S3Source       => x.config.rowCap
+      case s: SnowflakeSource => s.config.rowCap
       case _             => None
     }
     configured.fold[Either[String, Int]](Right(DefaultRowCap))(n =>

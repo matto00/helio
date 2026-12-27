@@ -1,0 +1,92 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/)
+[info] compiling 3 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+13:16:32,955 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+13:16:32,955 |-INFO in ch.qos.logback.classic.util.ContextInitializer@62478f3d - No custom configurators were discovered as a service.
+13:16:32,955 |-INFO in ch.qos.logback.classic.util.ContextInitializer@62478f3d - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:16:32,956 |-INFO in ch.qos.logback.classic.util.ContextInitializer@62478f3d - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:16:32,957 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+13:16:32,959 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+13:16:33,011 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+13:16:33,014 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3075b45e - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+13:16:33,014 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+13:16:33,017 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+13:16:33,018 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3075b45e - value "plain" substituted for "${LOG_APPENDER}"
+13:16:33,018 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+13:16:33,018 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+13:16:33,018 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+13:16:33,023 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+13:16:33,035 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+13:16:33,035 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+13:16:33,035 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+13:16:33,036 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3075b45e - value "INFO" substituted for "${LOG_LEVEL}"
+13:16:33,036 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+13:16:33,036 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3075b45e - value "plain" substituted for "${LOG_APPENDER}"
+13:16:33,036 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+13:16:33,036 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@6214d8c3 - End of configuration.
+13:16:33,036 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@2e3882fe - Registering current configuration as safe fallback point
+13:16:33,039 |-INFO in ch.qos.logback.classic.util.ContextInitializer@62478f3d - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 80 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+13:16:33.041 INFO  [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (4) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+13:16:33.065 INFO  [snowflake-stub-server-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] SnowflakeLimitsSpec:
+[info] the default limits
+[info] - should be the ones of the design
+[info] one giant value
+[info] - should be refused after about 4,000,000 characters, the rest left unread *** FAILED ***
+[info]   40043472 was greater than or equal to 4000000, but 40043472 was not less than 6291456 (SnowflakeLimitsSpec.scala:49)
+[info] a small gzip part that expands past 256 MiB
+[info] - should be refused at the total, having held one piece
+[info] the reply total
+[info] - should count every part and every status reply together
+[info] a row of many large values
+[info] - should stop part way through the row, under the total, before its last value is read
+[info] rows that pass the total across parts
+[info] - should fail the read and ask for no further part
+[info] a partition over 8 MiB expanded
+[info] - should return its rows in order up to the row cap
+[info] - should be read unchanged when it is not compressed
+[info] a full rows pool
+[info] - should refuse the read busy and keep nothing
+[info] a fifth request of one owner
+[info] - should be refused busy without being sent
+13:16:52.005 INFO  [snowflake-stub-pekko.actor.default-dispatcher-11] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SnowflakeReplyReaderSpec:
+[info] the reply reader
+[info] - should read the same rows whatever the chunk split
+[info] - should keep the columns in the order of the result
+[info] - should map every type as specified, with nullability
+[info] - should keep a value in any other form as its text, and turn non-finite and unreadable numbers into null or text
+[info] - should read rows that arrive before their metadata, up to 8 MiB of them
+[info] - should fail a result with rows and no schema at all, two columns of one name, and more than 8 names of one hash code
+[info] - should refuse a row with more or fewer cells than columns
+[info] - should refuse an incomplete result (391908) and a reply cut before its end
+[info] - should stop at the wanted row count and leave the rest unread
+[info] - should refuse a value of more than 4,000,000 characters while it is still arriving *** FAILED ***
+[info]   40042496 was not less than 5242880 (SnowflakeReplyReaderSpec.scala:162)
+[info] - should accept a value of exactly 4,000,000 characters and refuse one more *** FAILED ***
+[info]   Right(SnowflakeReply(Some("090001"), Some("01a2b3c4-0000"), Some(1))) was not equal to Left("The Snowflake result holds a value of more than 4,000,000 characters, which a Snowflake read does not accept; select a shorter value (for example with LEFT())") (SnowflakeReplyReaderSpec.scala:168)
+[info] - should stop part way through a row that passes the total, keeping no more than the total
+[info] - should price every cell, a null too
+[info] [hel1468-guard] ScalaTest summary: failed=3 aborted=0 unreadable=0
+[info] Run completed in 20 seconds, 580 milliseconds.
+[info] Total number of tests run: 23
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 20, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.SnowflakeLimitsSpec
+[error] 	com.helio.domain.connectors.SnowflakeReplyReaderSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 23 s, cache 93%, 27 disk cache hits, 2 onsite tasks

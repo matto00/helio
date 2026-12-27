@@ -88,6 +88,14 @@
     "icon": { "type": "generic", "key": "webhook" }
   },
   {
+    "id": "snowflake",
+    "displayName": "Snowflake",
+    "kind": "snowflake",
+    "transport": "http",
+    "authTypes": ["key_pair"],
+    "icon": { "type": "generic", "key": "warehouse" }
+  },
+  {
     "id": "google_sheets",
     "displayName": "Google Sheets",
     "kind": "rest_api",

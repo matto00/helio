@@ -1,7 +1,7 @@
 package com.helio.domain.engine
 
 import com.helio.domain.connectors.{ClaimBudget, JsonValueScan, RestRowEstimate, RowsHold, RowsUnit, SourceRowsPool, SqlReadCaps, WeightedReadPool}
-import com.helio.domain.model.{BigQuerySource, GcsSource, S3Source, CsvSource, DataSource, DatasetSource, PdfSource, RestSource, SqlSource, TextSource, WebhookSource}
+import com.helio.domain.model.{BigQuerySource, GcsSource, S3Source, SnowflakeSource, CsvSource, DataSource, DatasetSource, PdfSource, RestSource, SqlSource, TextSource, WebhookSource}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.sources.{CsvLimits, WebhookPayloadReader}
 import PipelineRowJson.{Row, parseStaticRows}
@@ -86,6 +86,8 @@ private[engine] trait EnginePreReadOps { this: InProcessPipelineEngine =>
     case (g: GcsSource, _) => SourceReadLimits.rowCap(g).fold(_ => 0L, cap => SourceReadLimits.objectClaimBytes(cap + 1))
     // HEL-568: an `s3` read claims exactly as a `gcs` one does.
     case (x: S3Source, _)  => SourceReadLimits.rowCap(x).fold(_ => 0L, cap => SourceReadLimits.objectClaimBytes(cap + 1))
+    // HEL-542: a Snowflake read claims as a BigQuery one does (the driver's own claim).
+    case (s: SnowflakeSource, _) => SourceReadLimits.rowCap(s).fold(_ => 0L, cap => SourceReadLimits.bigQueryClaimBytes(cap + 1))
     case _ => 0L
   }
 

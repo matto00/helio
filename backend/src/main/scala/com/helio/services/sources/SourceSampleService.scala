@@ -2,7 +2,7 @@ package com.helio.services.sources
 
 import com.helio.api.protocols.pipelines.PipelineStepConfigCodec
 import com.helio.api.protocols.sources.SourceSampleResponse
-import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, RestApiConnectorDriver, S3ConnectorDriver, WeightedReadPool}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, RestApiConnectorDriver, S3ConnectorDriver, SnowflakeConnectorDriver, WeightedReadPool}
 import com.helio.domain.engine.{InProcessPipelineEngine, PipelineAnalyzeService, SourceReadLimitException}
 import com.helio.domain.model._
 import com.helio.domain.util.{Clock, SystemClock}
@@ -59,7 +59,9 @@ final class SourceSampleService(
     // HEL-564: the driver a sample of a `gcs` source reads through (the engine's `gcs`).
     gcs: GcsConnectorDriver = null,
     // HEL-568: the driver a sample of an `s3` source reads through (the engine's `s3`).
-    s3: S3ConnectorDriver = null
+    s3: S3ConnectorDriver = null,
+    // HEL-542: the driver a sample of a `snowflake` source reads through; an instance with the interactive deadline.
+    snowflake: SnowflakeConnectorDriver = null
 )(implicit ec: ExecutionContext) {
 
   private val log = LoggerFactory.getLogger(getClass)
@@ -73,7 +75,8 @@ final class SourceSampleService(
     rowsPoolOverride = rowsPool,
     bigQuery = bigQuery,
     gcs = gcs,
-    s3 = s3
+    s3 = s3,
+    snowflake = snowflake
   )
 
   private val notFound = Left(ServiceError.NotFound("Data source not found"))
@@ -191,6 +194,7 @@ object SourceSampleService {
     case _: BigQuerySource => true
     case _: GcsSource  => true
     case _: S3Source   => true
+    case _: SnowflakeSource => true
     case c: CsvSource  => c.config.sourceUrl.isDefined
     case t: TextSource => t.config.sourceUrl.isDefined
     case p: PdfSource  => p.config.sourceUrl.isDefined

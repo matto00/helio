@@ -67,6 +67,7 @@ export function useSourcePreview(source: DataSource) {
         source.type === "rest_api" ||
         source.type === "gcs" ||
         source.type === "s3" ||
+        source.type === "snowflake" ||
         // HEL-604: a webhook source's preview reads its stored rows, in the same shape.
         source.type === "webhook"
       ) {

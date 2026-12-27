@@ -1,0 +1,151 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/project
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:245:8 [0m[0m
+[33m245 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:246:8 [0m[0m
+[33m246 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:247:8 [0m[0m
+[33m247 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:248:8 [0m[0m
+[33m248 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:249:8 [0m[0m
+[33m249 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:250:8 [0m[0m
+[33m250 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:252:8 [0m[0m
+[33m252 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:253:8 [0m[0m
+[33m253 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:254:8 [0m[0m
+[33m254 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:255:8 [0m[0m
+[33m255 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:256:8 [0m[0m
+[33m256 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:257:8 [0m[0m
+[33m257 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:264:8 [0m[0m
+[33m264 |[0m        exclude([32m"commons-pool"[0m, [32m"commons-pool"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+13:24:58,243 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+13:24:58,246 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1bc05e09 - No custom configurators were discovered as a service.
+13:24:58,246 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1bc05e09 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:24:58,247 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1bc05e09 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:24:58,252 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+13:24:58,260 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+13:24:58,364 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+13:24:58,371 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5f622bf5 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+13:24:58,371 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+13:24:58,376 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+13:24:58,380 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5f622bf5 - value "plain" substituted for "${LOG_APPENDER}"
+13:24:58,382 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+13:24:58,382 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+13:24:58,382 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+13:24:58,391 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+13:24:58,414 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+13:24:58,414 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+13:24:58,414 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+13:24:58,415 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5f622bf5 - value "INFO" substituted for "${LOG_LEVEL}"
+13:24:58,415 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+13:24:58,415 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5f622bf5 - value "plain" substituted for "${LOG_APPENDER}"
+13:24:58,415 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+13:24:58,415 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@71488cc9 - End of configuration.
+13:24:58,416 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@563b5002 - Registering current configuration as safe fallback point
+13:24:58,419 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1bc05e09 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 169 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+13:24:58.425 INFO  [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (4) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+13:24:58.447 INFO  [snowflake-stub-server-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] SnowflakeDeadlineSpec:
+[info] a statement still running at the deadline
+[info] - should end in the timeout message and get exactly one cancel *** FAILED ***
+[info]   1 was not equal to 2 (SnowflakeDeadlineSpec.scala:40)
+[info] - should be cancelled for a test, a schema read and a preview, at the interactive deadline
+13:25:05.362 WARN  [snowflake-stub-pekko.actor.default-dispatcher-3] c.h.d.c.SnowflakeConnectorDriver - Snowflake cancel was refused: HTTP 422
+[info] - should answer the same, without delay, when the cancel is refused or gets no answer
+[info] a finished statement or one that never started
+[info] - should not be cancelled, and give everything back, for each ending *** FAILED ***
+[info]   success List(Seen("cancel", "01a2b3c4-00000008", None, "SELECT ID, NAME FROM t", {}, HashMap("x-snowflake-authorization-token-type" -> "KEYPAIR_JWT", "accept" -> "application/json", "user-agent" -> "helio/1.0", "host" -> "127.0.0.1:40403", "timeout-access" -> "<function1>", "authorization" -> "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTgzMjA2MDcsImlhdCI6MTc5ODMyMDMwNywiaXNzIjoiTVlPUkctQUNDT1VOVDEuSEVMSU9fU1ZDLlNIQTI1NjpqSklRQllNVUROWjlnbFZDeHVyazJZNE9aUkNyWTJHNDdncmxZMmRPV3o0PSIsInN1YiI6Ik1ZT1JHLUFDQ09VTlQxLkhFTElPX1NWQyJ9.uYlyGV3u_zWK3_WRFHL9I2F0fkJxkuHr0TDSfnkkPdFeVAYAuwuErJSwE6Xnmn7WToAbFvlR9G3X0Rl-GBBgUp5mgxL8XHtotD_-I8fL9qS8na-7tZqRyS6nRpeWRNc_KgMwvLJDC38jy0zIEh-Dc4xFr5Dn86jnhIDGW29QIFqZiB15ML7g2aIjrGldBuOwzpF1msYLTtFmhpKBIBqPx_q0qyEj6ldK52tWyv-eYB0FTmxLFM5QGaDNaYKj5kPnDzmABZwqqdZmRTHnMhiqNttkHiPwFLvDgeZkkewB7m7KLGciOSg0-t9KNlfwPMlDXj4zc-mTVg2mvc4gqu1cZg", "accept-encoding" -> "gzip"), None)) was not empty (SnowflakeDeadlineSpec.scala:97)
+[info] a status request that fails while the statement runs
+[info] - should cancel it
+[info] a silent server
+13:25:09.937 WARN  [snowflake-stub-pekko.actor.default-dispatcher-10] c.h.d.c.SnowflakeConnectorDriver - Snowflake request failed: com.helio.services.sources.PinnedExchange$DeadlinePassed
+[info] - should end a read whose submit is never answered, closing the connection and sending no cancel
+13:25:11.165 WARN  [snowflake-stub-pekko.actor.default-dispatcher-29] c.h.d.c.SnowflakeConnectorDriver - Snowflake reply could not be read: org.apache.pekko.stream.scaladsl.TcpIdleTimeoutException
+13:25:11.165 WARN  [snowflake-stub-pekko.actor.default-dispatcher-29] c.h.d.c.SnowflakeConnectorDriver - Snowflake request failed: com.helio.services.sources.PinnedExchange$DeadlinePassed
+[info] - should end a read that stops in the middle of a partition, giving back its rows and connection
+13:25:11.175 INFO  [snowflake-stub-pekko.actor.default-dispatcher-33] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[WARN] [12/26/2026 13:25:11.188] [snowflake-stub-pekko.actor.default-dispatcher-33] [snowflake-stub/Pool(shared->http://127.0.0.1:40403)] [0 (WaitingForResponse)]Ongoing request [POST /api/v2/statements/01a2b3c4-00000006/cancel Empty] was dropped because pool is shutting down
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 13 seconds, 940 milliseconds.
+[info] Total number of tests run: 7
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 5, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.SnowflakeDeadlineSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 16 s, cache 93%, 27 disk cache hits, 2 onsite tasks

@@ -1,0 +1,405 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/)
+[info] compiling 5 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+13:21:06,860 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+13:21:06,860 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3b078ba0 - No custom configurators were discovered as a service.
+13:21:06,860 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3b078ba0 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:21:06,861 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3b078ba0 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:21:06,862 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+13:21:06,864 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+13:21:06,910 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+13:21:06,913 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5af55ce3 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+13:21:06,913 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+13:21:06,916 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+13:21:06,917 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5af55ce3 - value "plain" substituted for "${LOG_APPENDER}"
+13:21:06,918 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+13:21:06,918 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+13:21:06,918 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+13:21:06,923 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+13:21:06,940 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+13:21:06,940 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+13:21:06,940 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+13:21:06,940 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5af55ce3 - value "INFO" substituted for "${LOG_LEVEL}"
+13:21:06,940 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+13:21:06,940 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5af55ce3 - value "plain" substituted for "${LOG_APPENDER}"
+13:21:06,940 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+13:21:06,941 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@3a6bf64c - End of configuration.
+13:21:06,941 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@7c5ea76a - Registering current configuration as safe fallback point
+13:21:06,944 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3b078ba0 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 80 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+13:21:06.948 INFO  [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (3) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+13:21:06.984 INFO  [snowflake-stub-server-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] SnowflakeConnectorDriverSpec:
+[info] a run
+[info] - should compile the query with EXPLAIN first, then send it as written without its trailing semicolon *** FAILED ***
+[info]   java.util.NoSuchElementException: None.get
+[info]   at scala.None$.get(Option.scala:627)
+[info]   at scala.None$.get(Option.scala:626)
+[info]   at com.helio.domain.connectors.SnowflakeConnectorDriverSpec.$anonfun$new$2(SnowflakeConnectorDriverSpec.scala:30)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] - should send warehouse, role, optional database and schema, the time left and the fixed parameters
+[info] - should treat 202, 429 and 503 of a status request as not finished yet *** FAILED ***
+[info]   Left("Snowflake refused the request (HTTP 400, code 399999): stub: bad lifetime") was not equal to Right(2) (SnowflakeConnectorDriverSpec.scala:69)
+[info] - should accept a submit answered with the result at once *** FAILED ***
+[info]   Left("Snowflake refused the request (HTTP 400, code 399999): stub: bad lifetime") was not equal to Right(2) (SnowflakeConnectorDriverSpec.scala:76)
+[info] - should read gzip partitions in order and stop once the cap is proven *** FAILED ***
+[info]   java.util.NoSuchElementException: None.get
+[info]   at scala.None$.get(Option.scala:627)
+[info]   at scala.None$.get(Option.scala:626)
+[info]   at com.helio.domain.connectors.SnowflakeConnectorDriverSpec.$anonfun$new$26(SnowflakeConnectorDriverSpec.scala:83)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] - should report truncation when the query has more rows than the cap *** FAILED ***
+[info]   java.util.NoSuchElementException: None.get
+[info]   at scala.None$.get(Option.scala:627)
+[info]   at scala.None$.get(Option.scala:626)
+[info]   at com.helio.domain.connectors.SnowflakeConnectorDriverSpec.$anonfun$new$41(SnowflakeConnectorDriverSpec.scala:98)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] a connection test
+[info] - should send only the EXPLAIN *** FAILED ***
+[info]   Left("Snowflake refused the request (HTTP 400, code 399999): stub: bad lifetime") was not equal to Right(<(), the Unit value>) (SnowflakeConnectorDriverSpec.scala:107)
+[info] a schema read
+[info] - should send only the LIMIT 0 subquery and take the types Snowflake reports *** FAILED ***
+[info]   java.util.NoSuchElementException: None.get
+[info]   at scala.None$.get(Option.scala:627)
+[info]   at scala.None$.get(Option.scala:626)
+[info]   at com.helio.domain.connectors.SnowflakeConnectorDriverSpec.$anonfun$new$51(SnowflakeConnectorDriverSpec.scala:115)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] a preview
+[info] - should send the same statements and parameters as a run, and return the first 10 rows *** FAILED ***
+[info]   java.util.NoSuchElementException: None.get
+[info]   at scala.None$.get(Option.scala:627)
+[info]   at scala.None$.get(Option.scala:626)
+[info]   at com.helio.domain.connectors.SnowflakeConnectorDriverSpec.$anonfun$new$58(SnowflakeConnectorDriverSpec.scala:127)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] - should give each statement at most the interactive deadline, a run the longer one
+[info] read-only enforcement
+[info] - should never send the query when Snowflake refuses the compiled form *** FAILED ***
+[info]   "Snowflake refused the request (HTTP 400, code 399999): stub: bad lifetime" did not include substring "SQL compilation error" (SnowflakeConnectorDriverSpec.scala:148)
+[info] - should send nothing and load no key for a query the guard refuses
+[info] the flag
+[info] - should refuse before the key is read and before any request *** FAILED ***
+[info]   Left("Snowflake refused the request (HTTP 400, code 399999): stub: bad lifetime") was not equal to Left("Snowflake is turned off for this account. The source and its data are kept.") (SnowflakeConnectorDriverSpec.scala:167)
+[info] - should refuse every read on a driver built without a gate
+[info] a failed read
+[info] - should name the sign-in for 401, without the token *** FAILED ***
+[info]   "Snowflake refused the request (HTTP 400, code 399999): stub: bad lifetime" did not start with substring "Snowflake sign-in failed: Snowflake refused the key pair" (SnowflakeConnectorDriverSpec.scala:191)
+[info] - should show Snowflake's error text, bounded, for 422 and 408 *** FAILED ***
+[info]   "Snowflake refused the request (HTTP 400, code 399999): stub: bad lifetime" did not include substring "invalid identifier 'NOPE'" (SnowflakeConnectorDriverSpec.scala:197)
+[info] - should not retry a submit, and not follow a redirect or a URL from a reply *** FAILED ***
+[info]   "Snowflake refused the request (HTTP 400, code 399999): stub: bad lifetime" did not include substring "429" (SnowflakeConnectorDriverSpec.scala:204)
+[info] - should refuse a handle that is not a handle, and send it nowhere *** FAILED ***
+[info]   "Snowflake [refused the request (HTTP 400, code 399999): stub: bad lifetime]" was not equal to "Snowflake [sent a reply that could not be read]" (SnowflakeConnectorDriverSpec.scala:212)
+[info] - should report an incomplete result as a read limit *** FAILED ***
+[info]   "Snowflake re[fused the request (HTTP 400, code 399999): stub: bad lifetime]" was not equal to "Snowflake re[turned an incomplete result; narrow the query and try again]" (SnowflakeConnectorDriverSpec.scala:219)
+13:21:07.891 WARN  [snowflake-stub-pekko.actor.default-dispatcher-15] c.h.d.c.SnowflakeConnectorDriver - Snowflake request failed: org.apache.pekko.stream.StreamTcpException
+[info] - should curate a transport failure
+[info] the egress guard
+[info] - should be asked about the account's host before anything is sent *** FAILED ***
+[info]   Vector() was not equal to Vector("myorg-acct-1.snowflakecomputing.com") (SnowflakeConnectorDriverSpec.scala:240)
+13:21:07.905 INFO  [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+13:21:08,505 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+13:21:08,506 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2cf94fd - No custom configurators were discovered as a service.
+13:21:08,506 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2cf94fd - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:21:08,506 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2cf94fd - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:21:08,510 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+13:21:08,514 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+13:21:08,576 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+13:21:08,579 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2868435d - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+13:21:08,579 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+13:21:08,582 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+13:21:08,585 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2868435d - value "plain" substituted for "${LOG_APPENDER}"
+13:21:08,586 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+13:21:08,586 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+13:21:08,586 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+13:21:08,591 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+13:21:08,623 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+13:21:08,623 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+13:21:08,623 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+13:21:08,624 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2868435d - value "INFO" substituted for "${LOG_LEVEL}"
+13:21:08,624 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+13:21:08,624 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2868435d - value "plain" substituted for "${LOG_APPENDER}"
+13:21:08,624 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+13:21:08,624 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@56938aa3 - End of configuration.
+13:21:08,625 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@35a1302e - Registering current configuration as safe fallback point
+13:21:08,630 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2cf94fd - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 119 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+13:21:08.638 INFO  [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (4) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+13:21:08.667 INFO  [snowflake-stub-server-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] SnowflakeSecretLeakSpec:
+[info] the key and the tokens
+13:21:09.173 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - Creating pool.
+13:21:09.193 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - Dispatching request [POST /api/v2/statements Strict(581 bytes)] to pool
+13:21:09.194 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Unconnected)]Dispatching request [POST /api/v2/statements Strict(581 bytes)]
+13:21:09.198 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Unconnected)]Before event [onNewRequest] In state [Unconnected] for [7 ms]
+13:21:09.199 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Unconnected)]Establishing connection
+13:21:09.206 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]After event [onNewRequest] State change [Unconnected] -> [Connecting]
+13:21:09.228 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.pekko.io.TcpOutgoingConnection - Attempting connection to [/127.0.0.1:36943]
+13:21:09.232 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.pekko.io.TcpOutgoingConnection - Connection established to [/127.0.0.1:36943]
+13:21:09.235 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]Connection attempt succeeded
+13:21:09.235 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]Before event [onConnectionAttemptSucceeded] In state [Connecting] for [29 ms]
+13:21:09.235 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]Slot connection was established
+13:21:09.235 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onConnectionAttemptSucceeded] State change [Connecting] -> [PushingRequestToConnection]
+13:21:09.235 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+13:21:09.235 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+13:21:09.262 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+13:21:09.262 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [26 ms]
+13:21:09.262 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+13:21:09.262 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+13:21:09.262 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+13:21:09.262 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+13:21:09.263 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+13:21:09.263 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+13:21:09.263 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+13:21:09.263 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+13:21:09.263 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+13:21:09.280 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - Dispatching request [POST /api/v2/statements Strict(581 bytes)] to pool
+13:21:09.280 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [POST /api/v2/statements Strict(581 bytes)]
+13:21:09.280 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [16 ms]
+13:21:09.280 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+13:21:09.280 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+13:21:09.280 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+13:21:09.283 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+13:21:09.283 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [3 ms]
+13:21:09.283 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+13:21:09.283 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+13:21:09.283 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+13:21:09.283 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+13:21:09.283 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+13:21:09.283 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+13:21:09.283 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+13:21:09.283 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+13:21:09.283 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+13:21:09.288 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - Dispatching request [POST /api/v2/statements Strict(581 bytes)] to pool
+13:21:09.289 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [POST /api/v2/statements Strict(581 bytes)]
+13:21:09.289 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [5 ms]
+13:21:09.289 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+13:21:09.289 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+13:21:09.289 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+13:21:09.291 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+13:21:09.291 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [2 ms]
+13:21:09.291 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+13:21:09.291 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+13:21:09.291 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+13:21:09.292 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+13:21:09.292 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+13:21:09.292 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+13:21:09.292 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+13:21:09.292 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+13:21:09.292 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+13:21:09.297 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - Dispatching request [POST /api/v2/statements Strict(581 bytes)] to pool
+13:21:09.298 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [POST /api/v2/statements Strict(581 bytes)]
+13:21:09.298 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [5 ms]
+13:21:09.298 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+13:21:09.298 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+13:21:09.298 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+13:21:09.300 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+13:21:09.300 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [3 ms]
+13:21:09.300 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+13:21:09.300 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+13:21:09.300 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+13:21:09.300 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+13:21:09.301 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+13:21:09.301 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+13:21:09.301 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+13:21:09.301 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+13:21:09.301 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+13:21:09.305 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - Dispatching request [POST /api/v2/statements Strict(581 bytes)] to pool
+13:21:09.306 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [POST /api/v2/statements Strict(581 bytes)]
+13:21:09.306 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [5 ms]
+13:21:09.306 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+13:21:09.306 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+13:21:09.306 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+13:21:09.308 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+13:21:09.308 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [2 ms]
+13:21:09.308 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+13:21:09.308 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+13:21:09.308 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+13:21:09.308 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+13:21:09.308 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+13:21:09.308 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+13:21:09.308 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+13:21:09.308 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+13:21:09.308 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+13:21:09.313 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - Dispatching request [POST /api/v2/statements Strict(581 bytes)] to pool
+13:21:09.313 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [POST /api/v2/statements Strict(581 bytes)]
+13:21:09.313 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [5 ms]
+13:21:09.313 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+13:21:09.313 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+13:21:09.313 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+13:21:09.315 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+13:21:09.316 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [2 ms]
+13:21:09.316 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+13:21:09.316 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+13:21:09.316 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+13:21:09.316 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+13:21:09.316 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+13:21:09.316 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+13:21:09.316 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+13:21:09.316 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+13:21:09.316 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+13:21:09.321 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - Dispatching request [POST /api/v2/statements Strict(581 bytes)] to pool
+13:21:09.321 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [POST /api/v2/statements Strict(581 bytes)]
+13:21:09.321 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [5 ms]
+13:21:09.321 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+13:21:09.321 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+13:21:09.321 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+13:21:09.323 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+13:21:09.324 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [2 ms]
+13:21:09.324 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+13:21:09.324 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+13:21:09.324 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+13:21:09.324 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+13:21:09.324 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+13:21:09.324 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+13:21:09.324 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+13:21:09.324 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+13:21:09.324 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+13:21:09.329 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - Dispatching request [POST /api/v2/statements Strict(581 bytes)] to pool
+13:21:09.329 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [POST /api/v2/statements Strict(581 bytes)]
+13:21:09.329 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [5 ms]
+13:21:09.329 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+13:21:09.329 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+13:21:09.329 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+13:21:09.331 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+13:21:09.331 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [2 ms]
+13:21:09.331 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+13:21:09.331 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+13:21:09.331 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+13:21:09.331 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+13:21:09.331 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+13:21:09.331 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+13:21:09.331 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+13:21:09.331 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+13:21:09.332 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+13:21:09.337 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - Dispatching request [POST /api/v2/statements Strict(581 bytes)] to pool
+13:21:09.337 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [POST /api/v2/statements Strict(581 bytes)]
+13:21:09.337 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [5 ms]
+13:21:09.337 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+13:21:09.337 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+13:21:09.337 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+13:21:09.339 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+13:21:09.339 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [2 ms]
+13:21:09.339 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+13:21:09.339 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+13:21:09.339 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+13:21:09.340 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+13:21:09.340 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+13:21:09.340 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+13:21:09.340 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+13:21:09.340 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+13:21:09.340 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+13:21:09.348 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - Dispatching request [POST /api/v2/statements Strict(581 bytes)] to pool
+13:21:09.348 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [POST /api/v2/statements Strict(581 bytes)]
+13:21:09.348 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [8 ms]
+13:21:09.348 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+13:21:09.348 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+13:21:09.348 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+13:21:09.350 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+13:21:09.351 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [2 ms]
+13:21:09.351 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+13:21:09.351 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+13:21:09.351 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+13:21:09.351 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+13:21:09.351 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+13:21:09.351 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+13:21:09.351 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+13:21:09.351 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+13:21:09.351 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+13:21:09.359 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - Dispatching request [POST /api/v2/statements Strict(581 bytes)] to pool
+13:21:09.359 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [POST /api/v2/statements Strict(581 bytes)]
+13:21:09.359 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [7 ms]
+13:21:09.359 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+13:21:09.359 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+13:21:09.359 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+13:21:09.363 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+13:21:09.364 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [4 ms]
+13:21:09.364 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+13:21:09.364 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+13:21:09.364 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+13:21:09.365 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+13:21:09.365 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+13:21:09.365 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+13:21:09.365 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+13:21:09.365 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+13:21:09.365 DEBUG [snowflake-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+[info] - should stay out of every log line, message and toString *** FAILED ***
+[info]   0 was not equal to 1 (SnowflakeSecretLeakSpec.scala:54)
+[info] every request
+[info] - should carry a token and never the key
+13:21:09.422 INFO  [snowflake-stub-pekko.actor.default-dispatcher-8] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SnowflakeAccountKeySpec:
+[info] SnowflakeAccount.parse
+[info] - should build the host from the identifier, lower-cased with '_' as '-', and name the account for the token *** FAILED ***
+[info]   acme-marketing_test_account "acme-marketing[_test_]account.snowflakecom..." was not equal to "acme-marketing[-test-]account.snowflakecom..." (SnowflakeAccountKeySpec.scala:31)
+[info] - should refuse everything that could change the host
+[info] - should say why a URL, a private link account and a China region are refused
+[info] SnowflakePrivateKey.parse
+[info] - should accept an unencrypted PKCS#8 RSA key of 2048 bits and report Snowflake's fingerprint
+[info] - should refuse each unsuitable key with its own message, quoting none of the input
+[info] - should keep the key out of toString
+[info] the token
+[info] - should be an RS256 JWT the public key verifies, naming account, user and fingerprint, valid for at most five minutes *** FAILED ***
+[info]   3600 was greater than 0, but 3600 was not less than or equal to 300 (SnowflakeAccountKeySpec.scala:102)
+[info] - should quote a user name that needs JSON escaping
+[info] [hel1468-guard] ScalaTest summary: failed=19 aborted=0 unreadable=0
+[info] Run completed in 3 seconds, 908 milliseconds.
+[info] Total number of tests run: 31
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 12, failed 19, canceled 0, ignored 0, pending 0
+[info] *** 19 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.SnowflakeConnectorDriverSpec
+[error] 	com.helio.domain.connectors.SnowflakeAccountKeySpec
+[error] 	com.helio.domain.connectors.SnowflakeSecretLeakSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 6 s, cache 93%, 27 disk cache hits, 2 onsite tasks

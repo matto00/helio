@@ -72,6 +72,12 @@ final class SourceConfigEditService(
                   case Left(refusal) => Left(refusal)
                   case Right(())     => Left(ServiceError.BadRequest("An Amazon S3 source's config cannot be edited; create a new source"))
                 }
+              // HEL-542: no edit, so the account never changes under the stored key.
+              case Some(_: SnowflakeSource) =>
+                featureGate.require(FeatureFlags.SnowflakeSource, user.id, AuthRefusal.SnowflakeSourceOff).map {
+                  case Left(refusal) => Left(refusal)
+                  case Right(())     => Left(ServiceError.BadRequest("A Snowflake source's config cannot be edited; create a new source"))
+                }
               case Some(_: WebhookSource) =>
                 Future.successful(Left(ServiceError.BadRequest(SourceWebhookOps.NothingToFetch)))
               case Some(source) =>

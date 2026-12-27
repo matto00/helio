@@ -121,9 +121,22 @@ kept." before the key is decrypted or anything is sent to Google. Sources create
 and deleting them stay allowed. Turning it on for production is the owner's call: `bigquerySource=owner` first. The e2e backend runs with
 `bigquerySource=owner`.
 
+## Snowflake (`snowflakeSource`, HEL-542)
+
+`snowflakeSource` gates the Snowflake tile, create/infer/test, a config edit and every read of a `snowflake` source. It is off for every
+tier and has the same readiness settings as `gcsSource` (`CONNECTOR_MASTER_KEY`, `CONNECTOR_MASTER_KEY_ID`: the private key is stored
+encrypted under them). Create, infer, test and a config edit answer `403 FEATURE_OFF` by the CALLER's tier; a read is decided by the
+SOURCE OWNER's tier and is refused before the key is decrypted or anything is sent. The e2e backend runs with `snowflakeSource=owner`.
+
+**Condition before it is turned on: HEL-2288 must be on main.** It makes Snowflake and BigQuery samples load only when asked. Today
+opening or editing a pipeline reads the source by itself, which spends the source owner's Snowflake credits, including when someone the
+pipeline is shared with opens it. After that, `snowflakeSource=owner` first, and run
+`openspec/changes/snowflake-source/first-real-test.md` (archived with the change) against a real account. See
+[snowflake-sources.md](snowflake-sources.md).
+
 ## Running the e2e specs that need Google Sheets
 
-`scripts/e2e-backend.sh` starts the e2e backend with `HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner;bigquerySource=owner;s3Source=owner"` and a placeholder
+`scripts/e2e-backend.sh` starts the e2e backend with `HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner;bigquerySource=owner;s3Source=owner;webhookSource=owner;snowflakeSource=owner"` and a placeholder
 `GOOGLE_SHEETS_REDIRECT_URI`, so Sheets is on for the owner tier only, which is also the "on for one group" case end to end. A spec that
 needs the Sheets tile registers its user with `registerSheetsOwner` (`e2e/support/hel514Sheets.ts`), which sets that one new user to the owner
 tier with `setUserTierForTest`. In a concertino lane, start the backend with `DEV_PORT=<dev> BACKEND_PORT=<backend> scripts/e2e-backend.sh

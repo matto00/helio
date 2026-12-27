@@ -2,9 +2,7 @@ package com.helio.domain.connectors
 
 import spray.json._
 
-import java.security.{KeyFactory, PrivateKey}
-import java.security.spec.PKCS8EncodedKeySpec
-import java.util.Base64
+import java.security.PrivateKey
 import scala.util.Try
 
 /** HEL-527: the validated fields of a Google service-account JSON key, and nothing else. The key file also names a `token_uri` and a
@@ -44,12 +42,7 @@ object ServiceAccountKey {
           _      <- Either.cond(text(obj, "type").contains("service_account"), (), Malformed)
           email  <- text(obj, "client_email").map(_.trim).filter(_.nonEmpty).toRight(Malformed)
           pem    <- text(obj, "private_key").filter(_.nonEmpty).toRight(Malformed)
-          pk     <- parsePkcs8(pem).toRight(Malformed)
+          pk     <- Pkcs8Pem.privateKey(pem).toRight(Malformed)
         } yield new ServiceAccountKey(email, pk, text(obj, "private_key_id"), text(obj, "project_id"))
     }
-
-  private def parsePkcs8(pem: String): Option[PrivateKey] = Try {
-    val body = pem.replace("-----BEGIN PRIVATE KEY-----", "").replace("-----END PRIVATE KEY-----", "").replaceAll("\\s", "")
-    KeyFactory.getInstance("RSA").generatePrivate(new PKCS8EncodedKeySpec(Base64.getDecoder.decode(body)))
-  }.toOption
 }

@@ -40,6 +40,8 @@ object ReadOnlySqlGuard {
    *  not GoogleSQL (e.g. `--` without a following space, triple-quoted and raw literals), so this is layer 1 only: the dry run's
    *  statement type is the authoritative check (see `BigQueryConnectorDriver`). */
   val BigQuery = "bigquery"
+  /** HEL-542: Snowflake has its own lexer and rules ([[SnowflakeSqlGuard]]). */
+  val Snowflake = "snowflake"
 
   /** First keywords that make a statement a write, privilege, session or administrative command (D4). Deliberately a
    *  leading-position denylist: several are unreserved and may be unquoted column names (`SELECT copy FROM t`). */
@@ -55,7 +57,14 @@ object ReadOnlySqlGuard {
   )
 
   def check(query: String, dialect: String): Either[String, Unit] =
-    run(query, dialect, scanners(dialect, None), lenientUnterminated = false)
+    if (dialect == Snowflake) snowflakeStatement(query).map(_ => ())
+    else run(query, dialect, scanners(dialect, None), lenientUnterminated = false)
+
+  /** The Snowflake check (HEL-542), giving back the statement to send: the query without its one trailing `;`. */
+  def snowflakeStatement(query: String): Either[String, String] = {
+    val sent = wireText(query)
+    oldKeywordCheck(sent).flatMap(_ => SnowflakeSqlGuard.statement(sent))
+  }
 
   /** Re-check in the session's actual escape mode. `Unmodelled` rejects; `Unreadable` runs every mode (every combination
    *  of the modelled flags) and rejects when any mode that lexes cleanly rejects. */

@@ -1,0 +1,526 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=SnowflakeForm
+
+  console.error
+    An update to SnowflakeForm inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      102 |   /** Drops the key: the text and the chosen file, so the input shows no file and choosing the same one fires `change`. */
+      103 |   function clearKey() {
+    > 104 |     setPrivateKey("");
+          |     ^
+      105 |     if (keyFileRef.current) keyFileRef.current.value = "";
+      106 |   }
+      107 |
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at clearKey (src/features/sources/ui/forms/SnowflakeForm.tsx:104:5)
+      at handleSubmit (src/features/sources/ui/forms/SnowflakeForm.tsx:182:7)
+
+  console.error
+    An update to SnowflakeForm inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      181 |       // The key is write-only: it leaves this form whether the save worked or not.
+      182 |       clearKey();
+    > 183 |       setCreating(false);
+          |       ^
+      184 |     }
+      185 |   }
+      186 |
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at handleSubmit (src/features/sources/ui/forms/SnowflakeForm.tsx:183:7)
+
+FAIL src/features/sources/ui/forms/SnowflakeForm.test.tsx
+  ● SnowflakeForm › refuses a row cap that is not a whole number from 1 to 25000 instead of dropping it
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "alert"
+
+    Here are the accessible roles:
+
+      textbox:
+
+      Name "Account identifier":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"snowflake-account-hint"[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"snowflake-account"[39m
+        [33mplaceholder[39m=[32m"myorg-account123"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m" myorg-account123 "[39m
+      [36m/>[39m
+
+      Name "User":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"snowflake-user-hint"[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"snowflake-user"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m" HELIO_SVC "[39m
+      [36m/>[39m
+
+      Name "Private key":
+      [36m<textarea[39m
+        [33maria-describedby[39m=[32m"snowflake-key-hint"[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-textarea ui-input--mono"[39m
+        [33mid[39m=[32m"snowflake-key"[39m
+        [33mplaceholder[39m=[32m"Paste the key, or choose its file below"[39m
+        [33mrows[39m=[32m"4"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+      [36m/>[39m
+
+      Name "Warehouse":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"snowflake-warehouse-hint"[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"snowflake-warehouse"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m" WH "[39m
+      [36m/>[39m
+
+      Name "Role":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"snowflake-role"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m" READER "[39m
+      [36m/>[39m
+
+      Name "Database (optional)":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"snowflake-database"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Schema (optional)":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"snowflake-schema"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Query":
+      [36m<textarea[39m
+        [33maria-describedby[39m=[32m"snowflake-cost"[39m
+        [33mclass[39m=[32m"ui-textarea ui-input--mono"[39m
+        [33mid[39m=[32m"snowflake-query"[39m
+        [33mplaceholder[39m=[32m"SELECT * FROM MY_DB.PUBLIC.ORDERS"[39m
+        [33mrows[39m=[32m"4"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"snowflake-account-hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"snowflake-user-hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"snowflake-key-hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"snowflake-warehouse-hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"snowflake-cost"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"snowflake-rowCap-hint"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      spinbutton:
+
+      Name "Row cap (optional)":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"snowflake-rowCap-hint"[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"snowflake-rowCap"[39m
+        [33mmin[39m=[32m"1"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+        [33mtype[39m=[32m"number"[39m
+        [33mvalue[39m=[32m"1.5"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Cancel":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Infer schema":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Test connection":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Creating…":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"submit"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"snowflake-form"[39m
+          [33mid[39m=[32m"snowflake-test-form"[39m
+          [33mnovalidate[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"snowflake-account"[39m
+            [36m>[39m
+              [0mAccount identifier[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-describedby[39m=[32m"snowflake-account-hint"[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"snowflake-account"[39m
+              [33mplaceholder[39m=[32m"myorg-account123"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m" myorg-account123 "[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [33mid[39m=[32m"snowflake-account-hint"[39m
+            [36m>[39m
+              [0mNot a URL: the identifier alone.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"snowflake-user"[39m
+            [36m>[39m
+              [0mUser[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-describedby[39m=[32m"snowflake-user-hint"[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"snowflake-user"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m" HELIO_SVC "[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [33mid[39m=[32m"snowflake-user-hint"[39m
+            [36m>[39m
+              [0mA service user that holds only a read role.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"snowflake-key"[39m
+            [36m>[39m
+              [0mPrivate key[0m
+            [36m</label>[39m
+            [36m<textarea[39m
+              [33maria-describedby[39m=[32m"snowflake-key-hint"[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-textarea ui-input--mono"[39m
+              [33mid[39m=[32m"snowflake-key"[39m
+              [33mplaceholder[39m=[32m"Paste the key, or choose its file below"[39m
+              [33mrows[39m=[32m"4"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+            [36m>[39m
+              [0mpasted-key-text[0m
+            [36m</textarea>[39m
+            [36m<input[39m
+              [33maccept[39m=[32m".p8,.pem,.key"[39m
+              [33maria-label[39m=[32m"Private key file"[39m
+              [33mclass[39m=[32m"add-source-modal__input"[39m
+              [33mtype[39m=[32m"file"[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [33mid[39m=[32m"snowflake-key-hint"[39m
+            [36m>[39m
+              [0mAn unencrypted PKCS#8 RSA key. It is stored encrypted and is never shown again.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"snowflake-warehouse"[39m
+            [36m>[39m
+              [0mWarehouse[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-describedby[39m=[32m"snowflake-warehouse-hint"[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"snowflake-warehouse"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m" WH "[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [33mid[39m=[32m"snowflake-warehouse-hint"[39m
+            [36m>[39m
+              [0mType names as Snowflake shows them, usually in capitals.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"snowflake-role"[39m
+            [36m>[39m
+              [0mRole[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"snowflake-role"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m" READER "[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"snowflake-database"[39m
+            [36m>[39m
+              [0mDatabase (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"snowflake-database"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"snowflake-schema"[39m
+            [36m>[39m
+              [0mSchema (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"snowflake-schema"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"snowflake-query"[39m
+            [36m>[39m
+              [0mQuery[0m
+            [36m</label>[39m
+            [36m<textarea[39m
+              [33maria-describedby[39m=[32m"snowflake-cost"[39m
+              [33mclass[39m=[32m"ui-textarea ui-input--mono"[39m
+              [33mid[39m=[32m"snowflake-query"[39m
+              [33mplaceholder[39m=[32m"SELECT * FROM MY_DB.PUBLIC.ORDERS"[39m
+              [33mrows[39m=[32m"4"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+            [36m>[39m
+              [0mSELECT 1[0m
+            [36m</textarea>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [33mid[39m=[32m"snowflake-cost"[39m
+            [36m>[39m
+              [0mHelio runs your query on your Snowflake warehouse and uses your credits, at least one minute each time the warehouse starts. That happens on every pipeline run and preview, and when someone opens or edits a pipeline that uses this source. Testing the connection does not start a warehouse.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"snowflake-rowCap"[39m
+            [36m>[39m
+              [0mRow cap (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-describedby[39m=[32m"snowflake-rowCap-hint"[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"snowflake-rowCap"[39m
+              [33mmin[39m=[32m"1"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"number"[39m
+              [33mvalue[39m=[32m"1.5"[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [33mid[39m=[32m"snowflake-rowCap-hint"[39m
+            [36m>[39m
+              [0mThe most rows a run reads. Left empty, the server's limit applies.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"add-source-modal__actions add-source-modal__wrap snowflake-form__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mInfer schema[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"test-connection-affordance"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"test-connection-affordance__row"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+                  [33mdisabled[39m=[32m""[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mTest connection[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mCreating…[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      151 |       set("Row cap (optional)", typed);
+      152 |       press("Create source");
+    > 153 |       expect(screen.getByRole("alert")).toHaveTextContent("Enter a whole number from 1 to 25000");
+          |                     ^
+      154 |       expect(screen.getByLabelText("Row cap (optional)")).toHaveValue(typed);
+      155 |     }
+      156 |     expect(createMock).not.toHaveBeenCalled();
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/sources/ui/forms/SnowflakeForm.test.tsx:153:21)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 14 passed, 15 total
+Snapshots:   0 total
+Time:        5.287 s
+Ran all test suites matching SnowflakeForm.

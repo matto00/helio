@@ -1,0 +1,12 @@
+/* HEL-542: the Snowflake form stacks its fields with the same gap as every other add-source form. */
+.snowflake-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Four actions: on a modal too narrow for one row they wrap whole (the shared rule only wraps below 480 px, sized for three). */
+.add-source-modal__actions.snowflake-form__actions {
+  flex-wrap: wrap;
+  row-gap: var(--space-2);
+}

@@ -1,0 +1,44 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/)
+[info] compiling 4 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SnowflakeReplyReaderSpec:
+[info] the reply reader
+[info] - should read the same rows whatever the chunk split
+[info] - should keep the columns in the order of the result
+[info] - should map every type as specified, with nullability
+[info] - should keep a value in any other form as its text, and turn non-finite and unreadable numbers into null or text
+[info] - should read rows that arrive before their metadata, up to 8 MiB of them
+[info] - should price rows that arrive before their columns as heap, charge them to the rows pool and stop them at 8 MiB *** FAILED ***
+[info]   rows of []: Right(<(), the Unit value>) was not equal to Left("Snowflake sent more than 8 MiB of rows before their column names, which a read does not accept") (SnowflakeReplyReaderSpec.scala:137)
+[info] - should give back the early rows' charge once their columns arrive, so a row is charged once either way
+[info] - should fail early rows busy when the rows pool has no room for them *** FAILED ***
+[info]   Right(<(), the Unit value>) was not equal to Left("Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly") (SnowflakeReplyReaderSpec.scala:159)
+[info] - should fail a result with rows and no schema at all, two columns of one name, and more than 8 names of one hash code
+[info] - should refuse a row with more or fewer cells than columns
+[info] - should refuse an incomplete result (391908) and a reply cut before its end
+[info] - should stop at the wanted row count and leave the rest unread
+[info] - should refuse a value of more than 4,000,000 characters while it is still arriving
+[info] - should accept a value of exactly 4,000,000 characters and refuse one more
+[info] - should stop part way through a row that passes the total, keeping no more than the total
+[info] - should price every cell, a null too
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 1 second, 501 milliseconds.
+[info] Total number of tests run: 16
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 14, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.SnowflakeReplyReaderSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 93%, 27 disk cache hits, 2 onsite tasks

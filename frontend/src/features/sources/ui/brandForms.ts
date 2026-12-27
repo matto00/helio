@@ -7,6 +7,7 @@ import type { ComponentType } from "react";
 
 import { GcsSourceForm } from "./forms/GcsSourceForm";
 import { S3SourceForm } from "./forms/S3SourceForm";
+import { SnowflakeForm } from "./forms/SnowflakeForm";
 import { WebhookSourceForm } from "./forms/WebhookSourceForm";
 import {
   GoogleSheetsSourceForm,
@@ -39,6 +40,12 @@ export const BRAND_FORMS: Readonly<Record<string, BrandFormEntry>> = {
     ownsFooter: true,
     feature: "s3Source",
     namePlaceholder: "e.g. Orders export",
+  },
+  snowflake: {
+    Form: SnowflakeForm,
+    ownsFooter: true,
+    feature: "snowflakeSource",
+    namePlaceholder: "e.g. Orders from the warehouse",
   },
   webhook: {
     Form: WebhookSourceForm,

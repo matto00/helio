@@ -24,5 +24,8 @@ object ConnectorAuthType {
   /** HEL-568: an access key id and secret, stored encrypted as one `connector_credentials` row; only the `s3` kind uses it. */
   case object AccessKey extends ConnectorAuthType("access_key", true)
 
-  val all: Vector[ConnectorAuthType] = Vector(NoAuth, Bearer, ApiKey, Basic, OAuth2, ServiceAccount, AccessKey)
+  /** HEL-542: an RSA private key, stored encrypted as one `connector_credentials` row; only the `snowflake` kind uses it. */
+  case object KeyPair extends ConnectorAuthType("key_pair", true)
+
+  val all: Vector[ConnectorAuthType] = Vector(NoAuth, Bearer, ApiKey, Basic, OAuth2, ServiceAccount, AccessKey, KeyPair)
 }

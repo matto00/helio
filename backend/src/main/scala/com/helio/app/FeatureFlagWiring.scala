@@ -27,7 +27,8 @@ object FeatureFlagWiring {
       FeatureFlags.GoogleSheets.name -> readinessOf(SheetsSetting),
       FeatureFlags.GcsSource.name    -> readinessOf(KeyedSourceSetting),
       FeatureFlags.BigQuerySource.name -> readinessOf(KeyedSourceSetting),
-      FeatureFlags.S3Source.name     -> readinessOf(KeyedSourceSetting)
+      FeatureFlags.S3Source.name     -> readinessOf(KeyedSourceSetting),
+      FeatureFlags.SnowflakeSource.name -> readinessOf(KeyedSourceSetting)
     )
     val resolver  = FeatureFlagResolver.build(FeatureFlags.all, env.get("HELIO_FEATURE_FLAGS"), readiness, log)
 

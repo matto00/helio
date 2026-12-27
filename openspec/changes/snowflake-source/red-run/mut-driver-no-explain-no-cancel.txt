@@ -1,0 +1,145 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/)
+[info] compiling 4 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+13:18:07,259 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+13:18:07,259 |-INFO in ch.qos.logback.classic.util.ContextInitializer@79d874eb - No custom configurators were discovered as a service.
+13:18:07,259 |-INFO in ch.qos.logback.classic.util.ContextInitializer@79d874eb - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:18:07,260 |-INFO in ch.qos.logback.classic.util.ContextInitializer@79d874eb - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:18:07,262 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+13:18:07,264 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+13:18:07,316 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+13:18:07,319 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7edd0bad - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+13:18:07,319 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+13:18:07,322 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+13:18:07,323 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7edd0bad - value "plain" substituted for "${LOG_APPENDER}"
+13:18:07,324 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+13:18:07,324 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+13:18:07,324 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+13:18:07,328 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+13:18:07,344 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+13:18:07,344 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+13:18:07,344 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+13:18:07,345 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7edd0bad - value "INFO" substituted for "${LOG_LEVEL}"
+13:18:07,345 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+13:18:07,345 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7edd0bad - value "plain" substituted for "${LOG_APPENDER}"
+13:18:07,345 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+13:18:07,345 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@36a634d0 - End of configuration.
+13:18:07,346 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@79a9f972 - Registering current configuration as safe fallback point
+13:18:07,349 |-INFO in ch.qos.logback.classic.util.ContextInitializer@79d874eb - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 86 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+13:18:07.352 INFO  [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (3) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+13:18:07.387 INFO  [snowflake-stub-server-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] SnowflakeDeadlineSpec:
+[info] a statement still running at the deadline
+[info] - should end in the timeout message and get exactly one cancel *** FAILED ***
+[info]   false was not equal to true (SnowflakeDeadlineSpec.scala:37)
+[info] - should be cancelled for a test, a schema read and a preview, at the interactive deadline *** FAILED ***
+[info]   false was not equal to true (SnowflakeDeadlineSpec.scala:53)
+[info] - should answer the same, without delay, when the cancel is refused or gets no answer *** FAILED ***
+[info]   false was not equal to true (SnowflakeDeadlineSpec.scala:69)
+[info] a finished statement or one that never started
+13:18:39.300 WARN  [snowflake-stub-pekko.actor.default-dispatcher-3] c.h.d.c.SnowflakeConnectorDriver - Snowflake reply could not be read: org.apache.pekko.stream.StreamTcpException
+[info] - should not be cancelled, and give everything back, for each ending
+[info] a status request that fails while the statement runs
+[info] - should cancel it *** FAILED ***
+[info]   false was not equal to true (SnowflakeDeadlineSpec.scala:109)
+[info] a silent server
+13:18:49.137 WARN  [snowflake-stub-pekko.actor.default-dispatcher-8] c.h.d.c.SnowflakeConnectorDriver - Snowflake request failed: com.helio.services.sources.PinnedExchange$DeadlinePassed
+[info] - should end a read whose submit is never answered, closing the connection and sending no cancel
+13:18:50.367 WARN  [snowflake-stub-pekko.actor.default-dispatcher-36] c.h.d.c.SnowflakeConnectorDriver - Snowflake reply could not be read: com.helio.services.sources.PinnedExchange$DeadlinePassed
+13:18:50.368 WARN  [snowflake-stub-pekko.actor.default-dispatcher-36] c.h.d.c.SnowflakeConnectorDriver - Snowflake request failed: com.helio.services.sources.PinnedExchange$DeadlinePassed
+[info] - should end a read that stops in the middle of a partition, giving back its rows and connection
+13:18:50.378 INFO  [snowflake-stub-pekko.actor.default-dispatcher-39] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+13:18:51,097 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+13:18:51,098 |-INFO in ch.qos.logback.classic.util.ContextInitializer@77600ed1 - No custom configurators were discovered as a service.
+13:18:51,098 |-INFO in ch.qos.logback.classic.util.ContextInitializer@77600ed1 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:18:51,101 |-INFO in ch.qos.logback.classic.util.ContextInitializer@77600ed1 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:18:51,109 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+13:18:51,114 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+13:18:51,223 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+13:18:51,226 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@234918ee - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+13:18:51,226 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+13:18:51,231 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+13:18:51,233 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@234918ee - value "plain" substituted for "${LOG_APPENDER}"
+13:18:51,236 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+13:18:51,236 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+13:18:51,236 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+13:18:51,242 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+13:18:51,274 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+13:18:51,274 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+13:18:51,274 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+13:18:51,275 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@234918ee - value "INFO" substituted for "${LOG_LEVEL}"
+13:18:51,275 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+13:18:51,275 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@234918ee - value "plain" substituted for "${LOG_APPENDER}"
+13:18:51,276 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+13:18:51,276 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@62febc62 - End of configuration.
+13:18:51,276 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@71b3678e - Registering current configuration as safe fallback point
+13:18:51,280 |-INFO in ch.qos.logback.classic.util.ContextInitializer@77600ed1 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 175 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+13:18:51.284 INFO  [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (4) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+13:18:51.315 INFO  [snowflake-stub-server-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] SnowflakeConnectorDriverSpec:
+[info] a run
+[info] - should compile the query with EXPLAIN first, then send it as written without its trailing semicolon *** FAILED ***
+[info]   List("SELECT ID, NAME FROM t ORDER BY ID") was not equal to List("EXPLAIN USING TEXT SELECT * FROM (
+[info]   SELECT ID, NAME FROM t ORDER BY ID
+[info]   )", "SELECT ID, NAME FROM t ORDER BY ID") (SnowflakeConnectorDriverSpec.scala:34)
+[info] - should send warehouse, role, optional database and schema, the time left and the fixed parameters
+[info] - should treat 202, 429 and 503 of a status request as not finished yet *** FAILED ***
+[info]   4 was not equal to 5 (SnowflakeConnectorDriverSpec.scala:70)
+[info] - should accept a submit answered with the result at once *** FAILED ***
+[info]   List("submit") was not equal to List("submit", "submit") (SnowflakeConnectorDriverSpec.scala:77)
+[info] - should read gzip partitions in order and stop once the cap is proven
+[info] - should report truncation when the query has more rows than the cap
+[info] a connection test
+[info] - should send only the EXPLAIN
+[info] a schema read
+[info] - should send only the LIMIT 0 subquery and take the types Snowflake reports
+[info] a preview
+[info] - should send the same statements and parameters as a run, and return the first 10 rows
+[info] - should give each statement at most the interactive deadline, a run the longer one
+[info] read-only enforcement
+[info] - should never send the query when Snowflake refuses the compiled form *** FAILED ***
+[info]   List("SELECT ID, NAME FROM t") was not equal to List("EXPLAIN USING TEXT SELECT * FROM (
+[info]   SELECT ID, NAME FROM t
+[info]   )") (SnowflakeConnectorDriverSpec.scala:149)
+[info] - should send nothing and load no key for a query the guard refuses
+[info] the flag
+[info] - should refuse before the key is read and before any request
+[info] - should refuse every read on a driver built without a gate
+[info] a failed read
+[info] - should name the sign-in for 401, without the token
+[info] - should show Snowflake's error text, bounded, for 422 and 408
+[info] - should not retry a submit, and not follow a redirect or a URL from a reply
+[info] - should refuse a handle that is not a handle, and send it nowhere
+[info] - should report an incomplete result as a read limit
+13:18:59.074 WARN  [snowflake-stub-pekko.actor.default-dispatcher-7] c.h.d.c.SnowflakeConnectorDriver - Snowflake request failed: org.apache.pekko.stream.StreamTcpException
+[info] - should curate a transport failure
+[info] the egress guard
+[info] - should be asked about the account's host before anything is sent
+13:18:59.091 INFO  [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=8 aborted=0 unreadable=0
+[info] Run completed in 52 seconds, 576 milliseconds.
+[info] Total number of tests run: 28
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 20, failed 8, canceled 0, ignored 0, pending 0
+[info] *** 8 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.SnowflakeDeadlineSpec
+[error] 	com.helio.domain.connectors.SnowflakeConnectorDriverSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 55 s, cache 93%, 27 disk cache hits, 2 onsite tasks

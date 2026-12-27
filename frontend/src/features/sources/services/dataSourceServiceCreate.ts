@@ -4,6 +4,7 @@ import type {
   GcsSourceConfigBody,
   InferredField,
   S3SourceConfigBody,
+  SnowflakeSourceConfigBody,
   SqlSourceConfig,
   StaticColumn,
 } from "../types/dataSource";
@@ -252,13 +253,14 @@ interface TestConnectionWireResponse {
  *  for an absent/unrecognized `type`). Normalizes the response's possibly-absent `error` key to
  *  `null` so callers never have to distinguish "key omitted" from "key null". */
 export async function testConnection(
-  type: "sql" | "rest_api" | "bigquery" | "gcs" | "s3",
+  type: "sql" | "rest_api" | "bigquery" | "gcs" | "s3" | "snowflake",
   config:
     | SqlSourceConfig
     | RestApiConfigBody
     | BigQuerySourceConfigBody
     | GcsSourceConfigBody
-    | S3SourceConfigBody,
+    | S3SourceConfigBody
+    | SnowflakeSourceConfigBody,
 ): Promise<TestConnectionResult> {
   const body = type === "rest_api" ? config : { type, config };
   const response = await httpClient.post<TestConnectionWireResponse>("/api/sources/test", body);

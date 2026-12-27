@@ -170,6 +170,11 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
               {source.config.endpoint && ` · ${source.config.endpoint}`}
             </span>
           )}
+          {source.type === "snowflake" && (
+            <span className="source-detail-panel__type source-detail-panel__type--location">
+              {`${source.config.account} · Warehouse: ${source.config.warehouse} · Role: ${source.config.role}`}
+            </span>
+          )}
           {source.type === "gcs" && (
             <span className="source-detail-panel__type source-detail-panel__type--location">
               {`${objectLocationText("gs", source.config)} · Service account: ${source.config.clientEmail}`}

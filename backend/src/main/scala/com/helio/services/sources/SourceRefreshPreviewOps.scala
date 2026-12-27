@@ -32,10 +32,12 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
         refreshGcs(g, user)
       case Some(x: S3Source) =>
         refreshS3(x, user)
+      case Some(f: SnowflakeSource) =>
+        refreshSnowflake(f, user)
       case Some(_: WebhookSource) =>
         Future.successful(Left(ServiceError.BadRequest(SourceWebhookOps.NothingToFetch)))
       case Some(_) =>
-        Future.successful(Left(ServiceError.BadRequest("refresh is only supported for rest_api, sql, bigquery, gcs and s3 sources via this endpoint")))
+        Future.successful(Left(ServiceError.BadRequest("refresh is only supported for rest_api, sql, bigquery, gcs, s3 and snowflake sources via this endpoint")))
     }.map {
       case r @ Right(_) =>
         audit(Some(sourceId.value), user, "data_source.refresh")
@@ -90,10 +92,12 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
         previewGcs(g)
       case Some(x: S3Source) =>
         previewS3(x)
+      case Some(f: SnowflakeSource) =>
+        previewSnowflake(f)
       case Some(w: WebhookSource) =>
         previewWebhook(w)
       case Some(_) =>
-        Future.successful(Left(ServiceError.BadRequest("preview is only supported for rest_api, sql, bigquery, gcs, s3 and webhook sources via this endpoint")))
+        Future.successful(Left(ServiceError.BadRequest("preview is only supported for rest_api, sql, bigquery, gcs, s3, snowflake and webhook sources via this endpoint")))
     }
 
   /** HEL-587 D7: a `gcs` or `s3` preview, which names the object a newest read picked. `preview` above has checked the caller owns the source. */

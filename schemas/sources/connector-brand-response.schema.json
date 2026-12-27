@@ -23,7 +23,16 @@
       "minItems": 1,
       "items": {
         "type": "string",
-        "enum": ["none", "bearer", "api_key", "basic", "oauth2", "service_account", "access_key"]
+        "enum": [
+          "none",
+          "bearer",
+          "api_key",
+          "basic",
+          "oauth2",
+          "service_account",
+          "access_key",
+          "key_pair"
+        ]
       }
     },
     "icon": {
