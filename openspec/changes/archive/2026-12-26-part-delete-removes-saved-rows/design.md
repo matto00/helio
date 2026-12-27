@@ -73,6 +73,7 @@ Both writers use one new write path in the snapshot repository. In the transacti
 the node, then:
 
 - none: write nothing (no delete, insert, history or payload), log at INFO, commit;
+- a call naming neither a step nor a root (no production caller makes one) counts as none: its replace would hit every root;
 - some: replace the rows, then insert history only for the Outputs still there.
 
 A skipped node also gets no Output schema update. Which Outputs opted in to payloads is worked out from the Outputs still there, so

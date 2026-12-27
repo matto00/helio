@@ -9,6 +9,7 @@ import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import slick.dbio.DBIO
 import slick.jdbc.JdbcBackend
+import spray.json.{JsNumber, JsObject}
 
 import scala.concurrent.{Await, Future}
 import scala.concurrent.duration._
@@ -170,6 +171,21 @@ class PartDeleteSnapshotRowsSpec extends AnyWordSpec with Matchers with BeforeAn
       exists("pipelines", fx.p.pipelineId) shouldBe true
       withClue("rows of the removed root's step: ")(stepRowCount(fx, s2) shouldBe 0)
       withClue("rows of (A, B, T, root2): ")(nodes(fx) shouldBe ((2, 2, 2, 0)))
+    }
+  }
+
+  "a checked write that names neither a step nor a root" should {
+    "write nothing and leave the saved rows of every root as they are" in {
+      val fx = seed()
+      seedOutput(owner, fx.p.pipelineId, Some(fx.p.root1), None)
+      saveRows(fx.p.pipelineId, None, Some(fx.p.root1))
+      var andThenRan = false
+      val written = await(new NodeSnapshotRepository(dbCtx).replaceForOutputs(
+        fx.p.pipelineId, None, Seq(JsObject("v" -> JsNumber(1))), None, None,
+        _ => { andThenRan = true; DBIO.successful(()) }))
+      withClue("rows of (root1, root2): ")((rootRowCount(fx, fx.p.root1), rootRowCount(fx, fx.p.root2)) shouldBe ((2, 2)))
+      written shouldBe empty
+      andThenRan shouldBe false
     }
   }
 }

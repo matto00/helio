@@ -37,7 +37,9 @@ private[pipelines] trait NodeSnapshotOverwriteOps { self: NodeSnapshotRepository
    *  use no other (`NodeSnapshotWriterGuardSpec`). In one transaction: `guard` first (it takes the pipeline row
    *  `FOR KEY SHARE`, which a delete's `FOR UPDATE` conflicts with), then the ids of the Outputs on the node NOW. With none,
    *  nothing is written (rows of a node no Output is on are unreadable); otherwise the rows are replaced and `andThen` gets
-   *  those ids, so it links history to Outputs that still exist. Returns the ids, empty when nothing was written. */
+   *  those ids, so it links history to Outputs that still exist. Returns the ids, empty when nothing was written.
+   *  A call that names neither a step nor a root names no Output and writes nothing: an Output has exactly one of the two,
+   *  and the replace would delete the rows of every root. */
   def replaceForOutputs(
       pipelineId: String,
       nodeStepId: Option[String],
@@ -50,7 +52,7 @@ private[pipelines] trait NodeSnapshotOverwriteOps { self: NodeSnapshotRepository
     val outputIds = (nodeStepId, explicitRootId) match {
       case (Some(stepId), _) => sql"SELECT id FROM outputs WHERE pipeline_id = $pipelineId AND node_step_id = $stepId".as[String]
       case (None, Some(rid)) => sql"SELECT id FROM outputs WHERE pipeline_id = $pipelineId AND node_step_id IS NULL AND root_id = $rid".as[String]
-      case (None, None)      => sql"SELECT id FROM outputs WHERE pipeline_id = $pipelineId AND node_step_id IS NULL".as[String]
+      case (None, None)      => DBIO.successful(Vector.empty[String])
     }
     val action = guard.getOrElse(DBIO.successful(())).andThen(outputIds).flatMap { found =>
       val ids = found.toSet

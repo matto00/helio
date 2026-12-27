@@ -37,15 +37,19 @@ Existing specs changed, and why
 - `backend/src/test/scala/com/helio/services/pipelines/RunPathHeapSpec.scala`, `backend/src/test/scala/com/helio/services/pipelines/OutputBackfillGrantRecheckSpec.scala`, `backend/src/test/scala/com/helio/services/insights/InsightRenderGuardsSpec.scala`, `backend/src/test/scala/com/helio/services/pipelines/LateFinisherSpecBase.scala`, `backend/src/test/scala/com/helio/services/pipelines/LateFinisherSeamIsolationSpec.scala` — their hook overrode `overwriteRows`/`overwriteRowsWith`, which production no longer calls; moved to `replaceForOutputs`. `RunPathHeapSpec` still passed beforehand while sampling nothing (opt-in measurement re-run after the move: passes)
 - `backend/src/test/scala/com/helio/testsupport/RaceLocks.scala` — also fires before `lockPipelinesForDelete`
 - `backend/src/test/scala/com/helio/infrastructure/persistence/panels/LockRaceSupport.scala` — `awaitLockWaitOf` can require the wait to be for a harness's own parking advisory lock; `PartDeleteRaceSupport` and `PipelineDeleteLateWriteRaceSpec` pass it, because both could take a passing lock wait for the park (final gate, round 1)
-- `backend/src/test/scala/com/helio/services/pipelines/PipelineDeleteLateWriteRaceSpec.scala` — its backfill node had no Output; production backfills only for an Output just created or edited, so the fixture now seeds one. Its run cases still wrote through `overwriteRowsWith`; they now call `replaceForOutputs` with the run guard and seed an Output (review; `evidence/mutation-race-spec-no-guard.txt`: 5 of 6 red without the guard)
+- `backend/src/test/scala/com/helio/services/pipelines/PipelineDeleteLateWriteRaceSpec.scala` — its backfill node had no Output; production backfills only for an Output just created or edited, so the fixture now seeds one. Its run cases still wrote through `overwriteRowsWith`; they now call `replaceForOutputs` with the run guard and seed an Output (review; `openspec/changes/archive/2026-12-26-part-delete-removes-saved-rows/evidence/mutation-race-spec-no-guard.txt`: 5 of 6 red without the guard)
 - `backend/src/test/scala/com/helio/api/routes/pipelines/DraftSaveRootsRaceSpec.scala` — the `root.add` control against a root-removing save now also removes the save's pipeline lock (`FOR UPDATE` alone holds the root insert off); a new case against a save that removes nothing keeps the proof for `root.add` alone
 
 Docs and evidence
 - `docs/live-draft-preview.md` — 8.3.1 lock (3), 8.5 Undo and saved rows
-- `openspec/changes/part-delete-removes-saved-rows/evidence/` — red runs, mutations, timing, readers, app check
+- `openspec/changes/archive/2026-12-26-part-delete-removes-saved-rows/evidence/` — red runs, mutations, timing, readers, app check
 
-What the backend red run on main shows (`evidence/red-backend.txt`, 31 of 56 cases failed)
+Added after CI's `check:node-root-encoding` failed on PR #1600
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotOverwriteOps.scala` — `replaceForOutputs` with neither a step nor a root id names no Output and writes nothing (it replaced every root's rows)
+- `backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PartDeleteSnapshotRowsSpec.scala` — the case for it; red run in `openspec/changes/archive/2026-12-26-part-delete-removes-saved-rows/evidence/red-write-neither-id.txt`
+
+What the backend red run on main shows (`openspec/changes/archive/2026-12-26-part-delete-removes-saved-rows/evidence/red-backend.txt`, 31 of 56 cases failed)
 - 25 are rows left behind.
 - 5 (a run, delete first) are not: the rows were already gone, and the run failed on the history foreign key. That is another
-  real defect. The row-count red for these cases is `evidence/mutation-no-output-check-in-write.txt`.
+  real defect. The row-count red for these cases is `openspec/changes/archive/2026-12-26-part-delete-removes-saved-rows/evidence/mutation-no-output-check-in-write.txt`.
 - 1 (the `binary_refs` case) is a guard, not a defect on main: it fails there only because the new wait did not exist.
