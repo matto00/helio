@@ -162,6 +162,10 @@ job's result is `failure` if any leg fails). `workers` is pinned to 2 on CI (the
 additionally writes `test-results/results.json` (uploaded per shard as `playwright-json-shard-<i>`); `node
 scripts/e2e-profile.mjs json|list|steps ...` ranks specs/steps from those CI artefacts. A bare local run is unchanged.
 
+A `main` run that reused a PR result (HEL-2294, [`docs/ci-main-reuse.md`](../docs/ci-main-reuse.md)) ran no e2e leg and
+has no reports. Take the run that its `ci-complete` links: same artifact names, same 14 days. Where the acceptance bar
+above asks for counting runs, only full `main` runs and PR runs count.
+
 Within a leg, Playwright schedules by test group, and a default-mode file is ONE group, so a file only spreads
 across that leg's workers if its tests are independent (a file is never split across legs by the weighted assignment). Files that are, declare
 `test.describe.configure({ mode: "parallel" })` — scoped to that file, never `fullyParallel: true` globally. The

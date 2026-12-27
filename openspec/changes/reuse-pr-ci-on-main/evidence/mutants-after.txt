@@ -1,0 +1,30 @@
+# evaluator's mutant script (eval1/clauses.mjs, unchanged) on a fresh copy of the fixed code
+killed   R2 unknown forced | FAIL R2: forced is unknown -> full: answered reuse
+killed   R3 base repo | FAIL R3: base in another repository -> full: answered reuse
+killed   R3 base ref (control) | FAIL R3: base is not main -> full: answered reuse
+killed   R3 merged_at | FAIL R3: the PR was never merged -> full: answered reuse
+killed   R4 event name | FAIL R4: an issue event without a name -> full: answered reuse
+killed   R8 head_branch filter | FAIL doubt: the run is of another branch -> full: answered reuse
+killed   R8 head_sha filter | FAIL doubt: the run is of another commit -> full: answered reuse
+killed   R8 event filter | FAIL doubt: the run is of another event -> full: answered reuse
+killed   R8 path filter (control) | FAIL doubt: the run is of another workflow file -> full: answered reuse
+killed   R8 newest | FAIL R8: a newer run is still in progress -> full: answered reuse
+killed   R8 truncated runs | FAIL doubt: a truncated run list -> full: answered reuse
+killed   R9 truncated jobs (control) | FAIL doubt: a full page of jobs -> full: answered reuse
+killed   full page | FAIL R4: a full page of issue events -> full: answered reuse
+killed   R6 no tree | FAIL doubt: a run record without a tree -> full: The input did not match the regular expression /run record ha
+killed   R9 dup | FAIL R9: a job listed twice -> full: answered reuse
+killed   R9 status | FAIL R9: a job not completed -> full: answered reuse
+killed   R7 cap 300 | FAIL R7: 300 changed files -> full: answered reuse
+killed   R7 .github narrowed | FAIL R7: a composite action changed -> full: answered reuse
+killed   R8 conclusion only not failure | FAIL R8: a newer run was cancelled -> full: answered reuse
+killed   verdict kept skipped (control) | FAIL verdict: main-caches skipped under reuse -> red: Expected values to be strictly equal:
+killed   client budget | FAIL client: the overall time budget ends the requests: Missing expected rejection.
+killed   ci.yml: verdict step continue-on-error
+killed   ci.yml: verdict step only on push
+killed   ci.yml: verdict || true
+killed   ci.yml: reuse output hardwired
+killed   ci.yml: CI_RUN_ATTEMPT hardwired
+killed   ci.yml: CI_BEFORE = sha
+killed   ci.yml: off switch dropped
+exit=0

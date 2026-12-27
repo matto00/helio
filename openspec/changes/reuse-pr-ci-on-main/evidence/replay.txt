@@ -1,0 +1,65 @@
+8c5e5b1c2 REUSE HEL-606 Webhook sources can add rows instead of replacing them, up to 
+    answer: every rule holds: PR #1595, run 52128448128
+eafddcf19 REUSE HEL-595 Sign in to REST APIs with OAuth 2.0 client credentials (#1605)
+    answer: every rule holds: PR #1605, run 52091251913
+9a5696e64 FULL  HEL-2257 Twitch connector: sign in with Twitch and read live, channel 
+    answer: R7: the merge changes scripts/check-schema-drift/case-classes.mjs
+19936da84 REUSE Bump lucide-react from 1.89.0 to 1.96.0 in /frontend (#1602)
+    answer: every rule holds: PR #1602, run 52048424829
+3e0b46921 REUSE HEL-2270 Refuse dataset values that can't be read back, and read store
+    answer: every rule holds: PR #1594, run 52020530004
+01776fa43 REUSE HEL-2268 Show the schema's dotted columns in the preview of a single G
+    answer: every rule holds: PR #1593, run 52013406226
+79437e2f6 REUSE HEL-2286 Show a failed dataset load as an error with Retry, not as an 
+    answer: every rule holds: PR #1598, run 52006672963
+ad2f6335d REUSE HEL-2274 Ask for the credential again when a Connector moves to anothe
+    answer: every rule holds: PR #1597, run 51995333081
+92dcc42bf REUSE HEL-2269 Pick up a run that ends while the dashboard's event stream op
+    answer: every rule holds: PR #1590, run 51904653810
+538c5bc97 FULL  HEL-2278 Give the backend image build a 4 GB sbt heap (#1591)
+    answer: R7: the merge changes .github/workflows/ci.yml
+ca0b53247 FULL  HEL-604 Incoming webhook source: a token-gated URL that replaces a sou
+    answer: R7: the merge changes .github/workflows/ci.yml
+fef23d2dd FULL  HEL-2267 Run backend CI in five legs and refresh the suite weights (#1
+    answer: R7: the merge changes .github/workflows/ci.yml
+2769a5ba2 REUSE HEL-2264 Limit the steps around the query on an open SQL source connec
+    answer: every rule holds: PR #1588, run 51850555154
+d398d6561 FULL  HEL-2265 Delete a pipeline's saved rows with the pipeline (#1587)
+    answer: R7: the merge changes scripts/dev-data.selftest.mjs
+20e0bbe36 REUSE HEL-587 Read only the newest file of a GCS or S3 prefix or pattern (#1
+    answer: every rule holds: PR #1586, run 51785201644
+aa1568811 REUSE HEL-2256 Add one deadline for opening a SQL source connection (#1585)
+    answer: every rule holds: PR #1585, run 51773272665
+6f3ac786c REUSE HEL-2240 Send the column list once in create and config-edit responses
+    answer: every rule holds: PR #1583, run 51747897752
+e401f67d5 REUSE HEL-583 Read every file under a prefix or matching a pattern as one GC
+    answer: every rule holds: PR #1580, run 51735457649
+a3fb755b5 REUSE HEL-2152 Regenerate e2e shard weights and record the after-profile (#1
+    answer: every rule holds: PR #1581, run 51722329888
+a1e7600e2 REUSE HEL-2256 Treat SQL driver errors as ordinary connection failures (#158
+    answer: every rule holds: PR #1582, run 51715445003
+c150c80cd FULL  HEL-2239 Read stored column lists only where used, within the shared b
+    answer: R7: 300 changed files: the list may be truncated
+1d03d8b9f REUSE HEL-1873 Refuse special-use address ranges in the shared egress guard 
+    answer: every rule holds: PR #1578, run 51579441229
+211392b7a FULL  HEL-2254 Give concertino devData commands that delete a run's dev data
+    answer: R7: the merge changes .github/workflows/ci.yml
+8af1ba481 REUSE HEL-2253 One deadline for connect, headers and body of every REST and 
+    answer: every rule holds: PR #1576, run 51546550245
+3bb55c670 REUSE HEL-2235 Show the row-cap notice after editing a source's settings (#1
+    answer: every rule holds: PR #1575, run 51519430072
+649078483 FULL  HEL-568 Amazon S3 source with the user's own access key, behind the s3
+    answer: R7: the merge changes scripts/check-schema-drift/case-classes.mjs
+240cfaa84 FULL  HEL-2252 Put the BigQuery source behind the bigquerySource flag (off) 
+    answer: R7: the merge changes scripts/e2e-backend.sh
+4d3988e12 REUSE HEL-2251 Run the converse timeout spec's setup calls outside the timeo
+    answer: every rule holds: PR #1572, run 51473089403
+33b8fb18a REUSE HEL-2234 Keep wide same-hash pivot rows linear after the step (#1571)
+    answer: every rule holds: PR #1571, run 51441193460
+d5ab82734 FULL  Bump axios from 1.21.1 to 1.22.0 in /frontend (#1385)
+    answer: R5: main's previous tip is not contained in the PR head, so the tested tree is unknown
+    also: R6: the pushed tree differs from the tested tree
+    also: R9: missing job frontend-jest (1)
+
+replayed 30 merges, 330 GETs
+totals by first failing rule: {"reuse":20,"R7":9,"R5":1}
