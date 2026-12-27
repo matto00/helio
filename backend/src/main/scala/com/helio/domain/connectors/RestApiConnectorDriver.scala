@@ -27,6 +27,7 @@ object RestApiConnectorDriver {
     supportsIncremental = false,
     authKind = "configurable",
     transport = ConnectorTransport.Http,
+    billedPerRead = false,
     // HEL-822 design.md Decision 10: advertises the primary (new) required field.
     // The legacy bare-`url` alternative is dual-supported (design.md Decision 1) but not
     // also listed here — a "required fields" list describing two mutually-exclusive

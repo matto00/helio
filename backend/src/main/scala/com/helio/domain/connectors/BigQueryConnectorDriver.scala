@@ -27,6 +27,7 @@ object BigQueryConnectorDriver {
     supportsIncremental = false,
     authKind = "service_account",
     transport = ConnectorTransport.Http,
+    billedPerRead = true,
     requiredFields = Vector(
       ConnectorFieldDescriptor(name = "projectId", label = "Project ID", secret = false),
       ConnectorFieldDescriptor(name = "serviceAccountKey", label = "Service account key", secret = true)

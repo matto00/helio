@@ -99,7 +99,9 @@ export function registerReadTools(server: McpServer, api: HelioApi): void {
         "Inspect what a data source contains. NOTE: the brief's GET /api/data-sources/:id/sources " +
         "endpoint does not exist on `main`; this surfaces the real per-source preview instead " +
         "(headers+rows for CSV/static, row objects for REST/SQL), selected by source type. Use it " +
-        "to see a source's shape before building a pipeline over it.",
+        "to see a source's shape before building a pipeline over it. For a source billed per read " +
+        "(billedPerRead: true on the source, e.g. BigQuery) every call reads it and its owner is billed, " +
+        "so call it only when the user needs the rows; its stored schema is already on list_data_sources.",
       inputSchema: { sourceId: z.string().min(1) },
     },
     ({ sourceId }) => guarded(() => api.listSourceObjects(sourceId)),

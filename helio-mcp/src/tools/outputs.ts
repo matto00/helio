@@ -334,7 +334,10 @@ export function registerOutputTools(server: McpServer, api: HelioApi): void {
         "run or writing any Output's row snapshot (POST /api/pipelines/:id/preview?outputId=). " +
         "Pass outputId to preview just that one Output; omit it to preview every Output on the " +
         "pipeline in one call. Both arms return the identical { outputs: [{ outputId, preview " +
-        "}] } envelope.",
+        "}] } envelope. A preview never reads a source that is billed per read (billedPerRead, e.g. " +
+        "BigQuery): when an Output's rows come from one the call fails with 409 SOURCE_READ_BILLED and " +
+        "nothing is read (do not retry: run the pipeline with run_pipeline, then read get_output_rows; " +
+        "or preview one Output that does not use that source).",
       inputSchema: {
         pipelineId: z.string().min(1),
         outputId: z.string().min(1).optional(),

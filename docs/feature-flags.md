@@ -121,6 +121,10 @@ kept." before the key is decrypted or anything is sent to Google. Sources create
 and deleting them stay allowed. Turning it on for production is the owner's call: `bigquerySource=owner` first. The e2e backend runs with
 `bigquerySource=owner`.
 
+Launch condition (owner ruling 2026-12-26, HEL-2288): a kind that is billed per read (`billedPerRead` in its connector metadata, today
+`bigquery`) is turned on for users only with the load-on-request behaviour on main: nothing in the pipeline editor reads it until the user
+asks. The same applies to `snowflakeSource`.
+
 ## Running the e2e specs that need Google Sheets
 
 `scripts/e2e-backend.sh` starts the e2e backend with `HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner;bigquerySource=owner;s3Source=owner"` and a placeholder

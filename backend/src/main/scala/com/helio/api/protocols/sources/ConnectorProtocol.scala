@@ -17,6 +17,7 @@ final case class ConnectorMetadataResponse(
     supportsIncremental: Boolean,
     authKind: String,
     transport: String,
+    billedPerRead: Boolean,
     requiredFields: Vector[ConnectorFieldDescriptorResponse]
 )
 
@@ -28,7 +29,8 @@ object ConnectorMetadataResponse {
       supportsIncremental = metadata.supportsIncremental,
       authKind            = metadata.authKind,
       transport           = metadata.transport.wire,
-      requiredFields      = metadata.requiredFields.map(f =>
+      billedPerRead       = metadata.billedPerRead,
+      requiredFields     = metadata.requiredFields.map(f =>
         ConnectorFieldDescriptorResponse(name = f.name, label = f.label, secret = f.secret)
       )
     )
@@ -72,7 +74,7 @@ trait ConnectorProtocol extends SprayJsonSupport with DefaultJsonProtocol {
   implicit val connectorFieldDescriptorResponseFormat: RootJsonFormat[ConnectorFieldDescriptorResponse] =
     jsonFormat3(ConnectorFieldDescriptorResponse.apply)
   implicit val connectorMetadataResponseFormat: RootJsonFormat[ConnectorMetadataResponse] =
-    jsonFormat6(ConnectorMetadataResponse.apply)
+    jsonFormat7(ConnectorMetadataResponse.apply)
   implicit val brandIconResponseFormat: RootJsonFormat[BrandIconResponse] =
     jsonFormat2(BrandIconResponse.apply)
   implicit val connectorBrandResponseFormat: RootJsonFormat[ConnectorBrandResponse] =

@@ -22,7 +22,7 @@ import com.helio.services.pipelines.{AutoRunTriggerService, OutputService, Pipel
 import com.helio.services.pipelines.draft.DraftSaveService
 import com.helio.services.sources.{DataSourceService, SourceSampleService}
 import com.helio.spark.PipelineRunCache
-import com.helio.testkit.VerifiedEmbeddedPostgres
+import com.helio.testkit.{TempDirectorySupport, VerifiedEmbeddedPostgres}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.http.scaladsl.model._
 import org.apache.pekko.http.scaladsl.server.Directives.{concat, pathPrefix}
@@ -35,8 +35,10 @@ import slick.jdbc.JdbcBackend
 import slick.jdbc.PostgresProfile.api._
 import spray.json._
 
+import java.awt.image.BufferedImage
 import java.net.InetAddress
 import java.nio.file.Paths
+import javax.imageio.ImageIO
 import java.security.SecureRandom
 import java.time.Instant
 import java.util.concurrent.atomic.AtomicInteger
@@ -49,7 +51,7 @@ import scala.util.Success
 /** HEL-2288: the pipeline editor's routes over services whose BigQuery driver reads the loopback stub, so every read of a billed source is
  *  counted. The routes and services are the production classes; only the driver's address and token are replaced (`ApiRoutes` has no seam
  *  for them, and its own driver would sign in to Google). One owner, one embedded Postgres, the flag on. */
-trait BilledReadsFixture extends BigQueryStub with JsonProtocols { this: Suite =>
+trait BilledReadsFixture extends BigQueryStub with TempDirectorySupport with JsonProtocols { this: Suite =>
 
   private var pg: EmbeddedPostgres     = _
   protected var db: JdbcBackend.Database = _
@@ -64,7 +66,14 @@ trait BilledReadsFixture extends BigQueryStub with JsonProtocols { this: Suite =
   private var debounceRepo: PipelineAutoRunDebounceRepository = _
   private var runRepo: PipelineRunRepository            = _
   private var scheduler: PipelineSchedulerService       = _
-  private var handler: HttpRequest => Future[HttpResponse] = _
+  private var routesFor: AuthenticatedUser => Route     = _
+  private val handlers                                  = TrieMap.empty[String, HttpRequest => Future[HttpResponse]]
+  protected var runService: PipelineRunService          = _
+  private var autoRun: AutoRunTriggerService            = _
+
+  protected val viewer: AuthenticatedUser   = AuthenticatedUser(UserId(UUID.randomUUID().toString))
+  protected val editor: AuthenticatedUser   = AuthenticatedUser(UserId(UUID.randomUUID().toString))
+  protected val stranger: AuthenticatedUser = AuthenticatedUser(UserId(UUID.randomUUID().toString))
 
   private implicit lazy val mat: Materializer = SystemMaterializer(bqSystem).materializer
 
@@ -73,7 +82,7 @@ trait BilledReadsFixture extends BigQueryStub with JsonProtocols { this: Suite =
     pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
     Flyway.configure().dataSource(pg.getJdbcUrl("postgres", "postgres"), "postgres", "postgres").locations("classpath:db/migration").load().migrate()
     db = JdbcBackend.Database.forDataSource(pg.getPostgresDatabase, Some(10))
-    UserSeeding.seedUsers(db, ownerId)
+    UserSeeding.seedUsers(db, ownerId, viewer.id, editor.id, stranger.id)
     wire()
     script = s =>
       if (s.isDryRun) dryRun(Some("SELECT"), 10)
@@ -95,9 +104,10 @@ trait BilledReadsFixture extends BigQueryStub with JsonProtocols { this: Suite =
       override protected def apiBase: String = apiBaseUrl
       override protected def accessToken(key: ServiceAccountKey): Future[Either[String, String]] = Future.successful(Right("test-token"))
     }
+    // Two rows, so a REST source with `rowCap: 1` is a truncated read.
     val rest = new RestApiConnectorDriver(Some { _ =>
       restCalls.incrementAndGet()
-      Future.successful(Right(JsArray(JsObject("name" -> JsString("alice")))))
+      Future.successful(Right(JsArray(JsObject("name" -> JsString("alice")), JsObject("name" -> JsString("bob")))))
     })
     val fs          = new LocalFileSystem(Paths.get("/"))
     val pipelines   = new PipelineRepository(ctx, sourceRepo)
@@ -116,6 +126,7 @@ trait BilledReadsFixture extends BigQueryStub with JsonProtocols { this: Suite =
       outputRepo = outputs, nodeSnapshotRepo = snapshots, bigQuery = driver, autoRunDebounceRepo = debounceRepo
     )
     val trigger     = new AutoRunTriggerService(roots, pipelines, steps, sourceRepo, debounceRepo, debounceSeconds = 0L)
+    autoRun         = trigger
     val sources     = new DataSourceService(sourceRepo, fs, autoRunTriggerService = trigger)(bqEc, mat, bqSystem)
     val sample      = new SourceSampleService(sourceRepo, fs, rest, bqSystem, resolveHost, (_, _) => false, pipelines, steps, bigQuery = driver)
     scheduler = new PipelineSchedulerService(
@@ -139,27 +150,29 @@ trait BilledReadsFixture extends BigQueryStub with JsonProtocols { this: Suite =
       pipelines, steps, outputs, panels, sourceRepo, roots, new PatchSetApplicationRepository(ctx), new AuditEventRepository(ctx), runs
     )
 
-    val routes: Route = pathPrefix("api") {
-      concat(
-        new PipelineDraftRoutes(draftSave, owner).routes,
-        new PipelineRunSubmitRoutes(runs, owner).routes,
-        new PipelineRunStatusRoutes(runs, owner).routes,
-        new PipelineRunHistoryRoutes(runs, owner).routes,
-        new OutputRoutes(outputService, owner).routes,
-        new PipelineStepRoutes(pipelineService, owner).routes,
-        new PipelineRoutes(pipelineService, owner, Some(draftSave)).routes,
-        new DataSourcePreviewRoutes(sources, owner, sampleService = sample)(bqSystem).routes,
-        new DataSourceRoutes(sources, owner)(bqSystem).routes
-      )
-    }
-    handler = Route.toFunction(routes)(bqSystem.classicSystem)
+    runService = runs
+    routesFor = user =>
+      pathPrefix("api") {
+        concat(
+          new PipelineDraftRoutes(draftSave, user).routes,
+          new PipelineRunSubmitRoutes(runs, user).routes,
+          new PipelineRunStatusRoutes(runs, user).routes,
+          new PipelineRunHistoryRoutes(runs, user).routes,
+          new OutputRoutes(outputService, user).routes,
+          new PipelineStepRoutes(pipelineService, user).routes,
+          new PipelineRoutes(pipelineService, user, Some(draftSave)).routes,
+          new DataSourcePreviewRoutes(sources, user, sampleService = sample)(bqSystem).routes,
+          new DataSourceRoutes(sources, user)(bqSystem).routes
+        )
+      }
   }
 
   protected def await[A](f: Future[A]): A = Await.result(f, 30.seconds)
 
-  protected def send(method: HttpMethod, uri: String, body: Option[JsValue] = None): (Int, String) = {
+  protected def send(method: HttpMethod, uri: String, body: Option[JsValue] = None, as: AuthenticatedUser = owner): (Int, String) = {
     val entity  = body.fold(HttpEntity.Empty: RequestEntity)(b => HttpEntity(ContentTypes.`application/json`, b.compactPrint))
     val request = HttpRequest(method, uri, entity = entity)
+    val handler = handlers.getOrElseUpdate(as.id.value, Route.toFunction(routesFor(as))(bqSystem.classicSystem))
     await(handler(request).flatMap { response =>
       response.entity.dataBytes.runWith(Sink.fold("")(_ + _.utf8String)).map(response.status.intValue() -> _)
     })
@@ -200,17 +213,45 @@ trait BilledReadsFixture extends BigQueryStub with JsonProtocols { this: Suite =
     source.id.value
   }
 
-  protected def restSource(name: String): String = {
+  protected def restSource(name: String, rowCap: Option[Int] = None): String = {
+    val config = JsObject(Map[String, JsValue]("connectorId" -> JsString("stubbed")) ++ rowCap.map("rowCap" -> JsNumber(_))).compactPrint
+    storedSource(name, "rest_api", config)
+  }
+
+  protected def storedSource(name: String, kind: String, config: String): String = {
     val id = UUID.randomUUID().toString
     await(db.run(sqlu"""INSERT INTO data_sources (id, name, source_type, config, owner_id, created_at, updated_at)
-                        VALUES ($id, $name, 'rest_api', '{"url":"https://billed-reads.test/ok"}', ${ownerId.value}::uuid, now(), now())"""))
+                        VALUES ($id, $name, $kind, $config, ${ownerId.value}::uuid, now(), now())"""))
     id
+  }
+
+  protected def newImageSource(): String = {
+    val file = newTempFile("hel2288-", ".png")
+    ImageIO.write(new BufferedImage(3, 2, BufferedImage.TYPE_INT_RGB), "png", file.toFile)
+    storedSource("image", "image", JsObject("path" -> JsString(file.toString)).compactPrint)
+  }
+
+  /** A delivery to a webhook source, stored and then announced the way the ingest route announces it. */
+  protected def deliverWebhook(sourceId: String): Unit = {
+    val payloadId = UUID.randomUUID()
+    await(db.run(sqlu"""INSERT INTO webhook_payloads (id, data_source_id, seq, received_at, row_count, byte_count, rows)
+                        SELECT ${payloadId.toString}::uuid, $sourceId, coalesce(max(seq), 0) + 1, now(), 1, 16, '[{"name":"alice"}]'
+                        FROM webhook_payloads WHERE data_source_id = $sourceId"""))
+    await(autoRun.deliveries.delivered(DataSourceId(sourceId), ownerId, payloadId, () => Instant.now()))
+  }
+
+  protected def grant(pipelineId: String, to: AuthenticatedUser, role: String): Unit = {
+    await(db.run(sqlu"""INSERT INTO resource_permissions (resource_type, resource_id, grantee_id, role)
+                        VALUES ('pipeline', $pipelineId, ${to.id.value}::uuid, $role)"""))
+    ()
   }
 
   /** One dataset-write auto-run pass: the scheduler claims what is due, then the runs it started finish. Returns how many runs there are. */
   protected def fireAutoRuns(pipelineId: String): Int = {
+    val deadline = System.nanoTime() + 15.seconds.toNanos
+    // A delivery arms a few seconds ahead, so tick until what is pending has been claimed.
     await(scheduler.tick())
-    val deadline = System.nanoTime() + 10.seconds.toNanos
+    while (pendingAutoRun(pipelineId) && System.nanoTime() < deadline) { Thread.sleep(100); await(scheduler.tick()) }
     while (await(runRepo.hasActiveRunInternal(PipelineId(pipelineId))) && System.nanoTime() < deadline) Thread.sleep(20)
     runCount(pipelineId)
   }

@@ -10,19 +10,19 @@
 
 ## 1. Red run
 
-- [ ] 1.1 `requests.json` (lists `sent` and `refused`) and `BilledSourceEditorReadsSpec` (D8.1, D8.2), run against unchanged backend code: each `refused` request, the Output create, and a dataset write on a pipeline joined to BigQuery shows its own count. Output committed.
-- [ ] 1.2 e2e `hel2288-billed-samples-on-request` (D8.3): request count on open, rename and edit, StrictMode on, run against unchanged code, output committed. The CSV walk's counts on unchanged code are recorded in the spec as its expected values.
+- [x] 1.1 `requests.json` (lists `sent` and `refused`) and `BilledSourceEditorReadsSpec` (D8.1, D8.2), run against unchanged backend code: each `refused` request, the Output create, and a dataset write on a pipeline joined to BigQuery shows its own count. Output committed.
+- [x] 1.2 e2e `hel2288-billed-samples-on-request` (D8.3): request count on open, rename and edit, StrictMode on, run against unchanged code, output committed. The CSV walk's counts on unchanged code are recorded in the spec as its expected values.
 
 ## 2. Backend
 
-- [ ] 2.1 `ConnectorMetadata.billedPerRead` on every entry, `ConnectorRegistry.billedPerRead`, registry spec table, connector-types response and schema (D1).
-- [ ] 2.2 `DataSourceResponse.billedPerRead` written only when true; schema (D1).
-- [ ] 2.3 `BilledNodeReads` (node rule, closure roots) with `nodes.json`; `billedSourceIds` on GET and PATCH of one pipeline; schema (D2).
-- [ ] 2.4 `SOURCE_READ_BILLED` refusal in `previewStep`/`previewOutputs`, after access, before the engine; closure roots only when a billed root is not read; error schema (D2, D3).
-- [ ] 2.5 Sample: `load=true` (D3).
-- [ ] 2.6 Backfill: skip a billed node, closure roots otherwise (D3).
-- [ ] 2.6a Cost verdict: joined billed source denied (D3a). The reason text names the step, not the source's name or id. The batched analyze reads carry no verdict and get none.
-- [ ] 2.7 Specs: refusal order (stranger 404, owner, editor and viewer 409); CSV root beside a billed root answers 200 with no billed read, also for a viewer and for an image root; a lane across two roots, one billed; a disabled rejoin whose lane starts at a billed root (counts as billed); the truncation notice names the narrowed first root; billed secondary, enabled and disabled; root-bound Outputs of both roots; undecodable step config on the detail read; auto-run denied for every billed kind as a root and as a joined source, counted on the stub after the debounce has fired (dataset root, webhook root), with a CSV join that still auto-runs; all backfill entry points; every billed kind refuses a config edit (D6).
+- [x] 2.1 `ConnectorMetadata.billedPerRead` on every entry, `ConnectorRegistry.billedPerRead`, registry spec table, connector-types response and schema (D1).
+- [x] 2.2 `DataSourceResponse.billedPerRead` written only when true; schema (D1).
+- [x] 2.3 `BilledNodeReads` (node rule, closure roots) with `nodes.json`; `billedSourceIds` on GET and PATCH of one pipeline; schema (D2).
+- [x] 2.4 `SOURCE_READ_BILLED` refusal in `previewStep`/`previewOutputs`, after access, before the engine; closure roots only when a billed root is not read; error schema (D2, D3).
+- [x] 2.5 Sample: `load=true` (D3).
+- [x] 2.6 Backfill: skip a billed node, closure roots otherwise (D3).
+- [x] 2.6a Cost verdict: joined billed source denied (D3a). The reason text names the step, not the source's name or id. The batched analyze reads carry no verdict and get none.
+- [x] 2.7 Specs: refusal order (stranger 404, owner, editor and viewer 409); CSV root beside a billed root answers 200 with no billed read, also for a viewer and for an image root; a lane across two roots, one billed; a disabled rejoin whose lane starts at a billed root (counts as billed); the truncation notice names the narrowed first root; billed secondary, enabled and disabled; root-bound Outputs of both roots; undecodable step config on the detail read; auto-run denied for every billed kind as a root and as a joined source, counted on the stub after the debounce has fired (dataset root, webhook root), with a CSV join that still auto-runs; all backfill entry points; every billed kind refuses a config edit (D6).
 
 ## 3. Frontend
 
@@ -37,8 +37,8 @@
 
 ## 4. MCP and docs
 
-- [ ] 4.1 `preview_outputs` and `list_source_objects` descriptions; a test that the 409 text reaches the agent; the assistant's tools checked and pinned (no source read).
-- [ ] 4.2 `.claude/skills/helio-api-contract/SKILL.md`, `docs/live-draft-preview.md`, `docs/feature-flags.md` if it lists launch conditions for the two flags.
+- [x] 4.1 `preview_outputs` and `list_source_objects` descriptions; a test that the 409 text reaches the agent; the assistant's tools checked and pinned (no source read).
+- [x] 4.2 `.claude/skills/helio-api-contract/SKILL.md`, `docs/live-draft-preview.md`, `docs/feature-flags.md` if it lists launch conditions for the two flags.
 
 ## 5. End to end
 

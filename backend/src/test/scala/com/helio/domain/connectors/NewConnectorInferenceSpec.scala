@@ -33,7 +33,8 @@ object RowSupplyingConnector extends ConnectorDriver[RowSupplyingConfig] {
     displayName = "Row-Supplying Fixture Connector",
     supportsIncremental = false,
     authKind = "none",
-    transport = ConnectorTransport.Manual
+    transport = ConnectorTransport.Manual,
+    billedPerRead = false
   )
 
   def testConnection(

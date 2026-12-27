@@ -43,8 +43,10 @@ final class PipelineCostInputGathering(
       }.flatMap { rootDsOpts =>
         val datasetRootIds = rootDsOpts.collect { case (_, Some(ds)) if ds.kind == DataSourceKind.Dataset => ds.id }
         val webhookRootIds = rootDsOpts.collect { case (_, Some(ds)) if ds.kind == DataSourceKind.Webhook => ds.id.value }.toSet
-        dataSourceRepo.countDatasetRows(datasetRootIds).zip(dataSourceRepo.webhookRowCounts(webhookRootIds)).map {
-          case (datasetRowCounts, webhookRowCounts) =>
+        val secondaryOf = enabledSteps.flatMap(s => BilledNodeReads.secondarySourceIdOf(s).map(s.id.value -> _)).toMap
+        dataSourceRepo.countDatasetRows(datasetRootIds).zip(dataSourceRepo.webhookRowCounts(webhookRootIds))
+          .zip(BilledNodeReads.billedAmong(secondaryOf.values.toVector, dataSourceRepo)).map {
+          case ((datasetRowCounts, webhookRowCounts), billedSecondaries) =>
             val costRoots = rootDsOpts.map { case (rid, dsOpt) =>
               PipelineCostEstimator.RootCost(
                 rootId          = rid,
@@ -58,7 +60,9 @@ final class PipelineCostInputGathering(
                 }
               )
             }
-            val costSteps = enabledSteps.map(s => PipelineCostEstimator.StepInput(s.id.value, s.kind))
+            val costSteps = enabledSteps.map { s =>
+              PipelineCostEstimator.StepInput(s.id.value, s.kind, readsBilledSource = secondaryOf.get(s.id.value).exists(billedSecondaries))
+            }
             PipelineCostEstimator.CostInput(costSteps, costRoots, lastRunRowCount)
         }
       }

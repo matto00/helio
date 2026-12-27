@@ -40,6 +40,8 @@ export interface ConnectorMetadataResponse {
   authKind: string;
   /** The base layer the kind reads through (HEL-2181): `http`, `sql`, `file` or `manual`. */
   transport: "http" | "sql" | "file" | "manual";
+  /** Each read of a source of this kind is billed to its owner (HEL-2288). */
+  billedPerRead: boolean;
   requiredFields: ConnectorFieldDescriptorResponse[];
 }
 

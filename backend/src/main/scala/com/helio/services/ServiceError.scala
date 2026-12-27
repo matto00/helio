@@ -42,6 +42,9 @@ object ServiceError {
    *  that additionally names the failing step so the client can render the clean `reason`.
    *  `ServiceResponse.completeError` emits it as `StepConfigErrorResponse`. */
   final case class StepConfigInvalid(stepId: String, stepKind: String, reason: String, message: String) extends ServiceError
+  /** 409 for a preview or sample of a source that is billed per read (HEL-2288): nothing was read. There is no "read anyway" for a
+   *  preview; a run is the request. `ServiceResponse.completeError` emits it with code `SOURCE_READ_BILLED`. */
+  final case class SourceReadBilled(message: String) extends ServiceError
   /** One patch-set edit whose target changed since the preview its fingerprint came from. */
   final case class StaleTarget(index: Int, kind: String, id: String)
   /** 409 for a patch-set apply refused because a target changed since it was previewed (HEL-1458).

@@ -2,7 +2,8 @@ package com.helio.services.sources
 
 import com.helio.api.protocols.pipelines.PipelineStepConfigCodec
 import com.helio.api.protocols.sources.SourceSampleResponse
-import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, RestApiConnectorDriver, S3ConnectorDriver, WeightedReadPool}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, ConnectorRegistry, GcsConnectorDriver, RestApiConnectorDriver, S3ConnectorDriver, WeightedReadPool}
+import com.helio.services.pipelines.BilledNodeReads
 import com.helio.domain.engine.{InProcessPipelineEngine, PipelineAnalyzeService, SourceReadLimitException}
 import com.helio.domain.model._
 import com.helio.domain.util.{Clock, SystemClock}
@@ -129,12 +130,16 @@ final class SourceSampleService(
   def sample(
       id: DataSourceId,
       user: AuthenticatedUser,
-      pipelineId: Option[PipelineId] = None
+      pipelineId: Option[PipelineId] = None,
+      // HEL-2288: the user asked for this read. Only a billed source needs it.
+      load: Boolean = false
   ): Future[Either[ServiceError, SourceSampleResponse]] =
     authorized(id, user, pipelineId).flatMap {
       case None                  => Future.successful(notFound)
       case Some(_: ImageSource)  =>
         Future.successful(Left(ServiceError.BadRequest("Image sources cannot be sampled")))
+      case Some(ds) if !load && ConnectorRegistry.billedPerRead(ds.kind) =>
+        Future.successful(Left(ServiceError.SourceReadBilled(BilledNodeReads.SampleRefusal)))
       case Some(ds) =>
         engine
           .loadRowsWithStats(ds, dataSourceRepo)

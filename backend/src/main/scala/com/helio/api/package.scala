@@ -16,6 +16,8 @@ package object api {
   val PatchSetStaleResponse: protocols.PatchSetStaleResponse.type = protocols.PatchSetStaleResponse
   type PatchSetAlreadyAppliedResponse = protocols.PatchSetAlreadyAppliedResponse
   val PatchSetAlreadyAppliedResponse: protocols.PatchSetAlreadyAppliedResponse.type = protocols.PatchSetAlreadyAppliedResponse
+  type SourceReadBilledResponse = protocols.SourceReadBilledResponse
+  val SourceReadBilledResponse: protocols.SourceReadBilledResponse.type = protocols.SourceReadBilledResponse
   type StaleTargetResponse = protocols.StaleTargetResponse
   val StaleTargetResponse: protocols.StaleTargetResponse.type = protocols.StaleTargetResponse
   type DraftCascadeImpactResponse = protocols.pipelines.DraftCascadeImpactResponse

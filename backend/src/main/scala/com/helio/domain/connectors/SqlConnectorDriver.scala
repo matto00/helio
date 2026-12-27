@@ -20,6 +20,7 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
     supportsIncremental = false,
     authKind = "basic",
     transport = ConnectorTransport.Sql,
+    billedPerRead = false,
     // Matches SqlSourceConfigPayload's fields (DataSourceProtocol.scala) — all
     // seven are required on that payload; `password` is the one secret field.
     requiredFields = Vector(
