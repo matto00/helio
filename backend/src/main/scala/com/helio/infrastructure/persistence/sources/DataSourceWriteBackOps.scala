@@ -1,6 +1,6 @@
 package com.helio.infrastructure.persistence.sources
 
-import com.helio.domain.engine.{DistinctNames, PipelineRowJson, SchemaField, SchemaInferenceEngine}
+import com.helio.domain.engine.{DatasetRowValidator, DistinctNames, PipelineRowJson, SchemaField, SchemaInferenceEngine}
 import com.helio.domain.engine.PipelineAnalyzeService.schemaFieldJsonFormat
 import com.helio.domain.model._
 import com.helio.domain.steps.{UpsertMode, UpsertTarget}
@@ -97,7 +97,7 @@ private[sources] trait DataSourceWriteBackOps { self: DataSourceRepository =>
       case Some((kind, _)) if !DataSourceKind.isWritableDataset(kind) =>
         DBIO.successful(Left(s"Data source is not a dataset: ${id.value}"))
       case Some((_, schemaColOpt)) =>
-        val declaration = schemaColOpt.map(_.parseJson.convertTo[Vector[DatasetFieldDeclaration]]).getOrElse(Vector.empty)
+        val declaration = schemaColOpt.map(StoredJson.parseDeclaration).getOrElse(Vector.empty)
         mapWriteBackRows(declaration, rows) match {
           case Left(err) => DBIO.successful(Left(err))
           case Right(mappedRows) =>
@@ -134,13 +134,28 @@ private[sources] trait DataSourceWriteBackOps { self: DataSourceRepository =>
       ownerId: String,
       name:    String,
       rows:    Seq[Map[String, Any]]
-  ): DBIO[DataSourceId] = {
+  ): DBIO[Either[String, DataSourceId]] = {
     // HEL-2212: first appearance, through `DistinctNames` (a Scala mutable set is quadratic for names that share a bucket).
     val columnOrder: Vector[String] = DistinctNames.of(rows.iterator.flatMap(_.keys))
+    val mappedRows      = rows.map(r => columnOrder.map(n => PipelineRowJson.anyToJsValue(r.getOrElse(n, null)))).toVector
+    // HEL-2270: storability only, before anything is inferred. The type rules of `DatasetRowValidator.validate` would refuse
+    // columns that are stored today (numbers and strings mixed, or objects, are declared `string`).
+    DatasetRowValidator.unstorableName(columnOrder).map(Vector(_)).getOrElse(DatasetRowValidator.unstorableCells(columnOrder, mappedRows)) match {
+      case failures if failures.nonEmpty => DBIO.successful(Left(failures.mkString("; ")))
+      case _                             => insertInferredDataset(ownerId, name, columnOrder, rows, mappedRows).map(Right(_))
+    }
+  }
+
+  private def insertInferredDataset(
+      ownerId:     String,
+      name:        String,
+      columnOrder: Vector[String],
+      rows:        Seq[Map[String, Any]],
+      mappedRows:  Vector[Vector[JsValue]]
+  ): DBIO[DataSourceId] = {
     val jsObjects       = rows.map(r => JsObject(PipelineRowJson.rowToJsMap(r))).toVector
     val inferredByName  = SchemaInferenceEngine.inferShallowFromJsObjects(jsObjects).map(f => f.name -> f.dataType).toMap
     val declaredColumns = columnOrder.map(n => DatasetFieldDeclaration(n, inferredByName.getOrElse(n, DataFieldType.StringType), required = false, default = None))
-    val mappedRows      = rows.map(r => columnOrder.map(n => PipelineRowJson.anyToJsValue(r.getOrElse(n, null)))).toVector
     val inferredSchema  = declaredColumns.zipWithIndex.map { case (field, i) =>
       val cells = mappedRows.map(_.lift(i).getOrElse(JsNull))
       SchemaField(field.name, PipelineRowJson.staticColumnRuntimeType(DataFieldType.asString(field.fieldType), cells))

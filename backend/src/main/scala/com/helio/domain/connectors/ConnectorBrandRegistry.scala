@@ -70,6 +70,19 @@ object ConnectorBrandRegistry {
       logoUsage   = LogoUsage.NoThirdPartyMark,
       feature     = Some(FeatureFlags.WebhookSource)
     ),
+    // HEL-2257: a Twitch tile, behind the twitchSource flag. Twitch's logo rules could not be read (design U4), so a generic icon and the plain
+    // name. It names no oauthProvider: the source's own kind holds the grant, and no Connector is created.
+    ConnectorBrand(
+      id          = "twitch",
+      displayName = "Twitch",
+      kind        = "twitch",
+      transport   = ConnectorTransport.Http,
+      authTypes   = Vector(Auth.OAuth2),
+      icon        = BrandIcon.Generic("radio"),
+      defaultBaseUrl = None,
+      logoUsage   = LogoUsage.NoThirdPartyMark,
+      feature     = Some(FeatureFlags.TwitchSource)
+    ),
     // HEL-514: after every generic brand. A Sheets source is a rest_api source on an oauth2 connector, not a new kind. No Google logo
     // ships: Google's brand rules (Partner Marketing Hub, read 2026-12-20) need an approval form Helio has not filed, so a generic icon.
     ConnectorBrand(
@@ -107,9 +120,12 @@ object ConnectorBrandRegistry {
         case _                                         => Vector.empty
       }
       val authProblem = if (b.authTypes.isEmpty) Vector(s"brand '${b.id}' declares no auth type") else Vector.empty
-      // HEL-514: an OAuth brand is oauth2-only with a pinned base URL, and oauth2 means a provider.
-      val oauthOnly = b.authTypes == Vector(Auth.OAuth2)
+      // HEL-514: an OAuth brand is oauth2-only with a pinned base URL, and oauth2 means a provider. HEL-2257: that holds for the kind that reads
+      // through a Connector (`rest_api`); a brand whose own kind holds the grant must not name a provider.
+      val viaConnector = b.kind == "rest_api"
+      val oauthOnly    = viaConnector && b.authTypes == Vector(Auth.OAuth2)
       val oauthProblem = (b.oauthProvider, oauthOnly) match {
+        case (Some(_), _) if !viaConnector => Vector(s"brand '${b.id}' of kind '${b.kind}' must not name an oauthProvider")
         case (Some(_), false) => Vector(s"brand '${b.id}' has an oauthProvider but its auth types are not exactly oauth2")
         case (None, true)     => Vector(s"brand '${b.id}' is oauth2 but names no oauthProvider")
         case (Some(_), true) if b.defaultBaseUrl.isEmpty => Vector(s"brand '${b.id}' has an oauthProvider but no pinned base URL")

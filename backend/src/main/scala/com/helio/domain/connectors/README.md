@@ -80,7 +80,12 @@ present). The flag is `s3Source` (off for every tier).
 ### Prefix and glob sources (HEL-583)
 
 With `objectMatch: "prefix" | "glob"` a `gcs` or `s3` source reads every matching object as one row set. `ObjectStorageDriverCore` branches to
-`ObjectUnionRead` on the same owner gate, deadline, permit and rows pool; the single-object path is unchanged.
+`ObjectUnionRead` on the same owner gate, deadline, permit and rows pool; a single-object source does not go through it.
+
+**Preview columns** (HEL-2268). Every preview shows the first 10 rows, flattened. A prefix or glob source previews the union a run reads. A
+single-object source reads the first 100 rows, as schema inference does, and `ObjectPreviewRows` classifies nested objects over all of them; a column
+none of the 10 shown rows holds is null in the first. So its preview has the schema's columns and is refused by the same nested-name limits. A run
+reads up to the row cap, so past 100 rows it can have columns the schema and preview do not.
 
 - **Permission.** Listing needs `storage.objects.list` / `s3:ListBucket`, which a key that only reads objects does not have. The clients'
   `openBucket` gives an `ObjectBucketSession` (list, stat, pinned read) whose failures are typed (`ObjectFailure`), so a refused listing names the
@@ -128,6 +133,7 @@ edit is refused for these kinds, so the mode is chosen when the source is create
 | `http`            | `RestApiConnectorDriver`, `RestRequestIssuer`, `RestRequestComposer`, `RestRetry`, `RestRateLimit`, `RestPagination`, `RestPagedFetch`, `PagingEarlyStop`, `RestResponseReads`, `RestRowEstimate`, `TemplateInterpolator`, `ConnectionTestFailure` (test deadline), `LargeReadGate` / `DefaultReadPools` / `ReadReservations`, `OpenWork`, `ReadTimeLimit`, `RestEphemeralReads`, and the SSRF guard and sender in `services/sources/` (`ContentSourceSupport`, `PinnedExchange`, `PinnedLane`, `PinnedPoolSettingsCache`) |
 | `sql`             | `SqlConnectorDriver`, `SqlConnectionPool`, `SqlPoolRegistry`, `SqlPooledAccess`, `SqlQueryGate`, `ReadOnlySqlGuard` / `ReadOnlySqlLexer`, `SqlReadOnlyTxn`, `SqlReadCaps`, `SqlRowReader`, `SqlRowsClaim`, `SqlTls`, `SqlEgressSocketFactories`, `SqlConnectionProbe`, `SqlClaimedRead`, `SqlConnectDeadline`, `SqlOpenConnection`, `SqlHelperPool`, `SqlLoginPlugins`                                                                                                                                                     |
 | `http` (BigQuery) | `BigQueryConnectorDriver`, `BigQueryReader`, `BigQueryTypes`, `ServiceAccountKey`                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `http` (Twitch)   | `TwitchConnectorDriver`, `TwitchReplies`, `TwitchMessages`; `services/twitch/`; `services/sources/SourceTwitchOps`                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `object_storage`  | `GcsConnectorDriver`, `GcsObjectStoreClient`, `GuardedObjectFetch`, `GoogleServiceAccountToken`, and the provider-neutral seam `ObjectStoreClient` / `ObjectStorageRead` (HEL-564); `S3ConnectorDriver`, `S3ObjectStoreClient`, `AwsSigV4`, `S3AccessKey`, `ObjectStorageDriverCore` (HEL-568); `services/sources/SourceGcsOps`, `SourceS3Ops`                                                                                                                                                                             |
 | `file`            | uploads and URL fetches read in `services/sources/` (CSV, text, PDF, image); no `ConnectorDriver`                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `push`            | the `webhook` kind: `api/routes/sources/WebhookIngestRoutes`, `services/sources/WebhookIngestService` and `WebhookPayloadReader`; nothing is fetched                                                                                                                                                                                                                                                                                                                                                                       |
@@ -166,7 +172,10 @@ socket timeout is set.
 ## Where auth lives
 
 `ConnectorAuthType` is the vocabulary: `none`, `bearer`, `api_key`, `basic`, `oauth2`, `service_account` (HEL-527, BigQuery
-only). `oauth2` is implemented for the `google_sheets` provider ONLY (HEL-504; `config.oauthProvider`, any other provider is refused at create, update and read).
+only). For a Connector, `oauth2` is implemented for the `google_sheets` provider ONLY (HEL-504; `config.oauthProvider`, any other provider is
+refused at create, update and read). The `twitch` kind (HEL-2257) is `oauth2` with no Connector: `services/twitch/` holds the user's own grant,
+refreshes it under a database lease (one refresh at a time across instances) and validates it hourly, `TwitchConnectorDriver` reads with it, and
+every request goes through `TwitchHttp` over `PinnedExchange`. Its texts are `TwitchMessages`; the flag is `twitchSource`.
 Its token is never stored on the connector: `RestConnectorResolver` asks a `ConnectorTokenSource` for the connector OWNER's
 HEL-492 grant token on every read. Generic REST OAuth2 is HEL-595. A stored `oauth2` row with no provider fails the read
 with a clear error.
@@ -209,6 +218,15 @@ with a clear error.
   the run's CSV and `dataset` loads (a `SourceReadLimitException` naming the source). Code that holds names a source chose uses `DistinctNames`/`ColumnPositions`
   (`java.util` hashed collections), never `distinct` or a Scala `mutable` hashed collection.
 - File kinds and `dataset`: none.
+
+### The credential stays with its address (HEL-2274)
+
+A REST Connector's stored credential belongs to the origin (scheme, host, effective port; `SecretDestination.sameOrigin`) it was
+entered for. Moving to another origin means entering it again: `PATCH` refuses the move while a secret is bound, and
+`PUT .../credential` takes the new `baseUrl` with the credential. A credential is only bound when the request names the address
+it is for (`expectedBaseUrl`, `baseUrl`, or both), or when the address cannot have changed (create, and a pending Connector).
+Both writes lock the row and decide on it
+(`ConnectorAddressWrites`); any new write of `connectors.base_url` belongs there.
 
 ### Custom request headers (`defaultHeaders`, HEL-1717)
 

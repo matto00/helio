@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import "./DatasetSchemaEditor.css";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { fetchDatasetSchemaThunk, fetchDatasetRowsPage } from "../state/datasetRowsSlice";
+import { datasetLoadErrorText } from "../state/datasetRowsShared";
 import { updateDatasetSchema } from "../services/dataSourceService";
 import { useToast } from "../../toasts/hooks/useToast";
 import { InlineError } from "../../../shared/chrome/InlineError";
@@ -84,6 +85,10 @@ export function DatasetSchemaEditor({ sourceId }: DatasetSchemaEditorProps) {
   const state = useAppSelector((s) => s.datasetRows.bySource[sourceId]);
   const schema = state?.schema ?? null;
   const totalRows = state?.total ?? 0;
+  // HEL-2286: `total` means nothing before the server has answered, nor after a saved row until a page is answered.
+  const rowCountKnown = Boolean(state?.rowsLoaded) && !state?.totalStale;
+  const hasNoRows = rowCountKnown && totalRows === 0;
+  const schemaError = state?.schemaError ?? null;
 
   const [rows, setRows] = useState<FieldDeclarationRow[] | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -140,16 +145,29 @@ export function DatasetSchemaEditor({ sourceId }: DatasetSchemaEditorProps) {
     }
   }, [dropConfirm]);
 
+  // HEL-2286: Retry is gone after a success and disabled while it runs; put focus back only if it fell to `<body>`.
+  const loadBannerRef = useRef<HTMLDivElement>(null);
+  function handleRetrySchema() {
+    void dispatch(fetchDatasetSchemaThunk({ sourceId })).then(() => {
+      requestAnimationFrame(() => {
+        if (document.activeElement !== null && document.activeElement !== document.body) return;
+        const retry = loadBannerRef.current?.querySelector("button");
+        (retry ?? addFieldButtonRef.current)?.focus();
+      });
+    });
+  }
+
   // design.md Decision 3: fully determined by the dataset's own row count -- a newly added
   // (no `previousName`) required field with no default, on a non-empty dataset, is blocked
   // before any request is ever sent.
   const blockingRow = useMemo(() => {
-    if (!rows || totalRows === 0) return null;
+    // With an unknown count nothing is predicted: the server's 409 decides.
+    if (!rows || !rowCountKnown || totalRows === 0) return null;
     return (
       rows.find((r) => r.previousName === undefined && r.required && r.default.trim() === "") ??
       null
     );
-  }, [rows, totalRows]);
+  }, [rows, rowCountKnown, totalRows]);
 
   /** Returns whether the PATCH succeeded. Per design.md Decision 3a/spec.md's "a rejected
    *  multi-field edit applies nothing": this function is the ONLY place `rows` is ever advanced
@@ -223,7 +241,7 @@ export function DatasetSchemaEditor({ sourceId }: DatasetSchemaEditorProps) {
   }
 
   function handleBeforeRemove(row: FieldDeclarationRow): boolean {
-    if (row.previousName === undefined || totalRows === 0) return true; // no confirm needed.
+    if (row.previousName === undefined || hasNoRows) return true; // no confirm needed.
     if (!rows) return false;
     const nextRows = rows.filter((r) => r.id !== row.id);
     setDropConfirm({ row, nextRows });
@@ -266,6 +284,20 @@ export function DatasetSchemaEditor({ sourceId }: DatasetSchemaEditorProps) {
     void submitSchema(rows, false);
   }
 
+  if (!schema && schemaError) {
+    return (
+      <div className="dataset-schema-editor" ref={loadBannerRef}>
+        <InlineError
+          error={datasetLoadErrorText(schemaError, "schema")}
+          variant="banner"
+          kind={schemaError.kind}
+          onRetry={handleRetrySchema}
+          retrying={state?.schemaStatus === "loading"}
+        />
+      </div>
+    );
+  }
+
   if (!schema || rows === null) {
     return <p className="dataset-schema-editor__loading">Loading schema…</p>;
   }
@@ -301,7 +333,11 @@ export function DatasetSchemaEditor({ sourceId }: DatasetSchemaEditorProps) {
       {dropConfirm && (
         <div ref={confirmContainerRef}>
           <ConfirmInline
-            label={`This will permanently delete "${dropConfirm.row.name}"'s data from ${totalRows} row${totalRows === 1 ? "" : "s"}.`}
+            label={
+              rowCountKnown
+                ? `This will permanently delete "${dropConfirm.row.name}"'s data from ${totalRows} row${totalRows === 1 ? "" : "s"}.`
+                : `This will permanently delete "${dropConfirm.row.name}"'s data from every row. The number of rows isn't known.`
+            }
             confirmLabel="Delete field data"
             onConfirm={handleConfirmDrop}
             onCancel={handleCancelDrop}

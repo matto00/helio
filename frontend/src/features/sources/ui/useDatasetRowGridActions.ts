@@ -31,6 +31,7 @@ export function useDatasetRowGridActions({
   sourceId,
   schema,
   rows,
+  rowsUnavailable,
   focusActiveCell,
   setBannerError,
   setConfirmDeleteRowId,
@@ -47,6 +48,8 @@ export function useDatasetRowGridActions({
   sourceId: string;
   schema: DatasetSchemaResponse | null;
   rows: RowResponseRow[];
+  /** HEL-2286: the rows could not be loaded and none is on screen. */
+  rowsUnavailable: boolean;
 } & Pick<
   GridState,
   | "focusActiveCell"
@@ -174,7 +177,8 @@ export function useDatasetRowGridActions({
     // native `disabled` attribute (see that button's own comment for why) -- this guard is what
     // actually prevents re-opening/resetting an already-open or in-flight draft, since
     // `aria-disabled` alone does not stop a click.
-    if (!schema || isAddingRow || isAddRowSubmitting) return;
+    // HEL-2286: a user who can't see the rows must not be led to enter them again.
+    if (!schema || rowsUnavailable || isAddingRow || isAddRowSubmitting) return;
     const initial: Record<string, string> = {};
     schema.fields.forEach((f) => {
       initial[f.name] = f.default !== undefined && f.default !== null ? String(f.default) : "";
@@ -182,7 +186,15 @@ export function useDatasetRowGridActions({
     setDraftValues(initial);
     setDraftErrors({});
     setIsAddingRow(true);
-  }, [schema, isAddingRow, isAddRowSubmitting, setDraftErrors, setDraftValues, setIsAddingRow]);
+  }, [
+    schema,
+    rowsUnavailable,
+    isAddingRow,
+    isAddRowSubmitting,
+    setDraftErrors,
+    setDraftValues,
+    setIsAddingRow,
+  ]);
 
   const handleAddRowCancel = useCallback(() => {
     setIsAddingRow(false);

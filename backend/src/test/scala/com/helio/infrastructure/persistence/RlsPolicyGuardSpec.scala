@@ -129,6 +129,9 @@ class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     // V165 — google_sheets_grants + google_sheets_grant_states, direct owner (HEL-492)
     "google_sheets_grants" -> None,
     "google_sheets_grant_states" -> None,
+    // V171 — twitch_grants + twitch_grant_states, direct owner (HEL-2257)
+    "twitch_grants" -> None,
+    "twitch_grant_states" -> None,
     // V80 — assistant_conversations, direct owner (HEL-663)
     "assistant_conversations" -> None,
     // V81 — agent_preferences, direct owner (user_id is itself the PK) (HEL-472 / 420-A)

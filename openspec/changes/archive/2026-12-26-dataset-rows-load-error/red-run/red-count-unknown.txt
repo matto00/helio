@@ -1,0 +1,642 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --verbose --testPathPatterns=DatasetSchemaEditor\.loadError
+
+FAIL src/features/sources/ui/DatasetSchemaEditor.loadError.test.tsx
+  ● DatasetSchemaEditor: a failed load › still asks after a further load, sent without `during`, fails too
+
+    TestingLibraryElementError: Unable to find an element with the text: This will permanently delete "note"'s data from every row. The number of rows isn't known.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-row-grid"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline-error inline-error--banner"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert inline-error__icon"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 9v4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 17h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-error__message"[39m
+              [36m>[39m
+                [0mFailed to load this dataset's rows.[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-error__retry"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRetry[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-row-grid__toolbar"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-disabled[39m=[32m"true"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAdd row[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRefresh[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__pager"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPrev[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0mPage [0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNext[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-schema-editor"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"field-declaration-table"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"field-declaration-table__scroll"[39m
+            [36m>[39m
+              [36m<table[39m
+                [33maria-label[39m=[32m"Field declarations"[39m
+                [33mclass[39m=[32m"add-source-modal__fields-table"[39m
+              [36m>[39m
+                [36m<thead>[39m
+                  [36m<tr>[39m
+                    [36m<th>[39m
+                      [0mName[0m
+                    [36m</th>[39m
+                    [36m<th>[39m
+                      [0mType[0m
+                    [36m</th>[39m
+                    [36m<th>[39m
+                      [0mRequired[0m
+                    [36m</th>[39m
+                    [36m<th>[39m
+                      [0mDefault[0m
+                    [36m</th>[39m
+                    [36m<th />[39m
+                  [36m</tr>[39m
+                [36m</thead>[39m
+                [36m<tbody>[39m
+                  [36m<tr>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 1 name"[39m
+                        [33mclass[39m=[32m"ui-input"[39m
+                        [33mplaceholder[39m=[32m"field_name"[39m
+                        [33mtype[39m=[32m"text"[39m
+                        [33mvalue[39m=[32m"name"[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"ui-select"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-controls[39m=[32m"_r_6_-listbox"[39m
+                          [33maria-expanded[39m=[32m"false"[39m
+                          [33maria-haspopup[39m=[32m"listbox"[39m
+                          [33maria-label[39m=[32m"Field 1 type"[39m
+                          [33mclass[39m=[32m"ui-select__trigger"[39m
+                          [33mrole[39m=[32m"combobox"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                          [36m>[39m
+                            [0mstring[0m
+                          [36m</span>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 1 required"[39m
+                        [33mclass[39m=[32m"field-declaration-table__checkbox"[39m
+                        [33mtype[39m=[32m"checkbox"[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 1 default value"[39m
+                        [33mclass[39m=[32m"ui-input"[39m
+                        [33mplaceholder[39m=[32m"(none)"[39m
+                        [33mtype[39m=[32m"text"[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"field-declaration-table__actions"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Move field 1 up"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdisabled[39m=[32m""[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-arrow-up"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m5 12 7-7 7 7"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M12 19V5"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Move field 1 down"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdisabled[39m=[32m""[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-arrow-down"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M12 5v14"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m19 12-7 7-7-7"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Remove field 1"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdata-field-remove-for[39m=[32m"existing-name"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-x"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M18 6 6 18"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m6 6 12 12"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                [36m</tbody>[39m
+              [36m</table>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary add-source-modal__btn--align-start"[39m
+              [33mid[39m=[32m"dataset-schema-edit-add-field"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m+ Add field[0m
+            [36m</button>[39m
+            [36m<span[39m
+              [33maria-live[39m=[32m"polite"[39m
+              [33mclass[39m=[32m"sr-only"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m>[39m
+              [0mnote removed.[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-schema-editor__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mSave schema[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      126 |     removeNote();
+      127 |
+    > 128 |     expect(screen.getByText(UNKNOWN)).toBeInTheDocument();
+          |                   ^
+      129 |     expect(updateMock).not.toHaveBeenCalled();
+      130 |   });
+      131 |
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/sources/ui/DatasetSchemaEditor.loadError.test.tsx:128:19)
+
+  ● DatasetSchemaEditor: a failed load › asks when a newer failed load overtook the reload after the saved row
+
+    TestingLibraryElementError: Unable to find an element with the text: This will permanently delete "note"'s data from every row. The number of rows isn't known.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-row-grid"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline-error inline-error--banner"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert inline-error__icon"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 9v4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 17h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-error__message"[39m
+              [36m>[39m
+                [0mFailed to load this dataset's rows.[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-error__retry"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRetry[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-row-grid__toolbar"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-disabled[39m=[32m"true"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAdd row[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRefresh[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__pager"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPrev[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0mPage [0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNext[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-schema-editor"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"field-declaration-table"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"field-declaration-table__scroll"[39m
+            [36m>[39m
+              [36m<table[39m
+                [33maria-label[39m=[32m"Field declarations"[39m
+                [33mclass[39m=[32m"add-source-modal__fields-table"[39m
+              [36m>[39m
+                [36m<thead>[39m
+                  [36m<tr>[39m
+                    [36m<th>[39m
+                      [0mName[0m
+                    [36m</th>[39m
+                    [36m<th>[39m
+                      [0mType[0m
+                    [36m</th>[39m
+                    [36m<th>[39m
+                      [0mRequired[0m
+                    [36m</th>[39m
+                    [36m<th>[39m
+                      [0mDefault[0m
+                    [36m</th>[39m
+                    [36m<th />[39m
+                  [36m</tr>[39m
+                [36m</thead>[39m
+                [36m<tbody>[39m
+                  [36m<tr>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 1 name"[39m
+                        [33mclass[39m=[32m"ui-input"[39m
+                        [33mplaceholder[39m=[32m"field_name"[39m
+                        [33mtype[39m=[32m"text"[39m
+                        [33mvalue[39m=[32m"name"[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"ui-select"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-controls[39m=[32m"_r_8_-listbox"[39m
+                          [33maria-expanded[39m=[32m"false"[39m
+                          [33maria-haspopup[39m=[32m"listbox"[39m
+                          [33maria-label[39m=[32m"Field 1 type"[39m
+                          [33mclass[39m=[32m"ui-select__trigger"[39m
+                          [33mrole[39m=[32m"combobox"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                          [36m>[39m
+                            [0mstring[0m
+                          [36m</span>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 1 required"[39m
+                        [33mclass[39m=[32m"field-declaration-table__checkbox"[39m
+                        [33mtype[39m=[32m"checkbox"[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 1 default value"[39m
+                        [33mclass[39m=[32m"ui-input"[39m
+                        [33mplaceholder[39m=[32m"(none)"[39m
+                        [33mtype[39m=[32m"text"[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"field-declaration-table__actions"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Move field 1 up"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdisabled[39m=[32m""[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-arrow-up"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m5 12 7-7 7 7"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M12 19V5"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Move field 1 down"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdisabled[39m=[32m""[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-arrow-down"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M12 5v14"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m19 12-7 7-7-7"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Remove field 1"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdata-field-remove-for[39m=[32m"existing-name"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-x"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M18 6 6 18"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m6 6 12 12"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                [36m</tbody>[39m
+              [36m</table>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary add-source-modal__btn--align-start"[39m
+              [33mid[39m=[32m"dataset-schema-edit-add-field"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m+ Add field[0m
+            [36m</button>[39m
+            [36m<span[39m
+              [33maria-live[39m=[32m"polite"[39m
+              [33mclass[39m=[32m"sr-only"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m>[39m
+              [0mnote removed.[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-schema-editor__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mSave schema[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      145 |     removeNote();
+      146 |
+    > 147 |     expect(screen.getByText(UNKNOWN)).toBeInTheDocument();
+          |                   ^
+      148 |   });
+      149 |
+      150 |   it("guard: knows the count again once a page is answered", async () => {
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/sources/ui/DatasetSchemaEditor.loadError.test.tsx:147:19)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 5 passed, 7 total
+Snapshots:   0 total
+Time:        4.894 s, estimated 5 s
+Ran all test suites matching DatasetSchemaEditor\.loadError.

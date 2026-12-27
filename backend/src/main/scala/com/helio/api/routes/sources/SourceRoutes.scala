@@ -8,7 +8,7 @@ import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api._
-import com.helio.api.protocols.sources.{BigQueryCreateSourceRequest, GcsCreateSourceRequest, S3CreateSourceRequest, WebhookCreateSourceRequest}
+import com.helio.api.protocols.sources.{BigQueryCreateSourceRequest, GcsCreateSourceRequest, S3CreateSourceRequest, TwitchCreateSourceRequest, WebhookCreateSourceRequest}
 import com.helio.domain.connectors.{SchemaUnit, SchemaUnits}
 import com.helio.domain.model._
 import com.helio.services.ServiceError
@@ -70,6 +70,12 @@ final class SourceRoutes(
               // HEL-604: its own dispatch; the service checks the `webhookSource` flag before anything is stored.
               Try(json.convertTo[WebhookCreateSourceRequest]) match {
                 case Success(request) => answerCreate(_ => sourceService.createWebhook(request, user))
+                case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
+              }
+            } else if (typeStr == DataSourceKind.Twitch) {
+              // HEL-2257: its own dispatch; the service checks the `twitchSource` flag before it stores anything.
+              Try(json.convertTo[TwitchCreateSourceRequest]) match {
+                case Success(request) => answerCreate(_ => sourceService.createTwitch(request, user))
                 case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
               }
             } else if (typeStr == DataSourceKind.Sql) {

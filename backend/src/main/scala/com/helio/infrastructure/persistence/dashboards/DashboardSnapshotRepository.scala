@@ -58,7 +58,7 @@ trait DashboardSnapshotOps { self: DashboardRepository =>
               lastUpdated = now,
               ownerId     = UUID.fromString(ownerId.value),
               // HEL-2028: member ids point at the new copies; an id with no live source panel is dropped, never copied.
-              groupConfig = p.groupConfig.map(c => GroupConfigRemap.remap(GroupPanelConfig.decode(c.parseJson), idMap.get).toJson.compactPrint)
+              groupConfig = p.groupConfig.map(c => GroupConfigRemap.remap(GroupPanelConfig.decode(StoredJson.parse(c)), idMap.get).toJson.compactPrint)
             ))
 
           val newPanels = newPanelRows.map(panelRowToDomain).toVector

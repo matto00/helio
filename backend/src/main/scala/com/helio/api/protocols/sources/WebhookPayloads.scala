@@ -1,7 +1,6 @@
 package com.helio.api.protocols.sources
 
-import com.helio.domain.model.{WebhookSourceConfig, WebhookSyncMode}
-import com.helio.services.sources.WebhookPayloadReader
+import com.helio.domain.model.{StorableJson, StoredJson, WebhookSourceConfig, WebhookSyncMode}
 import spray.json._
 
 import scala.util.Try
@@ -39,7 +38,7 @@ object WebhookSourceConfigPayload {
   /** `rootSelector`, when given, is 1 to 200 characters of non-empty dot-separated segments; `syncMode` as [[WebhookSyncMode.stored]]. */
   def toDomain(p: WebhookSourceConfigPayload): Either[String, WebhookSourceConfig] =
     p.rootSelector match {
-      case Some(s) if s.isEmpty || s.length > MaxRootSelectorChars || s.split("\\.", -1).exists(_.isEmpty) || !WebhookPayloadReader.storableText(s) =>
+      case Some(s) if s.isEmpty || s.length > MaxRootSelectorChars || s.split("\\.", -1).exists(_.isEmpty) || !StorableJson.storableText(s) =>
         Left(s"rootSelector must be 1 to $MaxRootSelectorChars characters of non-empty names separated by dots")
       case other => WebhookSyncMode.stored(p.syncMode).map(WebhookSourceConfig(other, _))
     }
@@ -53,7 +52,7 @@ object WebhookConfigCodec {
 
   /** Total: a malformed blob decodes to no selector and `replace`, never a failed list. */
   def decode(raw: String): WebhookSourceConfig = {
-    val obj = Try(JsonParser(raw)).toOption.collect { case o: JsObject => o }.getOrElse(JsObject.empty)
+    val obj = Try(StoredJson.parse(raw)).toOption.collect { case o: JsObject => o }.getOrElse(JsObject.empty)
     WebhookSourceConfig(
       obj.fields.get("rootSelector").collect { case JsString(s) => s },
       obj.fields.get("syncMode").collect { case JsString(WebhookSyncMode.Incremental) => WebhookSyncMode.Incremental }

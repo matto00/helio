@@ -289,13 +289,13 @@ object OutputRepository {
   implicit val jsObjectColumnType: BaseColumnType[JsObject] =
     MappedColumnType.base[JsObject, String](
       _.compactPrint,
-      _.parseJson(StoredJson.ParserSettings).asJsObject
+      StoredJson.parse(_).asJsObject
     )
 
   implicit val schemaFieldsColumnType: BaseColumnType[Vector[SchemaField]] =
     MappedColumnType.base[Vector[SchemaField], String](
       _.toJson.compactPrint,
-      _.parseJson.convertTo[Vector[SchemaField]]
+      StoredJson.parse(_).convertTo[Vector[SchemaField]]
     )
 
   case class OutputRow(

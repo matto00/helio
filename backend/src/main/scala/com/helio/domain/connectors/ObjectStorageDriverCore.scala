@@ -158,10 +158,15 @@ private[connectors] final class ObjectStorageDriverCore(
 
   private val PreviewRows = 10
 
-  /** The rows a preview shows: the object's first 10. A prefix or glob source reads what a run reads (its row cap) and shows the first 10 of that,
-   *  so the preview's columns are the run's. */
+  /** The rows a preview shows: the object's first 10, flattened by [[ObjectPreviewRows]] over the rows its schema is inferred from. A prefix or glob
+   *  source reads what a run reads (its row cap) and shows the first 10 of that, so the preview's columns are the run's. */
   def preview(plan: ObjectReadPlan, principal: UserId): Future[Either[String, FetchOutcome]] =
-    if (plan.objectMatch.isEmpty) fetchInUnit(plan, PreviewRows, principal, null)
+    if (plan.objectMatch.isEmpty)
+      RowsUnit.run(null, SourceReadLimits.objectClaimBytes(InferRows), rowsPool) { account =>
+        readRows(plan, principal, account, InferRows).map(_.flatMap { window =>
+          ObjectPreviewRows(window, PreviewRows).map(FetchOutcome(_, truncated = window.size > PreviewRows, availableRowCount = None))
+        })
+      }
     else
       SourceReadLimits.storedRowCap(plan.rowCap) match {
         case Left(err)  => Future.successful(Left(err))

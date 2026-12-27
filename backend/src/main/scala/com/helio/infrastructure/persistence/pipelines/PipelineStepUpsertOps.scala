@@ -122,12 +122,15 @@ private[pipelines] trait PipelineStepUpsertOps { self: PipelineStepRepository =>
             Try(UpsertSourceConfig.decode(row.config)).toOption match {
               case Some(UpsertSourceConfig(UpsertTarget.NewSource(persistedName), persistedMode))
                   if persistedName == evaluatedName && persistedMode == evaluatedConfig.mode =>
-                for {
-                  newId         <- dsRepo.newDatasetSourceAction(ownerId, evaluatedName, rows)
-                  newConfigJson  = UpsertSourceConfig.format.write(UpsertSourceConfig(UpsertTarget.ExistingSource(newId.value), evaluatedConfig.mode)).compactPrint
-                  _             <- cycleCheckForUpsertAction(PipelineId(row.pipelineId), row.op, newConfigJson, ownerId, oldConfigJson = Some(row.config))
-                  _             <- stepsTable.filter(_.id === stepId.value).map(s => (s.config, s.updatedAt)).update((newConfigJson, Instant.now()))
-                } yield Right(())
+                dsRepo.newDatasetSourceAction(ownerId, evaluatedName, rows).flatMap {
+                  case Left(refusal) => DBIO.successful(Left(refusal))
+                  case Right(newId)  =>
+                    val newConfigJson = UpsertSourceConfig.format.write(UpsertSourceConfig(UpsertTarget.ExistingSource(newId.value), evaluatedConfig.mode)).compactPrint
+                    for {
+                      _ <- cycleCheckForUpsertAction(PipelineId(row.pipelineId), row.op, newConfigJson, ownerId, oldConfigJson = Some(row.config))
+                      _ <- stepsTable.filter(_.id === stepId.value).map(s => (s.config, s.updatedAt)).update((newConfigJson, Instant.now()))
+                    } yield Right(())
+                }
               case Some(UpsertSourceConfig(UpsertTarget.ExistingSource(existingId), persistedMode))
                   if persistedMode == evaluatedConfig.mode && existingId.trim.nonEmpty =>
                 dsRepo.ownedDatasetNameAction(DataSourceId(existingId), ownerUuid).flatMap {

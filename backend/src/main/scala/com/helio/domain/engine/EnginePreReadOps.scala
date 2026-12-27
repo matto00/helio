@@ -5,7 +5,7 @@ import com.helio.domain.model.{BigQuerySource, GcsSource, S3Source, CsvSource, D
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.sources.{CsvLimits, WebhookPayloadReader}
 import PipelineRowJson.{Row, parseStaticRows}
-import spray.json.{JsArray, JsObject, JsString, JsValue, JsonParser, ParserInput}
+import spray.json.{JsArray, JsObject, JsString, JsValue}
 
 import scala.collection.immutable.TreeSet
 import scala.concurrent.Future
@@ -109,9 +109,9 @@ private[engine] trait EnginePreReadOps { this: InProcessPipelineEngine =>
     case _ => Future.failed(new IllegalArgumentException("Unexpected pre-read input for source " + ds.name))
   }
 
-  /** The stored text is read with the settings ingest checked it against (`WebhookPayloadReader.StoredParserSettings`), never the defaults. */
+  /** The stored text is read as ingest checked it (`WebhookPayloadReader.parseStored`), never with the defaults. */
   private def storedRowValues(text: String): Vector[JsValue] =
-    JsonParser(ParserInput(text), WebhookPayloadReader.StoredParserSettings) match {
+    WebhookPayloadReader.parseStored(text) match {
       case JsArray(elements) => elements
       case _                 => Vector.empty
     }

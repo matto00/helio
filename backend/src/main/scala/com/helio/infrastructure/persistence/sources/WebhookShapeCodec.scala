@@ -1,6 +1,6 @@
 package com.helio.infrastructure.persistence.sources
 
-import com.helio.domain.model.StoredShape
+import com.helio.domain.model.{StoredJson, StoredShape}
 import spray.json._
 
 import scala.collection.immutable.TreeSet
@@ -14,7 +14,7 @@ private[sources] object WebhookShapeCodec {
   }
 
   def decode(raw: String): StoredShape = {
-    val fields = JsonParser(raw).asJsObject.fields
+    val fields = StoredJson.parse(raw).asJsObject.fields
     def names(key: String): TreeSet[String] = fields.get(key) match {
       case Some(JsArray(es)) => TreeSet.from(es.iterator.collect { case JsString(s) => s })
       case _                 => TreeSet.empty[String]

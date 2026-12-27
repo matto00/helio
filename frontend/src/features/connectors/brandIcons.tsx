@@ -8,6 +8,7 @@ import {
   HardDrive,
   ImageIcon,
   Plug,
+  Radio,
   Sheet,
   Table,
   Warehouse,
@@ -33,6 +34,7 @@ const GENERIC_ICONS: Record<string, LucideIcon> = {
   cloud: Cloud,
   "hard-drive": HardDrive,
   webhook: Webhook,
+  radio: Radio,
 };
 
 export function isKnownBrandIconKey(key: string): boolean {

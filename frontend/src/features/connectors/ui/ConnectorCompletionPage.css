@@ -1,0 +1,7 @@
+/* The address the credential will be sent to. A long host name has no break points of its own. */
+.connector-completion__destination {
+  margin: 0 0 var(--space-4);
+  color: var(--app-text);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}

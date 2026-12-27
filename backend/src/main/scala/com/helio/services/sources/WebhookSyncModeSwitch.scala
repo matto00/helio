@@ -1,8 +1,8 @@
 package com.helio.services.sources
 
 import com.helio.domain.connectors.WeightedReadPool
-import com.helio.domain.engine.{ColumnMerge, InProcessPipelineEngine, SourceReadLimits}
-import com.helio.domain.model.{AuthenticatedUser, DataSourceId, WebhookSource}
+import com.helio.domain.engine.{ColumnMerge, InProcessPipelineEngine, SchemaField, SourceReadLimits}
+import com.helio.domain.model.{AuthenticatedUser, DataSourceId, StorableJson, StoredShape, WebhookSource}
 import com.helio.infrastructure.persistence.sources.{DataSourceRepository, PricedDelivery, WebhookSwitchMarker}
 import com.helio.services.{ServiceError, SourceReadRefusal}
 import org.slf4j.LoggerFactory
@@ -60,7 +60,7 @@ final class WebhookSyncModeSwitch(
               case Left(e) =>
                 Left(SourceReadRefusal.fromThrowable(e, e.getMessage).getOrElse(cannotAdd(e.getMessage)))
               case Right(facts) =>
-                ColumnMerge.violation(stored.columns, facts.shape) match {
+                unstorableName(stored.columns, facts.shape).orElse(ColumnMerge.violation(stored.columns, facts.shape)) match {
                   case Some(reason) => Left(cannotAdd(reason))
                   case None         => Right(Some(PricedDelivery(stored.payloadId, facts.shape, facts.heapBytes)))
                 }
@@ -68,6 +68,13 @@ final class WebhookSyncModeSwitch(
         }
       case _ => Future.successful(Right(None))
     }
+
+  /** The switch writes a shape built from the stored names, so they pass the rule a delivery's names pass ([[StorableJson]]). Only here: a
+   *  later delivery's own names are checked at ingest, and what the source already holds is read, not judged again. */
+  private def unstorableName(columns: Vector[SchemaField], shape: StoredShape): Option[String] = {
+    val names = columns.iterator.map(_.name) ++ shape.structPaths.iterator ++ shape.mapPaths.iterator ++ shape.untyped.iterator
+    Option.when(!names.forall(StorableJson.storableText))(UnstorableNameMessage)
+  }
 
   private def cannotAdd(reason: String): ServiceError = {
     log.info("Switch to incremental refused: the stored rows are past a limit")
@@ -77,6 +84,9 @@ final class WebhookSyncModeSwitch(
 
 object WebhookSyncModeSwitch {
   private val MaxAttempts = 3
+
+  private val UnstorableNameMessage: String =
+    "A field name holds U+0000, U+FFFF or an unpaired surrogate and could not be stored and read back."
 
   private val Gone: ServiceError = ServiceError.NotFound("Data source not found")
   private val Moving: ServiceError =

@@ -91,6 +91,13 @@ export const STORAGE_KEYS_CLEARED_BY_HOOK: readonly StorageKeyEntry[] = [
     clearedBy: "googleSheetsReturn",
   },
   {
+    key: "helio.twitch.return",
+    store: "session",
+    reason:
+      "HEL-2257: the Add source values (name, dataset) kept across the round trip to Twitch belong to the signed-out user; the record also names its user and is ignored for anyone else.",
+    clearedBy: "twitchReturn",
+  },
+  {
     key: "helio.recentVisits",
     store: "local",
     reason:

@@ -197,10 +197,7 @@ describe("EditConnectorModal Advanced headers", () => {
     fireEvent.change(within(dialog()).getByLabelText("Name"), { target: { value: "Renamed" } });
     fireEvent.click(within(dialog()).getByRole("button", { name: "Save changes" }));
     await waitFor(() => expect(updateMock).toHaveBeenCalledTimes(1));
-    expect(updateMock).toHaveBeenCalledWith("conn-1", {
-      name: "Renamed",
-      baseUrl: "https://api.example.invalid",
-    });
+    expect(updateMock).toHaveBeenCalledWith("conn-1", { name: "Renamed" });
   });
 
   it("keeps the auth shape, drops implicit, and sends the new headers when they changed", async () => {
@@ -243,10 +240,7 @@ describe("EditConnectorModal Advanced headers", () => {
     fireEvent.change(within(dialog()).getByLabelText("Name"), { target: { value: "Renamed" } });
     fireEvent.click(within(dialog()).getByRole("button", { name: "Save changes" }));
     await waitFor(() => expect(updateMock).toHaveBeenCalledTimes(1));
-    expect(updateMock.mock.calls[0][1]).toEqual({
-      name: "Renamed",
-      baseUrl: "https://api.example.invalid",
-    });
+    expect(updateMock.mock.calls[0][1]).toEqual({ name: "Renamed" });
   });
 
   it("disables Save while a header row is invalid, including the api_key header name", () => {

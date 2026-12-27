@@ -1,6 +1,6 @@
 package com.helio.infrastructure.persistence.proposals
 
-import com.helio.testsupport.RlsTestRoleGrants
+import com.helio.testsupport.{RlsTestRoleGrants, StorableValues}
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.proposals.AuthoringConversationRepository
 import com.helio.infrastructure.ai.{ClaudeMessage, ClaudeRole}
@@ -165,6 +165,21 @@ class AuthoringConversationRepositorySpec extends AnyWordSpec with Matchers with
       found.get.displayTurns    shouldBe record.displayTurns
       found.get.latestProposal  shouldBe record.latestProposal
       found.get.totalTokensUsed shouldBe 30
+    }
+
+    "read and continue a conversation whose first message holds a U+FFFF column name (HEL-2270)" in {
+      cleanDb()
+      val column = s"col${StorableValues.RawChar}"
+      val record = newRecord(ownerA).copy(
+        apiHistory   = Vector(ClaudeMessage(ClaudeRole.User, s"Chart $column")),
+        displayTurns = Vector(AuthoringDisplayTurn("user", s"Chart $column"))
+      )
+      await(repo.create(record))
+      await(repo.findById(record.id, userA)).map(r => (r.apiHistory, r.displayTurns)) shouldBe Some((record.apiHistory, record.displayTurns))
+
+      val turns = record.apiHistory :+ ClaudeMessage(ClaudeRole.User, "again")
+      val continued = await(repo.appendTurn(record.id, userA, turns, record.displayTurns, record.latestProposal, None, 40, Instant.now()))
+      continued.map(_.apiHistory) shouldBe Some(turns)
     }
 
     "findById returns None for an unknown id" in {

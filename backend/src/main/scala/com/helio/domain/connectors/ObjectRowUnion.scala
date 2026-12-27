@@ -39,7 +39,7 @@ object ObjectRowUnion {
   private def unionLimit(err: String): String =
     if (err == SourceReadLimits.FlattenSameHashMessage) SourceReadLimits.HeaderSameHashMessage else err
 
-  private def flatten(row: JsObject, mapPaths: Set[String]): JsObject =
+  private[connectors] def flatten(row: JsObject, mapPaths: Set[String]): JsObject =
     JsObject(JsonFlattener.flattenJsObject(row, mapPaths).fields.map {
       case (name, o: JsObject) => name -> (JsString(o.compactPrint): JsValue)
       case leaf                => leaf

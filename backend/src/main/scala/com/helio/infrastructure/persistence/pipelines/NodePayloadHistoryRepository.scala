@@ -153,7 +153,7 @@ class NodePayloadHistoryRepository(ctx: DbContext)(implicit ec: ExecutionContext
             FROM node_payload_history WHERE id = CAST($idStr AS uuid)"""
         .as[(String, String, Option[String], Option[String], Option[String], String, Timestamp, Int, String)].headOption
     ).map(_.map { case (pid, pipe, step, root, run, trig, at, count, rowsJson) =>
-      rowsJson.parseJson(StoredJson.ParserSettings) match {
+      StoredJson.parse(rowsJson) match {
         case arr: JsArray => NodePayload(UUID.fromString(pid), pipe, step, root, run, trig, at.toInstant, count, arr)
         case other        => throw new IllegalStateException(s"node_payload_history $pid: rows is not a JSON array (${other.getClass.getSimpleName})")
       }

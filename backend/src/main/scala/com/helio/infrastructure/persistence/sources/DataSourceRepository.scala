@@ -2,7 +2,7 @@ package com.helio.infrastructure.persistence.sources
 
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.dashboards.{DashboardAccess, DashboardWriteGuard}
-import com.helio.api.protocols.sources.{BigQueryConfigCodec, DataSourceConfigCodec, GcsConfigCodec, S3ConfigCodec, WebhookConfigCodec}
+import com.helio.api.protocols.sources.{BigQueryConfigCodec, DataSourceConfigCodec, GcsConfigCodec, S3ConfigCodec, TwitchConfigCodec, WebhookConfigCodec}
 import com.helio.domain.connectors.PagingEarlyStop
 import com.helio.domain.engine.{DatasetRowValidator, PipelineRowJson, SchemaField}
 import com.helio.domain.engine.PipelineAnalyzeService.schemaFieldJsonFormat
@@ -95,6 +95,8 @@ class DataSourceRepository(
         S3Source(id, row.name, ownerId, row.createdAt, row.updatedAt, S3ConfigCodec.decode(row.config), row.tag)
       case DataSourceKind.Webhook =>
         WebhookSource(id, row.name, ownerId, row.createdAt, row.updatedAt, WebhookConfigCodec.decode(row.config), row.tag)
+      case DataSourceKind.Twitch =>
+        TwitchSource(id, row.name, ownerId, row.createdAt, row.updatedAt, TwitchConfigCodec.decode(row.config), row.tag)
       case DataSourceKind.Static | DataSourceKind.Dataset =>
         // HEL-1074 migrated every stored `source_type` value from "static" to "dataset"; the
         // `DataSourceKind.Static` arm here is defensive only (no row is ever stored as "static"
@@ -119,7 +121,7 @@ class DataSourceRepository(
     for {
       raw <- row.pagingWarning
       at  <- row.pagingObservedAt
-      stop <- Try(PagingEarlyStop.fromFacts(raw.parseJson.asJsObject)).toOption
+      stop <- Try(PagingEarlyStop.fromFacts(StoredJson.parse(raw).asJsObject)).toOption
     } yield PagingWarning(stop, at)
 
   /** HEL-1901: sets or clears each REST source's paging warning from a run's conclusive observations, on the privileged
@@ -154,6 +156,7 @@ class DataSourceRepository(
       case g: GcsSource      => (DataSourceKind.Gcs, GcsConfigCodec.encode(g.config))
       case x: S3Source       => (DataSourceKind.S3, S3ConfigCodec.encode(x.config))
       case w: WebhookSource  => (DataSourceKind.Webhook, WebhookConfigCodec.encode(w.config))
+      case t: TwitchSource   => (DataSourceKind.Twitch, TwitchConfigCodec.encode(t.config))
       // HEL-1074 design.md Decision 6: writes the canonical stored value "dataset" (not
       // "static") -- a new DatasetSource row would otherwise be rejected by the post-migration
       // `data_sources_source_type_check` constraint, which no longer accepts "static".
@@ -264,7 +267,7 @@ object DataSourceRepository {
   implicit val schemaFieldsColumnType: BaseColumnType[Vector[SchemaField]] =
     MappedColumnType.base[Vector[SchemaField], String](
       _.toJson.compactPrint,
-      { text => SchemaParseCounters.fullParseHook(text); text.parseJson.convertTo[Vector[SchemaField]] }
+      { text => SchemaParseCounters.fullParseHook(text); StoredJson.parse(text).convertTo[Vector[SchemaField]] }
     )
 
   case class DataSourceRow(
@@ -341,7 +344,7 @@ object DataSourceRepository {
    *  as a small parsing helper for tests (and for `PipelineRowJson.parseStaticRows`'s
    *  `raw: String`-taking overload, which pre-migration test fixtures still exercise). */
   def parseStaticPayload(raw: String): JsObject =
-    JsonParser(raw) match {
+    StoredJson.parse(raw) match {
       case obj: JsObject => obj
       case _             => JsObject.empty
     }
@@ -350,7 +353,7 @@ object DataSourceRepository {
    *  current `path` key and the legacy `filePath` key (HEL-237 regression
    *  fix). Returns `None` if neither is present. */
   def csvPathFromRawConfig(raw: String): Option[String] =
-    JsonParser(raw) match {
+    StoredJson.parse(raw) match {
       case obj: JsObject =>
         obj.fields.get("path").orElse(obj.fields.get("filePath")).collect {
           case JsString(p) => p

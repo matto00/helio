@@ -8,7 +8,7 @@ import com.helio.services.sources.SourceService
 import com.helio.services.workspace.WorkspaceSearchService
 import com.helio.infrastructure.ai.{ClaudeClient, ClaudeContentBlock, ClaudeError, ClaudeModelSpec, ClaudeRole, ClaudeToolMessage, ClaudeToolOutcome, ClaudeToolRequest, TokenUsage}
 import com.helio.api.protocols.assistant.{AssistantProposal, AssistantProtocol, AssistantTurnResult}
-import com.helio.domain.model.AuthenticatedUser
+import com.helio.domain.model.{AuthenticatedUser, StoredJson}
 import spray.json._
 
 import scala.concurrent.{ExecutionContext, Future}
@@ -245,7 +245,7 @@ final class AssistantService(
    *  (`AssistantToolExecutor.executeFind`) — parses defensively rather than a literal `"[]"` string
    *  comparison, so incidental whitespace never produces a false negative. */
   private def isEmptyJsonArray(content: String): Boolean =
-    Try(content.parseJson) match {
+    Try(StoredJson.parse(content)) match {
       case Success(JsArray(elements)) => elements.isEmpty
       case _                            => false
     }

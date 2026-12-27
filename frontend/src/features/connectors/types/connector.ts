@@ -70,4 +70,8 @@ export interface UpdateConnectorRequest {
 
 export interface RotateConnectorCredentialRequest {
   credential: string;
+  /** HEL-2274: moves the Connector in the same request as the credential for its new address. */
+  baseUrl?: string;
+  /** HEL-2274: the stored address the person saw; nothing is written when it is no longer the stored one. */
+  expectedBaseUrl?: string;
 }

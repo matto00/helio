@@ -2,7 +2,7 @@ package com.helio.services.sources
 
 import com.helio.domain.connectors.{JsonValueScan, RestRootSelector}
 import com.helio.domain.engine.{JsonFlattener, JsonTextLength, PipelineRowJson, RunLimits, SchemaField, SchemaInferenceEngine, SourceReadLimits, StoredRowsPrice}
-import com.helio.domain.model.DataFieldType
+import com.helio.domain.model.{DataFieldType, StorableJson, StoredJson}
 import com.helio.infrastructure.persistence.sources.IncrementalFacts
 import org.apache.pekko.util.ByteString
 import spray.json._
@@ -35,6 +35,10 @@ object WebhookPayloadReader {
    *     of its own, which adds another. */
   val StoredParserSettings: JsonParserSettings =
     JsonParserSettings.default.withMaxNumberCharacters(MaxNumberChars + 14).withMaxDepth(MaxDepth + 2)
+
+  /** THE parse of stored rows: [[StoredParserSettings]] (this store's own limits, not [[StoredJson.parse]]'s wider ones, which bound a
+   *  `jsonb` column) with [[StoredJson.readable]]'s reading of a raw U+FFFF. */
+  def parseStored(text: String): JsValue = JsonParser(ParserInput(StoredJson.readable(text)), StoredParserSettings)
 
   private val BodyParserSettings: JsonParserSettings =
     JsonParserSettings.default.withMaxNumberCharacters(MaxNumberChars).withMaxDepth(MaxDepth + 1)
@@ -97,7 +101,7 @@ object WebhookPayloadReader {
   private final case class Columns(fields: Option[Vector[SchemaField]], untyped: TreeSet[String], counted: Option[JsonFlattener.ColumnCounts])
 
   private[sources] def readsBack(stored: String, digest: Array[Byte]): Boolean =
-    orNotJson(JsonParser(ParserInput(stored), StoredParserSettings)) match {
+    orNotJson(parseStored(stored)) match {
       case Right(JsArray(rows)) => MessageDigest.isEqual(JsonValueDigest.of(rows), digest)
       case _                    => false
     }
@@ -142,31 +146,8 @@ object WebhookPayloadReader {
     Either.cond(objects.size == rows.size, objects, NotRows)
   }
 
-  /** No U+0000 (jsonb refuses it, in a column name and in a run's snapshot of a value), no U+FFFF (spray's parser reads it as end of input, so
-   *  the stored text could not be parsed again) and no unpaired surrogate (encoding turns it into `?`, which can merge two names) in any name
-   *  or value. Recursion is bounded by the parser's depth limit. */
-  private def storable(value: JsValue): Boolean = value match {
-    case JsString(s)  => storableText(s)
-    case JsObject(fs) => fs.forall { case (k, v) => storableText(k) && storable(v) }
-    case JsArray(es)  => es.forall(storable)
-    case _            => true
-  }
-
-  /** Also the create's check of a root selector. */
-  private[helio] def storableText(s: String): Boolean = {
-    var i  = 0
-    var ok = true
-    while (ok && i < s.length) {
-      val c = s.charAt(i)
-      if (c == 0.toChar || c == 0xffff.toChar || Character.isLowSurrogate(c)) ok = false
-      else if (Character.isHighSurrogate(c)) {
-        ok = i + 1 < s.length && Character.isLowSurrogate(s.charAt(i + 1))
-        i += 1
-      }
-      i += 1
-    }
-    ok
-  }
+  /** [[StorableJson]]'s rule. No number is refused here: the column is `text`, and [[readsBack]] covers numbers. */
+  private def storable(value: JsValue): Boolean = StorableJson.problem(value, _ => true).isEmpty
 
   private def columnsOf(rows: Vector[JsObject], known: Option[JsonFlattener.KnownPaths]): Either[Rejection, Columns] =
     if (rows.isEmpty) Right(Columns(None, TreeSet.empty[String], None))

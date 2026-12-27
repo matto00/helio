@@ -236,13 +236,13 @@ class MalformedBodyNoEchoSpec
       }
     }
 
-    "not echo a truncated multipart `values` part (the parse is uncaught, so a generic 500)" in {
+    "not echo a truncated multipart `values` part (refused like a bad JSON body, HEL-2270)" in {
       val marker = "mkm" + UUID.randomUUID().toString.replace("-", "")
       val form = Multipart.FormData(Multipart.FormData.BodyPart.Strict("values", HttpEntity(ContentTypes.`application/json`, s"""{"a":"$marker""")))
       val req  = authed(HttpRequest(HttpMethods.POST, s"/api/panels/$markdownPanel/submit").withEntity(form.toEntity()), ownerId)
       val (status, body, headers) = run(api, req)
       assertNoMarker("multipart values", marker, status, body, headers)
-      status.intValue shouldBe 500
+      status.intValue shouldBe 400
     }
 
     "keep the input-free detail of a curated decode error, and its field path through a nested jsonFormat" in {

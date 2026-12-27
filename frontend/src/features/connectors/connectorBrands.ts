@@ -44,6 +44,7 @@ export const FALLBACK_CONNECTOR_BRANDS: readonly ConnectorBrand[] = [
   generic("pdf", "PDF", "file", ["none"], "file"),
   generic("image", "Image", "file", ["none"], "image"),
   // HEL-2216: no flagged brand here: Google BigQuery (`bigquerySource`, HEL-2252), Google Cloud Storage (`gcsSource`), Amazon S3
-  // (`s3Source`, HEL-568), Incoming webhook (`webhookSource`, HEL-604) and Google Sheets (`googleSheets`). The fallback is what shows before (or without) the server's list, and a
+  // (`s3Source`, HEL-568), Incoming webhook (`webhookSource`, HEL-604), Twitch (`twitchSource`, HEL-2257) and Google Sheets
+  // (`googleSheets`). The fallback is what shows before (or without) the server's list, and a
   // feature-gated brand must not flash for a user the flag is off for; it appears only when `GET /api/connector-brands` returns it.
 ];

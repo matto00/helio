@@ -51,6 +51,14 @@
 - `frontend/src/features/pipelines/types/output.ts` — `TruncatedRead.olderRowsDropped`
 - four new Jest files and `e2e/hel606-incremental-sync.spec.ts`
 
+## Merge from main (HEL-2270's stored-JSON rules)
+
+- `backend/src/main/scala/com/helio/domain/model/StoredJson.scala` — `readable`, the U+FFFF rule on its own, for a parse with other limits
+- `backend/src/main/scala/com/helio/services/sources/WebhookPayloadReader.scala` — `parseStored`, the one parse of stored rows
+- `domain/engine/EnginePreReadOps.scala`, `infrastructure/persistence/sources/WebhookShapeCodec.scala`, `api/protocols/sources/WebhookPayloads.scala` — read stored text by that rule
+- `backend/src/main/scala/com/helio/services/sources/WebhookSyncModeSwitch.scala` — refuses a stored name that could not be read back
+- `backend/src/test/scala/com/helio/api/routes/sources/WebhookIncrementalStoredJsonSpec.scala`
+
 ## Final review fixes
 
 - `domain/engine/PipelineEngineTypes.scala`, `EnginePreReadOps.scala`, `InProcessPipelineEngine.scala`, `PipelineRunSupport.scala` — dropped

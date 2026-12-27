@@ -75,6 +75,9 @@ final class SourcePreviewRoutes(
                   case Success(request) => ServiceResponse.run(sourceService.inferS3(request, user))(identity)
                   case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
                 }
+              } else if (typeStr == DataSourceKind.Twitch) {
+                // HEL-2257: fixed columns, so a `403` while off and a `400` while on; nothing is decoded or read.
+                ServiceResponse.run(sourceService.refuseTwitchProbe[JsValue](user))(identity)
               } else if (typeStr == DataSourceKind.Sql) {
                 Try(json.convertTo[SqlInferRequest]) match {
                   case Success(request) =>
@@ -120,6 +123,8 @@ final class SourcePreviewRoutes(
                   case Success(request) => ServiceResponse.run(sourceService.testS3(request, user))(identity)
                   case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
                 }
+              } else if (typeStr == DataSourceKind.Twitch) {
+                ServiceResponse.run(sourceService.refuseTwitchProbe[JsValue](user))(identity)
               } else if (typeStr == DataSourceKind.Sql) {
                 Try(json.convertTo[SqlInferRequest]) match {
                   case Success(request) =>
