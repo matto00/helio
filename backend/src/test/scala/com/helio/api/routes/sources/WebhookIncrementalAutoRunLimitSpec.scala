@@ -24,13 +24,11 @@ class WebhookIncrementalAutoRunLimitSpec extends WebhookIncrementalFixture {
     "not be armed by a further delivery once it has run" in {
       val (id, token) = newIncremental()
       val pipeline    = pipelineOver(id)
-      accept(id, token, numbered(1, 10000))
-      accept(id, token, numbered(10001, 2000))
+      acceptArmed(id, token, numbered(1, 10000))
+      acceptArmed(id, token, numbered(10001, 2000))
       rowCountOf(runResult(pipeline)) shouldBe 12000
       await(privilegedDb.run(sqlu"DELETE FROM pipeline_auto_run_debounce WHERE pipeline_id = $pipeline"))
-      accept(id, token, numbered(12001, 1))
-      eventually(await(privilegedDb.run(
-        sql"SELECT count(*) FROM webhook_payloads WHERE data_source_id = $id AND NOT run_armed".as[Int].head)) == 0)
+      acceptArmed(id, token, numbered(12001, 1))
       await(privilegedDb.run(sql"SELECT count(*) FROM pipeline_auto_run_debounce WHERE pipeline_id = $pipeline".as[Int].head)) shouldBe 0
       val verdict = send(req(HttpMethods.GET, s"/api/pipelines/$pipeline/analyze", userA)).json.fields("costVerdict").asJsObject
       verdict.fields("autoRunnable") shouldBe JsBoolean(false)

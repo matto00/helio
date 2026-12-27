@@ -40,6 +40,17 @@ abstract class WebhookIncrementalFixture extends WebhookIngestFixture {
     assert(reply.status == 200, s"delivery answered ${reply.status}: ${reply.body.take(300)}")
   }
 
+  private def unarmedPayloads(id: String): Int =
+    await(privilegedDb.run(sql"SELECT count(*) FROM webhook_payloads WHERE data_source_id = $id AND NOT run_armed".as[Int].head))
+
+  /** [[accept]], then waits for the arming the delivery starts in the background after its answer (only where auto-run is wired). A spec
+   *  that resets what arming writes must post through this: otherwise a late step writes after the reset. A step marks its delivery and
+   *  every earlier one, so when every delivery is posted this way, only a delivery's own step can have marked it, and none is left running. */
+  protected def acceptArmed(id: String, token: String, body: String): Unit = {
+    accept(id, token, body)
+    eventually(unarmedPayloads(id) == 0)
+  }
+
   /** `[{"<key>": from}, ...]`, `count` rows. */
   protected def numbered(from: Int, count: Int, key: String = "n"): String =
     (from until from + count).map(i => s"""{"$key":$i}""").mkString("[", ",", "]")

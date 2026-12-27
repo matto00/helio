@@ -74,7 +74,7 @@ class WebhookIncrementalReadSpec extends WebhookIncrementalFixture {
     "still arm after its own run" in {
       val (id, token) = newIncremental()
       val pipeline    = pipelineOver(id)
-      accept(id, token, numbered(1, 10000))
+      acceptArmed(id, token, numbered(1, 10000))
       rowCountOf(runResult(pipeline)) shouldBe 10000
       await(privilegedDb.run(sqlu"DELETE FROM pipeline_auto_run_debounce WHERE pipeline_id = $pipeline"))
       accept(id, token, numbered(10001, 10))
@@ -90,17 +90,15 @@ class WebhookIncrementalReadSpec extends WebhookIncrementalFixture {
     "mark every earlier delivery of the source along with the one it arms" in {
       val (id, token) = newIncremental()
       pipelineOver(id)
-      accept(id, token, numbered(1, 1))
-      accept(id, token, numbered(2, 1))
+      acceptArmed(id, token, numbered(1, 1))
+      acceptArmed(id, token, numbered(2, 1))
       await(privilegedDb.run(sqlu"UPDATE webhook_payloads SET run_armed = false WHERE data_source_id = $id"))
-      accept(id, token, numbered(3, 1))
-      eventually(await(privilegedDb.run(
-        sql"SELECT count(*) FROM webhook_payloads WHERE data_source_id = $id AND NOT run_armed".as[Int].head)) == 0)
+      acceptArmed(id, token, numbered(3, 1))
     }
 
     "re-arm a source once, with its newest unarmed delivery" in {
       val (id, token) = newIncremental()
-      (1 to 3).foreach(i => accept(id, token, numbered(i, 1)))
+      (1 to 3).foreach(i => acceptArmed(id, token, numbered(i, 1)))
       await(privilegedDb.run(sqlu"UPDATE webhook_payloads SET run_armed = false, received_at = now() - interval '1 minute' WHERE data_source_id = $id"))
       val repo = new DataSourceRepository(ctx)(system.dispatcher)
       val lost = await(repo.unarmedWebhookDeliveries(Instant.now().minusSeconds(600), Instant.now()))
