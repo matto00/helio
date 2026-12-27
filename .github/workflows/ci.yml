@@ -431,8 +431,9 @@ jobs:
       fail-fast: false
       # Five legs: owner decision 2026-12-25 (HEL-2267); the 840 s deadline and two forks per leg are unchanged.
       # `max-parallel` equals the leg count (check-ci-backend-selftest-leg.mjs fails otherwise): a lower value would make
-      # a leg wait for another to end. With four legs, main's slowest reached 759-801 s; planned for five, with HEL-604's
-      # and HEL-2264's suites counted, ~1000 weight-s and ~555 s per leg (~680 s on the slowest runner seen).
+      # a leg wait for another to end. With four legs, main's slowest reached 759-801 s. With five, the slowest test step
+      # of 8 main runs was 642 s in the median and 692 s at most (27 PR runs: 659 and 790 s). The current weights put
+      # ~1023 weight-s on each leg.
       max-parallel: 5
       matrix:
         shard: [0, 1, 2, 3, 4]
@@ -817,7 +818,7 @@ jobs:
     # HEL-1288 (C8) capped this at 4 legs (account-wide concurrent-job cap, shared with the backend job's legs; see
     # profile.md). HEL-1698 owner ruling (2026-10-22) knowingly superseded that with 6 legs, the HEL-1772 owner ruling (2026-11-18) with 7 and the HEL-1793 owner ruling (2026-11-20) with 8 and the HEL-2087 owner ruling (2026-12-11) with 12 and the HEL-2093 owner ruling (2026-12-12) with 14 (with HEL-2267's fifth backend leg: backend 5 + e2e 14 = 19
     # parallel jobs, account limit 20) to keep the slowest leg well under `timeout-minutes`. Per-leg speed still comes from Playwright
-    # `workers` (playwright.config.ts). `scripts/e2e-shard.mjs` selftest asserts its default leg count equals this matrix.
+    # `workers` (playwright.config.ts). The matrix list below is the only place the count is set (scripts/e2e-shard.mjs reads it); its selftest fails when `max-parallel` differs.
     # Sharded across N runners (each with its OWN Postgres service, backend and Vite,
     # so shards share no mutable state). `fail-fast: false` so every shard reports; the matrix
     # job's aggregate result is `failure` if any leg fails, which `ci-complete` (needs: e2e)
@@ -1057,7 +1058,7 @@ jobs:
       - name: Run @prod-build e2e tests (production build)
         run: HELIO_E2E_PROD_BUILD=1 npx playwright test --project=prod-build
       # The report is named playwright-json-prod-build, never playwright-json-shard-*: weight regeneration (scripts/e2e-shard.mjs
-      # weights) expects exactly one report per e2e shard leg (14 by default since HEL-2093) and no others.
+      # weights) expects exactly one report per e2e shard leg and no others.
       - name: Upload Playwright JSON report (per-test durations)
         if: always()
         uses: actions/upload-artifact@v7

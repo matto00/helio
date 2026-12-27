@@ -2,7 +2,7 @@
 // HEL-1361 -- weighted e2e shard assignment for the CI `e2e` matrix.
 //
 //   node scripts/e2e-shard.mjs run <index> <count>      CI: run leg <index> (1-based) of <count>
-//   node scripts/e2e-shard.mjs plan [<count>]           print every leg's assignment (no tests run; default DEFAULT_E2E_LEGS)
+//   node scripts/e2e-shard.mjs plan [<count>]           print every leg's assignment (no tests run; default: ci.yml's e2e matrix)
 //   node scripts/e2e-shard.mjs weights [--legs <n>] [--list <list.json>] <runDir>...   regenerate e2e/shard-weights.tsv on stdout
 //
 // Why: Playwright 1.55's `--shard` cuts the alphabetically ordered test groups by test COUNT, so
@@ -26,7 +26,7 @@
 import { fileURLToPath } from "node:url";
 
 import { SHARD_PROJECT_ARG, plan, printPlan, run, weightsMode } from "./e2e-shard/commands.mjs";
-import { DEFAULT_E2E_LEGS } from "./e2e-shard/reports.mjs";
+import { defaultE2eLegs } from "./e2e-shard/reports.mjs";
 
 // The selftest and any importer keep the entry's original export surface.
 export {
@@ -47,12 +47,7 @@ export {
   verifyExactlyOnce,
   verifySelection,
 } from "./e2e-shard/partition.mjs";
-export {
-  DEFAULT_E2E_LEGS,
-  EXPECTED_SHARD_REPORTS,
-  parseWeightsArgs,
-  validateRunReports,
-} from "./e2e-shard/reports.mjs";
+export { defaultE2eLegs, parseWeightsArgs, validateRunReports } from "./e2e-shard/reports.mjs";
 export { SHARD_PROJECT_ARG };
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
@@ -60,7 +55,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   try {
     if (mode === "run") await run(Number(rest[0]), Number(rest[1]));
     else if (mode === "plan") {
-      const n = Number(rest[0] ?? DEFAULT_E2E_LEGS);
+      const n = Number(rest[0] ?? defaultE2eLegs());
       if (!Number.isInteger(n) || n < 1) throw new Error("usage: plan <count >= 1>");
       printPlan(plan(n));
     } else if (mode === "weights") weightsMode(rest);
