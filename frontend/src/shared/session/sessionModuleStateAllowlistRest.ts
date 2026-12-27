@@ -180,6 +180,11 @@ export const MODULE_STATE_NOT_USER_DATA_REST: readonly { id: string; reason: str
     reason: "Monotonic id or epoch counter; holds no user data.",
   },
   {
+    id: "features/sources/hooks/sourceReadFailures.ts#listeners",
+    reason:
+      "Subscriptions of mounted components, removed on unmount (HEL-2283); holds callbacks, not user data.",
+  },
+  {
     id: "features/sources/hooks/useRestSourceForm.ts#BODIED_METHODS",
     reason: "Constant lookup table, never mutated after load; holds no user data.",
   },

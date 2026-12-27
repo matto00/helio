@@ -33,7 +33,8 @@ final class TwitchOAuthRoutes(service: TwitchGrantService, appOrigin: Option[App
       else complete(StatusCodes.Forbidden, AuthErrorResponse(AuthRefusal.TwitchSourceOff.message, AuthRefusal.TwitchSourceOff.code))
     }
 
-  // Disconnect is NOT behind the flag: a user can always remove a grant.
+  // Status and disconnect are NOT behind the flag: a user can always see that a grant exists and remove it (HEL-2283). Status reads the
+  // caller's own row, calls nobody and returns no token.
   def routes(user: AuthenticatedUser): Route =
     concat(startRoute(user), statusRoute(user), disconnectRoute(user))
 
@@ -56,10 +57,13 @@ final class TwitchOAuthRoutes(service: TwitchGrantService, appOrigin: Option[App
   private def statusRoute(user: AuthenticatedUser): Route =
     path("twitch" / "oauth") {
       get {
-        whenOn(user)(onSuccess(service.status(user.id)) {
-          case None => complete(StatusCodes.OK, TwitchGrantStatusResponse(connected = false, reconnectNeeded = false, None, None, None))
+        onSuccess(service.status(user.id)) {
+          case None => complete(StatusCodes.OK, TwitchGrantStatusResponse(connected = false, reconnectNeeded = false, None, None, None, None))
           case Some(g) if g.refreshCredentialId.isEmpty =>
-            complete(StatusCodes.OK, TwitchGrantStatusResponse(connected = false, reconnectNeeded = true, Some(g.login), None, None))
+            complete(
+              StatusCodes.OK,
+              TwitchGrantStatusResponse(connected = false, reconnectNeeded = true, Some(g.login), None, None, Some(g.twitchUserId))
+            )
           case Some(g) =>
             complete(
               StatusCodes.OK,
@@ -68,10 +72,11 @@ final class TwitchOAuthRoutes(service: TwitchGrantService, appOrigin: Option[App
                 reconnectNeeded = false,
                 login = Some(g.login),
                 scopes = Some(g.scopes.split(' ').toVector.filter(_.nonEmpty)),
-                connectedAt = Some(g.createdAt.toString)
+                connectedAt = Some(g.createdAt.toString),
+                broadcasterId = Some(g.twitchUserId)
               )
             )
-        })
+        }
       }
     }
 

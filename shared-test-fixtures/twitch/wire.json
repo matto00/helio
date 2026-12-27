@@ -4,12 +4,14 @@
     "reconnectNeeded": false,
     "login": "streamer_one",
     "scopes": ["moderator:read:followers"],
-    "connectedAt": "2026-12-25T12:00:00Z"
+    "connectedAt": "2026-12-25T12:00:00Z",
+    "broadcasterId": "1001"
   },
   "grantStatusReconnect": {
     "connected": false,
     "reconnectNeeded": true,
-    "login": "streamer_one"
+    "login": "streamer_one",
+    "broadcasterId": "1001"
   },
   "createRequest": {
     "name": "My stream",

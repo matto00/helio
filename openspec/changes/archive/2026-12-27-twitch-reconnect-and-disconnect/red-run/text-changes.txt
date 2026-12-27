@@ -1,0 +1,47 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=TwitchConnectionNotice|TwitchAccountSection
+
+FAIL src/features/settings/ui/TwitchAccountSection.test.tsx
+  ● TwitchAccountSection › says who is connected and what disconnecting does, with the flag on
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      Accounts on other services that Helio reads for you.
+    Received:
+      Connected accountsTwitchConnected as streamer_one.Disconnecting removes Helio's access to your Twitch account. Your Twitch sources stay, but they can't be read until you connect Twitch again. Rows already saved stay until you delete the pipeline or dataset that holds them.Disconnect
+
+      72 |     expect(await screen.findByText("Connected as streamer_one.")).toBeInTheDocument();
+      73 |     expect(screen.getByText(EFFECT)).toBeInTheDocument();
+    > 74 |     expect(region()).toHaveTextContent("Accounts on other services that Helio reads for you.");
+         |                      ^
+      75 |     expect(screen.queryByText(OFF)).not.toBeInTheDocument();
+      76 |     expect(screen.queryByRole("button", { name: /connect twitch/i })).not.toBeInTheDocument();
+      77 |   });
+
+      at Object.<anonymous> (src/features/settings/ui/TwitchAccountSection.test.tsx:74:22)
+
+FAIL src/features/sources/twitch/TwitchConnectionNotice.test.tsx
+  ● the Twitch source page's connection notice › offers no Connect or Reconnect while off, with a revoked grant
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Helio still has your Twitch account streamer_one on record. You can disconnect it in Settings."
+    Received: "Your Twitch account streamer_one is still connected. You can disconnect it in Settings."
+
+      196 |           : "Your Twitch account streamer_one is still connected.";
+      197 |       const link = await screen.findByRole("link", { name: "Settings" });
+    > 198 |       expect(link.closest("p")?.textContent).toBe(`${first} You can disconnect it in Settings.`);
+          |                                              ^
+      199 |       expect(link).toHaveAttribute(
+      200 |         "href",
+      201 |         "/settings#connected-accounts",
+
+      at src/features/sources/twitch/TwitchConnectionNotice.test.tsx:198:46
+
+Test Suites: 2 failed, 2 total
+Tests:       2 failed, 22 passed, 24 total
+Snapshots:   0 total
+Time:        4.907 s
+Ran all test suites matching TwitchConnectionNotice|TwitchAccountSection.

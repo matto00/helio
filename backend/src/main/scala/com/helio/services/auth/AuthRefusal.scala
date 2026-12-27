@@ -58,7 +58,7 @@ object AuthRefusal {
     "Incoming webhook sources are not available for your account"
   )
 
-  /** HEL-2257: the refusal of a Twitch connect, status, create, infer, test or config edit while `twitchSource` is off for the caller. */
+  /** HEL-2257: the refusal of a Twitch connect, create, infer, test or config edit while `twitchSource` is off for the caller. */
   val TwitchSourceOff: AuthRefusal = AuthRefusal(
     AuthRefusalKind.FeatureOff,
     FeatureOffCode,

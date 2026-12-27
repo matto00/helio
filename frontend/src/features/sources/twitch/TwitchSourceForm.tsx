@@ -16,19 +16,10 @@ import { useOAuthGrant } from "../oauthGrant/useOAuthGrant";
 import { createTwitchSource } from "../services/dataSourceService";
 import { fetchSources, setSelectedSourceId } from "../state/sourcesSlice";
 import type { BrandFormProps } from "../ui/brandForms";
-import { redirectToTwitch } from "./externalRedirect";
 import { TWITCH_DATASETS } from "./twitchDatasets";
-import {
-  TwitchGrantStartError,
-  disconnectTwitchGrant,
-  getTwitchGrantStatus,
-  startTwitchGrant,
-  type TwitchGrantStatus,
-} from "./twitchGrantService";
+import { TWITCH_DISCONNECT_SUMMARY } from "./twitchDisconnectText";
+import { TWITCH_GRANT_API } from "./twitchGrantApi";
 import { saveTwitchCreatedSourceRecord, saveTwitchValuesRecord } from "./twitchReturnState";
-
-const START_FAILED_MESSAGE = "Could not start the Twitch connection. Try again.";
-const DISCONNECT_FAILED_MESSAGE = "Could not disconnect Twitch. Try again.";
 
 /** Said before connecting and beside Disconnect: the form shows it in every state. */
 export const TWITCH_PRIVACY_NOTE =
@@ -55,18 +46,7 @@ export function TwitchSourceForm({
   const { push: pushToast } = useToast();
   const location = useLocation();
   const twitchOn = useFeature("twitchSource");
-  const grant = useOAuthGrant<TwitchGrantStatus>(
-    {
-      getStatus: getTwitchGrantStatus,
-      start: startTwitchGrant,
-      disconnect: disconnectTwitchGrant,
-      redirect: redirectToTwitch,
-      isUnavailable: (err) => err instanceof TwitchGrantStartError && err.reason === "unavailable",
-      startFailedMessage: START_FAILED_MESSAGE,
-      disconnectFailedMessage: DISCONNECT_FAILED_MESSAGE,
-    },
-    twitchOn,
-  );
+  const grant = useOAuthGrant(TWITCH_GRANT_API, twitchOn);
 
   const [dataset, setDataset] = useState(initial?.dataset ?? TWITCH_DATASETS[0].value);
   const [creating, setCreating] = useState(false);
@@ -159,6 +139,15 @@ export function TwitchSourceForm({
     />
   );
 
+  const grantSection = (
+    <>
+      {panel}
+      {grant.status === "connected" && !grant.unavailable && (
+        <p className="twitch-source-form__note">{TWITCH_DISCONNECT_SUMMARY}</p>
+      )}
+    </>
+  );
+
   if (unread) {
     return (
       <div
@@ -172,7 +161,7 @@ export function TwitchSourceForm({
           error={`Created, but Twitch could not be read yet: ${unread.fetchError}`}
           variant="banner"
         />
-        {panel}
+        {grantSection}
         <div className="add-source-modal__actions">
           <button
             type="button"
@@ -190,7 +179,7 @@ export function TwitchSourceForm({
 
   return (
     <form id={formId} className="twitch-source-form" noValidate onSubmit={handleSubmit}>
-      {panel}
+      {grantSection}
       <FormField label="Data" htmlFor="twitch-dataset" hint={selected.description}>
         <Select
           id="twitch-dataset"

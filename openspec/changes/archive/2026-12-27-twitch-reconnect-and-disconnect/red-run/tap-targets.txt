@@ -1,0 +1,249 @@
+
+Running 18 tests using 1 worker
+
+[1A[2K[1/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:170:11 › HEL-2283 Twitch reconnect and disconnect › reconnect from the source's page and back, light-1280
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:170:11 › HEL-2283 Twitch reconnect and disconnect › reconnect from the source's page and back, light-1280
+[HEL-1300 e2e] throwaway user: hel2283-back-light-1280-1798391502688-14623@example.test
+
+[1A[2K[2/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:205:11 › HEL-2283 Twitch reconnect and disconnect › another account is connected, light-1280
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:205:11 › HEL-2283 Twitch reconnect and disconnect › another account is connected, light-1280
+[HEL-1300 e2e] throwaway user: hel2283-other-light-1280-1798391510754-60269@example.test
+
+[1A[2K[3/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:220:11 › HEL-2283 Twitch reconnect and disconnect › flag off: the source's page, then disconnect in Settings, light-1280
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:220:11 › HEL-2283 Twitch reconnect and disconnect › flag off: the source's page, then disconnect in Settings, light-1280
+[HEL-1300 e2e] throwaway user: hel2283-off-light-1280-1798391514754-50830@example.test
+
+[1A[2K[4/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:170:11 › HEL-2283 Twitch reconnect and disconnect › reconnect from the source's page and back, light-390
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:170:11 › HEL-2283 Twitch reconnect and disconnect › reconnect from the source's page and back, light-390
+[HEL-1300 e2e] throwaway user: hel2283-back-light-390-1798391519274-58358@example.test
+
+[1A[2K  1) [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:170:11 › HEL-2283 Twitch reconnect and disconnect › reconnect from the source's page and back, light-390 
+
+    Error: bisected y-axis hit extent must clear the epsilon-adjusted floor (>= 43.75)
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m43.75[39m
+    Received:    [31m28.5[39m
+
+       at support/touchTargetProbe.ts:312
+
+      310 |     result.extentPx,
+      311 |     `bisected ${axis}-axis hit extent must clear the epsilon-adjusted floor (>= ${minPx - samplingStep})`,
+    > 312 |   ).toBeGreaterThanOrEqual(minPx - samplingStep);
+          |     ^
+      313 |
+      314 |   return result.extentPx;
+      315 | }
+        at bisectHitExtent (/home/matt/Development/helio/.claude/worktrees/feature/twitch-reconnect-and-disconnect/HEL-2283/e2e/support/touchTargetProbe.ts:312:5)
+        at expectTouchTarget (/home/matt/Development/helio/.claude/worktrees/feature/twitch-reconnect-and-disconnect/HEL-2283/e2e/hel2283-twitch-reconnect-disconnect.spec.ts:155:3)
+        at /home/matt/Development/helio/.claude/worktrees/feature/twitch-reconnect-and-disconnect/HEL-2283/e2e/hel2283-twitch-reconnect-disconnect.spec.ts:187:11
+
+    Error Context: test-results/hel2283-twitch-reconnect-d-eebcc-e-s-page-and-back-light-390-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2283-twitch-reconnect-d-eebcc-e-s-page-and-back-light-390-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2283-twitch-reconnect-d-eebcc-e-s-page-and-back-light-390-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[5/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:205:11 › HEL-2283 Twitch reconnect and disconnect › another account is connected, light-390
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:205:11 › HEL-2283 Twitch reconnect and disconnect › another account is connected, light-390
+[HEL-1300 e2e] throwaway user: hel2283-other-light-390-1798391524111-62876@example.test
+
+[1A[2K[6/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:220:11 › HEL-2283 Twitch reconnect and disconnect › flag off: the source's page, then disconnect in Settings, light-390
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:220:11 › HEL-2283 Twitch reconnect and disconnect › flag off: the source's page, then disconnect in Settings, light-390
+[HEL-1300 e2e] throwaway user: hel2283-off-light-390-1798391528007-74018@example.test
+
+[1A[2K  2) [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:220:11 › HEL-2283 Twitch reconnect and disconnect › flag off: the source's page, then disconnect in Settings, light-390 
+
+    Error: bisected y-axis hit extent must clear the epsilon-adjusted floor (>= 43.75)
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m43.75[39m
+    Received:    [31m32.5[39m
+
+       at support/touchTargetProbe.ts:312
+
+      310 |     result.extentPx,
+      311 |     `bisected ${axis}-axis hit extent must clear the epsilon-adjusted floor (>= ${minPx - samplingStep})`,
+    > 312 |   ).toBeGreaterThanOrEqual(minPx - samplingStep);
+          |     ^
+      313 |
+      314 |   return result.extentPx;
+      315 | }
+        at bisectHitExtent (/home/matt/Development/helio/.claude/worktrees/feature/twitch-reconnect-and-disconnect/HEL-2283/e2e/support/touchTargetProbe.ts:312:5)
+        at expectTouchTarget (/home/matt/Development/helio/.claude/worktrees/feature/twitch-reconnect-and-disconnect/HEL-2283/e2e/hel2283-twitch-reconnect-disconnect.spec.ts:155:3)
+        at /home/matt/Development/helio/.claude/worktrees/feature/twitch-reconnect-and-disconnect/HEL-2283/e2e/hel2283-twitch-reconnect-disconnect.spec.ts:250:11
+
+    Error Context: test-results/hel2283-twitch-reconnect-d-5a51f-nnect-in-Settings-light-390-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2283-twitch-reconnect-d-5a51f-nnect-in-Settings-light-390-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2283-twitch-reconnect-d-5a51f-nnect-in-Settings-light-390-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[7/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:275:9 › HEL-2283 Twitch reconnect and disconnect › Settings and the source's page with a revoked grant, light
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:275:9 › HEL-2283 Twitch reconnect and disconnect › Settings and the source's page with a revoked grant, light
+[HEL-1300 e2e] throwaway user: hel2283-revoked-light-1798391533204-44127@example.test
+
+[1A[2K[8/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:170:11 › HEL-2283 Twitch reconnect and disconnect › reconnect from the source's page and back, dark-1280
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:170:11 › HEL-2283 Twitch reconnect and disconnect › reconnect from the source's page and back, dark-1280
+[HEL-1300 e2e] throwaway user: hel2283-back-dark-1280-1798391540753-93878@example.test
+
+[1A[2K[9/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:205:11 › HEL-2283 Twitch reconnect and disconnect › another account is connected, dark-1280
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:205:11 › HEL-2283 Twitch reconnect and disconnect › another account is connected, dark-1280
+[HEL-1300 e2e] throwaway user: hel2283-other-dark-1280-1798391547199-95890@example.test
+
+[1A[2K[10/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:220:11 › HEL-2283 Twitch reconnect and disconnect › flag off: the source's page, then disconnect in Settings, dark-1280
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:220:11 › HEL-2283 Twitch reconnect and disconnect › flag off: the source's page, then disconnect in Settings, dark-1280
+[HEL-1300 e2e] throwaway user: hel2283-off-dark-1280-1798391551086-97657@example.test
+
+[1A[2K[11/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:170:11 › HEL-2283 Twitch reconnect and disconnect › reconnect from the source's page and back, dark-390
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:170:11 › HEL-2283 Twitch reconnect and disconnect › reconnect from the source's page and back, dark-390
+[HEL-1300 e2e] throwaway user: hel2283-back-dark-390-1798391555596-76830@example.test
+
+[1A[2K  3) [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:170:11 › HEL-2283 Twitch reconnect and disconnect › reconnect from the source's page and back, dark-390 
+
+    Error: bisected y-axis hit extent must clear the epsilon-adjusted floor (>= 43.75)
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m43.75[39m
+    Received:    [31m28.5[39m
+
+       at support/touchTargetProbe.ts:312
+
+      310 |     result.extentPx,
+      311 |     `bisected ${axis}-axis hit extent must clear the epsilon-adjusted floor (>= ${minPx - samplingStep})`,
+    > 312 |   ).toBeGreaterThanOrEqual(minPx - samplingStep);
+          |     ^
+      313 |
+      314 |   return result.extentPx;
+      315 | }
+        at bisectHitExtent (/home/matt/Development/helio/.claude/worktrees/feature/twitch-reconnect-and-disconnect/HEL-2283/e2e/support/touchTargetProbe.ts:312:5)
+        at expectTouchTarget (/home/matt/Development/helio/.claude/worktrees/feature/twitch-reconnect-and-disconnect/HEL-2283/e2e/hel2283-twitch-reconnect-disconnect.spec.ts:155:3)
+        at /home/matt/Development/helio/.claude/worktrees/feature/twitch-reconnect-and-disconnect/HEL-2283/e2e/hel2283-twitch-reconnect-disconnect.spec.ts:187:11
+
+    Error Context: test-results/hel2283-twitch-reconnect-d-8852c-ce-s-page-and-back-dark-390-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2283-twitch-reconnect-d-8852c-ce-s-page-and-back-dark-390-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2283-twitch-reconnect-d-8852c-ce-s-page-and-back-dark-390-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[12/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:205:11 › HEL-2283 Twitch reconnect and disconnect › another account is connected, dark-390
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:205:11 › HEL-2283 Twitch reconnect and disconnect › another account is connected, dark-390
+[HEL-1300 e2e] throwaway user: hel2283-other-dark-390-1798391560650-11438@example.test
+
+[1A[2K[13/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:220:11 › HEL-2283 Twitch reconnect and disconnect › flag off: the source's page, then disconnect in Settings, dark-390
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:220:11 › HEL-2283 Twitch reconnect and disconnect › flag off: the source's page, then disconnect in Settings, dark-390
+[HEL-1300 e2e] throwaway user: hel2283-off-dark-390-1798391564695-28351@example.test
+
+[1A[2K  4) [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:220:11 › HEL-2283 Twitch reconnect and disconnect › flag off: the source's page, then disconnect in Settings, dark-390 
+
+    Error: bisected y-axis hit extent must clear the epsilon-adjusted floor (>= 43.75)
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m43.75[39m
+    Received:    [31m32.5[39m
+
+       at support/touchTargetProbe.ts:312
+
+      310 |     result.extentPx,
+      311 |     `bisected ${axis}-axis hit extent must clear the epsilon-adjusted floor (>= ${minPx - samplingStep})`,
+    > 312 |   ).toBeGreaterThanOrEqual(minPx - samplingStep);
+          |     ^
+      313 |
+      314 |   return result.extentPx;
+      315 | }
+        at bisectHitExtent (/home/matt/Development/helio/.claude/worktrees/feature/twitch-reconnect-and-disconnect/HEL-2283/e2e/support/touchTargetProbe.ts:312:5)
+        at expectTouchTarget (/home/matt/Development/helio/.claude/worktrees/feature/twitch-reconnect-and-disconnect/HEL-2283/e2e/hel2283-twitch-reconnect-disconnect.spec.ts:155:3)
+        at /home/matt/Development/helio/.claude/worktrees/feature/twitch-reconnect-and-disconnect/HEL-2283/e2e/hel2283-twitch-reconnect-disconnect.spec.ts:250:11
+
+    Error Context: test-results/hel2283-twitch-reconnect-d-bbf11-onnect-in-Settings-dark-390-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2283-twitch-reconnect-d-bbf11-onnect-in-Settings-dark-390-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2283-twitch-reconnect-d-bbf11-onnect-in-Settings-dark-390-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[14/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:275:9 › HEL-2283 Twitch reconnect and disconnect › Settings and the source's page with a revoked grant, dark
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:275:9 › HEL-2283 Twitch reconnect and disconnect › Settings and the source's page with a revoked grant, dark
+[HEL-1300 e2e] throwaway user: hel2283-revoked-dark-1798391570580-33729@example.test
+
+[1A[2K[15/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:312:7 › HEL-2283 Twitch reconnect and disconnect › both Retry buttons reach the touch floor at 390px
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:312:7 › HEL-2283 Twitch reconnect and disconnect › both Retry buttons reach the touch floor at 390px
+[HEL-1300 e2e] throwaway user: hel2283-retry-1798391578731-98149@example.test
+
+[1A[2K  5) [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:312:7 › HEL-2283 Twitch reconnect and disconnect › both Retry buttons reach the touch floor at 390px 
+
+    Error: bisected y-axis hit extent must clear the epsilon-adjusted floor (>= 43.75)
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m43.75[39m
+    Received:    [31m28.5[39m
+
+       at support/touchTargetProbe.ts:312
+
+      310 |     result.extentPx,
+      311 |     `bisected ${axis}-axis hit extent must clear the epsilon-adjusted floor (>= ${minPx - samplingStep})`,
+    > 312 |   ).toBeGreaterThanOrEqual(minPx - samplingStep);
+          |     ^
+      313 |
+      314 |   return result.extentPx;
+      315 | }
+        at bisectHitExtent (/home/matt/Development/helio/.claude/worktrees/feature/twitch-reconnect-and-disconnect/HEL-2283/e2e/support/touchTargetProbe.ts:312:5)
+        at expectTouchTarget (/home/matt/Development/helio/.claude/worktrees/feature/twitch-reconnect-and-disconnect/HEL-2283/e2e/hel2283-twitch-reconnect-disconnect.spec.ts:155:3)
+        at /home/matt/Development/helio/.claude/worktrees/feature/twitch-reconnect-and-disconnect/HEL-2283/e2e/hel2283-twitch-reconnect-disconnect.spec.ts:319:5
+
+    Error Context: test-results/hel2283-twitch-reconnect-d-f2bb8-ch-the-touch-floor-at-390px-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2283-twitch-reconnect-d-f2bb8-ch-the-touch-floor-at-390px-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2283-twitch-reconnect-d-f2bb8-ch-the-touch-floor-at-390px-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[16/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:330:7 › HEL-2283 Twitch reconnect and disconnect › declined at Twitch: back on the source's page, and able to try again
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:330:7 › HEL-2283 Twitch reconnect and disconnect › declined at Twitch: back on the source's page, and able to try again
+[HEL-1300 e2e] throwaway user: hel2283-declined-1798391583631-57719@example.test
+
+[1A[2K[17/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:349:9 › HEL-2283 Twitch reconnect and disconnect › never connected, flag on: no Connected accounts section
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:349:9 › HEL-2283 Twitch reconnect and disconnect › never connected, flag on: no Connected accounts section
+[HEL-1300 e2e] throwaway user: hel2283-never-on-1798391589609-8591@example.test
+
+[1A[2K[18/18] [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:349:9 › HEL-2283 Twitch reconnect and disconnect › never connected, flag off: no Connected accounts section
+[1A[2K[dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:349:9 › HEL-2283 Twitch reconnect and disconnect › never connected, flag off: no Connected accounts section
+[HEL-1300 e2e] throwaway user: hel2283-never-off-1798391593505-52672@example.test
+
+userCleanup: removed 0 of 18 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 18 recorded throwaway user(s)
+[1A[2K  5 failed
+    [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:170:11 › HEL-2283 Twitch reconnect and disconnect › reconnect from the source's page and back, light-390 
+    [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:220:11 › HEL-2283 Twitch reconnect and disconnect › flag off: the source's page, then disconnect in Settings, light-390 
+    [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:170:11 › HEL-2283 Twitch reconnect and disconnect › reconnect from the source's page and back, dark-390 
+    [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:220:11 › HEL-2283 Twitch reconnect and disconnect › flag off: the source's page, then disconnect in Settings, dark-390 
+    [dev] › e2e/hel2283-twitch-reconnect-disconnect.spec.ts:312:7 › HEL-2283 Twitch reconnect and disconnect › both Retry buttons reach the touch floor at 390px 
+  13 passed (1.6m)

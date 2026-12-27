@@ -2,7 +2,7 @@ package com.helio.api.routes.twitch
 
 import com.helio.infrastructure.crypto.TokenHashing
 import com.helio.testsupport.twitch.TwitchFixture
-import org.apache.pekko.http.scaladsl.model.HttpMethods
+import org.apache.pekko.http.scaladsl.model.{HttpMethod, HttpMethods}
 import org.apache.pekko.http.scaladsl.model.headers.{Authorization, OAuth2BearerToken}
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -107,6 +107,59 @@ class TwitchConnectSpec extends AnyWordSpec with Matchers with TwitchFixture {
       connect()
       status().fields("login") shouldBe JsString("streamer_two")
       count("connector_credentials") shouldBe 2
+    }
+  }
+
+  "the grant status while the flag is off" should {
+    def offRoutes() = buildRoutes(flags("twitchSource=none")).routes
+    def viaOff(method: HttpMethod, uri: String, session: String = "s-a") =
+      send(request(method, uri, Some(session)), Some(offRoutes()))
+    def offStatus(session: String = "s-a"): JsObject = {
+      val answer = viaOff(HttpMethods.GET, "/api/twitch/oauth", session)
+      withClue(answer.body)(answer.status shouldBe 200)
+      answer.json
+    }
+
+    "answer a connected user with the login and the channel id, sending Twitch nothing" in {
+      connect()
+      fake.requests.clear()
+      val answer = offStatus()
+      answer.fields("connected") shouldBe JsTrue
+      answer.fields("login") shouldBe JsString("streamer_one")
+      answer.fields("broadcasterId") shouldBe JsString("1001")
+      fake.seen shouldBe empty
+    }
+
+    "answer a user who needs a reconnect with the login and the channel id" in {
+      connect()
+      sql(sqlu"UPDATE twitch_grants SET refresh_credential_id = NULL")
+      fake.requests.clear()
+      offStatus() shouldBe JsObject(
+        "connected" -> JsFalse, "reconnectNeeded" -> JsTrue, "login" -> JsString("streamer_one"), "broadcasterId" -> JsString("1001")
+      )
+      fake.seen shouldBe empty
+    }
+
+    "answer a user who never connected with nothing, also on the free tier" in {
+      val never = JsObject("connected" -> JsFalse, "reconnectNeeded" -> JsFalse)
+      offStatus("s-c") shouldBe never
+      get("/api/twitch/oauth", "s-c").json shouldBe never
+    }
+
+    "never answer another user's grant" in {
+      connect()
+      offStatus("s-b") shouldBe JsObject("connected" -> JsFalse, "reconnectNeeded" -> JsFalse)
+    }
+
+    "still refuse start, and store nothing from a callback" in {
+      val state = startFlow()("state")
+      val start = viaOff(HttpMethods.POST, "/api/twitch/oauth/start")
+      start.status shouldBe 403
+      start.json.fields("code") shouldBe JsString("FEATURE_OFF")
+      val back = viaOff(HttpMethods.GET, s"/api/twitch/oauth/callback?code=${fake.GoodCode}&state=$state")
+      back.headers("location") should endWith("twitch=unavailable")
+      count("twitch_grants") shouldBe 0
+      fake.seen shouldBe empty
     }
   }
 }
