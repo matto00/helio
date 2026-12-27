@@ -44,6 +44,13 @@ class SnowflakeAccountKeySpec extends AnyWordSpec with Matchers {
     "say why a URL, a private link account and a China region are refused" in {
       for (raw <- Seq("https://myorg-account.snowflakecomputing.com", "http://x/y", "myorg-account.snowflakecomputing.com/"))
         withClue(raw)(SnowflakeAccount.parse(raw) shouldBe Left(SnowflakeAccount.UrlGiven))
+      // The host pasted without a scheme, which would otherwise read as labels and get the domain appended a second time.
+      for (
+        raw <- Seq(
+          "myorg-account.snowflakecomputing.com", "MYORG-ACCOUNT.SnowflakeComputing.COM", "myorg-account.snowflakecomputing.com.",
+          "xy12345.us-east-2.aws.snowflakecomputing.com", "xy12345.snowflakecomputing.cn", "xy12345.SNOWFLAKECOMPUTING.CN."
+        )
+      ) withClue(raw)(SnowflakeAccount.parse(raw) shouldBe Left(SnowflakeAccount.UrlGiven))
       for (raw <- Seq("myorg-account.privatelink", "xy12345.us-east-1.PrivateLink"))
         withClue(raw)(SnowflakeAccount.parse(raw) shouldBe Left(SnowflakeAccount.PrivateLink))
       for (raw <- Seq("xy12345.cn-northwest-1.aws", "xy12345.CN-north-1"))

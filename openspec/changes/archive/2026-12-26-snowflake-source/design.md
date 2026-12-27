@@ -52,8 +52,8 @@ makes Snowflake and BigQuery samples load only on request and must be on main be
 
 Form text: "Helio runs your query on your Snowflake warehouse and uses your credits, at least one minute each time the
 warehouse starts. That happens on every pipeline run and preview, and when someone opens or edits a pipeline that uses
-this source. Testing the connection does not start a warehouse." The docs add the schedule arithmetic, a low
-`AUTO_SUSPEND` and a resource monitor.
+this source. Create source and Infer schema can start the warehouse too. Testing the connection does not start a
+warehouse." The docs add the schedule arithmetic, a low `AUTO_SUSPEND` and a resource monitor.
 
 ## Decisions
 

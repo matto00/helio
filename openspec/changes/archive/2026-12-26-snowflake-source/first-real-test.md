@@ -11,7 +11,8 @@ Tick each line, or write down what you saw.
 - [ ] Test connection succeeds with your organization-account identifier.
 - [ ] If the account name has `_`, both the `_` form and the `-` form work.
 - [ ] A locator identifier (`xy12345.region.cloud`) works, if you have one.
-- [ ] The fingerprint the source shows equals `RSA_PUBLIC_KEY_FP` in `DESC USER`.
+- [ ] The source's `config.keyFingerprint` in `GET /api/data-sources` equals `RSA_PUBLIC_KEY_FP` in `DESC USER`. Only the API
+      response has it; the app does not show it.
 - [ ] A wrong user gives a sign-in message, not a server error.
 - [ ] A network policy refusal, if you have one, shows Snowflake's message.
 

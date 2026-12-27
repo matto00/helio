@@ -129,3 +129,14 @@
 - `docs/snowflake-sources.md`
 - `.claude/skills/helio-api-contract/SKILL.md`
 - `backend/src/main/scala/com/helio/domain/connectors/README.md`
+
+## Added by the merge of origin/main and the last-pass items
+
+- `backend/src/main/scala/com/helio/domain/connectors/GOOGLE-SHEETS.md`
+- `openspec/specs/snowflake-connector/spec.md`
+- `openspec/specs/connector-brands/spec.md`
+- `openspec/specs/connector-registry/spec.md`
+- `openspec/changes/archive/2026-12-26-snowflake-source/design.md`
+- `openspec/changes/archive/2026-12-26-snowflake-source/first-real-test.md`
+- `openspec/changes/archive/2026-12-26-snowflake-source/red-run/last-pass-red.txt`
+- `openspec/changes/archive/2026-12-26-snowflake-source/red-run/last-pass-red-cost-note.txt`

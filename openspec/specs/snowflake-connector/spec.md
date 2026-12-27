@@ -33,7 +33,7 @@ every request SHALL pass the egress guard. A redirect SHALL NOT be followed and 
 `privatelink` account and one in a China region (`cn-`) SHALL be refused with a message that says why.
 
 #### Scenario: Identifiers that could change the host are refused
-- **WHEN** the account is `evil.com/`, `a@evil.com`, `a:443`, `a#b`, `a%2eb`, `a..b`, an address in URL form, an empty string,
+- **WHEN** the account is `evil.com/`, `a@evil.com`, `a:443`, `a#b`, `a%2eb`, `a..b`, an address in URL form, a host name ending in `.snowflakecomputing.com` or `.cn` (any case, with or without a trailing dot), an empty string,
   or holds a space, a control character or a letter outside ASCII
 - **THEN** the create is refused with `400` and no host is looked up
 
@@ -160,8 +160,8 @@ other form SHALL be kept as its text, never turned into another date.
 
 ### Requirement: The user is told what a read costs
 The form SHALL say, next to the query, that reading runs the query on the user's warehouse and uses their credits, at least one minute each time the
-warehouse starts, that this happens on every pipeline run and preview and when someone opens or edits a pipeline that uses the source, and
-that a connection test does not start a warehouse. Reads of one unchanged source SHALL send the same statement and parameters. A
+warehouse starts, that this happens on every pipeline run and preview and when someone opens or edits a pipeline that uses the source, that
+creating the source or inferring its schema can start the warehouse too, and that a connection test does not start a warehouse. Reads of one unchanged source SHALL send the same statement and parameters. A
 connection test SHALL send only a statement that Snowflake compiles and does not run. A schema read SHALL ask for no rows.
 
 #### Scenario: A connection test runs no query

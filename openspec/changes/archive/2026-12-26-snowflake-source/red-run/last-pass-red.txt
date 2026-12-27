@@ -1,0 +1,176 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+03:13:24,678 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:13:24,679 |-INFO in ch.qos.logback.classic.util.ContextInitializer@783b58bc - No custom configurators were discovered as a service.
+03:13:24,679 |-INFO in ch.qos.logback.classic.util.ContextInitializer@783b58bc - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:13:24,679 |-INFO in ch.qos.logback.classic.util.ContextInitializer@783b58bc - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:13:24,681 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:13:24,686 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:13:24,734 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:13:24,736 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4f0420b7 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:13:24,736 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:13:24,739 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:13:24,741 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4f0420b7 - value "plain" substituted for "${LOG_APPENDER}"
+03:13:24,742 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:13:24,742 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:13:24,742 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:13:24,749 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:13:24,766 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:13:24,766 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:13:24,766 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:13:24,766 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4f0420b7 - value "INFO" substituted for "${LOG_LEVEL}"
+03:13:24,767 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:13:24,767 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4f0420b7 - value "plain" substituted for "${LOG_APPENDER}"
+03:13:24,767 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:13:24,767 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@30ae307e - End of configuration.
+03:13:24,767 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@1519a3c5 - Registering current configuration as safe fallback point
+03:13:24,770 |-INFO in ch.qos.logback.classic.util.ContextInitializer@783b58bc - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 88 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+03:13:24.773 INFO  [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (3) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+03:13:24.797 INFO  [snowflake-stub-server-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] SnowflakeConnectorDriverSpec:
+[info] a run
+03:13:25.664 WARN  [snowflake-stub-pekko.actor.default-dispatcher-6] c.h.d.c.SnowflakeConnectorDriver - Snowflake cancel was refused: HTTP 400
+[info] - should compile the query with EXPLAIN first, then send it as written without its trailing semicolon *** FAILED ***
+[info]   java.util.NoSuchElementException: None.get
+[info]   at scala.None$.get(Option.scala:627)
+[info]   at scala.None$.get(Option.scala:626)
+[info]   at com.helio.domain.connectors.SnowflakeConnectorDriverSpec.$anonfun$new$2(SnowflakeConnectorDriverSpec.scala:30)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+03:13:25.955 WARN  [snowflake-stub-pekko.actor.default-dispatcher-6] c.h.d.c.SnowflakeConnectorDriver - Snowflake cancel was refused: HTTP 400
+03:13:26.242 WARN  [snowflake-stub-pekko.actor.default-dispatcher-3] c.h.d.c.SnowflakeConnectorDriver - Snowflake cancel was refused: HTTP 400
+[info] - should send warehouse, role, optional database and schema, the time left and the fixed parameters
+03:13:26.525 WARN  [snowflake-stub-pekko.actor.default-dispatcher-13] c.h.d.c.SnowflakeConnectorDriver - Snowflake cancel was refused: HTTP 400
+[info] - should treat 202, 429 and 503 of a status request as not finished yet *** FAILED ***
+[info]   Left("Snowflake refused the request (HTTP 400, code 399999): stub: Content-Type is not application/json") was not equal to Right(2) (SnowflakeConnectorDriverSpec.scala:69)
+[info] - should accept a submit answered with the result at once
+[info] - should read gzip partitions in order and stop once the cap is proven *** FAILED ***
+[info]   java.util.NoSuchElementException: None.get
+[info]   at scala.None$.get(Option.scala:627)
+[info]   at scala.None$.get(Option.scala:626)
+[info]   at com.helio.domain.connectors.SnowflakeConnectorDriverSpec.$anonfun$new$26(SnowflakeConnectorDriverSpec.scala:83)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+03:13:26.833 WARN  [snowflake-stub-pekko.actor.default-dispatcher-3] c.h.d.c.SnowflakeConnectorDriver - Snowflake cancel was refused: HTTP 400
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] - should report truncation when the query has more rows than the cap *** FAILED ***
+[info]   java.util.NoSuchElementException: None.get
+[info]   at scala.None$.get(Option.scala:627)
+[info]   at scala.None$.get(Option.scala:626)
+[info]   at com.helio.domain.connectors.SnowflakeConnectorDriverSpec.$anonfun$new$41(SnowflakeConnectorDriverSpec.scala:98)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] a connection test
+03:13:27.113 WARN  [snowflake-stub-pekko.actor.default-dispatcher-7] c.h.d.c.SnowflakeConnectorDriver - Snowflake cancel was refused: HTTP 400
+[info] - should send only the EXPLAIN *** FAILED ***
+[info]   Left("Snowflake refused the request (HTTP 400, code 399999): stub: Content-Type is not application/json") was not equal to Right(<(), the Unit value>) (SnowflakeConnectorDriverSpec.scala:107)
+[info] a schema read
+03:13:27.395 WARN  [snowflake-stub-pekko.actor.default-dispatcher-13] c.h.d.c.SnowflakeConnectorDriver - Snowflake cancel was refused: HTTP 400
+[info] - should send only the LIMIT 0 subquery and take the types Snowflake reports *** FAILED ***
+[info]   java.util.NoSuchElementException: None.get
+[info]   at scala.None$.get(Option.scala:627)
+[info]   at scala.None$.get(Option.scala:626)
+[info]   at com.helio.domain.connectors.SnowflakeConnectorDriverSpec.$anonfun$new$51(SnowflakeConnectorDriverSpec.scala:115)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] a preview
+03:13:27.674 WARN  [snowflake-stub-pekko.actor.default-dispatcher-6] c.h.d.c.SnowflakeConnectorDriver - Snowflake cancel was refused: HTTP 400
+03:13:27.952 WARN  [snowflake-stub-pekko.actor.default-dispatcher-7] c.h.d.c.SnowflakeConnectorDriver - Snowflake cancel was refused: HTTP 400
+[info] - should send the same statements and parameters as a run, and return the first 10 rows *** FAILED ***
+[info]   java.util.NoSuchElementException: None.get
+[info]   at scala.None$.get(Option.scala:627)
+[info]   at scala.None$.get(Option.scala:626)
+[info]   at com.helio.domain.connectors.SnowflakeConnectorDriverSpec.$anonfun$new$58(SnowflakeConnectorDriverSpec.scala:127)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+03:13:28.222 WARN  [snowflake-stub-pekko.actor.default-dispatcher-12] c.h.d.c.SnowflakeConnectorDriver - Snowflake cancel was refused: HTTP 400
+03:13:28.502 WARN  [snowflake-stub-pekko.actor.default-dispatcher-6] c.h.d.c.SnowflakeConnectorDriver - Snowflake cancel was refused: HTTP 400
+[info] - should give each statement at most the interactive deadline, a run the longer one
+[info] read-only enforcement
+03:13:28.772 WARN  [snowflake-stub-pekko.actor.default-dispatcher-13] c.h.d.c.SnowflakeConnectorDriver - Snowflake cancel was refused: HTTP 400
+[info] - should never send the query when Snowflake refuses the compiled form *** FAILED ***
+[info]   "Snowflake refused the request (HTTP 400, code 399999): stub: Content-Type is not application/json" did not include substring "SQL compilation error" (SnowflakeConnectorDriverSpec.scala:148)
+03:13:29.041 WARN  [snowflake-stub-pekko.actor.default-dispatcher-7] c.h.d.c.SnowflakeConnectorDriver - Snowflake cancel was refused: HTTP 400
+[info] - should send nothing and load no key for a query the guard refuses
+[info] the flag
+[info] - should refuse before the key is read and before any request
+[info] - should refuse every read on a driver built without a gate
+[info] a failed read
+[info] - should name the sign-in for 401, without the token
+[info] - should show Snowflake's error text, bounded, for 422 and 408
+[info] - should not retry a submit, and not follow a redirect or a URL from a reply
+[info] - should refuse a handle that is not a handle, and send it nowhere
+[info] - should report an incomplete result as a read limit *** FAILED ***
+[info]   "Snowflake re[fused the request (HTTP 400, code 399999): stub: Content-Type is not application/jso]n" was not equal to "Snowflake re[turned an incomplete result; narrow the query and try agai]n" (SnowflakeConnectorDriverSpec.scala:221)
+03:13:29.372 WARN  [snowflake-stub-pekko.actor.default-dispatcher-13] c.h.d.c.SnowflakeConnectorDriver - Snowflake cancel was refused: HTTP 400
+03:13:29.384 WARN  [snowflake-stub-pekko.actor.default-dispatcher-6] c.h.d.c.SnowflakeConnectorDriver - Snowflake request failed: org.apache.pekko.stream.StreamTcpException
+[info] - should curate a transport failure
+[info] the egress guard
+[info] - should be asked about the account's host before anything is sent
+03:13:29.395 INFO  [snowflake-stub-pekko.actor.default-dispatcher-13] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SnowflakeAccountKeySpec:
+[info] SnowflakeAccount.parse
+[info] - should build the host from the identifier, lower-cased with '_' as '-', and name the account for the token
+[info] - should refuse everything that could change the host
+[info] - should say why a URL, a private link account and a China region are refused *** FAILED ***
+[info]   myorg-account.snowflakecomputing.com Right(SnowflakeAccount("myorg-account.snowflakecomputing.com")) was not equal to Left("Enter the account identifier (for example myorg-account123), not a URL") (SnowflakeAccountKeySpec.scala:53)
+[info] SnowflakePrivateKey.parse
+[info] - should accept an unencrypted PKCS#8 RSA key of 2048 bits and report Snowflake's fingerprint
+[info] - should refuse each unsuitable key with its own message, quoting none of the input
+[info] - should keep the key out of toString
+[info] the token
+[info] - should be an RS256 JWT the public key verifies, naming account, user and fingerprint, valid for at most five minutes
+[info] - should quote a user name that needs JSON escaping
+[info] [hel1468-guard] ScalaTest summary: failed=10 aborted=0 unreadable=0
+[info] Run completed in 6 seconds, 55 milliseconds.
+[info] Total number of tests run: 29
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 19, failed 10, canceled 0, ignored 0, pending 0
+[info] *** 10 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.SnowflakeConnectorDriverSpec
+[error] 	com.helio.domain.connectors.SnowflakeAccountKeySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 8 s, cache 93%, 27 disk cache hits, 2 onsite tasks

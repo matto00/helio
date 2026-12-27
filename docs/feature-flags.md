@@ -159,7 +159,7 @@ SOURCE OWNER's tier and is refused before the key is decrypted or anything is se
 **Condition before it is turned on: HEL-2288 must be on main.** It makes Snowflake and BigQuery samples load only when asked. Today
 opening or editing a pipeline reads the source by itself, which spends the source owner's Snowflake credits, including when someone the
 pipeline is shared with opens it. After that, `snowflakeSource=owner` first, and run
-`openspec/changes/snowflake-source/first-real-test.md` (archived with the change) against a real account. See
+[`first-real-test.md`](../openspec/changes/archive/2026-12-26-snowflake-source/first-real-test.md) against a real account. See
 [snowflake-sources.md](snowflake-sources.md).
 
 ## Running the e2e specs that need Google Sheets

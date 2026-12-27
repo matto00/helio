@@ -172,7 +172,6 @@ trait SnowflakeStub extends BeforeAndAfterAll { this: Suite =>
         "timestamp_output_format", "timestamp_ltz_output_format", "timestamp_ntz_output_format", "timestamp_tz_output_format"
       ).filterNot(parameters.contains)
     if (req.uri.query().get("async") != Some("true")) Some("async=true is missing")
-    else if (!req.entity.contentType.mediaType.toString.equalsIgnoreCase("application/json")) Some("Content-Type is not application/json")
     else if (missing.nonEmpty) Some(s"missing ${missing.mkString(",")}")
     else if (parameters("multi_statement_count") != JsString("1")) Some("multi_statement_count is not the string 1")
     else if (mistyped(parameters).nonEmpty) Some(s"wrong JSON type: ${mistyped(parameters).mkString(",")}")
@@ -180,8 +179,10 @@ trait SnowflakeStub extends BeforeAndAfterAll { this: Suite =>
     else None
   }
 
-  private def commonProblem(headers: Map[String, String]): Option[String] =
-    if (!headers.get("authorization").exists(_.startsWith("Bearer "))) Some("Authorization is missing")
+  /** `contentType` is the request's `Content-Type`, which the server model keeps on the entity; every request must name `application/json`. */
+  private def commonProblem(headers: Map[String, String], contentType: String): Option[String] =
+    if (!contentType.equalsIgnoreCase("application/json")) Some("Content-Type is not application/json")
+    else if (!headers.get("authorization").exists(_.startsWith("Bearer "))) Some("Authorization is missing")
     else if (!headers.get("x-snowflake-authorization-token-type").contains("KEYPAIR_JWT")) Some("token type is missing")
     else if (!headers.get("accept").exists(_.contains("application/json"))) Some("Accept is missing")
     else if (!headers.get("user-agent").exists(_.toLowerCase.startsWith("helio"))) Some("User-Agent is missing")
@@ -196,16 +197,17 @@ trait SnowflakeStub extends BeforeAndAfterAll { this: Suite =>
         val headers = req.headers.map(h => h.lowercaseName -> h.value).toMap
         val body    = Try(entity.data.utf8String.parseJson.asJsObject).getOrElse(JsObject.empty)
         val path    = req.uri.path.toString
+        val media   = entity.contentType.mediaType.toString
         val seenOne: Option[Seen] = (req.method.value, path) match {
           case ("POST", "/api/v2/statements") =>
             val handle    = f"01a2b3c4-${handles.incrementAndGet()}%08x"
             val statement = body.fields.get("statement").collect { case JsString(s) => s }.getOrElse("")
             statements.put(handle, statement)
-            Some(Seen("submit", handle, None, statement, body, headers, commonProblem(headers).orElse(submitProblem(req.withEntity(entity), body))))
-          case ("POST", Cancel(h)) => Some(Seen("cancel", h, None, statementOf(h), body, headers, commonProblem(headers)))
+            Some(Seen("submit", handle, None, statement, body, headers, commonProblem(headers, media).orElse(submitProblem(req, body))))
+          case ("POST", Cancel(h)) => Some(Seen("cancel", h, None, statementOf(h), body, headers, commonProblem(headers, media)))
           case ("GET", Handle(h)) =>
             val partition = req.uri.query().get("partition").map(_.toInt)
-            Some(Seen(if (partition.isDefined) "partition" else "poll", h, partition, statementOf(h), body, headers, commonProblem(headers)))
+            Some(Seen(if (partition.isDefined) "partition" else "poll", h, partition, statementOf(h), body, headers, commonProblem(headers, media)))
           case _ => None
         }
         seenOne match {

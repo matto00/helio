@@ -22,6 +22,7 @@ import { TestConnectionAffordance } from "../TestConnectionAffordance";
 export const SNOWFLAKE_COST_NOTE =
   "Helio runs your query on your Snowflake warehouse and uses your credits, at least one minute each time the warehouse starts. " +
   "That happens on every pipeline run and preview, and when someone opens or edits a pipeline that uses this source. " +
+  "Create source and Infer schema can start the warehouse too. " +
   "Testing the connection does not start a warehouse.";
 
 const FIELD_COLUMNS: ColumnDef[] = [

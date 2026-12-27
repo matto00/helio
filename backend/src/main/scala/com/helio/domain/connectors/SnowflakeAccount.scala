@@ -17,10 +17,11 @@ final case class SnowflakeAccount private (identifier: String) {
 
 object SnowflakeAccount {
 
-  private val DomainSuffix = ".snowflakecomputing.com"
-  private val MaxLength    = 200
-  private val MaxLabels    = 4
-  private val Label        = "[A-Za-z0-9](?:[A-Za-z0-9_-]{0,61}[A-Za-z0-9])?".r
+  private val DomainSuffix      = ".snowflakecomputing.com"
+  private val ChinaDomainSuffix = ".snowflakecomputing.cn"
+  private val MaxLength         = 200
+  private val MaxLabels         = 4
+  private val Label             = "[A-Za-z0-9](?:[A-Za-z0-9_-]{0,61}[A-Za-z0-9])?".r
 
   val Malformed: String =
     "Invalid account identifier: use the form organization-account (or locator.region.cloud) with letters, digits, '-' and '_' only"
@@ -28,9 +29,15 @@ object SnowflakeAccount {
   val PrivateLink: String = "Private connectivity (privatelink) accounts are not supported"
   val ChinaRegion: String = "Snowflake accounts in China regions are not supported"
 
+  /** A pasted host name, in either of Snowflake's domains, with or without the trailing dot. */
+  private def isHostName(raw: String): Boolean = {
+    val host = raw.toLowerCase(Locale.ROOT).stripSuffix(".")
+    host.endsWith(DomainSuffix) || host.endsWith(ChinaDomainSuffix)
+  }
+
   /** Every `Left` is fixed text: a refused identifier is never quoted. */
   def parse(raw: String): Either[String, SnowflakeAccount] =
-    if (raw.contains("://") || raw.contains("/") && raw.toLowerCase(Locale.ROOT).contains("snowflakecomputing")) Left(UrlGiven)
+    if (raw.contains("://") || raw.contains("/") && raw.toLowerCase(Locale.ROOT).contains("snowflakecomputing") || isHostName(raw)) Left(UrlGiven)
     else {
       val labels = raw.split("\\.", -1)
       if (raw.length > MaxLength || labels.length > MaxLabels || !labels.forall(l => Label.pattern.matcher(l).matches())) Left(Malformed)

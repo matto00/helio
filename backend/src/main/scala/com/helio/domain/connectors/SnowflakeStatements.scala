@@ -131,7 +131,8 @@ private[connectors] final class SnowflakeStatements(
       }
   }
 
-  private def request(method: HttpMethod, path: String, entity: RequestEntity = HttpEntity.Empty): HttpRequest = {
+  /** Every request names `Content-Type: application/json`, a poll, a partition read and a cancel included, which carry no body. */
+  private def request(method: HttpMethod, path: String, entity: RequestEntity = HttpEntity.empty(ContentTypes.`application/json`)): HttpRequest = {
     val built = HttpRequest(
       method,
       Uri(base + path),

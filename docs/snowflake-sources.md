@@ -41,7 +41,8 @@ ALTER USER HELIO_SVC SET RSA_PUBLIC_KEY = 'MIIBIjANBg...';
 Give Helio the contents of `rsa_key.p8`. It must be an unencrypted PKCS#8 RSA key of at least 2048 bits. Helio stores it encrypted,
 never shows it again and never sends it to Snowflake: each request carries a token signed with it, valid for five minutes.
 
-The create response and the source list show the key's public fingerprint. It equals `RSA_PUBLIC_KEY_FP` in `DESC USER HELIO_SVC`.
+The app does not show the key's public fingerprint. The API does: the create response and `GET /api/data-sources` carry it as
+`config.keyFingerprint`. It equals `RSA_PUBLIC_KEY_FP` in `DESC USER HELIO_SVC`.
 
 To change the key, the account or the query, create a new source. A Snowflake source's settings cannot be edited.
 
@@ -55,7 +56,8 @@ To change the key, the account or the query, create a new source. A Snowflake so
 | Query                 | One `SELECT` or `WITH` query.                                                |
 | Row cap               | Optional, up to 25,000. Without it a run reads 1,000 rows.                   |
 
-Private connectivity (`privatelink`) accounts and accounts in China regions are refused.
+Enter the account identifier alone: a host name ending in `.snowflakecomputing.com` or `.cn` is refused, as a URL is, because
+Helio adds the domain itself. Private connectivity (`privatelink`) accounts and accounts in China regions are refused.
 
 ## Network policies
 
