@@ -127,11 +127,15 @@ class WebhookSignedSyncModeSpec extends WebhookSigningFixture {
       val (id, secret) = create("github", "incremental")
       val pipeline     = pipelineOver(id)
       accept("github", id, secret, """{"n":1}""")
+      // The page tells a delivery that stored rows from an empty one by these two times.
+      def times = (statusOf(id).fields("lastResult").asJsObject.fields("at"), statusOf(id).fields("lastDelivery").asJsObject.fields("receivedAt"))
+      times._1 shouldBe times._2
       val before = everything(id, pipeline)
       accept("github", id, secret, "[]")
       val after = everything(id, pipeline)
       (after._1, after._2, after._3, after._5) shouldBe ((before._1, before._2, before._3, before._5))
       result(id)._1 shouldBe "stored"
+      times._1 should not be times._2
     }
 
     "note a delivery refused for its merged columns, storing nothing of it" in {

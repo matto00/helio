@@ -153,7 +153,12 @@ describe("a signed webhook source's page", () => {
     [{ result: "setup_check" as const, at }, /Setup check \(ping\) received/],
     [{ result: "refused" as const, at, reason: "No rows at the path." }, /No rows at the path\./],
   ])("shows the last result %p", async (lastResult, expected) => {
-    statusMock.mockResolvedValue({ ...active, lastResult });
+    // A stored result comes with the delivery it stored.
+    statusMock.mockResolvedValue({
+      ...active,
+      lastResult,
+      lastDelivery: { receivedAt: at, rowCount: 1 },
+    });
     github();
     expect(await screen.findByText(expected)).toBeInTheDocument();
     expect(section()).not.toHaveTextContent(/Events were lost/);

@@ -122,7 +122,7 @@ is parsed again.
 | --- | --- | --- |
 | mode or paths changed three times: busy `503` | the shared reservation | `refused`, with the busy text |
 | merged columns or recorded paths past their limits: `422` | the shared reservation | `refused`, with its text |
-| empty delivery in `incremental` mode: `200` | the shared reservation | `stored` (no rows stored, no run) |
+| empty delivery in `incremental` mode: `200` | the shared reservation | `stored`, with no payload and no run; the page says "Received, no rows" because no delivery carries that time |
 | secret replaced or removed before any try, or source gone: `401` | the shared reservation | nothing |
 
 A refusing try rolls its transaction back, the secret's `last_used_at` and `stored` result included, so only the note

@@ -4,6 +4,7 @@ import { expect, test, type Locator, type Page, type PlaywrightWorkerArgs } from
 
 import { CSRF_HEADER, currentUserId, registerAndLogin } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
+import { contrast, parseCssColor } from "./support/hel2029-backgrounds";
 import { setUserTierForTest } from "./support/historySeed";
 
 // HEL-2271: a webhook source whose sender signs its deliveries (GitHub, Stripe), in a real browser against the real
@@ -247,6 +248,11 @@ test.describe("HEL-2271 signed webhook deliveries", () => {
       const dialog = page.getByRole("dialog");
       await dialog.getByRole("radio", { name: "Incoming webhook" }).click();
       await dialog.getByRole("radio", { name: "Stripe" }).click();
+      // Colour, so both themes: the pressed option of each choice has a fill that stands out from the dialog.
+      for (const name of [SENDERS, "Each delivery"]) {
+        const ratio = await selectedFillContrast(dialog.getByRole("radiogroup", { name }));
+        expect.soft(ratio, `${name}: pressed option, ${theme}`).toBeGreaterThanOrEqual(1.1);
+      }
       for (const mode of ["Replace all rows", "Add to the existing rows"]) {
         await dialog.getByRole("radio", { name: mode }).click();
         for (const width of [1280, 390, 375, 360]) {
@@ -280,6 +286,19 @@ async function shot(target: Page | Locator, name: string) {
 }
 
 const SENDERS = "Who sends the data?";
+
+/** The pressed option's fill against the first painted surface behind the choice. */
+async function selectedFillContrast(group: Locator) {
+  const colors = await group.evaluate((el) => {
+    const paint = (e: Element) => getComputedStyle(e).backgroundColor;
+    const clear = (v: string) => v === "rgba(0, 0, 0, 0)" || v === "transparent";
+    let behind: Element | null = el;
+    while (behind !== null && clear(paint(behind))) behind = behind.parentElement;
+    const fill = el.querySelector(".ui-segmented__indicator")!;
+    return { fill: paint(fill), behind: behind === null ? "none" : paint(behind) };
+  });
+  return contrast(parseCssColor(colors.fill), parseCssColor(colors.behind));
+}
 
 /** Every sender lies inside the choice's own box, with its label uncut: the page's edge alone would not show it. */
 async function expectOptionsInside(group: Locator, tag: string) {

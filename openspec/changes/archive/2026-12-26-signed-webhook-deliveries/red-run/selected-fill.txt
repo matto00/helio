@@ -1,0 +1,88 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2271-layout-1798400481027-91685@example.test
+  ✘  1 [dev] › e2e/hel2271-signed-webhook.spec.ts:182:7 › HEL-2271 signed webhook deliveries › the form and the signed section fit a desktop and a phone in both themes (27.4s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2271-signed-webhook.spec.ts:182:7 › HEL-2271 signed webhook deliveries › the form and the signed section fit a desktop and a phone in both themes 
+
+    Error: Who sends the data?: pressed option, light
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m1.1[39m
+    Received:    [31m1[39m
+
+      252 |       for (const name of [SENDERS, "Each delivery"]) {
+      253 |         const ratio = await selectedFillContrast(dialog.getByRole("radiogroup", { name }));
+    > 254 |         expect.soft(ratio, `${name}: pressed option, ${theme}`).toBeGreaterThanOrEqual(1.1);
+          |                                                                 ^
+      255 |       }
+      256 |       for (const mode of ["Replace all rows", "Add to the existing rows"]) {
+      257 |         await dialog.getByRole("radio", { name: mode }).click();
+        at /home/matt/Development/helio/.claude/worktrees/feature/signed-webhook-deliveries/HEL-2271/e2e/hel2271-signed-webhook.spec.ts:254:65
+
+    Error: Each delivery: pressed option, light
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m1.1[39m
+    Received:    [31m1[39m
+
+      252 |       for (const name of [SENDERS, "Each delivery"]) {
+      253 |         const ratio = await selectedFillContrast(dialog.getByRole("radiogroup", { name }));
+    > 254 |         expect.soft(ratio, `${name}: pressed option, ${theme}`).toBeGreaterThanOrEqual(1.1);
+          |                                                                 ^
+      255 |       }
+      256 |       for (const mode of ["Replace all rows", "Add to the existing rows"]) {
+      257 |         await dialog.getByRole("radio", { name: mode }).click();
+        at /home/matt/Development/helio/.claude/worktrees/feature/signed-webhook-deliveries/HEL-2271/e2e/hel2271-signed-webhook.spec.ts:254:65
+
+    Error: Who sends the data?: pressed option, dark
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m1.1[39m
+    Received:    [31m1.0399164062108592[39m
+
+      252 |       for (const name of [SENDERS, "Each delivery"]) {
+      253 |         const ratio = await selectedFillContrast(dialog.getByRole("radiogroup", { name }));
+    > 254 |         expect.soft(ratio, `${name}: pressed option, ${theme}`).toBeGreaterThanOrEqual(1.1);
+          |                                                                 ^
+      255 |       }
+      256 |       for (const mode of ["Replace all rows", "Add to the existing rows"]) {
+      257 |         await dialog.getByRole("radio", { name: mode }).click();
+        at /home/matt/Development/helio/.claude/worktrees/feature/signed-webhook-deliveries/HEL-2271/e2e/hel2271-signed-webhook.spec.ts:254:65
+
+    Error: Each delivery: pressed option, dark
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m1.1[39m
+    Received:    [31m1.0399164062108592[39m
+
+      252 |       for (const name of [SENDERS, "Each delivery"]) {
+      253 |         const ratio = await selectedFillContrast(dialog.getByRole("radiogroup", { name }));
+    > 254 |         expect.soft(ratio, `${name}: pressed option, ${theme}`).toBeGreaterThanOrEqual(1.1);
+          |                                                                 ^
+      255 |       }
+      256 |       for (const mode of ["Replace all rows", "Add to the existing rows"]) {
+      257 |         await dialog.getByRole("radio", { name: mode }).click();
+        at /home/matt/Development/helio/.claude/worktrees/feature/signed-webhook-deliveries/HEL-2271/e2e/hel2271-signed-webhook.spec.ts:254:65
+
+    Error Context: test-results/hel2271-signed-webhook-HEL-dbae8--and-a-phone-in-both-themes-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2271-signed-webhook-HEL-dbae8--and-a-phone-in-both-themes-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2271-signed-webhook-HEL-dbae8--and-a-phone-in-both-themes-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel2271-signed-webhook.spec.ts:182:7 › HEL-2271 signed webhook deliveries › the form and the signed section fit a desktop and a phone in both themes 
+gate-run: e2e-indicator-red exit 1 key none (uncommitted changes, not reusable)

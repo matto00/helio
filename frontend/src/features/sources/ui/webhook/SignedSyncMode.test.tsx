@@ -84,3 +84,26 @@ it("keeps the stored rows on the page when a secret is made", async () => {
   expect(await screen.findByRole("button", { name: "Remove secret" })).toBeInTheDocument();
   expect(await storedRows()).toHaveTextContent("Rows stored: 7");
 });
+
+// An empty delivery in `incremental` mode stores no payload, so the last result is newer than the last stored delivery.
+it.each([
+  ["an empty delivery after a stored one", "2026-12-04T10:00:00Z", /^Received .*, no rows\./],
+  ["the delivery that was stored", "2026-12-03T10:00:00Z", /^Stored, /],
+])("words the last result for %s", async (_name, resultAt, text) => {
+  statusMock.mockResolvedValue({
+    ...active,
+    lastResult: { result: "stored", at: resultAt },
+    lastDelivery: { receivedAt: "2026-12-03T10:00:00Z", rowCount: 1 },
+  });
+  renderAsWebhookUser(<WebhookDeliverySection sourceId="wh-1" service="github" />);
+  expect(await screen.findByText(text)).toBeInTheDocument();
+});
+
+it("words the last result of a source that has only ever had empty deliveries", async () => {
+  statusMock.mockResolvedValue({
+    ...active,
+    lastResult: { result: "stored", at: "2026-12-04T10:00:00Z" },
+  });
+  renderAsWebhookUser(<WebhookDeliverySection sourceId="wh-1" service="github" />);
+  expect(await screen.findByText(/^Received .*, no rows\./)).toBeInTheDocument();
+});

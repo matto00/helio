@@ -14,12 +14,15 @@ const LIMIT_NOTICE_MS = 7 * 24 * 60 * 60 * 1000;
 /** The server keeps the last limit refusal until the secret is replaced; an old warning would read as current. */
 const recent = (iso: string) => Date.now() - Date.parse(iso) < LIMIT_NOTICE_MS;
 
-function resultText({ lastResult }: WebhookTokenStatus): string {
+/** A stored result and the payload it stored carry the same time. An empty delivery in `incremental` mode stores none. */
+function resultText({ lastResult, lastDelivery }: WebhookTokenStatus): string {
   if (!lastResult) return "No verified delivery yet.";
   const at = when(lastResult.at);
   switch (lastResult.result) {
     case "stored":
-      return `Stored, ${at}.`;
+      return lastDelivery?.receivedAt === lastResult.at
+        ? `Stored, ${at}.`
+        : `Received ${at}, no rows.`;
     case "setup_check":
       return `Setup check (ping) received ${at}. Nothing was stored.`;
     case "refused":

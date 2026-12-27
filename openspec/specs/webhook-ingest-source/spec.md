@@ -316,7 +316,8 @@ rows, no columns and no row state, and start no run. An unverified one SHALL get
 The credential status SHALL say for a signed source whether a secret is stored and since when, and SHALL give the time and result of the
 last verified delivery: stored, setup ping, or refused for its content or for capacity, with the fixed reason the sender got. A verified delivery refused by
 the per-source limit (`429`) SHALL be shown on its own, with the time of a recent one, and SHALL stay visible after later deliveries are stored. A `503` caused by a
-failing database need not be shown. Requests that were not verified SHALL leave no trace there.
+failing database need not be shown. Requests that were not verified SHALL leave no trace there. A verified delivery that
+stored no rows because it was empty, in `incremental` mode, SHALL be shown as received with no rows, not as stored.
 
 #### Scenario: Events lost to the limit
 - **WHEN** a burst passes the per-source limit and a later delivery is stored
