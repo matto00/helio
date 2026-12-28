@@ -15,11 +15,12 @@ import {
 
 const AUTH = { prefix: "hel2288", displayName: "HEL-2288", domain: "example.test" } as const;
 
-/** What the same walk over a CSV source sent before this change (red-run/e2e.txt). */
+/** What the same walk over a CSV source sent before this change (red-run/e2e.txt), plus one Output history read: since HEL-2272
+ *  an Undo forgets the cached histories, so the Output on screen reads its own again. */
 const CSV_COUNTS: Record<string, number> = {
   "GET /api/data-sources": 1,
   "GET /api/data-sources/:id/sample": 1,
-  "GET /api/outputs/:id/history": 2,
+  "GET /api/outputs/:id/history": 3,
   "GET /api/outputs/:id/panels": 2,
   "GET /api/outputs/:id/rows": 4,
   "GET /api/pipelines": 1,
