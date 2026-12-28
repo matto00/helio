@@ -39,7 +39,7 @@
 - [x] 5.1 Measure which hook checks open files under openspec/changes/
 - [x] 5.2 scripts/precommit-scope.mjs and its selftest (reports only, mixed, rename out and in, code inside, deletion, empty, merge, amend, partial commit, linked worktree, git failure)
 - [x] 5.3 .husky/pre-commit and the two parity rules with their selftest cases; both selftests run in CI's frontend job
-- [ ] 5.4 One real report-only commit and one real mixed commit through the hook, with times; gate isolation transcript
+- [x] 5.4 One real report-only commit and one real mixed commit through the hook, with times; gate isolation transcript
 
 ### Tests
 
