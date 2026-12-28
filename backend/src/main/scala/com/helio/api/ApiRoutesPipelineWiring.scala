@@ -115,7 +115,7 @@ private[api] final class ApiRoutesPipelineWiring(
     new S3ConnectorDriver(connectorCredentialRepo, id => core.featureGate.decide(FeatureFlags.S3Source, id), sqlUrlResolveHost, sqlUrlIsBlocked)
   // HEL-2257: the Twitch grant and driver (`twitchSource`, fail closed); declared before every service that takes the driver.
   private[api] val twitch: TwitchWiring = new TwitchWiring(dbContext, core.emailProvider.appOrigin, twitchSettings, core.featureGate)
-  // HEL-542: the Snowflake driver, gated the same way (`snowflakeSource`, fail closed). Runs and step previews read under the run deadline; the
+  // HEL-542: the Snowflake driver, gated the same way (`snowflakeSource`, fail closed). Runs read under the run deadline; the
   // sample service gets a second instance whose engine reads stop at the interactive one, under Pekko's request timeout.
   private def snowflakeDriver(engineDeadline: FiniteDuration): SnowflakeConnectorDriver =
     new SnowflakeConnectorDriver(connectorCredentialRepo, id => core.featureGate.decide(FeatureFlags.SnowflakeSource, id), sqlUrlResolveHost, sqlUrlIsBlocked, engineDeadline)

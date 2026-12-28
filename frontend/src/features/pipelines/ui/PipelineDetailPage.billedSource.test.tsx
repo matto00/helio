@@ -3,6 +3,7 @@
 
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 
+import type { Toast } from "../../toasts/state/toastsSlice";
 import { updatePipeline } from "../state/pipelinesSlice";
 import {
   BQ,
@@ -285,8 +286,9 @@ describe("a pipeline over a billed source", () => {
 // The control: what a pipeline with no billed source sends, over the same walk. The expected list was measured on main's page
 // code (6c2a8d73f) with this same test.
 describe("a pipeline without a billed source (control)", () => {
+  // Opening, selecting, the Output editor, a rename, a save and run, its Undo and a new Output.
   it("reads and previews by itself as before, under StrictMode", async () => {
-    const { api } = await open({
+    const { api, store } = await open({
       roots: [rootOf("r1", CSV)],
       steps: oneBilled.steps,
       // Its own Output id: Output rows and histories are cached per id across a test file.
@@ -294,6 +296,8 @@ describe("a pipeline without a billed source (control)", () => {
       billedSourceIds: [],
       sources: [CSV],
     });
+    // The run stream a save opens never answers.
+    window.fetch = jest.fn(() => new Promise<Response>(() => {}));
     fireEvent.click(stepRow(2));
     await quiet();
     fireEvent.click(stepRow(1));
@@ -306,27 +310,57 @@ describe("a pipeline without a billed source (control)", () => {
       fireEvent.click(screen.getByRole("button", { name: "Open shown output" }));
     });
     await quiet();
+    const press = async (name: string) => {
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name }));
+      });
+      await quiet();
+    };
+    await press("Cancel");
+    await act(async () => {
+      await store.dispatch(updatePipeline({ id: "pipe-1", name: "Renamed" }) as never);
+    });
+    await quiet();
+    fireEvent.change(screen.getByLabelText(/row limit/i), { target: { value: "50" } });
+    await quiet();
+    await press("Save and run");
+    const saved = (store.getState() as { toasts: { items: Toast[] } }).toasts.items;
+    await act(async () => saved.find((t) => t.message === "Saved.")?.action?.onClick());
+    await quiet();
+    await press("New output");
+    fireEvent.change(document.querySelector("#output-name") as HTMLElement, {
+      target: { value: "added" },
+    });
+    await press("Save");
 
     const counts: Record<string, number> = {};
     for (const line of [...api.sent].sort()) counts[line] = (counts[line] ?? 0) + 1;
     expect(counts).toEqual(FREE_REQUESTS);
-  });
+    // Ten quiet periods of 700 ms.
+  }, 30_000);
 });
 
 const FREE_REQUESTS: Record<string, number> = {
   "GET /api/data-sources/csv/sample?pipelineId=pipe-1": 1,
-  "GET /api/outputs/free-out/history": 1,
+  "GET /api/outputs/free-out/history": 4,
   "GET /api/outputs/free-out/panels": 2,
   "GET /api/outputs/free-out/rows": 2,
-  "GET /api/pipelines/pipe-1": 1,
+  "GET /api/pipelines/pipe-1": 3,
   "GET /api/pipelines/pipe-1/analyze": 1,
-  "GET /api/pipelines/pipe-1/capabilities": 2,
+  "GET /api/pipelines/pipe-1/capabilities": 4,
   "GET /api/pipelines/pipe-1/outputs": 1,
+  "GET /api/pipelines/pipe-1/run-history": 1,
   "GET /api/pipelines/pipe-1/schedule": 1,
   "GET /api/pipelines/pipe-1/steps": 1,
+  "GET /api/pipelines/pipe-1/steps/__root__/preview": 1,
   "GET /api/pipelines/pipe-1/steps/s1/preview": 2,
   "GET /api/pipelines/pipe-1/steps/s2/preview": 1,
-  "POST /api/pipelines/pipe-1/preview": 1,
+  "GET /api/pipelines/pipe-1?definition=true": 2,
+  "PATCH /api/pipelines/pipe-1": 1,
+  "POST /api/patch-sets/app-1/undo": 1,
+  "POST /api/pipelines/pipe-1/draft/save": 1,
+  "POST /api/pipelines/pipe-1/outputs": 1,
+  "POST /api/pipelines/pipe-1/preview": 3,
 };
 
 export type { FakeApi };

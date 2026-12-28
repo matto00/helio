@@ -143,12 +143,24 @@ export function installFakeApi(options: FakeOptions): FakeApi {
     return fail(404, {});
   };
 
-  jest.mocked(httpClient.get).mockImplementation(((url: string) => {
-    api.sent.push(`GET ${url}`);
-    return get(url);
+  jest.mocked(httpClient.get).mockImplementation(((url: string, config?: { params?: object }) => {
+    // The draft save and its Undo read the pipeline with its definition, asked as a param rather than in the URL.
+    const full = config?.params && "definition" in config.params ? `${url}?definition=true` : url;
+    api.sent.push(`GET ${full}`);
+    return get(full);
   }) as never);
-  jest.mocked(httpClient.post).mockImplementation(((url: string) => {
+  jest.mocked(httpClient.post).mockImplementation(((url: string, body: { name?: string }) => {
     api.sent.push(`POST ${url}`);
+    // A save and run that answers with the definition as it was, its Undo, and a new Output.
+    if (url === "/api/pipelines/pipe-1/draft/save") {
+      const definition = { steps: options.steps, outputs, roots: options.roots };
+      const saved = { fingerprint: "fp2", definition, applicationId: "app-1" };
+      return ok({ saved, run: { started: true, runId: "r1", status: "succeeded" } });
+    }
+    if (url === "/api/patch-sets/app-1/undo") return ok({ edits: [] });
+    if (url === "/api/pipelines/pipe-1/outputs") {
+      return ok(outputOn("added", body.name ?? "", { nodeStepId: options.steps[0]?.id }));
+    }
     return ok({});
   }) as never);
   jest.mocked(httpClient.patch).mockImplementation(((url: string, body: { name?: string }) => {

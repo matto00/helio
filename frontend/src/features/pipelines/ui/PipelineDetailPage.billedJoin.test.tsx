@@ -124,6 +124,20 @@ describe("a billed joined source", () => {
     expect(api.sampleRequests()).toEqual([FREE_CSV, LOADED]);
   });
 
+  it("still says why on a joined Output that no run has saved rows for", async () => {
+    const { api } = await open({
+      ...billedJoin,
+      outputs: [outputOn("unsaved", "joined", { nodeStepId: "j" })],
+    });
+    api.samples.bq = sampleOf(["north"], { truncated: true, sourceRowCount: 5000 });
+    await click(stepRow(2));
+    await click(within(rows()).getByRole("button", { name: "Read a sample of events" }));
+
+    expect(within(output()).getByText(/No saved data yet/)).toBeInTheDocument();
+    expect(within(output()).getByText(/events has more than 1,000 rows/)).toBeInTheDocument();
+    expect(within(output()).queryByText("Showing the last run.")).toBeNull();
+  });
+
   it("offers no read where a free joined source is already too large", async () => {
     const options: FakeOptions = {
       roots: [rootOf("r1", BQ)],

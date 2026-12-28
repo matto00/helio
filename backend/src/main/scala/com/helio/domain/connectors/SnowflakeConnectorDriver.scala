@@ -36,7 +36,7 @@ object SnowflakeConnectorDriver {
     )
   )
 
-  /** What goes through the run engine: runs and step previews, as every kind today. */
+  /** What goes through the run engine: pipeline runs. The server refuses a step or Output preview of a billed source (HEL-2288). */
   val RunTimeout: FiniteDuration = SourceReadLimits.SqlReadTimeoutSeconds.seconds
   /** Test, infer, create, refresh, preview and sample: under Pekko's 20 s request timeout, so a slow create still answers. */
   val InteractiveTimeout: FiniteDuration = 15.seconds

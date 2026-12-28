@@ -172,7 +172,10 @@ nothing", "still writes at once on Save without a draft", "survive a saved defin
 
 - The CSV control moved from the browser walk to `PipelineDetailPage.billedSource.test.tsx` ("a pipeline without a billed source"):
   `red-run/free-requests-on-main.txt` (the same counts on main's page code), `red-run/free-requests-branch.txt`,
-  `red-run/mutation-free-control.txt` (every own source treated as billed).
+  `red-run/mutation-free-control.txt` (every own source treated as billed). The walk includes rename, save and run, Undo and a new
+  Output.
+- `PipelineDetailPage.billedJoin.test.tsx`: a joined Output no run has saved rows for still says why
+  (`red-run/mutation-never-saved-note.txt`).
 - The three theme and width checks are one, at 390 px.
 
 ## Notes from before the combination

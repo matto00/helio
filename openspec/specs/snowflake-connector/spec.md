@@ -100,7 +100,7 @@ cannot be compiled that way and SHALL fail with Snowflake's error.
 - **THEN** it is accepted and sent as written, without the trailing `;`
 
 ### Requirement: Every request shares one deadline and a stopped read is cancelled
-A read SHALL have one deadline over every lookup, connection, reply and wait: 30 seconds for a pipeline run or a step preview and 15 seconds for
+A read SHALL have one deadline over every lookup, connection, reply and wait: 30 seconds for a pipeline run and 15 seconds for
 a test, create, infer, refresh, preview and sample. At the deadline the read SHALL fail with a message that also names a starting warehouse
 as a possible cause. Every statement SHALL carry the time left as its own server-side timeout. When a read ends while its
 statement is still running, Helio SHALL ask Snowflake to cancel that statement.

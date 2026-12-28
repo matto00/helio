@@ -105,7 +105,7 @@ A warehouse used only by Helio makes its cost easy to see. Every statement carri
 
 ## Time limits and cancelling
 
-A read for a test, create, schema read, refresh, preview or sample stops after 15 seconds. A pipeline run or step preview stops after
+A read for a test, create, schema read, refresh, preview or sample stops after 15 seconds. A pipeline run stops after
 30 seconds. A suspended warehouse needs time to start, which counts. If a read times out, try again.
 
 When Helio stops waiting for a statement it asks Snowflake to cancel it, once. A cancel can fail. Every statement also carries the
