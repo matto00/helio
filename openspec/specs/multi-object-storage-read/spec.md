@@ -96,7 +96,8 @@ the report of objects left out SHALL NOT apply: one object is read, and reaching
 (`object-storage-refresh-mode`); every other bound here still applies. Matching objects left out by a bound SHALL be reported as
 truncation; rows left out by the row cap SHALL be reported as the row cap already is. `POST /api/sources/infer` of such a
 config SHALL return an optional `readNotice` string when the read left rows or objects out (the text create gives as
-`rowCapNotice`), and SHALL omit it otherwise and for every other source kind.
+`rowCapNotice`), and SHALL omit it otherwise. The same field on infer of
+a one-object config says when the file holds more rows than the row cap (`nested-json-flattening`); every other source kind SHALL omit it.
 
 #### Scenario: Infer says what it left out
 - **WHEN** infer is called for a prefix without `refreshMode: newest` that matches 201 objects
