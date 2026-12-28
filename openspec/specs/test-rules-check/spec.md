@@ -100,8 +100,9 @@ is true.
 - **THEN** the check fails, and the removed test still has no answer
 
 #### Scenario: Test retitled and edited in place
-- **WHEN** a test's title and body both change in one file, and it keeps at least 85% of its lines, or at least half of
-  them with at least 80% of its title words (the latter only, for a body of three lines or fewer)
+- **WHEN** a test's title and body both change in one file, and it keeps at least 85% of its lines, or 85% of the lines
+  of both versions are shared, or half are shared with at least 80% of its title words (the last only, for a body of
+  three lines or fewer)
 - **THEN** the two are one test, and the check prints a note with both titles
 
 #### Scenario: Test replaced by a different check

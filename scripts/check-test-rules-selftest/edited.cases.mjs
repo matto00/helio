@@ -43,6 +43,29 @@ test("edited: nearly every line kept pairs even under a new title", () => {
   assertPasses(judge({ [FILE]: block(title(11), many) }, { [FILE]: block("lists them", edited) }));
 });
 
+const EXTRA = [
+  "await userEvent.click(view.getByTestId(response.items[0].kind));",
+  "expect(onPick).toHaveBeenCalledTimes(1);",
+  "expect(store.getState().kinds.picked).toBeDefined();",
+  "await userEvent.keyboard(escape);",
+];
+
+// The old lines are all kept, but under half of the two bodies are shared once enough is added.
+test("edited: a test extended and retitled in place pairs, and the note says what was kept", () => {
+  const extended = block("lists the kinds and lets one be picked", [...LIST, ...EXTRA]);
+  const result = judge(base, { [FILE]: extended });
+  assertPasses(result);
+  assert.match(notes(result), /all 11.*lets one be picked.*100% of the old lines kept, 71% alike/);
+});
+
+test("edited: a longer test that keeps few of the old lines leaves the old one removed", () => {
+  const most = block("lets one be picked", [...LIST.slice(0, 4), ...EXTRA, ...OTHER]);
+  assertFails(judge(base, { [FILE]: most }), "removal", /all 11/);
+  const short = { [FILE]: block("counts", LIST.slice(0, 3)) };
+  const swallowed = block("lets one be picked", [...LIST.slice(0, 3), ...EXTRA]);
+  assertFails(judge(short, { [FILE]: swallowed }), "removal", /counts/);
+});
+
 test("edited: a test replaced by a different check stays removed", () => {
   assertFails(judge(base, { [FILE]: block("shows the failure", OTHER) }), "removal", /all 11/);
   assertFails(judge(base, { [FILE]: block(title(12), OTHER) }), "removal", /all 11/);

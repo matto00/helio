@@ -59,7 +59,8 @@ export function matchTests({ base, head, changes }) {
     pairs.set(h.test, b.test);
     notes.push(
       `${h.file.path}: "${b.test.title}" -> "${h.test.title}" is paired as one test, edited ` +
-        `(${Math.round(alike.lines * 100)}% of the lines kept); check that it still catches the same fault`,
+        `(${Math.round(alike.kept * 100)}% of the old lines kept, ${Math.round(alike.lines * 100)}% alike); ` +
+        "check that it still catches the same fault",
     );
   }
   removed = removed.filter((b) => !taken.has(b.test));

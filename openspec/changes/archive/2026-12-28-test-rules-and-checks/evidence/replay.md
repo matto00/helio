@@ -83,3 +83,19 @@ than its precount" (short, no line kept) and "schema-free owned read ..." (renam
 
 Of the last 60 commits of main, 27 have at least one finding: label in 20, name in 19, loop in 15, removal in 11. A false
 finding is left in 3 of the 60 (33b8fb18a, 8969f98fe, c150c80cd).
+
+## After the `kept` condition (design D4, extended tests)
+
+The same 60 commits (head 6c2a8d73f), then cc598434d and 0ad269da6, each against its parent: the check before and after
+(`replay-extended-before.txt`, `replay-extended-after.txt`). Findings on the 60 go from 142 to 141; cc598434d is clean
+both times; 0ad269da6 goes from 3 to 1. Nothing else changed, and two pairs were added.
+
+- 0ad269da6 `hel2288-billed-samples-on-request.spec.ts`, "at 390: the offer fits, and one press shows the rows" extended
+  and retitled (100% of the old lines kept, 76% alike). Gone: one removal and one label finding. An extension. The
+  finding left is the jest test HEL-2308 really removed.
+- c150c80cd `FirstRunStoredRootReadsSpec`, "build the dashboard on a pool with room, reading the stored list once
+  projected under its claim" now pairs with "build the dashboard on a pool without room, ... taking no claim for it"
+  (100% of the old lines kept, 62% alike). Gone: one removal. **A judgement call.** The new test keeps every line and
+  assertion of the old one and runs them with the pool held full, so a fault in the success path or the projected read
+  still fails it. But the old scenario (a pool with room) no longer runs, and the first replay counted it as a right
+  removal. The other removed test of that file (the busy refusal) is still reported.

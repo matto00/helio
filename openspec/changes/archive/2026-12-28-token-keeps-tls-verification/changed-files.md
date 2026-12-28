@@ -111,3 +111,9 @@
 - `openspec/changes/test-rules-and-checks/evidence/replay-main.txt` - evidence
 - `openspec/changes/test-rules-and-checks/evidence/replay.md` - evidence
 - `openspec/changes/test-rules-and-checks/evidence/timing.txt` - evidence
+- `openspec/specs/test-rules-check/spec.md` - synced spec: an extended test pairs
+- `openspec/changes/archive/2026-12-28-test-rules-and-checks/evidence/red-extended.txt` - red run of the extended-test case
+- `openspec/changes/archive/2026-12-28-test-rules-and-checks/evidence/fault-extended-kept.txt` - planted fault: `kept` limit lowered
+- `openspec/changes/archive/2026-12-28-test-rules-and-checks/evidence/replay-extended-before.txt` - replay before the change
+- `openspec/changes/archive/2026-12-28-test-rules-and-checks/evidence/replay-extended-after.txt` - replay after the change
+- `openspec/changes/archive/2026-12-28-token-keeps-tls-verification/evaluation-5.md` - review

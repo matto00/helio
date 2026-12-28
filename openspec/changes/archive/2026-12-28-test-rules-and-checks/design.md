@@ -73,6 +73,20 @@ the replay data (`evidence/replay.md`): retitles sit at 0.5 to 0.93 lines with t
 below 0.85 lines with titles under 0.8. They are fitted to that sample. Risk: a test replaced by a very similar one is
 paired, so no entry is asked; the note is the only trace, and CONTRIBUTING.md lists it under what the check can't see.
 
+**D4, after evaluation 5 of HEL-2281: a test extended and retitled.** The shared-line measure divides by both
+versions, so a test that kept all 24 of its lines and gained 15 scored 0.76 and read as one removed and one new, although
+CONTRIBUTING.md said keeping 85% of its lines is enough. A pair is now also made when `kept >= 0.85`, `kept` being the
+share of the old test's lines that are still there, again only when the shorter body has more than three lines. The other
+two conditions, every number and the closest-first order (shared lines, then title) are unchanged. The note prints both
+figures: `N% of the old lines kept, M% alike`.
+
+_A small removed test inside a big new one._ Such a new test pairs with the removed one when it holds 85% of its lines,
+so no survivor is asked, and the new test counts as old: no label is asked for it either. Pairing is one to one, so one
+big test hides at most one removal, and a closer candidate is taken first. The note shows it (all lines kept, a low
+`alike`). That is accepted as enough: the check already can't judge whether a paired test still catches the fault, and
+reviewers read the notes. A tighter limit (ask `lines >= 0.5` too on the `kept` path, so the new body is at most about
+three times the old) is not built.
+
 
 **D4, after evaluation 1.** Browser files are `e2e/**/*.ts` and, for test names, every ending Playwright runs
 (`.spec.|.test.` with `[cm]?[jt]sx?`). A Scala body runs over every bracket group that follows it and everything else on
