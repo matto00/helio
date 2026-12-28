@@ -142,3 +142,19 @@
 - `openspec/changes/archive/2026-12-26-snowflake-source/first-real-test.md`
 - `openspec/changes/archive/2026-12-26-snowflake-source/red-run/last-pass-red.txt`
 - `openspec/changes/archive/2026-12-26-snowflake-source/red-run/last-pass-red-cost-note.txt`
+
+## Added when HEL-2288 was combined into the same pull request
+
+- `frontend/src/features/sources/ui/SourceLocationLine.tsx` — the panel's location line, apart so HEL-2288's kind-comparison guard stays strict on the panel
+- `frontend/src/features/pipelines/billedKindGuard.test.ts` — exempts that display-only file
+- `backend/src/test/scala/com/helio/domain/connectors/SnowflakeDeadlineSpec.scala` — the cancel request is well formed (guard; mutation in `red-run/`)
+- `backend/src/test/scala/com/helio/domain/connectors/SnowflakeStub.scala` — records each request's line and content type
+- `frontend/src/features/sources/ui/forms/SnowflakeForm.tsx` — cost note says when a read now happens
+- `frontend/src/features/sources/ui/forms/SnowflakeForm.test.tsx` — the same
+- `openspec/specs/snowflake-connector/spec.md` — cost requirement
+- `docs/snowflake-sources.md` — what costs credits
+- `docs/feature-flags.md` — launch condition met by this change
+- `openspec/changes/archive/2026-12-26-snowflake-source/first-real-test.md` — launch condition and one cost check
+- `openspec/changes/archive/2026-12-26-snowflake-source/red-run/mutation-cancel-content-type.txt`
+- `openspec/changes/archive/2026-12-26-snowflake-source/evaluation-3.md`
+- `openspec/changes/archive/2026-12-26-snowflake-source/changed-files.md`

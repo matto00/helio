@@ -39,6 +39,10 @@
       "additionalProperties": false
     },
     "tag": { "type": "string" },
+    "billedPerRead": {
+      "const": true,
+      "description": "Each read of this source is billed to its owner (HEL-2288). Omitted for every kind that is not."
+    },
     "inferredSchema": { "type": "array" }
   },
   "additionalProperties": false

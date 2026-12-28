@@ -234,7 +234,7 @@ source, a revoked grant, a source removed from P, a viewer, a stranger) is the b
 under the caller's RLS before any privileged read, the same bucket (source-fetch, keyed to the caller) is charged, never the run guard. The client learns
 its role from `callerRole` on the full analyze response (permission only, so an invalid step does not withdraw it).
 
-**Billed sources (HEL-2288, owner ruling 2026-12-26).** A source billed per read (`billedPerRead`, today BigQuery) is not captured
+**Billed sources (HEL-2288, owner ruling 2026-12-26).** A source billed per read (`billedPerRead`: BigQuery and Snowflake) is not captured
 automatically: the endpoint reads it only with `load=true`, which the client sends when the user presses the button. The same applies to
 the server's step and Output previews of a node that reads one, which answer `409 SOURCE_READ_BILLED`. For such a node the client
 evaluates the saved steps over the loaded sample, with or without a draft, so `/draft-preview` may then be sent without a draft (with up

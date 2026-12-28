@@ -1,6 +1,7 @@
 # First test against a real account
 
-Nothing here has run against Snowflake. Do this before `snowflakeSource` is turned on for anyone else, with HEL-2288 on main.
+Nothing here has run against Snowflake. Do this before `snowflakeSource` is turned on for anyone else. The launch condition (samples
+load only when asked, HEL-2288) ships in the same change as the source.
 Use a service user with only a read role (`docs/snowflake-sources.md`). Turn the flag on for the owner tier only. You paste the key
 into the form yourself; no agent handles it.
 
@@ -20,6 +21,8 @@ Tick each line, or write down what you saw.
 
 - [ ] With the warehouse suspended, Test connection leaves it suspended. Check the warehouse's state after.
 - [ ] Create works. Note whether the warehouse started for the `LIMIT 0` query.
+- [ ] Open and edit a pipeline over the source, select steps and open an Output: query history shows nothing new. "Read a sample"
+      then adds one `EXPLAIN` and one query.
 - [ ] Run twice with no data change. The second query comes from the result cache (query history shows no warehouse time).
 
 ## Reading

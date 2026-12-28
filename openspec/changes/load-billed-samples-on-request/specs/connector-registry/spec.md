@@ -8,4 +8,4 @@ account holder for each query or read.
 
 #### Scenario: Agent reads the registry
 - **WHEN** an agent calls `list_connector_types`
-- **THEN** the `bigquery` entry has `billedPerRead: true` and the `sql` entry has `billedPerRead: false`
+- **THEN** the `bigquery` and `snowflake` entries have `billedPerRead: true`, and the `sql` and `twitch` entries have `billedPerRead: false`

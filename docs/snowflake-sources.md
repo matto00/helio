@@ -68,17 +68,21 @@ refuses Helio and Helio shows Snowflake's message.
 
 Snowflake bills a warehouse per second, with at least 60 seconds each time it starts.
 
-| Action                                                                          | Can start your warehouse                      |
-| ------------------------------------------------------------------------------- | --------------------------------------------- |
-| Test connection                                                                 | No. Snowflake only compiles the query.        |
-| Create, infer schema, refresh                                                   | Assume yes. The query is sent with `LIMIT 0`. |
-| Preview of the source                                                           | Yes.                                          |
-| Opening a pipeline page: a sample of each root source, by itself                | Yes.                                          |
-| Selecting or changing a step in the editor, by itself                           | Yes.                                          |
-| Each Output's preview after a run or save, and on opening its editor, by itself | Yes, once per Output.                         |
-| A pipeline run, scheduled or not                                                | Yes, every run.                               |
+| Action                                                         | Can start your warehouse                      |
+| -------------------------------------------------------------- | --------------------------------------------- |
+| Test connection                                                | No. Snowflake only compiles the query.        |
+| Create, infer schema, refresh                                  | Assume yes. The query is sent with `LIMIT 0`. |
+| Preview of the source                                          | Yes.                                          |
+| "Read a sample" (or its refresh) in the pipeline editor        | Yes, once per press.                          |
+| A pipeline run, scheduled, by hook or by hand, dry runs too    | Yes, every run.                               |
+| Opening or editing a pipeline, selecting a step, Output editor | No.                                           |
 
-The automatic reads also happen when someone you shared the pipeline with opens or edits it. They run on your credits.
+Opening or editing a pipeline does not read the source: the editor shows that the sample is not loaded and offers to read it. A sample
+that was read is reused for every step until the page is reloaded. A step preview or Output preview does not read it either, and writing
+a dataset row or delivering to a webhook does not start a run of a pipeline that reads it.
+
+The owner of a pipeline that uses your source, and anyone you or they shared it with as an editor, can read a sample and run the
+pipeline. Those reads run on your credits. A viewer cannot.
 
 Snowflake answers an identical query from its result cache for 24 hours while the data is unchanged. Every read of a source sends the
 same query and settings, so some of these reads cost nothing.

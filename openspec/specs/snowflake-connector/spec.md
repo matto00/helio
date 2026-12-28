@@ -160,8 +160,9 @@ other form SHALL be kept as its text, never turned into another date.
 
 ### Requirement: The user is told what a read costs
 The form SHALL say, next to the query, that reading runs the query on the user's warehouse and uses their credits, at least one minute each time the
-warehouse starts, that this happens on every pipeline run and preview and when someone opens or edits a pipeline that uses the source, that
-creating the source or inferring its schema can start the warehouse too, and that a connection test does not start a warehouse. Reads of one unchanged source SHALL send the same statement and parameters. A
+warehouse starts, that this happens on every pipeline run, scheduled runs included, and when the user, or someone who can edit a pipeline that
+uses the source, asks for a sample or preview of it, that opening or editing a pipeline does not read the source, that creating the source or
+inferring its schema can start the warehouse too, and that a connection test does not start a warehouse. Reads of one unchanged source SHALL send the same statement and parameters. A
 connection test SHALL send only a statement that Snowflake compiles and does not run. A schema read SHALL ask for no rows.
 
 #### Scenario: A connection test runs no query

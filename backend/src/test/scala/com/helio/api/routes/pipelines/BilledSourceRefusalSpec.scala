@@ -199,9 +199,11 @@ class BilledSourceRefusalSpec extends AnyWordSpec with Matchers with BilledReads
     }
 
     "mark only the billed source in the source list" in {
+      snowflakeSource("marked")
       val items = sendOk(GET, "/api/data-sources").asJsObject.fields("items").asInstanceOf[JsArray].elements.map(_.asJsObject)
       val marks = items.map(i => i.fields("type").convertTo[String] -> i.fields.get("billedPerRead")).toMap
       marks("bigquery") shouldBe Some(JsTrue)
+      marks("snowflake") shouldBe Some(JsTrue)
       marks("dataset") shouldBe None
     }
   }

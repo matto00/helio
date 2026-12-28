@@ -57,31 +57,35 @@ class BilledSourceAutoRunSpec extends AnyWordSpec with Matchers with BilledReads
     }
 
     "not be run by a webhook delivery to its root, where a free join is" in {
-      val (paidHook, freeHook) = (storedSource("paid-hook", "webhook", "{}"), storedSource("free-hook", "webhook", "{}"))
-      Seq(paidHook, freeHook).foreach(deliverWebhook)
-      val paid = joined(paidHook, bigQuerySource("hooked-lookup"))
-      val free = joined(freeHook, datasetSource("hooked-free"))
-      val (paidRuns, freeRuns) = (runCount(paid), runCount(free))
-      resetReads()
-      Seq(paidHook, freeHook).foreach(deliverWebhook)
-      pendingAutoRun(paid) shouldBe false
-      pendingAutoRun(free) shouldBe true
-      fireAutoRuns(free) shouldBe freeRuns + 1
-      runCount(paid) shouldBe paidRuns
-      seenList shouldBe empty
+      for (kind <- billedKinds) withClue(s"$kind: ") {
+        val (paidHook, freeHook) = (storedSource("paid-hook", "webhook", "{}"), storedSource("free-hook", "webhook", "{}"))
+        Seq(paidHook, freeHook).foreach(deliverWebhook)
+        val paid = joined(paidHook, billedSource(kind, s"hooked-lookup-$kind"))
+        val free = joined(freeHook, datasetSource(s"hooked-free-$kind"))
+        val (paidRuns, freeRuns) = (runCount(paid), runCount(free))
+        resetReads()
+        Seq(paidHook, freeHook).foreach(deliverWebhook)
+        pendingAutoRun(paid) shouldBe false
+        pendingAutoRun(free) shouldBe true
+        fireAutoRuns(free) shouldBe freeRuns + 1
+        runCount(paid) shouldBe paidRuns
+        billedRequests shouldBe 0
+      }
     }
 
     "be left alone when the dataset is written, and a free join still runs" in {
-      val names = datasetSource("written")
-      val freed = joined(names, datasetSource("free-lookup"))
-      val paid  = joined(names, bigQuerySource("paid-lookup"))
-      val (freeRuns, paidRuns) = (runCount(freed), runCount(paid))
-      resetReads()
-      write(names)
-      pendingAutoRun(paid) shouldBe false
-      fireAutoRuns(freed) shouldBe freeRuns + 1
-      runCount(paid) shouldBe paidRuns
-      seenList shouldBe empty
+      for (kind <- billedKinds) withClue(s"$kind: ") {
+        val names = datasetSource(s"written-$kind")
+        val freed = joined(names, datasetSource(s"free-lookup-$kind"))
+        val paid  = joined(names, billedSource(kind, s"paid-lookup-$kind"))
+        val (freeRuns, paidRuns) = (runCount(freed), runCount(paid))
+        resetReads()
+        write(names)
+        pendingAutoRun(paid) shouldBe false
+        fireAutoRuns(freed) shouldBe freeRuns + 1
+        runCount(paid) shouldBe paidRuns
+        billedRequests shouldBe 0
+      }
     }
   }
 }

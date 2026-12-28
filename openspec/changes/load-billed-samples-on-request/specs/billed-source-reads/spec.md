@@ -2,7 +2,7 @@
 
 ### Requirement: Each source kind declares whether a read is billed
 
-Every connector kind SHALL declare `billedPerRead` in its connector metadata, and that SHALL be the only declaration of it. The field SHALL have no default. `bigquery` SHALL be `true`; `rest_api`, `sql`, `gcs`, `s3`, `csv`, `dataset`, `text`, `pdf`, `image` and `webhook` SHALL be `false`. A data source response SHALL carry `billedPerRead: true` for a billed kind and SHALL omit the field otherwise.
+Every connector kind SHALL declare `billedPerRead` in its connector metadata, and that SHALL be the only declaration of it. The field SHALL have no default. `bigquery` and `snowflake` SHALL be `true`; `rest_api`, `sql`, `gcs`, `s3`, `csv`, `dataset`, `text`, `pdf`, `image`, `webhook` and `twitch` SHALL be `false`. A data source response SHALL carry `billedPerRead: true` for a billed kind and SHALL omit the field otherwise.
 
 #### Scenario: A new kind without an answer
 - **WHEN** a connector kind is registered without stating `billedPerRead`

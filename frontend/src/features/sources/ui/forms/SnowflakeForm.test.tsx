@@ -79,7 +79,7 @@ describe("SnowflakeForm", () => {
     renderForm();
     const note = screen.getByText(/uses your credits/);
     expect(note).toHaveTextContent(
-      "at least one minute each time the warehouse starts. That happens on every pipeline run and preview, and when someone opens or edits a pipeline that uses this source. Create source and Infer schema can start the warehouse too. Testing the connection does not start a warehouse.",
+      "at least one minute each time the warehouse starts. That happens on every pipeline run, scheduled runs included, and when you, or someone who can edit a pipeline that uses this source, asks for a sample or preview of it. Opening or editing a pipeline does not read it. Create source and Infer schema can start the warehouse too. Testing the connection does not start a warehouse.",
     );
     expect(screen.getByLabelText("Query").getAttribute("aria-describedby")).toContain(note.id);
   });

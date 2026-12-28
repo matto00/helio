@@ -46,8 +46,10 @@
 
 ## 6. First merge from main
 
-- [ ] 6.0 `billedPerRead = false` for `twitch` (HEL-2257) and any other new kind, with its registry spec line.
+- [x] 6.0 `billedPerRead = false` for `twitch` (HEL-2257) and any other new kind, with its registry spec line.
 
 ## 7. Snowflake (only after HEL-542 is on main)
 
-- [ ] 7.1 Merge main; `billedPerRead = true` for `snowflake`; registry spec line; one Snowflake case in `BilledSourceEditorReadsSpec` on its stub.
+HEL-542 and this change land in one pull request, so this was done on HEL-542's branch after merging main and this change into it.
+
+- [x] 7.1 Merge main; `billedPerRead = true` for `snowflake`; registry spec line; one Snowflake case in `BilledSourceEditorReadsSpec` on its stub.

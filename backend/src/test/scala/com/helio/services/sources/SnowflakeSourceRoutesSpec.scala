@@ -11,7 +11,7 @@ import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.features.FeatureGate
 import com.helio.testkit.{HelioRouteTest, VerifiedEmbeddedPostgres}
-import com.helio.testsupport.{CreateEnvelopeAssertions, UserSeeding}
+import com.helio.testsupport.{CreateEnvelopeAssertions, JsonSchemaValidation, UserSeeding}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.http.scaladsl.model.{ContentTypes, HttpEntity, StatusCodes}
 import org.apache.pekko.http.scaladsl.server.Directives.concat
@@ -91,7 +91,12 @@ class SnowflakeSourceRoutesSpec extends AnyWordSpec with Matchers with HelioRout
         noKey(text)
         text should include("\"hasPrivateKey\":true")
         assertListOnce(text, responseEntity, Seq("ID", "NAME"))
-        id = text.parseJson.asJsObject.fields("source").asJsObject.fields("id").convertTo[String]
+        val source = text.parseJson.asJsObject.fields("source").asJsObject
+        // HEL-2288: the wire says this source bills per read, and the published contract allows it.
+        source.fields.get("billedPerRead") shouldBe Some(JsTrue)
+        val schema = JsonSchemaValidation.compile("sources/snowflake-source-response.schema.json")
+        JsonSchemaValidation.validationErrors(schema, source.compactPrint) shouldBe empty
+        id = source.fields("id").convertTo[String]
       }
       Get(s"/sources/$id/preview") ~> onRoutes ~> check {
         status shouldBe StatusCodes.OK

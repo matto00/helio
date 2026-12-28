@@ -60,6 +60,7 @@ trait BilledReadsFixture extends BigQueryStub with TempDirectorySupport with Jso
   protected val owner: AuthenticatedUser    = AuthenticatedUser(ownerId)
   protected val restCalls: AtomicInteger    = new AtomicInteger()
   private val backfills                     = TrieMap.empty[String, Future[Unit]]
+  protected val snowflake                   = new SnowflakeBilledStub {}
 
   private var sourceRepo: DataSourceRepository          = _
   private var credentialRepo: ConnectorCredentialRepository = _
@@ -83,6 +84,7 @@ trait BilledReadsFixture extends BigQueryStub with TempDirectorySupport with Jso
     Flyway.configure().dataSource(pg.getJdbcUrl("postgres", "postgres"), "postgres", "postgres").locations("classpath:db/migration").load().migrate()
     db = JdbcBackend.Database.forDataSource(pg.getPostgresDatabase, Some(10))
     UserSeeding.seedUsers(db, ownerId, viewer.id, editor.id, stranger.id)
+    snowflake.start()
     wire()
     script = s =>
       if (s.isDryRun) dryRun(Some("SELECT"), 10)
@@ -90,7 +92,7 @@ trait BilledReadsFixture extends BigQueryStub with TempDirectorySupport with Jso
   }
 
   override def afterAll(): Unit = {
-    db.close(); pg.close(); super.afterAll()
+    db.close(); pg.close(); snowflake.stop(); super.afterAll()
   }
 
   private def wire(): Unit = {
@@ -123,12 +125,12 @@ trait BilledReadsFixture extends BigQueryStub with TempDirectorySupport with Jso
 
     val runs = new PipelineRunService(
       pipelines, steps, sourceRepo, runRepo, new PipelineRunCache(), registry = null, fs, connector = rest,
-      outputRepo = outputs, nodeSnapshotRepo = snapshots, bigQuery = driver, autoRunDebounceRepo = debounceRepo
+      outputRepo = outputs, nodeSnapshotRepo = snapshots, bigQuery = driver, snowflake = snowflake.driver, autoRunDebounceRepo = debounceRepo
     )
     val trigger     = new AutoRunTriggerService(roots, pipelines, steps, sourceRepo, debounceRepo, debounceSeconds = 0L)
     autoRun         = trigger
     val sources     = new DataSourceService(sourceRepo, fs, autoRunTriggerService = trigger)(bqEc, mat, bqSystem)
-    val sample      = new SourceSampleService(sourceRepo, fs, rest, bqSystem, resolveHost, (_, _) => false, pipelines, steps, bigQuery = driver)
+    val sample      = new SourceSampleService(sourceRepo, fs, rest, bqSystem, resolveHost, (_, _) => false, pipelines, steps, bigQuery = driver, snowflake = snowflake.driver)
     scheduler = new PipelineSchedulerService(
       new PipelineScheduleRepository(ctx), pipelines, steps, runRepo, runs, SystemClock,
       autoRunDebounceRepo = debounceRepo, autoRunTriggerService = trigger, staleClaimAfterSeconds = 300L
@@ -189,11 +191,31 @@ trait BilledReadsFixture extends BigQueryStub with TempDirectorySupport with Jso
   /** Wait for the background backfill of one Output create. */
   protected def awaitBackfill(outputId: String): Unit = await(backfills.getOrElse(outputId, sys.error(s"no backfill for $outputId")))
 
-  /** Forget what the stub saw, so the next count belongs to one request. */
-  protected def resetReads(): Unit = { seen.clear(); restCalls.set(0) }
+  /** Forget what the stubs saw, so the next count belongs to one request. */
+  protected def resetReads(): Unit = { seen.clear(); snowflake.forget(); restCalls.set(0) }
 
-  /** Billable reads of the stubbed BigQuery source since [[resetReads]] (a dry run is free). */
-  protected def billedReads: Int = realQueries.size
+  /** Billable reads of the stubbed billed sources since [[resetReads]] (a BigQuery dry run and a Snowflake `EXPLAIN` are free). */
+  protected def billedReads: Int = realQueries.size + snowflake.queries
+
+  /** Every request either stub was sent since [[resetReads]], the free ones included. */
+  protected def billedRequests: Int = seenList.size + snowflake.requests
+
+  /** A stored source of a billed kind. */
+  protected def billedSource(kind: String, name: String): String = kind match {
+    case DataSourceKind.BigQuery  => bigQuerySource(name)
+    case DataSourceKind.Snowflake => snowflakeSource(name)
+    case other                    => sys.error(s"no stub for the billed kind $other: add one here")
+  }
+
+  protected def snowflakeSource(name: String): String = {
+    val sid = DataSourceId(UUID.randomUUID().toString)
+    await(sourceRepo.insertWithCredential(owner, credentialRepo, snowflake.privateKey, sid, DataSourceKind.Snowflake) { cid =>
+      val now    = Instant.now()
+      val config = SnowflakeSourceConfig(snowflake.accountName, snowflake.userName, "WH", "READER", "SELECT name FROM t", keyFingerprint = "SHA256:x", credentialId = cid)
+      SnowflakeSource(sid, name, ownerId, now, now, config)
+    })
+    sid.value
+  }
 
   protected def bigQuerySource(name: String): String = {
     val sid = DataSourceId(UUID.randomUUID().toString)

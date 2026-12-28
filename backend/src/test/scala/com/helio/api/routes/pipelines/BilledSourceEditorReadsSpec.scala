@@ -91,10 +91,11 @@ class BilledSourceEditorReadsSpec extends AnyWordSpec with Matchers with BilledR
       status shouldBe 409
       body.parseJson.asJsObject.fields("code") shouldBe str("SOURCE_READ_BILLED")
     }
-    seenList shouldBe empty
+    billedRequests shouldBe 0
   }
 
-  /** Every non-read request the editor may send, once, in the fixture's order. Returns each template's billed reads. */
+  /** Every non-read request the editor may send, once, in the fixture's order. Returns each template's billed reads; for Snowflake
+   *  any request at all counts, the free `EXPLAIN` included. */
   private def walk(w: World, pass: Int): Vector[(String, Int)] = {
     var freshStep = w.bareStepId
     lists("sent").filterNot(t => NotMounted(t) || t == Run || t == Load).map { template =>
@@ -122,7 +123,7 @@ class BilledSourceEditorReadsSpec extends AnyWordSpec with Matchers with BilledR
       if (template == "POST /api/pipelines/:pipelineId/outputs") awaitBackfill(idOf(text.parseJson))
       if (template == "PATCH /api/outputs/:outputId" || template.endsWith("/draft/save")) Thread.sleep(300)
       report(s"${w.label} pass $pass: $template", status)
-      template -> billedReads
+      template -> (billedReads max snowflake.requests)
     }
   }
 
@@ -207,6 +208,40 @@ class BilledSourceEditorReadsSpec extends AnyWordSpec with Matchers with BilledR
         report(s"${w.label}: $Run", 200)
         billedReads shouldBe 1
       }
+  }
+
+  "a pipeline over a Snowflake source" should {
+    "read it only when asked: nothing on open, step select, Output preview, save or joined use" in {
+      val root   = snowflakeSource("sf events")
+      val joined = snowflakeSource("sf lookup")
+      val join   = obj("type" -> str("join"), "config" -> obj(
+        "secondaryInput" -> obj("kind" -> str("source"), "dataSourceId" -> str(joined)), "joinKey" -> str("name"), "joinType" -> str("inner")))
+      // Each build runs its pipeline once, a read the user asked for.
+      val worlds = Seq(world("snowflake root", root, root, Limit), world("snowflake join", datasetSource("sf names"), joined, join))
+
+      for (w <- worlds) {
+        lists("refused").foreach(assertRefused(_, w))
+        resetReads()
+        addOutput(w.pipelineId, addStep(w.pipelineId, Limit), "sf new")
+        withClue(s"${w.label}: an Output create: ") { snowflake.requests shouldBe 0 }
+        withClue(s"${w.label}: reads before any load: ") { walk(w, pass = 1).filter(_._2 > 0) shouldBe empty }
+
+        resetReads()
+        val (method, uri)  = request(Load, w)
+        val (status, body) = send(method, uri)
+        report(s"${w.label}: $Load", status)
+        withClue(s"$body: ") { status shouldBe 200 }
+        billedReads shouldBe 1
+        snowflake.problems shouldBe empty
+
+        withClue(s"${w.label}: reads after the load: ") { walk(w, pass = 2).filter(_._2 > 0) shouldBe empty }
+
+        resetReads()
+        sendOk(POST, s"/api/pipelines/${w.pipelineId}/run")
+        report(s"${w.label}: $Run", 200)
+        billedReads shouldBe 1
+      }
+    }
   }
 
   "a pipeline over a REST source (control)" should {

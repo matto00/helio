@@ -16,7 +16,8 @@ import java.util.UUID
 /** HEL-2288: a sample of a billed source is kept across every edit, which holds only while no billed kind accepts a config edit. */
 class BilledSourceConfigEditRoutesSpec extends AnyWordSpec with Matchers with GoogleSheetsGrantFixture {
 
-  private lazy val onRoutes: Route = buildRoutes(flags = FeatureFlagTestSupport.bigQueryOn)
+  // `sheetsOn` turns every source flag on, so each billed kind's edit is refused for itself, not for its flag.
+  private lazy val onRoutes: Route = buildRoutes(flags = FeatureFlagTestSupport.sheetsOn)
 
   /** One stored source and an edit of its query, per billed kind. A new billed kind has to add its row here. */
   private val editsByKind: Map[String, (DataSourceId => DataSource, String)] = Map(
@@ -24,6 +25,11 @@ class BilledSourceConfigEditRoutesSpec extends AnyWordSpec with Matchers with Go
       ((id: DataSourceId) => BigQuerySource(id, "events", UserId(userIdA), Instant.now(), Instant.now(),
         BigQuerySourceConfig("my-project", None, None, Some("SELECT 1"), None, None, ConnectorCredentialId(UUID.randomUUID().toString), "sa@my-project.iam.gserviceaccount.com"))),
       """{"config":{"projectId":"my-project","query":"SELECT 2"}}"""
+    ),
+    DataSourceKind.Snowflake -> (
+      ((id: DataSourceId) => SnowflakeSource(id, "orders", UserId(userIdA), Instant.now(), Instant.now(),
+        SnowflakeSourceConfig("myorg-account1", "helio_svc", "WH", "READER", "SELECT 1", credentialId = ConnectorCredentialId(UUID.randomUUID().toString)))),
+      """{"config":{"query":"SELECT 2"}}"""
     )
   )
 

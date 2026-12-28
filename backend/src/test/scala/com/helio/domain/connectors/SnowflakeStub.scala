@@ -49,7 +49,8 @@ trait SnowflakeStub extends BeforeAndAfterAll { this: Suite =>
   )
 
   /** One accepted request. `kind` is `submit`, `poll`, `partition` or `cancel`. */
-  case class Seen(kind: String, handle: String, partition: Option[Int], statement: String, body: JsObject, headers: Map[String, String], problem: Option[String]) {
+  case class Seen(kind: String, handle: String, partition: Option[Int], statement: String, body: JsObject, headers: Map[String, String], problem: Option[String],
+      requestLine: String = "", contentType: String = "") {
     def isExplain: Boolean = statement.startsWith("EXPLAIN ")
     def token: String      = headers.getOrElse("authorization", "").stripPrefix("Bearer ")
     def text: String       = headers.mkString(" ") + " " + body.compactPrint
@@ -213,7 +214,7 @@ trait SnowflakeStub extends BeforeAndAfterAll { this: Suite =>
         seenOne match {
           case None => Future.successful(HttpResponse(StatusCodes.NotFound))
           case Some(s) =>
-            seen.add(s)
+            seen.add(s.copy(requestLine = s"${req.method.value} $path", contentType = media))
             s.problem.fold(script(s))(p => Future.successful(failure(400, "399999", s"stub: $p")))
         }
       }

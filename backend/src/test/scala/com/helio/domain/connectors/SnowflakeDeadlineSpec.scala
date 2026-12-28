@@ -45,6 +45,9 @@ class SnowflakeDeadlineSpec extends AnyWordSpec with Matchers with SnowflakeDriv
       eventually(cancels.nonEmpty) shouldBe true
       settled()
       cancels.map(_.handle) shouldBe List(submits.head.handle)
+      // The cancel is well formed: method and path with that statement's handle, a token the stub verified, and the content type.
+      cancels.map(c => (c.requestLine, c.token.split('.').length, c.contentType, c.problem)) shouldBe
+        List((s"POST /api/v2/statements/${submits.head.handle}/cancel", 3, "application/json", None))
       // What was left when the submit was built, never more than the read's own limit.
       submits.head.body.fields("timeout").toString.toInt should (be >= 1 and be <= 3)
       released(d)
