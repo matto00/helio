@@ -26,6 +26,9 @@ jest.mock("../services/draftPreviewClient", () => ({
   postDraftPreview: jest.fn(),
 }));
 
+// Each step waits a fixed 700 ms, so a test with several outlasts jest's 5 s on a slow machine.
+jest.setTimeout(30_000);
+
 const FREE_CSV = "GET /api/data-sources/csv/sample?pipelineId=pipe-1";
 const LOADED = "GET /api/data-sources/bq/sample?pipelineId=pipe-1&load=true";
 
