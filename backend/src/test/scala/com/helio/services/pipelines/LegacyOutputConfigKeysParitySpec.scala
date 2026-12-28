@@ -23,7 +23,7 @@ import scala.util.{Random, Using}
 class LegacyOutputConfigKeysParitySpec extends AnyWordSpec with Matchers with BeforeAndAfterAll {
 
   private var pg: EmbeddedPostgres = _
-  override def beforeAll(): Unit = pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+  override def beforeAll(): Unit = pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
   override def afterAll(): Unit  = pg.close()
 
   private val Kinds = Vector(OutputKind.Table, OutputKind.Metric, OutputKind.Chart, OutputKind.Collection, OutputKind.Timeline, OutputKind.Markdown)

@@ -1,0 +1,200 @@
+[
+  {
+    "removed": [
+      {
+        "file": "e2e/hel1749-home-opening-skeleton-lines.spec.ts",
+        "title": "HEL-1749 ${theme} ${width}px: one painted bar fragment per line of the hidden sentence"
+      }
+    ],
+    "survivor": {
+      "file": "e2e/hel1749-home-opening-skeleton-lines.spec.ts",
+      "title": "HEL-1749 one painted bar fragment per line of the hidden sentence, at every width"
+    },
+    "fault": "placeholder max-width 12em; red run fault-g45-b.txt in the run evidence"
+  },
+  {
+    "removed": [
+      {
+        "file": "e2e/hel1749-home-opening-skeleton-lines.spec.ts",
+        "title": "HEL-1749 ${theme} ${width}px: bars are 0.8em thick, >= 8px apart, with rounded ends"
+      },
+      {
+        "file": "e2e/hel1749-home-opening-skeleton-lines.spec.ts",
+        "title": "HEL-1749 ${theme} 1280px: one bar spans the one-line sentence"
+      },
+      {
+        "file": "e2e/hel1749-home-opening-skeleton-lines.spec.ts",
+        "title": "HEL-1749 ${theme} ${style} 1280px: one fragment per line"
+      }
+    ],
+    "survivor": {
+      "file": "e2e/hel1749-home-opening-skeleton-lines.spec.ts",
+      "title": "HEL-1749 bars are 0.8em thick, >= 8px apart, with rounded ends, at every width and type style"
+    },
+    "fault": "bar mask removed; red run fault-g45-b.txt in the run evidence"
+  },
+  {
+    "removed": [
+      {
+        "file": "e2e/hel1749-home-opening-skeleton-lines.spec.ts",
+        "title": "HEL-1749 ${theme} reduced motion (${mode}): flat fill, still one bar per line"
+      }
+    ],
+    "survivor": {
+      "file": "e2e/hel1749-home-opening-skeleton-lines.spec.ts",
+      "title": "HEL-1749 ${theme} reduced motion (os and off): flat fill, still one bar per line"
+    },
+    "fault": "flat fill colour changed, for both rules and for the app-off rule alone; red runs fault-g45-b.txt and fault-g5-off.txt in the run evidence"
+  },
+  {
+    "removed": [
+      {
+        "file": "e2e/hel2083-image-tinted-rows.spec.ts",
+        "title": "panel-list error plate: ${imageName} image, ${theme}, ${width}px"
+      }
+    ],
+    "survivor": {
+      "file": "e2e/hel2103-gradient-error-banner.spec.ts",
+      "title": "error banner contrast: ${group.name}, ${theme}, ${width}px"
+    },
+    "fault": "error banner loses its opaque layer; the image-white cells fail by name; red run fault-g2.txt in the run evidence"
+  },
+  {
+    "removed": [{ "file": "e2e/hel1582-sweep-375-c8.spec.ts", "title": "(whole file)" }],
+    "survivor": {
+      "file": "e2e/support/hel1582Phone/c8.ts",
+      "title": "AC4 (C8): every step kind's editor in the sheet clears the 44px touch floor by real hit area at ${size.width}x${size.height}"
+    },
+    "fault": "sheet controls 22px high; red run fault-g6.txt in the run evidence"
+  },
+  {
+    "removed": [
+      {
+        "file": "e2e/hel1579-pipeline-spine-layout-selection-and-sweep.spec.ts",
+        "title": "evidence: the running page at 1440, 1280 and 820 wide [${theme}]"
+      }
+    ],
+    "survivor": {
+      "file": "e2e/hel1579-pipeline-spine-layout-layout-and-accent.spec.ts",
+      "title": "1280x800: spine, editor and at least 8 preview rows fit without page scroll"
+    },
+    "fault": "page min-height 2000px; red run fault-g7.txt in the run evidence"
+  },
+  {
+    "removed": [
+      {
+        "file": "e2e/hel1632-live-output-server-step-and-screenshots.spec.ts",
+        "title": "screenshots ${w.name} ${theme}"
+      }
+    ],
+    "survivor": {
+      "file": "e2e/hel2033-pipeline-resizable-panes-handles.spec.ts",
+      "title": "390x844 keeps the stacked phone layout with no pane separators"
+    },
+    "fault": "a separator in the phone header, and the Output toggle hidden for the 900px handle tests; red run fault-g7.txt in the run evidence"
+  },
+  {
+    "removed": [
+      {
+        "file": "e2e/hel1632-live-output-server-step-and-screenshots.spec.ts",
+        "title": "screenshot motion ${motion}"
+      }
+    ],
+    "survivor": {
+      "file": "e2e/support/hel1573-motion-primitives.ts",
+      "title": "HEL-1573 primitives under Motion = ${mode}, ${theme} theme"
+    },
+    "fault": "data-motion forced to full; red run fault-g7-motion.txt in the run evidence"
+  },
+  {
+    "removed": [
+      {
+        "file": "e2e/hel1656-pull-to-refresh-motion-levels-and-screenshots.spec.ts",
+        "title": "HEL-1656 screenshots at 430 (${theme}): resting, pulling and busy"
+      }
+    ],
+    "survivor": {
+      "file": "e2e/hel1656-pull-to-refresh-per-size-pull.spec.ts",
+      "title": "a pull past the threshold refreshes each output panel once, runs no pipeline, and opens no detail"
+    },
+    "fault": "the pull indicator never says ready; red run fault-g7.txt in the run evidence"
+  },
+  {
+    "removed": [
+      {
+        "file": "e2e/hel1734-draft-roots-discard-keep-and-screenshots.spec.ts",
+        "title": "${size.viewport} ${theme}: the drafted source card and the drafted removal read as draft changes (screenshots)"
+      }
+    ],
+    "survivor": {
+      "file": "e2e/hel1734-draft-roots-add-and-remove.spec.ts",
+      "title": "${v.viewport} ${v.theme}: add a source in a draft, see it, and Save & run sends it in ONE draft/save"
+    },
+    "fault": "draft source cards lose their draft mark; red run fault-g7.txt in the run evidence"
+  },
+  {
+    "removed": [
+      {
+        "file": "e2e/hel2033-pipeline-resizable-panes-screenshots.spec.ts",
+        "title": "handles idle, focused and mid-drag in both themes; phone has none"
+      }
+    ],
+    "survivor": {
+      "file": "e2e/hel2033-pipeline-resizable-panes-handles.spec.ts",
+      "title": "390x844 keeps the stacked phone layout with no pane separators"
+    },
+    "fault": "a separator in the phone header; red run fault-g7.txt in the run evidence"
+  },
+  {
+    "removed": [
+      {
+        "file": "e2e/hel2033-pipeline-resizable-panes-screenshots.spec.ts",
+        "title": "a 60-move drag keeps frames short (measured in the running app)"
+      }
+    ],
+    "survivor": {
+      "file": "e2e/hel2033-pipeline-resizable-panes-fit-and-chart.spec.ts",
+      "title": "the chart is wider and taller mid-drag; a table card keeps its height"
+    },
+    "fault": "live output chart canvas hidden; red run fault-g7.txt in the run evidence"
+  },
+  {
+    "removed": [
+      {
+        "file": "e2e/hel2035-resource-folders.spec.ts",
+        "title": "evidence screenshots: ${theme} ${viewport.width}px"
+      }
+    ],
+    "survivor": {
+      "file": "e2e/hel2035-resource-folders.spec.ts",
+      "title": "connectors: create a folder, Move to from the actions menu, reload keeps it"
+    },
+    "fault": "folder row groups renamed; red run fault-g7.txt in the run evidence"
+  },
+  {
+    "removed": [
+      {
+        "file": "e2e/hel2040-assistant-markdown.spec.ts",
+        "title": "evidence: ${theme} ${width}px screenshot of a rendered reply"
+      }
+    ],
+    "survivor": {
+      "file": "e2e/hel2040-assistant-markdown.spec.ts",
+      "title": "renders the markdown element set with no raw syntax"
+    },
+    "fault": "markdown wrapper class renamed; red run fault-g7.txt in the run evidence"
+  },
+  {
+    "removed": [
+      {
+        "file": "e2e/hel516-palette-quick-create.spec.ts",
+        "title": "section order is identical across 5 independent fresh page loads"
+      }
+    ],
+    "survivor": {
+      "file": "frontend/src/features/commandPalette/ui/CommandPalette.test.tsx",
+      "title": "renders sections in the DECLARED order, even when the action list encounters them out of order"
+    },
+    "fault": "section order swapped, and the sort removed; red runs fault-g10-516-jest-reorder.txt and fault-g10-516-jest-nosort.txt in the run evidence"
+  }
+]

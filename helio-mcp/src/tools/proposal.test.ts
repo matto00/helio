@@ -11,10 +11,10 @@
  * Imports from `./proposalValidation.js` (NOT `./proposal.js`) deliberately
  * — see that module's docstring: importing `proposal.ts` directly pulls its
  * `server.registerTool(...)` calls, combined with `panelSchema`'s full Zod
- * object type, into the compile graph, which is TS2589 ("Type instantiation
- * is excessively deep and possibly infinite") under this repo's root
- * `tsconfig.json`/ts-jest configuration — mirrors `write.test.ts`'s
- * documented avoidance of the same class of issue for `write.ts`.
+ * object type, into the compile graph, which was TS2589 ("Type instantiation
+ * is excessively deep and possibly infinite") under Jest when this was split
+ * out; it no longer is. Mirrors `write.test.ts`'s documented avoidance of the
+ * same class of issue for `write.ts`.
  */
 
 import { computeProposalWarnings } from "./proposalValidation.js";

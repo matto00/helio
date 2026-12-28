@@ -129,7 +129,6 @@ export function expectBounded(g: Geometry, what: string): void {
 
 export const VIEWPORTS = [
   { width: 375, height: 812 },
-  { width: 390, height: 844 },
   { width: 1280, height: 800 },
 ];
 

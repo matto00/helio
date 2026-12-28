@@ -1,0 +1,8 @@
+1545c1545,1549
+< com.helio.testkit.EmbeddedPostgresStartGuardSpec	9
+---
+> com.helio.testkit.EmbeddedPostgresStartGuardSpec	10
+> com.helio.testkit.EmptyClusterGuardSpec	5
+> com.helio.testkit.PreparedClusterEqualitySpec	2
+> com.helio.testkit.PreparedClusterIsolationSpec	1
+> com.helio.testkit.PreparedClusterSpec	6

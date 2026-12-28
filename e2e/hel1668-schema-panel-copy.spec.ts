@@ -7,7 +7,8 @@ import { realTap, seedTallSchemaPipeline, stubLastRun } from "./support/hel1668"
 
 // HEL-1668 items 4, 5 (compact spine on a touch tablet) and 6: the output schema panel is placed by its real height
 // (desktop 1280x840 (800 tall before the HEL-1632 live column narrowed the centre) and 1000x800, phone below-placement clearing the bottom nav), the spine copy is unambiguous, and
-// the last-run time survives an 8-digit row count. Light and dark.
+// the last-run time survives an 8-digit row count. Items 4 and 6 measure geometry and text only, so they run light; item 5
+// compares colours and runs light and dark.
 
 const fieldsTrigger = (page: Page) => page.getByRole("button", { name: /\d+ fields/ }).first();
 const schemaPanel = (page: Page) => page.getByRole("dialog", { name: "Output schema" });
@@ -48,7 +49,7 @@ for (const viewport of [
       test.setTimeout(150_000);
       await registerAndLogin(page, request, { ...AUTH, label: `panel-short-${viewport.width}` });
       const pipelineId = await seedPipeline(page, false, false, true);
-      for (const theme of THEMES) {
+      for (const theme of ["light"] as const) {
         await openPipeline(page, pipelineId, theme);
         await page.locator(".spine-row__select").nth(0).click();
         await expect(fieldsTrigger(page)).toBeVisible();
@@ -77,7 +78,7 @@ for (const viewport of [
       test.setTimeout(150_000);
       await registerAndLogin(page, request, { ...AUTH, label: `panel-tall-${viewport.width}` });
       const pipelineId = await seedTallSchemaPipeline(page);
-      for (const theme of THEMES) {
+      for (const theme of ["light"] as const) {
         await openPipeline(page, pipelineId, theme);
         await page.locator(".spine-row__select").nth(0).click();
         await expect(fieldsTrigger(page)).toBeVisible();
@@ -116,7 +117,7 @@ for (const size of [
       test.setTimeout(150_000);
       await registerAndLogin(page, request, { ...AUTH, label: `panel-phone-${size.width}` });
       const pipelineId = await seedTallSchemaPipeline(page);
-      for (const theme of THEMES) {
+      for (const theme of ["light"] as const) {
         await page.setViewportSize(size);
         await openPipeline(page, pipelineId, theme);
         await page.getByRole("tab", { name: "Preview" }).tap();
@@ -259,7 +260,7 @@ for (const viewport of [
       await registerAndLogin(page, request, { ...AUTH, label: `copy-${viewport.width}` });
       const pipelineId = await seedPipeline(page, false, false, true);
       await stubLastRun(page, 12_345_678);
-      for (const theme of THEMES) {
+      for (const theme of ["light"] as const) {
         await openPipeline(page, pipelineId, theme);
         const card = page.locator(".spine-source-card");
         await expect(card.locator(".source-sample-label__text")).toHaveText(/^Static · /);

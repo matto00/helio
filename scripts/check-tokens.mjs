@@ -116,8 +116,6 @@ export const ALLOWLIST = {
     "features/pipelines/ui/spine/PaneSizeStore.ts (body style.setProperty, only once the user sized the Output section)",
   "--pipeline-editor-size":
     "features/pipelines/ui/spine/PaneSizeStore.ts (body style.setProperty, only once the user sized the step editor)",
-  "--pipeline-mobile-actions-h":
-    "features/pipelines/ui/mobile/MobilePipelineActions.tsx (page element style.setProperty from a ResizeObserver)",
 };
 
 // files: Map<relPath, rawText>. The token source set is every `--x:`

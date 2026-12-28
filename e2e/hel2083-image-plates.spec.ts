@@ -146,6 +146,9 @@ for (const [imageName, pixel] of Object.entries(IMAGES)) {
         }
       });
 
+      // The share view at 390 px keeps black in light and white in dark (HEL-2299); this is the loop's last test.
+      if (width === 390 && imageName !== (theme === "light" ? "black" : "white")) continue;
+
       test(`share view empty state plate: ${imageName} image, ${theme}, ${width}px`, async ({
         page,
         request,

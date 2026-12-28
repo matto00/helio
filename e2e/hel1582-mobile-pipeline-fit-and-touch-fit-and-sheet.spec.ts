@@ -16,7 +16,7 @@ import {
 } from "./support/hel1582Phone";
 
 // HEL-1582: the phone pipeline detail page (header, Steps / Preview / Runs tabs, the step list, the step sheet and
-// the floating run pills) proven against the running app at 375x812, 390x844 and 768x1024 in both themes.
+// the run pills) proven against the running app at 375x812, 390x844 and 768x1024 in both themes.
 // AC1 fit, AC2 swipe + close + every step kind editable in the sheet, AC3 pill clearance, AC4 the 44px touch floor
 // (hit extent, via the repo's own tap-target probe), plus phone hover / focus / pressed contrast for the new
 // controls (the HEL-866 guard only measures desktop widths, HEL-1649). Each guard also proves it can go red: a
@@ -275,7 +275,7 @@ test.describe("HEL-1582 phone pipeline page (live)", () => {
 
     const measure = async () => {
       const body = page.locator(".mobile-body");
-      // Scrolled to the end twice: the bar's ResizeObserver may grow the body's padding after the first scroll.
+      // Scrolled to the end twice: late content may lengthen the list after the first scroll.
       for (let pass = 0; pass < 2; pass++) {
         await body.evaluate((el) => {
           el.scrollTop = el.scrollHeight;
@@ -311,7 +311,7 @@ test.describe("HEL-1582 phone pipeline page (live)", () => {
       path: evidencePath("HEL-1582", "steps-scrolled-end-375x812-dark.png"),
     });
 
-    // The bar's height drives the body's clearance: a taller bar (the HEL-1631 slot filled) keeps it.
+    // The body ends where the bar begins, so a taller bar (the HEL-1631 slot filled) keeps the clearance.
     await page.evaluate(() => {
       const slot = document.querySelector('[data-slot="draft-status"]') as HTMLElement;
       slot.textContent = "Draft · unsaved changes";
@@ -319,8 +319,11 @@ test.describe("HEL-1582 phone pipeline page (live)", () => {
     });
     await assertClear();
 
-    // Mutation: with no bottom padding the last item sits under the pills.
-    await page.addStyleTag({ content: ".mobile-body { padding-bottom: 0 !important; }" });
-    await expect(assertClear()).rejects.toThrow();
+    // Mutation: the bar laid over the body again, with no room kept for it, puts the last item under the pills.
+    await page.addStyleTag({
+      content:
+        ".mobile-actions { position: absolute !important; right: 0; bottom: 0; } .mobile-body { padding-bottom: 0 !important; }",
+    });
+    await expect(assertClear()).rejects.toThrow("last item ends above the action bar");
   });
 });

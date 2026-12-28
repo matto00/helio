@@ -155,7 +155,8 @@ async function chipLabelContrast(page: Page, selector: string): Promise<number> 
   }, png.toString("base64"));
 }
 
-for (const theme of THEMES) {
+// Layout and behaviour only: one theme. The "measure" tests below check chip contrast and run in both.
+for (const theme of ["light"] as const) {
   test.describe(`HEL-1583 phone dashboard (${theme})`, () => {
     test("markdown text is within 28px of each edge at 375px; cards 12px from the edge; gaps 8-12px", async ({
       page,

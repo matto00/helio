@@ -47,9 +47,10 @@ async function expectNoEditorOnPhone(page: Page, name: string) {
   await page.goto(`/dashboards/${id}`);
   await expect(page.getByRole("navigation").first()).toBeVisible({ timeout: 20_000 });
   await settleTransitions(page);
-  await expect(
-    page.getByRole("button", { name: "Customize dashboard appearance" }).locator("visible=true"),
-  ).toHaveCount(0);
+  // Wait for the trigger to be rendered first: "none visible" is also true before the dashboard has loaded.
+  const rendered = page.locator('button[aria-label="Customize dashboard appearance"]');
+  await expect(rendered).not.toHaveCount(0);
+  await expect(rendered.locator("visible=true")).toHaveCount(0);
 }
 
 async function openDashboardWithEditor(page: Page, name: string): Promise<Locator> {
@@ -103,19 +104,23 @@ async function expectMovedOn(page: Page, gone: Locator, trigger: Locator, next: 
   expect(await page.evaluate(() => document.activeElement === document.body)).toBe(false);
 }
 
+// Which element holds focus, no colour: one theme per size, light at desktop and dark on the phone.
 for (const theme of ["light", "dark"] as const) {
-  test(`phone ${theme}: the appearance editor trigger is hidden, so the editor cases run on desktop only`, async ({
-    page,
-    request,
-  }) => {
-    test.setTimeout(120_000);
-    await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
-    await page.setViewportSize({ width: 390, height: 800 });
-    await registerAndLogin(page, request, { ...AUTH, label: `hidden-${theme}` });
-    await expectNoEditorOnPhone(page, `HEL-1759 hidden ${theme}`);
-  });
+  if (theme === "dark") {
+    test(`phone ${theme}: the appearance editor trigger is hidden, so the editor cases run on desktop only`, async ({
+      page,
+      request,
+    }) => {
+      test.setTimeout(120_000);
+      await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
+      await page.setViewportSize({ width: 390, height: 800 });
+      await registerAndLogin(page, request, { ...AUTH, label: `hidden-${theme}` });
+      await expectNoEditorOnPhone(page, `HEL-1759 hidden ${theme}`);
+    });
+  }
 
-  for (const vp of VIEWPORTS) {
+  // sweep: desktop and phone use different surfaces for the actions menu
+  for (const vp of VIEWPORTS.filter((v) => (v.name === "desktop") === (theme === "light"))) {
     test.describe(`HEL-1759 ${vp.name} ${theme}`, () => {
       test.beforeEach(async ({ page }) => {
         await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);

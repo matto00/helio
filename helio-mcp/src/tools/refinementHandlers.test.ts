@@ -3,7 +3,8 @@
  *
  * Imports from `./refinementHandlers.js` (NOT `./refinement.js`) deliberately, per
  * `combinedProposalHandlers.test.ts`'s own precedent — that module holds no zod/`registerTool`
- * surface, so it never risks the TS2589 combination `refinement.ts` (zod schemas) has.
+ * surface, which avoided the TS2589 combination `refinement.ts` (zod schemas) had under Jest when
+ * this was split out; it no longer does.
  *
  * Uses a minimal hand-rolled `HelioApi`-shaped mock, mirroring
  * `combinedProposalHandlers.test.ts`'s `makeFakeApi`.

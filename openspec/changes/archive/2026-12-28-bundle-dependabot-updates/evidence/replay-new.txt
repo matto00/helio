@@ -1,0 +1,87 @@
+config dependabot.yml
+window 2026-08-27 to 2026-12-27, 17.6 weeks
+history: 85 version PRs (4.8/week), 255 CI runs (14.5/week); 15 security PRs left out
+model, a week:
+  version PRs, open bundle updated in place: 2.6
+  version PRs, upper bound (new PR per weekly change): 2.8
+  PRs that carry a patch or minor (in place): 2.4
+  patch/minor updates that arrive in a PR: 24.6
+    of which in the sbt bundle, expected red: 16.6
+  patch/minor updates blocked by an open group PR: 0.0
+  updates dropped by ignore rules: 6.3
+  CI runs, estimate: 10.3 (5.4 of it for PRs that stay open)
+PRs by group over the window (in place):
+  github-actions single: 1
+  npm echarts: 1
+  npm mcp-sdk: 4
+  npm npm-minor-patch: 18
+  npm react: 5
+  npm redux: 6
+  sbt sbt-minor-patch: 6
+  sbt single: 5
+
+config dependabot.yml
+window 2026-11-22 to 2026-12-27, 5.1 weeks
+history: 26 version PRs (5.1/week), 63 CI runs (12.2/week); 15 security PRs left out
+model, a week:
+  version PRs, open bundle updated in place: 3.5
+  version PRs, upper bound (new PR per weekly change): 3.5
+  PRs that carry a patch or minor (in place): 3.5
+  patch/minor updates that arrive in a PR: 31.9
+    of which in the sbt bundle, expected red: 21.4
+  patch/minor updates blocked by an open group PR: 0.0
+  updates dropped by ignore rules: 5.8
+  CI runs, estimate: 11.2 (5.4 of it for PRs that stay open)
+PRs by group over the window (in place):
+  npm echarts: 1
+  npm mcp-sdk: 1
+  npm npm-minor-patch: 6
+  npm react: 3
+  npm redux: 3
+  sbt sbt-minor-patch: 2
+  sbt single: 2
+
+config dependabot.yml + a major group
+window 2026-08-27 to 2026-12-27, 17.6 weeks
+history: 85 version PRs (4.8/week), 255 CI runs (14.5/week); 15 security PRs left out
+model, a week:
+  version PRs, open bundle updated in place: 2.2
+  version PRs, upper bound (new PR per weekly change): 2.4
+  PRs that carry a patch or minor (in place): 1.5
+  patch/minor updates that arrive in a PR: 19.1
+    of which in the sbt bundle, expected red: 16.6
+  patch/minor updates blocked by an open group PR: 5.5
+  updates dropped by ignore rules: 1.4
+  CI runs, estimate: 11.0 (5.4 of it for PRs that stay open)
+PRs by group over the window (in place):
+  github-actions github-actions-minor-patch-major: 1
+  npm echarts: 1
+  npm mcp-sdk: 4
+  npm npm-minor-patch: 2
+  npm npm-minor-patch-major: 7
+  npm react: 5
+  npm redux: 6
+  sbt sbt-minor-patch: 6
+  sbt sbt-minor-patch-major: 1
+  sbt single: 5
+
+config dependabot.yml + a major group
+window 2026-11-22 to 2026-12-27, 5.1 weeks
+history: 26 version PRs (5.1/week), 63 CI runs (12.2/week); 15 security PRs left out
+model, a week:
+  version PRs, open bundle updated in place: 2.7
+  version PRs, upper bound (new PR per weekly change): 2.9
+  PRs that carry a patch or minor (in place): 2.3
+  patch/minor updates that arrive in a PR: 23.5
+    of which in the sbt bundle, expected red: 21.4
+  patch/minor updates blocked by an open group PR: 8.4
+  updates dropped by ignore rules: 0.6
+  CI runs, estimate: 11.0 (5.4 of it for PRs that stay open)
+PRs by group over the window (in place):
+  npm echarts: 1
+  npm mcp-sdk: 1
+  npm npm-minor-patch-major: 2
+  npm react: 3
+  npm redux: 3
+  sbt sbt-minor-patch: 2
+  sbt single: 2

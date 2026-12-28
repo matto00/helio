@@ -10,12 +10,12 @@ import { file, post, seedFolder, seedPipeline, seedSource } from "./support/reso
 // HEL-2127 extends it: at 390 px (touch gate) the folder header is the 44 px disclosure row (no density padding on top),
 // the Unfiled header is as tall as a folder header at every width, the 1280 px folder header keeps its density height,
 // and the extra rows keep their inset under the gate.
-// One test per width x density x theme (each with its own user: a page load is several requests against the 120/min limit).
+// One test per width x density, light at 1280 px and dark at 390 px (heights and alignment read no colour; each test has
+// its own user: a page load is several requests against the 120/min limit).
 test.describe.configure({ mode: "parallel", timeout: 90_000 });
 
 const WIDTHS = [1280, 390] as const;
 const DENSITIES = ["comfortable", "compact"] as const;
-const THEMES = ["light", "dark"] as const;
 const PAGES = ["sources", "pipelines", "connectors"] as const;
 type PageKind = (typeof PAGES)[number];
 
@@ -115,7 +115,8 @@ async function measureRows(page: Page, path: PageKind): Promise<Measured> {
 
 for (const width of WIDTHS) {
   for (const density of DENSITIES) {
-    for (const theme of THEMES) {
+    // sweep: the header rule differs between desktop and the phone touch gate
+    for (const theme of [width === 1280 ? "light" : "dark"] as const) {
       test.describe(`${width} px, ${density}, ${theme}`, () => {
         test.use({ viewport: { width, height: 900 } });
 
@@ -196,7 +197,7 @@ for (const width of WIDTHS) {
   }
 }
 
-for (const theme of THEMES) {
+for (const theme of ["dark"] as const) {
   test.describe(`phone sheet Unfiled alignment, ${theme}`, () => {
     test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 

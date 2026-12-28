@@ -53,7 +53,7 @@ trait ProductTelemetryDbHarness extends BeforeAndAfterAll with BeforeAndAfterEac
 
   override def beforeAll(): Unit = {
     super.beforeAll()
-    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
     val superConn = embeddedPostgres.getPostgresDatabase.getConnection
     try {
       val st = superConn.createStatement()

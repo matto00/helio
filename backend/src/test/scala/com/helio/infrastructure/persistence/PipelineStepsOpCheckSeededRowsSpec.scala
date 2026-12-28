@@ -40,7 +40,7 @@ class PipelineStepsOpCheckSeededRowsSpec extends AnyWordSpec with Matchers {
   "V107's re-added pipeline_steps_op_check, applied against a table already holding rows for every existing op" should {
 
     "keep every seeded existing-op row valid, accept all four new ops, and still reject a bogus op" in {
-      val embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+      val embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
       try {
         val jdbcUrl = embeddedPostgres.getJdbcUrl("postgres", "postgres")
 

@@ -1,0 +1,23 @@
+== planted diff
+diff --git a/scripts/lib/rateWindowReset.spec.ts b/scripts/lib/rateWindowReset.spec.ts
+index a3cf16034..8ef2a6890 100644
+--- a/scripts/lib/rateWindowReset.spec.ts
++++ b/scripts/lib/rateWindowReset.spec.ts
+@@ -4,6 +4,7 @@ import type { Page } from "@playwright/test";
+ import { RATE_WINDOW_WAIT_MS, resetRateWindow } from "../../e2e/support/rateWindowReset";
+ 
+ jest.mock("../../e2e/support/auth", () => ({ CSRF_HEADER: "X-Helio-Requested-With" }));
++export const plantedNumber: number = "x";
+ 
+ function fakePage(status: number, body = "") {
+   const post = jest.fn().mockResolvedValue({ status: () => status, text: async () => body });
+== jest scripts/lib/rateWindowReset.spec.ts (exit 0)
+PASS scripts/lib/rateWindowReset.spec.ts
+Test Suites: 1 passed, 1 total
+Tests:       4 passed, 4 total
+== git commit (exit 1); HEAD before c75800a19d66f58747745b6418a63734186a31fe, after c75800a19d66f58747745b6418a63734186a31fe; output from the last check's header:
+> helio@0.7.4 check:e2e-types
+> tsc --noEmit -p e2e/tsconfig.json
+
+scripts/lib/rateWindowReset.spec.ts(7,14): error TS2322: Type 'string' is not assignable to type 'number'.
+husky - pre-commit script failed (code 2)

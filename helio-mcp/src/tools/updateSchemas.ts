@@ -4,7 +4,7 @@
  * `write.ts`'s exclusive, local concern, so a unit test can import just this
  * narrow surface without pulling `write.ts`'s full ~20-tool Zod-schema
  * surface into the compile graph (pathologically expensive to type-check
- * under this repo's root `tsconfig.json`/ts-jest combination — see
+ * under Jest when this was split out; it no longer is — see
  * `write.test.ts`). HEL-907 task 3.9 removes `dataFieldSchema`/
  * `computedFieldSchema`/`buildUpdateDataTypeBody` outright along with the
  * retired `update_data_type` tool (the DataType model was retired by

@@ -1,7 +1,14 @@
 import { expect, test } from "@playwright/test";
 
 import { registerAndLogin } from "./support/auth";
-import { fulfilSamples, record, seedBigQuerySource, seedPipeline, walk } from "./support/hel2288";
+import {
+  fulfilSamples,
+  record,
+  seedBigQuerySource,
+  seedPipeline,
+  walk,
+  walkOffersUnderPills,
+} from "./support/hel2288";
 
 // HEL-2288: a source that is billed per read is not read until the user asks. A flow across pages with real storage, timing
 // and layout, against the Vite dev server (React StrictMode on) and the real backend; only the sample endpoint is answered
@@ -60,7 +67,10 @@ test.describe("HEL-2288 samples of billed sources load on request", () => {
   });
 
   // Real layout: at 390 the offer has least room, so that is where a long source name would widen it.
-  test("at 390: the offer fits, and one press shows the rows", async ({ page, request }) => {
+  test("at 390: the offer fits, never lies under a run pill, and one press shows the rows", async ({
+    page,
+    request,
+  }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await registerAndLogin(page, request, { ...AUTH, label: "narrow" });
     // One long word, so a text that does not wrap would widen its box.
@@ -82,6 +92,24 @@ test.describe("HEL-2288 samples of billed sources load on request", () => {
       .locator(".ui-empty-state__description")
       .evaluate((el) => el.scrollWidth - el.clientWidth);
     expect(description).toBeLessThanOrEqual(0);
+
+    // HEL-2308, at the smallest width: a tap meant for the offer must never reach a pill, which would start a billed run.
+    await page.setViewportSize({ width: 320, height: 568 });
+    await expect(page.getByRole("button", { name: "Run pipeline" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Run to update" })).toBeVisible();
+    for (const [tab, offers] of [
+      ["Preview", 2],
+      ["Steps", 1],
+    ] as const) {
+      await page.getByRole("tab", { name: tab }).click();
+      await expect(page.locator(".mobile-body .sample-read__button")).toHaveCount(offers);
+      const found = await walkOffersUnderPills(page);
+      expect(found, tab).toMatchObject({ offers, fullyShown: offers, pills: 2 });
+      expect(found.atPillLevel, `${tab}: an offer scrolls past the pills`).toBeGreaterThan(0);
+      expect.soft(found.overlaps, `${tab}: offer under a pill`).toBe(0);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole("tab", { name: "Preview" }).click();
 
     await button.press("Enter");
     await expect(rows.getByRole("cell", { name: "row-4" })).toBeVisible();

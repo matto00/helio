@@ -24,7 +24,7 @@ class SqlReadHeapSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll {
   private val selection    = sys.env.get("HELIO_SQL_HEAP_SHAPES").map(_.split(",").map(_.trim).filter(_.nonEmpty).toVector)
 
   private var pg: EmbeddedPostgres = _
-  override def beforeAll(): Unit = if (evidencePath.isDefined) pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+  override def beforeAll(): Unit = if (evidencePath.isDefined) pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
   override def afterAll(): Unit  = if (pg != null) pg.close()
 
   private def append(text: String): Unit =

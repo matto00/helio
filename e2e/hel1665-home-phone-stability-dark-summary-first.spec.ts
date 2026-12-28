@@ -12,25 +12,24 @@ import {
   seedHome,
   spread,
 } from "./support/homeLoadProbe";
-import { setup, describeHomeLoadMatrix } from "./support/hel1665-home-phone-stability";
+import { setup } from "./support/hel1665-home-phone-stability";
 
 // HEL-1665 -- Home's run timeline must not move while Home loads. The shelf heading used to grow ~31px when the
 // "All N" link mounted, and the skeleton cards, the runs card's legend and the opening line's placeholder each
 // differed from their loaded form. This spec holds `GET /api/dashboards` and `GET /api/home-summary`, releases them
 // one at a time (both orders) and samples the runs card's top, the top of its content and the shelf's top on EVERY
 // animation frame from first paint to settle. Tolerance 0.5px (sub-pixel layout rounding only).
-// Part of HEL-1665 split by HEL-1778 (hel1665-home-phone-stability.spec.ts): the dark summary first part; shared code in support/hel1665-home-phone-stability.ts.
+// Part of HEL-1665 split by HEL-1778 (hel1665-home-phone-stability.spec.ts): the data-before-font tests, light theme
+// (the file keeps its old name so recorded timings still match; HEL-2299 removed its dark load matrix).
 
 test.describe.configure({ mode: "parallel" });
 test.setTimeout(180_000);
-
-describeHomeLoadMatrix("dark", "summary-first");
 
 // HEL-1737: data BEFORE the web font. The runs timeline must not move when the web font replaces the fallback while
 // the loaded sentence is already on screen (base: the sentence's `40ch` was narrower in the fallback, so it wrapped to
 // two lines and reflowed to one, about 30px). The font requests are held until both APIs have settled and the loaded
 // sentence has rendered in the fallback face (CDP proves which face), then released.
-for (const theme of ["light", "dark"] as const) {
+for (const theme of ["light"] as const) {
   for (const width of [1024, 1280, 1440] as const) {
     test(`Home data before the web font (${width}x900 ${theme}): the timeline does not move when the font arrives`, async ({
       page,

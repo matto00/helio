@@ -1,7 +1,7 @@
 # pipeline-detail-mobile-layout Specification
 
 ## Purpose
-Defines the phone pipeline detail page (at or below 768px): a compact header, Steps / Preview / Runs tabs, a one-screen step list of source, numbered steps and outputs, a swipe-dismissable step editor sheet, and floating run pills with measured clearance above the glass nav.
+Defines the phone pipeline detail page (at or below 768px): a compact header, Steps / Preview / Runs tabs, a one-screen step list of source, numbered steps and outputs, a swipe-dismissable step editor sheet, and run pills in a bar above the glass nav.
 
 ## Requirements
 
@@ -14,7 +14,8 @@ paused, with the full state in its title, opening the schedule dialog), and a
 "Pipeline actions" menu holding Rename, Edit source (exactly one resolvable root), Add source, Add Outputs from a
 shape, Set/Edit schedule, Pause/Resume schedule (when a schedule exists) and Share (owner only). Rename SHALL swap the
 name for the "Pipeline name" field with Save, Cancel and the discard confirmation. The cost-verdict denial and the
-run-truncation notice SHALL show under the tabs only when present.
+run-truncation notice SHALL show under the tabs only when present. They SHALL be the first content of the scrolling tab body on every
+tab and scroll with it, so that they take no fixed height from the list on a short screen.
 
 #### Scenario: Paused schedule visible
 - **WHEN** a pipeline with a paused schedule is opened at 375px
@@ -23,6 +24,10 @@ run-truncation notice SHALL show under the tabs only when present.
 #### Scenario: Never-run pipeline
 - **WHEN** a pipeline that has never run is opened at 375px
 - **THEN** the header shows the back control, the mono name and the actions menu, and no last-run figures
+
+#### Scenario: Status notices leave room on a short phone screen
+- **WHEN** a pipeline that shows the cost-verdict denial and an unread sample offer is opened at 667x375, with or without an unsaved draft
+- **THEN** the notice is the first content under the tabs, "Read a sample" is fully visible at some scroll position, and the action bar ends above the navigation
 
 ### Requirement: Steps, Preview and Runs tabs
 The phone page SHALL show a Steps / Preview / Runs tab strip implementing the ARIA tabs pattern (roving tabindex,
@@ -44,7 +49,7 @@ numbered rows on a vertical line (title, one-line mono summary, row count — th
 as labelled sub-lists, a "+ Add step" row, then each Output as a card (tapping opens the Output editor; its menu keeps
 "History for <name>") and a "New output" control. Page content
 SHALL sit 12px from the screen edges. At 375×812 a pipeline with one source, three steps and one Output SHALL show the
-source card, all three step rows and the Output card fully, above the floating action bar, without scrolling. The header's status line SHALL stay within two lines in every run
+source card, all three step rows and the Output card fully, above the action bar, without scrolling. The header's status line SHALL stay within two lines in every run
 state (the run status and the last-run figures on one line that ellipsizes, with the Partial badge never clipped, and
 the schedule state on the second). Extra or transient content is outside this one-screen check: the run-truncation
 notice strip under the tabs, an analyze warning banner, and the rename or discard-confirmation rows.
@@ -77,18 +82,24 @@ removing the open step SHALL close the sheet. A step that appears
 - **THEN** the sheet closes and the edit is saved
 
 ### Requirement: Floating run pills with clearance
-The phone page SHALL float a Dry run pill (secondary, opaque) and a Run pipeline pill (the page's only accent-filled
-control) above the glass bottom navigation, with no footer bar. Both SHALL be disabled while a run is queued or
-running. The scrolling content SHALL have bottom padding of at least the action bar's measured height plus a gap, so
-that scrolled to the end the last item ends above the action bar, and the action bar SHALL end above the navigation's
-top edge. The action bar SHALL hold a `draft-status` slot above the pills that is empty and zero-height when there is no draft, and its
-clearance SHALL follow its height. While the pipeline has an unsaved draft (see `pipeline-draft-mode-ui`), the slot SHALL show
-"Draft · unsaved changes" and the pills SHALL be Discard (secondary, opaque) and Save & run (the page's only accent-filled
-control) instead of Dry run and Run pipeline; Save & run SHALL be disabled while a save is in flight or a run is queued or running.
+The phone page SHALL show a Dry run pill (secondary, opaque) and a Run pipeline pill (the page's only accent-filled
+control) in an action bar above the glass bottom navigation. The action bar SHALL paint no background, border or shadow of its own.
+Both pills SHALL be disabled while a run is queued or running. The action bar SHALL take part in the page's layout after the scrolling tab
+body, so that the tab body ends at the action bar's top edge: at every scroll position, no tappable part of a control in the tab body SHALL
+lie under a pill or under a pill's hit area. Scrolled to the end, the last item SHALL end above the action bar with a gap, and the action bar
+SHALL end above the navigation's top edge. The action bar SHALL hold a `draft-status` slot before the pills, on their line where the width allows
+and above them otherwise, that is empty and zero-height when there is no draft, and the tab body SHALL give way when the bar grows. While the pipeline has an unsaved draft (see
+`pipeline-draft-mode-ui`), the slot SHALL show "Draft · unsaved changes" and the pills SHALL be Discard (secondary, opaque) and Save & run
+(the page's only accent-filled control) instead of Dry run and Run pipeline; Save & run SHALL be disabled while a save is in flight or a run
+is queued or running.
 
 #### Scenario: Last item clears the pills
 - **WHEN** a pipeline with enough steps to scroll is scrolled to the end at 375×812
 - **THEN** the last list item's bottom edge is above the action bar's top edge, which is above the nav's top edge
+
+#### Scenario: Read a sample never lies under a pill
+- **WHEN** a pipeline over a source billed per read, with its sample not loaded, is scrolled from top to end at 320px or 390px wide
+- **THEN** at every position the visible part of "Read a sample" does not intersect the hit area of Dry run or Run pipeline
 
 #### Scenario: Draft pills on a phone
 - **WHEN** a step's config is edited in the step sheet at 375px
@@ -237,7 +248,7 @@ afterwards.
 
 ### Requirement: A viewer grantee gets no run pills on the phone pipeline page
 
-When the caller's role on a pipeline is `viewer`, the phone pipeline detail page SHALL render no Dry run, Run pipeline or Save & run pill. A viewer with a client-only draft SHALL keep the Discard pill and the draft status. With no draft, the floating action bar SHALL leave no empty reserved space in the tab body. The phone header SHALL show the "View only" indicator. Owners and editors SHALL see the pills unchanged.
+When the caller's role on a pipeline is `viewer`, the phone pipeline detail page SHALL render no Dry run, Run pipeline or Save & run pill. A viewer with a client-only draft SHALL keep the Discard pill and the draft status. With no draft, the action bar SHALL leave no empty reserved space in the tab body. The phone header SHALL show the "View only" indicator. Owners and editors SHALL see the pills unchanged.
 
 #### Scenario: Viewer on phone, light and dark
 - **WHEN** a viewer grantee opens a shared pipeline on a phone viewport in either theme

@@ -38,7 +38,7 @@ class PasswordResetGrantsSpec extends AnyWordSpec with Matchers with BeforeAndAf
   }
 
   override def beforeAll(): Unit = {
-    pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
     seed(
       "CREATE ROLE helio_migration_test LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD 'test'",
       "ALTER SCHEMA public OWNER TO helio_migration_test",

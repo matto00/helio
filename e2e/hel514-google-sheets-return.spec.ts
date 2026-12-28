@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 
 import { registerUser } from "./support/auth";
-import { THEMES } from "./support/hel2034-spacing";
 import {
   AUTH,
   registerSheetsOwner,
@@ -20,6 +19,7 @@ import {
 
 // HEL-514: the Google round trip (values return, a failed read offers Reconnect, a good read closes), ownership of the saved record,
 // disconnect against the real backend, and the API create with no grant.
+// The round trip reads no colour: one theme per size.
 for (const vp of VIEWPORTS) {
   test.describe(`HEL-514 Google Sheets source, ${vp.name}`, () => {
     test("round trip: values return after Google, a failed read offers Reconnect, a good read closes", async ({
@@ -37,7 +37,8 @@ for (const vp of VIEWPORTS) {
         if (req.method() === "POST" && new URL(req.url()).pathname === "/api/sources") creates += 1;
       });
 
-      for (const theme of THEMES) {
+      // sweep: desktop and phone use different modal layouts
+      for (const theme of [vp.name === "desktop" ? "light" : "dark"] as const) {
         grant.on = false;
         creates = 0;
         const name = `Orders ${vp.name} ${theme}`;

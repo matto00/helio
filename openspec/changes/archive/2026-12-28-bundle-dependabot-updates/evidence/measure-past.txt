@@ -1,0 +1,9 @@
+window 2026-11-29..2026-12-26 (the command in docs/dependency-management.md), run 2026-12-28
+PRs returned: 19
+version PRs: 17
+  merged: 6
+  still open: 4
+patch/minor updates, npm and actions: 46
+  of them merged: 6
+patch/minor updates, sbt: 165
+CI runs: 59

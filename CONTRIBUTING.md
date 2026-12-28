@@ -239,6 +239,11 @@ npm run check:test-rules   # New and removed tests against the Test rules (HEL-2
 npm test                   # Frontend Jest suite
 ```
 
+**Jest doesn't check types (HEL-2302).** Separate checks do, in the hook and in CI: `npm run typecheck` (`frontend/src`
+and the Vite configs), `npm run check:helio-mcp-types` (`helio-mcp`) and `npm run check:e2e-types` (`e2e`, `scripts/`
+and the Playwright configs). `scripts/type-check-coverage.test.js` fails when a tracked TypeScript file is in none of
+them.
+
 **Report-only commits (HEL-2298).** When every path that differs from HEAD is a report file under `openspec/changes/`
 (`.md .txt .json .jsonl .yaml .yml .csv .tsv .log .png .diff .patch`), the hook runs five checks and stops:
 `check:test-rules`, `check:openspec` and `check:no-credential-leak`, which read those files, and `check:repo-integrity` and
@@ -264,7 +269,7 @@ cd backend && sbt testFull
 
 Use `testFull`, not bare `sbt test`: sbt 2 caches `test` results, so a repeat run with no source change can run zero tests and still exit 0 (see MISTAKES.md).
 
-**Embedded-postgres test groups (HEL-924).** ~110 backend specs each start their own `EmbeddedPostgres` instance. `build.sbt` splits `Test / definedTests` into several forked-JVM groups (`hel924-group-N`) and caps how many run concurrently via `Global / concurrentRestrictions += Tags.limit(Tags.ForkedTestGroup, ...)`, so at most a handful of embedded Postgres instances start at once instead of one per suite in parallel — the earlier behavior could launch 100+ concurrently and produce spurious timeouts/failures unrelated to any code change (a different suite failing on every otherwise-identical re-run). Tune for a different machine via env vars before invoking `sbt testFull`:
+**Embedded-postgres test groups (HEL-924).** About 380 backend test files start embedded Postgres, and a full run starts about 960 servers (one per test class, sometimes one per test; measured in HEL-2301). `build.sbt` splits `Test / definedTests` into several forked-JVM groups (`hel924-group-N`) and caps how many run concurrently via `Global / concurrentRestrictions += Tags.limit(Tags.ForkedTestGroup, ...)`, so at most a handful of embedded Postgres instances start at once instead of one per suite in parallel — the earlier behavior could launch 100+ concurrently and produce spurious timeouts/failures unrelated to any code change (a different suite failing on every otherwise-identical re-run). Tune for a different machine via env vars before invoking `sbt testFull`:
 
 ```bash
 HEL924_TEST_GROUP_COUNT=8 HEL924_TEST_GROUP_CONCURRENCY=4 sbt testFull   # count default 8; concurrency unset = serial locally, CI sets 2
@@ -273,6 +278,13 @@ HEL924_TEST_GROUP_COUNT=8 HEL924_TEST_GROUP_CONCURRENCY=4 sbt testFull   # count
 If `sbt testFull` still produces a failure that a second, immediate, unchanged re-run does not reproduce, that is environmental flakiness, not a regression — re-run before trusting a red result, and consider lowering `HEL924_TEST_GROUP_CONCURRENCY` on a busier machine (e.g. several concurrent delivery worktrees).
 
 **Start embedded Postgres only via `VerifiedEmbeddedPostgres.start` (HEL-1445, HEL-1474).** A backend spec must never call the zonky builder's `start()` (or the static `EmbeddedPostgres.start()`) itself: wrap the builder as `VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder()...)`, which verifies the instance reached its own cluster after a port collision. `EmbeddedPostgresStartGuardSpec` enforces this by scanning every test source and fails naming each offending file, so a direct start fails the suite.
+
+**Each class gets a copy of a migrated database (HEL-2301).** `start` does not run `initdb`: each test process migrates one cluster on first use, stops it cleanly, and copies that data folder for every start (`PreparedCluster`). The class still has its own server, roles, settings and rows, and its own `migrate()` call applies nothing. The prepared folder is never reused by another process, so a changed migration is always picked up; a folder whose server did not shut down cleanly is never copied; each copy is deleted on `close()`.
+
+- **Use `start`** (the default) when the first thing done to the database is a complete migration of database `postgres` by user `postgres`.
+- **Use `startEmpty`** when the test migrates to a chosen version first, migrates as another role or into another database, needs a server without Helio's schema (Postgres as an external SQL source), or needs its own `initdb` settings. Add the file and its reason to `EmptyClusterList`.
+- **The trap:** on a copy, a staged migration (`target(...)`) does nothing, so its test passes without testing anything. The same goes for anything a test does "before the migration", such as creating a role with other attributes. `EmptyClusterGuardSpec` fails on an unlisted or stale `startEmpty` and on `target` without it; it cannot see every case, such as a partial migration from a filtered set of files.
+- `PreparedClusterEqualitySpec` compares a copy with a database migrated from empty, `PreparedClusterIsolationSpec` checks that nothing passes from one class to the next, and `PreparedClusterSpec` plants build faults.
 
 **Route-test request timeout (HEL-1228).** Pekko's route testkit fails any request slower than its 1-second default `RouteTestTimeout` ("Request was neither completed nor rejected within 1 second"), which a cold JVM or a loaded runner reaches on correct code. Every backend spec therefore obtains the testkit by mixing in `com.helio.testkit.HelioRouteTest` (never `ScalatestRouteTest`/`RouteTest` directly), which supplies one explicit 15-second `RouteTestTimeout`; `RouteTestBaseGuardSpec` fails `sbt testFull` naming any spec that bypasses it. The 15s bounds _harness_ latency only. It is not a performance check, so a spec that asserts latency must measure it itself (`System.nanoTime`) with its own bound, and a spec that needs a different harness bound overrides `routeTestTimeout`.
 

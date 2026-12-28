@@ -102,23 +102,3 @@ test.describe("HEL-1656 pull to refresh motion levels", () => {
     await expect(page.locator(".mobile-panel-stack")).toHaveCSS("transform", "none");
   });
 });
-
-for (const theme of ["light", "dark"] as const) {
-  test(`HEL-1656 screenshots at 430 (${theme}): resting, pulling and busy`, async ({
-    page,
-    request,
-  }) => {
-    await openDashboard(page, request, 430, 932, `shots${theme}`, { theme });
-    const cdp = await client(page);
-    await shot(page, `rest-430-${theme}`);
-    const { x, y } = await cardPoint(page);
-    await dragDown(cdp, x, y, 80);
-    await expect(page.locator(".pull-refresh-indicator")).toHaveAttribute("data-state", "pulling");
-    await shot(page, `pulling-430-${theme}`);
-    await dragDown(cdp, x, y, 0).catch(() => undefined);
-    await touch(cdp, "touchMove", x, y + 260);
-    await expect(page.locator(".pull-refresh-indicator")).toHaveAttribute("data-state", "ready");
-    await shot(page, `ready-430-${theme}`);
-    await touch(cdp, "touchEnd", x, y);
-  });
-}

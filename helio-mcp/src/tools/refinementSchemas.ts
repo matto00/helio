@@ -2,9 +2,9 @@
  * Zod schemas for `apply_patch_set`'s hand-authorable `PatchSet` shape, split out of
  * `refinement.ts` for the same TS2589 ("Type instantiation is excessively deep") reason
  * `pipelineProposalValidation.ts` documents: a unit test that decodes a real payload through
- * these schemas (design.md D7 — no green typecheck is admissible consumer evidence) must not
+ * these schemas (design.md D7 — no green typecheck is admissible consumer evidence) could not
  * also pull `refinement.ts`'s `server.registerTool(...)`/`McpServer` surface into the compile
- * graph.
+ * graph under Jest when this was split out; it now can.
  *
  * Mirrors `PatchSetProtocol.scala`'s recognized `target.kind`/`op` sets — `patch` stays an
  * untyped passthrough (`z.record(z.string(), z.unknown())`, absent for `op: "delete"`), same

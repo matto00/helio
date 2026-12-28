@@ -50,7 +50,7 @@ class SyncMarkerRunPathSpec extends AnyWordSpec with Matchers with HelioRouteTes
       10.seconds
     )
     restPort = binding.localAddress.getPort
-    pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+    pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
   }
   override def afterAll(): Unit = {
     Await.ready(binding.unbind(), 10.seconds)

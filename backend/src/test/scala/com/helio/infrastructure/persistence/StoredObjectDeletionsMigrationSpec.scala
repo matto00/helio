@@ -36,7 +36,7 @@ class StoredObjectDeletionsMigrationSpec extends AnyWordSpec with Matchers with 
   private val Template = "tpl126"
   private val dbSeq    = new AtomicInteger(0)
 
-  private lazy val pg: EmbeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+  private lazy val pg: EmbeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
 
   override def beforeAll(): Unit = {
     val su = superConn("postgres")

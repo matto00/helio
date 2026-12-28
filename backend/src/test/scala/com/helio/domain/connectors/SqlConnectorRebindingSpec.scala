@@ -22,7 +22,7 @@ class SqlConnectorRebindingSpec extends AnyWordSpec with Matchers with BeforeAnd
   private var embeddedPostgres: EmbeddedPostgres = _
 
   override def beforeAll(): Unit =
-    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
 
   override def afterAll(): Unit =
     if (embeddedPostgres != null) embeddedPostgres.close()

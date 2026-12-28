@@ -47,7 +47,7 @@ trait PipelineRunEditorPersistenceSupport extends BeforeAndAfterAll { this: AnyW
   protected val owner = AuthenticatedUser(UserId("00000000-0000-0000-0000-000000000001"))
 
   override def beforeAll(): Unit = {
-    pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
     val sc = pg.getPostgresDatabase.getConnection
     try {
       val st = sc.createStatement()

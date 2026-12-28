@@ -20,7 +20,7 @@ class StorableJsonRoundTripSpec extends AnyWordSpec with Matchers with BeforeAnd
   private var statement: PreparedStatement       = _
 
   override def beforeAll(): Unit = {
-    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+    embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
     connection = embeddedPostgres.getPostgresDatabase.getConnection
     statement = connection.prepareStatement("SELECT (?::jsonb)::text")
   }

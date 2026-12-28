@@ -22,7 +22,7 @@ trait LayoutStripDbSupport {
   protected var pg: EmbeddedPostgres = _
 
   protected def startPostgres(): Unit = {
-    pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
     val su = superConn()
     try {
       exec(su, s"CREATE ROLE $AppRole LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD 'test'")

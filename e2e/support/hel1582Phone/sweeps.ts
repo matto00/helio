@@ -5,14 +5,10 @@ import { registerMaximalTest } from "./maximal";
 
 /** Registers the two heavy sweeps (the every-step-kind C8 hit-area sweep and the MAXIMAL sweep) for one viewport. The
  *  `hel1582-sweep-390.spec.ts` and `-768` files call it with their own size so CI's file-level sharding can place them
- *  apart; the 375 pair calls `registerC8Sweep` and `registerMaximalSweep`, which register the same two tests one per file. */
+ *  apart. At 375 only the MAXIMAL sweep runs (HEL-2299: it opens the same editors with long names, and the 390 sweep
+ *  keeps the short ones). */
 export function registerHeavySweeps(size: Viewport) {
   registerSweeps(size, ["c8", "maximal"]);
-}
-
-/** The every-step-kind C8 hit-area sweep alone (`hel1582-sweep-375-c8.spec.ts`). */
-export function registerC8Sweep(size: Viewport) {
-  registerSweeps(size, ["c8"]);
 }
 
 /** The MAXIMAL sweep alone (`hel1582-sweep-375-maximal.spec.ts`). */

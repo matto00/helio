@@ -6,7 +6,7 @@ import { evidencePath } from "./support/evidencePath";
 import { setMotion } from "./support/motionPrimitivesSeed";
 import { AUTH, registerMotionModes, TICKET } from "./support/hel1573-motion-primitives";
 
-// HEL-1573 -- Motion = off and os-reduce, both themes, and the Motion group's own indicator snap.
+// HEL-1573 -- Motion = off and os-reduce, light theme, and the Motion group's own indicator snap.
 // One of the `hel1573-motion-primitives-*.spec.ts` parts (HEL-1789 split the spec so CI's file-level sharding can place them on
 // different legs); the per-mode driver, the helpers and the rationale live in support/hel1573-motion-primitives.ts. The file-level
 // configure and use are repeated here exactly.

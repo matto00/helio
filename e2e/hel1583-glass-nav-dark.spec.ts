@@ -8,6 +8,7 @@ test.describe.configure({ mode: "parallel" });
 // active tab, the opaque active pill, and the phone "refreshed" line, measured from RENDERED pixels (jsdom evaluates no
 // layout, no media queries and no backdrop-filter). Contrast is sampled from screenshots of the nav over each backdrop
 // the spec names, after `document.fonts.ready`.
-// Part of HEL-1583 split by HEL-1778 (hel1583-glass-nav.spec.ts): the dark theme; shared code in support/hel1583-glass-nav.ts.
+// Part of HEL-1583 split by HEL-1778 (hel1583-glass-nav.spec.ts): the dark theme, which runs the contrast tests only
+// (HEL-2299); shared code in support/hel1583-glass-nav.ts.
 
 describeGlassNav("dark");

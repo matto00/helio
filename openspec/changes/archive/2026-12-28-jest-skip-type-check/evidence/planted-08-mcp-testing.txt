@@ -1,0 +1,27 @@
+== planted diff
+diff --git a/helio-mcp/src/testing/blockProdFetch.ts b/helio-mcp/src/testing/blockProdFetch.ts
+index d30266f03..7da3ae340 100644
+--- a/helio-mcp/src/testing/blockProdFetch.ts
++++ b/helio-mcp/src/testing/blockProdFetch.ts
+@@ -5,6 +5,7 @@
+  */
+ 
+ export const PRODUCTION_API_HOST = "api.helioapp.dev";
++export const plantedNumber: number = "x";
+ 
+ function hostOf(input: unknown): string | undefined {
+   try {
+== jest helio-mcp/src/tools/updateSchemas.test.ts (exit 0)
+PASS helio-mcp/src/tools/updateSchemas.test.ts
+Test Suites: 1 passed, 1 total
+Tests:       12 passed, 12 total
+== git commit (exit 1); HEAD before c75800a19d66f58747745b6418a63734186a31fe, after c75800a19d66f58747745b6418a63734186a31fe; output from the last check's header:
+> helio@0.7.4 check:helio-mcp-types
+> npm --prefix helio-mcp run typecheck
+
+
+> helio-mcp@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.typecheck.json
+
+src/testing/blockProdFetch.ts(8,14): error TS2322: Type 'string' is not assignable to type 'number'.
+husky - pre-commit script failed (code 2)

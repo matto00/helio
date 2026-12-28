@@ -30,6 +30,8 @@ const IMAGES: Record<string, Rgb> = { black: [4, 4, 4], white: [251, 251, 251] }
 for (const [imageName, pixel] of Object.entries(IMAGES)) {
   for (const theme of ["light", "dark"] as const) {
     for (const width of [1280, 390]) {
+      // At 390 px one image per theme stays: black in light, white in dark (HEL-2299).
+      if (width === 390 && imageName !== (theme === "light" ? "black" : "white")) continue;
       test(`${imageName} image, ${theme} theme, ${width}px: scrim, text floors and the out-of-panel plate`, async ({
         page,
         request,

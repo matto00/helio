@@ -1,5 +1,5 @@
 // HEL-1582: the phone pipeline page (at or below 768px): header, Steps / Preview / Runs tabs, step list, step sheet,
-// floating run pills and their clearance slot. jsdom has no `matchMedia`, so every case stubs the phone shell.
+// run pills and their draft-status slot. jsdom has no `matchMedia`, so every case stubs the phone shell.
 import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import * as sampleAccess from "../../../sources/hooks/useSourceSampleAccess";
 import { renderWithStore } from "../../../../test/renderWithStore";

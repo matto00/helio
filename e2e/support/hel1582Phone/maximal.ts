@@ -12,8 +12,10 @@ export function registerMaximalTest(size: Viewport) {
     request,
   }) => {
     // Owner ruling (HEL-1582): the 390 and 768 maximal sweeps run only in the slow lane (HELIO_E2E_SLOW=1), because
-    // each takes about 3 minutes and would crowd CI's 25-minute e2e leg timeout. The 375 maximal sweep and every
+    // each takes about 3 minutes and would crowd CI's 25-minute e2e leg timeout. The 375 maximal sweep and the 390
     // every-kind C8 sweep stay in PR CI. The slow lane is .github/workflows/e2e-slow.yml (weekly + workflow_dispatch).
+    // HEL-2299: on pull requests the 375 sweep runs in light only (touch size and overflow do not depend on the theme);
+    // with HELIO_E2E_SLOW=1 it runs both. No workflow runs that 375 case: the weekly run takes the 390 and 768 files.
     test.skip(
       size.width !== 375 && process.env.HELIO_E2E_SLOW !== "1",
       "slow lane only (HELIO_E2E_SLOW=1): runs in .github/workflows/e2e-slow.yml (weekly + dispatch); owner ruling",
@@ -75,8 +77,9 @@ export function registerMaximalTest(size: Viewport) {
       });
     });
 
-    for (const theme of THEMES) {
-      await page.waitForTimeout(8_000);
+    const themes = process.env.HELIO_E2E_SLOW === "1" ? THEMES : (["light"] as const);
+    // sweep: the slow lane keeps both themes
+    for (const theme of themes) {
       await openPipeline(page, pipelineId, theme);
       const at = (surface: string) => `${theme} ${surface}`;
       const sweep = async (scope: Locator, name: string) => {

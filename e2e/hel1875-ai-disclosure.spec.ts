@@ -11,7 +11,7 @@ import {
 import { VIEWPORTS, newUser, openDashboard, seedWorld } from "./support/hel1746-ask-ui";
 
 // HEL-1875 -- the assistant (a new, empty conversation and a loaded one) and "Refine with AI" each show one plain sentence
-// saying the user is talking to an AI, visible without hover, in both themes at 1280 and 390 px; at 390 px the composer and
+// saying the user is talking to an AI, visible without hover, at 1280 px (light) and 390 px (dark); at 390 px the composer and
 // the sentence both fit on the first screen. No model call: a loaded conversation is a stubbed read, and Refine is only opened.
 // Measurements are written to e2e-evidence/HEL-1875/.
 
@@ -38,7 +38,9 @@ async function assistantMeasurements(page: Page) {
 }
 
 for (const theme of ["light", "dark"] as const) {
-  for (const viewport of VIEWPORTS) {
+  // One theme per size: presence, order and position only.
+  // sweep: desktop and phone lay the conversation out differently
+  for (const viewport of VIEWPORTS.filter((v) => (v.name === "desktop") === (theme === "light"))) {
     const tag = `${theme} ${viewport.name}`;
 
     test(`AI disclosure: assistant (new and loaded) and Refine with AI state it once (${tag})`, async ({

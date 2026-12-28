@@ -30,7 +30,7 @@ class V133RateWindowCascadeMigrationSpec extends AnyWordSpec with Matchers with 
   private val U2 = "00000000-0000-0000-0000-0000000000b2"
   private val Ghost = "00000000-0000-0000-0000-0000000000fe"
 
-  private lazy val pg: EmbeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+  private lazy val pg: EmbeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
   private val dbSeq = new AtomicInteger(0)
 
   override def beforeAll(): Unit = {

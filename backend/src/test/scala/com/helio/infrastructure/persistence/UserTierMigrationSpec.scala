@@ -36,7 +36,7 @@ class UserTierMigrationSpec extends AnyWordSpec with Matchers with BeforeAndAfte
   private val preExistingUserId = UUID.randomUUID().toString
 
   override def beforeAll(): Unit = {
-    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
     val jdbcUrl = embeddedPostgres.getJdbcUrl("postgres", "postgres")
 
     // Stage 1: migrate up to V86 only -- the pre-V88 users schema (no tier column).

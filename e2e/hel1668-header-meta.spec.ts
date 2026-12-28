@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { registerAndLogin } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
-import { AUTH, THEMES, openPipeline, seedPipeline } from "./support/hel1582Phone";
+import { AUTH, openPipeline, seedPipeline } from "./support/hel1582Phone";
 import { stubLastRun } from "./support/hel1668";
 
 // HEL-1668 (final gate CR1): the header's last-run line never shows a CUT figure. The relative time is always fully
@@ -26,7 +26,7 @@ for (const c of CASES) {
       const pipelineId = await seedPipeline(page, false, false, true);
       await stubLastRun(page, rows);
       await page.setViewportSize({ width: c.width, height: c.height });
-      for (const theme of THEMES) {
+      for (const theme of ["light"] as const) {
         await openPipeline(page, pipelineId, theme);
         const meta = page.getByLabel("Last run metadata");
         await expect(meta).toBeVisible();
@@ -89,7 +89,7 @@ for (const width of [1280, 1440]) {
     expect(renamed.status()).toBeLessThan(300);
     await stubLastRun(page, 14);
     await page.setViewportSize({ width, height: 800 });
-    for (const theme of THEMES) {
+    for (const theme of ["light"] as const) {
       await openPipeline(page, pipelineId, theme);
       const meta = page.getByLabel("Last run metadata");
       await expect(meta).toBeVisible();

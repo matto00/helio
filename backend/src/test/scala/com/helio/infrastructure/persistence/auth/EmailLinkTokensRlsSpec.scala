@@ -34,7 +34,7 @@ class EmailLinkTokensRlsSpec extends AnyWordSpec with Matchers with BeforeAndAft
   private def priv[T](a: DBIO[T]): T    = await(ctx.withSystemContext(a))
 
   override def beforeAll(): Unit = {
-    pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
     val superConn = pg.getPostgresDatabase.getConnection
     try {
       val st = superConn.createStatement()

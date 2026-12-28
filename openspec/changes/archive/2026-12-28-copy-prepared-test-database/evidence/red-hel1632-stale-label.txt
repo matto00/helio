@@ -1,0 +1,167 @@
+=== planted product fault (reverted after the runs)
+diff --git a/frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.tsx b/frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.tsx
+index 102829b17..c254b9050 100644
+--- a/frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.tsx
++++ b/frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.tsx
+@@ -233,7 +233,7 @@ const LiveOutputColumnView = memo(function LiveOutputColumnView({
+     <section className={`live-output live-output--${layout}`} aria-label="Live Output">
+       <header className="live-output__header">
+         {eyebrow}
+-        <Marker marker={unsaved ? "none" : markerOf(model.source, settling)} />
++        <Marker marker={unsaved || saved?.status === "ready" ? "none" : markerOf(model.source, settling)} />
+       </header>
+       {!open ? null : outputs.length >= 2 ? (
+         <Select
+=== fixed test, fault planted, rows reply held 3 s
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1632-ai-1798463794146-23605@example.test
+[HEL-1632 e2e] an Output below an AI step shows its saved data labelled stale: 29 /api requests, max 60s window 29 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 4 POST /api/pipelines/:id/steps; 3 POST /api/pipelines/:id/outputs; 2 GET /api/auth/me; 2 GET /api/dashboards; 2 GET /api/outputs/:id/history; 1 POST /api/auth/login; 1 POST /api/data-sources; 1 GET /api/home-summary
+  ✘  1 [dev] › e2e/hel1632-live-output-server-step-and-screenshots.spec.ts:69:7 › HEL-1632 live Output column › an Output below an AI step shows its saved data labelled stale (15.7s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel1632-live-output-server-step-and-screenshots.spec.ts:69:7 › HEL-1632 live Output column › an Output below an AI step shows its saved data labelled stale 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  getByRole('region', { name: 'Live Output' }).getByLabel('Output is stale')
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('region', { name: 'Live Output' }).getByLabel('Output is stale')[22m
+
+
+       95 |     // The saved row first: the label and caption below are then checked after the reply has arrived, not while loading.
+       96 |     await expect(column(page).getByText("Saved summary of note 0")).toBeVisible();
+    >  97 |     await expect(column(page).getByLabel("Output is stale")).toBeVisible();
+          |                                                              ^
+       98 |     await expect(
+       99 |       column(page).getByText("Not previewed (AI step): showing the last run's data."),
+      100 |     ).toBeVisible();
+        at /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/e2e/hel1632-live-output-server-step-and-screenshots.spec.ts:97:62
+
+    Error Context: test-results/hel1632-live-output-server-7fc1e-s-saved-data-labelled-stale-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1632-live-output-server-7fc1e-s-saved-data-labelled-stale-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1632-live-output-server-7fc1e-s-saved-data-labelled-stale-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel1632-live-output-server-step-and-screenshots.spec.ts:69:7 › HEL-1632 live Output column › an Output below an AI step shows its saved data labelled stale 
+=== fixed test, fault planted, no delay
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1632-ai-1798463816459-22950@example.test
+[HEL-1632 e2e] an Output below an AI step shows its saved data labelled stale: 29 /api requests, max 60s window 29 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 4 POST /api/pipelines/:id/steps; 3 POST /api/pipelines/:id/outputs; 2 GET /api/auth/me; 2 GET /api/dashboards; 2 GET /api/outputs/:id/history; 1 POST /api/auth/login; 1 POST /api/data-sources; 1 GET /api/home-summary
+  ✘  1 [dev] › e2e/hel1632-live-output-server-step-and-screenshots.spec.ts:69:7 › HEL-1632 live Output column › an Output below an AI step shows its saved data labelled stale (11.8s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel1632-live-output-server-step-and-screenshots.spec.ts:69:7 › HEL-1632 live Output column › an Output below an AI step shows its saved data labelled stale 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  getByRole('region', { name: 'Live Output' }).getByLabel('Output is stale')
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('region', { name: 'Live Output' }).getByLabel('Output is stale')[22m
+
+
+      94 |     // The saved row first: the label and caption below are then checked after the reply has arrived, not while loading.
+      95 |     await expect(column(page).getByText("Saved summary of note 0")).toBeVisible();
+    > 96 |     await expect(column(page).getByLabel("Output is stale")).toBeVisible();
+         |                                                              ^
+      97 |     await expect(
+      98 |       column(page).getByText("Not previewed (AI step): showing the last run's data."),
+      99 |     ).toBeVisible();
+        at /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/e2e/hel1632-live-output-server-step-and-screenshots.spec.ts:96:62
+
+    Error Context: test-results/hel1632-live-output-server-7fc1e-s-saved-data-labelled-stale-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1632-live-output-server-7fc1e-s-saved-data-labelled-stale-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1632-live-output-server-7fc1e-s-saved-data-labelled-stale-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel1632-live-output-server-step-and-screenshots.spec.ts:69:7 › HEL-1632 live Output column › an Output below an AI step shows its saved data labelled stale 
+=== cause: the old test (HEAD before the fix), no product fault, real rows reply
+=== old test, real rows reply, delay 0 ms
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1632-ai-1798463885704-26884@example.test
+[probe] rows reply 200 {"columns":[],"items":[],"limit":500,"materialized":false,"offset":0,"total":0}
+[HEL-1632 e2e] an Output below an AI step shows its saved data labelled stale: 29 /api requests, max 60s window 29 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 4 POST /api/pipelines/:id/steps; 3 POST /api/pipelines/:id/outputs; 2 GET /api/auth/me; 2 GET /api/dashboards; 2 GET /api/outputs/:id/history; 1 POST /api/auth/login; 1 POST /api/data-sources; 1 GET /api/home-summary
+  ✘  1 [dev] › e2e/zz-hel2301-probe.spec.ts:69:7 › HEL-1632 live Output column › an Output below an AI step shows its saved data labelled stale (13.3s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/zz-hel2301-probe.spec.ts:69:7 › HEL-1632 live Output column › an Output below an AI step shows its saved data labelled stale 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  getByRole('region', { name: 'Live Output' }).getByLabel('Output is stale')
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('region', { name: 'Live Output' }).getByLabel('Output is stale')[22m
+
+
+      84 |     await page.getByRole("button", { name: /^Step 4:/ }).click();
+      85 |     await expect(column(page).getByText("AI summary").first()).toBeVisible();
+    > 86 |     await expect(column(page).getByLabel("Output is stale")).toBeVisible();
+         |                                                              ^
+      87 |     await expect(
+      88 |       column(page).getByText("Not previewed (AI step): showing the last run's data."),
+      89 |     ).toBeVisible();
+        at /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/e2e/zz-hel2301-probe.spec.ts:86:62
+
+    Error Context: test-results/zz-hel2301-probe-HEL-1632--bbf62-s-saved-data-labelled-stale-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/zz-hel2301-probe-HEL-1632--bbf62-s-saved-data-labelled-stale-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/zz-hel2301-probe-HEL-1632--bbf62-s-saved-data-labelled-stale-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/zz-hel2301-probe.spec.ts:69:7 › HEL-1632 live Output column › an Output below an AI step shows its saved data labelled stale 
+exit 1
+=== old test, real rows reply, delay 4000 ms
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1632-ai-1798463900155-77064@example.test
+[HEL-1632 e2e] an Output below an AI step shows its saved data labelled stale: 29 /api requests, max 60s window 29 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 4 POST /api/pipelines/:id/steps; 3 POST /api/pipelines/:id/outputs; 2 GET /api/auth/me; 2 GET /api/dashboards; 2 GET /api/outputs/:id/history; 1 POST /api/auth/login; 1 POST /api/data-sources; 1 GET /api/home-summary
+  ✓  1 [dev] › e2e/zz-hel2301-probe.spec.ts:69:7 › HEL-1632 live Output column › an Output below an AI step shows its saved data labelled stale (6.5s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+  1 passed (7.1s)
+exit 0

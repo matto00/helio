@@ -93,15 +93,21 @@ export const COLOR_CELLS: Cell[] = [
   },
 ];
 
-export const IMAGE_CELL: Cell = {
-  name: "image-black",
+/** Black first: the spec compares the canvas painted behind the white one against it. */
+const IMAGE_CELLS: Cell[] = (
+  [
+    ["image-black", [4, 4, 4]],
+    ["image-white", [251, 251, 251]],
+  ] as const
+).map(([name, pixel]) => ({
+  name,
   canvas: "image",
   appearance: NONE,
   assert: true,
-  image: [4, 4, 4],
-};
+  image: [...pixel],
+}));
 
-/** A dashboard with only a grid colour has no canvas: recorded as a follow-up candidate, never asserted. */
+/** A dashboard with only a grid colour has no canvas (HEL-2120 asserts it; the banner spec does not use it). */
 export const GRID_ONLY_CELL: Cell = {
   name: "grid-colour-only",
   canvas: null,
@@ -109,14 +115,17 @@ export const GRID_ONLY_CELL: Cell = {
   assert: false,
 };
 
-/** Each group is one test (one user): at most about six reloads, to stay inside the per-user request budget. */
-export const GROUPS: { name: string; cells: Cell[] }[] = [
-  { name: "default and first presets", cells: [DEFAULT_CELL, ...PRESET_CELLS.slice(0, 5)] },
+// The fix paints one solid plate whatever the canvas, so one case of each kind of background is enough. Each group is
+// one test (one user): at most six reloads, to stay inside the per-user request budget.
+// The phone case is the background that fails WITHOUT the plate in that theme, so it can fail: black-to-white does in
+// light (1.49:1) but not in dark (5.05:1), where the saturated colour does (1.81:1) (HEL-2299).
+export const GROUPS: { name: string; width: number; cells: Cell[]; darkCells?: Cell[] }[] = [
   {
-    name: "last presets, worst gradient, textures",
-    cells: [...PRESET_CELLS.slice(5), WORST_GRADIENT, ...TEXTURE_CELLS],
+    name: "every background kind",
+    width: 1280,
+    cells: [DEFAULT_CELL, WORST_GRADIENT, TEXTURE_CELLS[0], COLOR_CELLS[1], ...IMAGE_CELLS],
   },
-  { name: "colours, image, grid-colour-only", cells: [...COLOR_CELLS, IMAGE_CELL, GRID_ONLY_CELL] },
+  { name: "worst background", width: 390, cells: [WORST_GRADIENT], darkCells: [COLOR_CELLS[1]] },
 ];
 
 export interface PatchStats {

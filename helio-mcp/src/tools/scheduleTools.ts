@@ -1,14 +1,13 @@
 /**
  * `get_pipeline_schedule`/`set_pipeline_schedule`/`delete_pipeline_schedule`/
  * `update_dashboard`'s tool descriptions + thin handlers (HEL-863 design.md
- * D10). Extracted out of `write.ts`, zod-free — importing `write.ts` from a
- * test makes node die with a heap OOM at 4 GB (its ~33-registration,
- * ~1175-line Zod-schema surface is pathologically expensive to type-check
- * under this repo's root `tsconfig.json`/ts-jest combination, a pre-existing
- * issue documented in `write.test.ts`'s own header). `write.ts` imports the
- * descriptions and handlers below and does the actual `server.registerTool`
- * calls (Zod `inputSchema` shapes stay there — see design.md D10 for why
- * that surface is untestable by this route).
+ * D10). Extracted out of `write.ts`, zod-free — when this was split out,
+ * importing `write.ts` from a test made node die with a heap OOM at 4 GB (its
+ * ~33-registration, ~1175-line Zod-schema surface was pathologically expensive
+ * to type-check under Jest, as `write.test.ts`'s header records); it no longer does.
+ * `write.ts` imports the descriptions and handlers below and does the actual
+ * `server.registerTool` calls (Zod `inputSchema` shapes stay there — see
+ * design.md D10 for why that surface was untestable by this route).
  */
 
 import type { HelioApi } from "../helioApi.js";

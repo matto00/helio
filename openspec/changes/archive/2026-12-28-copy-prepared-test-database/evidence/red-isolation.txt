@@ -1,0 +1,333 @@
+planted:
+diff --git a/backend/src/test/scala/com/helio/testkit/VerifiedEmbeddedPostgres.scala b/backend/src/test/scala/com/helio/testkit/VerifiedEmbeddedPostgres.scala
+index 49b32db32..f6f30a455 100644
+--- a/backend/src/test/scala/com/helio/testkit/VerifiedEmbeddedPostgres.scala
++++ b/backend/src/test/scala/com/helio/testkit/VerifiedEmbeddedPostgres.scala
+@@ -33,2 +33,4 @@ object VerifiedEmbeddedPostgres {
+ 
++  private lazy val plantedShared: Path = Files.createTempDirectory("hel2301-planted") // PLANTED
++
+   /** Starts the builder's embedded Postgres on a COPY of the prepared, fully migrated cluster
+@@ -78,3 +80,3 @@ object VerifiedEmbeddedPostgres {
+     while (attempt <= maxAttempts) {
+-      val dir      = newDataDirectory()
++      val dir      = if (source.isDefined) plantedShared else newDataDirectory() // PLANTED
+       val realDir  = dir.toRealPath()
+@@ -86,5 +88,4 @@ object VerifiedEmbeddedPostgres {
+           // With a data directory already in place zonky skips `initdb`, but only when told not to clean it.
+-          source.foreach { from => PreparedCluster.copy(from, dir); b.setCleanDataDirectory(false) }
+-          val started = b.start()
+-          if (source.isDefined) deleteOnClose(started)
++          source.foreach { from => if (!Files.exists(dir.resolve("PG_VERSION"))) PreparedCluster.copy(from, dir); b.setCleanDataDirectory(false) }
++          val started = b.start() // PLANTED: the shared folder is kept
+           afterLibraryStart(started)
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 3 Scala sources to /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] PreparedClusterIsolationSpec:
+[info] two test classes started one after the other
+23:57:37,695 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+23:57:37,695 |-INFO in ch.qos.logback.classic.util.ContextInitializer@182074c2 - No custom configurators were discovered as a service.
+23:57:37,695 |-INFO in ch.qos.logback.classic.util.ContextInitializer@182074c2 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+23:57:37,696 |-INFO in ch.qos.logback.classic.util.ContextInitializer@182074c2 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+23:57:37,697 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+23:57:37,698 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+23:57:37,727 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+23:57:37,729 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@509675d0 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+23:57:37,729 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+23:57:37,736 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+23:57:37,737 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@509675d0 - value "plain" substituted for "${LOG_APPENDER}"
+23:57:37,737 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+23:57:37,737 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+23:57:37,737 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+23:57:37,740 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+23:57:37,755 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+23:57:37,755 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+23:57:37,755 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+23:57:37,755 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@509675d0 - value "INFO" substituted for "${LOG_LEVEL}"
+23:57:37,755 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+23:57:37,755 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@509675d0 - value "plain" substituted for "${LOG_APPENDER}"
+23:57:37,755 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+23:57:37,755 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@605eec99 - End of configuration.
+23:57:37,756 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@182fcdd2 - Registering current configuration as safe fallback point
+23:57:37,758 |-INFO in ch.qos.logback.classic.util.ContextInitializer@182074c2 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 60 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+23:57:37.765 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+23:57:37.776 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+23:57:37.777 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+23:57:37.804 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+23:57:37.811 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+23:57:37.811 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+23:57:37.811 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:57:37.811 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+23:57:37.811 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+23:57:37.811 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:57:37.811 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+23:57:37.811 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:57:37.811 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epgprep7239779981360771692 ... ok
+23:57:37.811 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+23:57:37.811 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+23:57:37.818 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+23:57:37.828 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+23:57:37.834 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+23:57:37.834 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+23:57:37.897 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+23:57:38.084 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+23:57:38.088 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+23:57:38.088 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:57:38.088 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+23:57:38.089 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:57:38.089 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epgprep7239779981360771692 -l logfile start
+23:57:38.089 INFO  [initdb:pid(1062889)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:57:38.089 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 6770e849-df5e-49db-b8b0-037755597b8b initdb completed in 00:00:00.284
+23:57:38.092 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 6770e849-df5e-49db-b8b0-037755597b8b postmaster started as Process[pid=1062900, exitValue="not exited"] on port 34867.  Waiting up to PT10S for server startup to finish.
+23:57:38.110 INFO  [postgres:pid(1062900)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:57:38.109 PST [1062903] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:57:38.110 INFO  [postgres:pid(1062900)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:38.110 PST [1062903] LOG:  listening on IPv6 address "::1", port 34867
+23:57:38.110 INFO  [postgres:pid(1062900)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:38.110 PST [1062903] LOG:  listening on IPv4 address "127.0.0.1", port 34867
+23:57:38.110 INFO  [postgres:pid(1062900)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:38.110 PST [1062903] LOG:  listening on Unix socket "/tmp/.s.PGSQL.34867"
+23:57:38.111 INFO  [postgres:pid(1062900)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:38.111 PST [1062904] LOG:  database system was shut down at 2026-12-27 23:57:38 PST
+23:57:38.112 INFO  [postgres:pid(1062900)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:38.112 PST [1062903] LOG:  database system is ready to accept connections
+23:57:38.196 INFO  [postgres:pid(1062900)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:57:38.196 INFO  [postgres:pid(1062900)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:57:38.238 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 6770e849-df5e-49db-b8b0-037755597b8b postmaster startup finished in 00:00:00.147
+23:57:38.380 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:34867/postgres?user=postgres (PostgreSQL 14.10)
+23:57:38.430 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+23:57:38.433 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbValidate - Successfully validated 166 migrations (execution time 00:00.037s)
+23:57:38.441 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+23:57:38.461 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+23:57:38.465 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+23:57:38.475 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+23:57:38.478 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+23:57:38.482 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+23:57:38.487 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+23:57:38.489 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+23:57:38.493 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+23:57:38.496 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+23:57:38.499 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+23:57:38.503 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+23:57:38.506 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+23:57:38.510 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+23:57:38.512 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+23:57:38.514 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+23:57:38.516 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+23:57:38.518 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+23:57:38.522 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+23:57:38.525 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+23:57:38.528 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+23:57:38.529 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+23:57:38.531 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+23:57:38.534 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+23:57:38.537 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+23:57:38.539 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+23:57:38.542 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+23:57:38.544 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+23:57:38.546 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+23:57:38.548 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+23:57:38.551 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+23:57:38.554 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+23:57:38.556 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+23:57:38.558 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+23:57:38.562 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+23:57:38.568 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+23:57:38.573 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+23:57:38.579 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+23:57:38.584 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+23:57:38.587 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+23:57:38.591 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+23:57:38.592 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+23:57:38.596 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+23:57:38.598 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+23:57:38.602 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+23:57:38.605 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+23:57:38.607 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+23:57:38.609 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+23:57:38.611 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+23:57:38.614 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+23:57:38.615 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+23:57:38.617 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+23:57:38.618 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+23:57:38.620 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+23:57:38.622 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+23:57:38.623 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+23:57:38.625 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+23:57:38.627 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+23:57:38.629 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+23:57:38.630 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+23:57:38.632 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+23:57:38.633 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+23:57:38.635 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+23:57:38.638 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+23:57:38.641 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+23:57:38.644 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+23:57:38.645 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+23:57:38.647 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+23:57:38.649 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+23:57:38.650 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+23:57:38.652 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+23:57:38.654 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+23:57:38.656 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+23:57:38.657 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+23:57:38.659 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+23:57:38.661 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+23:57:38.663 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+23:57:38.665 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+23:57:38.668 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+23:57:38.670 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+23:57:38.673 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+23:57:38.674 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+23:57:38.677 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+23:57:38.681 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+23:57:38.684 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+23:57:38.687 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+23:57:38.688 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+23:57:38.691 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+23:57:38.693 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+23:57:38.694 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+23:57:38.696 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+23:57:38.698 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+23:57:38.702 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+23:57:38.705 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+23:57:38.709 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+23:57:38.712 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+23:57:38.720 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+23:57:38.745 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+23:57:38.747 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+23:57:38.749 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+23:57:38.753 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+23:57:38.761 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+23:57:38.763 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+23:57:38.765 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+23:57:38.767 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+23:57:38.769 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+23:57:38.772 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+23:57:38.774 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+23:57:38.776 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+23:57:38.779 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+23:57:38.781 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+23:57:38.783 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+23:57:38.785 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+23:57:38.787 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+23:57:38.789 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+23:57:38.791 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+23:57:38.796 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+23:57:38.798 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+23:57:38.801 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+23:57:38.806 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+23:57:38.807 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+23:57:38.810 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+23:57:38.812 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+23:57:38.814 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+23:57:38.816 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+23:57:38.816 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+23:57:38.819 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+23:57:38.821 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+23:57:38.822 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+23:57:38.825 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+23:57:38.826 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+23:57:38.828 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+23:57:38.829 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+23:57:38.831 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+23:57:38.832 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+23:57:38.834 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+23:57:38.838 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+23:57:38.840 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+23:57:38.842 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+23:57:38.846 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+23:57:38.850 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+23:57:38.851 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+23:57:38.856 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+23:57:38.857 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+23:57:38.859 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+23:57:38.861 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+23:57:38.862 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+23:57:38.864 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+23:57:38.867 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+23:57:38.870 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+23:57:38.872 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+23:57:38.874 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+23:57:38.877 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+23:57:38.880 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+23:57:38.881 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+23:57:38.883 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+23:57:38.884 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+23:57:38.886 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+23:57:38.887 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+23:57:38.889 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+23:57:38.890 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+23:57:38.893 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+23:57:38.898 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+23:57:38.901 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+23:57:38.903 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+23:57:38.906 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+23:57:38.910 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+23:57:38.911 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+23:57:38.913 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+23:57:38.915 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+23:57:38.919 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "171 - add twitch source"
+23:57:38.924 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "172 - webhook incremental sync"
+23:57:38.926 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "173 - add webhook signing secrets"
+23:57:38.930 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "174 - delete unread node snapshots"
+23:57:38.934 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] o.f.core.internal.command.DbMigrate - Successfully applied 166 migrations to schema "public", now at version v174 (execution time 00:00.145s)
+23:57:38.938 INFO  [postgres:pid(1062900)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:38.938 PST [1062903] LOG:  received fast shutdown request
+23:57:38.938 INFO  [postgres:pid(1062900)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:38.938 PST [1062903] LOG:  aborting any active transactions
+23:57:39.038 INFO  [pg_ctl:pid(1062923)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:57:39.038 INFO  [pg_ctl:pid(1062923)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:57:39.039 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 6770e849-df5e-49db-b8b0-037755597b8b shut down postmaster in 00:00:00.102
+23:57:39.039 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/epgprep7239779981360771692
+23:57:39.153 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] i.z.t.d.p.embedded.EmbeddedPostgres - c7fddef2-1161-455a-9aae-ce99fe1d89b5 postmaster started as Process[pid=1062935, exitValue="not exited"] on port 43933.  Waiting up to PT10S for server startup to finish.
+23:57:39.169 INFO  [postgres:pid(1062935)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:57:39.169 PST [1062938] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:57:39.169 INFO  [postgres:pid(1062935)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:39.169 PST [1062938] LOG:  listening on IPv6 address "::1", port 43933
+23:57:39.169 INFO  [postgres:pid(1062935)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:39.169 PST [1062938] LOG:  listening on IPv4 address "127.0.0.1", port 43933
+23:57:39.169 INFO  [postgres:pid(1062935)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:39.169 PST [1062938] LOG:  listening on Unix socket "/tmp/.s.PGSQL.43933"
+23:57:39.170 INFO  [postgres:pid(1062935)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:39.170 PST [1062939] LOG:  database system was shut down at 2026-12-27 23:57:38 PST
+23:57:39.172 INFO  [postgres:pid(1062935)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:39.172 PST [1062938] LOG:  database system is ready to accept connections
+23:57:39.258 INFO  [postgres:pid(1062935)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:57:39.258 INFO  [postgres:pid(1062935)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:57:39.258 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] i.z.t.d.p.embedded.EmbeddedPostgres - c7fddef2-1161-455a-9aae-ce99fe1d89b5 postmaster startup finished in 00:00:00.106
+23:57:39.270 INFO  [postgres:pid(1062935)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:39.270 PST [1062938] LOG:  received SIGHUP, reloading configuration files
+23:57:39.375 INFO  [pg_ctl:pid(1062950)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:57:39.375 INFO  [pg_ctl:pid(1062950)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:57:39.376 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] i.z.t.d.p.embedded.EmbeddedPostgres - c7fddef2-1161-455a-9aae-ce99fe1d89b5 shut down postmaster in 00:00:00.102
+23:57:39.376 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/hel2301-planted11255480731407709409
+23:57:39.380 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] i.z.t.d.p.embedded.EmbeddedPostgres - f9ff80ba-d994-49b0-93a1-d0f51300f4d6 postmaster started as Process[pid=1062958, exitValue="not exited"] on port 38421.  Waiting up to PT10S for server startup to finish.
+23:57:39.397 INFO  [postgres:pid(1062958)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:57:39.397 PST [1062961] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:57:39.397 INFO  [postgres:pid(1062958)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:39.397 PST [1062961] LOG:  listening on IPv6 address "::1", port 38421
+23:57:39.397 INFO  [postgres:pid(1062958)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:39.397 PST [1062961] LOG:  listening on IPv4 address "127.0.0.1", port 38421
+23:57:39.397 INFO  [postgres:pid(1062958)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:39.397 PST [1062961] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38421"
+23:57:39.398 INFO  [postgres:pid(1062958)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:39.398 PST [1062964] LOG:  database system was shut down at 2026-12-27 23:57:39 PST
+23:57:39.400 INFO  [postgres:pid(1062958)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:39.400 PST [1062961] LOG:  database system is ready to accept connections
+23:57:39.485 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] i.z.t.d.p.embedded.EmbeddedPostgres - f9ff80ba-d994-49b0-93a1-d0f51300f4d6 postmaster startup finished in 00:00:00.105
+23:57:39.485 INFO  [postgres:pid(1062958)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:57:39.485 INFO  [postgres:pid(1062958)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:57:39.504 INFO  [postgres:pid(1062958)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:39.504 PST [1062961] LOG:  received fast shutdown request
+23:57:39.504 INFO  [postgres:pid(1062958)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:57:39.504 PST [1062961] LOG:  aborting any active transactions
+23:57:39.604 INFO  [pg_ctl:pid(1062982)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:57:39.605 INFO  [pg_ctl:pid(1062982)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:57:39.605 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] i.z.t.d.p.embedded.EmbeddedPostgres - f9ff80ba-d994-49b0-93a1-d0f51300f4d6 shut down postmaster in 00:00:00.102
+23:57:39.605 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterIsolationSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/hel2301-planted11255480731407709409
+[info] - should see nothing of each other, in either order, and leave the prepared folder as it was *** FAILED ***
+[info]   List(("row", 1), ("table", 1), ("role", 1), ("role setting", 1), ("server setting", 1), ("dropped policy", 1)) was not empty
+[info]   ListBuffer("List(("row", 1), ("table", 1), ("role", 1), ("role setting", 1), ("server setting", 1), ("dropped policy", 1)) was not empty") was not empty (PreparedClusterIsolationSpec.scala:69)
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 2 seconds, 329 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.testkit.PreparedClusterIsolationSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 93%, 27 disk cache hits, 2 onsite tasks
+exit 1

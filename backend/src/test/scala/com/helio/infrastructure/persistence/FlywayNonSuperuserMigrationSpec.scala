@@ -78,7 +78,7 @@ class FlywayNonSuperuserMigrationSpec extends AnyWordSpec with Matchers {
   "the full Flyway migration chain, run as a non-superuser role that owns its own schema (mirrors prod DB_USER), against realistic pre-V94 data" should {
 
     "apply cleanly with real RLS policies enforced on Flyway's own connection" in {
-      val embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+      val embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
       try {
         val superDs = embeddedPostgres.getPostgresDatabase
 

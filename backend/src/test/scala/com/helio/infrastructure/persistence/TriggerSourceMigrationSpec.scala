@@ -40,7 +40,7 @@ class TriggerSourceMigrationSpec extends AnyWordSpec with Matchers with BeforeAn
   private val preExistingRunId = UUID.randomUUID().toString
 
   override def beforeAll(): Unit = {
-    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
     val jdbcUrl = embeddedPostgres.getJdbcUrl("postgres", "postgres")
 
     // Stage 1: migrate up to V62 only -- the pre-V63 schema shape (no

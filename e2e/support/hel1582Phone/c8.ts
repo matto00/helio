@@ -11,6 +11,11 @@ export function registerC8Test(size: Viewport) {
     page,
     request,
   }) => {
+    // HEL-2299: the 768 sweep runs weekly (.github/workflows/e2e-slow.yml), not in PR CI. 390 stays on pull requests.
+    test.skip(
+      size.width === 768 && process.env.HELIO_E2E_SLOW !== "1",
+      "slow lane only (HELIO_E2E_SLOW=1): runs in .github/workflows/e2e-slow.yml (weekly + dispatch)",
+    );
     test.setTimeout(480_000);
     await page.setViewportSize(size);
     await registerAndLogin(page, request, { ...AUTH, label: `touch-kinds${size.width}` });

@@ -1,0 +1,52 @@
+check-dependabot-groups.selftest: running fixture cases
+
+  FAIL  (y) an unknown key in an ignore rule
+        expected an error matching /unknown key "update-type" in ignore rule "axios" of the npm block/; got: (no errors — check passed)
+  FAIL  (z) an ignore rule without dependency-name
+        expected an error matching /an ignore rule of the npm block has no dependency-name/; got: (no errors — check passed)
+  FAIL  (aa) an ignore rule with a wrong update type
+        expected an error matching /ignore rule "axios" of the npm block lists update type "semver-major"/; got: (no errors — check passed)
+  FAIL  (bb) an ignore rule that hides every update
+        expected an error matching /ignore rule "axios" of the npm block has no update-types/; got: (no errors — check passed)
+  FAIL  (cc) a new ignore rule with versions
+        expected an error matching /ignore rule "axios" of the npm block uses versions/; got: (no errors — check passed)
+  PASS  (dd) an old versions rule and a level rule
+  FAIL  (ee) a second ignore key in one block
+        expected an error matching /duplicate key "ignore"/; got: (no errors — check passed)
+  FAIL  (ff) a line at an indentation that belongs nowhere
+        expected an error matching /unparsable line/; got: family "fortawesome" is split/ungrouped: @fortawesome/fontawesome-svg-core, @fortawesome/free-solid-svg-icons resolve to no group in npm /frontend — each would arrive as its own PR | family "react" is split/ungrouped: react, react-dom, @types/react resolve to no group in npm /frontend — each would arrive as its own PR | "axios" in /frontend matches no minor and patch group | "typescript" in /frontend matches no minor and patch group
+  FAIL  (gg) sbt: two named groups that overlap
+        expected an error matching /pattern "org\.apache\.spark:\*" of group "spark" is not excluded from "apache"/; got: (no errors — check passed)
+  FAIL  (hh) a required update block is missing
+        expected an error matching /no update block for "sbt"/; got: (no errors — check passed)
+  FAIL  (ii) a wrong applies-to value
+        expected an error matching /group "sec" sets applies-to "security-update"/; got: family "fortawesome" is split across 2 groups (fortawesome, sec): @fortawesome/fontawesome-svg-core -> fortawesome+sec, @fortawesome/free-solid-svg-icons -> fortawesome+sec | family "react" is split across 2 groups (react, sec): react -> react+sec, react-dom -> react+sec, @types/react -> react+sec | group "fortawesome" sets no update-types, so a major would join it — only a family group may | group "react" sets no update-types, so a major would join it — only a family group may | group "sec" sets no update-types, so a major would join it — only a family group may | "@fortawesome/fontawesome-svg-core" matches 2 groups (fortawesome, sec) | "@fortawesome/free-solid-svg-icons" matches 2 groups (fortawesome, sec) | "react" matches 2 groups (react, sec) | "react-dom" matches 2 groups (react, sec) | "axios" matches 2 groups (npm-minor-patch, sec) | "@types/react" matches 2 groups (react, sec) | "typescript" matches 2 groups (npm-minor-patch, sec)
+  FAIL  (jj) a wrong schedule interval
+        expected an error matching /the npm block sets schedule interval "week"/; got: (no errors — check passed)
+  PASS  (a) ungrouped family
+  PASS  (b) family split across two groups
+  PASS  (c) a catch-all also matches a family member
+  PASS  (d) declared member absent from the manifest
+  PASS  (e) production package on neither the family table nor the independent list
+  PASS  (f) families apart, one bundle, all covered
+  PASS  (g) a mega-group holds every family
+  PASS  (h) a family group limited by level
+  PASS  (i) a bundle without update-types
+  PASS  (j) a bundle that lists major
+  PASS  (k) a misspelled update type
+  PASS  (l) a major group beside the bundle
+  PASS  (m) a family member the bundle does not exclude
+  PASS  (n) a package no bundle takes
+  PASS  (o) a security group
+  PASS  (p) an unknown key in a group
+  PASS  (q) an unknown key in a block
+  PASS  (r) a listed npm directory without a package.json
+  PASS  (s) one block, two directories, the family declared in both
+  PASS  (t) a family name in a directory where the family is not declared
+  PASS  (u) sbt: one bundle, the other group excluded from it
+  PASS  (v) sbt: a major group beside the bundle
+  PASS  (w) sbt: a named group the bundle does not exclude
+  PASS  (x) github-actions without a bundle for everything
+
+25 passed, 11 failed, 36 total
+exit 1

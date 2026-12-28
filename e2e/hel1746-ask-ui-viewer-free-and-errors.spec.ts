@@ -40,7 +40,9 @@ async function collaborator(
 }
 
 for (const theme of ["light", "dark"] as const) {
-  for (const viewport of VIEWPORTS) {
+  // One theme per size: light at desktop, dark on the phone. No assertion here reads a colour.
+  // sweep: desktop and phone use different surfaces
+  for (const viewport of VIEWPORTS.filter((v) => (v.name === "desktop") === (theme === "light"))) {
     const tag = `${theme} ${viewport.name}`;
 
     test(`ask: a viewer sees no pin, a free user sees the upsell and sends no ask, and the error states (${tag})`, async ({

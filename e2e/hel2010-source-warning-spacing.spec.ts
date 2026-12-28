@@ -6,15 +6,15 @@ import { evidencePath } from "./support/evidencePath";
 
 // HEL-2010: the source detail panel's paging warning and SQL TLS warning keep a `--space-3` (12 px) gap from the open
 // settings form's Save/Cancel row; the TLS warning has even 16/16 px around it inside the SQL settings form, and 8/8 px
-// in the add-source modal's SQL tab. Computed boxes are measured in the real app (jsdom has no layout), both themes, at
-// 1280 and 390 px. Each measurement is logged as `M|...` so the committed run output doubles as the measurement record.
+// in the add-source modal's SQL tab. Computed boxes are measured in the real app (jsdom has no layout) at 1280 px
+// (light) and 390 px (dark); spacing does not depend on the theme. Each measurement is logged as `M|...` so the committed run output doubles as the measurement record.
 const CSRF_HEADER = "X-Helio-Requested-With";
 const AUTH = { prefix: "hel2010", displayName: "HEL-2010" } as const;
 const WIDTHS = [
   { name: "desktop", width: 1280, height: 900 },
   { name: "phone", width: 390, height: 844 },
 ] as const;
-const THEMES = ["light", "dark"] as const;
+type Theme = "light" | "dark";
 const TOLERANCE = 1;
 
 /** `userId` is the backend-registered user (`currentUserId`), the anchor db.cjs checks against the connected database. */
@@ -79,7 +79,7 @@ async function shot(page: Page, name: string): Promise<void> {
   await page.screenshot({ path: evidencePath("HEL-2010", `${name.replace(/\|/g, "-")}.png`) });
 }
 
-async function setTheme(page: Page, theme: (typeof THEMES)[number]): Promise<void> {
+async function setTheme(page: Page, theme: Theme): Promise<void> {
   await page.evaluate((t) => window.localStorage.setItem("helio-theme", t), theme);
 }
 
@@ -141,9 +141,12 @@ const FORM_TLS = ".edit-source-settings .sql-tls-warning";
 for (const viewport of WIDTHS) {
   test.describe(`HEL-2010 warning spacing, ${viewport.name} ${viewport.width}px`, () => {
     test.use({ viewport: { width: viewport.width, height: viewport.height } });
+    // One theme per size: boxes only, no colour.
+    const themes = [viewport.name === "desktop" ? "light" : "dark"] as const;
 
-    // One test per theme (HEL-2184): each seeds its own user and sources and loads half the pages the combined test did.
-    for (const theme of THEMES) {
+    // Its own test (HEL-2184), with its own user and sources, so it loads half the pages the combined test did.
+    // sweep: desktop and phone lay the panel out differently
+    for (const theme of themes) {
       test(`source detail panel (${theme}): warnings keep a 12px gap from the open form, form closed unchanged`, async ({
         page,
         request,
@@ -250,7 +253,7 @@ for (const viewport of WIDTHS) {
       page,
       request,
     }) => {
-      // Two themes x two sources of goto + edit + confirm + measure + screenshot: 14-24 s locally and 21 s on an
+      // Two sources of goto + edit + confirm + measure + screenshot: 14-24 s locally and 21 s on an
       // unloaded CI shard, so a slower runner crosses the 30 s default (HEL-2032: 31 s on a shard whose unrelated
       // tests ran 1.4-1.6x slower than on main, while the same test took 18 s on the previous head). Triples the budget.
       test.slow();
@@ -263,7 +266,7 @@ for (const viewport of WIDTHS) {
         return route.continue();
       });
       try {
-        for (const theme of THEMES) {
+        for (const theme of themes) {
           const tag = `${viewport.name}|${theme}`;
           await page.goto("/sources");
           await setTheme(page, theme);
@@ -308,7 +311,7 @@ for (const viewport of WIDTHS) {
       request,
     }) => {
       await registerAndLogin(page, request, { ...AUTH, label: `m${viewport.width}` });
-      for (const theme of THEMES) {
+      for (const theme of themes) {
         const tag = `${viewport.name}|${theme}`;
         await page.goto("/sources");
         await setTheme(page, theme);

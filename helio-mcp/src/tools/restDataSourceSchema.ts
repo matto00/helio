@@ -1,9 +1,8 @@
 /**
  * Zod schema for `create_rest_data_source` (`write.ts`), split into its own small module —
- * mirrors `metricSchemas.ts`'s extraction precedent — so a unit test can import just this
- * narrow surface without pulling `write.ts`'s full ~20-tool Zod-schema surface into the
- * compile graph (pathologically expensive under this repo's root `tsconfig.json`/ts-jest
- * combination — see `write.test.ts`).
+ * so a unit test can import just this narrow surface without pulling `write.ts`'s full
+ * ~20-tool Zod-schema surface into the compile graph (pathologically expensive to type-check
+ * under Jest when this was split out; it no longer is — see `write.test.ts`).
  *
  * HEL-982: `queryParams` accepts either the legacy object encoding (unique keys) OR the ordered
  * `{name, value}[]` array encoding the backend now emits and dual-reads (HEL-844). The array

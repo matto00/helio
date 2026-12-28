@@ -1,0 +1,27 @@
+== planted diff
+diff --git a/helio-mcp/src/tools/updateSchemas.test.ts b/helio-mcp/src/tools/updateSchemas.test.ts
+index 518345e60..a37094518 100644
+--- a/helio-mcp/src/tools/updateSchemas.test.ts
++++ b/helio-mcp/src/tools/updateSchemas.test.ts
+@@ -14,6 +14,7 @@
+  */
+ 
+ import { buildUpdatePanelBody, buildUpdatePipelineStepBody } from "./updateSchemas.js";
++export const plantedNumber: number = "x";
+ 
+ describe("buildUpdatePipelineStepBody", () => {
+   it("omits every key when no arguments are supplied (fully empty patch)", () => {
+== jest helio-mcp/src/tools/updateSchemas.test.ts (exit 0)
+PASS helio-mcp/src/tools/updateSchemas.test.ts
+Test Suites: 1 passed, 1 total
+Tests:       12 passed, 12 total
+== git commit (exit 1); HEAD before c75800a19d66f58747745b6418a63734186a31fe, after c75800a19d66f58747745b6418a63734186a31fe; output from the last check's header:
+> helio@0.7.4 check:helio-mcp-types
+> npm --prefix helio-mcp run typecheck
+
+
+> helio-mcp@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.typecheck.json
+
+src/tools/updateSchemas.test.ts(17,14): error TS2322: Type 'string' is not assignable to type 'number'.
+husky - pre-commit script failed (code 2)

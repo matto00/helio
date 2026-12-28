@@ -168,7 +168,8 @@ test.describe("HEL-1028 layout undo/redo visually reverts the grid", () => {
   test.setTimeout(90_000);
 
   for (const vp of viewports) {
-    for (const theme of ["light", "dark"] as const) {
+    // One theme: the undo/redo geometry and requests do not depend on it.
+    for (const theme of ["light"] as const) {
       for (const via of ["keyboard", "button"] as const) {
         test(`${vp.name} ${theme}: drag, immediate undo, redo via ${via}`, async ({
           page,

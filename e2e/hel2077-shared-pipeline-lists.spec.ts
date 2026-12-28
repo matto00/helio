@@ -134,56 +134,50 @@ async function phoneSheetShot(gp: Page, shot: string) {
   await gp.screenshot({ path: evidencePath("HEL-2077", shot), fullPage: true });
 }
 
-for (const theme of ["light", "dark"] as const) {
-  for (const viewport of [
-    { width: 1280, height: 900 },
-    { width: 390, height: 844 },
-  ]) {
-    test(`evidence screenshots: ${theme} ${viewport.width}px`, async ({
-      page,
-      request,
-      browser,
-    }) => {
-      await page.setViewportSize(viewport);
-      await registerAndLogin(page, request, {
-        ...AUTH,
-        label: `shot${theme}${viewport.width}`,
-        isolate: true,
-      });
-      const source = await seedSource(page.request, "Orders");
-      const own = await seedPipeline(page.request, "Mine pipe", source);
-      const shared = await seedPipeline(page.request, "Shared pipe", source);
-      const grantee = await newGrantee(
-        browser,
-        `g${theme}${viewport.width}`,
-        viewport.width,
-        viewport.height,
-      );
-      await post(page.request, `/api/pipelines/${shared}/permissions`, {
-        granteeId: grantee.id,
-        role: "viewer",
-      });
-      expect(own).toBeTruthy();
-      const gp = grantee.page;
-      await gp.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
-      await seedFolder(grantee.context.request, "pipeline", "Shared work");
-      await gp.goto("/pipelines");
-      const main = gp.locator("main");
-      await expect(main.getByRole("link", { name: "Shared pipe (Shared)" })).toBeVisible();
-      await gp.screenshot({
-        path: evidencePath("HEL-2077", `overview-${theme}-${viewport.width}.png`),
-        fullPage: true,
-      });
-      await main.getByRole("button", { name: "Move Shared pipe", exact: true }).click();
-      await expect(main.getByRole("group", { name: "Move Shared pipe to folder" })).toBeVisible();
-      await gp.screenshot({
-        path: evidencePath("HEL-2077", `move-to-${theme}-${viewport.width}.png`),
-        fullPage: true,
-      });
-      if (viewport.width < 600) {
-        await phoneSheetShot(gp, `phone-sheet-${theme}-${viewport.width}.png`);
-      }
-      await grantee.context.close();
+// One phone case (HEL-2299): only it checks the phone sheet's marker. The grantee test above covers 1280.
+{
+  const theme = "light" as const;
+  const viewport = { width: 390, height: 844 };
+  test(`evidence screenshots: ${theme} ${viewport.width}px`, async ({ page, request, browser }) => {
+    await page.setViewportSize(viewport);
+    await registerAndLogin(page, request, {
+      ...AUTH,
+      label: `shot${theme}${viewport.width}`,
+      isolate: true,
     });
-  }
+    const source = await seedSource(page.request, "Orders");
+    const own = await seedPipeline(page.request, "Mine pipe", source);
+    const shared = await seedPipeline(page.request, "Shared pipe", source);
+    const grantee = await newGrantee(
+      browser,
+      `g${theme}${viewport.width}`,
+      viewport.width,
+      viewport.height,
+    );
+    await post(page.request, `/api/pipelines/${shared}/permissions`, {
+      granteeId: grantee.id,
+      role: "viewer",
+    });
+    expect(own).toBeTruthy();
+    const gp = grantee.page;
+    await gp.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
+    await seedFolder(grantee.context.request, "pipeline", "Shared work");
+    await gp.goto("/pipelines");
+    const main = gp.locator("main");
+    await expect(main.getByRole("link", { name: "Shared pipe (Shared)" })).toBeVisible();
+    await gp.screenshot({
+      path: evidencePath("HEL-2077", `overview-${theme}-${viewport.width}.png`),
+      fullPage: true,
+    });
+    await main.getByRole("button", { name: "Move Shared pipe", exact: true }).click();
+    await expect(main.getByRole("group", { name: "Move Shared pipe to folder" })).toBeVisible();
+    await gp.screenshot({
+      path: evidencePath("HEL-2077", `move-to-${theme}-${viewport.width}.png`),
+      fullPage: true,
+    });
+    if (viewport.width < 600) {
+      await phoneSheetShot(gp, `phone-sheet-${theme}-${viewport.width}.png`);
+    }
+    await grantee.context.close();
+  });
 }

@@ -1,0 +1,63 @@
+check-dependabot-groups: FAILED
+
+  - family "markdown" is split/ungrouped: react-markdown resolve to no group in npm / — each would arrive as its own PR
+  - group "dev-dependencies" sets no update-types, so a major would join it — only a family group may
+  - "@eslint/js" in / matches no minor and patch group
+  - "@playwright/test" in / matches no minor and patch group
+  - "@types/jest" in / matches no minor and patch group
+  - "audit-ci" in / matches no minor and patch group
+  - "eslint" in / matches no minor and patch group
+  - "eslint-plugin-react" in / matches no minor and patch group
+  - "eslint-plugin-react-hooks" in / matches no minor and patch group
+  - "globals" in / matches no minor and patch group
+  - "husky" in / matches no minor and patch group
+  - "jest" in / matches no minor and patch group
+  - "js-yaml" in / matches no minor and patch group
+  - "prettier" in / matches no minor and patch group
+  - "ts-jest" in / matches no minor and patch group
+  - "typescript" in / matches no minor and patch group
+  - "typescript-eslint" in / matches no minor and patch group
+  - family "react" is split across 2 groups (react, dev-dependencies): react -> react, react-dom -> react, @types/react -> react+dev-dependencies, @types/react-dom -> react+dev-dependencies
+  - group "react" sets no update-types, so a major would join it — only a family group may
+  - group "dev-dependencies" sets no update-types, so a major would join it — only a family group may
+  - "@types/react" matches 2 groups (react, dev-dependencies)
+  - "@types/react-dom" matches 2 groups (react, dev-dependencies)
+  - "axios" in /frontend matches no minor and patch group
+  - "lucide-react" in /frontend matches no minor and patch group
+  - "qrcode.react" in /frontend matches no minor and patch group
+  - "react-grid-layout" in /frontend matches no minor and patch group
+  - "react-router-dom" in /frontend matches no minor and patch group
+  - "tslib" in /frontend matches no minor and patch group
+  - "@testing-library/dom" in /frontend matches no minor and patch group
+  - "@testing-library/jest-dom" in /frontend matches no minor and patch group
+  - "@testing-library/react" in /frontend matches no minor and patch group
+  - "@types/jest" in /frontend matches no minor and patch group
+  - "@vite-pwa/assets-generator" in /frontend matches no minor and patch group
+  - "@vitejs/plugin-react" in /frontend matches no minor and patch group
+  - "ajv" in /frontend matches no minor and patch group
+  - "audit-ci" in /frontend matches no minor and patch group
+  - "jest" in /frontend matches no minor and patch group
+  - "jest-environment-jsdom" in /frontend matches no minor and patch group
+  - "parse5" in /frontend matches no minor and patch group
+  - "rollup-plugin-visualizer" in /frontend matches no minor and patch group
+  - "ts-jest" in /frontend matches no minor and patch group
+  - "typescript" in /frontend matches no minor and patch group
+  - "vite" in /frontend matches no minor and patch group
+  - "vite-plugin-pwa" in /frontend matches no minor and patch group
+  - group "dev-dependencies" sets no update-types, so a major would join it — only a family group may
+  - "cors" in /helio-mcp matches no minor and patch group
+  - "express" in /helio-mcp matches no minor and patch group
+  - "express-rate-limit" in /helio-mcp matches no minor and patch group
+  - "@types/cors" in /helio-mcp matches no minor and patch group
+  - "@types/express" in /helio-mcp matches no minor and patch group
+  - "@types/node" in /helio-mcp matches no minor and patch group
+  - "ajv" in /helio-mcp matches no minor and patch group
+  - "tsx" in /helio-mcp matches no minor and patch group
+  - "typescript" in /helio-mcp matches no minor and patch group
+  - group "github-actions" sets no update-types, so a major would join it — only a family group may
+  - github-actions has no minor and patch group with patterns ["*"]
+  - group "sbt" sets no update-types, so a major would join it — only a family group may
+  - sbt has no minor and patch group with patterns ["*"]
+
+58 problem(s). See docs/dependency-management.md and the comments in .github/dependabot.yml.
+exit 1

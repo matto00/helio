@@ -94,6 +94,9 @@ const CASES: Case[] = [
 for (const c of CASES) {
   for (const theme of ["light", "dark"] as const) {
     for (const width of [1280, 390]) {
+      // At 390 px one case per theme stays: a scrimmed flat preset in light, an unscrimmed texture in dark (HEL-2299).
+      const phoneCase = theme === "light" ? "flat-twilight" : "texture-grain";
+      if (width === 390 && c.name !== phoneCase) continue;
       test(`${c.name} ${theme} ${width}px: canvas, scrim only when strong, readable pixels`, async ({
         page,
         request,

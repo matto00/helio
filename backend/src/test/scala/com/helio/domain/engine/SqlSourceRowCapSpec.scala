@@ -27,7 +27,7 @@ class SqlSourceRowCapSpec extends AnyWordSpec with Matchers with BeforeAndAfterA
     (host, addr) => if (host == "localhost") false else ContentSourceSupport.isBlockedAddress(addr)
   private val engine = new InProcessPipelineEngine(new LocalFileSystem(Paths.get("/")), sqlIsBlocked = admitLocalhost)
 
-  override def beforeAll(): Unit = embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+  override def beforeAll(): Unit = embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
   override def afterAll(): Unit  = embeddedPostgres.close()
 
   private def source(total: Int, rowCap: Option[Int]): SqlSource =

@@ -57,7 +57,7 @@ class ResourceTagMigrationSpec extends AnyWordSpec with Matchers with BeforeAndA
   private val pipelineId    = UUID.randomUUID().toString
 
   override def beforeAll(): Unit = {
-    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
     val jdbcUrl = embeddedPostgres.getJdbcUrl("postgres", "postgres")
 
     // Stage 1: migrate up to V72 only -- the pre-V73 schema shape (no `tag`
