@@ -1,5 +1,5 @@
 # HEL-1667: weekly slow lane for the e2e sweeps that PR CI skips behind HELIO_E2E_SLOW=1 (the 390/768 MAXIMAL phone
-# sweeps, HEL-1582 owner ruling). Deliberately NOT a job in ci.yml: that would put it in ci-complete's needs and on every
+# sweeps, HEL-1582 owner ruling, and the 768 every-step-kind C8 sweep, HEL-2299). Deliberately NOT a job in ci.yml: that would put it in ci-complete's needs and on every
 # PR. Setup steps are the shared .github/actions/e2e-setup composite action, the same one ci.yml's `e2e` job uses; the
 # postgres service and env block below mirror that job's (a composite action cannot hold them). Triggers: weekly cron,
 # manual dispatch, and a PR that edits this file or that action (proves the workflow before merge).

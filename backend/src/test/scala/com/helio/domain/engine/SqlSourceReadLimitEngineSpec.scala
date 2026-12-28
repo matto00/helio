@@ -28,7 +28,7 @@ class SqlSourceReadLimitEngineSpec extends AnyWordSpec with Matchers with Before
     (host, addr) => if (host == "localhost") false else ContentSourceSupport.isBlockedAddress(addr)
   private val engine = new InProcessPipelineEngine(new LocalFileSystem(Paths.get("/")), sqlIsBlocked = admitLocalhost)
 
-  override def beforeAll(): Unit = embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+  override def beforeAll(): Unit = embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
   override def afterAll(): Unit  = embeddedPostgres.close()
 
   private def source(query: String, rowCap: Option[Int]): SqlSource =

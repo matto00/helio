@@ -32,7 +32,7 @@ trait V119MigrationHarness extends BeforeAndAfterAll { this: Suite with Matchers
   protected val U2 = "00000000-0000-0000-0000-0000000000a2" // a second live user
   protected val Ghost = "00000000-0000-0000-0000-0000000000ff" // an owner id with no users row
 
-  private lazy val pg: EmbeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+  private lazy val pg: EmbeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
   private val dbSeq = new AtomicInteger(0)
 
   override def beforeAll(): Unit = {

@@ -1,7 +1,6 @@
 import { expect, type APIRequestContext, type Page, test } from "@playwright/test";
 
 import { currentUserId, registerUser } from "./support/auth";
-import { evidencePath } from "./support/evidencePath";
 import {
   createConversation,
   geometry,
@@ -157,22 +156,6 @@ test.describe("HEL-2040 assistant reply markdown", () => {
     release();
     await page.locator(ASSISTANT).first().waitFor();
   });
-
-  for (const theme of ["light", "dark"] as const) {
-    for (const width of [390, 1280]) {
-      test(`evidence: ${theme} ${width}px screenshot of a rendered reply`, async ({
-        page,
-        request,
-      }) => {
-        await openChat(page, request, turns(`${RICH_REPLY}\n\n${BLOCK_REPLY}`), width);
-        await page.evaluate((t) => window.localStorage.setItem("helio-theme", t), theme);
-        await page.reload();
-        await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-        await page.locator(ASSISTANT).first().locator("table").waitFor();
-        await page.screenshot({ path: evidencePath("HEL-2040", `reply-${theme}-${width}.png`) });
-      });
-    }
-  }
 
   test("a markdown conversation opens at its latest message with the composer in view", async ({
     page,

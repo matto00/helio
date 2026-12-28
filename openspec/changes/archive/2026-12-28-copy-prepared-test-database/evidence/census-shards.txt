@@ -1,0 +1,13 @@
+shard 0 rc=0 derive=0 servers=70 junit=118 logs=118M free= 420G tmpfree=  29G :: [info] Tests: succeeded 979, failed 0, canceled 1, ignored 0, pending 0
+shard 1 rc=0 derive=0 servers=79 junit=129 logs=191M free= 420G tmpfree=  29G :: [info] Tests: succeeded 1471, failed 0, canceled 5, ignored 0, pending 0
+shard 2 rc=0 derive=0 servers=80 junit=129 logs=157M free= 420G tmpfree=  29G :: 
+shard 3 rc=0 derive=0 servers=76 junit=130 logs=148M free= 420G tmpfree=  29G :: [info] Tests: succeeded 1614, failed 0, canceled 1, ignored 0, pending 0
+shard 4 rc=0 derive=0 servers=83 junit=131 logs=161M free= 420G tmpfree=  29G :: [info] Tests: succeeded 1248, failed 0, canceled 1, ignored 0, pending 0
+shard 5 rc=0 derive=0 servers=82 junit=131 logs=158M free= 419G tmpfree=  29G :: [info] Tests: succeeded 1379, failed 0, canceled 0, ignored 0, pending 0
+shard 6 rc=0 derive=0 servers=80 junit=131 logs=328M free= 419G tmpfree=  29G :: [info] Tests: succeeded 1332, failed 0, canceled 5, ignored 0, pending 0
+shard 7 rc=0 derive=0 servers=84 junit=130 logs=160M free= 419G tmpfree=  29G :: [info] Tests: succeeded 1982, failed 0, canceled 2, ignored 0, pending 0
+shard 8 rc=0 derive=0 servers=78 junit=131 logs=148M free= 419G tmpfree=  29G :: [info] Tests: succeeded 1252, failed 0, canceled 2, ignored 0, pending 0
+shard 9 rc=0 derive=0 servers=84 junit=131 logs=142M free= 419G tmpfree=  29G :: [info] Tests: succeeded 1187, failed 0, canceled 2, ignored 0, pending 0
+shard 10 rc=0 derive=0 servers=87 junit=131 logs=147M free= 419G tmpfree=  29G :: [info] Tests: succeeded 1593, failed 0, canceled 2, ignored 0, pending 0
+shard 11 rc=0 derive=0 servers=79 junit=131 logs=152M free= 419G tmpfree=  29G :: [info] Tests: succeeded 1244, failed 0, canceled 0, ignored 0, pending 0
+done

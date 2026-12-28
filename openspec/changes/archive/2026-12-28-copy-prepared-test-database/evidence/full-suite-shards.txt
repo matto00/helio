@@ -1,0 +1,13 @@
+shard 0 rc=0 junit=119 tmpfree=  29G :: [info] Tests: succeeded 1046, failed 0, canceled 4, ignored 0, pending 0
+shard 1 rc=0 junit=129 tmpfree=  29G :: [info] Tests: succeeded 1331, failed 0, canceled 2, ignored 0, pending 0
+shard 2 rc=0 junit=130 tmpfree=  29G :: [info] Tests: succeeded 1111, failed 0, canceled 2, ignored 0, pending 0
+shard 3 rc=0 junit=131 tmpfree=  25G :: [info] Tests: succeeded 1337, failed 0, canceled 1, ignored 0, pending 0
+shard 4 rc=0 junit=131 tmpfree=  29G :: [info] Tests: succeeded 1243, failed 0, canceled 5, ignored 0, pending 0
+shard 5 rc=0 junit=131 tmpfree=  29G :: [info] Tests: succeeded 1153, failed 0, canceled 4, ignored 0, pending 0
+shard 6 rc=0 junit=131 tmpfree=  29G :: [info] Tests: succeeded 1589, failed 0, canceled 1, ignored 0, pending 0
+shard 7 rc=0 junit=131 tmpfree=  29G :: [info] Tests: succeeded 1295, failed 0, canceled 2, ignored 0, pending 0
+shard 8 rc=0 junit=131 tmpfree=  29G :: [info] Tests: succeeded 2057, failed 0, canceled 0, ignored 0, pending 0
+shard 9 rc=0 junit=131 tmpfree=  29G :: [info] Tests: succeeded 1262, failed 0, canceled 1, ignored 0, pending 0
+shard 10 rc=0 junit=131 tmpfree=  29G :: [info] Tests: succeeded 1764, failed 0, canceled 2, ignored 0, pending 0
+shard 11 rc=0 junit=131 tmpfree=  29G :: [info] Tests: succeeded 1343, failed 0, canceled 2, ignored 0, pending 0
+done

@@ -16,7 +16,7 @@ import java.sql.{Connection, DriverManager}
 class V137LockPipelinesMigrationSpec extends AnyWordSpec with Matchers {
 
   private def withDb[A](body: (() => Connection, String) => A): A = {
-    val pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    val pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
     try {
       val superConn = pg.getPostgresDatabase.getConnection
       try {

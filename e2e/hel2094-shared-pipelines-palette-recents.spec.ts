@@ -172,55 +172,53 @@ test("the owner's own pipeline row in the palette carries no Shared marker", asy
   await expect(own).not.toContainText("Shared");
 });
 
-for (const theme of ["light", "dark"] as const) {
-  for (const viewport of [
-    { width: 1280, height: 900 },
-    { width: 390, height: 844 },
-  ]) {
-    test(`evidence: the Shared marker in the palette, ${theme} ${viewport.width}px`, async ({
-      page,
-      request,
-      browser,
-    }) => {
-      await page.setViewportSize(viewport);
-      // No `waitForShell`: the phone shell has no "Add dashboard" button to wait for.
-      await registerAndLogin(page, request, {
-        prefix: AUTH.prefix,
-        displayName: AUTH.displayName,
-        label: `shot${theme}${viewport.width}`,
-        isolate: true,
-      });
-      const source = await seedSource(page.request, "Shot source");
-      const shared = await seedPipeline(page.request, "Shot shared pipe", source);
-      const grantee = await newGrantee(
-        browser,
-        `g${theme}${viewport.width}`,
-        viewport.width,
-        viewport.height,
-      );
-      await post(page.request, `/api/pipelines/${shared}/permissions`, {
-        granteeId: grantee.id,
-        role: "editor",
-      });
-      const gp = grantee.page;
-      await gp.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
-      await gp.goto("/pipelines");
-      await gp.getByRole("main").getByRole("link", { name: "Shot shared pipe (Shared)" }).click();
-      await expect(gp.getByRole("heading", { name: "Shot shared pipe" })).toBeVisible();
-      await gp.goto("/");
-      await openPalette(gp);
-      const dialog = gp.locator(".command-palette[open]");
-      const row = dialog.getByRole("option", { name: /Shot shared pipe\s*Shared/ });
-      await expect(row).toBeVisible();
-      await gp.screenshot({
-        path: evidencePath("HEL-2094", `palette-recent-${theme}-${viewport.width}.png`),
-      });
-      await dialog.getByLabel("Search commands").fill("shot shared");
-      await expect(row).toBeVisible();
-      await gp.screenshot({
-        path: evidencePath("HEL-2094", `palette-search-${theme}-${viewport.width}.png`),
-      });
-      await grantee.context.close();
+// One phone case (HEL-2299): only it opens the palette on the phone shell. The grantee test above covers 1280.
+{
+  const theme = "light" as const;
+  const viewport = { width: 390, height: 844 };
+  test(`evidence: the Shared marker in the palette, ${theme} ${viewport.width}px`, async ({
+    page,
+    request,
+    browser,
+  }) => {
+    await page.setViewportSize(viewport);
+    // No `waitForShell`: the phone shell has no "Add dashboard" button to wait for.
+    await registerAndLogin(page, request, {
+      prefix: AUTH.prefix,
+      displayName: AUTH.displayName,
+      label: `shot${theme}${viewport.width}`,
+      isolate: true,
     });
-  }
+    const source = await seedSource(page.request, "Shot source");
+    const shared = await seedPipeline(page.request, "Shot shared pipe", source);
+    const grantee = await newGrantee(
+      browser,
+      `g${theme}${viewport.width}`,
+      viewport.width,
+      viewport.height,
+    );
+    await post(page.request, `/api/pipelines/${shared}/permissions`, {
+      granteeId: grantee.id,
+      role: "editor",
+    });
+    const gp = grantee.page;
+    await gp.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
+    await gp.goto("/pipelines");
+    await gp.getByRole("main").getByRole("link", { name: "Shot shared pipe (Shared)" }).click();
+    await expect(gp.getByRole("heading", { name: "Shot shared pipe" })).toBeVisible();
+    await gp.goto("/");
+    await openPalette(gp);
+    const dialog = gp.locator(".command-palette[open]");
+    const row = dialog.getByRole("option", { name: /Shot shared pipe\s*Shared/ });
+    await expect(row).toBeVisible();
+    await gp.screenshot({
+      path: evidencePath("HEL-2094", `palette-recent-${theme}-${viewport.width}.png`),
+    });
+    await dialog.getByLabel("Search commands").fill("shot shared");
+    await expect(row).toBeVisible();
+    await gp.screenshot({
+      path: evidencePath("HEL-2094", `palette-search-${theme}-${viewport.width}.png`),
+    });
+    await grantee.context.close();
+  });
 }

@@ -1,0 +1,535 @@
+planted:
+diff --git a/backend/src/test/scala/com/helio/testkit/PreparedCluster.scala b/backend/src/test/scala/com/helio/testkit/PreparedCluster.scala
+index 3f4b97a80..3a0006a56 100644
+--- a/backend/src/test/scala/com/helio/testkit/PreparedCluster.scala
++++ b/backend/src/test/scala/com/helio/testkit/PreparedCluster.scala
+@@ -67,3 +67,9 @@ object PreparedCluster {
+   /** The one every default start copies: every migration on the test classpath, run the way the specs run it. */
+-  private[testkit] lazy val shared = new PreparedCluster(migrateFrom("classpath:db/migration"))
++  private[testkit] lazy val shared = new PreparedCluster(pg => { // PLANTED: the prepared cluster differs from a migrated one
++    migrateFrom("classpath:db/migration")(pg)
++    val c = pg.getPostgresDatabase.getConnection
++    try Seq("ALTER TABLE dashboards NO FORCE ROW LEVEL SECURITY", "ALTER ROLE helio_privileged NOBYPASSRLS", "CREATE TABLE planted_extra (id int)")
++      .foreach(c.createStatement().execute(_))
++    finally c.close()
++  })
+ 
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] PreparedClusterEqualitySpec:
+[info] a copy of the prepared cluster
+23:58:09,937 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+23:58:09,937 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5c533706 - No custom configurators were discovered as a service.
+23:58:09,937 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5c533706 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+23:58:09,938 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5c533706 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+23:58:09,940 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+23:58:09,941 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+23:58:09,976 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+23:58:09,979 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7ef8a448 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+23:58:09,979 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+23:58:09,988 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+23:58:09,989 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7ef8a448 - value "plain" substituted for "${LOG_APPENDER}"
+23:58:09,990 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+23:58:09,990 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+23:58:09,990 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+23:58:09,993 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+23:58:10,011 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+23:58:10,011 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+23:58:10,011 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+23:58:10,011 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7ef8a448 - value "INFO" substituted for "${LOG_LEVEL}"
+23:58:10,011 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+23:58:10,011 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7ef8a448 - value "plain" substituted for "${LOG_APPENDER}"
+23:58:10,011 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+23:58:10,011 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@4e49861e - End of configuration.
+23:58:10,012 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@231a4ad9 - Registering current configuration as safe fallback point
+23:58:10,014 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5c533706 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 74 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+23:58:10.021 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+23:58:10.033 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+23:58:10.034 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+23:58:10.061 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+23:58:10.068 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+23:58:10.068 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+23:58:10.068 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:10.068 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+23:58:10.068 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+23:58:10.068 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:10.068 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+23:58:10.068 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:10.068 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg14758657606330345143 ... ok
+23:58:10.068 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+23:58:10.068 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+23:58:10.075 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+23:58:10.085 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+23:58:10.092 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+23:58:10.093 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+23:58:10.161 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+23:58:10.368 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+23:58:10.372 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+23:58:10.372 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:10.372 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+23:58:10.372 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:10.373 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg14758657606330345143 -l logfile start
+23:58:10.373 INFO  [initdb:pid(1064540)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:10.373 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] i.z.t.d.p.embedded.EmbeddedPostgres - eda6f715-9c0b-4d7c-9d7b-cfd14e56e35c initdb completed in 00:00:00.311
+23:58:10.376 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] i.z.t.d.p.embedded.EmbeddedPostgres - eda6f715-9c0b-4d7c-9d7b-cfd14e56e35c postmaster started as Process[pid=1064918, exitValue="not exited"] on port 33289.  Waiting up to PT10S for server startup to finish.
+23:58:10.391 INFO  [postgres:pid(1064918)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:10.391 PST [1064931] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:58:10.392 INFO  [postgres:pid(1064918)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:10.392 PST [1064931] LOG:  listening on IPv6 address "::1", port 33289
+23:58:10.392 INFO  [postgres:pid(1064918)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:10.392 PST [1064931] LOG:  listening on IPv4 address "127.0.0.1", port 33289
+23:58:10.392 INFO  [postgres:pid(1064918)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:10.392 PST [1064931] LOG:  listening on Unix socket "/tmp/.s.PGSQL.33289"
+23:58:10.393 INFO  [postgres:pid(1064918)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:10.393 PST [1064960] LOG:  database system was shut down at 2026-12-27 23:58:10 PST
+23:58:10.394 INFO  [postgres:pid(1064918)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:10.394 PST [1064931] LOG:  database system is ready to accept connections
+23:58:10.480 INFO  [postgres:pid(1064918)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:58:10.480 INFO  [postgres:pid(1064918)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:58:10.522 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] i.z.t.d.p.embedded.EmbeddedPostgres - eda6f715-9c0b-4d7c-9d7b-cfd14e56e35c postmaster startup finished in 00:00:00.147
+23:58:10.673 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:33289/postgres?user=postgres (PostgreSQL 14.10)
+23:58:10.719 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+23:58:10.722 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbValidate - Successfully validated 166 migrations (execution time 00:00.034s)
+23:58:10.729 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+23:58:10.749 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+23:58:10.754 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+23:58:10.764 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+23:58:10.769 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+23:58:10.774 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+23:58:10.779 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+23:58:10.781 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+23:58:10.784 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+23:58:10.787 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+23:58:10.790 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+23:58:10.793 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+23:58:10.797 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+23:58:10.802 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+23:58:10.804 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+23:58:10.806 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+23:58:10.808 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+23:58:10.811 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+23:58:10.814 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+23:58:10.817 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+23:58:10.820 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+23:58:10.822 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+23:58:10.823 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+23:58:10.825 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+23:58:10.828 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+23:58:10.831 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+23:58:10.833 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+23:58:10.835 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+23:58:10.837 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+23:58:10.839 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+23:58:10.841 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+23:58:10.843 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+23:58:10.845 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+23:58:10.847 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+23:58:10.852 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+23:58:10.858 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+23:58:10.863 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+23:58:10.868 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+23:58:10.873 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+23:58:10.876 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+23:58:10.880 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+23:58:10.881 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+23:58:10.885 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+23:58:10.888 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+23:58:10.890 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+23:58:10.893 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+23:58:10.895 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+23:58:10.897 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+23:58:10.899 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+23:58:10.902 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+23:58:10.904 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+23:58:10.906 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+23:58:10.908 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+23:58:10.909 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+23:58:10.911 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+23:58:10.913 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+23:58:10.914 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+23:58:10.917 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+23:58:10.919 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+23:58:10.921 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+23:58:10.922 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+23:58:10.924 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+23:58:10.926 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+23:58:10.929 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+23:58:10.933 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+23:58:10.937 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+23:58:10.939 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+23:58:10.942 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+23:58:10.944 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+23:58:10.945 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+23:58:10.947 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+23:58:10.949 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+23:58:10.951 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+23:58:10.953 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+23:58:10.954 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+23:58:10.956 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+23:58:10.959 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+23:58:10.961 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+23:58:10.964 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+23:58:10.967 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+23:58:10.970 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+23:58:10.972 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+23:58:10.976 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+23:58:10.980 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+23:58:10.982 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+23:58:10.985 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+23:58:10.990 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+23:58:10.994 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+23:58:10.996 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+23:58:10.998 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+23:58:11.000 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+23:58:11.003 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+23:58:11.008 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+23:58:11.011 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+23:58:11.014 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+23:58:11.017 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+23:58:11.025 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+23:58:11.050 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+23:58:11.052 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+23:58:11.054 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+23:58:11.059 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+23:58:11.069 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+23:58:11.071 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+23:58:11.074 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+23:58:11.077 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+23:58:11.078 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+23:58:11.081 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+23:58:11.083 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+23:58:11.086 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+23:58:11.090 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+23:58:11.092 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+23:58:11.094 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+23:58:11.098 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+23:58:11.101 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+23:58:11.103 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+23:58:11.105 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+23:58:11.112 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+23:58:11.115 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+23:58:11.118 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+23:58:11.122 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+23:58:11.124 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+23:58:11.126 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+23:58:11.128 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+23:58:11.130 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+23:58:11.132 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+23:58:11.132 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+23:58:11.135 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+23:58:11.137 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+23:58:11.139 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+23:58:11.143 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+23:58:11.144 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+23:58:11.146 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+23:58:11.148 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+23:58:11.150 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+23:58:11.151 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+23:58:11.154 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+23:58:11.158 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+23:58:11.160 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+23:58:11.162 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+23:58:11.166 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+23:58:11.170 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+23:58:11.171 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+23:58:11.178 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+23:58:11.179 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+23:58:11.182 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+23:58:11.184 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+23:58:11.186 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+23:58:11.188 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+23:58:11.192 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+23:58:11.197 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+23:58:11.199 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+23:58:11.203 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+23:58:11.206 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+23:58:11.211 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+23:58:11.213 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+23:58:11.215 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+23:58:11.219 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+23:58:11.222 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+23:58:11.224 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+23:58:11.226 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+23:58:11.228 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+23:58:11.231 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+23:58:11.240 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+23:58:11.244 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+23:58:11.246 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+23:58:11.251 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+23:58:11.256 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+23:58:11.259 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+23:58:11.260 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+23:58:11.263 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+23:58:11.268 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "171 - add twitch source"
+23:58:11.273 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "172 - webhook incremental sync"
+23:58:11.277 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "173 - add webhook signing secrets"
+23:58:11.281 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "174 - delete unread node snapshots"
+23:58:11.287 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Successfully applied 166 migrations to schema "public", now at version v174 (execution time 00:00.177s)
+23:58:11.353 INFO  [postgres:pid(1064918)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:11.353 PST [1064931] LOG:  received fast shutdown request
+23:58:11.353 INFO  [postgres:pid(1064918)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:11.353 PST [1064931] LOG:  aborting any active transactions
+23:58:11.453 INFO  [pg_ctl:pid(1065830)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:58:11.453 INFO  [pg_ctl:pid(1065830)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:58:11.454 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] i.z.t.d.p.embedded.EmbeddedPostgres - eda6f715-9c0b-4d7c-9d7b-cfd14e56e35c shut down postmaster in 00:00:00.102
+23:58:11.498 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+23:58:11.498 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+23:58:11.498 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:11.499 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+23:58:11.499 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+23:58:11.499 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:11.499 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+23:58:11.499 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:11.499 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epgprep6934928023293872775 ... ok
+23:58:11.499 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+23:58:11.499 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+23:58:11.506 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+23:58:11.517 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+23:58:11.524 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+23:58:11.524 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+23:58:11.587 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+23:58:11.781 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+23:58:11.786 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+23:58:11.786 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:11.786 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+23:58:11.786 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:11.786 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epgprep6934928023293872775 -l logfile start
+23:58:11.786 INFO  [initdb:pid(1065838)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:11.787 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] i.z.t.d.p.embedded.EmbeddedPostgres - 1eb1137c-c5e2-4166-8771-05895fe00830 initdb completed in 00:00:00.294
+23:58:11.788 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] i.z.t.d.p.embedded.EmbeddedPostgres - 1eb1137c-c5e2-4166-8771-05895fe00830 postmaster started as Process[pid=1065854, exitValue="not exited"] on port 38835.  Waiting up to PT10S for server startup to finish.
+23:58:11.804 INFO  [postgres:pid(1065854)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:11.804 PST [1065857] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:58:11.805 INFO  [postgres:pid(1065854)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:11.805 PST [1065857] LOG:  listening on IPv6 address "::1", port 38835
+23:58:11.805 INFO  [postgres:pid(1065854)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:11.805 PST [1065857] LOG:  listening on IPv4 address "127.0.0.1", port 38835
+23:58:11.805 INFO  [postgres:pid(1065854)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:11.805 PST [1065857] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38835"
+23:58:11.806 INFO  [postgres:pid(1065854)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:11.806 PST [1065858] LOG:  database system was shut down at 2026-12-27 23:58:11 PST
+23:58:11.808 INFO  [postgres:pid(1065854)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:11.808 PST [1065857] LOG:  database system is ready to accept connections
+23:58:11.892 INFO  [postgres:pid(1065854)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:58:11.892 INFO  [postgres:pid(1065854)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:58:11.894 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] i.z.t.d.p.embedded.EmbeddedPostgres - 1eb1137c-c5e2-4166-8771-05895fe00830 postmaster startup finished in 00:00:00.106
+23:58:11.912 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:38835/postgres?user=postgres (PostgreSQL 14.10)
+23:58:11.925 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+23:58:11.925 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbValidate - Successfully validated 166 migrations (execution time 00:00.009s)
+23:58:11.928 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+23:58:11.934 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+23:58:11.935 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+23:58:11.939 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+23:58:11.941 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+23:58:11.942 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+23:58:11.944 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+23:58:11.946 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+23:58:11.948 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+23:58:11.950 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+23:58:11.951 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+23:58:11.952 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+23:58:11.954 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+23:58:11.957 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+23:58:11.958 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+23:58:11.959 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+23:58:11.960 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+23:58:11.961 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+23:58:11.964 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+23:58:11.966 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+23:58:11.967 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+23:58:11.968 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+23:58:11.969 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+23:58:11.971 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+23:58:11.973 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+23:58:11.975 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+23:58:11.976 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+23:58:11.978 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+23:58:11.979 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+23:58:11.980 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+23:58:11.981 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+23:58:11.983 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+23:58:11.984 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+23:58:11.985 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+23:58:11.987 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+23:58:11.992 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+23:58:11.994 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+23:58:11.998 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+23:58:12.003 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+23:58:12.005 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+23:58:12.009 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+23:58:12.010 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+23:58:12.013 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+23:58:12.015 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+23:58:12.017 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+23:58:12.020 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+23:58:12.021 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+23:58:12.023 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+23:58:12.025 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+23:58:12.027 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+23:58:12.029 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+23:58:12.030 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+23:58:12.032 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+23:58:12.033 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+23:58:12.035 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+23:58:12.036 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+23:58:12.038 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+23:58:12.040 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+23:58:12.041 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+23:58:12.042 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+23:58:12.044 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+23:58:12.045 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+23:58:12.048 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+23:58:12.051 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+23:58:12.054 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+23:58:12.056 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+23:58:12.057 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+23:58:12.059 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+23:58:12.060 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+23:58:12.061 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+23:58:12.063 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+23:58:12.064 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+23:58:12.065 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+23:58:12.067 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+23:58:12.068 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+23:58:12.069 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+23:58:12.072 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+23:58:12.074 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+23:58:12.076 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+23:58:12.078 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+23:58:12.080 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+23:58:12.081 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+23:58:12.084 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+23:58:12.086 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+23:58:12.088 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+23:58:12.091 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+23:58:12.092 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+23:58:12.095 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+23:58:12.096 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+23:58:12.097 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+23:58:12.098 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+23:58:12.101 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+23:58:12.104 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+23:58:12.108 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+23:58:12.111 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+23:58:12.114 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+23:58:12.122 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+23:58:12.146 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+23:58:12.148 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+23:58:12.149 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+23:58:12.152 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+23:58:12.162 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+23:58:12.164 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+23:58:12.166 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+23:58:12.169 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+23:58:12.170 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+23:58:12.173 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+23:58:12.174 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+23:58:12.177 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+23:58:12.181 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+23:58:12.182 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+23:58:12.184 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+23:58:12.186 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+23:58:12.189 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+23:58:12.190 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+23:58:12.192 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+23:58:12.198 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+23:58:12.201 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+23:58:12.203 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+23:58:12.207 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+23:58:12.209 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+23:58:12.211 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+23:58:12.213 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+23:58:12.215 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+23:58:12.216 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+23:58:12.216 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+23:58:12.218 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+23:58:12.220 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+23:58:12.222 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+23:58:12.224 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+23:58:12.225 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+23:58:12.227 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+23:58:12.228 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+23:58:12.229 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+23:58:12.230 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+23:58:12.231 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+23:58:12.234 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+23:58:12.236 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+23:58:12.238 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+23:58:12.241 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+23:58:12.244 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+23:58:12.246 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+23:58:12.250 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+23:58:12.251 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+23:58:12.253 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+23:58:12.254 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+23:58:12.255 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+23:58:12.257 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+23:58:12.259 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+23:58:12.262 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+23:58:12.263 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+23:58:12.265 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+23:58:12.267 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+23:58:12.269 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+23:58:12.271 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+23:58:12.273 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+23:58:12.274 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+23:58:12.275 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+23:58:12.277 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+23:58:12.278 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+23:58:12.280 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+23:58:12.282 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+23:58:12.288 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+23:58:12.290 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+23:58:12.292 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+23:58:12.295 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+23:58:12.298 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+23:58:12.299 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+23:58:12.301 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+23:58:12.302 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+23:58:12.307 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "171 - add twitch source"
+23:58:12.311 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "172 - webhook incremental sync"
+23:58:12.314 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "173 - add webhook signing secrets"
+23:58:12.317 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "174 - delete unread node snapshots"
+23:58:12.319 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Successfully applied 166 migrations to schema "public", now at version v174 (execution time 00:00.134s)
+23:58:12.325 INFO  [postgres:pid(1065854)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:12.325 PST [1065857] LOG:  received fast shutdown request
+23:58:12.326 INFO  [postgres:pid(1065854)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:12.325 PST [1065857] LOG:  aborting any active transactions
+23:58:12.426 INFO  [pg_ctl:pid(1065895)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:58:12.426 INFO  [pg_ctl:pid(1065895)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:58:12.426 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] i.z.t.d.p.embedded.EmbeddedPostgres - 1eb1137c-c5e2-4166-8771-05895fe00830 shut down postmaster in 00:00:00.102
+23:58:12.427 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/epgprep6934928023293872775
+23:58:12.474 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] i.z.t.d.p.embedded.EmbeddedPostgres - 2bc933b7-97fb-4d10-a951-429a7678a8bd postmaster started as Process[pid=1065921, exitValue="not exited"] on port 46777.  Waiting up to PT10S for server startup to finish.
+23:58:12.490 INFO  [postgres:pid(1065921)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:12.490 PST [1065924] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:58:12.491 INFO  [postgres:pid(1065921)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:12.491 PST [1065924] LOG:  listening on IPv6 address "::1", port 46777
+23:58:12.491 INFO  [postgres:pid(1065921)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:12.491 PST [1065924] LOG:  listening on IPv4 address "127.0.0.1", port 46777
+23:58:12.491 INFO  [postgres:pid(1065921)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:12.491 PST [1065924] LOG:  listening on Unix socket "/tmp/.s.PGSQL.46777"
+23:58:12.492 INFO  [postgres:pid(1065921)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:12.492 PST [1065925] LOG:  database system was shut down at 2026-12-27 23:58:12 PST
+23:58:12.493 INFO  [postgres:pid(1065921)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:12.493 PST [1065924] LOG:  database system is ready to accept connections
+23:58:12.579 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] i.z.t.d.p.embedded.EmbeddedPostgres - 2bc933b7-97fb-4d10-a951-429a7678a8bd postmaster startup finished in 00:00:00.105
+23:58:12.579 INFO  [postgres:pid(1065921)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:58:12.579 INFO  [postgres:pid(1065921)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:58:12.596 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:46777/postgres?user=postgres (PostgreSQL 14.10)
+23:58:12.610 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbValidate - Successfully validated 166 migrations (execution time 00:00.010s)
+23:58:12.614 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Current version of schema "public": 174
+23:58:12.614 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+23:58:12.653 INFO  [postgres:pid(1065921)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:12.653 PST [1065924] LOG:  received fast shutdown request
+23:58:12.653 INFO  [postgres:pid(1065921)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:12.653 PST [1065924] LOG:  aborting any active transactions
+23:58:12.754 INFO  [pg_ctl:pid(1065952)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:58:12.754 INFO  [pg_ctl:pid(1065952)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:58:12.754 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterEqualitySpec] i.z.t.d.p.embedded.EmbeddedPostgres - 2bc933b7-97fb-4d10-a951-429a7678a8bd shut down postmaster in 00:00:00.102
+[info] - should equal a database migrated from empty, with content in every section expected to have it *** FAILED ***
+[info]   Vector("columns: only expected  / only actual public | planted_extra | 1 | id | integer | f | null | null |  |  | null", "relations: only expected public | dashboards | r | postgres | {postgres=arwdDxt/postgres,helio_privileged=arwd/postgres} | t | t | null | p | d / only actual public | dashboards | r | postgres | {postgres=arwdDxt/postgres,helio_privileged=arwd/postgres} | t | f | null | p | d; public | planted_extra | r | postgres | {postgres=arwdDxt/postgres,helio_privileged=arwd/postgres} | f | f | null | p | d", "roles: only expected helio_privileged | f | t | f | f | f | f | t | -1 | null | t / only actual helio_privileged | f | t | f | f | f | f | f | -1 | null | t", "rows: only expected  / only actual public.planted_extra has 0 row(s)", "types: only expected  / only actual public | _planted_extra | b | postgres | null | null; public | planted_extra | c | postgres | null | null") was not empty (PreparedClusterEqualitySpec.scala:36)
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 3 seconds, 315 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.testkit.PreparedClusterEqualitySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 5 s, cache 93%, 27 disk cache hits, 2 onsite tasks
+exit 1

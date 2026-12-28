@@ -33,7 +33,9 @@ import {
 // Throwaway users are recorded by registerUser and deleted by exact id in the run's global teardown.
 
 for (const theme of ["light", "dark"] as const) {
-  for (const viewport of VIEWPORTS) {
+  // One theme per size: light at desktop, dark on the phone. No assertion here reads a colour.
+  // sweep: desktop and phone lay the card out differently
+  for (const viewport of VIEWPORTS.filter((v) => (v.name === "desktop") === (theme === "light"))) {
     test(`insight: author, two cited sentences, chip popover focus, public viewer (${theme} ${viewport.name})`, async ({
       page,
       request,

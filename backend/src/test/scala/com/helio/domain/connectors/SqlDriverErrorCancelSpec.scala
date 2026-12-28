@@ -36,7 +36,7 @@ class SqlDriverErrorCancelSpec extends AnyWordSpec with Matchers {
   "a postgresql cancel connection that meets a driver error" should {
 
     "leave later query timeouts working" in {
-      val postgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+      val postgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
       try {
         val config = SqlTestTls.insecure(SqlSourceConfig("postgresql", "db.cancel-error.invalid", postgres.getPort, "postgres", "postgres", "postgres", "SELECT 1"))
         val conn   = open(config, InetAddress.getByName("127.0.0.1"))

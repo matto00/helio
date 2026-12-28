@@ -3,25 +3,18 @@ import { expect, test } from "@playwright/test";
 import { evidencePath } from "./support/evidencePath";
 import { assertTypeStyleActive, seedTypeStyle, type TypeStyle } from "./support/typeStyle";
 import { holdRequests, renderedFaces, seedHome, spread } from "./support/homeLoadProbe";
-import {
-  TOLERANCE,
-  setup,
-  loadHome,
-  lastSettled,
-  describeHomeLoadMatrix,
-} from "./support/hel1665-home-phone-stability";
+import { TOLERANCE, setup, loadHome, lastSettled } from "./support/hel1665-home-phone-stability";
 
 // HEL-1665 -- Home's run timeline must not move while Home loads. The shelf heading used to grow ~31px when the
 // "All N" link mounted, and the skeleton cards, the runs card's legend and the opening line's placeholder each
 // differed from their loaded form. This spec holds `GET /api/dashboards` and `GET /api/home-summary`, releases them
 // one at a time (both orders) and samples the runs card's top, the top of its content and the shelf's top on EVERY
 // animation frame from first paint to settle. Tolerance 0.5px (sub-pixel layout rounding only).
-// Part of HEL-1665 split by HEL-1778 (hel1665-home-phone-stability.spec.ts): the dark dashboards first part; shared code in support/hel1665-home-phone-stability.ts.
+// Part of HEL-1665 split by HEL-1778 (hel1665-home-phone-stability.spec.ts): the sentence-measure and type-style tests,
+// light theme (the file keeps its old name so recorded timings still match; HEL-2299 removed its dark load matrix).
 
 test.describe.configure({ mode: "parallel" });
 test.setTimeout(180_000);
-
-describeHomeLoadMatrix("dark", "dashboards-first");
 
 // HEL-1737: the REAL opening sentence keeps the web font's own 40ch width and line count at desktop (the cap is now a
 // font-independent `em` measure equal to the web font's 40ch, so it no longer follows the rendered face). The
@@ -32,7 +25,7 @@ const MEASURE_CASES: { style: TypeStyle; web: string; lines: number }[] = [
   { style: "serif", web: "Fraunces", lines: 2 },
   { style: "mono", web: "JetBrains Mono", lines: 3 },
 ];
-for (const theme of ["light", "dark"] as const) {
+for (const theme of ["light"] as const) {
   for (const { style, web, lines } of MEASURE_CASES) {
     test(`Home settled at 1280x900 (${style} ${theme}): a long opening sentence keeps the web font's 40ch width and its line count`, async ({
       page,

@@ -17,7 +17,7 @@ import scala.concurrent.Future
 class SqlConnectionPoolSpec extends AnyWordSpec with Matchers with SqlPoolSpecSupport with BeforeAndAfterAll {
 
   private var embedded: EmbeddedPostgres = _
-  override def beforeAll(): Unit = embedded = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+  override def beforeAll(): Unit = embedded = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
   override def afterAll(): Unit  = embedded.close()
 
   "a saved postgresql source" should {

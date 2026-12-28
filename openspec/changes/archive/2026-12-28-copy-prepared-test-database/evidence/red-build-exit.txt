@@ -1,0 +1,1000 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/project
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/build.sbt:244:8 [0m[0m
+[33m244 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/build.sbt:245:8 [0m[0m
+[33m245 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/build.sbt:246:8 [0m[0m
+[33m246 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/build.sbt:247:8 [0m[0m
+[33m247 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/build.sbt:248:8 [0m[0m
+[33m248 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/build.sbt:249:8 [0m[0m
+[33m249 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/build.sbt:251:8 [0m[0m
+[33m251 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/build.sbt:252:8 [0m[0m
+[33m252 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/build.sbt:253:8 [0m[0m
+[33m253 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/build.sbt:254:8 [0m[0m
+[33m254 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/build.sbt:255:8 [0m[0m
+[33m255 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/build.sbt:256:8 [0m[0m
+[33m256 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/build.sbt:263:8 [0m[0m
+[33m263 |[0m        exclude([32m"commons-pool"[0m, [32m"commons-pool"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1824 Scala sources to /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/infrastructure/persistence/dashboards/DashboardLayoutRepairRlsSpec.scala:165:17: reference to ctx is ambiguous;
+[warn] it is both defined in the enclosing class DashboardLayoutRepairRlsSpec and inherited in the enclosing anonymous class as value ctx (defined in class DashboardRepository)
+[warn] In Scala 2, symbols inherited from a superclass shadow symbols defined in an outer scope.
+[warn] Such references are ambiguous in Scala 3. To continue using the inherited symbol, write `this.ctx`.
+[warn] Or use `-Wconf:msg=legacy-binding:s` to silence this warning. [quickfixable]
+[warn]           await(ctx.withSystemContext(sqlu"""UPDATE dashboards SET layout = $concurrent WHERE id = ${i.value}"""))
+[warn]                 ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/dashboards/SharedDashboardPanelsSeamSpec.scala:27:44: match may not be exhaustive.
+[warn] It would fail on the following inputs: JsFalse, JsTrue
+[warn]   private def shape(v: JsValue): JsValue = v match {
+[warn]                                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/domain/model/DataSourceSpec.scala:63:46: match may not be exhaustive.
+[warn] It would fail on the following inputs: GcsSource(_, _, _, _, _, _, _, _), S3Source(_, _, _, _, _, _, _, _), SnowflakeSource(_, _, _, _, _, _, _, _), TwitchSource(_, _, _, _, _, _, _, _), WebhookSource(_, _, _, _, _, _, _, _)
+[warn]       def describe(ds: DataSource): String = ds match {
+[warn]                                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/pipelines/WebhookAutoRunStreamSpec.scala:71:32: match may not be exhaustive.
+[warn] It would fail on the following inputs: Vector0, Vector1(), Vector2(), Vector3(), Vector4(), Vector5(), Vector6()
+[warn]         own.sliding(2).foreach { case Vector(a, b) => (b - a) should (be >= 60L and be <= 332L) }
+[warn]                                ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/pipelines/WebhookAutoRunStreamSpec.scala:101:31: match may not be exhaustive.
+[warn] It would fail on the following inputs: Vector0, Vector1(), Vector2(), Vector3(), Vector4(), Vector5(), Vector6()
+[warn]       auto.sliding(2).foreach { case Vector(a, b) => (b - a) should be >= 60L }
+[warn]                               ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/testsupport/DraftRaceFixture.scala:198:22: match may not be exhaustive.
+[warn] It would fail on the following input: ThreeSession
+[warn]       val (sf, wf) = order match {
+[warn]                      ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/ApiRoutesAlertHistoryWiringSpec.scala:129:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, output: OutputId, thresholdRule: AlertRuleId, baselineRule: AlertRuleId)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/http/CuratedDecodeGuardSpec.scala:24:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Call(file: String, line: Int, name: String, arg: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/http/MalformedBodyNoEchoSpec.scala:113:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Probe(label: String, method: HttpMethod, uri: () => String, auth: Auth, wrong: Option[String => String], trunc: Option[String => String], expect: Int = 400)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/protocols/InsightSeamSpec.scala:72:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Leg(name: String, method: String, path: String, request: Option[JsValue], status: Int, response: JsValue)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthBindingRoutesSpec.scala:31:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Started(state: String, url: String, cookie: Option[HttpCookie], noStore: Boolean)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/auth/PasswordResetRoutesSupport.scala:19:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Answer(status: Int, body: String, headers: Seq[(String, String)])
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/dashboards/PanelListCardinalityKeysSpec.scala:41:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(dash: String, pipeLive1: String, pipeLive2: String, outRemoved: String, pipeRemoved: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/dashboards/PublicRouteOwnerIdLeakApiSpec.scala:156:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(rowsPanel: String, insightPanel: String, formPanel: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/dashboards/SharedDashboardOutputRoutesRlsSpec.scala:45:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fixture(dash: String, outputA: String, pointId: String, outputB: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/folders/ResourceFolderRoutesSpec.scala:16:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Kind(name: String, folders: String, items: String, seed: (String, String) => String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/folders/ResourceFolderSeamSpec.scala:24:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Case(folders: String, items: String, seed: String => String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/pipelines/BilledSourceEditorReadsSpec.scala:34:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class World(label: String, pipelineId: String, sourceId: String, stepId: String, bareStepId: String, outputId: String, runId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/pipelines/BilledSourceRefusalSpec.scala:19:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Built(id: String, rootIds: Vector[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/pipelines/DraftPreviewHeapSpec.scala:180:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, deltasMb: Seq[Double], steps: Int, errors: Int, bytes: Int, messages: Vector[String]) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/pipelines/StoredRootClaimSpec.scala:83:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Case(label: String, request: (String, Vector[String]) => HttpRequest, granted: StatusCodes.Success)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/pipelines/StoredRootReadCountsSpec.scala:31:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Counts(full: Long, projected: Long)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/pipelines/WideSchemaAnalysisClaimSpec.scala:71:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Read(label: String, request: (String, String) => HttpRequest)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/pipelines/WideSchemaReadFixture.scala:28:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Wide(id: String, marker: String, name: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/pipelines/WideSchemaReadFixture.scala:101:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class WorkspaceServices(search: WorkspaceSearchService, context: WorkspaceContextService)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/sources/HeaderRowLimitRoutesSpec.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Wide(route: Route, config: String, sourceId: String, createStatus: StatusCode, createBody: JsObject)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/sources/WebhookRoundTripSpec.scala:26:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Target(id: String, token: String, pipeline: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/sources/WideSchemaListMeasureSpec.scala:106:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Slot(id: String, lo: Int, hi: Int, version: Timestamp)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/api/routes/telemetry/ProductEventRoutesSpec.scala:46:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Repos(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/domain/connectors/BigQueryPagedStub.scala:25:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Table(cols: Int, total: Int, cell: (Int, Int) => String) {
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/domain/connectors/BigQueryPagedStub.scala:31:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Reply(maxResults: Int, offset: Int, rows: Int, bytes: Int)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/domain/connectors/BigQueryStub.scala:28:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Seen(method: String, path: String, query: String, body: String) {
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/domain/connectors/DefaultReadHeapSpec.scala:41:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, bytes: Long, values: Long, keys: Long, scanMs: Double, readingMb: Double, postMb: Double, detail: String, widest: Long = 0L,
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/domain/connectors/GcsStub.scala:27:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Seen(method: String, path: String, query: String, authorization: Option[String]) {
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/domain/connectors/GoogleSheetsDriverReadSpec.scala:39:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seen(method: String, path: String, authorization: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/domain/connectors/LargeReadHeapSpec.scala:39:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, inPermitMb: Double, postReleaseMb: Double, detail: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/domain/connectors/ParseEstimateFitSpec.scala:13:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Row(name: String, values: Long, keys: Long, bytes: Long, widest: Long, liveMib: Double)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/domain/connectors/RestRateLimitRetrySpec.scala:40:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Err(code: Int, body: String = "slow down", retryAfter: Option[String] = None) extends Resp
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/domain/connectors/RestRowShapeCornersSpec.scala:18:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Corner(label: String, names: Vector[String], rows: Int)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/domain/connectors/SourceRowsFairnessWorkloadSpec.scala:32:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Small(arrivedMs: Long, waitedMs: Long, granted: Boolean)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:34:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seen(method: String, uri: String, headers: Vector[(String, String)], body: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/domain/engine/FatalErrorHandlingSpec.scala:25:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ThrowingStep(id: PipelineStepId, error: Throwable) extends PipelineStep {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/domain/engine/FatalErrorHandlingSpec.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ReturningStep(id: PipelineStepId, error: Throwable) extends PipelineStep {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/infrastructure/persistence/NodePayloadTrimPurgeLockOrderSpec.scala:103:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Scenario(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/infrastructure/persistence/panels/LockRaceSupport.scala:187:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class TwoRootPipeline(pipelineId: String, root1: String, root2: String, source1: String, source2: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PartDeleteSnapshotRowsSpec.scala:57:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(p: TwoRootPipeline, a: String, b: String, t: String, outA: String, outB: String, outT: String, outR2: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/auth/SecretFieldSpec.scala:10:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class FakeConfig(secret: String, other: String)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/panels/FormSubmitEditorRlsSpec.scala:147:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(dashboardId: String, sourceId: String, panelId: PanelId, pipelineId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewOutputContextSpec.scala:144:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:174:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Graph(owner: AuthenticatedUser, pid: String, srcId: String, s1: String, s2: String, s3: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:197:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Scenario(user: AuthenticatedUser, edit: Edit, direct: () => Future[Either[ServiceError, Any]], snapshot: () => String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:198:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Entry(family: String, name: String, accept: Boolean)(val build: () => Scenario)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoCombinedConnectorWiringSpec.scala:17:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Created(applicationId: String, source: RestSource, connector: Connector)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/pipelines/FireTimeRunConfigGateSupport.scala:121:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Scenario(owner: UserId, dsId: DataSourceId, pid: PipelineId) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/pipelines/Hel1661GranteeAnalyzeVerdictSpec.scala:101:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, owner: AuthenticatedUser, editor: AuthenticatedUser, viewer: AuthenticatedUser, stranger: AuthenticatedUser)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/pipelines/Hel1799GranteeConciseAnalyzeSpec.scala:91:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, owner: AuthenticatedUser, editor: AuthenticatedUser, viewer: AuthenticatedUser, stranger: AuthenticatedUser) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/pipelines/LateFinisherSpecBase.scala:213:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(owner: String, p: PayloadFx) { def pid: PipelineId = p.pid }
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/pipelines/LiveRunReaperSpec.scala:104:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(owner: AuthenticatedUser, pid: PipelineId, targetId: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/pipelines/PipelineDeleteLateWriteRaceSpec.scala:140:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(secondWaited: Boolean, first: Try[Any], second: Try[Any])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/pipelines/PipelineRunEditorPersistenceSupport.scala:196:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class RunRow(status: String, rowCount: Option[Int], errorLog: Option[String])
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/pipelines/PipelineRunEditorPersistenceSupport.scala:197:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class LastRun(status: Option[String], at: Option[String], rowCount: Option[Long], truncated: Option[Boolean])
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceOutputHistorySpec.scala:80:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, rootOutput: String, stepOutput: String, assertStepId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTerminalOrderingHarnessSupport.scala:68:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Harness(
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTerminalOrderingHarnessSupport.scala:119:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(owner: AuthenticatedUser, pid: PipelineId, sourceId: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/pipelines/RunPathHeapSpec.scala:114:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, mode: String, deltaMb: Double, outcome: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/pipelines/WebhookAutoRunPileupSpec.scala:17:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(before: Vector[Int], after: Vector[Int], capRefusals: Int)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:195:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(accepted: Boolean, message: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:200:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Entry(family: String, name: String, accept: Boolean, fragment: String = "", rewordedFetch: Boolean = false)(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/sources/DatasetWriteSubmitLatencySpec.scala:170:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fixture(write: () => Vector[EvaluatedPipeline.Denied], aiPipelineIds: Vector[PipelineId])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/sources/GoogleSheetsSourceFlowSpec.scala:54:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seen(path: String, query: String, authorization: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSupport.scala:214:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(id: String, outputId: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/workspace/WorkspaceSearchServiceSupport.scala:134:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/services/workspace/WorkspaceTeardownServiceSupport.scala:172:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(id: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/testsupport/AssistantStandingsFixture.scala:189:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Standings(
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/testsupport/ConverseSocketHarness.scala:79:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Wire(status: Int, headers: Vector[(String, String)], body: String, elapsedMs: Long) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/testsupport/DraftPreviewApiFixture.scala:48:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Preview(status: StatusCode, contentType: String, body: String) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/testsupport/InsightRenderFixture.scala:92:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Fx(pid: PipelineId, owner: String, insight: OutputId, metric: OutputId, dsId: String, stepId: PipelineStepId)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/testsupport/IpLimitTestSupport.scala:17:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Line(level: String, text: String)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/testsupport/NodePayloadFixtures.scala:20:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class PayloadFx(pid: PipelineId, stepId: PipelineStepId, optedOutput: String, plainOutput: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/testsupport/PartDeleteRaceSupport.scala:126:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(p: TwoRootPipeline, stepA: String, outA: String, outRoot1: String, outRoot2: String) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/testsupport/PartDeleteRaceSupport.scala:171:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Delete(label: String, run: Fx => () => Future[Any], emptiesRoot: Boolean)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/testsupport/PartDeleteRaceSupport.scala:219:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Outcome(secondWaited: Boolean, writer: Try[Any], delete: Try[Any])
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/testsupport/ProvenanceFixtures.scala:29:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Built(pipelineId: PipelineId, sources: Vector[DataSource], roots: Vector[PipelineRoot])
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/src/test/scala/com/helio/testsupport/WebhookAutoRunSupport.scala:32:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Row(fireAt: Instant, claimed: Boolean, armedByDelivery: Boolean, notBefore: Option[Instant])
+[warn]                              ^
+[warn] 4 deprecations
+[warn] 147 deprecations (since 1.1.0)
+[warn] 1 deprecation (since 19)
+[warn] 3 deprecations (since 2.13.2)
+[warn] 1 deprecation (since 2.13.7)
+[warn] 17 deprecations (since Akka HTTP 10.1.11)
+[warn] 173 deprecations in total; re-run with -deprecation for details
+[warn] 3 feature warnings; re-run with -feature for details
+[warn] 92 warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] PreparedClusterSpec:
+[info] building the prepared cluster
+03:37:53,166 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:37:53,167 |-INFO in ch.qos.logback.classic.util.ContextInitializer@572636e8 - No custom configurators were discovered as a service.
+03:37:53,167 |-INFO in ch.qos.logback.classic.util.ContextInitializer@572636e8 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:37:53,168 |-INFO in ch.qos.logback.classic.util.ContextInitializer@572636e8 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:37:53,170 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:37:53,172 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:37:53,213 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:37:53,216 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@6724930c - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:37:53,216 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:37:53,223 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:37:53,224 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@6724930c - value "plain" substituted for "${LOG_APPENDER}"
+03:37:53,224 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:37:53,224 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:37:53,225 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:37:53,229 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:37:53,262 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:37:53,262 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:37:53,262 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:37:53,263 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@6724930c - value "INFO" substituted for "${LOG_LEVEL}"
+03:37:53,263 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:37:53,263 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@6724930c - value "plain" substituted for "${LOG_APPENDER}"
+03:37:53,263 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:37:53,264 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@239135bb - End of configuration.
+03:37:53,264 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@38dfa323 - Registering current configuration as safe fallback point
+03:37:53,267 |-INFO in ch.qos.logback.classic.util.ContextInitializer@572636e8 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 96 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+03:37:53.277 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+03:37:53.293 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+03:37:53.295 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+03:37:53.331 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+03:37:53.340 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+03:37:53.340 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+03:37:53.341 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:53.341 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+03:37:53.341 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+03:37:53.341 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:53.341 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+03:37:53.341 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:53.341 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/hel2301-build7988428538964073441 ... ok
+03:37:53.341 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+03:37:53.341 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+03:37:53.348 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+03:37:53.361 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+03:37:53.368 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+03:37:53.369 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+03:37:53.443 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+03:37:53.692 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+03:37:53.697 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+03:37:53.698 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:53.698 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+03:37:53.698 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:53.698 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/hel2301-build7988428538964073441 -l logfile start
+03:37:53.698 INFO  [initdb:pid(2502117)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:53.698 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 84f41932-1932-46df-9791-3095bf136764 initdb completed in 00:00:00.366
+03:37:53.702 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 84f41932-1932-46df-9791-3095bf136764 postmaster started as Process[pid=2502128, exitValue="not exited"] on port 45741.  Waiting up to PT10S for server startup to finish.
+03:37:53.720 INFO  [postgres:pid(2502128)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 03:37:53.720 PST [2502131] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+03:37:53.731 INFO  [postgres:pid(2502128)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:53.731 PST [2502131] LOG:  listening on IPv6 address "::1", port 45741
+03:37:53.731 INFO  [postgres:pid(2502128)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:53.731 PST [2502131] LOG:  listening on IPv4 address "127.0.0.1", port 45741
+03:37:53.731 INFO  [postgres:pid(2502128)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:53.731 PST [2502131] LOG:  listening on Unix socket "/tmp/.s.PGSQL.45741"
+03:37:53.732 INFO  [postgres:pid(2502128)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:53.732 PST [2502132] LOG:  database system was shut down at 2026-12-28 03:37:53 PST
+03:37:53.734 INFO  [postgres:pid(2502128)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:53.734 PST [2502131] LOG:  database system is ready to accept connections
+03:37:53.806 INFO  [postgres:pid(2502128)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+03:37:53.807 INFO  [postgres:pid(2502128)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+03:37:53.865 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 84f41932-1932-46df-9791-3095bf136764 postmaster startup finished in 00:00:00.164
+03:37:54.057 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:45741/postgres?user=postgres (PostgreSQL 14.10)
+03:37:54.076 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+03:37:54.077 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbValidate - Successfully validated 2 migrations (execution time 00:00.007s)
+03:37:54.086 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+03:37:54.110 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+03:37:54.115 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - a"
+03:37:54.126 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - b"
+03:37:54.128 INFO  [postgres:pid(2502128)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:54.126 PST [2502149] ERROR:  syntax error at end of input at character 24
+03:37:54.128 INFO  [postgres:pid(2502128)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:54.126 PST [2502149] STATEMENT:  CREATE TABLE nonsense (
+03:37:54.136 ERROR [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Migration of schema "public" to version "2 - b" failed! Changes successfully rolled back.
+03:37:54.241 INFO  [pg_ctl:pid(2502150)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+03:37:54.241 INFO  [pg_ctl:pid(2502150)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+03:37:54.241 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 84f41932-1932-46df-9791-3095bf136764 shut down postmaster in 00:00:00.102
+03:37:54.241 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/hel2301-build7988428538964073441
+03:37:54.296 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+03:37:54.296 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+03:37:54.296 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:54.296 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+03:37:54.296 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+03:37:54.296 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:54.296 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+03:37:54.296 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:54.296 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/hel2301-build5889011661954580126 ... ok
+03:37:54.296 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+03:37:54.296 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+03:37:54.306 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+03:37:54.323 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+03:37:54.331 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+03:37:54.331 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+03:37:54.410 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+03:37:54.635 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+03:37:54.640 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+03:37:54.640 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:54.640 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+03:37:54.640 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:54.640 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/hel2301-build5889011661954580126 -l logfile start
+03:37:54.640 INFO  [initdb:pid(2502158)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:54.640 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 3067ae1e-b413-4cc6-beb2-cd016c0777dc initdb completed in 00:00:00.358
+03:37:54.642 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 3067ae1e-b413-4cc6-beb2-cd016c0777dc postmaster started as Process[pid=2502178, exitValue="not exited"] on port 45555.  Waiting up to PT10S for server startup to finish.
+03:37:54.657 INFO  [postgres:pid(2502178)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 03:37:54.657 PST [2502181] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+03:37:54.658 INFO  [postgres:pid(2502178)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:54.658 PST [2502181] LOG:  listening on IPv6 address "::1", port 45555
+03:37:54.658 INFO  [postgres:pid(2502178)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:54.658 PST [2502181] LOG:  listening on IPv4 address "127.0.0.1", port 45555
+03:37:54.658 INFO  [postgres:pid(2502178)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:54.658 PST [2502181] LOG:  listening on Unix socket "/tmp/.s.PGSQL.45555"
+03:37:54.659 INFO  [postgres:pid(2502178)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:54.659 PST [2502182] LOG:  database system was shut down at 2026-12-28 03:37:54 PST
+03:37:54.660 INFO  [postgres:pid(2502178)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:54.660 PST [2502181] LOG:  database system is ready to accept connections
+03:37:54.746 INFO  [postgres:pid(2502178)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+03:37:54.746 INFO  [postgres:pid(2502178)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+03:37:54.747 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 3067ae1e-b413-4cc6-beb2-cd016c0777dc postmaster startup finished in 00:00:00.106
+03:37:54.763 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:45555/postgres?user=postgres (PostgreSQL 14.10)
+03:37:54.767 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+03:37:54.767 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbValidate - Successfully validated 1 migration (execution time 00:00.001s)
+03:37:54.770 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+03:37:54.777 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+03:37:54.778 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - a"
+03:37:54.782 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.000s)
+03:37:54.784 INFO  [postgres:pid(2502178)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:54.784 PST [2502181] LOG:  received fast shutdown request
+03:37:54.784 INFO  [postgres:pid(2502178)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:54.784 PST [2502181] LOG:  aborting any active transactions
+03:37:54.885 INFO  [pg_ctl:pid(2502195)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+03:37:54.885 INFO  [pg_ctl:pid(2502195)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+03:37:54.885 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 3067ae1e-b413-4cc6-beb2-cd016c0777dc shut down postmaster in 00:00:00.102
+03:37:54.885 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/hel2301-build5889011661954580126
+[info] - should fail the request when a migration fails half-way, publish nothing and build again next time
+03:37:54.900 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+03:37:54.900 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+03:37:54.900 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:54.900 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+03:37:54.900 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+03:37:54.900 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:54.900 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+03:37:54.900 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:54.900 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/hel2301-build14667585054826281418 ... ok
+03:37:54.900 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+03:37:54.900 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+03:37:54.906 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+03:37:54.916 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+03:37:54.922 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+03:37:54.922 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+03:37:54.982 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+03:37:55.171 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+03:37:55.175 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+03:37:55.175 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:55.175 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+03:37:55.175 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:55.175 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/hel2301-build14667585054826281418 -l logfile start
+03:37:55.175 INFO  [initdb:pid(2502207)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:55.176 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - b9da20e0-931e-4eb1-82ed-97268dc88fae initdb completed in 00:00:00.281
+03:37:55.177 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - b9da20e0-931e-4eb1-82ed-97268dc88fae postmaster started as Process[pid=2502218, exitValue="not exited"] on port 46875.  Waiting up to PT10S for server startup to finish.
+03:37:55.192 INFO  [postgres:pid(2502218)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 03:37:55.192 PST [2502221] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+03:37:55.193 INFO  [postgres:pid(2502218)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:55.193 PST [2502221] LOG:  listening on IPv6 address "::1", port 46875
+03:37:55.193 INFO  [postgres:pid(2502218)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:55.193 PST [2502221] LOG:  listening on IPv4 address "127.0.0.1", port 46875
+03:37:55.193 INFO  [postgres:pid(2502218)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:55.193 PST [2502221] LOG:  listening on Unix socket "/tmp/.s.PGSQL.46875"
+03:37:55.193 INFO  [postgres:pid(2502218)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:55.193 PST [2502222] LOG:  database system was shut down at 2026-12-28 03:37:55 PST
+03:37:55.195 INFO  [postgres:pid(2502218)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:55.195 PST [2502221] LOG:  database system is ready to accept connections
+03:37:55.281 INFO  [postgres:pid(2502218)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+03:37:55.281 INFO  [postgres:pid(2502218)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+03:37:55.282 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - b9da20e0-931e-4eb1-82ed-97268dc88fae postmaster startup finished in 00:00:00.106
+03:37:55.299 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:46875/postgres?user=postgres (PostgreSQL 14.10)
+03:37:55.302 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+03:37:55.302 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbValidate - Successfully validated 1 migration (execution time 00:00.001s)
+03:37:55.306 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+03:37:55.312 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+03:37:55.313 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - a"
+03:37:55.316 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.000s)
+03:37:55.318 INFO  [postgres:pid(2502218)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:55.318 PST [2502221] LOG:  received immediate shutdown request
+[info] - should refuse a folder whose server is still running, and stop that server
+03:37:55.444 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+03:37:55.444 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+03:37:55.444 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:55.444 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+03:37:55.444 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+03:37:55.444 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:55.444 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+03:37:55.444 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:55.444 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/hel2301-build9361619131096856820 ... ok
+03:37:55.444 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+03:37:55.444 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+03:37:55.450 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+03:37:55.459 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+03:37:55.465 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+03:37:55.465 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+03:37:55.523 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+03:37:55.713 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+03:37:55.719 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+03:37:55.719 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:55.719 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+03:37:55.719 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:55.719 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/hel2301-build9361619131096856820 -l logfile start
+03:37:55.719 INFO  [initdb:pid(2502236)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:55.719 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 9312025b-c7dd-4a82-b49f-39e8e941e1cf initdb completed in 00:00:00.281
+03:37:55.721 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 9312025b-c7dd-4a82-b49f-39e8e941e1cf postmaster started as Process[pid=2502247, exitValue="not exited"] on port 38191.  Waiting up to PT10S for server startup to finish.
+03:37:55.737 INFO  [postgres:pid(2502247)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 03:37:55.737 PST [2502250] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+03:37:55.738 INFO  [postgres:pid(2502247)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:55.738 PST [2502250] LOG:  listening on IPv6 address "::1", port 38191
+03:37:55.738 INFO  [postgres:pid(2502247)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:55.738 PST [2502250] LOG:  listening on IPv4 address "127.0.0.1", port 38191
+03:37:55.738 INFO  [postgres:pid(2502247)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:55.738 PST [2502250] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38191"
+03:37:55.738 INFO  [postgres:pid(2502247)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:55.738 PST [2502251] LOG:  database system was shut down at 2026-12-28 03:37:55 PST
+03:37:55.740 INFO  [postgres:pid(2502247)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:55.740 PST [2502250] LOG:  database system is ready to accept connections
+03:37:55.825 INFO  [postgres:pid(2502247)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+03:37:55.826 INFO  [postgres:pid(2502247)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+03:37:55.826 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 9312025b-c7dd-4a82-b49f-39e8e941e1cf postmaster startup finished in 00:00:00.106
+03:37:55.843 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:38191/postgres?user=postgres (PostgreSQL 14.10)
+03:37:55.847 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+03:37:55.847 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbValidate - Successfully validated 1 migration (execution time 00:00.001s)
+03:37:55.850 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+03:37:55.856 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+03:37:55.857 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - a"
+03:37:55.860 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.001s)
+03:37:55.863 INFO  [postgres:pid(2502247)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:55.863 PST [2502250] LOG:  received immediate shutdown request
+[info] - should refuse a folder whose server was stopped without a clean shutdown
+03:37:55.993 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+03:37:55.993 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+03:37:55.993 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:55.993 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+03:37:55.993 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+03:37:55.993 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:55.993 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+03:37:55.993 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:55.993 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/hel2301-build7838032318840824183 ... ok
+03:37:55.993 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+03:37:55.993 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+03:37:56.000 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+03:37:56.012 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+03:37:56.018 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+03:37:56.018 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+03:37:56.081 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+03:37:56.275 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+03:37:56.280 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+03:37:56.280 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:56.280 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+03:37:56.280 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:56.280 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/hel2301-build7838032318840824183 -l logfile start
+03:37:56.280 INFO  [initdb:pid(2502268)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:56.281 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 9d4453a1-8253-4cc5-87b5-af5d0fd5c552 initdb completed in 00:00:00.294
+03:37:56.283 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 9d4453a1-8253-4cc5-87b5-af5d0fd5c552 postmaster started as Process[pid=2502279, exitValue="not exited"] on port 38545.  Waiting up to PT10S for server startup to finish.
+03:37:56.298 INFO  [postgres:pid(2502279)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 03:37:56.298 PST [2502282] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+03:37:56.298 INFO  [postgres:pid(2502279)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.298 PST [2502282] LOG:  listening on IPv6 address "::1", port 38545
+03:37:56.298 INFO  [postgres:pid(2502279)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.298 PST [2502282] LOG:  listening on IPv4 address "127.0.0.1", port 38545
+03:37:56.298 INFO  [postgres:pid(2502279)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.298 PST [2502282] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38545"
+03:37:56.299 INFO  [postgres:pid(2502279)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.299 PST [2502283] LOG:  database system was shut down at 2026-12-28 03:37:56 PST
+03:37:56.301 INFO  [postgres:pid(2502279)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.301 PST [2502282] LOG:  database system is ready to accept connections
+03:37:56.386 INFO  [postgres:pid(2502279)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+03:37:56.387 INFO  [postgres:pid(2502279)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+03:37:56.389 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 9d4453a1-8253-4cc5-87b5-af5d0fd5c552 postmaster startup finished in 00:00:00.107
+03:37:56.406 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:38545/postgres?user=postgres (PostgreSQL 14.10)
+03:37:56.410 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+03:37:56.411 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbValidate - Successfully validated 1 migration (execution time 00:00.001s)
+03:37:56.414 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+03:37:56.422 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+03:37:56.423 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - a"
+03:37:56.426 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.001s)
+03:37:56.429 INFO  [postgres:pid(2502279)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.429 PST [2502282] LOG:  received fast shutdown request
+03:37:56.429 INFO  [postgres:pid(2502279)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.429 PST [2502282] LOG:  aborting any active transactions
+03:37:56.529 INFO  [pg_ctl:pid(2502296)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+03:37:56.530 INFO  [pg_ctl:pid(2502296)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+03:37:56.530 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 9d4453a1-8253-4cc5-87b5-af5d0fd5c552 shut down postmaster in 00:00:00.102
+03:37:56.530 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/hel2301-build7838032318840824183
+[info] - should stop its server and delete its folder when the process is told to stop during the build *** FAILED ***
+[info]   Expected exception java.io.IOException to be thrown, but no exception was thrown (PreparedClusterSpec.scala:116)
+03:37:56.549 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+03:37:56.550 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+03:37:56.550 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:56.550 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+03:37:56.550 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+03:37:56.550 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:56.550 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+03:37:56.550 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:56.550 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epgprep3812554566854462804 ... ok
+03:37:56.550 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+03:37:56.550 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+03:37:56.549 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+03:37:56.550 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+03:37:56.550 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:56.550 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+03:37:56.550 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+03:37:56.550 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:56.550 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+03:37:56.550 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:56.550 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epgprep7205751928311812844 ... ok
+03:37:56.550 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+03:37:56.550 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+03:37:56.558 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+03:37:56.558 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+03:37:56.569 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+03:37:56.569 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+03:37:56.576 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+03:37:56.576 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+03:37:56.576 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+03:37:56.577 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+03:37:56.641 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+03:37:56.647 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+03:37:56.841 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+03:37:56.843 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+03:37:56.846 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+03:37:56.846 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:56.846 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+03:37:56.846 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:56.846 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epgprep3812554566854462804 -l logfile start
+03:37:56.846 INFO  [initdb:pid(2502301)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:56.847 INFO  [scala-execution-context-global-60] i.z.t.d.p.embedded.EmbeddedPostgres - a0ee4741-53c1-43c2-9e97-5ddc634cdcce initdb completed in 00:00:00.304
+03:37:56.847 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+03:37:56.847 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:56.847 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+03:37:56.847 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:56.847 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epgprep7205751928311812844 -l logfile start
+03:37:56.847 INFO  [initdb:pid(2502302)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:56.848 INFO  [scala-execution-context-global-59] i.z.t.d.p.embedded.EmbeddedPostgres - cedb918c-cf18-42b9-af2f-7abec247f58e initdb completed in 00:00:00.305
+03:37:56.848 INFO  [scala-execution-context-global-60] i.z.t.d.p.embedded.EmbeddedPostgres - a0ee4741-53c1-43c2-9e97-5ddc634cdcce postmaster started as Process[pid=2502335, exitValue="not exited"] on port 41375.  Waiting up to PT10S for server startup to finish.
+03:37:56.850 INFO  [scala-execution-context-global-59] i.z.t.d.p.embedded.EmbeddedPostgres - cedb918c-cf18-42b9-af2f-7abec247f58e postmaster started as Process[pid=2502336, exitValue="not exited"] on port 44861.  Waiting up to PT10S for server startup to finish.
+03:37:56.864 INFO  [postgres:pid(2502335)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 03:37:56.864 PST [2502341] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+03:37:56.864 INFO  [postgres:pid(2502336)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 03:37:56.864 PST [2502342] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+03:37:56.864 INFO  [postgres:pid(2502335)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.864 PST [2502341] LOG:  listening on IPv6 address "::1", port 41375
+03:37:56.864 INFO  [postgres:pid(2502335)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.864 PST [2502341] LOG:  listening on IPv4 address "127.0.0.1", port 41375
+03:37:56.864 INFO  [postgres:pid(2502335)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.864 PST [2502341] LOG:  listening on Unix socket "/tmp/.s.PGSQL.41375"
+03:37:56.864 INFO  [postgres:pid(2502336)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.864 PST [2502342] LOG:  listening on IPv6 address "::1", port 44861
+03:37:56.864 INFO  [postgres:pid(2502336)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.864 PST [2502342] LOG:  listening on IPv4 address "127.0.0.1", port 44861
+03:37:56.864 INFO  [postgres:pid(2502336)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.864 PST [2502342] LOG:  listening on Unix socket "/tmp/.s.PGSQL.44861"
+03:37:56.865 INFO  [postgres:pid(2502335)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.865 PST [2502343] LOG:  database system was shut down at 2026-12-28 03:37:56 PST
+03:37:56.865 INFO  [postgres:pid(2502336)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.865 PST [2502344] LOG:  database system was shut down at 2026-12-28 03:37:56 PST
+03:37:56.866 INFO  [postgres:pid(2502335)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.866 PST [2502341] LOG:  database system is ready to accept connections
+03:37:56.867 INFO  [postgres:pid(2502336)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.867 PST [2502342] LOG:  database system is ready to accept connections
+03:37:56.953 INFO  [postgres:pid(2502336)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+03:37:56.953 INFO  [postgres:pid(2502335)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+03:37:56.953 INFO  [postgres:pid(2502336)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+03:37:56.953 INFO  [postgres:pid(2502335)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+03:37:56.955 INFO  [scala-execution-context-global-59] i.z.t.d.p.embedded.EmbeddedPostgres - cedb918c-cf18-42b9-af2f-7abec247f58e postmaster startup finished in 00:00:00.107
+03:37:56.955 INFO  [scala-execution-context-global-60] i.z.t.d.p.embedded.EmbeddedPostgres - a0ee4741-53c1-43c2-9e97-5ddc634cdcce postmaster startup finished in 00:00:00.108
+03:37:56.973 INFO  [scala-execution-context-global-59] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:44861/postgres?user=postgres (PostgreSQL 14.10)
+03:37:56.973 INFO  [scala-execution-context-global-60] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:41375/postgres?user=postgres (PostgreSQL 14.10)
+03:37:56.978 INFO  [scala-execution-context-global-59] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+03:37:56.978 INFO  [scala-execution-context-global-60] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+03:37:56.978 INFO  [scala-execution-context-global-60] o.f.core.internal.command.DbValidate - Successfully validated 1 migration (execution time 00:00.001s)
+03:37:56.978 INFO  [scala-execution-context-global-59] o.f.core.internal.command.DbValidate - Successfully validated 1 migration (execution time 00:00.001s)
+03:37:56.981 INFO  [scala-execution-context-global-60] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+03:37:56.982 INFO  [scala-execution-context-global-59] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+03:37:56.989 INFO  [scala-execution-context-global-60] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+03:37:56.989 INFO  [scala-execution-context-global-59] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+03:37:56.990 INFO  [scala-execution-context-global-60] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - right"
+03:37:56.990 INFO  [scala-execution-context-global-59] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - left"
+03:37:56.992 INFO  [scala-execution-context-global-59] o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.001s)
+03:37:56.992 INFO  [scala-execution-context-global-60] o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.001s)
+03:37:56.995 INFO  [postgres:pid(2502335)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.995 PST [2502341] LOG:  received fast shutdown request
+03:37:56.995 INFO  [postgres:pid(2502336)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.995 PST [2502342] LOG:  received fast shutdown request
+03:37:56.995 INFO  [postgres:pid(2502335)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.995 PST [2502341] LOG:  aborting any active transactions
+03:37:56.995 INFO  [postgres:pid(2502336)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.995 PST [2502342] LOG:  aborting any active transactions
+03:37:56.995 INFO  [postgres:pid(2502336)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:56.995 PST [2502342] LOG:  background worker "logical replication launcher" (PID 2502356) exited with exit code 1
+03:37:57.095 INFO  [pg_ctl:pid(2502378)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+03:37:57.095 INFO  [pg_ctl:pid(2502377)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+03:37:57.096 INFO  [pg_ctl:pid(2502378)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+03:37:57.096 INFO  [pg_ctl:pid(2502377)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+03:37:57.096 INFO  [scala-execution-context-global-59] i.z.t.d.p.embedded.EmbeddedPostgres - cedb918c-cf18-42b9-af2f-7abec247f58e shut down postmaster in 00:00:00.102
+03:37:57.096 INFO  [scala-execution-context-global-60] i.z.t.d.p.embedded.EmbeddedPostgres - a0ee4741-53c1-43c2-9e97-5ddc634cdcce shut down postmaster in 00:00:00.102
+03:37:57.096 INFO  [scala-execution-context-global-60] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/epgprep3812554566854462804
+03:37:57.096 INFO  [scala-execution-context-global-59] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/epgprep7205751928311812844
+03:37:57.137 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - d9d84c4c-2db7-4278-9d29-6edbb535ef40 postmaster started as Process[pid=2502384, exitValue="not exited"] on port 39097.  Waiting up to PT10S for server startup to finish.
+03:37:57.154 INFO  [postgres:pid(2502384)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 03:37:57.154 PST [2502387] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+03:37:57.154 INFO  [postgres:pid(2502384)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.154 PST [2502387] LOG:  listening on IPv6 address "::1", port 39097
+03:37:57.154 INFO  [postgres:pid(2502384)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.154 PST [2502387] LOG:  listening on IPv4 address "127.0.0.1", port 39097
+03:37:57.154 INFO  [postgres:pid(2502384)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.154 PST [2502387] LOG:  listening on Unix socket "/tmp/.s.PGSQL.39097"
+03:37:57.155 INFO  [postgres:pid(2502384)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.155 PST [2502388] LOG:  database system was shut down at 2026-12-28 03:37:56 PST
+03:37:57.157 INFO  [postgres:pid(2502384)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.157 PST [2502387] LOG:  database system is ready to accept connections
+03:37:57.242 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - d9d84c4c-2db7-4278-9d29-6edbb535ef40 postmaster startup finished in 00:00:00.106
+03:37:57.242 INFO  [postgres:pid(2502384)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+03:37:57.242 INFO  [postgres:pid(2502384)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+03:37:57.249 INFO  [postgres:pid(2502384)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.249 PST [2502387] LOG:  received fast shutdown request
+03:37:57.249 INFO  [postgres:pid(2502384)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.249 PST [2502387] LOG:  aborting any active transactions
+03:37:57.349 INFO  [pg_ctl:pid(2502399)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+03:37:57.349 INFO  [pg_ctl:pid(2502399)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+03:37:57.350 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - d9d84c4c-2db7-4278-9d29-6edbb535ef40 shut down postmaster in 00:00:00.102
+03:37:57.416 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 97a724e6-8a9f-4654-adb6-c0681df4538f postmaster started as Process[pid=2502401, exitValue="not exited"] on port 43689.  Waiting up to PT10S for server startup to finish.
+03:37:57.435 INFO  [postgres:pid(2502401)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 03:37:57.435 PST [2502404] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+03:37:57.436 INFO  [postgres:pid(2502401)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.436 PST [2502404] LOG:  listening on IPv6 address "::1", port 43689
+03:37:57.436 INFO  [postgres:pid(2502401)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.436 PST [2502404] LOG:  listening on IPv4 address "127.0.0.1", port 43689
+03:37:57.436 INFO  [postgres:pid(2502401)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.436 PST [2502404] LOG:  listening on Unix socket "/tmp/.s.PGSQL.43689"
+03:37:57.437 INFO  [postgres:pid(2502401)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.437 PST [2502405] LOG:  database system was shut down at 2026-12-28 03:37:56 PST
+03:37:57.438 INFO  [postgres:pid(2502401)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.438 PST [2502404] LOG:  database system is ready to accept connections
+03:37:57.521 INFO  [postgres:pid(2502401)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+03:37:57.521 INFO  [postgres:pid(2502401)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+03:37:57.521 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 97a724e6-8a9f-4654-adb6-c0681df4538f postmaster startup finished in 00:00:00.106
+03:37:57.528 INFO  [postgres:pid(2502401)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.528 PST [2502404] LOG:  received fast shutdown request
+03:37:57.528 INFO  [postgres:pid(2502401)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.528 PST [2502404] LOG:  aborting any active transactions
+03:37:57.628 INFO  [pg_ctl:pid(2502416)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+03:37:57.628 INFO  [pg_ctl:pid(2502416)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+03:37:57.629 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 97a724e6-8a9f-4654-adb6-c0681df4538f shut down postmaster in 00:00:00.102
+[info] - should keep two builds with different migrations apart when they run at once
+[info] a class's copy
+03:37:57.658 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+03:37:57.658 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+03:37:57.658 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:57.658 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+03:37:57.658 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+03:37:57.658 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:57.658 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+03:37:57.658 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:57.658 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epgprep1693599678083228812 ... ok
+03:37:57.658 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+03:37:57.658 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+03:37:57.664 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+03:37:57.674 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+03:37:57.680 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+03:37:57.681 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+03:37:57.745 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+03:37:57.948 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+03:37:57.955 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+03:37:57.955 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:57.955 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+03:37:57.955 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:57.955 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epgprep1693599678083228812 -l logfile start
+03:37:57.955 INFO  [initdb:pid(2502419)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:57.955 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 8c8521e7-827c-4fcc-96d3-7d5046800804 initdb completed in 00:00:00.303
+03:37:57.957 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 8c8521e7-827c-4fcc-96d3-7d5046800804 postmaster started as Process[pid=2502430, exitValue="not exited"] on port 42253.  Waiting up to PT10S for server startup to finish.
+03:37:57.973 INFO  [postgres:pid(2502430)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 03:37:57.973 PST [2502433] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+03:37:57.973 INFO  [postgres:pid(2502430)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.973 PST [2502433] LOG:  listening on IPv6 address "::1", port 42253
+03:37:57.973 INFO  [postgres:pid(2502430)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.973 PST [2502433] LOG:  listening on IPv4 address "127.0.0.1", port 42253
+03:37:57.973 INFO  [postgres:pid(2502430)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.973 PST [2502433] LOG:  listening on Unix socket "/tmp/.s.PGSQL.42253"
+03:37:57.974 INFO  [postgres:pid(2502430)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.974 PST [2502434] LOG:  database system was shut down at 2026-12-28 03:37:57 PST
+03:37:57.975 INFO  [postgres:pid(2502430)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:57.975 PST [2502433] LOG:  database system is ready to accept connections
+03:37:58.061 INFO  [postgres:pid(2502430)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+03:37:58.062 INFO  [postgres:pid(2502430)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+03:37:58.062 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 8c8521e7-827c-4fcc-96d3-7d5046800804 postmaster startup finished in 00:00:00.106
+03:37:58.082 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:42253/postgres?user=postgres (PostgreSQL 14.10)
+03:37:58.085 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+03:37:58.085 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbValidate - Successfully validated 1 migration (execution time 00:00.000s)
+03:37:58.088 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+03:37:58.095 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+03:37:58.096 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - a"
+03:37:58.099 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.001s)
+03:37:58.101 INFO  [postgres:pid(2502430)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:58.101 PST [2502433] LOG:  received fast shutdown request
+03:37:58.101 INFO  [postgres:pid(2502430)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:58.101 PST [2502433] LOG:  aborting any active transactions
+03:37:58.201 INFO  [pg_ctl:pid(2502447)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+03:37:58.201 INFO  [pg_ctl:pid(2502447)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+03:37:58.202 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 8c8521e7-827c-4fcc-96d3-7d5046800804 shut down postmaster in 00:00:00.102
+03:37:58.202 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/epgprep1693599678083228812
+03:37:58.243 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - d7843436-446e-44c6-9462-896f71bf2c9a postmaster started as Process[pid=2502450, exitValue="not exited"] on port 35137.  Waiting up to PT10S for server startup to finish.
+03:37:58.261 INFO  [postgres:pid(2502450)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 03:37:58.261 PST [2502453] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+03:37:58.262 INFO  [postgres:pid(2502450)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:58.262 PST [2502453] LOG:  listening on IPv6 address "::1", port 35137
+03:37:58.262 INFO  [postgres:pid(2502450)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:58.262 PST [2502453] LOG:  listening on IPv4 address "127.0.0.1", port 35137
+03:37:58.262 INFO  [postgres:pid(2502450)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:58.262 PST [2502453] LOG:  listening on Unix socket "/tmp/.s.PGSQL.35137"
+03:37:58.263 INFO  [postgres:pid(2502450)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:58.263 PST [2502454] LOG:  database system was shut down at 2026-12-28 03:37:58 PST
+03:37:58.264 INFO  [postgres:pid(2502450)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:58.264 PST [2502453] LOG:  database system is ready to accept connections
+03:37:58.347 INFO  [postgres:pid(2502450)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+03:37:58.347 INFO  [postgres:pid(2502450)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+03:37:58.349 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - d7843436-446e-44c6-9462-896f71bf2c9a postmaster startup finished in 00:00:00.108
+03:37:58.391 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 271c96bc-1d92-4f9a-91a8-f690d38d7ac0 postmaster started as Process[pid=2502464, exitValue="not exited"] on port 35137.  Waiting up to PT10S for server startup to finish.
+03:37:58.394 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 271c96bc-1d92-4f9a-91a8-f690d38d7ac0 postmaster startup finished in 00:00:00.004
+03:37:58.397 INFO  [pg_ctl:pid(2502471)] i.z.t.d.p.embedded.EmbeddedPostgres - pg_ctl: PID file "/tmp/epg10694429785505930651/postmaster.pid" does not exist
+03:37:58.397 INFO  [pg_ctl:pid(2502471)] i.z.t.d.p.embedded.EmbeddedPostgres - Is server running?
+03:37:58.397 ERROR [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Could not stop postmaster 271c96bc-1d92-4f9a-91a8-f690d38d7ac0
+java.lang.IllegalStateException: Process [/tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl, -D, /tmp/epg10694429785505930651, stop, -m, fast, -t, 5, -w] failed
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.system(EmbeddedPostgres.java:633)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.pgCtl(EmbeddedPostgres.java:423)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.close(EmbeddedPostgres.java:390)
+	at com.helio.testkit.VerifiedEmbeddedPostgres$.startWith(VerifiedEmbeddedPostgres.scala:117)
+	at com.helio.testkit.PreparedClusterSpec.$anonfun$new$26(PreparedClusterSpec.scala:143)
+	at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+	at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+	at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+	at org.scalatest.Transformer.apply(Transformer.scala:22)
+	at org.scalatest.Transformer.apply(Transformer.scala:20)
+	at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+	at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+	at org.scalatest.TestSuite.withFixture$(TestSuite.scala:195)
+	at org.scalatest.wordspec.AnyWordSpec.withFixture(AnyWordSpec.scala:1880)
+	at org.scalatest.wordspec.AnyWordSpecLike.invokeWithFixture$1(AnyWordSpecLike.scala:1238)
+	at org.scalatest.wordspec.AnyWordSpecLike.$anonfun$runTest$1(AnyWordSpecLike.scala:1250)
+	at org.scalatest.SuperEngine.runTestImpl(Engine.scala:306)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTest(AnyWordSpecLike.scala:1250)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTest$(AnyWordSpecLike.scala:1232)
+	at org.scalatest.wordspec.AnyWordSpec.runTest(AnyWordSpec.scala:1880)
+	at org.scalatest.wordspec.AnyWordSpecLike.$anonfun$runTests$1(AnyWordSpecLike.scala:1309)
+	at org.scalatest.SuperEngine.$anonfun$runTestsInBranch$1(Engine.scala:413)
+	at scala.collection.immutable.List.foreach(List.scala:334)
+	at org.scalatest.SuperEngine.traverseSubNodes$1(Engine.scala:401)
+	at org.scalatest.SuperEngine.runTestsInBranch(Engine.scala:390)
+	at org.scalatest.SuperEngine.$anonfun$runTestsInBranch$1(Engine.scala:427)
+	at scala.collection.immutable.List.foreach(List.scala:334)
+	at org.scalatest.SuperEngine.traverseSubNodes$1(Engine.scala:401)
+	at org.scalatest.SuperEngine.runTestsInBranch(Engine.scala:396)
+	at org.scalatest.SuperEngine.runTestsImpl(Engine.scala:475)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTests(AnyWordSpecLike.scala:1309)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTests$(AnyWordSpecLike.scala:1308)
+	at org.scalatest.wordspec.AnyWordSpec.runTests(AnyWordSpec.scala:1880)
+	at org.scalatest.Suite.run(Suite.scala:1114)
+	at org.scalatest.Suite.run$(Suite.scala:1096)
+	at org.scalatest.wordspec.AnyWordSpec.org$scalatest$wordspec$AnyWordSpecLike$$super$run(AnyWordSpec.scala:1880)
+	at org.scalatest.wordspec.AnyWordSpecLike.$anonfun$run$1(AnyWordSpecLike.scala:1354)
+	at org.scalatest.SuperEngine.runImpl(Engine.scala:535)
+	at org.scalatest.wordspec.AnyWordSpecLike.run(AnyWordSpecLike.scala:1354)
+	at org.scalatest.wordspec.AnyWordSpecLike.run$(AnyWordSpecLike.scala:1352)
+	at com.helio.testkit.PreparedClusterSpec.org$scalatest$BeforeAndAfterAll$$super$run(PreparedClusterSpec.scala:18)
+	at org.scalatest.BeforeAndAfterAll.liftedTree1$1(BeforeAndAfterAll.scala:213)
+	at org.scalatest.BeforeAndAfterAll.run(BeforeAndAfterAll.scala:210)
+	at org.scalatest.BeforeAndAfterAll.run$(BeforeAndAfterAll.scala:208)
+	at com.helio.testkit.PreparedClusterSpec.run(PreparedClusterSpec.scala:18)
+	at org.scalatest.tools.Framework.org$scalatest$tools$Framework$$runSuite(Framework.scala:321)
+	at org.scalatest.tools.Framework$ScalaTestTask.execute(Framework.scala:517)
+	at sbt.internal.worker1.ForkTestMain$Run.lambda$runTest$1(ForkTestMain.java:436)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+03:37:58.406 INFO  [postgres:pid(2502464)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 03:37:58.405 PST [2502470] FATAL:  could not open directory "pg_notify": No such file or directory
+03:37:58.407 INFO  [postgres:pid(2502464)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:58.407 PST [2502470] LOG:  database system is shut down
+03:37:58.455 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - fc537871-a946-497a-9251-2c81441816dc postmaster started as Process[pid=2502473, exitValue="not exited"] on port 35383.  Waiting up to PT10S for server startup to finish.
+03:37:58.474 INFO  [postgres:pid(2502473)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 03:37:58.474 PST [2502476] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+03:37:58.474 INFO  [postgres:pid(2502473)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:58.474 PST [2502476] LOG:  listening on IPv6 address "::1", port 35383
+03:37:58.474 INFO  [postgres:pid(2502473)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:58.474 PST [2502476] LOG:  listening on IPv4 address "127.0.0.1", port 35383
+03:37:58.474 INFO  [postgres:pid(2502473)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:58.474 PST [2502476] LOG:  listening on Unix socket "/tmp/.s.PGSQL.35383"
+03:37:58.475 INFO  [postgres:pid(2502473)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:58.475 PST [2502477] LOG:  database system was shut down at 2026-12-28 03:37:58 PST
+03:37:58.477 INFO  [postgres:pid(2502473)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:58.477 PST [2502476] LOG:  database system is ready to accept connections
+03:37:58.495 INFO  [postgres:pid(2502464)] i.z.t.d.p.embedded.EmbeddedPostgres -  stopped waiting
+03:37:58.495 INFO  [postgres:pid(2502464)] i.z.t.d.p.embedded.EmbeddedPostgres - pg_ctl: could not start server
+03:37:58.495 INFO  [postgres:pid(2502464)] i.z.t.d.p.embedded.EmbeddedPostgres - Examine the log output.
+03:37:58.559 INFO  [postgres:pid(2502473)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+03:37:58.559 INFO  [postgres:pid(2502473)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+03:37:58.560 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - fc537871-a946-497a-9251-2c81441816dc postmaster startup finished in 00:00:00.106
+03:37:58.567 INFO  [postgres:pid(2502473)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:58.567 PST [2502476] LOG:  received fast shutdown request
+03:37:58.567 INFO  [postgres:pid(2502473)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:58.567 PST [2502476] LOG:  aborting any active transactions
+03:37:58.667 INFO  [pg_ctl:pid(2502488)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+03:37:58.667 INFO  [pg_ctl:pid(2502488)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+03:37:58.668 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - fc537871-a946-497a-9251-2c81441816dc shut down postmaster in 00:00:00.102
+03:37:58.689 INFO  [postgres:pid(2502450)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:58.689 PST [2502453] LOG:  received fast shutdown request
+03:37:58.689 INFO  [postgres:pid(2502450)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:58.689 PST [2502453] LOG:  aborting any active transactions
+03:37:58.790 INFO  [pg_ctl:pid(2502499)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+03:37:58.790 INFO  [pg_ctl:pid(2502499)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+03:37:58.790 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - d7843436-446e-44c6-9462-896f71bf2c9a shut down postmaster in 00:00:00.102
+[info] - should be copied again on another port when the first port belongs to another cluster
+03:37:58.815 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+03:37:58.816 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+03:37:58.816 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:58.816 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+03:37:58.816 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+03:37:58.816 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:58.816 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+03:37:58.816 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:58.816 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epgprep14849994359180203528 ... ok
+03:37:58.816 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+03:37:58.816 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+03:37:58.821 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+03:37:58.831 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+03:37:58.838 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+03:37:58.838 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+03:37:58.898 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+03:37:59.090 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+03:37:59.095 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+03:37:59.095 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:59.095 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+03:37:59.095 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:59.095 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epgprep14849994359180203528 -l logfile start
+03:37:59.095 INFO  [initdb:pid(2502501)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+03:37:59.095 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 0534def0-388b-43f8-80ce-66d09212fef8 initdb completed in 00:00:00.285
+03:37:59.097 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 0534def0-388b-43f8-80ce-66d09212fef8 postmaster started as Process[pid=2502521, exitValue="not exited"] on port 45531.  Waiting up to PT10S for server startup to finish.
+03:37:59.113 INFO  [postgres:pid(2502521)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 03:37:59.113 PST [2502524] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+03:37:59.113 INFO  [postgres:pid(2502521)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.113 PST [2502524] LOG:  listening on IPv6 address "::1", port 45531
+03:37:59.113 INFO  [postgres:pid(2502521)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.113 PST [2502524] LOG:  listening on IPv4 address "127.0.0.1", port 45531
+03:37:59.113 INFO  [postgres:pid(2502521)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.113 PST [2502524] LOG:  listening on Unix socket "/tmp/.s.PGSQL.45531"
+03:37:59.114 INFO  [postgres:pid(2502521)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.114 PST [2502525] LOG:  database system was shut down at 2026-12-28 03:37:59 PST
+03:37:59.116 INFO  [postgres:pid(2502521)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.116 PST [2502524] LOG:  database system is ready to accept connections
+03:37:59.201 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 0534def0-388b-43f8-80ce-66d09212fef8 postmaster startup finished in 00:00:00.105
+03:37:59.201 INFO  [postgres:pid(2502521)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+03:37:59.201 INFO  [postgres:pid(2502521)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+03:37:59.216 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:45531/postgres?user=postgres (PostgreSQL 14.10)
+03:37:59.219 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+03:37:59.220 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbValidate - Successfully validated 1 migration (execution time 00:00.000s)
+03:37:59.223 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+03:37:59.230 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+03:37:59.231 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - a"
+03:37:59.233 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.000s)
+03:37:59.235 INFO  [postgres:pid(2502521)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.235 PST [2502524] LOG:  received fast shutdown request
+03:37:59.235 INFO  [postgres:pid(2502521)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.235 PST [2502524] LOG:  aborting any active transactions
+03:37:59.236 INFO  [postgres:pid(2502521)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.236 PST [2502524] LOG:  background worker "logical replication launcher" (PID 2502531) exited with exit code 1
+03:37:59.336 INFO  [pg_ctl:pid(2502542)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+03:37:59.336 INFO  [pg_ctl:pid(2502542)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+03:37:59.336 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 0534def0-388b-43f8-80ce-66d09212fef8 shut down postmaster in 00:00:00.102
+03:37:59.336 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/epgprep14849994359180203528
+03:37:59.370 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - e405ec45-1b34-4cec-9714-dc7c0c2be27b postmaster started as Process[pid=2502545, exitValue="not exited"] on port 39359.  Waiting up to PT10S for server startup to finish.
+03:37:59.389 INFO  [postgres:pid(2502545)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 03:37:59.389 PST [2502548] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+03:37:59.390 INFO  [postgres:pid(2502545)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.390 PST [2502548] LOG:  listening on IPv6 address "::1", port 39359
+03:37:59.390 INFO  [postgres:pid(2502545)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.390 PST [2502548] LOG:  listening on IPv4 address "127.0.0.1", port 39359
+03:37:59.390 INFO  [postgres:pid(2502545)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.390 PST [2502548] LOG:  listening on Unix socket "/tmp/.s.PGSQL.39359"
+03:37:59.391 INFO  [postgres:pid(2502545)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.391 PST [2502549] LOG:  database system was shut down at 2026-12-28 03:37:59 PST
+03:37:59.393 INFO  [postgres:pid(2502545)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.393 PST [2502548] LOG:  database system is ready to accept connections
+03:37:59.474 INFO  [postgres:pid(2502545)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+03:37:59.474 INFO  [postgres:pid(2502545)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+03:37:59.475 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - e405ec45-1b34-4cec-9714-dc7c0c2be27b postmaster startup finished in 00:00:00.106
+03:37:59.480 INFO  [postgres:pid(2502545)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.480 PST [2502548] LOG:  received fast shutdown request
+03:37:59.480 INFO  [postgres:pid(2502545)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.480 PST [2502548] LOG:  aborting any active transactions
+03:37:59.580 INFO  [pg_ctl:pid(2502560)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+03:37:59.580 INFO  [pg_ctl:pid(2502560)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+03:37:59.581 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - e405ec45-1b34-4cec-9714-dc7c0c2be27b shut down postmaster in 00:00:00.102
+03:37:59.634 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 0576ed1f-294e-4bba-9606-a4dfa3335f84 postmaster started as Process[pid=2502562, exitValue="not exited"] on port 38755.  Waiting up to PT10S for server startup to finish.
+03:37:59.654 INFO  [postgres:pid(2502562)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 03:37:59.654 PST [2502565] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+03:37:59.655 INFO  [postgres:pid(2502562)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.655 PST [2502565] LOG:  listening on IPv6 address "::1", port 38755
+03:37:59.655 INFO  [postgres:pid(2502562)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.655 PST [2502565] LOG:  listening on IPv4 address "127.0.0.1", port 38755
+03:37:59.655 INFO  [postgres:pid(2502562)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.655 PST [2502565] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38755"
+03:37:59.656 INFO  [postgres:pid(2502562)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.656 PST [2502566] LOG:  database system was shut down at 2026-12-28 03:37:59 PST
+03:37:59.658 INFO  [postgres:pid(2502562)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.658 PST [2502565] LOG:  database system is ready to accept connections
+03:37:59.738 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 0576ed1f-294e-4bba-9606-a4dfa3335f84 postmaster startup finished in 00:00:00.106
+03:37:59.739 INFO  [postgres:pid(2502562)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+03:37:59.739 INFO  [postgres:pid(2502562)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+03:37:59.742 INFO  [postgres:pid(2502562)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 03:37:59.742 PST [2502565] LOG:  received immediate shutdown request
+[info] - should be deleted when the class closes its server, and when the start fails after the copy
+03:37:59.871 INFO  [pg_ctl:pid(2502594)] i.z.t.d.p.embedded.EmbeddedPostgres - pg_ctl: directory "/tmp/hel2301-build14667585054826281418" does not exist
+03:37:59.871 ERROR [postgres-0576ed1f-294e-4bba-9606-a4dfa3335f84-closer] i.z.t.d.p.embedded.EmbeddedPostgres - Could not stop postmaster 0576ed1f-294e-4bba-9606-a4dfa3335f84
+java.lang.IllegalStateException: Process [/tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl, -D, /tmp/epg15255935083369837868, stop, -m, fast, -t, 5, -w] failed
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.system(EmbeddedPostgres.java:633)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.pgCtl(EmbeddedPostgres.java:423)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.close(EmbeddedPostgres.java:390)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres$1.run(EmbeddedPostgres.java:370)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+03:37:59.872 INFO  [pg_ctl:pid(2502593)] i.z.t.d.p.embedded.EmbeddedPostgres - pg_ctl: directory "/tmp/epg15255935083369837868" does not exist
+03:37:59.872 ERROR [postgres-b9da20e0-931e-4eb1-82ed-97268dc88fae-closer] i.z.t.d.p.embedded.EmbeddedPostgres - Could not stop postmaster b9da20e0-931e-4eb1-82ed-97268dc88fae
+java.lang.IllegalStateException: Process [/tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl, -D, /tmp/hel2301-build14667585054826281418, stop, -m, fast, -t, 5, -w] failed
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.system(EmbeddedPostgres.java:633)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.pgCtl(EmbeddedPostgres.java:423)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.close(EmbeddedPostgres.java:390)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres$1.run(EmbeddedPostgres.java:370)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+03:37:59.872 INFO  [postgres-b9da20e0-931e-4eb1-82ed-97268dc88fae-closer] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/hel2301-build14667585054826281418
+03:37:59.872 INFO  [pg_ctl:pid(2502601)] i.z.t.d.p.embedded.EmbeddedPostgres - pg_ctl: directory "/tmp/hel2301-build9361619131096856820" does not exist
+03:37:59.873 ERROR [postgres-9312025b-c7dd-4a82-b49f-39e8e941e1cf-closer] i.z.t.d.p.embedded.EmbeddedPostgres - Could not stop postmaster 9312025b-c7dd-4a82-b49f-39e8e941e1cf
+java.lang.IllegalStateException: Process [/tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl, -D, /tmp/hel2301-build9361619131096856820, stop, -m, fast, -t, 5, -w] failed
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.system(EmbeddedPostgres.java:633)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.pgCtl(EmbeddedPostgres.java:423)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.close(EmbeddedPostgres.java:390)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres$1.run(EmbeddedPostgres.java:370)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+03:37:59.873 INFO  [postgres-9312025b-c7dd-4a82-b49f-39e8e941e1cf-closer] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/hel2301-build9361619131096856820
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 7 seconds, 308 milliseconds.
+[info] Total number of tests run: 7
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 6, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.testkit.PreparedClusterSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 9 s, cache 93%, 27 disk cache hits, 2 onsite tasks

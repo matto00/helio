@@ -60,7 +60,9 @@ export function glassNavIconTests(theme: "light" | "dark") {
       expect(spread, `gaps ${JSON.stringify(gaps)}`).toBeLessThanOrEqual(1.5);
     });
   }
+}
 
+export function glassNavContrastTests(theme: "light" | "dark") {
   // The owner's opaque-pill-text-ring ruling: edge >= 3:1 (the ring), label >= 4.5:1, glyphs >= 3:1, measured from
   // rendered pixels over every backdrop the spec names. A shortfall is REPORTED with its numbers (the console line and
   // the JSON evidence), never papered over by changing the treatment.

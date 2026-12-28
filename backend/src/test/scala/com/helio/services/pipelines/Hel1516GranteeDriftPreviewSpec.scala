@@ -59,7 +59,7 @@ class Hel1516GranteeDriftPreviewSpec extends AnyWordSpec with Matchers with Befo
   private var outRepo: OutputRepository             = _
 
   override def beforeAll(): Unit = {
-    pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
     val sc = pg.getPostgresDatabase.getConnection
     try {
       val st = sc.createStatement()

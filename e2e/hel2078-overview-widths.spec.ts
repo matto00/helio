@@ -12,7 +12,8 @@ import { file, post, seedFolder, seedPipeline, seedSource } from "./support/reso
 test.describe.configure({ mode: "parallel", timeout: 90_000 });
 
 const AUTH = { prefix: "hel2078w", displayName: "HEL-2078 widths" } as const;
-const THEMES = ["light", "dark"] as const;
+// Geometry only: one theme.
+const THEMES = ["light"] as const;
 const WIDTHS = [390, 700, 768, 1100, 1280] as const;
 
 /** How far the sources table scrolls sideways at each width, as measured on base before this change. */

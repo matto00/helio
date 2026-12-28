@@ -21,7 +21,8 @@ import { waitForPanelGrid } from "./panelGridReady";
 // Every test records, from inside the page, each animation/transition the browser actually starts (CSS animations,
 // CSS transitions, Web Animations) with its resolved duration and whether it moves anything, then asserts per Motion
 // mode: Full animates (the control that can go red), Subtle keeps fades but nothing moves, Off and OS-reduce-with-no-
-// saved-choice run nothing longer than 0.01ms. Both themes are covered, with screenshots and a recording per mode.
+// saved-choice run nothing longer than 0.01ms. Timing and movement read no colour, so it runs in one theme, with
+// screenshots and a recording per mode.
 //
 // HEL-1789: the shared half of e2e/hel1573-motion-primitives-*.spec.ts, moved here verbatim (only `export` added and the per-mode loop
 // wrapped in `registerMotionModes`) when the spec was split so CI's file-level sharding can place the parts on different legs.
@@ -276,11 +277,11 @@ export async function runMode(
   if (video) await video.saveAs(evidencePath(TICKET, `${mode}-${theme}.webm`));
 }
 
-/** Registers the per-mode primitives test (every mode in `modes`, both themes); each `hel1573-motion-primitives-*.spec.ts` part calls it
+/** Registers the per-mode primitives test (every mode in `modes`, light theme); each `hel1573-motion-primitives-*.spec.ts` part calls it
  *  with its own modes so the test body lives once. */
 export function registerMotionModes(modes: readonly Mode[]) {
   for (const mode of modes) {
-    for (const theme of ["light", "dark"] as const) {
+    for (const theme of ["light"] as const) {
       test(`HEL-1573 primitives under Motion = ${mode}, ${theme} theme`, async ({
         page,
         request,

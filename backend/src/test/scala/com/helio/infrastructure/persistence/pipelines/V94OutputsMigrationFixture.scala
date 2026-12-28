@@ -83,7 +83,7 @@ trait V94OutputsMigrationFixture extends BeforeAndAfterAll { this: AnyWordSpec w
   protected val singleCompanionSourceId = "18dc0d3b-ad44-48cd-bc1d-f066726fc0f1"
 
   override def beforeAll(): Unit = {
-    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
 
     // ── Migrate only up to V93 (pre-V94) ────────────────────────────────────
     Flyway

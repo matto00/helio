@@ -1,0 +1,40 @@
+today1: mean load 6.79 (first 4.80), other JVM CPU 0.4 s
+new1: mean load 8.26 (first 4.14), other JVM CPU 51.5 s
+today2: mean load 6.15 (first 7.15), other JVM CPU 0.7 s
+new2: mean load 10.26 (first 5.60), other JVM CPU 53.6 s
+q-today1: mean load 5.31 (first 2.40), other JVM CPU 0.4 s
+q-new1: mean load 6.67 (first 6.06), other JVM CPU 0.4 s
+q-today2: mean load 3.66 (first 2.26), other JVM CPU 0.0 s
+q-new2: mean load 3.48 (first 2.72), other JVM CPU 0.0 s
+gc-today: mean load 6.20 (first 2.19), other JVM CPU 0.4 s
+gc-new: mean load 6.47 (first 6.04), other JVM CPU 0.4 s
+heap-today1: mean load 8.17 (first 6.57), other JVM CPU 0.2 s
+heap-today2: mean load 3.23 (first 3.44), other JVM CPU 0.2 s
+heap-today3: mean load 7.78 (first 8.55), other JVM CPU 0.2 s
+heap-new1: mean load 4.91 (first 6.90), other JVM CPU 0.2 s
+heap-new2: mean load 6.57 (first 3.90), other JVM CPU 0.3 s
+heap-new3: mean load 5.21 (first 5.72), other JVM CPU 0.2 s
+
+today1: class 12 of 60 in its JVM, ran 32 to 145 s, test 112.5 s; other JVM finished at 87 s and was busy beside it for 55 s (48 classes)
+   longest beside it: SourceScopedSampleRoutesSpec 5s, EmailVerificationOwnerAndWelcomeSpec 4s, EmailVerificationLateResultsSpec 4s, PipelineAnalyzeSchemaWarningsSpec 3s, PipelineSharedListRlsRoutesSpec 3s
+new1: class 12 of 60 in its JVM, ran 31 to 157 s, test 125.8 s; other JVM finished at 70 s and was busy beside it for 39 s (46 classes)
+   longest beside it: SourceScopedSampleRoutesSpec 5s, EmailVerificationOwnerAndWelcomeSpec 4s, EmailVerificationLateResultsSpec 3s, StoredObjectDeletionsMigrationSpec 2s, PipelineAnalyzeSchemaWarningsSpec 2s
+today2: class 12 of 60 in its JVM, ran 30 to 137 s, test 107.4 s; other JVM finished at 80 s and was busy beside it for 50 s (48 classes)
+   longest beside it: SourceScopedSampleRoutesSpec 5s, EmailVerificationOwnerAndWelcomeSpec 4s, EmailVerificationLateResultsSpec 3s, PipelineSharedListRlsRoutesSpec 3s, PipelineAnalyzeSchemaWarningsSpec 2s
+new2: class 12 of 60 in its JVM, ran 27 to 167 s, test 140.2 s; other JVM finished at 67 s and was busy beside it for 40 s (48 classes)
+   longest beside it: SourceScopedSampleRoutesSpec 6s, EmailVerificationOwnerAndWelcomeSpec 3s, EmailVerificationLateResultsSpec 3s, PipelineSharedListRlsRoutesSpec 2s, FormAndConversationObjectDrainSpec 2s
+q-today1: class 12 of 60 in its JVM, ran 30 to 144 s, test 114.3 s; other JVM finished at 82 s and was busy beside it for 52 s (48 classes)
+   longest beside it: SourceScopedSampleRoutesSpec 6s, EmailVerificationOwnerAndWelcomeSpec 4s, EmailVerificationLateResultsSpec 3s, PipelineSharedListRlsRoutesSpec 3s, PipelineAnalyzeSchemaWarningsSpec 2s
+q-new1: class 12 of 60 in its JVM, ran 27 to 141 s, test 113.5 s; other JVM finished at 67 s and was busy beside it for 40 s (49 classes)
+   longest beside it: SourceScopedSampleRoutesSpec 5s, EmailVerificationOwnerAndWelcomeSpec 3s, EmailVerificationLateResultsSpec 2s, PipelineSharedListRlsRoutesSpec 2s, StoredObjectDeletionsMigrationSpec 2s
+q-today2: class 12 of 60 in its JVM, ran 29 to 133 s, test 104.2 s; other JVM finished at 77 s and was busy beside it for 49 s (48 classes)
+   longest beside it: SourceScopedSampleRoutesSpec 5s, EmailVerificationOwnerAndWelcomeSpec 4s, EmailVerificationLateResultsSpec 3s, PipelineSharedListRlsRoutesSpec 3s, PipelineAnalyzeSchemaWarningsSpec 2s
+q-new2: class 12 of 60 in its JVM, ran 22 to 126 s, test 103.4 s; other JVM finished at 58 s and was busy beside it for 36 s (49 classes)
+   longest beside it: SourceScopedSampleRoutesSpec 5s, EmailVerificationOwnerAndWelcomeSpec 3s, EmailVerificationLateResultsSpec 2s, PipelineSharedListRlsRoutesSpec 2s, DraftPreviewWalkSlotSpec 2s
+gc-today: class 12 of 60 in its JVM, ran 31 to 146 s, test 115.9 s; other JVM finished at 87 s and was busy beside it for 56 s (49 classes)
+   longest beside it: SourceScopedSampleRoutesSpec 5s, EmailVerificationOwnerAndWelcomeSpec 4s, EmailVerificationLateResultsSpec 4s, PipelineSharedListRlsRoutesSpec 3s, PipelineAnalyzeSchemaWarningsSpec 3s
+gc-new: class 12 of 60 in its JVM, ran 24 to 137 s, test 112.5 s; other JVM finished at 60 s and was busy beside it for 36 s (49 classes)
+   longest beside it: SourceScopedSampleRoutesSpec 4s, EmailVerificationOwnerAndWelcomeSpec 3s, EmailVerificationLateResultsSpec 2s, PipelineSharedListRlsRoutesSpec 2s, StoredObjectDeletionsMigrationSpec 2s
+
+gc-today: 966 full GCs, pause total 50.3 s, median 50.8 ms, median heap after 185 MB, median committed 517 MB
+gc-new: 966 full GCs, pause total 48.9 s, median 50.0 ms, median heap after 184 MB, median committed 517 MB

@@ -121,5 +121,5 @@ export async function sweepFloor(
 
 export type Viewport = (typeof SIZES)[number];
 
-/** Which of the two heavy sweeps a registration includes (HEL-1789: the 375 sweeps are two spec files, so each calls one). */
+/** Which of the two heavy sweeps a registration includes (at 375 only the MAXIMAL one is registered). */
 export type SweepKind = "c8" | "maximal";

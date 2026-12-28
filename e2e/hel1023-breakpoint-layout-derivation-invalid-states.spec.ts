@@ -101,7 +101,7 @@ async function stubOwnerRepair(page: Page) {
 }
 
 // Request volume matters: the default backend rate-limits one user to 120 /api requests per 60s and a
-// 429 on /api/auth/me logs the page out. So a state is loaded ONCE per theme and the window is then
+// 429 on /api/auth/me logs the page out. So a state is loaded ONCE and the window is then
 // resized with setViewportSize (the grid re-measures and re-layouts live) instead of a goto per width.
 
 test.describe("HEL-1023 derive/repair the breakpoint layout at render", () => {
@@ -175,7 +175,8 @@ test.describe("HEL-1023 derive/repair the breakpoint layout at render", () => {
         if (r.method() === "PATCH" && r.url().includes(`/api/dashboards/${seeded.dashboardId}/`))
           layoutPatches.push(r.url());
       });
-      for (const theme of ["light", "dark"] as const) {
+      // One theme: overlap, containment and requests only.
+      for (const theme of ["light"] as const) {
         for (const win of windows) {
           await openAt(page, seeded.dashboardId, win.width, theme);
           const { rects, container } = await settledRects(page, 8, win.container);

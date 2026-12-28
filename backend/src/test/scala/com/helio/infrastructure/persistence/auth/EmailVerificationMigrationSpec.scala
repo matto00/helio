@@ -13,7 +13,7 @@ class EmailVerificationMigrationSpec extends AnyWordSpec with Matchers {
 
   "The email-verification migration" should {
     "leave an existing beta password account unverified and mark a Google account verified, changing no tier" in {
-      val pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+      val pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
       try {
         val url = pg.getJdbcUrl("postgres", "postgres")
         def flyway(target: Option[String]) = {

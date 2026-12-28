@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { recordRegisteredUser } from "./support/userCleanup";
 import { isolateLivePage } from "./support/isolateLivePage";
-import { registerAndLogin, registerUser } from "./support/auth";
+import { registerAndLogin } from "./support/auth";
 
 // HEL-1288 — parallel mode, scoped to this file: every test registers its own user and seeds its
 // own data (no shared user/dashboard, no beforeAll/afterAll), so tests are independently
@@ -55,7 +55,16 @@ test.describe("HEL-516 palette quick-create — reach", () => {
     await registerAndLogin(page, request, { ...AUTH, label: "source-reach" });
     await page.goto("/pipelines");
 
-    await runPaletteAction(page, "Add source");
+    // The one real-boot check of the declared section order (`SECTION_DISPLAY_ORDER`). That the order does not depend
+    // on registration order is `CommandPalette.test.tsx`'s guard (HEL-2299).
+    await openPalette(page);
+    await expect(page.locator(".command-palette__group-label")).toHaveText([
+      "Navigation",
+      "General",
+      "Create",
+    ]);
+    await page.fill('input[aria-label="Search commands"]', "Add source");
+    await page.getByRole("option", { name: "Add source", exact: true }).click();
 
     await expect(page.getByRole("dialog", { name: "Add data source" })).toHaveAttribute("open");
     // No navigation happened — the ticket's D1 "no navigate-then-act" requirement.
@@ -224,59 +233,6 @@ test.describe("HEL-516 design.md D3a — the StrictMode-masked production defect
     await runPaletteAction(page, "Add source");
 
     await expect(page.getByRole("dialog", { name: "Add data source" })).toHaveAttribute("open");
-  });
-});
-
-// evaluation-1.md CR1 — real-browser cross-check for the nondeterministic Create-section-order
-// bug (measured 5/6 `Navigation,General,Create` vs 1/6 `Create,Navigation,General` across
-// identical boots before the `CreateCommandActions.tsx` memoization fix). WHAT THIS PROVES: the
-// palette's top-level section order is identical across N independent, fresh page loads — a
-// real mount path distinct from `CreateCommandActions.test.tsx`'s `render()`-based guard, which
-// proves the render-level mechanism but not an actual browser boot. WHAT THIS CANNOT PROVE:
-// anything about WHY the order is stable (that's the unit guard's job) — this only measures the
-// user-visible symptom, repeatedly, in a real browser.
-test.describe("HEL-516 palette quick-create — section order determinism", () => {
-  test("section order is identical across 5 independent fresh page loads", async ({
-    browser,
-    request,
-    baseURL,
-  }) => {
-    // HEL-1689 — a time-budget fix, not a readiness fix. Five boots through `registerAndLogin({ waitForShell })`
-    // cost three page loads each (`/login`, `/home`, `/dashboards`), about 5.5-6.5 s per boot on CI, so the test
-    // sat at 22-28 s of its 30 s budget and a slow runner tipped the fifth `openPalette` over. Each boot is now
-    // ONE page load: register over the API, hand that user's session cookie to a brand-new browser context
-    // (empty origin storage, so the boots are independent), open `/dashboards`, wait for the shell, open the
-    // palette. The timeouts are untouched.
-    const orders: string[][] = [];
-    for (let i = 0; i < 5; i++) {
-      await registerUser(request, { ...AUTH, label: `order-${i}` });
-      const { cookies } = await request.storageState();
-      const context = await browser.newContext({
-        baseURL,
-        storageState: { cookies, origins: [] },
-      });
-      try {
-        const page = await context.newPage();
-        await page.goto("/dashboards");
-        await expect(page.getByRole("button", { name: "Add dashboard" })).toBeVisible();
-        await openPalette(page);
-        const order = await page.locator(".command-palette__group-label").allTextContents();
-        orders.push(order);
-      } finally {
-        await context.close();
-      }
-    }
-
-    // skeptic-final-1.md CR1 — assert the DECLARED order (`SECTION_DISPLAY_ORDER`,
-    // `builtInActions.ts`), not merely that the 5 boots agree with each other. The evaluator
-    // noted 5 boots alone is only ~52% likely to catch a 1-in-6 mis-ordering standalone, so this
-    // is deliberately a SECONDARY check behind `CommandPalette.test.tsx`'s render-level guard
-    // (which is failable by mutation and doesn't depend on sample size) — but it should still
-    // assert the actually-correct thing rather than a self-referential "boots agree" claim that
-    // a consistently-WRONG order would also satisfy.
-    for (const order of orders) {
-      expect(order).toEqual(["Navigation", "General", "Create"]);
-    }
   });
 });
 

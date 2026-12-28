@@ -39,7 +39,7 @@ class ProductUsageRepositoryRoleSpec extends AnyWordSpec with Matchers with Befo
 
   override def beforeAll(): Unit = {
     super.beforeAll()
-    pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
     val su = pg.getPostgresDatabase.getConnection
     try {
       val st = su.createStatement()

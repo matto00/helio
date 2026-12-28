@@ -16,7 +16,8 @@ test.describe.configure({ mode: "parallel", timeout: 60_000 });
 
 const AUTH = { prefix: "hel2078p", displayName: "HEL-2078 pinned" } as const;
 const TAG = process.env.HEL2078_EVIDENCE_TAG ?? "after";
-const THEMES = ["light", "dark"] as const;
+// Geometry and hit areas only: one theme.
+const THEMES = ["light"] as const;
 
 type Page3 = "sources" | "pipelines" | "connectors";
 const PAGES: readonly { path: Page3; folder: string }[] = [

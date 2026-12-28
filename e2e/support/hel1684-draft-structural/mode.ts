@@ -76,14 +76,13 @@ export function describeMode(
         await expect(page.getByLabel("Notifications").getByText("Saved.")).toBeVisible();
         await expect(page.getByText(DRAFT_TEXT)).toHaveCount(0);
 
-        await openPipeline(page, pipelineId, theme).catch(async () => {
-          // After a move the first row is not "Filter rows, 14 rows": the structure assertion below is the real check.
-          await expect(spineRows(page).first()).toBeVisible();
-        });
+        // Reload the saved pipeline. Not openPipeline: after this save the first row no longer reads "14 rows".
+        await page.goto(`/pipelines/${pipelineId}`);
+        await expect(spineRows(page).first()).toBeVisible();
         await expect.poll(() => titles(page)).toEqual(action.expected);
-        expect(await spineRows(page).locator(".spine-row__summary").allTextContents()).toEqual(
-          summaries,
-        );
+        await expect
+          .poll(() => spineRows(page).locator(".spine-row__summary").allTextContents())
+          .toEqual(summaries);
       });
 
       if (discard && !action.desktopOnly) {

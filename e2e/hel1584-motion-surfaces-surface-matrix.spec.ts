@@ -9,7 +9,8 @@ import { waitForPanelGrid } from "./support/panelGridReady";
 
 // HEL-1584 -- the motion pass on the product surfaces, in a REAL browser (jsdom reads every token as 0): the panel grid
 // (cold-load entrance, drag lift and settle), the panel detail modal (backdrop, grow-from-card) and the command palette
-// (entrance, results stagger), under Full, Subtle, Off and OS reduced motion with no saved choice, in both themes.
+// (entrance, results stagger), under Full, Subtle, Off and OS reduced motion with no saved choice, in the light theme
+// (timing and movement; no colour or shadow is asserted).
 //
 // Every run records, from inside the page, each animation and transition the browser starts (motionRecorder.ts). Off
 // and OS reduce must run nothing that moves for longer than 0.01ms; Subtle fades only; Full is the control that must
@@ -301,7 +302,7 @@ async function runMatrix(
 }
 
 for (const mode of ["full", "subtle", "off", "os-reduce"] as const) {
-  for (const theme of ["light", "dark"] as const) {
+  for (const theme of ["light"] as const) {
     test(`HEL-1584 grid, modal and palette: ${mode} / ${theme}`, async ({ page, request }) => {
       await runMatrix(mode, theme, { page, request });
     });

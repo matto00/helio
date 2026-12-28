@@ -1,0 +1,608 @@
+planted:
+diff --git a/backend/src/test/scala/com/helio/testkit/PreparedCluster.scala b/backend/src/test/scala/com/helio/testkit/PreparedCluster.scala
+index 3f4b97a80..a4df85039 100644
+--- a/backend/src/test/scala/com/helio/testkit/PreparedCluster.scala
++++ b/backend/src/test/scala/com/helio/testkit/PreparedCluster.scala
+@@ -52,4 +52,3 @@ final class PreparedCluster private[testkit] (
+       finally stop(pg)(dir)
+-      PreparedCluster.requireCleanShutdown(dir)
+-      dir
++      dir // PLANTED: no clean-shutdown check
+     } catch {
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] PreparedClusterSpec:
+[info] building the prepared cluster
+23:58:45,148 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+23:58:45,149 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4cf0ebb1 - No custom configurators were discovered as a service.
+23:58:45,149 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4cf0ebb1 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+23:58:45,149 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4cf0ebb1 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+23:58:45,150 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+23:58:45,152 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+23:58:45,181 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+23:58:45,182 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15091bbe - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+23:58:45,183 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+23:58:45,187 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+23:58:45,188 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15091bbe - value "plain" substituted for "${LOG_APPENDER}"
+23:58:45,188 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+23:58:45,188 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+23:58:45,189 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+23:58:45,192 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+23:58:45,207 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+23:58:45,207 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+23:58:45,207 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+23:58:45,207 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15091bbe - value "INFO" substituted for "${LOG_LEVEL}"
+23:58:45,207 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+23:58:45,207 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15091bbe - value "plain" substituted for "${LOG_APPENDER}"
+23:58:45,207 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+23:58:45,207 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@19968ed4 - End of configuration.
+23:58:45,207 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@5b45b03 - Registering current configuration as safe fallback point
+23:58:45,209 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4cf0ebb1 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 59 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+23:58:45.217 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+23:58:45.228 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+23:58:45.229 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+23:58:45.255 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+23:58:45.262 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+23:58:45.262 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+23:58:45.262 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:45.262 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+23:58:45.262 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+23:58:45.262 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:45.262 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+23:58:45.262 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:45.262 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/hel2301-build18354055989647515229 ... ok
+23:58:45.262 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+23:58:45.262 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+23:58:45.268 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+23:58:45.277 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+23:58:45.283 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+23:58:45.283 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+23:58:45.340 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+23:58:45.526 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+23:58:45.530 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+23:58:45.530 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:45.530 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+23:58:45.530 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:45.530 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/hel2301-build18354055989647515229 -l logfile start
+23:58:45.530 INFO  [initdb:pid(1069480)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:45.531 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - d29fd621-dc68-4191-a2bc-d85997bb372f initdb completed in 00:00:00.274
+23:58:45.534 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - d29fd621-dc68-4191-a2bc-d85997bb372f postmaster started as Process[pid=1069491, exitValue="not exited"] on port 36813.  Waiting up to PT10S for server startup to finish.
+23:58:45.549 INFO  [postgres:pid(1069491)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:45.548 PST [1069494] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:58:45.549 INFO  [postgres:pid(1069491)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:45.549 PST [1069494] LOG:  listening on IPv6 address "::1", port 36813
+23:58:45.549 INFO  [postgres:pid(1069491)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:45.549 PST [1069494] LOG:  listening on IPv4 address "127.0.0.1", port 36813
+23:58:45.549 INFO  [postgres:pid(1069491)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:45.549 PST [1069494] LOG:  listening on Unix socket "/tmp/.s.PGSQL.36813"
+23:58:45.550 INFO  [postgres:pid(1069491)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:45.550 PST [1069495] LOG:  database system was shut down at 2026-12-27 23:58:45 PST
+23:58:45.551 INFO  [postgres:pid(1069491)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:45.551 PST [1069494] LOG:  database system is ready to accept connections
+23:58:45.638 INFO  [postgres:pid(1069491)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:58:45.638 INFO  [postgres:pid(1069491)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:58:45.679 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - d29fd621-dc68-4191-a2bc-d85997bb372f postmaster startup finished in 00:00:00.146
+23:58:45.818 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:36813/postgres?user=postgres (PostgreSQL 14.10)
+23:58:45.833 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+23:58:45.835 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbValidate - Successfully validated 2 migrations (execution time 00:00.006s)
+23:58:45.841 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+23:58:45.860 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+23:58:45.864 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - a"
+23:58:45.873 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - b"
+23:58:45.874 INFO  [postgres:pid(1069491)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:45.874 PST [1069513] ERROR:  syntax error at end of input at character 24
+23:58:45.874 INFO  [postgres:pid(1069491)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:45.874 PST [1069513] STATEMENT:  CREATE TABLE nonsense (
+23:58:45.879 ERROR [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Migration of schema "public" to version "2 - b" failed! Changes successfully rolled back.
+23:58:45.983 INFO  [pg_ctl:pid(1069514)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:58:45.983 INFO  [pg_ctl:pid(1069514)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:58:45.984 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - d29fd621-dc68-4191-a2bc-d85997bb372f shut down postmaster in 00:00:00.102
+23:58:45.984 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/hel2301-build18354055989647515229
+23:58:46.013 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+23:58:46.013 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+23:58:46.013 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:46.013 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+23:58:46.013 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+23:58:46.013 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:46.013 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+23:58:46.013 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:46.013 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/hel2301-build17279504482638228949 ... ok
+23:58:46.013 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+23:58:46.013 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+23:58:46.020 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+23:58:46.029 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+23:58:46.035 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+23:58:46.036 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+23:58:46.095 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+23:58:46.279 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+23:58:46.283 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+23:58:46.283 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:46.283 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+23:58:46.283 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:46.283 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/hel2301-build17279504482638228949 -l logfile start
+23:58:46.283 INFO  [initdb:pid(1069518)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:46.284 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - ccb6b367-33a5-4db1-a185-f66d36bde447 initdb completed in 00:00:00.275
+23:58:46.285 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - ccb6b367-33a5-4db1-a185-f66d36bde447 postmaster started as Process[pid=1069529, exitValue="not exited"] on port 40831.  Waiting up to PT10S for server startup to finish.
+23:58:46.300 INFO  [postgres:pid(1069529)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:46.300 PST [1069532] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:58:46.301 INFO  [postgres:pid(1069529)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:46.301 PST [1069532] LOG:  listening on IPv6 address "::1", port 40831
+23:58:46.301 INFO  [postgres:pid(1069529)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:46.301 PST [1069532] LOG:  listening on IPv4 address "127.0.0.1", port 40831
+23:58:46.301 INFO  [postgres:pid(1069529)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:46.301 PST [1069532] LOG:  listening on Unix socket "/tmp/.s.PGSQL.40831"
+23:58:46.302 INFO  [postgres:pid(1069529)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:46.302 PST [1069533] LOG:  database system was shut down at 2026-12-27 23:58:46 PST
+23:58:46.303 INFO  [postgres:pid(1069529)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:46.303 PST [1069532] LOG:  database system is ready to accept connections
+23:58:46.389 INFO  [postgres:pid(1069529)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:58:46.389 INFO  [postgres:pid(1069529)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:58:46.390 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - ccb6b367-33a5-4db1-a185-f66d36bde447 postmaster startup finished in 00:00:00.105
+23:58:46.407 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:40831/postgres?user=postgres (PostgreSQL 14.10)
+23:58:46.410 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+23:58:46.411 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbValidate - Successfully validated 1 migration (execution time 00:00.001s)
+23:58:46.414 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+23:58:46.421 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+23:58:46.422 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - a"
+23:58:46.427 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.001s)
+23:58:46.429 INFO  [postgres:pid(1069529)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:46.429 PST [1069532] LOG:  received fast shutdown request
+23:58:46.429 INFO  [postgres:pid(1069529)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:46.429 PST [1069532] LOG:  aborting any active transactions
+23:58:46.530 INFO  [pg_ctl:pid(1069547)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:58:46.530 INFO  [pg_ctl:pid(1069547)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:58:46.531 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - ccb6b367-33a5-4db1-a185-f66d36bde447 shut down postmaster in 00:00:00.102
+23:58:46.531 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/hel2301-build17279504482638228949
+[info] - should fail the request when a migration fails half-way, publish nothing and build again next time
+23:58:46.544 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+23:58:46.544 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+23:58:46.544 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:46.544 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+23:58:46.544 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+23:58:46.544 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:46.544 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+23:58:46.544 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:46.544 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/hel2301-build8701754984947990494 ... ok
+23:58:46.544 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+23:58:46.545 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+23:58:46.551 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+23:58:46.560 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+23:58:46.566 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+23:58:46.567 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+23:58:46.626 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+23:58:46.813 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+23:58:46.817 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+23:58:46.817 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:46.817 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+23:58:46.817 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:46.817 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/hel2301-build8701754984947990494 -l logfile start
+23:58:46.817 INFO  [initdb:pid(1069550)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:46.818 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - e0e23287-1a7d-4311-aef5-2beea6023174 initdb completed in 00:00:00.278
+23:58:46.819 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - e0e23287-1a7d-4311-aef5-2beea6023174 postmaster started as Process[pid=1069578, exitValue="not exited"] on port 43967.  Waiting up to PT10S for server startup to finish.
+23:58:46.834 INFO  [postgres:pid(1069578)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:46.834 PST [1069581] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:58:46.834 INFO  [postgres:pid(1069578)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:46.834 PST [1069581] LOG:  listening on IPv6 address "::1", port 43967
+23:58:46.835 INFO  [postgres:pid(1069578)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:46.834 PST [1069581] LOG:  listening on IPv4 address "127.0.0.1", port 43967
+23:58:46.835 INFO  [postgres:pid(1069578)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:46.835 PST [1069581] LOG:  listening on Unix socket "/tmp/.s.PGSQL.43967"
+23:58:46.835 INFO  [postgres:pid(1069578)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:46.835 PST [1069582] LOG:  database system was shut down at 2026-12-27 23:58:46 PST
+23:58:46.837 INFO  [postgres:pid(1069578)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:46.837 PST [1069581] LOG:  database system is ready to accept connections
+23:58:46.923 INFO  [postgres:pid(1069578)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:58:46.923 INFO  [postgres:pid(1069578)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:58:46.924 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - e0e23287-1a7d-4311-aef5-2beea6023174 postmaster startup finished in 00:00:00.106
+23:58:46.941 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:43967/postgres?user=postgres (PostgreSQL 14.10)
+23:58:46.945 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+23:58:46.945 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbValidate - Successfully validated 1 migration (execution time 00:00.001s)
+23:58:46.948 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+23:58:46.954 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+23:58:46.956 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - a"
+23:58:46.958 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.000s)
+[info] - should refuse a folder whose server is still running, and stop that server *** FAILED ***
+[info]   Expected exception java.lang.IllegalStateException to be thrown, but no exception was thrown (PreparedClusterSpec.scala:77)
+23:58:46.969 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+23:58:46.969 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+23:58:46.969 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:46.969 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+23:58:46.969 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+23:58:46.969 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:46.969 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+23:58:46.969 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:46.969 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/hel2301-build16321214372029569553 ... ok
+23:58:46.969 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+23:58:46.969 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+23:58:46.976 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+23:58:46.986 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+23:58:46.992 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+23:58:46.993 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+23:58:47.054 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+23:58:47.240 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+23:58:47.244 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+23:58:47.244 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:47.244 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+23:58:47.244 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:47.244 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/hel2301-build16321214372029569553 -l logfile start
+23:58:47.244 INFO  [initdb:pid(1069598)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:47.245 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 64221584-8ed2-447c-b11a-f5e644794050 initdb completed in 00:00:00.281
+23:58:47.246 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 64221584-8ed2-447c-b11a-f5e644794050 postmaster started as Process[pid=1069618, exitValue="not exited"] on port 33623.  Waiting up to PT10S for server startup to finish.
+23:58:47.261 INFO  [postgres:pid(1069618)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:47.261 PST [1069621] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:58:47.262 INFO  [postgres:pid(1069618)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.262 PST [1069621] LOG:  listening on IPv6 address "::1", port 33623
+23:58:47.262 INFO  [postgres:pid(1069618)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.262 PST [1069621] LOG:  listening on IPv4 address "127.0.0.1", port 33623
+23:58:47.262 INFO  [postgres:pid(1069618)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.262 PST [1069621] LOG:  listening on Unix socket "/tmp/.s.PGSQL.33623"
+23:58:47.263 INFO  [postgres:pid(1069618)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.263 PST [1069622] LOG:  database system was shut down at 2026-12-27 23:58:47 PST
+23:58:47.264 INFO  [postgres:pid(1069618)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.264 PST [1069621] LOG:  database system is ready to accept connections
+23:58:47.350 INFO  [postgres:pid(1069618)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:58:47.350 INFO  [postgres:pid(1069618)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:58:47.351 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 64221584-8ed2-447c-b11a-f5e644794050 postmaster startup finished in 00:00:00.105
+23:58:47.366 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:33623/postgres?user=postgres (PostgreSQL 14.10)
+23:58:47.370 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+23:58:47.370 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbValidate - Successfully validated 1 migration (execution time 00:00.001s)
+23:58:47.374 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+23:58:47.381 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+23:58:47.382 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - a"
+23:58:47.384 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.000s)
+23:58:47.386 INFO  [postgres:pid(1069618)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.386 PST [1069621] LOG:  received immediate shutdown request
+[info] - should refuse a folder whose server was stopped without a clean shutdown *** FAILED ***
+[info]   Expected exception java.lang.IllegalStateException to be thrown, but no exception was thrown (PreparedClusterSpec.scala:94)
+23:58:47.501 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+23:58:47.501 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+23:58:47.501 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+23:58:47.501 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+23:58:47.501 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:47.501 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:47.501 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+23:58:47.501 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+23:58:47.501 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+23:58:47.501 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:47.501 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+23:58:47.501 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+23:58:47.501 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:47.501 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:47.501 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+23:58:47.501 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epgprep12830866949554811012 ... ok
+23:58:47.501 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:47.501 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+23:58:47.501 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epgprep970577671436965484 ... ok
+23:58:47.501 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+23:58:47.501 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+23:58:47.501 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+23:58:47.507 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+23:58:47.507 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+23:58:47.517 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+23:58:47.517 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+23:58:47.523 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+23:58:47.523 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+23:58:47.523 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+23:58:47.523 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+23:58:47.583 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+23:58:47.583 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+23:58:47.767 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+23:58:47.768 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+23:58:47.772 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+23:58:47.772 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:47.772 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+23:58:47.772 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:47.773 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epgprep12830866949554811012 -l logfile start
+23:58:47.773 INFO  [initdb:pid(1069640)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:47.773 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+23:58:47.773 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:47.773 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+23:58:47.773 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:47.773 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epgprep970577671436965484 -l logfile start
+23:58:47.773 INFO  [initdb:pid(1069639)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:47.773 INFO  [scala-execution-context-global-59] i.z.t.d.p.embedded.EmbeddedPostgres - f2512ac3-00d0-491b-ba94-41e924befdf2 initdb completed in 00:00:00.278
+23:58:47.773 INFO  [scala-execution-context-global-58] i.z.t.d.p.embedded.EmbeddedPostgres - d111573f-0187-4a27-b061-0364ea055be8 initdb completed in 00:00:00.278
+23:58:47.775 INFO  [scala-execution-context-global-59] i.z.t.d.p.embedded.EmbeddedPostgres - f2512ac3-00d0-491b-ba94-41e924befdf2 postmaster started as Process[pid=1069664, exitValue="not exited"] on port 42015.  Waiting up to PT10S for server startup to finish.
+23:58:47.775 INFO  [scala-execution-context-global-58] i.z.t.d.p.embedded.EmbeddedPostgres - d111573f-0187-4a27-b061-0364ea055be8 postmaster started as Process[pid=1069665, exitValue="not exited"] on port 39553.  Waiting up to PT10S for server startup to finish.
+23:58:47.790 INFO  [postgres:pid(1069664)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:47.789 PST [1069671] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:58:47.790 INFO  [postgres:pid(1069665)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:47.789 PST [1069670] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:58:47.790 INFO  [postgres:pid(1069664)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.790 PST [1069671] LOG:  listening on IPv6 address "::1", port 42015
+23:58:47.790 INFO  [postgres:pid(1069664)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.790 PST [1069671] LOG:  listening on IPv4 address "127.0.0.1", port 42015
+23:58:47.790 INFO  [postgres:pid(1069665)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.790 PST [1069670] LOG:  listening on IPv6 address "::1", port 39553
+23:58:47.790 INFO  [postgres:pid(1069665)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.790 PST [1069670] LOG:  listening on IPv4 address "127.0.0.1", port 39553
+23:58:47.790 INFO  [postgres:pid(1069665)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.790 PST [1069670] LOG:  listening on Unix socket "/tmp/.s.PGSQL.39553"
+23:58:47.790 INFO  [postgres:pid(1069664)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.790 PST [1069671] LOG:  listening on Unix socket "/tmp/.s.PGSQL.42015"
+23:58:47.791 INFO  [postgres:pid(1069665)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.791 PST [1069673] LOG:  database system was shut down at 2026-12-27 23:58:47 PST
+23:58:47.791 INFO  [postgres:pid(1069664)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.791 PST [1069672] LOG:  database system was shut down at 2026-12-27 23:58:47 PST
+23:58:47.792 INFO  [postgres:pid(1069665)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.792 PST [1069670] LOG:  database system is ready to accept connections
+23:58:47.792 INFO  [postgres:pid(1069664)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.792 PST [1069671] LOG:  database system is ready to accept connections
+23:58:47.878 INFO  [postgres:pid(1069665)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:58:47.878 INFO  [postgres:pid(1069665)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:58:47.879 INFO  [postgres:pid(1069664)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:58:47.879 INFO  [postgres:pid(1069664)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:58:47.879 INFO  [scala-execution-context-global-58] i.z.t.d.p.embedded.EmbeddedPostgres - d111573f-0187-4a27-b061-0364ea055be8 postmaster startup finished in 00:00:00.105
+23:58:47.879 INFO  [scala-execution-context-global-59] i.z.t.d.p.embedded.EmbeddedPostgres - f2512ac3-00d0-491b-ba94-41e924befdf2 postmaster startup finished in 00:00:00.105
+23:58:47.895 INFO  [scala-execution-context-global-58] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:39553/postgres?user=postgres (PostgreSQL 14.10)
+23:58:47.895 INFO  [scala-execution-context-global-59] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:42015/postgres?user=postgres (PostgreSQL 14.10)
+23:58:47.898 INFO  [scala-execution-context-global-58] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+23:58:47.898 INFO  [scala-execution-context-global-59] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+23:58:47.898 INFO  [scala-execution-context-global-58] o.f.core.internal.command.DbValidate - Successfully validated 1 migration (execution time 00:00.001s)
+23:58:47.898 INFO  [scala-execution-context-global-59] o.f.core.internal.command.DbValidate - Successfully validated 1 migration (execution time 00:00.001s)
+23:58:47.901 INFO  [scala-execution-context-global-59] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+23:58:47.901 INFO  [scala-execution-context-global-58] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+23:58:47.907 INFO  [scala-execution-context-global-58] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+23:58:47.908 INFO  [scala-execution-context-global-59] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+23:58:47.908 INFO  [scala-execution-context-global-58] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - left"
+23:58:47.909 INFO  [scala-execution-context-global-59] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - right"
+23:58:47.910 INFO  [scala-execution-context-global-58] o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.000s)
+23:58:47.910 INFO  [scala-execution-context-global-59] o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.000s)
+23:58:47.912 INFO  [postgres:pid(1069665)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.912 PST [1069670] LOG:  received fast shutdown request
+23:58:47.912 INFO  [postgres:pid(1069665)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.912 PST [1069670] LOG:  aborting any active transactions
+23:58:47.912 INFO  [postgres:pid(1069664)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.912 PST [1069671] LOG:  received fast shutdown request
+23:58:47.912 INFO  [postgres:pid(1069664)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:47.912 PST [1069671] LOG:  aborting any active transactions
+23:58:48.013 INFO  [pg_ctl:pid(1069697)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:58:48.013 INFO  [pg_ctl:pid(1069697)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:58:48.013 INFO  [pg_ctl:pid(1069698)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:58:48.013 INFO  [pg_ctl:pid(1069698)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:58:48.013 INFO  [scala-execution-context-global-58] i.z.t.d.p.embedded.EmbeddedPostgres - d111573f-0187-4a27-b061-0364ea055be8 shut down postmaster in 00:00:00.102
+23:58:48.014 INFO  [scala-execution-context-global-58] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/epgprep970577671436965484
+23:58:48.014 INFO  [scala-execution-context-global-59] i.z.t.d.p.embedded.EmbeddedPostgres - f2512ac3-00d0-491b-ba94-41e924befdf2 shut down postmaster in 00:00:00.102
+23:58:48.014 INFO  [scala-execution-context-global-59] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/epgprep12830866949554811012
+23:58:48.053 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 2fad683f-bee8-443b-9f72-09e34144cb26 postmaster started as Process[pid=1069704, exitValue="not exited"] on port 42901.  Waiting up to PT10S for server startup to finish.
+23:58:48.068 INFO  [postgres:pid(1069704)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:48.068 PST [1069707] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:58:48.069 INFO  [postgres:pid(1069704)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.069 PST [1069707] LOG:  listening on IPv6 address "::1", port 42901
+23:58:48.069 INFO  [postgres:pid(1069704)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.069 PST [1069707] LOG:  listening on IPv4 address "127.0.0.1", port 42901
+23:58:48.069 INFO  [postgres:pid(1069704)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.069 PST [1069707] LOG:  listening on Unix socket "/tmp/.s.PGSQL.42901"
+23:58:48.070 INFO  [postgres:pid(1069704)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.069 PST [1069708] LOG:  database system was shut down at 2026-12-27 23:58:47 PST
+23:58:48.071 INFO  [postgres:pid(1069704)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.071 PST [1069707] LOG:  database system is ready to accept connections
+23:58:48.156 INFO  [postgres:pid(1069704)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:58:48.156 INFO  [postgres:pid(1069704)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:58:48.157 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 2fad683f-bee8-443b-9f72-09e34144cb26 postmaster startup finished in 00:00:00.105
+23:58:48.163 INFO  [postgres:pid(1069704)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.163 PST [1069707] LOG:  received fast shutdown request
+23:58:48.163 INFO  [postgres:pid(1069704)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.163 PST [1069707] LOG:  aborting any active transactions
+23:58:48.263 INFO  [pg_ctl:pid(1069719)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:58:48.263 INFO  [pg_ctl:pid(1069719)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:58:48.264 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 2fad683f-bee8-443b-9f72-09e34144cb26 shut down postmaster in 00:00:00.102
+23:58:48.329 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - eb60f0ea-205c-4164-bba0-a7f8a4dc7e50 postmaster started as Process[pid=1069721, exitValue="not exited"] on port 41173.  Waiting up to PT10S for server startup to finish.
+23:58:48.345 INFO  [postgres:pid(1069721)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:48.345 PST [1069724] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:58:48.345 INFO  [postgres:pid(1069721)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.345 PST [1069724] LOG:  listening on IPv6 address "::1", port 41173
+23:58:48.345 INFO  [postgres:pid(1069721)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.345 PST [1069724] LOG:  listening on IPv4 address "127.0.0.1", port 41173
+23:58:48.345 INFO  [postgres:pid(1069721)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.345 PST [1069724] LOG:  listening on Unix socket "/tmp/.s.PGSQL.41173"
+23:58:48.346 INFO  [postgres:pid(1069721)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.346 PST [1069725] LOG:  database system was shut down at 2026-12-27 23:58:47 PST
+23:58:48.348 INFO  [postgres:pid(1069721)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.348 PST [1069724] LOG:  database system is ready to accept connections
+23:58:48.433 INFO  [postgres:pid(1069721)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:58:48.433 INFO  [postgres:pid(1069721)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:58:48.433 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - eb60f0ea-205c-4164-bba0-a7f8a4dc7e50 postmaster startup finished in 00:00:00.105
+23:58:48.438 INFO  [postgres:pid(1069721)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.438 PST [1069724] LOG:  received fast shutdown request
+23:58:48.439 INFO  [postgres:pid(1069721)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.438 PST [1069724] LOG:  aborting any active transactions
+23:58:48.539 INFO  [pg_ctl:pid(1069736)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:58:48.539 INFO  [pg_ctl:pid(1069736)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:58:48.539 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - eb60f0ea-205c-4164-bba0-a7f8a4dc7e50 shut down postmaster in 00:00:00.102
+[info] - should keep two builds with different migrations apart when they run at once
+[info] a class's copy
+23:58:48.567 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+23:58:48.567 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+23:58:48.568 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:48.568 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+23:58:48.568 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+23:58:48.568 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:48.568 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+23:58:48.568 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:48.568 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epgprep4897447527393981499 ... ok
+23:58:48.568 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+23:58:48.568 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+23:58:48.574 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+23:58:48.583 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+23:58:48.589 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+23:58:48.589 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+23:58:48.647 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+23:58:48.833 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+23:58:48.837 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+23:58:48.837 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:48.837 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+23:58:48.837 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:48.837 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epgprep4897447527393981499 -l logfile start
+23:58:48.837 INFO  [initdb:pid(1069738)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:48.838 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 41519016-a3db-415c-b21b-eb8e1241066c initdb completed in 00:00:00.276
+23:58:48.840 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 41519016-a3db-415c-b21b-eb8e1241066c postmaster started as Process[pid=1069749, exitValue="not exited"] on port 35235.  Waiting up to PT10S for server startup to finish.
+23:58:48.855 INFO  [postgres:pid(1069749)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:48.855 PST [1069752] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:58:48.855 INFO  [postgres:pid(1069749)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.855 PST [1069752] LOG:  listening on IPv6 address "::1", port 35235
+23:58:48.855 INFO  [postgres:pid(1069749)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.855 PST [1069752] LOG:  listening on IPv4 address "127.0.0.1", port 35235
+23:58:48.855 INFO  [postgres:pid(1069749)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.855 PST [1069752] LOG:  listening on Unix socket "/tmp/.s.PGSQL.35235"
+23:58:48.856 INFO  [postgres:pid(1069749)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.856 PST [1069753] LOG:  database system was shut down at 2026-12-27 23:58:48 PST
+23:58:48.857 INFO  [postgres:pid(1069749)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.857 PST [1069752] LOG:  database system is ready to accept connections
+23:58:48.943 INFO  [postgres:pid(1069749)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:58:48.943 INFO  [postgres:pid(1069749)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:58:48.944 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 41519016-a3db-415c-b21b-eb8e1241066c postmaster startup finished in 00:00:00.105
+23:58:48.964 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:35235/postgres?user=postgres (PostgreSQL 14.10)
+23:58:48.967 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+23:58:48.967 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbValidate - Successfully validated 1 migration (execution time 00:00.001s)
+23:58:48.970 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+23:58:48.977 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+23:58:48.978 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - a"
+23:58:48.980 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.001s)
+23:58:48.982 INFO  [postgres:pid(1069749)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.982 PST [1069752] LOG:  received fast shutdown request
+23:58:48.982 INFO  [postgres:pid(1069749)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:48.982 PST [1069752] LOG:  aborting any active transactions
+23:58:49.082 INFO  [pg_ctl:pid(1069775)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:58:49.082 INFO  [pg_ctl:pid(1069775)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:58:49.083 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 41519016-a3db-415c-b21b-eb8e1241066c shut down postmaster in 00:00:00.102
+23:58:49.083 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/epgprep4897447527393981499
+23:58:49.117 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 8a3c593e-841c-4d8e-8421-0b62bf397179 postmaster started as Process[pid=1069786, exitValue="not exited"] on port 40213.  Waiting up to PT10S for server startup to finish.
+23:58:49.133 INFO  [postgres:pid(1069786)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:49.133 PST [1069789] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:58:49.134 INFO  [postgres:pid(1069786)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.134 PST [1069789] LOG:  listening on IPv6 address "::1", port 40213
+23:58:49.134 INFO  [postgres:pid(1069786)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.134 PST [1069789] LOG:  listening on IPv4 address "127.0.0.1", port 40213
+23:58:49.134 INFO  [postgres:pid(1069786)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.134 PST [1069789] LOG:  listening on Unix socket "/tmp/.s.PGSQL.40213"
+23:58:49.135 INFO  [postgres:pid(1069786)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.135 PST [1069790] LOG:  database system was shut down at 2026-12-27 23:58:48 PST
+23:58:49.136 INFO  [postgres:pid(1069786)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.136 PST [1069789] LOG:  database system is ready to accept connections
+23:58:49.222 INFO  [postgres:pid(1069786)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:58:49.222 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 8a3c593e-841c-4d8e-8421-0b62bf397179 postmaster startup finished in 00:00:00.105
+23:58:49.222 INFO  [postgres:pid(1069786)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:58:49.258 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 4c0850d7-01f2-4d49-91e1-25cbb682a3fe postmaster started as Process[pid=1069801, exitValue="not exited"] on port 40213.  Waiting up to PT10S for server startup to finish.
+23:58:49.260 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 4c0850d7-01f2-4d49-91e1-25cbb682a3fe postmaster startup finished in 00:00:00.003
+23:58:49.263 INFO  [pg_ctl:pid(1069808)] i.z.t.d.p.embedded.EmbeddedPostgres - pg_ctl: PID file "/tmp/epg7602861729557687369/postmaster.pid" does not exist
+23:58:49.263 INFO  [pg_ctl:pid(1069808)] i.z.t.d.p.embedded.EmbeddedPostgres - Is server running?
+23:58:49.263 ERROR [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Could not stop postmaster 4c0850d7-01f2-4d49-91e1-25cbb682a3fe
+java.lang.IllegalStateException: Process [/tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl, -D, /tmp/epg7602861729557687369, stop, -m, fast, -t, 5, -w] failed
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.system(EmbeddedPostgres.java:633)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.pgCtl(EmbeddedPostgres.java:423)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.close(EmbeddedPostgres.java:390)
+	at com.helio.testkit.VerifiedEmbeddedPostgres$.startWith(VerifiedEmbeddedPostgres.scala:117)
+	at com.helio.testkit.PreparedClusterSpec.$anonfun$new$20(PreparedClusterSpec.scala:122)
+	at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+	at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+	at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+	at org.scalatest.Transformer.apply(Transformer.scala:22)
+	at org.scalatest.Transformer.apply(Transformer.scala:20)
+	at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+	at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+	at org.scalatest.TestSuite.withFixture$(TestSuite.scala:195)
+	at org.scalatest.wordspec.AnyWordSpec.withFixture(AnyWordSpec.scala:1880)
+	at org.scalatest.wordspec.AnyWordSpecLike.invokeWithFixture$1(AnyWordSpecLike.scala:1238)
+	at org.scalatest.wordspec.AnyWordSpecLike.$anonfun$runTest$1(AnyWordSpecLike.scala:1250)
+	at org.scalatest.SuperEngine.runTestImpl(Engine.scala:306)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTest(AnyWordSpecLike.scala:1250)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTest$(AnyWordSpecLike.scala:1232)
+	at org.scalatest.wordspec.AnyWordSpec.runTest(AnyWordSpec.scala:1880)
+	at org.scalatest.wordspec.AnyWordSpecLike.$anonfun$runTests$1(AnyWordSpecLike.scala:1309)
+	at org.scalatest.SuperEngine.$anonfun$runTestsInBranch$1(Engine.scala:413)
+	at scala.collection.immutable.List.foreach(List.scala:334)
+	at org.scalatest.SuperEngine.traverseSubNodes$1(Engine.scala:401)
+	at org.scalatest.SuperEngine.runTestsInBranch(Engine.scala:390)
+	at org.scalatest.SuperEngine.$anonfun$runTestsInBranch$1(Engine.scala:427)
+	at scala.collection.immutable.List.foreach(List.scala:334)
+	at org.scalatest.SuperEngine.traverseSubNodes$1(Engine.scala:401)
+	at org.scalatest.SuperEngine.runTestsInBranch(Engine.scala:396)
+	at org.scalatest.SuperEngine.runTestsImpl(Engine.scala:475)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTests(AnyWordSpecLike.scala:1309)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTests$(AnyWordSpecLike.scala:1308)
+	at org.scalatest.wordspec.AnyWordSpec.runTests(AnyWordSpec.scala:1880)
+	at org.scalatest.Suite.run(Suite.scala:1114)
+	at org.scalatest.Suite.run$(Suite.scala:1096)
+	at org.scalatest.wordspec.AnyWordSpec.org$scalatest$wordspec$AnyWordSpecLike$$super$run(AnyWordSpec.scala:1880)
+	at org.scalatest.wordspec.AnyWordSpecLike.$anonfun$run$1(AnyWordSpecLike.scala:1354)
+	at org.scalatest.SuperEngine.runImpl(Engine.scala:535)
+	at org.scalatest.wordspec.AnyWordSpecLike.run(AnyWordSpecLike.scala:1354)
+	at org.scalatest.wordspec.AnyWordSpecLike.run$(AnyWordSpecLike.scala:1352)
+	at com.helio.testkit.PreparedClusterSpec.org$scalatest$BeforeAndAfterAll$$super$run(PreparedClusterSpec.scala:17)
+	at org.scalatest.BeforeAndAfterAll.liftedTree1$1(BeforeAndAfterAll.scala:213)
+	at org.scalatest.BeforeAndAfterAll.run(BeforeAndAfterAll.scala:210)
+	at org.scalatest.BeforeAndAfterAll.run$(BeforeAndAfterAll.scala:208)
+	at com.helio.testkit.PreparedClusterSpec.run(PreparedClusterSpec.scala:17)
+	at org.scalatest.tools.Framework.org$scalatest$tools$Framework$$runSuite(Framework.scala:321)
+	at org.scalatest.tools.Framework$ScalaTestTask.execute(Framework.scala:517)
+	at sbt.internal.worker1.ForkTestMain$Run.lambda$runTest$1(ForkTestMain.java:436)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+23:58:49.273 INFO  [postgres:pid(1069801)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:49.273 PST [1069807] FATAL:  could not open directory "pg_notify": No such file or directory
+23:58:49.275 INFO  [postgres:pid(1069801)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.275 PST [1069807] LOG:  database system is shut down
+23:58:49.318 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - ee084247-e855-4dea-92cc-a8482241e3cb postmaster started as Process[pid=1069810, exitValue="not exited"] on port 43069.  Waiting up to PT10S for server startup to finish.
+23:58:49.334 INFO  [postgres:pid(1069810)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:49.333 PST [1069813] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:58:49.334 INFO  [postgres:pid(1069810)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.334 PST [1069813] LOG:  listening on IPv6 address "::1", port 43069
+23:58:49.334 INFO  [postgres:pid(1069810)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.334 PST [1069813] LOG:  listening on IPv4 address "127.0.0.1", port 43069
+23:58:49.334 INFO  [postgres:pid(1069810)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.334 PST [1069813] LOG:  listening on Unix socket "/tmp/.s.PGSQL.43069"
+23:58:49.335 INFO  [postgres:pid(1069810)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.335 PST [1069814] LOG:  database system was shut down at 2026-12-27 23:58:48 PST
+23:58:49.336 INFO  [postgres:pid(1069810)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.336 PST [1069813] LOG:  database system is ready to accept connections
+23:58:49.362 INFO  [postgres:pid(1069801)] i.z.t.d.p.embedded.EmbeddedPostgres -  stopped waiting
+23:58:49.362 INFO  [postgres:pid(1069801)] i.z.t.d.p.embedded.EmbeddedPostgres - pg_ctl: could not start server
+23:58:49.362 INFO  [postgres:pid(1069801)] i.z.t.d.p.embedded.EmbeddedPostgres - Examine the log output.
+23:58:49.422 INFO  [postgres:pid(1069810)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:58:49.422 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - ee084247-e855-4dea-92cc-a8482241e3cb postmaster startup finished in 00:00:00.105
+23:58:49.422 INFO  [postgres:pid(1069810)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:58:49.429 INFO  [postgres:pid(1069810)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.429 PST [1069813] LOG:  received fast shutdown request
+23:58:49.429 INFO  [postgres:pid(1069810)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.429 PST [1069813] LOG:  aborting any active transactions
+23:58:49.530 INFO  [pg_ctl:pid(1069825)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:58:49.530 INFO  [pg_ctl:pid(1069825)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:58:49.530 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - ee084247-e855-4dea-92cc-a8482241e3cb shut down postmaster in 00:00:00.102
+23:58:49.550 INFO  [postgres:pid(1069786)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.550 PST [1069789] LOG:  received fast shutdown request
+23:58:49.550 INFO  [postgres:pid(1069786)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.550 PST [1069789] LOG:  aborting any active transactions
+23:58:49.650 INFO  [pg_ctl:pid(1069827)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:58:49.650 INFO  [pg_ctl:pid(1069827)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:58:49.651 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 8a3c593e-841c-4d8e-8421-0b62bf397179 shut down postmaster in 00:00:00.102
+[info] - should be copied again on another port when the first port belongs to another cluster
+23:58:49.676 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+23:58:49.676 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+23:58:49.676 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:49.676 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+23:58:49.676 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+23:58:49.676 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:49.676 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+23:58:49.676 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:49.676 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epgprep10340730294547066780 ... ok
+23:58:49.676 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+23:58:49.676 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+23:58:49.682 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+23:58:49.692 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+23:58:49.698 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+23:58:49.699 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+23:58:49.757 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+23:58:49.944 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+23:58:49.948 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+23:58:49.948 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:49.949 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+23:58:49.949 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:49.949 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epgprep10340730294547066780 -l logfile start
+23:58:49.949 INFO  [initdb:pid(1069830)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:58:49.949 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - e16443b7-1fbf-4fe9-b3b5-5a57a7a061ba initdb completed in 00:00:00.279
+23:58:49.951 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - e16443b7-1fbf-4fe9-b3b5-5a57a7a061ba postmaster started as Process[pid=1069841, exitValue="not exited"] on port 34349.  Waiting up to PT10S for server startup to finish.
+23:58:49.966 INFO  [postgres:pid(1069841)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:49.966 PST [1069844] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:58:49.967 INFO  [postgres:pid(1069841)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.966 PST [1069844] LOG:  listening on IPv6 address "::1", port 34349
+23:58:49.967 INFO  [postgres:pid(1069841)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.967 PST [1069844] LOG:  listening on IPv4 address "127.0.0.1", port 34349
+23:58:49.967 INFO  [postgres:pid(1069841)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.967 PST [1069844] LOG:  listening on Unix socket "/tmp/.s.PGSQL.34349"
+23:58:49.967 INFO  [postgres:pid(1069841)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.967 PST [1069845] LOG:  database system was shut down at 2026-12-27 23:58:49 PST
+23:58:49.969 INFO  [postgres:pid(1069841)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:49.969 PST [1069844] LOG:  database system is ready to accept connections
+23:58:50.055 INFO  [postgres:pid(1069841)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:58:50.055 INFO  [postgres:pid(1069841)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:58:50.055 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - e16443b7-1fbf-4fe9-b3b5-5a57a7a061ba postmaster startup finished in 00:00:00.105
+23:58:50.070 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:34349/postgres?user=postgres (PostgreSQL 14.10)
+23:58:50.073 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+23:58:50.073 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbValidate - Successfully validated 1 migration (execution time 00:00.000s)
+23:58:50.076 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+23:58:50.082 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+23:58:50.082 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - a"
+23:58:50.085 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.000s)
+23:58:50.087 INFO  [postgres:pid(1069841)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:50.087 PST [1069844] LOG:  received fast shutdown request
+23:58:50.087 INFO  [postgres:pid(1069841)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:50.087 PST [1069844] LOG:  aborting any active transactions
+23:58:50.187 INFO  [pg_ctl:pid(1069858)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:58:50.187 INFO  [pg_ctl:pid(1069858)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:58:50.188 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - e16443b7-1fbf-4fe9-b3b5-5a57a7a061ba shut down postmaster in 00:00:00.102
+23:58:50.188 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/epgprep10340730294547066780
+23:58:50.222 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 369e580b-b509-4829-abb0-aed2b4ebe983 postmaster started as Process[pid=1069860, exitValue="not exited"] on port 45601.  Waiting up to PT10S for server startup to finish.
+23:58:50.239 INFO  [postgres:pid(1069860)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:50.239 PST [1069863] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:58:50.239 INFO  [postgres:pid(1069860)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:50.239 PST [1069863] LOG:  listening on IPv6 address "::1", port 45601
+23:58:50.239 INFO  [postgres:pid(1069860)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:50.239 PST [1069863] LOG:  listening on IPv4 address "127.0.0.1", port 45601
+23:58:50.239 INFO  [postgres:pid(1069860)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:50.239 PST [1069863] LOG:  listening on Unix socket "/tmp/.s.PGSQL.45601"
+23:58:50.240 INFO  [postgres:pid(1069860)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:50.240 PST [1069864] LOG:  database system was shut down at 2026-12-27 23:58:50 PST
+23:58:50.241 INFO  [postgres:pid(1069860)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:50.241 PST [1069863] LOG:  database system is ready to accept connections
+23:58:50.327 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 369e580b-b509-4829-abb0-aed2b4ebe983 postmaster startup finished in 00:00:00.105
+23:58:50.327 INFO  [postgres:pid(1069860)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:58:50.327 INFO  [postgres:pid(1069860)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:58:50.331 INFO  [postgres:pid(1069860)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:50.331 PST [1069863] LOG:  received fast shutdown request
+23:58:50.331 INFO  [postgres:pid(1069860)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:50.331 PST [1069863] LOG:  aborting any active transactions
+23:58:50.432 INFO  [pg_ctl:pid(1069875)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:58:50.432 INFO  [pg_ctl:pid(1069875)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:58:50.432 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 369e580b-b509-4829-abb0-aed2b4ebe983 shut down postmaster in 00:00:00.102
+23:58:50.483 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 93b3b902-7920-438a-954b-8d9685c469a3 postmaster started as Process[pid=1069877, exitValue="not exited"] on port 38823.  Waiting up to PT10S for server startup to finish.
+23:58:50.499 INFO  [postgres:pid(1069877)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 23:58:50.499 PST [1069880] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:58:50.500 INFO  [postgres:pid(1069877)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:50.500 PST [1069880] LOG:  listening on IPv6 address "::1", port 38823
+23:58:50.500 INFO  [postgres:pid(1069877)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:50.500 PST [1069880] LOG:  listening on IPv4 address "127.0.0.1", port 38823
+23:58:50.500 INFO  [postgres:pid(1069877)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:50.500 PST [1069880] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38823"
+23:58:50.501 INFO  [postgres:pid(1069877)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:50.500 PST [1069881] LOG:  database system was shut down at 2026-12-27 23:58:50 PST
+23:58:50.502 INFO  [postgres:pid(1069877)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:50.502 PST [1069880] LOG:  database system is ready to accept connections
+23:58:50.587 INFO  [pool-1-thread-1-ScalaTest-running-PreparedClusterSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 93b3b902-7920-438a-954b-8d9685c469a3 postmaster startup finished in 00:00:00.105
+23:58:50.587 INFO  [postgres:pid(1069877)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:58:50.587 INFO  [postgres:pid(1069877)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:58:50.590 INFO  [postgres:pid(1069877)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:50.590 PST [1069880] LOG:  received immediate shutdown request
+[info] - should be deleted when the class closes its server, and when the start fails after the copy
+23:58:50.715 INFO  [postgres:pid(1069578)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:50.715 PST [1069581] LOG:  received fast shutdown request
+23:58:50.715 INFO  [postgres:pid(1069578)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 23:58:50.715 PST [1069581] LOG:  aborting any active transactions
+23:58:50.716 ERROR [postgres-93b3b902-7920-438a-954b-8d9685c469a3-closer] i.z.t.d.p.embedded.EmbeddedPostgres - Could not stop postmaster 93b3b902-7920-438a-954b-8d9685c469a3
+java.lang.IllegalStateException: Process [/tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl, -D, /tmp/epg4598528983455670060, stop, -m, fast, -t, 5, -w] failed
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.system(EmbeddedPostgres.java:633)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.pgCtl(EmbeddedPostgres.java:423)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.close(EmbeddedPostgres.java:390)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres$1.run(EmbeddedPostgres.java:370)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+23:58:50.718 INFO  [pg_ctl:pid(1069900)] i.z.t.d.p.embedded.EmbeddedPostgres - pg_ctl: directory "/tmp/epg4598528983455670060" does not exist
+23:58:50.719 INFO  [pg_ctl:pid(1069921)] i.z.t.d.p.embedded.EmbeddedPostgres - pg_ctl: PID file "/tmp/hel2301-build16321214372029569553/postmaster.pid" does not exist
+23:58:50.719 INFO  [pg_ctl:pid(1069921)] i.z.t.d.p.embedded.EmbeddedPostgres - Is server running?
+23:58:50.719 ERROR [postgres-64221584-8ed2-447c-b11a-f5e644794050-closer] i.z.t.d.p.embedded.EmbeddedPostgres - Could not stop postmaster 64221584-8ed2-447c-b11a-f5e644794050
+java.lang.IllegalStateException: Process [/tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl, -D, /tmp/hel2301-build16321214372029569553, stop, -m, fast, -t, 5, -w] failed
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.system(EmbeddedPostgres.java:633)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.pgCtl(EmbeddedPostgres.java:423)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres.close(EmbeddedPostgres.java:390)
+	at io.zonky.test.db.postgres.embedded.EmbeddedPostgres$1.run(EmbeddedPostgres.java:370)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+23:58:50.720 INFO  [postgres-64221584-8ed2-447c-b11a-f5e644794050-closer] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/hel2301-build16321214372029569553
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 5 seconds, 979 milliseconds.
+[info] Total number of tests run: 6
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 4, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.testkit.PreparedClusterSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 8 s, cache 93%, 27 disk cache hits, 2 onsite tasks
+exit 1

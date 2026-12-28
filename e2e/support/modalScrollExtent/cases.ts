@@ -98,6 +98,11 @@ export const CASES: ModalCase[] = [
       await openPipelineMenuItem(page, s, theme, "Share");
       const d = page.getByRole("dialog", { name: /^Share / });
       await expect(d).toBeVisible();
+      // The grants load after the dialog opens: measure the loaded list (or its empty state), not "Loading…".
+      await expect(
+        d.locator(".pipeline-share-dialog__grant-list, .pipeline-share-dialog__empty"),
+      ).toBeVisible();
+      await expect(d.locator(".pipeline-share-dialog__loading")).toHaveCount(0);
       return d;
     },
   },
@@ -140,6 +145,13 @@ export const CASES: ModalCase[] = [
       await page.getByRole("menuitem", { name: /History/ }).click();
       const d = page.getByRole("dialog", { name: `${OUTPUT_NAME} history` });
       await expect(d).toBeVisible();
+      // Loaded state first (a point's rows or note, or the empty state), then no loading line left.
+      await expect(
+        d
+          .locator(".output-history__rows, .output-history__note, .output-history .ui-empty-state")
+          .first(),
+      ).toBeVisible();
+      await expect(d.locator(".output-history__loading")).toHaveCount(0);
       return d;
     },
   },
@@ -160,6 +172,8 @@ export const CASES: ModalCase[] = [
       await openSpineAction(page, s, theme, "Add Outputs from a shape");
       const d = page.getByRole("dialog", { name: /Add Outputs from a shape/ });
       await expect(d).toBeVisible();
+      // The shape catalog loads after the dialog opens: measure the cards, not "Loading shapes…".
+      await expect(d.locator(".shape-picker-modal__shape-card").first()).toBeVisible();
       return d;
     },
   },

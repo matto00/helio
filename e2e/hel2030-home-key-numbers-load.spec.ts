@@ -15,11 +15,10 @@ import { TOLERANCE, loadHome, setup } from "./support/hel1665-home-phone-stabili
 test.describe.configure({ mode: "parallel" });
 test.setTimeout(180_000);
 
+// Layout tops only, no colour: one theme per size.
 const CASES = [
-  { theme: "light", width: 375, height: 812 },
   { theme: "dark", width: 375, height: 812 },
   { theme: "light", width: 1280, height: 900 },
-  { theme: "dark", width: 1280, height: 900 },
 ] as const;
 
 /** Distinct values of a per-frame series, merged within the layout tolerance. */

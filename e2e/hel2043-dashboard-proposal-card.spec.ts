@@ -11,13 +11,15 @@ import {
 
 // HEL-2043 -- a dashboard proposal is reviewed, applied and rejected IN the conversation, the outcome is recorded by the
 // real backend and survives a refresh. Apply, reject and a failed apply (a prewrite refusal that is retried after the
-// reviewer removes the bad panel), each followed by a refresh, at 390x844 and 1280x800 in light and dark. Transcripts are
+// reviewer removes the bad panel), each followed by a refresh, at 390x844 (dark) and 1280x800 (light). Transcripts are
 // seeded through POST /api/assistant-conversations/:id/messages; no model call.
 
 const CARD = ".proposal-card";
 
+// One theme per size: nothing here reads a colour.
 for (const viewport of VIEWPORTS) {
-  for (const theme of THEMES) {
+  // sweep: the card lays out differently on a phone
+  for (const theme of THEMES.filter((t) => (t === "light") === (viewport.width === 1280))) {
     const tag = `${viewport.width}px ${theme}`;
 
     test(`HEL-2043 dashboard: apply, then refresh, at ${tag}`, async ({ page, request }) => {

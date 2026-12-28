@@ -30,7 +30,7 @@ class OutputHistoryRetentionInFlightSpec extends AnyWordSpec with Matchers with 
   private var db: JdbcBackend.Database           = _
 
   override def beforeAll(): Unit = {
-    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
     db = JdbcBackend.Database.forDataSource(embeddedPostgres.getPostgresDatabase, Some(2))
   }
 

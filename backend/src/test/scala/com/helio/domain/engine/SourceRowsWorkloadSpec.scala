@@ -43,7 +43,7 @@ class SourceRowsWorkloadSpec extends AnyWordSpec with Matchers with TempDirector
   private val pageDelayMs = new AtomicLong(0L)
 
   override def beforeAll(): Unit = if (enabled) {
-    pg     = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+    pg     = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
     system = ActorSystem[Nothing](Behaviors.empty[Nothing], "rows-workload")
     val binding = Await.result(Http(system.classicSystem).newServerAt("localhost", 0).bind { req =>
       val page = req.uri.query().get("page").fold(1)(_.toInt)

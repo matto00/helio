@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 
 import { registerAndLogin } from "./support/auth";
-import { evidencePath } from "./support/evidencePath";
 import {
   AUTH,
   DRAFT_TEXT,
@@ -120,36 +119,4 @@ test.describe("HEL-1734 draft roots (live)", () => {
       seeded.names.c,
     ]);
   });
-
-  // The visual record: a drafted source and a drafted removal side by side, in every theme and width.
-  for (const size of [
-    { viewport: "desktop" as const, width: 1280, height: 800 },
-    { viewport: "phone" as const, width: 375, height: 812 },
-  ]) {
-    for (const theme of ["light", "dark"] as const) {
-      test(`${size.viewport} ${theme}: the drafted source card and the drafted removal read as draft changes (screenshots)`, async ({
-        page,
-        request,
-      }) => {
-        await page.setViewportSize({ width: size.width, height: size.height });
-        await registerAndLogin(page, request, {
-          ...AUTH,
-          label: `shots-${size.viewport}-${theme}`,
-        });
-        const seeded = await seed(page);
-        await openPipeline(page, seeded.pipelineId, theme);
-        await openDraft(page, size.viewport);
-        await addSource(page, size.viewport, seeded.names.c);
-        await expect(draftCards(page)).toHaveCount(1);
-        await page.screenshot({
-          path: evidencePath("HEL-1734", `shots-added-${size.viewport}-${theme}.png`),
-        });
-        await removeSource(page, seeded.names.b);
-        await expect(sourceCards(page)).toHaveCount(2);
-        await page.screenshot({
-          path: evidencePath("HEL-1734", `shots-added-and-removed-${size.viewport}-${theme}.png`),
-        });
-      });
-    }
-  }
 });

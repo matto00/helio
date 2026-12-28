@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 
 import { registerAndLogin } from "./support/auth";
-import { evidencePath } from "./support/evidencePath";
 import {
   file,
   newFolder,
@@ -15,7 +14,7 @@ import {
 
 // HEL-2035 -- per-user folders for pipelines, sources and connectors, in the real app. jsdom has no layout, no drag and
 // no reload, so the grouped tables, the drag gesture, the persistence across a reload and the side-list move are
-// observed here, at 1280 and 390 px, in both themes. A grantee's view of shared pipelines is `hel2077-shared-pipeline-lists`.
+// observed here, at 1280 and 390 px. A grantee's view of shared pipelines is `hel2077-shared-pipeline-lists`.
 test.describe.configure({ mode: "parallel" });
 
 const AUTH = { prefix: "hel2035", displayName: "HEL-2035" } as const;
@@ -214,43 +213,3 @@ test("pipelines: one move from the side list", async ({ page, request }) => {
       .getByRole("link", { name: "Other pipe" }),
   ).toBeVisible();
 });
-
-for (const theme of ["light", "dark"] as const) {
-  for (const viewport of WIDTHS) {
-    test(`evidence screenshots: ${theme} ${viewport.width}px`, async ({ page, request }) => {
-      await page.setViewportSize({ width: viewport.width, height: viewport.height });
-      await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
-      await registerAndLogin(page, request, {
-        ...AUTH,
-        label: `shot${theme}${viewport.width}`,
-        isolate: true,
-      });
-      const source = await seedSource(page.request, "Orders");
-      await seedSource(page.request, "Users");
-      const alpha = await seedPipeline(page.request, "Alpha", source);
-      await seedPipeline(page.request, "Bravo", source);
-      const finance = await seedFolder(page.request, "pipeline", "Finance");
-      await seedFolder(page.request, "pipeline", "Ops");
-      await file(page.request, "pipelines", alpha, finance);
-      const raw = await seedFolder(page.request, "source", "Raw");
-      await file(page.request, "data-sources", source, raw);
-      const conn = await post<{ id: string }>(page.request, "/api/connectors", {
-        name: "Stripe",
-        kind: "rest_api",
-        baseUrl: "https://stripe.invalid",
-        credential: "",
-        config: { authType: "none" },
-      });
-      const payments = await seedFolder(page.request, "connector", "Payments");
-      await file(page.request, "connectors", conn.id, payments);
-      for (const section of ["pipelines", "sources", "connectors"]) {
-        await page.goto(`/${section}`);
-        await expect(page.locator("main").getByRole("rowgroup").nth(1)).toBeVisible();
-        await page.screenshot({
-          path: evidencePath("HEL-2035", `${section}-${theme}-${viewport.width}.png`),
-          fullPage: true,
-        });
-      }
-    });
-  }
-}

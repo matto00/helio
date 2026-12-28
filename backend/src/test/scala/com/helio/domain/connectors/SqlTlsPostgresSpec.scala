@@ -90,7 +90,7 @@ class SqlTlsPostgresSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     }
 
     "connect to a server that offers no TLS (embedded Postgres)" in {
-      val pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+      val pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
       try {
         val conn = connect(SqlSourceConfig("postgresql", "localhost", pg.getPort, "postgres", "postgres", "postgres", "SELECT 1", tlsMode = SqlTlsMode.Insecure))
         try conn.isValid(5) shouldBe true
@@ -99,7 +99,7 @@ class SqlTlsPostgresSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     }
 
     "be the mode that connects where verify is refused (embedded Postgres, no TLS)" in {
-      val pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+      val pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
       try intercept[SqlTlsRefusedException](connect(SqlSourceConfig("postgresql", "localhost", pg.getPort, "postgres", "postgres", "postgres", "SELECT 1", tlsMode = SqlTlsMode.Verify)))
       finally pg.close()
     }

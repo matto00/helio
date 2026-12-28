@@ -29,7 +29,7 @@ class SqlReadLimitSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll 
 
   override def beforeAll(): Unit = {
     locale = Locale.getDefault; Locale.setDefault(Locale.ENGLISH) // pgjdbc translates its messages through GT.tr (design D5)
-    pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+    pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
   }
   override def afterAll(): Unit = { pg.close(); Locale.setDefault(locale) }
 

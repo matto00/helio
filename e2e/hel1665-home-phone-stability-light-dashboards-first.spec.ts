@@ -105,7 +105,7 @@ const PINNED: Record<string, number> = {
   "sideNextCard.height": 89,
 };
 
-for (const theme of ["light", "dark"] as const) {
+for (const theme of ["light"] as const) {
   test(`Home settled at 1280x900 (${theme}): boxes equal the pinned base numbers`, async ({
     page,
     request,
@@ -158,10 +158,10 @@ for (const theme of ["light", "dark"] as const) {
 }
 
 // Relaxed AC2 (owner ruling C3): at 375x667 the timeline heading and the top of the first row are visible above the
-// bottom nav, light and dark. This is a GUARD, not a fails-first test: it already held on base 647734111 (heading
+// bottom nav (light theme: geometry only). This is a GUARD, not a fails-first test: it already held on base 647734111 (heading
 // bottom 572.8, first row top 589.8, nav top 599), so it cannot be red on base; it is shown failable by a mutation
 // (HEL-1642's one-column phone shelf restored), see e2e-evidence/HEL-1665/cycle6/.
-for (const theme of ["light", "dark"] as const) {
+for (const theme of ["light"] as const) {
   test(`Home at 375x667 (${theme}): the timeline heading and the top of the first row are above the bottom nav (guard)`, async ({
     page,
     request,
