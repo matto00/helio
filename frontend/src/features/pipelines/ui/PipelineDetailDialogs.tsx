@@ -62,11 +62,15 @@ export const PipelineDetailDialogs = memo(function PipelineDetailDialogs({
         ? {
             pipelineName: page.pipelineName,
             roots: page.roots,
-            frames: sheetFrames,
             onNodeChange: setSheetNodeStepId,
           }
         : undefined,
-    [hasDraft, page.pipelineName, page.roots, sheetFrames, setSheetNodeStepId],
+    [hasDraft, page.pipelineName, page.roots, setSheetNodeStepId],
+  );
+  // HEL-2288: the frames are read apart from the draft: a billed node previews from them without one.
+  const sheetSample = useMemo(
+    () => ({ frames: sheetFrames, roots: page.roots }),
+    [sheetFrames, page.roots],
   );
   return (
     <>
@@ -92,6 +96,7 @@ export const PipelineDetailDialogs = memo(function PipelineDetailDialogs({
             remove: page.handleDeleteOutput,
           }}
           draft={sheetDraft}
+          sample={sheetSample}
           isPipelineOwner={page.isOwner}
           readOnly={!page.canEdit}
         />

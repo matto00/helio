@@ -241,6 +241,7 @@ final class DataSourceService(
               case x: S3Source     => x.copy(name = newName, updatedAt = now)
               case w: WebhookSource => w.copy(name = newName, updatedAt = now)
               case tw: TwitchSource => tw.copy(name = newName, updatedAt = now)
+              case f: SnowflakeSource => f.copy(name = newName, updatedAt = now)
               case s: DatasetSource => s.copy(name = newName, updatedAt = now)
               case t: TextSource   => t.copy(name = newName, updatedAt = now)
               case p: PdfSource    => p.copy(name = newName, updatedAt = now)

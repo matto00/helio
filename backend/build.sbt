@@ -253,6 +253,7 @@ lazy val root = (project in file("."))
       "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED"
     ) ++ Def.uncached(LocalJvmHeap.options(sys.env)),
     libraryDependencies ++= Seq(
+      "com.fasterxml.jackson.core" % "jackson-core" % "2.18.11", // HEL-542: named by the Snowflake reader; pinned below
       // HEL-837: `InetAddresses` parses address literals without a DNS lookup (same version as the pin below).
       "com.google.guava" % "guava" % "33.7.2-android",
       "org.apache.pekko" %% "pekko-actor-typed" % "1.1.3",
@@ -260,8 +261,7 @@ lazy val root = (project in file("."))
       "org.apache.pekko" %% "pekko-http-spray-json" % "1.1.0",
       "org.apache.pekko" %% "pekko-slf4j" % "1.1.3",
       "org.apache.pekko" %% "pekko-stream" % "1.1.3",
-      // HEL-452: 1.5.38 clears the logback-core advisories (GHSA-25qh-j22f-pwp8,
-      // GHSA-jhq6-gfmj-v8fx, GHSA-p47f-322f-whfh, GHSA-qqpg-mvqg-649v).
+      // HEL-452: 1.5.38 clears the logback-core advisories (GHSA-25qh-j22f-pwp8, GHSA-jhq6-gfmj-v8fx, GHSA-p47f-322f-whfh, GHSA-qqpg-mvqg-649v).
       "ch.qos.logback" % "logback-classic" % "1.5.38",
       // Structured JSON log encoder for Cloud Logging (HEL-115). 7.4 declares
       // Jackson 2.15.2; the Jackson dependencyOverrides pin below forces 2.18.11.

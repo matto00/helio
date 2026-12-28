@@ -1,0 +1,28 @@
+FAIL src/features/pipelines/state/billedPreviewGate.test.ts
+  ● a refusal the page did not expect › turns a refused automatic sample into waiting and never reads it unasked again
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "status": "waiting",
+    +   "status": "error",
+      }
+
+      138 |     await store.dispatch(fetchSourceSample({ sourceId: "bq", pipelineId: "p" }));
+      139 |
+    > 140 |     expect(store.getState().sourceSamples.entries.bq).toMatchObject({ status: "waiting" });
+          |                                                       ^
+      141 |     expect(store.getState().sourceSamples.entries.bq.error).toBeUndefined();
+      142 |     expect([...selectBilledSourceIds(store.getState() as never, "p")]).toEqual(["bq"]);
+      143 |     await store.dispatch(fetchSourceSample({ sourceId: "bq", staleBefore: Date.now() + 1000 }));
+
+      at Object.<anonymous> (src/features/pipelines/state/billedPreviewGate.test.ts:140:55)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 5 passed, 6 total
+Snapshots:   0 total
+Time:        4.848 s, estimated 5 s
+Ran all test suites matching billedPreviewGate.

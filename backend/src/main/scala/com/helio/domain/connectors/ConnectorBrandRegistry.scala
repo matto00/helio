@@ -83,6 +83,8 @@ object ConnectorBrandRegistry {
       logoUsage   = LogoUsage.NoThirdPartyMark,
       feature     = Some(FeatureFlags.TwitchSource)
     ),
+    // HEL-542: behind the snowflakeSource flag. A generic icon: Snowflake's brand guidelines were not checked for this use, so no logo ships.
+    generic("snowflake", "Snowflake", ConnectorTransport.Http, Vector(Auth.KeyPair), "warehouse").copy(feature = Some(FeatureFlags.SnowflakeSource)),
     // HEL-514: after every generic brand. A Sheets source is a rest_api source on an oauth2 connector, not a new kind. No Google logo
     // ships: Google's brand rules (Partner Marketing Hub, read 2026-12-20) need an approval form Helio has not filed, so a generic icon.
     ConnectorBrand(

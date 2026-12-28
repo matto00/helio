@@ -3,6 +3,7 @@ package com.helio.api.protocols.sources
 import com.helio.domain.json.CuratedDecode.{curatedDecodeError}
 import org.apache.pekko.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
 import com.helio.api.protocols.pipelines.PipelineAnalyzeProtocol
+import com.helio.domain.connectors.ConnectorRegistry
 import com.helio.domain.model._
 import com.helio.domain.engine.SchemaField
 import com.helio.services.auth.SecretRedaction
@@ -51,6 +52,9 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
   implicit val s3SourceConfigPayloadFormat: RootJsonFormat[S3SourceConfigPayload] = jsonFormat11(S3SourceConfigPayload.apply)
   implicit val s3CreateSourceRequestFormat: RootJsonFormat[S3CreateSourceRequest] = jsonFormat3(S3CreateSourceRequest.apply)
   implicit val s3InferRequestFormat: RootJsonFormat[S3InferRequest] = jsonFormat2(S3InferRequest.apply)
+  implicit val snowflakeSourceConfigPayloadFormat: RootJsonFormat[SnowflakeSourceConfigPayload] = jsonFormat12(SnowflakeSourceConfigPayload.apply)
+  implicit val snowflakeCreateSourceRequestFormat: RootJsonFormat[SnowflakeCreateSourceRequest] = jsonFormat3(SnowflakeCreateSourceRequest.apply)
+  implicit val snowflakeInferRequestFormat: RootJsonFormat[SnowflakeInferRequest] = jsonFormat2(SnowflakeInferRequest.apply)
   implicit val webhookSourceConfigPayloadFormat: RootJsonFormat[WebhookSourceConfigPayload] = jsonFormat3(WebhookSourceConfigPayload.apply)
   implicit val webhookCreateSourceRequestFormat: RootJsonFormat[WebhookCreateSourceRequest] = jsonFormat3(WebhookCreateSourceRequest.apply)
   implicit val webhookTokenCreatedResponseFormat: RootJsonFormat[WebhookTokenCreatedResponse] = jsonFormat2(WebhookTokenCreatedResponse.apply)
@@ -83,6 +87,7 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
   private val bigQuerySourceResponseFormat: RootJsonFormat[BigQuerySourceResponse] = jsonFormat7(BigQuerySourceResponse.apply)
   private val gcsSourceResponseFormat: RootJsonFormat[GcsSourceResponse] = jsonFormat7(GcsSourceResponse.apply)
   private val s3SourceResponseFormat: RootJsonFormat[S3SourceResponse] = jsonFormat7(S3SourceResponse.apply)
+  private val snowflakeSourceResponseFormat: RootJsonFormat[SnowflakeSourceResponse] = jsonFormat7(SnowflakeSourceResponse.apply)
   private val webhookSourceResponseFormat: RootJsonFormat[WebhookSourceResponse] = jsonFormat7(WebhookSourceResponse.apply)
   private val twitchSourceResponseFormat: RootJsonFormat[TwitchSourceResponse] = jsonFormat7(TwitchSourceResponse.apply)
   private val staticSourceResponseFormat: RootJsonFormat[StaticSourceResponse] = jsonFormat6(StaticSourceResponse.apply)
@@ -107,12 +112,15 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
         case s3: S3SourceResponse    => s3SourceResponseFormat.write(s3).asJsObject
         case w: WebhookSourceResponse => webhookSourceResponseFormat.write(w).asJsObject
         case tw: TwitchSourceResponse => twitchSourceResponseFormat.write(tw).asJsObject
+        case f: SnowflakeSourceResponse => snowflakeSourceResponseFormat.write(f).asJsObject
         case s: StaticSourceResponse => staticSourceResponseFormat.write(s).asJsObject
         case t: TextSourceResponse   => textSourceResponseFormat.write(t).asJsObject
         case p: PdfSourceResponse    => pdfSourceResponseFormat.write(p).asJsObject
         case i: ImageSourceResponse  => imageSourceResponseFormat.write(i).asJsObject
       }
-      JsObject(inner.fields + ("type" -> JsString(d.`type`)))
+      // HEL-2288: written only when true, so every other kind's payload is unchanged.
+      val billed = if (ConnectorRegistry.billedPerRead(d.`type`)) Map("billedPerRead" -> JsTrue) else Map.empty[String, JsValue]
+      JsObject(inner.fields ++ billed + ("type" -> JsString(d.`type`)))
     }
 
     override def read(json: JsValue): DataSourceResponse = json.asJsObject.fields.get("type") match {
@@ -124,6 +132,7 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
       case Some(JsString(DataSourceKind.S3))       => s3SourceResponseFormat.read(json)
       case Some(JsString(DataSourceKind.Webhook))  => webhookSourceResponseFormat.read(json)
       case Some(JsString(DataSourceKind.Twitch))   => twitchSourceResponseFormat.read(json)
+      case Some(JsString(DataSourceKind.Snowflake)) => snowflakeSourceResponseFormat.read(json)
       case Some(JsString(DataSourceKind.Static | DataSourceKind.Dataset)) => staticSourceResponseFormat.read(json)
       case Some(JsString(DataSourceKind.Text))    => textSourceResponseFormat.read(json)
       case Some(JsString(DataSourceKind.Pdf))     => pdfSourceResponseFormat.read(json)

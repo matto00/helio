@@ -17,7 +17,7 @@ The backend SHALL expose `GET /api/pipelines/:id/steps/:stepId/preview`. The end
   ORDER to the engine's own topological walk rather than imposing a second ordering
 - Return the first 10 rows of the target node's own frame as `{ rows: [...], rowCount: N }` where `rowCount` is
   the total number of rows produced (not capped at 10)
-- Pass the pipeline's FULL set of roots to the engine, never narrowed to the target's own root: a lane reference is
+- Pass the pipeline's FULL set of roots to the engine, never narrowed to the target's own root (one exception, for a billed root the closure does not read, is stated below): a lane reference is
   validated pipeline-scoped and not root-scoped, so a closure MAY legally span two roots, and narrowing trips the
   engine's single-root shortcut, which remaps the foreign root's lane step onto the surviving root and evaluates it
   against the wrong frame — returning 200 with wrong rows rather than failing
@@ -28,6 +28,10 @@ The backend SHALL expose `GET /api/pipelines/:id/steps/:stepId/preview`. The end
 - Return `200 OK` on success
 - Return `404 Not Found` if the pipeline or step is not found
 - Return `422 Unprocessable Entity` if the source type is unsupported (RestApi, Sql)
+
+When the previewed node reads a source that is billed per read, the endpoint SHALL answer `409` with code
+`SOURCE_READ_BILLED` and read nothing (see `billed-source-reads`). When the pipeline has a billed root that the closure does not read, the
+roots passed to the engine SHALL be all roots the closure starts from, and not the billed one.
 
 #### Scenario: Returns first 10 rows for a valid step
 - **WHEN** `GET /api/pipelines/:id/steps/:stepId/preview` is called for a pipeline with a static
@@ -81,6 +85,10 @@ The backend SHALL expose `GET /api/pipelines/:id/steps/:stepId/preview`. The end
 #### Scenario: Returns 422 for unsupported source type
 - **WHEN** the pipeline's source DataSource has type `rest_api` or `sql`
 - **THEN** the response is `422 Unprocessable Entity` with a descriptive error message
+
+#### Scenario: Billed source
+- **WHEN** the previewed step reads a BigQuery source
+- **THEN** the response is `409` with code `SOURCE_READ_BILLED` and BigQuery receives no request
 
 ### Requirement: StepCard Preview button fetches and renders sample rows
 The frontend StepCard component SHALL:

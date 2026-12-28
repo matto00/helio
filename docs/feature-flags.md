@@ -122,6 +122,10 @@ kept." before the key is decrypted or anything is sent to Google. Sources create
 and deleting them stay allowed. Turning it on for production is the owner's call: `bigquerySource=owner` first. The e2e backend runs with
 `bigquerySource=owner`.
 
+Launch condition (owner ruling 2026-12-26, HEL-2288): a kind that is billed per read (`billedPerRead` in its connector metadata, today
+`bigquery` and `snowflake`) is turned on for users only with the load-on-request behaviour on main: nothing in the pipeline editor reads it
+until the user asks. That behaviour ships with the Snowflake source (HEL-542). Both flags stay off until the owner turns them on.
+
 ## Twitch (`twitchSource`, HEL-2257)
 
 `twitchSource` gates the Twitch tile, connecting and reconnecting, create/infer/test, a config edit and every read of a `twitch` source
@@ -153,9 +157,21 @@ The owner's steps before turning it on, in order:
    (owner decision, 2026-12-25). The e2e backend runs with `twitchSource=owner` and placeholder `TWITCH_*` values.
    HEL-2272 also stands before users. The HEL-2283 precondition (say where to reconnect; disconnect while off) is met.
 
+## Snowflake (`snowflakeSource`, HEL-542)
+
+`snowflakeSource` gates the Snowflake tile, create/infer/test, a config edit and every read of a `snowflake` source. It is off for every
+tier and has the same readiness settings as `gcsSource` (`CONNECTOR_MASTER_KEY`, `CONNECTOR_MASTER_KEY_ID`: the private key is stored
+encrypted under them). Create, infer, test and a config edit answer `403 FEATURE_OFF` by the CALLER's tier; a read is decided by the
+SOURCE OWNER's tier and is refused before the key is decrypted or anything is sent. The e2e backend runs with `snowflakeSource=owner`.
+
+The launch condition above (HEL-2288, load on request) is met by the change that adds this source. Turning it on is still the owner's call:
+`snowflakeSource=owner` first, and run
+[`first-real-test.md`](../openspec/changes/archive/2026-12-26-snowflake-source/first-real-test.md) against a real account. See
+[snowflake-sources.md](snowflake-sources.md).
+
 ## Running the e2e specs that need Google Sheets
 
-`scripts/e2e-backend.sh` starts the e2e backend with `HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner;bigquerySource=owner;s3Source=owner;webhookSource=owner;twitchSource=owner"`, placeholder `TWITCH_*` values and a placeholder
+`scripts/e2e-backend.sh` starts the e2e backend with `HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner;bigquerySource=owner;s3Source=owner;webhookSource=owner;twitchSource=owner;snowflakeSource=owner"`, placeholder `TWITCH_*` values and a placeholder
 `GOOGLE_SHEETS_REDIRECT_URI`, so Sheets is on for the owner tier only, which is also the "on for one group" case end to end. A spec that
 needs the Sheets tile registers its user with `registerSheetsOwner` (`e2e/support/hel514Sheets.ts`), which sets that one new user to the owner
 tier with `setUserTierForTest`. In a concertino lane, start the backend with `DEV_PORT=<dev> BACKEND_PORT=<backend> scripts/e2e-backend.sh

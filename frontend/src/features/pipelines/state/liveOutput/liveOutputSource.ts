@@ -3,6 +3,7 @@
 
 import type { Frame } from "../../evaluator";
 import type { DraftStepView } from "../draftStepView";
+import type { NodeSampleState } from "../nodeSample";
 
 export const DRAFT_CAPTION = "Rendered from the draft. Nothing is written until you save and run.";
 export const SAVED_PIPELINE_CAPTION = "Rendered from the saved pipeline over the cached sample.";
@@ -41,8 +42,27 @@ export interface LiveOutputSourceInput {
   baseFrame: Frame | null;
   /** The sample frame of the Output's root, when it is bound to a root. */
   rootFrame: Frame | null;
-  /** The draft's view of the Output's node. */
+  /** The draft's view of the Output's node; for a billed node, the view over the sample with or without a draft. */
   view: DraftStepView | undefined;
+  /** HEL-2288: set when the Output's node reads a source billed per read; `note` says why its rows need a run. */
+  billed?: { state: NodeSampleState; note: string | null };
+}
+
+/** HEL-2288: a billed node without a draft. There is no saved preview to fall back on, so it is the evaluated view or the
+ *  last run. */
+function billedSavedSource(view: DraftStepView | undefined): LiveOutputSource {
+  if (view?.rows != null && view.status !== "notPreviewed") {
+    return {
+      kind: "frame",
+      rows: view.rows,
+      marker: "none",
+      caption: SAVED_PIPELINE_CAPTION,
+      note: null,
+      truncated: view.truncated === true,
+    };
+  }
+  if (view?.status === "pending") return { kind: "loading" };
+  return saved(false, LAST_RUN_CAPTION, view?.status === "notPreviewed" ? view.message : null);
 }
 
 const saved = (
@@ -53,9 +73,15 @@ const saved = (
 ): LiveOutputSource => ({ kind: "saved", marker, caption, note });
 
 export function liveOutputSource(input: LiveOutputSourceInput): LiveOutputSource {
-  const { output, hasDraft, sample, baseFrame, rootFrame, view } = input;
-  if (sample === "loading") return { kind: "loading" };
-  if (sample === "unusable") return saved(hasDraft, LAST_RUN_CAPTION);
+  const { output, hasDraft, sample, baseFrame, rootFrame, view, billed } = input;
+  // HEL-2288: a billed node answers from its own sample state, not the roots'.
+  if (billed !== undefined) {
+    if (billed.state === "loading") return { kind: "loading" };
+    if (billed.state !== "ready") return saved(hasDraft, LAST_RUN_CAPTION, billed.note);
+  } else {
+    if (sample === "loading") return { kind: "loading" };
+    if (sample === "unusable") return saved(hasDraft, LAST_RUN_CAPTION);
+  }
 
   if (output.nodeStepId === undefined && output.rootId !== undefined) {
     return rootFrame === null
@@ -71,6 +97,7 @@ export function liveOutputSource(input: LiveOutputSourceInput): LiveOutputSource
   }
 
   if (!hasDraft) {
+    if (billed !== undefined) return billedSavedSource(view);
     return baseFrame === null
       ? saved(false, LAST_RUN_CAPTION)
       : {
@@ -84,7 +111,12 @@ export function liveOutputSource(input: LiveOutputSourceInput): LiveOutputSource
   }
 
   if (view === undefined) return saved(true, DRAFT_CAPTION, SELECT_STEP_HINT);
-  if (view.status === "notPreviewed") return saved(true, NOT_PREVIEWED_CAPTION);
+  if (view.status === "notPreviewed") {
+    // HEL-2288: "(AI step)" only when that is the reason.
+    return view.reason === undefined || view.reason === "ai"
+      ? saved(true, NOT_PREVIEWED_CAPTION)
+      : saved(true, LAST_RUN_CAPTION, view.message);
+  }
 
   const lastGood = view.rows ?? baseFrame;
   const staleFrame = (note: string | null): LiveOutputSource =>

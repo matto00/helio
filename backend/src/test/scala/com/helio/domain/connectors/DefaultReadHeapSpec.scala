@@ -22,20 +22,29 @@ import scala.concurrent.duration.DurationInt
  *  from earlier pages), since earlier pages' kept rows are the read's result and not parse heap.
  *
  *  Every shape reports body bytes, JSON values, object keys, the scan time (median of 7 after warm-up) and the reading.
+ *  Forced GCs, the sampler, the readings and the scan timing run only with `HELIO_MEASURE=1`; without it they are reported as 0 and the
+ *  deterministic checks (counts, estimate against the budget, pool admission) run on the same bodies.
  *  `HELIO_HEAP_EVIDENCE_PATH` writes the report there. */
 class DefaultReadHeapSpec extends AnyWordSpec with Matchers {
 
+  private val measuring = sys.env.get("HELIO_MEASURE").contains("1")
+
   private val memory = ManagementFactory.getMemoryMXBean
-  private def usedAfterGc(): Long = { System.gc(); Thread.sleep(40); System.gc(); memory.getHeapMemoryUsage.getUsed }
+  private def usedAfterGc(): Long =
+    if (!measuring) 0L else { System.gc(); Thread.sleep(40); System.gc(); memory.getHeapMemoryUsage.getUsed }
 
   private val Mib          = 1024L * 1024L
   private val Eight        = 8L * Mib
   private val RowCeiling   = 25000
   private val evidencePath = sys.env.get("HELIO_HEAP_EVIDENCE_PATH")
 
-  private final case class Measured(name: String, bytes: Long, values: Long, keys: Long, scanMs: Double, readingMb: Double, postMb: Double, detail: String, widest: Long = 0L) {
+  private final case class Measured(name: String, bytes: Long, values: Long, keys: Long, scanMs: Double, readingMb: Double, postMb: Double, detail: String, widest: Long = 0L,
+      readingCounts: Option[(Long, Long)] = None) {
     /** The production estimate (`SourceReadLimits.estimateParseBytes`) of this body, in MB. */
     def estimateMb: Double = SourceReadLimits.estimateParseBytes(values, keys, bytes, widest) / 1048576.0
+
+    /** The estimate of the body the reading was taken on: in a paged shape that page need not be the one with the largest estimate. */
+    def estimateAtReadingMb: Double = readingCounts.fold(estimateMb) { case (v, k) => SourceReadLimits.estimateParseBytes(v, k, bytes, widest) / 1048576.0 }
   }
   private val results = ArrayBuffer.empty[Measured]
 
@@ -66,17 +75,20 @@ class DefaultReadHeapSpec extends AnyWordSpec with Matchers {
     (values, keys)
   }
 
-  private def scanMillis(body: ByteString): Double = {
+  private def scanMillis(body: ByteString): Double = if (!measuring) 0.0 else {
     (1 to 3).foreach(_ => JsonValueScan.count(body, Long.MaxValue / 4)) // warm-up
     val times = (1 to 7).map { _ => val t = System.nanoTime(); JsonValueScan.count(body, Long.MaxValue / 4); (System.nanoTime() - t) / 1e6 }.sorted
     times(3)
   }
 
   private def sampled(samples: ArrayBuffer[Long])(parse: => Unit): Unit = {
-    @volatile var parsing = true
-    val sampler = new Thread(() => while (parsing) { samples.synchronized(samples += usedAfterGc()); Thread.sleep(100) }, "default-read-sampler")
-    sampler.setDaemon(true); sampler.start()
-    try parse finally { parsing = false; sampler.join() }
+    if (!measuring) parse
+    else {
+      @volatile var parsing = true
+      val sampler = new Thread(() => while (parsing) { samples.synchronized(samples += usedAfterGc()); Thread.sleep(100) }, "default-read-sampler")
+      sampler.setDaemon(true); sampler.start()
+      try parse finally { parsing = false; sampler.join() }
+    }
   }
 
   /** `prefix` + items joined by commas until the body reaches `target` bytes (or `maxItems`) + `suffix`. */
@@ -128,7 +140,10 @@ class DefaultReadHeapSpec extends AnyWordSpec with Matchers {
   /** A paged shape: pages of ~`pageBytes` of Sleeper-shaped rows to `RowCeiling` rows; each page's INCREMENT. */
   private def measurePaged(name: String, pageBytes: Long): Unit = {
     val acc = ArrayBuffer.empty[JsValue]
-    var worst = 0.0; var worstValues = 0L; var worstKeys = 0L; var worstScan = 0.0; var pages = 0
+    // The page reported (and checked against the budget) is the one with the largest ESTIMATE, known without any reading; the largest
+    // reading, and the counts of the page it came from, are kept beside it for the opt-in margin check.
+    var worstEstimate = 0L; var worstValues = 0L; var worstKeys = 0L; var worstScan = 0.0; var pages = 0
+    var worst = 0.0; var atWorst = (0L, 0L)
     val base = usedAfterGc()
     while (acc.size < RowCeiling) {
       val start = acc.size
@@ -140,10 +155,13 @@ class DefaultReadHeapSpec extends AnyWordSpec with Matchers {
       val scan   = scanMillis(page)
       readPage(page, arrayRows, RowCeiling - start, acc, samples)
       val inc = (samples.max - atStart) / 1048576.0
-      if (inc > worst) { worst = inc; worstValues = v; worstKeys = k; worstScan = scan }
+      val estimate = SourceReadLimits.estimateParseBytes(v, k, pageBytes, 0L)
+      if (estimate > worstEstimate) { worstEstimate = estimate; worstValues = v; worstKeys = k; worstScan = scan }
+      if (inc > worst) { worst = inc; atWorst = (v, k) }
       pages += 1
     }
-    results += Measured(name, pageBytes, worstValues, worstKeys, worstScan, worst, (usedAfterGc() - base) / 1048576.0, s"$pages pages, worst per-page increment, kept ${acc.size}")
+    results += Measured(name, pageBytes, worstValues, worstKeys, worstScan, worst, (usedAfterGc() - base) / 1048576.0, s"$pages pages, worst per-page increment, kept ${acc.size}",
+      readingCounts = Some(atWorst).filter(_ => measuring))
   }
 
   private def sleeperRow(i: Int, width: Int): String = {
@@ -219,9 +237,9 @@ class DefaultReadHeapSpec extends AnyWordSpec with Matchers {
       }
       // Timing- and heap-dependent assertions run only as an opt-in measurement (HELIO_MEASURE=1), so a slow CI runner cannot block a merge:
       // E is an upper bound of the measured reading with a 10% margin on every shape, no reading is over budget, no scan is over 50 ms.
-      if (sys.env.get("HELIO_MEASURE").contains("1"))
+      if (measuring)
         results.foreach { m =>
-          withClue(m.name)(m.estimateMb should be >= m.readingMb * 1.10)
+          withClue(m.name)(m.estimateAtReadingMb should be >= m.readingMb * 1.10)
           withClue(m.name)(m.readingMb should be <= SourceReadLimits.DefaultReadBudgetMb.toDouble)
           withClue(m.name)(m.scanMs should be <= 50.0)
         }

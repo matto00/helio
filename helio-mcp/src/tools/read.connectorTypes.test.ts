@@ -15,6 +15,7 @@ const REST: ConnectorMetadataResponse = {
   supportsIncremental: false,
   authKind: "configurable",
   transport: "http",
+  billedPerRead: false,
   requiredFields: [{ name: "connectorId", label: "Connector", secret: false }],
 };
 

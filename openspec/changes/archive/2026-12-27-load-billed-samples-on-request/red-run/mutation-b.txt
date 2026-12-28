@@ -1,0 +1,1013 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/load-billed-samples-on-request/HEL-2288/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/load-billed-samples-on-request/HEL-2288/backend/)
+[info] compiling 10 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/load-billed-samples-on-request/HEL-2288/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+02:20:02,942 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+02:20:02,942 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1d6449f1 - No custom configurators were discovered as a service.
+02:20:02,942 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1d6449f1 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:20:02,942 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1d6449f1 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:20:02,944 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+02:20:02,946 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/load-billed-samples-on-request/HEL-2288/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+02:20:02,977 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+02:20:02,979 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2b391b8f - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+02:20:02,979 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+02:20:02,981 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+02:20:02,981 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2b391b8f - value "plain" substituted for "${LOG_APPENDER}"
+02:20:02,982 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+02:20:02,982 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+02:20:02,982 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+02:20:02,985 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+02:20:02,996 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+02:20:02,996 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+02:20:02,996 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+02:20:02,996 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2b391b8f - value "INFO" substituted for "${LOG_LEVEL}"
+02:20:02,996 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+02:20:02,996 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2b391b8f - value "plain" substituted for "${LOG_APPENDER}"
+02:20:02,996 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+02:20:02,996 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@2013a9ae - End of configuration.
+02:20:02,996 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@5e232c58 - Registering current configuration as safe fallback point
+02:20:02,998 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1d6449f1 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 55 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+02:20:03.001 INFO  [bigquery-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] BilledSourceEditorReadsSpec:
+02:20:03.658 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+02:20:03.668 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+02:20:03.669 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+02:20:03.696 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+02:20:03.703 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+02:20:03.703 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+02:20:03.703 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:03.703 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+02:20:03.703 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+02:20:03.703 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:03.703 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+02:20:03.703 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:03.703 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg8102806349132519298 ... ok
+02:20:03.703 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+02:20:03.703 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+02:20:03.710 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+02:20:03.720 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+02:20:03.726 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+02:20:03.727 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+02:20:03.785 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+02:20:03.973 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+02:20:03.977 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+02:20:03.977 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:03.977 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+02:20:03.977 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:03.977 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg8102806349132519298 -l logfile start
+02:20:03.977 INFO  [initdb:pid(2709626)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:03.978 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - f8a15e2e-0968-48da-b263-c0f8cc926cf2 initdb completed in 00:00:00.281
+02:20:03.981 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - f8a15e2e-0968-48da-b263-c0f8cc926cf2 postmaster started as Process[pid=2709647, exitValue="not exited"] on port 41717.  Waiting up to PT10S for server startup to finish.
+02:20:03.996 INFO  [postgres:pid(2709647)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 02:20:03.996 PST [2709650] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+02:20:03.997 INFO  [postgres:pid(2709647)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:03.997 PST [2709650] LOG:  listening on IPv6 address "::1", port 41717
+02:20:03.997 INFO  [postgres:pid(2709647)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:03.997 PST [2709650] LOG:  listening on IPv4 address "127.0.0.1", port 41717
+02:20:03.997 INFO  [postgres:pid(2709647)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:03.997 PST [2709650] LOG:  listening on Unix socket "/tmp/.s.PGSQL.41717"
+02:20:03.997 INFO  [postgres:pid(2709647)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:03.997 PST [2709651] LOG:  database system was shut down at 2026-12-27 02:20:03 PST
+02:20:03.999 INFO  [postgres:pid(2709647)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:03.999 PST [2709650] LOG:  database system is ready to accept connections
+02:20:04.085 INFO  [postgres:pid(2709647)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+02:20:04.085 INFO  [postgres:pid(2709647)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+02:20:04.120 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - f8a15e2e-0968-48da-b263-c0f8cc926cf2 postmaster startup finished in 00:00:00.140
+02:20:04.217 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:41717/postgres?user=postgres (PostgreSQL 14.10)
+02:20:04.252 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+02:20:04.256 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 162 migrations (execution time 00:00.025s)
+02:20:04.263 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+02:20:04.286 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+02:20:04.291 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+02:20:04.302 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+02:20:04.307 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+02:20:04.311 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+02:20:04.316 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+02:20:04.320 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+02:20:04.323 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+02:20:04.326 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+02:20:04.329 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+02:20:04.331 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+02:20:04.335 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+02:20:04.339 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+02:20:04.341 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+02:20:04.344 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+02:20:04.345 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+02:20:04.348 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+02:20:04.352 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+02:20:04.355 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+02:20:04.359 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+02:20:04.361 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+02:20:04.363 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+02:20:04.365 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+02:20:04.367 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+02:20:04.370 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+02:20:04.373 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+02:20:04.376 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+02:20:04.377 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+02:20:04.380 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+02:20:04.383 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+02:20:04.385 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+02:20:04.388 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+02:20:04.390 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+02:20:04.394 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+02:20:04.401 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+02:20:04.405 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+02:20:04.413 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+02:20:04.419 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+02:20:04.422 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+02:20:04.426 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+02:20:04.428 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+02:20:04.432 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+02:20:04.434 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+02:20:04.438 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+02:20:04.440 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+02:20:04.442 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+02:20:04.444 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+02:20:04.446 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+02:20:04.449 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+02:20:04.451 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+02:20:04.452 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+02:20:04.454 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+02:20:04.456 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+02:20:04.458 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+02:20:04.460 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+02:20:04.461 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+02:20:04.464 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+02:20:04.466 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+02:20:04.467 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+02:20:04.469 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+02:20:04.470 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+02:20:04.472 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+02:20:04.476 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+02:20:04.479 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+02:20:04.481 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+02:20:04.483 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+02:20:04.485 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+02:20:04.487 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+02:20:04.488 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+02:20:04.490 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+02:20:04.492 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+02:20:04.495 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+02:20:04.496 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+02:20:04.498 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+02:20:04.500 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+02:20:04.503 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+02:20:04.506 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+02:20:04.510 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+02:20:04.512 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+02:20:04.515 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+02:20:04.517 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+02:20:04.521 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+02:20:04.524 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+02:20:04.527 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+02:20:04.530 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+02:20:04.532 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+02:20:04.535 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+02:20:04.537 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+02:20:04.539 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+02:20:04.540 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+02:20:04.543 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+02:20:04.549 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+02:20:04.552 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+02:20:04.557 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+02:20:04.560 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+02:20:04.569 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+02:20:04.594 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+02:20:04.596 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+02:20:04.598 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+02:20:04.603 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+02:20:04.614 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+02:20:04.617 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+02:20:04.620 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+02:20:04.623 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+02:20:04.625 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+02:20:04.629 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+02:20:04.631 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+02:20:04.634 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+02:20:04.639 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+02:20:04.642 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+02:20:04.644 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+02:20:04.647 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+02:20:04.650 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+02:20:04.652 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+02:20:04.654 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+02:20:04.662 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+02:20:04.665 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+02:20:04.669 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+02:20:04.675 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+02:20:04.676 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+02:20:04.680 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+02:20:04.683 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+02:20:04.686 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+02:20:04.688 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+02:20:04.688 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+02:20:04.692 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+02:20:04.694 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+02:20:04.696 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+02:20:04.698 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+02:20:04.700 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+02:20:04.702 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+02:20:04.704 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+02:20:04.705 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+02:20:04.707 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+02:20:04.709 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+02:20:04.714 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+02:20:04.716 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+02:20:04.718 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+02:20:04.722 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+02:20:04.726 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+02:20:04.728 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+02:20:04.732 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+02:20:04.733 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+02:20:04.735 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+02:20:04.737 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+02:20:04.738 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+02:20:04.740 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+02:20:04.743 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+02:20:04.747 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+02:20:04.749 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+02:20:04.752 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+02:20:04.754 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+02:20:04.757 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+02:20:04.759 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+02:20:04.761 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+02:20:04.763 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+02:20:04.764 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+02:20:04.766 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+02:20:04.771 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+02:20:04.773 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+02:20:04.776 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+02:20:04.782 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+02:20:04.784 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+02:20:04.786 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+02:20:04.789 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+02:20:04.793 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+02:20:04.795 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+02:20:04.796 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+02:20:04.798 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+02:20:04.803 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 162 migrations to schema "public", now at version v170 (execution time 00:00.165s)
+[info] the shared request lists
+[info] - should name only requests this spec knows how to build (guard)
+[info] a pipeline with a billed root
+HEL2288-COUNT [billed root: GET /api/pipelines/:pipelineId/steps/:stepId/preview] reads=1 status=200
+[info] - should refuse GET /api/pipelines/:pipelineId/steps/:stepId/preview without a read *** FAILED ***
+[info]   GET /api/pipelines/:pipelineId/steps/:stepId/preview on the billed root pipeline, reads of the billed source: 1 was not equal to 0 (BilledSourceEditorReadsSpec.scala:89)
+HEL2288-COUNT [billed root: POST /api/pipelines/:pipelineId/preview] reads=1 status=200
+[info] - should refuse POST /api/pipelines/:pipelineId/preview without a read *** FAILED ***
+[info]   POST /api/pipelines/:pipelineId/preview on the billed root pipeline, reads of the billed source: 1 was not equal to 0 (BilledSourceEditorReadsSpec.scala:89)
+HEL2288-COUNT [billed root: POST /api/pipelines/:pipelineId/preview?outputId=:outputId] reads=1 status=200
+[info] - should refuse POST /api/pipelines/:pipelineId/preview?outputId=:outputId without a read *** FAILED ***
+[info]   POST /api/pipelines/:pipelineId/preview?outputId=:outputId on the billed root pipeline, reads of the billed source: 1 was not equal to 0 (BilledSourceEditorReadsSpec.scala:89)
+HEL2288-COUNT [billed root: GET /api/data-sources/:sourceId/sample] reads=0 status=409
+[info] - should refuse GET /api/data-sources/:sourceId/sample without a read
+02:20:06.039 INFO  [bigquery-stub-pekko.actor.default-dispatcher-6] c.h.s.pipelines.PipelineRunService - HEL-2288: backfill for pipeline c1a90df8-6f84-453f-a14d-b50fe4e3d125 skipped: the node reads a source that bills for every read
+HEL2288-COUNT [billed root: Output create] reads=0 status=201
+[info] - should create an Output on a node that has no rows yet without a read
+[info] a pipeline with a billed joined source
+HEL2288-COUNT [billed join: GET /api/pipelines/:pipelineId/steps/:stepId/preview] reads=1 status=200
+[info] - should refuse GET /api/pipelines/:pipelineId/steps/:stepId/preview without a read *** FAILED ***
+[info]   GET /api/pipelines/:pipelineId/steps/:stepId/preview on the billed join pipeline, reads of the billed source: 1 was not equal to 0 (BilledSourceEditorReadsSpec.scala:89)
+HEL2288-COUNT [billed join: POST /api/pipelines/:pipelineId/preview] reads=1 status=200
+[info] - should refuse POST /api/pipelines/:pipelineId/preview without a read *** FAILED ***
+[info]   POST /api/pipelines/:pipelineId/preview on the billed join pipeline, reads of the billed source: 1 was not equal to 0 (BilledSourceEditorReadsSpec.scala:89)
+HEL2288-COUNT [billed join: POST /api/pipelines/:pipelineId/preview?outputId=:outputId] reads=1 status=200
+[info] - should refuse POST /api/pipelines/:pipelineId/preview?outputId=:outputId without a read *** FAILED ***
+[info]   POST /api/pipelines/:pipelineId/preview?outputId=:outputId on the billed join pipeline, reads of the billed source: 1 was not equal to 0 (BilledSourceEditorReadsSpec.scala:89)
+HEL2288-COUNT [billed join: GET /api/data-sources/:sourceId/sample] reads=0 status=409
+[info] - should refuse GET /api/data-sources/:sourceId/sample without a read
+02:20:06.611 INFO  [bigquery-stub-pekko.actor.default-dispatcher-6] c.h.s.pipelines.PipelineRunService - HEL-2288: backfill for pipeline 221e5f66-4b0d-4564-b5f0-2e0982e5636b skipped: the node reads a source that bills for every read
+HEL2288-COUNT [billed join: Output create] reads=0 status=201
+[info] - should create an Output on a node that has no rows yet without a read
+[info] a row written to the dataset of a pipeline that joins a billed source
+02:20:06.760 INFO  [bigquery-stub-pekko.actor.default-dispatcher-5] c.h.s.p.AutoRunTriggerService - AutoRunTriggerService: pipeline 221e5f66-4b0d-4564-b5f0-2e0982e5636b denied auto-run for data source 892b03fa-783c-49c1-962b-e6a661ffab98: remote-fetch: Step '6cf7ca09-12ca-46df-84a7-be4035ddddd8' joins a source that bills for every read
+HEL2288-COUNT [billed join: dataset row write] reads=0 status=200
+[info] - should start no run and read nothing
+[info] the requests the editor may send
+HEL2288-COUNT [billed root pass 1: GET /api/pipelines] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: GET /api/pipelines/:pipelineId] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: GET /api/pipelines/:pipelineId?definition=true] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: PATCH /api/pipelines/:pipelineId] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: GET /api/pipelines/:pipelineId/steps] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: POST /api/pipelines/:pipelineId/steps] reads=0 status=201
+HEL2288-COUNT [billed root pass 1: PUT /api/pipelines/:pipelineId/steps/order] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: GET /api/pipelines/:pipelineId/analyze] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: POST /api/pipelines/analyze-proposal] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: GET /api/pipelines/:pipelineId/capabilities] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: POST /api/pipelines/:pipelineId/validate-expression] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: POST /api/pipelines/:pipelineId/draft/save] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: GET /api/pipelines/:pipelineId/run-history] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: GET /api/pipelines/:pipelineId/run-history/:runId] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: GET /api/pipelines/:pipelineId/runs/:runId] reads=0 status=404
+HEL2288-COUNT [billed root pass 1: GET /api/pipelines/:pipelineId/outputs] reads=0 status=200
+02:20:07.858 INFO  [bigquery-stub-pekko.actor.default-dispatcher-5] c.h.s.pipelines.PipelineRunService - HEL-2288: backfill for pipeline c1a90df8-6f84-453f-a14d-b50fe4e3d125 skipped: the node reads a source that bills for every read
+HEL2288-COUNT [billed root pass 1: POST /api/pipelines/:pipelineId/outputs] reads=0 status=201
+HEL2288-COUNT [billed root pass 1: GET /api/outputs] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: GET /api/outputs/:outputId] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: PATCH /api/outputs/:outputId] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: GET /api/outputs/:outputId/rows] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: GET /api/outputs/:outputId/panels] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: GET /api/outputs/:outputId/history] reads=0 status=404
+HEL2288-COUNT [billed root pass 1: GET /api/data-sources] reads=0 status=200
+HEL2288-COUNT [billed root pass 1: PATCH /api/data-sources/:sourceId] reads=0 status=200
+HEL2288-COUNT [billed root: GET /api/data-sources/:sourceId/sample?load=true] reads=1 status=200
+HEL2288-COUNT [billed root pass 2: GET /api/pipelines] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: GET /api/pipelines/:pipelineId] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: GET /api/pipelines/:pipelineId?definition=true] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: PATCH /api/pipelines/:pipelineId] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: GET /api/pipelines/:pipelineId/steps] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: POST /api/pipelines/:pipelineId/steps] reads=0 status=201
+HEL2288-COUNT [billed root pass 2: PUT /api/pipelines/:pipelineId/steps/order] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: GET /api/pipelines/:pipelineId/analyze] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: POST /api/pipelines/analyze-proposal] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: GET /api/pipelines/:pipelineId/capabilities] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: POST /api/pipelines/:pipelineId/validate-expression] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: POST /api/pipelines/:pipelineId/draft/save] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: GET /api/pipelines/:pipelineId/run-history] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: GET /api/pipelines/:pipelineId/run-history/:runId] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: GET /api/pipelines/:pipelineId/runs/:runId] reads=0 status=404
+HEL2288-COUNT [billed root pass 2: GET /api/pipelines/:pipelineId/outputs] reads=0 status=200
+02:20:09.324 INFO  [bigquery-stub-pekko.actor.default-dispatcher-6] c.h.s.pipelines.PipelineRunService - HEL-2288: backfill for pipeline c1a90df8-6f84-453f-a14d-b50fe4e3d125 skipped: the node reads a source that bills for every read
+HEL2288-COUNT [billed root pass 2: POST /api/pipelines/:pipelineId/outputs] reads=0 status=201
+HEL2288-COUNT [billed root pass 2: GET /api/outputs] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: GET /api/outputs/:outputId] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: PATCH /api/outputs/:outputId] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: GET /api/outputs/:outputId/rows] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: GET /api/outputs/:outputId/panels] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: GET /api/outputs/:outputId/history] reads=0 status=404
+HEL2288-COUNT [billed root pass 2: GET /api/data-sources] reads=0 status=200
+HEL2288-COUNT [billed root pass 2: PATCH /api/data-sources/:sourceId] reads=0 status=200
+HEL2288-COUNT [billed root: POST /api/pipelines/:pipelineId/run] reads=1 status=200
+[info] - should read a billed root only when asked, once per sample load
+HEL2288-COUNT [billed join pass 1: GET /api/pipelines] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: GET /api/pipelines/:pipelineId] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: GET /api/pipelines/:pipelineId?definition=true] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: PATCH /api/pipelines/:pipelineId] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: GET /api/pipelines/:pipelineId/steps] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: POST /api/pipelines/:pipelineId/steps] reads=0 status=201
+HEL2288-COUNT [billed join pass 1: PUT /api/pipelines/:pipelineId/steps/order] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: GET /api/pipelines/:pipelineId/analyze] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: POST /api/pipelines/analyze-proposal] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: GET /api/pipelines/:pipelineId/capabilities] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: POST /api/pipelines/:pipelineId/validate-expression] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: POST /api/pipelines/:pipelineId/draft/save] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: GET /api/pipelines/:pipelineId/run-history] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: GET /api/pipelines/:pipelineId/run-history/:runId] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: GET /api/pipelines/:pipelineId/runs/:runId] reads=0 status=404
+HEL2288-COUNT [billed join pass 1: GET /api/pipelines/:pipelineId/outputs] reads=0 status=200
+02:20:10.741 INFO  [bigquery-stub-pekko.actor.default-dispatcher-5] c.h.s.pipelines.PipelineRunService - HEL-2288: backfill for pipeline 221e5f66-4b0d-4564-b5f0-2e0982e5636b skipped: the node reads a source that bills for every read
+HEL2288-COUNT [billed join pass 1: POST /api/pipelines/:pipelineId/outputs] reads=0 status=201
+HEL2288-COUNT [billed join pass 1: GET /api/outputs] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: GET /api/outputs/:outputId] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: PATCH /api/outputs/:outputId] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: GET /api/outputs/:outputId/rows] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: GET /api/outputs/:outputId/panels] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: GET /api/outputs/:outputId/history] reads=0 status=404
+HEL2288-COUNT [billed join pass 1: GET /api/data-sources] reads=0 status=200
+HEL2288-COUNT [billed join pass 1: PATCH /api/data-sources/:sourceId] reads=0 status=200
+HEL2288-COUNT [billed join: GET /api/data-sources/:sourceId/sample?load=true] reads=1 status=200
+HEL2288-COUNT [billed join pass 2: GET /api/pipelines] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: GET /api/pipelines/:pipelineId] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: GET /api/pipelines/:pipelineId?definition=true] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: PATCH /api/pipelines/:pipelineId] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: GET /api/pipelines/:pipelineId/steps] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: POST /api/pipelines/:pipelineId/steps] reads=0 status=201
+HEL2288-COUNT [billed join pass 2: PUT /api/pipelines/:pipelineId/steps/order] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: GET /api/pipelines/:pipelineId/analyze] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: POST /api/pipelines/analyze-proposal] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: GET /api/pipelines/:pipelineId/capabilities] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: POST /api/pipelines/:pipelineId/validate-expression] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: POST /api/pipelines/:pipelineId/draft/save] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: GET /api/pipelines/:pipelineId/run-history] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: GET /api/pipelines/:pipelineId/run-history/:runId] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: GET /api/pipelines/:pipelineId/runs/:runId] reads=0 status=404
+HEL2288-COUNT [billed join pass 2: GET /api/pipelines/:pipelineId/outputs] reads=0 status=200
+02:20:12.078 INFO  [bigquery-stub-pekko.actor.default-dispatcher-5] c.h.s.pipelines.PipelineRunService - HEL-2288: backfill for pipeline 221e5f66-4b0d-4564-b5f0-2e0982e5636b skipped: the node reads a source that bills for every read
+HEL2288-COUNT [billed join pass 2: POST /api/pipelines/:pipelineId/outputs] reads=0 status=201
+HEL2288-COUNT [billed join pass 2: GET /api/outputs] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: GET /api/outputs/:outputId] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: PATCH /api/outputs/:outputId] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: GET /api/outputs/:outputId/rows] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: GET /api/outputs/:outputId/panels] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: GET /api/outputs/:outputId/history] reads=0 status=404
+HEL2288-COUNT [billed join pass 2: GET /api/data-sources] reads=0 status=200
+HEL2288-COUNT [billed join pass 2: PATCH /api/data-sources/:sourceId] reads=0 status=200
+HEL2288-COUNT [billed join: POST /api/pipelines/:pipelineId/run] reads=1 status=200
+[info] - should read a billed joined source only when asked, once per sample load
+[info] a pipeline over a REST source (control)
+HEL2288-COUNT [rest control: GET /api/pipelines/:pipelineId/steps/:stepId/preview] calls=1
+HEL2288-COUNT [rest control: POST /api/pipelines/:pipelineId/preview] calls=1
+HEL2288-COUNT [rest control: POST /api/pipelines/:pipelineId/preview?outputId=:outputId] calls=1
+HEL2288-COUNT [rest control: GET /api/data-sources/:sourceId/sample] calls=1
+HEL2288-COUNT [rest control: Output create] calls=1
+[info] - should be previewed, sampled and backfilled with the reads it had before
+02:20:13.118 INFO  [postgres:pid(2709647)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:13.118 PST [2709650] LOG:  received fast shutdown request
+02:20:13.118 INFO  [postgres:pid(2709647)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:13.118 PST [2709650] LOG:  aborting any active transactions
+02:20:13.218 INFO  [pg_ctl:pid(2710644)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+02:20:13.218 INFO  [pg_ctl:pid(2710644)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+02:20:13.219 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - f8a15e2e-0968-48da-b263-c0f8cc926cf2 shut down postmaster in 00:00:00.102
+02:20:13.267 INFO  [bigquery-stub-pekko.actor.default-dispatcher-6] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+02:20:13,823 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+02:20:13,823 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10b15e8f - No custom configurators were discovered as a service.
+02:20:13,823 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10b15e8f - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:20:13,824 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10b15e8f - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:20:13,825 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+02:20:13,827 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/load-billed-samples-on-request/HEL-2288/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+02:20:13,861 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+02:20:13,863 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@71da67b8 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+02:20:13,863 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+02:20:13,865 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+02:20:13,866 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@71da67b8 - value "plain" substituted for "${LOG_APPENDER}"
+02:20:13,866 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+02:20:13,866 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+02:20:13,866 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+02:20:13,869 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+02:20:13,880 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+02:20:13,880 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+02:20:13,880 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+02:20:13,881 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@71da67b8 - value "INFO" substituted for "${LOG_LEVEL}"
+02:20:13,881 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+02:20:13,881 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@71da67b8 - value "plain" substituted for "${LOG_APPENDER}"
+02:20:13,881 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+02:20:13,881 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@49feb9d0 - End of configuration.
+02:20:13,881 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@553fc67 - Registering current configuration as safe fallback point
+02:20:13,883 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10b15e8f - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 58 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+02:20:13.886 INFO  [bigquery-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] BilledSourceAutoRunSpec:
+02:20:14.547 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+02:20:14.557 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+02:20:14.558 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+02:20:14.584 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+02:20:14.591 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+02:20:14.591 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+02:20:14.591 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:14.591 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+02:20:14.591 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+02:20:14.591 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:14.591 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+02:20:14.591 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:14.591 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg8997648828950909244 ... ok
+02:20:14.591 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+02:20:14.591 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+02:20:14.598 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+02:20:14.606 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+02:20:14.613 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+02:20:14.613 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+02:20:14.672 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+02:20:14.861 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+02:20:14.866 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+02:20:14.866 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:14.866 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+02:20:14.866 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:14.866 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg8997648828950909244 -l logfile start
+02:20:14.866 INFO  [initdb:pid(2710740)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:14.867 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 785dd5af-1e55-42f4-851a-3e8d6ab44c35 initdb completed in 00:00:00.281
+02:20:14.870 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 785dd5af-1e55-42f4-851a-3e8d6ab44c35 postmaster started as Process[pid=2710751, exitValue="not exited"] on port 35503.  Waiting up to PT10S for server startup to finish.
+02:20:14.886 INFO  [postgres:pid(2710751)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 02:20:14.886 PST [2710754] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+02:20:14.886 INFO  [postgres:pid(2710751)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:14.886 PST [2710754] LOG:  listening on IPv6 address "::1", port 35503
+02:20:14.886 INFO  [postgres:pid(2710751)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:14.886 PST [2710754] LOG:  listening on IPv4 address "127.0.0.1", port 35503
+02:20:14.886 INFO  [postgres:pid(2710751)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:14.886 PST [2710754] LOG:  listening on Unix socket "/tmp/.s.PGSQL.35503"
+02:20:14.887 INFO  [postgres:pid(2710751)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:14.887 PST [2710755] LOG:  database system was shut down at 2026-12-27 02:20:14 PST
+02:20:14.888 INFO  [postgres:pid(2710751)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:14.888 PST [2710754] LOG:  database system is ready to accept connections
+02:20:14.974 INFO  [postgres:pid(2710751)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+02:20:14.975 INFO  [postgres:pid(2710751)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+02:20:15.014 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 785dd5af-1e55-42f4-851a-3e8d6ab44c35 postmaster startup finished in 00:00:00.145
+02:20:15.107 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:35503/postgres?user=postgres (PostgreSQL 14.10)
+02:20:15.144 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+02:20:15.147 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 162 migrations (execution time 00:00.025s)
+02:20:15.153 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+02:20:15.174 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+02:20:15.179 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+02:20:15.190 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+02:20:15.195 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+02:20:15.199 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+02:20:15.204 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+02:20:15.208 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+02:20:15.214 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+02:20:15.219 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+02:20:15.222 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+02:20:15.225 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+02:20:15.230 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+02:20:15.235 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+02:20:15.238 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+02:20:15.241 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+02:20:15.244 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+02:20:15.247 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+02:20:15.252 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+02:20:15.256 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+02:20:15.259 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+02:20:15.261 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+02:20:15.263 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+02:20:15.266 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+02:20:15.270 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+02:20:15.274 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+02:20:15.277 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+02:20:15.279 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+02:20:15.281 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+02:20:15.283 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+02:20:15.285 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+02:20:15.288 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+02:20:15.290 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+02:20:15.292 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+02:20:15.296 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+02:20:15.302 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+02:20:15.306 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+02:20:15.312 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+02:20:15.318 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+02:20:15.321 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+02:20:15.324 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+02:20:15.326 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+02:20:15.329 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+02:20:15.331 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+02:20:15.334 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+02:20:15.337 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+02:20:15.338 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+02:20:15.340 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+02:20:15.342 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+02:20:15.345 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+02:20:15.347 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+02:20:15.348 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+02:20:15.350 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+02:20:15.353 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+02:20:15.355 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+02:20:15.357 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+02:20:15.358 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+02:20:15.361 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+02:20:15.363 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+02:20:15.365 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+02:20:15.367 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+02:20:15.369 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+02:20:15.371 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+02:20:15.375 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+02:20:15.378 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+02:20:15.381 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+02:20:15.383 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+02:20:15.384 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+02:20:15.386 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+02:20:15.388 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+02:20:15.389 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+02:20:15.391 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+02:20:15.393 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+02:20:15.395 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+02:20:15.396 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+02:20:15.398 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+02:20:15.401 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+02:20:15.403 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+02:20:15.406 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+02:20:15.408 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+02:20:15.411 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+02:20:15.412 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+02:20:15.415 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+02:20:15.418 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+02:20:15.420 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+02:20:15.423 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+02:20:15.425 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+02:20:15.428 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+02:20:15.429 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+02:20:15.431 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+02:20:15.433 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+02:20:15.435 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+02:20:15.439 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+02:20:15.443 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+02:20:15.447 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+02:20:15.450 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+02:20:15.459 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+02:20:15.484 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+02:20:15.486 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+02:20:15.488 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+02:20:15.492 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+02:20:15.502 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+02:20:15.504 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+02:20:15.507 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+02:20:15.510 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+02:20:15.512 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+02:20:15.515 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+02:20:15.517 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+02:20:15.520 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+02:20:15.525 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+02:20:15.527 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+02:20:15.529 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+02:20:15.532 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+02:20:15.535 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+02:20:15.539 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+02:20:15.541 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+02:20:15.548 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+02:20:15.551 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+02:20:15.555 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+02:20:15.560 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+02:20:15.562 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+02:20:15.565 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+02:20:15.567 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+02:20:15.572 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+02:20:15.574 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+02:20:15.574 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+02:20:15.577 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+02:20:15.579 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+02:20:15.581 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+02:20:15.583 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+02:20:15.584 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+02:20:15.586 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+02:20:15.587 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+02:20:15.589 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+02:20:15.590 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+02:20:15.593 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+02:20:15.596 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+02:20:15.599 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+02:20:15.601 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+02:20:15.604 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+02:20:15.609 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+02:20:15.611 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+02:20:15.616 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+02:20:15.617 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+02:20:15.619 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+02:20:15.621 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+02:20:15.622 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+02:20:15.624 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+02:20:15.627 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+02:20:15.630 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+02:20:15.631 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+02:20:15.635 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+02:20:15.637 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+02:20:15.640 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+02:20:15.642 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+02:20:15.644 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+02:20:15.646 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+02:20:15.647 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+02:20:15.649 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+02:20:15.650 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+02:20:15.652 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+02:20:15.654 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+02:20:15.659 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+02:20:15.662 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+02:20:15.663 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+02:20:15.666 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+02:20:15.669 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+02:20:15.671 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+02:20:15.672 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+02:20:15.674 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+02:20:15.680 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 162 migrations to schema "public", now at version v170 (execution time 00:00.161s)
+[info] the cost verdict
+[info] - should deny every billed kind, as a root and as a joined source
+[info] a pipeline that joins a billed source
+[info] - should be reported not auto-runnable by analyze, naming the step and not the source
+02:20:17.102 INFO  [bigquery-stub-pekko.actor.default-dispatcher-7] c.h.s.p.WebhookDeliveryArming - Webhook delivery to source 08944f24-c0ed-47c1-bdaf-5672187d9bc6: pipeline 69db928b-11c2-4d2a-a8ee-ff00df4d14fc denied auto-run: remote-fetch: Step '822675c7-d720-43f8-8cbe-29c02b8d22cf' joins a source that bills for every read
+[info] - should not be run by a webhook delivery to its root, where a free join is
+02:20:22.707 INFO  [bigquery-stub-pekko.actor.default-dispatcher-17] c.h.s.p.AutoRunTriggerService - AutoRunTriggerService: pipeline 7eabda05-5a16-4052-8fdf-64d735d2e439 denied auto-run for data source 8cdf38e6-9986-42a4-b37d-35b3a38b29cb: remote-fetch: Step 'b2978241-fac2-41bf-8009-3ecbc159aa0b' joins a source that bills for every read
+[info] - should be left alone when the dataset is written, and a free join still runs
+02:20:22.812 INFO  [postgres:pid(2710751)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:22.812 PST [2710754] LOG:  received fast shutdown request
+02:20:22.812 INFO  [postgres:pid(2710751)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:22.812 PST [2710754] LOG:  aborting any active transactions
+02:20:22.912 INFO  [pg_ctl:pid(2711455)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+02:20:22.912 INFO  [pg_ctl:pid(2711455)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+02:20:22.913 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 785dd5af-1e55-42f4-851a-3e8d6ab44c35 shut down postmaster in 00:00:00.102
+02:20:22.956 INFO  [bigquery-stub-pekko.actor.default-dispatcher-17] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+02:20:22.962 INFO  [bigquery-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] BilledSourceRefusalSpec:
+02:20:22.985 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+02:20:22.985 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+02:20:22.985 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:22.985 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+02:20:22.985 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+02:20:22.985 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:22.985 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+02:20:22.985 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:22.985 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg10981621467965016764 ... ok
+02:20:22.985 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+02:20:22.985 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+02:20:22.992 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+02:20:23.002 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+02:20:23.008 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+02:20:23.009 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+02:20:23.072 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+02:20:23.265 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+02:20:23.269 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+02:20:23.269 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:23.269 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+02:20:23.269 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:23.269 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg10981621467965016764 -l logfile start
+02:20:23.269 INFO  [initdb:pid(2711477)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:20:23.270 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - eb6d16af-682a-424b-8a20-2cd75e1dcbd1 initdb completed in 00:00:00.290
+02:20:23.272 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - eb6d16af-682a-424b-8a20-2cd75e1dcbd1 postmaster started as Process[pid=2711506, exitValue="not exited"] on port 42889.  Waiting up to PT10S for server startup to finish.
+02:20:23.288 INFO  [postgres:pid(2711506)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-27 02:20:23.288 PST [2711509] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+02:20:23.288 INFO  [postgres:pid(2711506)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:23.288 PST [2711509] LOG:  listening on IPv6 address "::1", port 42889
+02:20:23.288 INFO  [postgres:pid(2711506)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:23.288 PST [2711509] LOG:  listening on IPv4 address "127.0.0.1", port 42889
+02:20:23.288 INFO  [postgres:pid(2711506)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:23.288 PST [2711509] LOG:  listening on Unix socket "/tmp/.s.PGSQL.42889"
+02:20:23.289 INFO  [postgres:pid(2711506)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:23.289 PST [2711510] LOG:  database system was shut down at 2026-12-27 02:20:23 PST
+02:20:23.290 INFO  [postgres:pid(2711506)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:23.290 PST [2711509] LOG:  database system is ready to accept connections
+02:20:23.376 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - eb6d16af-682a-424b-8a20-2cd75e1dcbd1 postmaster startup finished in 00:00:00.105
+02:20:23.376 INFO  [postgres:pid(2711506)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+02:20:23.376 INFO  [postgres:pid(2711506)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+02:20:23.398 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:42889/postgres?user=postgres (PostgreSQL 14.10)
+02:20:23.407 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+02:20:23.408 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 162 migrations (execution time 00:00.006s)
+02:20:23.410 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+02:20:23.416 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+02:20:23.417 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+02:20:23.421 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+02:20:23.423 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+02:20:23.424 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+02:20:23.427 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+02:20:23.428 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+02:20:23.430 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+02:20:23.431 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+02:20:23.433 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+02:20:23.434 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+02:20:23.436 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+02:20:23.439 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+02:20:23.440 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+02:20:23.441 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+02:20:23.442 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+02:20:23.443 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+02:20:23.446 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+02:20:23.448 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+02:20:23.451 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+02:20:23.452 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+02:20:23.454 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+02:20:23.455 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+02:20:23.457 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+02:20:23.460 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+02:20:23.462 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+02:20:23.464 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+02:20:23.465 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+02:20:23.466 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+02:20:23.467 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+02:20:23.469 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+02:20:23.470 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+02:20:23.471 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+02:20:23.473 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+02:20:23.478 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+02:20:23.481 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+02:20:23.485 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+02:20:23.489 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+02:20:23.492 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+02:20:23.494 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+02:20:23.495 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+02:20:23.497 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+02:20:23.499 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+02:20:23.501 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+02:20:23.504 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+02:20:23.505 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+02:20:23.506 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+02:20:23.508 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+02:20:23.511 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+02:20:23.513 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+02:20:23.515 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+02:20:23.516 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+02:20:23.518 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+02:20:23.520 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+02:20:23.521 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+02:20:23.523 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+02:20:23.525 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+02:20:23.527 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+02:20:23.528 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+02:20:23.530 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+02:20:23.531 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+02:20:23.532 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+02:20:23.535 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+02:20:23.539 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+02:20:23.542 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+02:20:23.544 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+02:20:23.546 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+02:20:23.547 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+02:20:23.549 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+02:20:23.550 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+02:20:23.552 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+02:20:23.553 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+02:20:23.555 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+02:20:23.556 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+02:20:23.557 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+02:20:23.560 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+02:20:23.562 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+02:20:23.565 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+02:20:23.568 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+02:20:23.570 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+02:20:23.572 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+02:20:23.574 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+02:20:23.576 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+02:20:23.578 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+02:20:23.580 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+02:20:23.582 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+02:20:23.584 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+02:20:23.585 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+02:20:23.586 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+02:20:23.587 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+02:20:23.589 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+02:20:23.593 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+02:20:23.596 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+02:20:23.599 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+02:20:23.601 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+02:20:23.608 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+02:20:23.633 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+02:20:23.636 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+02:20:23.638 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+02:20:23.642 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+02:20:23.653 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+02:20:23.656 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+02:20:23.658 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+02:20:23.661 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+02:20:23.662 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+02:20:23.665 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+02:20:23.667 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+02:20:23.669 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+02:20:23.673 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+02:20:23.674 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+02:20:23.677 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+02:20:23.679 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+02:20:23.681 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+02:20:23.683 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+02:20:23.684 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+02:20:23.690 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+02:20:23.692 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+02:20:23.695 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+02:20:23.698 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+02:20:23.700 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+02:20:23.702 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+02:20:23.703 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+02:20:23.705 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+02:20:23.706 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+02:20:23.706 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+02:20:23.709 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+02:20:23.711 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+02:20:23.713 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+02:20:23.715 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+02:20:23.717 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+02:20:23.718 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+02:20:23.720 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+02:20:23.721 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+02:20:23.722 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+02:20:23.724 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+02:20:23.729 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+02:20:23.731 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+02:20:23.734 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+02:20:23.737 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+02:20:23.742 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+02:20:23.744 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+02:20:23.749 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+02:20:23.750 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+02:20:23.751 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+02:20:23.753 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+02:20:23.754 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+02:20:23.756 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+02:20:23.758 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+02:20:23.762 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+02:20:23.764 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+02:20:23.766 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+02:20:23.768 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+02:20:23.770 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+02:20:23.772 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+02:20:23.773 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+02:20:23.774 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+02:20:23.775 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+02:20:23.776 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+02:20:23.777 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+02:20:23.779 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+02:20:23.780 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+02:20:23.786 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+02:20:23.788 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+02:20:23.789 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+02:20:23.792 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+02:20:23.795 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+02:20:23.796 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+02:20:23.797 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+02:20:23.799 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+02:20:23.803 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 162 migrations to schema "public", now at version v170 (execution time 00:00.142s)
+[info] a preview of a billed node
+[info] - should answer a stranger 404, as for any pipeline, and read nothing
+[info] - should answer its owner, an editor and a viewer 409 and read nothing *** FAILED ***
+[info]   /api/pipelines/32938c94-d43f-4ca4-8eb8-194d52f878d5/steps/e66c22e2-9dcd-4194-a358-2509437ab1b0/preview {"blocked":false,"rowCount":1,"rows":[{"name":"alice"}],"rowsTruncated":false,"sourceAvailableRowCount":1,"sourceRowCount":1,"sourceTruncated":false,"stepRowCounts":{"e66c22e2-9dcd-4194-a358-2509437ab1b0":1},"truncatedReads":[]}: 200 was not equal to 409 (BilledSourceRefusalSpec.scala:76)
+[info] - should answer a sample request by the access rules first, then by whether a load was asked for
+[info] - should say for all Outputs at once that one Output can still be previewed *** FAILED ***
+[info]   "{"outputs":[{"outputId":"c0fce22a-823b-42cb-9d5c-f17a68a769a8","preview":{"blocked":false,"rowCount":1,"rows":[{"name":"alice"}],"rowsTruncated":false,"sourceAvailableRowCount":1,"sourceRowCount":1,"sourceTruncated":false,"stepRowCounts":{"e66c22e2-9dcd-4194-a358-2509437ab1b0":1},"truncatedReads":[]}}]}" did not include substring "Or preview one Output that does not use it." (BilledSourceRefusalSpec.scala:96)
+[info] a node beside a billed root
+[info] - should be previewed for the owner and a viewer without reading the billed root *** FAILED ***
+[info]   200 was not equal to 409 (BilledSourceRefusalSpec.scala:116)
+[info] - should be told apart by root for Outputs bound to the roots themselves *** FAILED ***
+[info]   200 was not equal to 409 (BilledSourceRefusalSpec.scala:124)
+[info] - should be refused when its lane crosses into the billed root, and when a disabled rejoin does *** FAILED ***
+[info]   200 was not equal to 409 (BilledSourceRefusalSpec.scala:132)
+[info] - should be previewed when the other root is an image
+[info] - should name the first root it did read in the truncation notice *** FAILED ***
+[info]   "Source "billed" truncated: this run read the first 1 rows returned, out of 2 available, because of the 1-row run cap. Results computed from this run — including any filter, sort, or aggregate — describe only that partial population, not the full source." did not include substring "capped-rest" (BilledSourceRefusalSpec.scala:153)
+[info] a billed source joined in
+[info] - should refuse the join while it is enabled and preview past it once disabled *** FAILED ***
+[info]   200 was not equal to 409 (BilledSourceRefusalSpec.scala:164)
+[info] the pipeline and source payloads
+[info] - should name the billed sources on the single read, with and without the definition, and on a rename *** FAILED ***
+[info]   None was not equal to Some(["1e96b1db-13d2-4049-94cc-40581f1dc236"]) (BilledSourceRefusalSpec.scala:182)
+[info] - should omit them for a pipeline without one
+02:20:25.447 ERROR [bigquery-stub-pekko.actor.default-dispatcher-3] o.apache.pekko.actor.ActorSystemImpl - Error during processing of request: 'PipelineStepRepository: failed to decode config for step 8044aa29-92c1-48e7-a112-7c14b7a7937d (op='join'): 'rightDataSourceId' is no longer a valid config field. Use 'secondaryInput': {"kind":"source","dataSourceId":<id>} or {"kind":"lane","stepId":<id>}.'. Completing with 500 Internal Server Error response. To change default exception handling behavior, provide a custom ExceptionHandler.
+java.lang.IllegalStateException: PipelineStepRepository: failed to decode config for step 8044aa29-92c1-48e7-a112-7c14b7a7937d (op='join'): 'rightDataSourceId' is no longer a valid config field. Use 'secondaryInput': {"kind":"source","dataSourceId":<id>} or {"kind":"lane","stepId":<id>}.
+	at com.helio.infrastructure.persistence.pipelines.PipelineStepRepository.rowToDomain(PipelineStepRepository.scala:204)
+	at com.helio.infrastructure.persistence.pipelines.PipelineStepRepository.$anonfun$listByPipelineInternal$3(PipelineStepRepository.scala:110)
+	at scala.collection.immutable.Vector1.map(Vector.scala:2141)
+	at scala.collection.immutable.Vector1.map(Vector.scala:386)
+	at com.helio.infrastructure.persistence.pipelines.PipelineStepRepository.$anonfun$listByPipelineInternal$2(PipelineStepRepository.scala:110)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:467)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+Caused by: com.helio.domain.steps.StepConfigTypeMismatch: 'rightDataSourceId' is no longer a valid config field. Use 'secondaryInput': {"kind":"source","dataSourceId":<id>} or {"kind":"lane","stepId":<id>}.
+	at com.helio.domain.steps.SecondaryInput$.decodeStrict(SecondaryInput.scala:83)
+	at com.helio.domain.steps.JoinConfig$.decode(JoinStep.scala:25)
+	at com.helio.domain.steps.JoinStep$$anon$1.decodeConfig(JoinStep.scala:131)
+	at com.helio.api.protocols.pipelines.PipelineStepConfigCodec$.$anonfun$decode$1(PipelineStepConfigCodec.scala:32)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.api.protocols.pipelines.PipelineStepConfigCodec$.decode(PipelineStepConfigCodec.scala:31)
+	at com.helio.infrastructure.persistence.pipelines.PipelineStepRepository.rowToDomain(PipelineStepRepository.scala:169)
+	... 17 common frames omitted
+[info] - should fall back to the roots when a stored step config cannot be read *** FAILED ***
+[info]   java.lang.IllegalArgumentException: requirement failed: PATCH /api/pipelines/84171457-c1c0-4888-9fb8-e162f4259da4 answered 500: There was an internal server error.
+[info]   at scala.Predef$.require(Predef.scala:337)
+[info]   at com.helio.testsupport.BilledReadsFixture.sendOk(BilledReadsFixture.scala:183)
+[info]   at com.helio.testsupport.BilledReadsFixture.sendOk$(BilledReadsFixture.scala:181)
+[info]   at com.helio.api.routes.pipelines.BilledSourceRefusalSpec.sendOk(BilledSourceRefusalSpec.scala:12)
+[info]   at com.helio.api.routes.pipelines.BilledSourceRefusalSpec.$anonfun$new$25(BilledSourceRefusalSpec.scala:198)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   ...
+[info] - should mark only the billed source in the source list
+[info] every way into the backfill
+02:20:25.707 INFO  [bigquery-stub-pekko.actor.default-dispatcher-3] c.h.s.pipelines.PipelineRunService - HEL-2288: backfill for pipeline 41d41a64-0ba5-4969-a033-5442fc17b8e8 skipped: the node reads a source that bills for every read
+02:20:25.817 INFO  [bigquery-stub-pekko.actor.default-dispatcher-9] c.h.s.pipelines.PipelineRunService - HEL-2288: backfill for pipeline 41d41a64-0ba5-4969-a033-5442fc17b8e8 skipped: the node reads a source that bills for every read
+02:20:25.845 INFO  [bigquery-stub-pekko.actor.default-dispatcher-5] c.h.s.pipelines.PipelineRunService - HEL-2288: backfill for pipeline 41d41a64-0ba5-4969-a033-5442fc17b8e8 skipped: the node reads a source that bills for every read
+[info] - should skip a billed node, and fill a free node beside a billed root without reading it
+02:20:25.932 INFO  [postgres:pid(2711506)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:25.931 PST [2711509] LOG:  received fast shutdown request
+02:20:25.932 INFO  [postgres:pid(2711506)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-27 02:20:25.932 PST [2711509] LOG:  aborting any active transactions
+02:20:26.032 INFO  [pg_ctl:pid(2711984)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+02:20:26.032 INFO  [pg_ctl:pid(2711984)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+02:20:26.033 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - eb6d16af-682a-424b-8a20-2cd75e1dcbd1 shut down postmaster in 00:00:00.102
+02:20:26.063 INFO  [bigquery-stub-pekko.actor.default-dispatcher-9] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[ERROR] [12/27/2026 02:20:26.065] [bigquery-stub-pekko.actor.default-dispatcher-28] [pekko://bigquery-stub/system/pool-master] connection pool for Pool(shared->http://127.0.0.1:33147) has shut down unexpectedly
+java.lang.IllegalStateException: Pool shutdown unexpectedly
+	at org.apache.pekko.http.impl.engine.client.PoolInterface$Logic.postStop(PoolInterface.scala:223)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.finalizeStage(GraphInterpreter.scala:615)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.finish(GraphInterpreter.scala:335)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.tryAbort(ActorGraphInterpreter.scala:702)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.$anonfun$postStop$1(ActorGraphInterpreter.scala:859)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.$anonfun$postStop$1$adapted(ActorGraphInterpreter.scala:859)
+	at scala.collection.immutable.HashSet.foreach(HashSet.scala:951)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.postStop(ActorGraphInterpreter.scala:859)
+	at org.apache.pekko.actor.Actor.aroundPostStop(Actor.scala:566)
+	at org.apache.pekko.actor.Actor.aroundPostStop$(Actor.scala:566)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundPostStop(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.dungeon.FaultHandling.finishTerminate(FaultHandling.scala:254)
+	at org.apache.pekko.actor.dungeon.FaultHandling.terminate(FaultHandling.scala:210)
+	at org.apache.pekko.actor.dungeon.FaultHandling.terminate$(FaultHandling.scala:180)
+	at org.apache.pekko.actor.ActorCell.terminate(ActorCell.scala:420)
+	at org.apache.pekko.actor.ActorCell.invokeAll$1(ActorCell.scala:529)
+	at org.apache.pekko.actor.ActorCell.systemInvoke(ActorCell.scala:545)
+	at org.apache.pekko.dispatch.Mailbox.processAllSystemMessages(Mailbox.scala:297)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:232)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+
+[info] [hel1468-guard] ScalaTest summary: failed=15 aborted=0 unreadable=0
+[info] Run completed in 23 seconds, 776 milliseconds.
+[info] Total number of tests run: 34
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 19, failed 15, canceled 0, ignored 0, pending 0
+[info] *** 15 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.pipelines.BilledSourceRefusalSpec
+[error] 	com.helio.api.routes.pipelines.BilledSourceEditorReadsSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 26 s, cache 90%, 27 disk cache hits, 3 onsite tasks

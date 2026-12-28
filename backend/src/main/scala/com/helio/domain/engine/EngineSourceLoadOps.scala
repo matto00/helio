@@ -2,7 +2,7 @@ package com.helio.domain.engine
 
 import com.helio.domain.connectors.{ClaimBudget, ConnectorResolveContext, RowsHold, SqlConnectorDriver}
 import com.helio.domain.connectors.PagingCheck
-import com.helio.domain.model.{BigQuerySource, GcsSource, S3Source, PagingObservation, PagingSink, CsvSource, DataSource, DatasetSource, ImageSource, PdfSource, RestSource, SqlSource, TextSource, TwitchSource, WebhookSource}
+import com.helio.domain.model.{BigQuerySource, GcsSource, S3Source, PagingObservation, PagingSink, CsvSource, DataSource, DatasetSource, ImageSource, PdfSource, RestSource, SnowflakeSource, SqlSource, TextSource, TwitchSource, WebhookSource}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import PipelineRowJson.Row
 import spray.json.{JsObject, JsValue}
@@ -189,11 +189,25 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
           case Right(outcome) =>
             flattenedRows(tw.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))
         } }
+    case s: SnowflakeSource =>
+      if (snowflake == null)
+        Future.failed(
+          new IllegalArgumentException(
+            "Snowflake data source '" + s.name + "' (id=" + s.id.value + ") cannot be executed: no SnowflakeConnectorDriver was configured for this pipeline engine"
+          )
+        )
+      else
+        // As `bigquery`: the rows claim, then the read inside the source's row cap, the driver checking the `snowflakeSource` flag for the owner first.
+        withRowCap(s) { cap => snowflake.fetchInUnit(s.config, cap, s.ownerId, rowsHold).flatMap {
+          case Left(err) => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(s.name, err), busy = SourceReadLimits.isBusyError(err)) else new IllegalArgumentException(err))
+          case Right(outcome) =>
+            flattenedRows(s.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))
+        } }
     case other =>
       Future.failed(
         new IllegalArgumentException(
           "Unsupported source type for in-process pipeline engine: " +
-            other.kind + ". Only static, csv, text, pdf, image, rest_api, sql, bigquery, gcs, s3, webhook, and twitch are supported."
+            other.kind + ". Only static, csv, text, pdf, image, rest_api, sql, bigquery, gcs, s3, webhook, twitch, and snowflake are supported."
         )
       )
   }

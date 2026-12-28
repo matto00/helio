@@ -253,7 +253,7 @@ export function expectations(cluster, target) {
   };
 }
 
-/** The script as a process. Only for calls that are refused before any connection: it has no port flag. */
+/** The script as a process. Only for calls that never connect (refused first, or no psql): it has no port flag. */
 export function cliProcess(args, env, cwd) {
   return new Promise((done) => {
     const child = spawn(process.execPath, [CLI, ...args], {

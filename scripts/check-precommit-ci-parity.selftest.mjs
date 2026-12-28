@@ -7,6 +7,7 @@
 // convention: a standalone script, not a jest test (jest is vacuous inside a
 // worktree -- HEL-880 -- which is exactly where these gates are verified).
 
+import { runHookShapeCases } from "./check-precommit-ci-parity-selftest/hook-shape-cases.mjs";
 import { checkPrecommitCiParity } from "./check-precommit-ci-parity.mjs";
 
 const PACKAGE_SCRIPTS = {
@@ -89,6 +90,7 @@ function expectPass(name, args) {
 function caseA_allCoveredByName() {
   expectPass("(a) every hook script covered by an npm-run-name step in ci-complete's scope", {
     hookText: `#!/usr/bin/env sh
+set -e
 npm run lint
 npm run typecheck
 npm run format:check
@@ -108,6 +110,7 @@ function caseB_bareAliasNpmTestCovered() {
     "(b) bare-alias `npm test` line in the hook is recognized and matched by CI's `npm test`",
     {
       hookText: `#!/usr/bin/env sh
+set -e
 npm run lint
 npm test
 `,
@@ -122,6 +125,7 @@ function caseC_indirectNodePathInvocationCovered() {
     "(c) CI invoking the underlying `node <path>` directly (not the npm-script name) still counts",
     {
       hookText: `#!/usr/bin/env sh
+set -e
 npm run check:schemas
 `,
       ciYamlText: ciYaml({
@@ -137,6 +141,7 @@ function caseD_uncoveredHookScriptFails() {
     "(d) a hook script absent from ci-complete's scope fails, naming it",
     {
       hookText: `#!/usr/bin/env sh
+set -e
 npm run lint
 npm run check:does-not-exist-in-ci
 `,
@@ -152,6 +157,7 @@ function caseE_coverageOutsideCiCompleteScopeDoesNotCount() {
     "(e) a check running only in a job NOT in ci-complete's needs does not count as coverage",
     {
       hookText: `#!/usr/bin/env sh
+set -e
 npm run check:schemas
 `,
       // check:schemas only runs in `backend`, which is deliberately absent
@@ -172,7 +178,7 @@ npm run check:schemas
 // HEL-1462: ci.yml is read as parsed YAML, fail-closed.
 // ---------------------------------------------------------------------------
 
-const HOOK_SCHEMAS = `#!/usr/bin/env sh\nnpm run check:schemas\n`;
+const HOOK_SCHEMAS = `#!/usr/bin/env sh\nset -e\nnpm run check:schemas\n`;
 const RAW = (jobs) => `jobs:\n${jobs}`;
 
 function caseF_commentDecoyAboveRealNeeds() {
@@ -338,10 +344,11 @@ function main() {
   caseL_runOnlyInCiComplete();
   caseM_nullStepsStillValid();
   caseN_nonListSteps();
+  runHookShapeCases({ ciYaml, packageJsonScripts: PACKAGE_SCRIPTS, expectPass, expectFailure });
   const total = passed + failed;
   console.log(`\n${passed} passed, ${failed} failed, ${total} total`);
-  if (total !== 14) {
-    console.error(`check-precommit-ci-parity.selftest: expected 14 cases, ran ${total} — failing.`);
+  if (total !== 30) {
+    console.error(`check-precommit-ci-parity.selftest: expected 30 cases, ran ${total} — failing.`);
     process.exit(1);
   }
   if (failed > 0) process.exit(1);

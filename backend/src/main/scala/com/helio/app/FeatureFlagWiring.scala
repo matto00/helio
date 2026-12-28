@@ -30,7 +30,8 @@ object FeatureFlagWiring {
       FeatureFlags.BigQuerySource.name -> readinessOf(KeyedSourceSetting),
       FeatureFlags.S3Source.name     -> readinessOf(KeyedSourceSetting),
       // HEL-2257: the three Twitch settings, and the encryption its tokens are stored with. `HELIO_APP_URL` is left out as for Sheets.
-      FeatureFlags.TwitchSource.name -> readinessOf(TwitchSettings.EnvNames ++ KeyedSourceSetting)
+      FeatureFlags.TwitchSource.name -> readinessOf(TwitchSettings.EnvNames ++ KeyedSourceSetting),
+      FeatureFlags.SnowflakeSource.name -> readinessOf(KeyedSourceSetting)
     )
     val resolver  = FeatureFlagResolver.build(FeatureFlags.all, env.get("HELIO_FEATURE_FLAGS"), readiness, log)
 

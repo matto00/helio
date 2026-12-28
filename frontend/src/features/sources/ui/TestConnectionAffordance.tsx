@@ -15,18 +15,20 @@ import type {
   BigQuerySourceConfigBody,
   GcsSourceConfigBody,
   S3SourceConfigBody,
+  SnowflakeSourceConfigBody,
 } from "../types/dataSource";
 
 type ConnectionTestState = "idle" | "pending" | "success" | "error";
 
 interface TestConnectionAffordanceProps {
-  type: "sql" | "rest_api" | "bigquery" | "gcs" | "s3";
+  type: "sql" | "rest_api" | "bigquery" | "gcs" | "s3" | "snowflake";
   buildConfig: () =>
     | SqlSourceConfig
     | RestApiConfigBody
     | BigQuerySourceConfigBody
     | GcsSourceConfigBody
-    | S3SourceConfigBody;
+    | S3SourceConfigBody
+    | SnowflakeSourceConfigBody;
   disabled?: boolean;
   /** HEL-824 skeptic design-round-2 non-blocking note 5: `AddSourceModal`'s own chrome class
    *  by default, so existing callers are unaffected — pass a page-local class when reusing this

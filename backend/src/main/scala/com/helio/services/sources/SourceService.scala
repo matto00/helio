@@ -3,7 +3,7 @@ package com.helio.services.sources
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
 import com.helio.services.features.FeatureGate
-import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, S3ConnectorDriver, TwitchConnectorDriver, ConnectorResolveContext, SchemaUnit, SqlConnectorDriver, SqlRowsClaim, WeightedReadPool}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, S3ConnectorDriver, SnowflakeConnectorDriver, TwitchConnectorDriver, ConnectorResolveContext, SchemaUnit, SqlConnectorDriver, SqlRowsClaim, WeightedReadPool}
 import com.helio.domain.engine.{RequestNameLimits, SchemaField}
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, RestApiConfigPayload, SqlCreateSourceRequest}
@@ -68,7 +68,9 @@ final class SourceService(
     webhookBeforeModeWrite: DataSourceId => Unit = _ => (),
     // HEL-2257: the Twitch driver and grant store, likewise `null` in fixtures that pass none.
     private[sources] val twitch: TwitchConnectorDriver = null,
-    private[sources] val twitchGrants: TwitchGrantRepository = null
+    private[sources] val twitchGrants: TwitchGrantRepository = null,
+    // HEL-542: the Snowflake driver, likewise: `null` degrades every `snowflake` method to a curated 500.
+    private[sources] val snowflake: SnowflakeConnectorDriver = null
 )(implicit private[sources] val ec: ExecutionContext)
     extends SourceInferTestOps
     with SourceRefreshPreviewOps
@@ -76,7 +78,8 @@ final class SourceService(
     with SourceGcsOps
     with SourceS3Ops
     with SourceWebhookOps
-    with SourceTwitchOps {
+    with SourceTwitchOps
+    with SourceSnowflakeOps {
 
   private[sources] def audit(resourceId: Option[String], user: AuthenticatedUser, action: String = "data_source.create"): Unit =
     if (auditService != null)

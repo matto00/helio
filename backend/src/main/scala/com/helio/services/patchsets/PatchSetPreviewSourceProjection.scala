@@ -26,6 +26,7 @@ private[patchsets] object PatchSetPreviewSourceProjection {
       case x: S3Source       => x.copy(name = newName)
       case w: WebhookSource  => w.copy(name = newName)
       case tw: TwitchSource  => tw.copy(name = newName)
+      case f: SnowflakeSource => f.copy(name = newName)
       case s: DatasetSource => s.copy(name = newName)
       case t: TextSource   => t.copy(name = newName)
       case p: PdfSource    => p.copy(name = newName)

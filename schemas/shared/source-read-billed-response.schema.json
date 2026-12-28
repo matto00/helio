@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/shared/source-read-billed-response.schema.json",
+  "title": "SourceReadBilledResponse",
+  "description": "409 body for a step preview, an Output preview, or a source sample without `load=true`, when the rows would come from a source that is billed per read (HEL-2288). Nothing was read. Run the pipeline, or ask for the sample to load it.",
+  "type": "object",
+  "required": ["message", "code"],
+  "properties": {
+    "message": {
+      "type": "string"
+    },
+    "code": {
+      "const": "SOURCE_READ_BILLED"
+    }
+  },
+  "additionalProperties": false
+}

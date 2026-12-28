@@ -1,0 +1,29 @@
+FAIL src/features/pipelines/state/billedNodes.test.ts
+  ● billedNodeReads › a disabled join reads nothing
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "a",
+    +   "b",
+    + ]
+
+      40 |     }));
+      41 |     const found = billedNodeReads(ruleRoots, ruleSteps, new Set(fixture.billedSourceIds));
+    > 42 |     expect([...found.keys()].sort()).toEqual([...billed].sort());
+         |                                      ^
+      43 |   });
+      44 | });
+      45 |
+
+      at src/features/pipelines/state/billedNodes.test.ts:42:38
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 8 passed, 9 total
+Snapshots:   0 total
+Time:        4.859 s
+Ran all test suites matching billedNodes.

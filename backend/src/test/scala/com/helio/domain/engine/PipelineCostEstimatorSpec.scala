@@ -17,7 +17,7 @@ class PipelineCostEstimatorSpec extends AnyWordSpec with Matchers {
 
     "deny with ai-step when an enabled step uses analyzewithai over a small dataset root" in {
       val input = CostInput(
-        steps    = Vector(StepInput("s1", "filter"), StepInput("s2", "analyzewithai")),
+        steps    = Vector(StepInput("s1", "filter", readsBilledSource = false), StepInput("s2", "analyzewithai", readsBilledSource = false)),
         roots    = Vector(cheapRoot),
         lastRunRowCount = None
       )
@@ -29,7 +29,7 @@ class PipelineCostEstimatorSpec extends AnyWordSpec with Matchers {
 
     "allow the same pipeline minus the AI step" in {
       val input = CostInput(
-        steps = Vector(StepInput("s1", "filter")),
+        steps = Vector(StepInput("s1", "filter", readsBilledSource = false)),
         roots = Vector(cheapRoot),
         lastRunRowCount = None
       )
@@ -39,24 +39,24 @@ class PipelineCostEstimatorSpec extends AnyWordSpec with Matchers {
     }
 
     "deny with generatetext as ai-step too" in {
-      val input = CostInput(Vector(StepInput("s1", "generatetext")), Vector(cheapRoot), None)
+      val input = CostInput(Vector(StepInput("s1", "generatetext", readsBilledSource = false)), Vector(cheapRoot), None)
       estimate(input).reasons.map(_.code) should contain("ai-step")
     }
 
     "deny with unclassified-op for an op outside the cheap allowlist and not a named deny op" in {
-      val input = CostInput(Vector(StepInput("s1", "notarealop")), Vector(cheapRoot), None)
+      val input = CostInput(Vector(StepInput("s1", "notarealop", readsBilledSource = false)), Vector(cheapRoot), None)
       val verdict = estimate(input)
       verdict.autoRunnable shouldBe false
       verdict.reasons.map(_.code) should contain("unclassified-op")
     }
 
     "deny with writeback-step for upsertsource" in {
-      val input = CostInput(Vector(StepInput("s1", "upsertsource")), Vector(cheapRoot), None)
+      val input = CostInput(Vector(StepInput("s1", "upsertsource", readsBilledSource = false)), Vector(cheapRoot), None)
       estimate(input).reasons.map(_.code) should contain("writeback-step")
     }
 
     "deny with content-conversion for an enabled convertformat step over a small dataset root" in {
-      val input = CostInput(Vector(StepInput("s1", "convertformat")), Vector(cheapRoot), None)
+      val input = CostInput(Vector(StepInput("s1", "convertformat", readsBilledSource = false)), Vector(cheapRoot), None)
       val verdict = estimate(input)
       verdict.autoRunnable shouldBe false
       verdict.reasons.map(_.code) should contain("content-conversion")
@@ -65,48 +65,48 @@ class PipelineCostEstimatorSpec extends AnyWordSpec with Matchers {
 
     "deny with remote-fetch for a rest_api root" in {
       val root = RootCost("root-1", Some("rest_api"), hasSourceUrl = false, None)
-      val input = CostInput(Vector(StepInput("s1", "filter")), Vector(root), Some(5L))
+      val input = CostInput(Vector(StepInput("s1", "filter", readsBilledSource = false)), Vector(root), Some(5L))
       estimate(input).reasons.map(_.code) should contain("remote-fetch")
     }
 
     "deny with remote-fetch for a sql root" in {
       val root = RootCost("root-1", Some("sql"), hasSourceUrl = false, None)
-      val input = CostInput(Vector(StepInput("s1", "filter")), Vector(root), Some(5L))
+      val input = CostInput(Vector(StepInput("s1", "filter", readsBilledSource = false)), Vector(root), Some(5L))
       estimate(input).reasons.map(_.code) should contain("remote-fetch")
     }
 
     "deny with remote-fetch for a URL-backed csv root" in {
       val root = RootCost("root-1", Some("csv"), hasSourceUrl = true, None)
-      val input = CostInput(Vector(StepInput("s1", "filter")), Vector(root), Some(5L))
+      val input = CostInput(Vector(StepInput("s1", "filter", readsBilledSource = false)), Vector(root), Some(5L))
       estimate(input).reasons.map(_.code) should contain("remote-fetch")
     }
 
     "deny with unclassified-source for an unresolved root" in {
       val root = RootCost("root-1", kind = None, hasSourceUrl = false, datasetRowCount = None)
-      val input = CostInput(Vector(StepInput("s1", "filter")), Vector(root), Some(5L))
+      val input = CostInput(Vector(StepInput("s1", "filter", readsBilledSource = false)), Vector(root), Some(5L))
       estimate(input).reasons.map(_.code) should contain("unclassified-source")
     }
 
     "deny with no-roots when the pipeline has zero roots" in {
-      val input = CostInput(Vector(StepInput("s1", "filter")), Vector.empty, Some(5L))
+      val input = CostInput(Vector(StepInput("s1", "filter", readsBilledSource = false)), Vector.empty, Some(5L))
       estimate(input).reasons.map(_.code) should contain("no-roots")
     }
 
     "deny with row-estimate-unavailable when no lastRunRowCount and a root's dataset count is unknown" in {
       val root = RootCost("root-1", Some("dataset"), hasSourceUrl = false, datasetRowCount = None)
-      val input = CostInput(Vector(StepInput("s1", "filter")), Vector(root), None)
+      val input = CostInput(Vector(StepInput("s1", "filter", readsBilledSource = false)), Vector(root), None)
       estimate(input).reasons.map(_.code) should contain("row-estimate-unavailable")
     }
 
     "deny with rows-above-threshold when the estimate exceeds MaxAutoRunRows" in {
-      val input = CostInput(Vector(StepInput("s1", "filter")), Vector(cheapRoot), Some(MaxAutoRunRows + 1))
+      val input = CostInput(Vector(StepInput("s1", "filter", readsBilledSource = false)), Vector(cheapRoot), Some(MaxAutoRunRows + 1))
       val verdict = estimate(input)
       verdict.estimatedRows shouldBe Some(MaxAutoRunRows + 1)
       verdict.reasons.map(_.code) should contain("rows-above-threshold")
     }
 
     "deny with steps-above-bound when enabled step count exceeds MaxAutoRunSteps" in {
-      val steps = (1 to MaxAutoRunSteps + 1).map(i => StepInput(s"s$i", "filter")).toVector
+      val steps = (1 to MaxAutoRunSteps + 1).map(i => StepInput(s"s$i", "filter", readsBilledSource = false)).toVector
       val input = CostInput(steps, Vector(cheapRoot), Some(5L))
       val verdict = estimate(input)
       verdict.stepCount shouldBe MaxAutoRunSteps + 1
@@ -116,13 +116,13 @@ class PipelineCostEstimatorSpec extends AnyWordSpec with Matchers {
     "sum dataset row counts across multiple roots when every root is a dataset with a known count" in {
       val r1 = RootCost("root-1", Some("dataset"), hasSourceUrl = false, datasetRowCount = Some(3L))
       val r2 = RootCost("root-2", Some("dataset"), hasSourceUrl = false, datasetRowCount = Some(4L))
-      val input = CostInput(Vector(StepInput("s1", "union")), Vector(r1, r2), None)
+      val input = CostInput(Vector(StepInput("s1", "union", readsBilledSource = false)), Vector(r1, r2), None)
       estimate(input).estimatedRows shouldBe Some(7L)
     }
 
     "collect multiple reasons rather than stopping at the first" in {
       val badRoot = RootCost("root-1", kind = None, hasSourceUrl = false, datasetRowCount = None)
-      val input = CostInput(Vector(StepInput("s1", "analyzewithai")), Vector(badRoot), None)
+      val input = CostInput(Vector(StepInput("s1", "analyzewithai", readsBilledSource = false)), Vector(badRoot), None)
       val verdict = estimate(input)
       verdict.reasons.map(_.code) should contain allOf ("ai-step", "unclassified-source", "row-estimate-unavailable")
     }
@@ -169,7 +169,7 @@ class PipelineCostEstimatorSpec extends AnyWordSpec with Matchers {
       val simulatedFutureOp = "notarealop"
       (CheapOps ++ AiOps ++ WriteBackOps ++ ContentConversionOps) should not contain simulatedFutureOp
 
-      val input = CostInput(Vector(StepInput("s1", simulatedFutureOp)), Vector(cheapRoot), None)
+      val input = CostInput(Vector(StepInput("s1", simulatedFutureOp, readsBilledSource = false)), Vector(cheapRoot), None)
       val verdict = estimate(input)
       verdict.autoRunnable shouldBe false
       verdict.reasons.map(_.code) should contain("unclassified-op")

@@ -1,0 +1,20 @@
+HEL-1630 task 5.10 heap measurement (DraftPreviewHeapSpec)
+method: System.gc() x2, used heap before the request; again at every node boundary (frame landed, parent not yet released); delta = held - before; three runs per shape
+live-cell budget (DraftPreviewLimits.MaxLiveCells): 1800000
+shape chain       body 4190239 bytes, 39 step lines, 1 error lines, deltas MB: 71.0, 69.2, 69.2; max 71.0; error: Draft preview memory limit reached: this step's output, with the frame
+shape comb        body 4190086 bytes, 49 step lines, 0 error lines, deltas MB: 53.5, 53.7, 53.8; max 53.8
+shape lane-held   body 4190012 bytes, 25 step lines, 2 error lines, deltas MB: 55.9, 55.7, 55.6; max 55.9; error: Draft preview memory limit reached: this step's output, with the frame
+shape select-held body 4190378 bytes, 15 step lines, 2 error lines, deltas MB: 74.6, 74.6, 74.5; max 74.6; error: Draft preview memory limit reached: this step's output, with the frame
+shape fresh-chain body 4190778 bytes, 6 step lines, 1 error lines, deltas MB: 60.1, 60.1, 59.9; max 60.1; error: Draft preview text limit reached: this step would create more than 8.3
+shape doubling-5  body 4184765 bytes, 2 step lines, 1 error lines, deltas MB: 31.5, 31.3, 31.3; max 31.5; error: Draft preview memory limit reached: this step's output, with the frame
+shape doubling-6  body 4184899 bytes, 2 step lines, 1 error lines, deltas MB: 31.3, 31.3, 31.3; max 31.3; error: Draft preview memory limit reached: this step's output, with the frame
+shape fan-out-text body 479296 bytes, 1 step lines, 1 error lines, deltas MB: 2.5, 2.5, 2.5; max 2.5; error: Draft preview text limit reached: this step would create more than 77.
+shape split-fan-out body 479283 bytes, 1 step lines, 1 error lines, deltas MB: 2.5, 2.5, 2.5; max 2.5; error: Draft preview text limit reached: this step would create more than 77.
+shape headings-fan-out body 479270 bytes, 1 step lines, 1 error lines, deltas MB: 2.5, 2.5, 2.5; max 2.5; error: Draft preview text limit reached: this step would create more than 77.
+shape pivot-fan-out body 479305 bytes, 1 step lines, 1 error lines, deltas MB: 2.5, 2.5, 2.5; max 2.5; error: Draft preview text limit reached: this step would create more than 77.
+shape extra-ids   body 3049965 bytes, 7 step lines, 2 error lines, deltas MB: 41.2, 41.2, 41.2; max 41.2; error: Draft preview text limit reached: this step would create more than 3.4
+max over shapes MB: 74.6 (bound 96.0)
+in-flight default = min(8, floor(192 / 74.6)) = 2, floored at 1 = 2
+DraftPreviewConfig.DefaultMaxInFlight (production default under test): 2
+JVM flags: --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/jdk.internal.misc=ALL-UNNAMED --add-opens=java.nio.channels.spi/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED -Xmx2g
+maxMemory MB: 2048

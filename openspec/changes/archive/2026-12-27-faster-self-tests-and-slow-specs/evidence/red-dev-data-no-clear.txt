@@ -1,0 +1,146 @@
+# command: node --test-name-pattern=rejects the login|refusals and errors scripts/dev-data.selftest.mjs
+# at: 2026-12-27T15:49:02-08:00  commit: ab6773942  load: 2.47 2.84 3.27
+TAP version 13
+# Subtest: dev data teardown commands
+    # Subtest: refusals and errors
+        # Subtest: the script as a process refuses with status 2 and an empty stdout
+        ok 1 - the script as a process refuses with status 2 and an empty stdout
+          ---
+          duration_ms: 33.943153
+          type: 'test'
+          ...
+        # Subtest: a server that does not prove it is a local dev server
+            # Subtest: a session that is not a superuser
+            ok 1 - a session that is not a superuser
+              ---
+              duration_ms: 93.594676
+              type: 'test'
+              ...
+            # Subtest: a cloudsqladmin database
+            ok 2 - a cloudsqladmin database
+              ---
+              duration_ms: 137.057048
+              type: 'test'
+              ...
+            # Subtest: a cloudsqlsuperuser role
+            ok 3 - a cloudsqlsuperuser role
+              ---
+              duration_ms: 97.250944
+              type: 'test'
+              ...
+            # Subtest: a loopback port forwarded to another address
+            ok 4 - a loopback port forwarded to another address
+              ---
+              duration_ms: 165.243258
+              type: 'test'
+              ...
+            1..4
+        ok 2 - a server that does not prove it is a local dev server
+          ---
+          duration_ms: 493.672273
+          type: 'suite'
+          ...
+        # Subtest: exists
+            # Subtest: says absent for a row that is not there
+            ok 1 - says absent for a row that is not there
+              ---
+              duration_ms: 52.61299
+              type: 'test'
+              ...
+            # Subtest: says absent when this ticket's lane database is gone, and delete then fails
+            ok 2 - says absent when this ticket's lane database is gone, and delete then fails
+              ---
+              duration_ms: 50.552111
+              type: 'test'
+              ...
+            # Subtest: fails when the helio database is missing
+            ok 3 - fails when the helio database is missing
+              ---
+              duration_ms: 27.069539
+              type: 'test'
+              ...
+            # Subtest: fails when psql answers something other than a count of one row
+            ok 4 - fails when psql answers something other than a count of one row
+              ---
+              duration_ms: 2.001288
+              type: 'test'
+              ...
+            # Subtest: fails when the table is missing
+            ok 5 - fails when the table is missing
+              ---
+              duration_ms: 49.080414
+              type: 'test'
+              ...
+            # Subtest: fails when the server is unreachable or rejects the login
+            not ok 6 - fails when the server is unreachable or rejects the login
+              ---
+              duration_ms: 90137.610778
+              type: 'test'
+              location: '/home/matt/Development/helio/.claude/worktrees/task/faster-self-tests/HEL-2298/scripts/dev-data/selftest/cases-refusals.mjs:143:7'
+              failureType: 'testCodeFailure'
+              error: 'the process took 90117 ms to end'
+              code: 'ERR_ASSERTION'
+              name: 'AssertionError'
+              expected: true
+              actual: false
+              operator: '=='
+              stack: |-
+                TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/faster-self-tests/HEL-2298/scripts/dev-data/selftest/cases-refusals.mjs:164:16)
+                process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+                async Test.run (node:internal/test_runner/test:1054:7)
+                async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+              ...
+            1..6
+        not ok 3 - exists
+          ---
+          duration_ms: 90319.469486
+          type: 'suite'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/faster-self-tests/HEL-2298/scripts/dev-data/selftest/cases-refusals.mjs:92:5'
+          failureType: 'subtestsFailed'
+          error: '1 subtest failed'
+          code: 'ERR_TEST_FAILURE'
+          ...
+        # Subtest: a bad kind, id or database is refused and never answers absent
+        ok 4 - a bad kind, id or database is refused and never answers absent
+          ---
+          duration_ms: 0.773128
+          type: 'test'
+          ...
+        # Subtest: inherited PG variables and ~/.psqlrc have no effect
+        ok 5 - inherited PG variables and ~/.psqlrc have no effect
+          ---
+          duration_ms: 30.790568
+          type: 'test'
+          ...
+        1..5
+    not ok 1 - refusals and errors
+      ---
+      duration_ms: 90964.320546
+      type: 'suite'
+      location: '/home/matt/Development/helio/.claude/worktrees/task/faster-self-tests/HEL-2298/scripts/dev-data/selftest/cases-refusals.mjs:27:3'
+      failureType: 'subtestsFailed'
+      error: '1 subtest failed'
+      code: 'ERR_TEST_FAILURE'
+      stack: |-
+        async Promise.all (index 6)
+      ...
+    1..1
+not ok 1 - dev data teardown commands
+  ---
+  duration_ms: 92964.315155
+  type: 'suite'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/faster-self-tests/HEL-2298/scripts/dev-data.selftest.mjs:12:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 13
+# suites 4
+# pass 12
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 92971.757774
+# exit: 1  wall_seconds: 93.0  load_after: 3.82 3.05 3.29

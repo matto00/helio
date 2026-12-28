@@ -1,0 +1,34 @@
+# grep of .concertino/runs/HEL-2298/evidence/backend/green-d6.log (all 23 changed or support-using specs, final code of group 3)
+[info] BinaryRefRepositorySpec:
+[info] V94OutputsMigrationTrunkOrderSpec:
+[info] PipelineAnalyzeRoutesValidatorsSpec:
+[info] V119OwnerFkMigrationSpec:
+[info] FlywayNonSuperuserMigrationSpec:
+[info] V99PreventZeroRootPipelinesMigrationSpec:
+[info] NodePayloadHistoryRlsSpec:
+[info] SchemaFieldRealDumpInvariantSpec:
+[info] OutputRoutesOpsListPreviewSpec:
+[info] OutputRoutesPatchAndRowsSpec:
+[info] OutputRoutesSpec:
+[info] V94OutputsMigrationDataAndRlsSpec:
+[info] OutputHistoryBatchedThinSpec:
+[info] OutputRoutesCapabilitiesSpec:
+[info] OutputRoutesSortFilterSpec:
+[info] AuthServiceSpec:
+[info] PipelineRootWriteGrantsSpec:
+[info] BinaryRefsMigrationSpec:
+[info] OutputRoutesRowsSortSpec:
+[info] - should 200 with an empty page and materialized=false for an Output that has never had a successful run
+[info] - should 200 with an empty page and materialized=true when a successful run completed after the Output was created
+[info] - should 200 with real rows and materialized=true for an Output created AFTER its node already ran successfully, with no re-run
+[info] StoredObjectDeletionsMigrationSpec:
+[info] TriggerSourceMigrationSpec:
+[info] PipelineSharingAclSpec:
+[info] MultiRootIsolationSpec:
+[info] Suites: completed 23, aborted 0
+[info] Tests: succeeded 244, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 80 s (0:01:20.0), cache 51%, 27 disk cache hits, 25 onsite tasks
+# AuthServiceSpec again after its import fix (green-d6-auth.log)
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 32, failed 0, canceled 0, ignored 0, pending 0

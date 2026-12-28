@@ -1,0 +1,5 @@
+--- a/frontend/src/features/pipelines/hooks/usePipelineSampleCapture.ts
++++ b/frontend/src/features/pipelines/hooks/usePipelineSampleCapture.ts
+@@ -22 +22 @@
+-    () => roots.map((r) => r.dataSourceId).filter((id) => !billed.has(id)),
++    () => roots.map((r) => r.dataSourceId),

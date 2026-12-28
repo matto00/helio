@@ -10,5 +10,6 @@ export type SourceType =
   | "gcs"
   | "s3"
   | "webhook"
-  | "twitch";
+  | "twitch"
+  | "snowflake";
 export type Step = "configure" | "preview";

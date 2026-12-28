@@ -3,9 +3,9 @@ import path from "node:path";
 
 import { readCollectionConfig, readMetricConfig } from "./outputConfigTypes";
 
-// HEL-1410 seam: the same fixture V118LegacyMetricFormatMigrationSpec asserts the migrated database against.
-// The backend proves V118 produces these configs; this proves the real readers accept them (and, for the
-// original V94 object, that the reader is the defect: it drops the format).
+// HEL-1410 seam: the configs migration V118 wrote. A backend spec compared the migrated database with this fixture
+// until HEL-2298 removed it (the migration has run and its file never changes). This proves the real readers accept
+// them (and, for the original V94 object, that the reader is the defect: it drops the format).
 const FIXTURE_PATH = path.resolve(
   __dirname,
   "../../../../../../backend/src/test/resources/db/fixtures/hel1410-v118-expected-configs.json",

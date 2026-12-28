@@ -1,0 +1,5 @@
+--- a/frontend/src/features/sources/hooks/useSampleOffer.ts
++++ b/frontend/src/features/sources/hooks/useSampleOffer.ts
+@@ -57 +57 @@
+-  const announce = sourceIds.some((id) => entries[id]?.announcer === announcer);
++  const announce = sourceIds.length > 0 && announcer !== "";

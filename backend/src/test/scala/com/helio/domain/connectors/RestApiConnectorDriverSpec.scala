@@ -101,6 +101,7 @@ class RestApiConnectorSpec extends AnyWordSpec with Matchers with HelioRouteTest
         supportsIncremental = false,
         authKind = "configurable",
         transport = ConnectorTransport.Http,
+        billedPerRead = false,
         requiredFields = Vector(ConnectorFieldDescriptor(name = "connectorId", label = "Connector", secret = false))
       )
     }

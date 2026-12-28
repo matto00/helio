@@ -24,9 +24,12 @@ export function runHel846Cases() {
     ["openspec", hel846OpenspecPlant],
     ["docs", hel846DocsPlant],
   ]) {
-    console.log(`case: baseline is green before planting a vendor-prefix secret under ${label}/`);
-    const vendorBaseline = runScript();
-    check("baseline exits 0", vendorBaseline.status === 0, vendorBaseline.stderr);
+    // For docs/ the scan just before is openspec/'s `vendorGreen`, of the same tree.
+    if (label === "openspec") {
+      console.log(`case: baseline is green before planting a vendor-prefix secret under ${label}/`);
+      const vendorBaseline = runScript();
+      check("baseline exits 0", vendorBaseline.status === 0, vendorBaseline.stderr);
+    }
 
     console.log(`case: planted vendor-prefix credential under ${label}/ -> FAIL`);
     writeHel846Plant(plantPath, `hel846 selftest plant\n${HEL846_VENDOR_VALUE}\n`);
@@ -51,10 +54,6 @@ export function runHel846Cases() {
   }
 
   // ── HEL-846 case 2: the high-entropy named-literal rule is live. ────────
-  console.log("case: baseline is green before planting a high-entropy named secret");
-  const entropyBaseline = runScript();
-  check("baseline exits 0", entropyBaseline.status === 0, entropyBaseline.stderr);
-
   console.log("case: planted high-entropy API_KEY value under openspec/ -> FAIL");
   writeHel846Plant(hel846OpenspecPlant, `hel846 selftest plant\nAPI_KEY=${HEL846_ENTROPY_VALUE}\n`);
   const entropyRed = runScript();

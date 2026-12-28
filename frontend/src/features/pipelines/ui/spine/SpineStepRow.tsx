@@ -12,7 +12,7 @@ import { ActionsMenu, type ActionsMenuItem } from "../../../../shared/chrome/Act
 import { StatusChip } from "../../../../shared/ui/index";
 import { Spinner } from "../../../../shared/ui/Spinner";
 import { ICON_SIZE } from "../../../../shared/ui/iconSize";
-import type { DraftDisplayStatus } from "../../state/draftStepView";
+import type { DraftDisplayStatus, NotPreviewedReason } from "../../state/draftStepView";
 import { isTempStepId } from "../../state/stepNarrowing";
 import { summarizeStepConfig } from "../../state/summarizeStepConfig";
 import type { Step } from "../../types/step";
@@ -35,12 +35,27 @@ export interface SpineRowDraft {
   baseCount: number | null;
   /** The counts are over the first 1,000 rows of a larger source. */
   sample: boolean;
+  /** HEL-2288: why the step is `notPreviewed`. */
+  reason?: NotPreviewedReason;
+}
+
+/** HEL-2288: the words say "AI step" only when the reason is one. `title` continues the row's name; `name` stands alone. */
+function notPreviewedLabel(draft: SpineRowDraft): { title: string; name: string } {
+  return draft.reason === undefined || draft.reason === "ai"
+    ? {
+        title: "not previewed (AI step): runs on Save & run",
+        name: "Not previewed (AI step): runs on Save & run",
+      }
+    : {
+        title: "not previewed: runs on Save & run",
+        name: "Not previewed: runs on Save & run",
+      };
 }
 
 /** "104 → 92" when the draft changes the count, else the plain count (or a placeholder). */
 export function draftCountText(draft: SpineRowDraft, enabled: boolean): string {
   if (!enabled) return "off";
-  if (draft.status === "notPreviewed") return "—";
+  if (draft.status === "notPreviewed" || draft.status === "waiting") return "—";
   if (draft.count === null) return draft.status === "pending" ? "…" : "—";
   if (draft.baseCount !== null && draft.baseCount !== draft.count) {
     return `${draft.baseCount.toLocaleString()} → ${draft.count.toLocaleString()}`;
@@ -62,7 +77,7 @@ function draftAccessibleCount(draft: SpineRowDraft): string | null {
   if (draft.status === "pending") parts.push("updating on the server");
   if (draft.status === "stale") parts.push("an earlier step has an error, showing its last result");
   if (draft.status === "error") parts.push("has an error in the draft");
-  if (draft.status === "notPreviewed") parts.push("not previewed (AI step): runs on Save & run");
+  if (draft.status === "notPreviewed") parts.push(notPreviewedLabel(draft).title);
   return parts.length > 0 ? parts.join(", ") : null;
 }
 
@@ -204,8 +219,8 @@ function SpineStepRowView({
             <span
               className="spine-row__marker"
               role="img"
-              aria-label="Not previewed (AI step): runs on Save & run"
-              title="not previewed (AI step): runs on Save & run"
+              aria-label={notPreviewedLabel(draft).name}
+              title={notPreviewedLabel(draft).title}
             >
               <EyeOff aria-hidden="true" size={ICON_SIZE.sm} />
             </span>
@@ -281,7 +296,8 @@ function sameDraft(a: SpineRowDraft | undefined, b: SpineRowDraft | undefined): 
     a.status === b.status &&
     a.count === b.count &&
     a.baseCount === b.baseCount &&
-    a.sample === b.sample
+    a.sample === b.sample &&
+    a.reason === b.reason
   );
 }
 

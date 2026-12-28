@@ -71,6 +71,22 @@ final case class S3SourceConfig(
     refreshMode: Option[String] = None
 )
 
+/** HEL-542: one read-only query of a Snowflake account, signed in with a key pair. `account` is the identifier as typed (the request host comes
+ *  from it); names are sent as typed. The private key is a `connector_credentials` row linked by `credentialId` (never on the wire);
+ *  `keyFingerprint` is its public identity. `rowCap`: as `SqlSourceConfig`. No edit of the config is offered, so the key stays with its account. */
+final case class SnowflakeSourceConfig(
+    account: String,
+    user: String,
+    warehouse: String,
+    role: String,
+    query: String,
+    database: Option[String] = None,
+    schema: Option[String] = None,
+    rowCap: Option[Int] = None,
+    keyFingerprint: String = "",
+    credentialId: ConnectorCredentialId
+)
+
 /** HEL-604: a source that receives rows. `rootSelector` picks the value of a delivered body that holds them; nothing is fetched.
  *  HEL-606: `syncMode` is [[WebhookSyncMode]]'s stored form (absent = each delivery replaces the rows).
  *  `service` (HEL-2271), fixed at create, names the signing service whose signature deliveries carry instead of an ingest token. */

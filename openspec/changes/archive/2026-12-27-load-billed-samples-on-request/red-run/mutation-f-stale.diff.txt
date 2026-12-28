@@ -1,0 +1,5 @@
+--- a/frontend/src/features/sources/state/sourceSamplesSlice.ts
++++ b/frontend/src/features/sources/state/sourceSamplesSlice.ts
+@@ -104 +104 @@
+-      return staleBefore !== undefined && entry.requestedAt < staleBefore;
++      return false;

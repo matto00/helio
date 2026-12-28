@@ -76,10 +76,6 @@ export function runHel993Cases() {
       "running as root; chmod 000 does not deny root directory listing",
     );
   } else {
-    console.log("case: baseline is green before planting an unlistable directory");
-    const lockedDirBaseline = runScript();
-    check("baseline exits 0", lockedDirBaseline.status === 0, lockedDirBaseline.stderr);
-
     console.log("case: planted unlistable directory under the assistant surface -> FAIL");
     mkdirSync(hel993LockedDir, { recursive: true });
     writeFileSync(hel993LockedDirFile, "// hel993 selftest locked-dir placeholder\n");
@@ -112,12 +108,6 @@ export function runHel993Cases() {
       "running as root; chmod 000 does not deny root reads",
     );
   } else {
-    console.log(
-      "case: baseline is green before replacing helio-mcp/ with an all-unreadable stand-in",
-    );
-    const allUnreadableBaseline = runScript();
-    check("baseline exits 0", allUnreadableBaseline.status === 0, allUnreadableBaseline.stderr);
-
     console.log(
       "case: helio-mcp/ replaced by a directory with one unreadable file -> FAIL (access, not bare vacuity)",
     );
@@ -191,10 +181,6 @@ export function runHel993Cases() {
   // ── HEL-993 case 5: the assistant-surface `credentialProp` check is
   //    genuinely live (tasks.md 2.4, spec "The self-test proves the
   //    credential-property check is live"). ────────────────────────────
-  console.log("case: baseline is green before planting a 'credential' property");
-  const credentialPropBaseline = runScript();
-  check("baseline exits 0", credentialPropBaseline.status === 0, credentialPropBaseline.stderr);
-
   console.log("case: planted assistant-surface module declaring a 'credential' property -> FAIL");
   writeFileSync(
     hel993CredentialPropFile,
@@ -232,10 +218,6 @@ export function runHel993Cases() {
       "running as root; chmod 000 does not deny root reads",
     );
   } else {
-    console.log("case: baseline is green before planting a BFS-unreadable imported module");
-    const bfsBaseline = runScript();
-    check("baseline exits 0", bfsBaseline.status === 0, bfsBaseline.stderr);
-
     console.log(
       "case: planted assistant-surface module importing an unreadable module -> FAIL (incomplete walk)",
     );

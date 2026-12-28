@@ -6,15 +6,17 @@ import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
 /** HEL-604 task 4.6 (design D7a, the design gate's round 5 and 6 cases): a disturbance piles refused or overdue
- *  delivery runs up while a sender keeps posting every 2 seconds. Afterwards at most one of the owner's rate windows is
- *  full, and every other one takes at most 4 of the 10 runs. */
+ *  delivery runs up while a sender keeps posting. Afterwards at most one of the owner's rate windows is
+ *  full, and every other one takes at most 4 of the 10 runs. The sender posts every [[StepSeconds]], which must stay under the 5 second
+ *  debounce so that each post finds the one before it still pending. */
 class WebhookAutoRunPileupSpec extends AnyWordSpec with Matchers with SimulatedAutoRunSupport {
 
-  private val RunSeconds = 20L
+  private val RunSeconds  = 20L
+  private val StepSeconds = 4L
 
   private final case class Outcome(before: Vector[Int], after: Vector[Int], capRefusals: Int)
 
-  /** Simulates up to `until` seconds in 2 s steps. `posting` and `ticking` say whether the sender posts and the
+  /** Simulates up to `until` seconds in steps of [[StepSeconds]]. `posting` and `ticking` say whether the sender posts and the
    *  instance ticks at a second; `onStep` runs first, to start or end the disturbance. */
   private def simulate(n: Int, disturbance: (Long, Long), until: Long)(
       posting: Long => Boolean = _ => true,
@@ -27,7 +29,7 @@ class WebhookAutoRunPileupSpec extends AnyWordSpec with Matchers with SimulatedA
     val pipelines = Vector.fill(n)(seedPipeline(owner, source))
     val instance  = new SimInstance(new SimClock(t0))
     try {
-      (0L until until by 2L).foreach { s =>
+      (0L until until by StepSeconds).foreach { s =>
         instance.clock.instant = at(s)
         onStep(s, owner, pipelines)
         instance.finishRunsOlderThan(RunSeconds)

@@ -1,0 +1,5 @@
+--- a/frontend/src/features/pipelines/state/nodeSample.ts
++++ b/frontend/src/features/pipelines/state/nodeSample.ts
+@@ -76 +76 @@
+-    const pressed = s.entry?.announcer !== undefined;
++    const pressed = false;

@@ -13,6 +13,7 @@ import {
   updatePipeline,
 } from "./pipelinesThunks";
 import { addPaletteReadCases } from "./pipelinesPaletteReadReducers";
+import { refreshBilledSources } from "./refreshBilledSources";
 import { addScheduleCases } from "./pipelinesScheduleReducers";
 import { initialState, type PipelinesState } from "./pipelinesState";
 
@@ -241,6 +242,20 @@ const pipelinesSlice = createSlice({
         if (state.currentPipeline?.id === action.payload) {
           state.currentPipeline = null;
         }
+      })
+      // HEL-2288: only the billed ids of the re-read replace anything.
+      .addCase(refreshBilledSources.pending, (state, action) => {
+        state.billedRefreshing = action.meta.arg;
+      })
+      .addCase(refreshBilledSources.fulfilled, (state, action) => {
+        state.billedRefreshing = null;
+        const { pipelineId, billedSourceIds } = action.payload;
+        if (state.currentPipeline?.id === pipelineId) {
+          state.currentPipeline.billedSourceIds = billedSourceIds;
+        }
+      })
+      .addCase(refreshBilledSources.rejected, (state) => {
+        state.billedRefreshing = null;
       })
       .addCase(createPipeline.pending, (state) => {
         state.createStatus = "loading";

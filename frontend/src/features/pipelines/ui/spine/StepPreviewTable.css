@@ -48,6 +48,35 @@
   color: var(--app-text-muted);
 }
 
+/* HEL-2288: one line per joined source of a billed step, under the header. */
+.step-preview__joined {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-height: 30%;
+  overflow: auto;
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--app-border-subtle);
+  list-style: none;
+}
+
+.step-preview__joined-line {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.step-preview__joined-name {
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
 .step-preview__body {
   flex: 1;
   min-height: 0;

@@ -1,0 +1,94 @@
+{
+  "$comment": "HEL-2288: small pipelines and the nodes of each (step ids and root ids) that read a source billed per read. A node reads the roots its dependency closure starts from and the source input of every ENABLED join, union or lookup in it. Read by BilledNodeReadsSpec and by the client's node rule.",
+  "billedSourceIds": ["bq"],
+  "cases": [
+    {
+      "name": "a billed root beside a free root: only its own lane",
+      "roots": [
+        { "id": "r1", "sourceId": "csv" },
+        { "id": "r2", "sourceId": "bq" }
+      ],
+      "steps": [
+        { "id": "a", "rootId": "r1", "op": "limit" },
+        { "id": "b", "rootId": "r2", "op": "limit" }
+      ],
+      "billed": ["b", "r2"]
+    },
+    {
+      "name": "a lane that crosses roots",
+      "roots": [
+        { "id": "r1", "sourceId": "csv" },
+        { "id": "r2", "sourceId": "bq" }
+      ],
+      "steps": [
+        { "id": "a", "rootId": "r1", "op": "limit" },
+        { "id": "b", "rootId": "r2", "op": "limit" },
+        { "id": "c", "rootId": "r1", "parentStepId": "a", "op": "union", "lane": "b" },
+        { "id": "d", "parentStepId": "c", "op": "limit" }
+      ],
+      "billed": ["b", "c", "d", "r2"]
+    },
+    {
+      "name": "a joined billed source: the join and what follows it, not what comes before",
+      "roots": [{ "id": "r1", "sourceId": "csv" }],
+      "steps": [
+        { "id": "a", "rootId": "r1", "op": "limit" },
+        { "id": "b", "parentStepId": "a", "op": "join", "source": "bq" },
+        { "id": "c", "parentStepId": "b", "op": "limit" }
+      ],
+      "billed": ["b", "c"]
+    },
+    {
+      "name": "union and lookup inputs count like a join's",
+      "roots": [{ "id": "r1", "sourceId": "csv" }],
+      "steps": [
+        { "id": "u", "rootId": "r1", "op": "union", "source": "bq" },
+        { "id": "l", "rootId": "r1", "op": "lookup", "source": "bq" },
+        { "id": "v", "rootId": "r1", "op": "union", "source": "csv-2" }
+      ],
+      "billed": ["u", "l"]
+    },
+    {
+      "name": "a disabled join reads nothing",
+      "roots": [{ "id": "r1", "sourceId": "csv" }],
+      "steps": [
+        { "id": "a", "rootId": "r1", "op": "join", "source": "bq", "enabled": false },
+        { "id": "b", "parentStepId": "a", "op": "limit" }
+      ],
+      "billed": []
+    },
+    {
+      "name": "a disabled rejoin still starts its lane at the billed root",
+      "roots": [
+        { "id": "r1", "sourceId": "csv" },
+        { "id": "r2", "sourceId": "bq" }
+      ],
+      "steps": [
+        { "id": "a", "rootId": "r1", "op": "limit" },
+        { "id": "b", "rootId": "r2", "op": "limit" },
+        { "id": "c", "parentStepId": "a", "op": "union", "lane": "b", "enabled": false },
+        { "id": "d", "parentStepId": "c", "op": "limit" }
+      ],
+      "billed": ["b", "c", "d", "r2"]
+    },
+    {
+      "name": "a billed tail leaves its sibling alone",
+      "roots": [{ "id": "r1", "sourceId": "csv" }],
+      "steps": [
+        { "id": "a", "rootId": "r1", "op": "limit" },
+        { "id": "tail", "parentStepId": "a", "op": "join", "source": "bq" },
+        { "id": "c", "parentStepId": "a", "op": "limit" }
+      ],
+      "billed": ["tail"]
+    },
+    {
+      "name": "a parentless step with no recorded root belongs to the first root",
+      "roots": [
+        { "id": "r1", "sourceId": "bq" },
+        { "id": "r2", "sourceId": "csv" }
+      ],
+      "steps": [{ "id": "a", "op": "limit" }],
+      "billed": ["a", "r1"]
+    }
+  ]
+}

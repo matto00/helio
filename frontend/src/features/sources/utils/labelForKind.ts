@@ -32,5 +32,7 @@ export function labelForKind(kind: DataSourceKind): string {
       return "Incoming webhook";
     case "twitch":
       return "Twitch";
+    case "snowflake":
+      return "Snowflake";
   }
 }

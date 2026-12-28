@@ -1,0 +1,54 @@
+# Worked example: Google Sheets (HEL-504 and HEL-514, built; a brand with a tile)
+
+Split from this folder's `README.md`, which covers the connector layers and how to add one.
+
+Sheets is a `rest_api` Connector, not a new kind, and a `ConnectorBrandRegistry` brand (`google_sheets`: `oauth2` only,
+pinned `defaultBaseUrl`, `oauthProvider` `google_sheets`, the generic `sheet` icon with `LogoUsage.NoThirdPartyMark`
+because Google's product icons need an approval form). Its tile opens `GoogleSheetsSourceForm`, and the MCP tool
+`create_google_sheets_data_source` creates the same connector and source. The flow is off in production for now
+(the `googleSheets` feature flag, `FeatureFlags.scala`, is off for every tier): the brand is left out of the list and the Sheets routes answer
+`403 FEATURE_OFF`. With the flag on and `HELIO_APP_URL` unset, Connect answers "Google Sheets is not available yet".
+
+1. Connector: `POST /api/connectors` with `baseUrl` `https://sheets.googleapis.com/v4` and
+   `config {authType: "oauth2", oauthProvider: "google_sheets"}`, no credential. `GoogleSheetsConnectorRules` validates it.
+2. Source: `parameters {spreadsheetId, tab, range}` on a source of that connector; `GoogleSheetsSourceConfig.normalize`
+   derives the endpoint `/spreadsheets/{id}/values/'{tab}'!{range}`, the query, `rootSelector` `values` and `rowShape`
+   `header_row`, so a client never chooses the request. HEL-2227: `SheetsRequestDerivation` is the ONE caller of `normalize`
+   (owner-scoped connector lookup, the `googleSheets` flag, then `normalize`) and every path goes through it: source create
+   (and the inline-root create, dry run and proposal apply that call it), the config edit (`PATCH /api/data-sources/:id`),
+   `POST /api/sources/infer` and `/test` with a `connectorId`, and analyze-proposal's inline `connectorId` root. A config edit of a
+   Sheets source answers `403 FEATURE_OFF` while the flag is off (after the request checks, before any parameter check), refuses an
+   edit of a derived key (`endpoint`, `method`, `queryParams`, `body`, `bodyContentType`, `rootSelector`, `rowShape`, `pagination`,
+   `rateLimit`) with a `400` unless it equals the derived value, and rebuilds the request when `parameters` is sent (so a row whose
+   stored request disagrees is repaired by its next `parameters` edit; a tuning-only edit leaves it untouched). With no connector
+   repository wired, a `connectorId` edit, infer or test fails closed with `400`.
+3. Read-only guard: `GoogleSheetsRequestGuard` (GET, no body, no pagination, pinned base URL, `google_sheets` provider) runs
+   before the token is read and again in `RestRequestComposer.composeRequest`.
+4. Token wiring: `GoogleSheetsTokenWiring.build` makes the ONE provider of the process (`Main`); the driver gets its
+   `ConnectorTokenSource` adapter and `ApiRoutes`/`GoogleSheetsWiring` the same provider.
+5. Row shape: `RowShape.HeaderRow` (`header_row`) in `RestRowShape`: the first array names the columns, later arrays are
+   rows, short rows pad with null, a `""` row cell (Google's blank cell inside a row) reads as null in inference, preview and
+   run reads alike, a missing last selector segment is zero rows. Not combinable with pagination.
+   The row seam is `RestRootSelector.bounded(json, selector, shape, maxRows)`, returning a `RowsRead`: the rows built (at most
+   `maxRows`) and the reply's own row count; `RestRootSelector.read(json, config)` picks the limit for a config's own reads
+   (inference, preview): the source's `rowCap` (default 1,000; a stored value out of range is a read-limit error, never clamped),
+   or no limit for a paged source. A run read passes the `maxRows` it was given. A source without `rowShape` is untouched.
+   Bounds, all in `SourceReadLimits` and all checked before a row is built, in this order: at most 1,000 columns; each
+   name at most 1,000 characters (a number's plain length is computed, not written out); no duplicate names; at most 8
+   names sharing one `String.hashCode`; columns x rows to build at most 750,000 (`MaxJsonValues`); name characters x
+   rows to build at most 16,777,216. "Rows to build" is the smaller of the row limit and the rows in the reply. Each
+   refusal is a read-limit error (422, `fetchError` on create). Rows are `VectorMap`s, so a wide row is not built or
+   looked up in quadratic time. Because inference reads only the rows a run would read, raising a source's `rowCap`
+   does not widen its stored schema: refresh the source to infer from the larger batch.
+6. Errors: an `oauth2` read's upstream error text has the access token replaced (`RestTokenRedaction`).
+
+Background on the token, kept from before:
+
+4. The user's Google token (HEL-492, built): `GoogleSheetsTokenProvider.accessTokenFor(userId)` returns a valid read-only
+   access token, refreshing it when it expires within 60 s, or `NotConnected` / `ReauthorizationRequired` /
+   `Unavailable`. The grant is per user (`google_sheets_grants`), not per connector, and is made through
+   `POST /api/google-sheets/oauth/start`; its tokens are `connector_credentials` rows named `google-sheets:refresh` and
+   `google-sheets:access`. The client-credentials sign-in (HEL-595) does not supply this token. A BigQuery source's
+   service-account key (HEL-527) is also a `connector_credentials` row, named `bigquery:<sourceId>` (one per source, so
+   the name is a prefix, not a fixed pair). A future credentials list route must filter those two names AND every
+   `bigquery:` row out: none of them belongs to a Connector.

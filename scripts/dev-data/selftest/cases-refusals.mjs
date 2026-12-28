@@ -150,6 +150,18 @@ export function refusalCases(context) {
         await errors(1, /psql could not connect/, { port: dead });
         await errors(1, /psql could not connect/, { env: { DB_PASSWORD: "dd-sentinel-wrong" } });
         await errors(1, /psql could not be started/, { env: { PATH: cluster.home } });
+        // The command as a process must also end then, not sit out the query time limit (90 s).
+        const env = baseEnv(cluster, {
+          CONCERTINO_FIXTURE_KIND: "dashboard",
+          CONCERTINO_FIXTURE_ID: target(),
+          PATH: cluster.home,
+        });
+        const started = Date.now();
+        const result = await cliProcess(["exists"], env, cluster.cwd);
+        const took = Date.now() - started;
+        assert.equal(result.code, 1, result.stderr);
+        assert.match(result.stderr, /psql could not be started/);
+        assert.ok(took < 10_000, `the process took ${took} ms to end`);
       });
     });
 

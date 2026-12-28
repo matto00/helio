@@ -9,7 +9,7 @@ import com.helio.infrastructure.persistence.pipelines.{OutputRepository, Pipelin
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.ServiceError
 import com.helio.services.patchsets.{PatchSetApplyContext, PatchSetPipelineDefinition, PatchSetTargetFingerprint, PipelineDefinitionGone}
-import com.helio.services.pipelines.{PipelineRunService, PipelineService, PipelineServiceSupport, StepReferenceChecks}
+import com.helio.services.pipelines.{BilledNodeReads, PipelineRunService, PipelineService, PipelineServiceSupport, StepReferenceChecks}
 import org.slf4j.LoggerFactory
 import slick.dbio.DBIO
 
@@ -194,8 +194,10 @@ final class DraftSaveService(
             state <- PatchSetPipelineDefinition.ofAction(pipelineId, definitionCtx)
             defn  <- if (includeDefinition) reads.definition(pipelineId).map(Some(_)) else DBIO.successful(None)
           } yield (PatchSetTargetFingerprint.of("pipeline", state), defn)
-        ).map { case (fingerprint, defn) =>
-          Right(support.toSummaryResponse(summary).copy(fingerprint = Some(fingerprint), definition = defn.map { case (s, o, _) => reads.json(s, o) }))
+        ).flatMap { case (fingerprint, defn) =>
+          val response = support.toSummaryResponse(summary).copy(fingerprint = Some(fingerprint), definition = defn.map { case (s, o, _) => reads.json(s, o) })
+          BilledNodeReads.billedSourceIds(pipelineId, response.roots.map(_.dataSourceId), pipelineStepRepo, dataSourceRepo)
+            .map(ids => Right(response.copy(billedSourceIds = ids)))
         }.recover {
           case _: PipelineDefinitionGone => Left(ServiceError.NotFound(s"Pipeline not found: ${pipelineId.value}"))
         }

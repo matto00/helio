@@ -24,8 +24,9 @@ object BigQueryRowEstimate {
   val HeapMargin: Double = 1.10
 
   // The constants are the measured per-object sizes (compressed oops) with a cushion of a few bytes each, so a JVM's rounding cannot flicker the guard.
-  private val RowBase        = 118L // the row's `JsObject` and its `VectorMap`
-  private val FieldEntry     = 74L  // one `name -> value` entry of the row's map, the key string being shared with the schema
+  // The row, field, string and number prices are shared with the Snowflake read (HEL-542), which builds the same objects.
+  private[connectors] val RowBase    = 118L // the row's `JsObject` and its `VectorMap`
+  private[connectors] val FieldEntry = 74L  // one `name -> value` entry of the row's map, the key string being shared with the schema
   private val StringBase     = 40L  // a `JsString` (16) and the `String` it holds (24)
   private val ArrayHeader    = 16L  // the character array's header
   /** A long text's array is priced one byte in 64 above its characters: the long-text reading sits within 0.1% of one byte a character, so the
@@ -70,10 +71,10 @@ object BigQueryRowEstimate {
   }
 
   /** The heap of a string of `chars` characters: the objects plus the array, a byte a character (Latin-1) or two. */
-  private def stringHeap(chars: Long, bytesPerChar: Long): Long = StringBase + align8(ArrayHeader + chars * bytesPerChar + chars / LongTextSlackDivisor)
+  private[connectors] def stringHeap(chars: Long, bytesPerChar: Long): Long = StringBase + align8(ArrayHeader + chars * bytesPerChar + chars / LongTextSlackDivisor)
 
   /** 1 when every character is <= U+00FF (the JVM keeps such a string as one byte a character), else 2. */
-  private def width(s: String): Long = {
+  private[connectors] def width(s: String): Long = {
     var i      = 0
     var result = 1L
     while (result == 1L && i < s.length) { if (s.charAt(i) > 'ÿ') result = 2L; i += 1 }
@@ -92,7 +93,7 @@ object BigQueryRowEstimate {
     case other => RestRowEstimate.bytes(Seq(other)) // an array, an object, a number or a boolean passed through as it is
   }
 
-  private def numberHeap(chars: Int): Long = if (chars <= LongDigits) NumberBase else BigNumberBase + chars
+  private[connectors] def numberHeap(chars: Int): Long = if (chars <= LongDigits) NumberBase else BigNumberBase + chars
 
   /** An upper bound of the characters of the JSON text `BigQueryTypes.cellValue` prints for this cell: mirrors `BigQueryTypes.natural`. */
   private def textBound(f: BqField, v: JsValue, ignoreRepeated: Boolean): Long = v match {

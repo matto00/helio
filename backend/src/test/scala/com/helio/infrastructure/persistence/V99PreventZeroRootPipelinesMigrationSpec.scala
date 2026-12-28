@@ -27,8 +27,7 @@ import scala.concurrent.{Await, ExecutionContext, Future}
  *
  *  Runs as the `postgres` superuser: this is a DATA-correctness proof (does the trigger fire,
  *  and only when it should), not an RLS-enforcement proof -- that class of concern is
- *  `FlywayNonSuperuserMigrationSpec`'s job, mirroring `V98PipelineRootsMigrationSpec`'s own
- *  stated split. */
+ *  `FlywayNonSuperuserMigrationSpec`'s job. */
 class V99PreventZeroRootPipelinesMigrationSpec extends AnyWordSpec with Matchers with BeforeAndAfterEach {
 
   private implicit val ec: ExecutionContext = ExecutionContext.global

@@ -101,7 +101,7 @@ trait OutputRoutesSupport extends HelioRouteTest with BeforeAndAfterAll { this: 
     // `outputs_delete`, V94) -- a superuser connection would make every
     // `withUserContext` assertion below vacuous (RLS is bypassed entirely
     // for a superuser or `helio_privileged`/BYPASSRLS role). Mirrors
-    // `V94OutputsMigrationSpec`'s role setup exactly.
+    // `V94OutputsMigrationFixture`'s role setup exactly.
     val superConn = embeddedPostgres.getPostgresDatabase.getConnection
     try {
       val stmt = superConn.createStatement()

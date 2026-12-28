@@ -1,0 +1,5 @@
+--- a/frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.tsx
++++ b/frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.tsx
+@@ -195 +195 @@
+-    billedSaved && saved?.status === "ready" && saved.materialized === false
++    billedSaved && saved?.status === "ready"

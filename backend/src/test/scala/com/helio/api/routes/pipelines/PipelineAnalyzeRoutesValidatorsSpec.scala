@@ -306,7 +306,7 @@ class PipelineAnalyzeRoutesValidatorsSpec
     // rather than reaching `rowToDomain`'s `IllegalStateException` -- the probe would go green
     // for the wrong reason. Fix: DROP `pipeline_steps_op_check` inside this suite's own
     // `EmbeddedPostgres` (never the shared dev DB -- confined per-suite, precedent:
-    // `V98PipelineRootsMigrationSpec`/`PipelineStepsOpCheckOwnershipRequiredSpec`'s identical
+    // `PipelineStepsOpCheckOwnershipRequiredSpec`'s identical
     // temporary-drop pattern) before inserting a genuinely-unregistered, non-V107-legal op name
     // (`notarealop`), so the insert succeeds and the failure is forced to occur where the AC
     // actually claims it does: at decode, in `rowToDomain`.

@@ -1,0 +1,82 @@
+FAIL src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx (29.457 s)
+  ● a pipeline over a billed source › keeps the last-run caption when a run saved no rows
+
+    TestingLibraryElementError: Unable to find an element with the text: Rows out. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<section[39m
+      [33maria-label[39m=[32m"Live Output"[39m
+      [33mclass[39m=[32m"live-output live-output--column"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"live-output__header"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"live-output__eyebrow eyebrow"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0mOutput[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33maria-label[39m=[32m"Output is saved"[39m
+          [33mclass[39m=[32m"live-output__marker live-output__marker--saved"[39m
+          [33mrole[39m=[32m"status"[39m
+        [36m>[39m
+          [0msaved[0m
+        [36m</span>[39m
+      [36m</header>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"live-output__name"[39m
+      [36m>[39m
+        [0mshown[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"live-output__hint"[39m
+      [36m>[39m
+        [0mNo saved data yet. Run the pipeline to populate it.[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"live-output__caption"[39m
+      [36m>[39m
+        [0mShowing the last run.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"live-output__sample"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"live-output__note"[39m
+        [36m>[39m
+          [0mSample not loaded.[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sample-read"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"sample-read__button"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRead a sample of events[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+
+      154 |
+      155 |     expect(within(output()).getByText("Showing the last run.")).toBeInTheDocument();
+    > 156 |     expect(within(output()).getByText("Rows out")).toBeInTheDocument();
+          |                             ^
+      157 |     expect(within(output()).queryByText(/No saved data yet/)).toBeNull();
+      158 |   });
+      159 |
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:156:29)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 13 passed, 14 total
+Snapshots:   0 total
+Time:        30.032 s
+Ran all test suites matching billedSource.

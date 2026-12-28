@@ -15,9 +15,9 @@ be either a generic icon (a plain icon key) or a third-party logo (an asset key)
 carry a logo-usage record naming the brand's published usage guidelines (URL) and the date they were checked; a brand
 with a generic icon SHALL record that no third-party mark is used. The auth-type vocabulary SHALL include
 `service_account` (implemented), used only by the `bigquery` and `gcs` brands, `access_key` (implemented), used
-only by the `s3` brand, and `oauth2_client_credentials` (implemented), used only by the `rest_api` brand. The transport
-vocabulary SHALL include `object_storage`, used only by the `gcs` and `s3` brands, and `push`, used only by the
-`webhook` brand.
+only by the `s3` brand, `oauth2_client_credentials` (implemented), used only by the `rest_api` brand, and `key_pair`
+(implemented), used only by the `snowflake` brand. The transport vocabulary SHALL include `object_storage`, used only by
+the `gcs` and `s3` brands, and `push`, used only by the `webhook` brand.
 
 #### Scenario: The shipped brands are generic
 - **WHEN** the brand list is enumerated
@@ -43,9 +43,14 @@ vocabulary SHALL include `object_storage`, used only by the `gcs` and `s3` brand
 - **THEN** after the `s3` brand it holds `webhook` ("Incoming webhook", kind `webhook`, transport `push`, auth types
   `none`, no default base URL), tied to the `webhookSource` flag, with a generic icon and a "no third-party mark" record
 
+#### Scenario: The Snowflake brand
+- **WHEN** the brand list is enumerated
+- **THEN** after the `twitch` brand it holds `snowflake` ("Snowflake", kind `snowflake`, transport `http`, auth types
+  `key_pair`, no default base URL), tied to the `snowflakeSource` flag, with a generic icon and a "no third-party mark" record
+
 #### Scenario: The Google Sheets brand
 - **WHEN** the brand list is enumerated
-- **THEN** after the `twitch` brand, which follows `webhook`, it holds `google_sheets` ("Google Sheets", kind `rest_api`, transport `http`, auth
+- **THEN** after the `snowflake` brand, which follows `twitch` and `webhook`, it holds `google_sheets` ("Google Sheets", kind `rest_api`, transport `http`, auth
   types `oauth2`, `oauthProvider` `google_sheets`, default base URL `https://sheets.googleapis.com/v4`), whose icon is
   either the official logo with a checked usage record or a generic icon
 
@@ -69,9 +74,9 @@ one place the brand list is filtered by flag. An unauthenticated request SHALL g
 - **THEN** the response is `200` with every registry brand, byte-equal to the shared fixture the frontend tests read
 
 #### Scenario: Flagged brand hidden
-- **WHEN** an authenticated client whose tier has `googleSheets`, `gcsSource`, `s3Source` and `webhookSource`
-  off sends `GET /api/connector-brands`
-- **THEN** the response is `200` and has no element with id `google_sheets`, `gcs`, `s3` or `webhook`
+- **WHEN** an authenticated client whose tier has `googleSheets`, `gcsSource`, `s3Source`, `webhookSource` and
+  `snowflakeSource` off sends `GET /api/connector-brands`
+- **THEN** the response is `200` and has no element with id `google_sheets`, `gcs`, `s3`, `webhook` or `snowflake`
 
 #### Scenario: Unauthenticated request is rejected
 - **WHEN** a client sends `GET /api/connector-brands` without a valid session or token
@@ -192,7 +197,7 @@ SHALL equal the list the server returns to a caller with every flag off.
 - **THEN** no BigQuery tile is shown, before or after the brand list loads, even if the received list carries it
 
 ### Requirement: The Twitch brand is behind its flag
-The brand list SHALL hold `twitch` after every other brand whose id is its kind and directly before `google_sheets`: ("Twitch", kind `twitch`, transport `http`, auth types `oauth2`, no default base URL, no
+The brand list SHALL hold `twitch` after the `webhook` brand and directly before `snowflake`, the last brand whose id is its kind: ("Twitch", kind `twitch`, transport `http`, auth types `oauth2`, no default base URL, no
 `oauthProvider`), tied to the `twitchSource` flag, with a generic icon and a "no third-party mark" record. Twitch's logo SHALL NOT be used
 until its published rules have been checked.
 

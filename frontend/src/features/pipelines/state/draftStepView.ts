@@ -5,11 +5,20 @@
 import type { Frame, NodeResult, WalkResult } from "../evaluator";
 import type { DraftPreviewUnavailableReason } from "../types/draftPreview";
 import { rootCauseOf } from "./draftEvaluation";
+import {
+  NO_SAMPLE_COPY,
+  notPreviewedAi,
+  tooLargeJoinCopy,
+  unavailableCopy,
+  type NotPreviewedReason,
+} from "./draftViewText";
+import type { NodeSample } from "./nodeSample";
 
-export type DraftDisplayStatus = "ok" | "error" | "pending" | "stale" | "notPreviewed";
+export { NOT_PREVIEWED_AI } from "./draftViewText";
+export type { NotPreviewedReason };
 
-/** The copy for a step that is never previewed before Save & run (owner ruling F). */
-export const NOT_PREVIEWED_AI = "not previewed (AI step): runs on Save & run";
+/** `waiting` (HEL-2288): the node reads a source billed per read and there is no sample to show it from. */
+export type DraftDisplayStatus = "ok" | "error" | "pending" | "stale" | "notPreviewed" | "waiting";
 
 export interface DraftStepView {
   status: DraftDisplayStatus;
@@ -23,6 +32,8 @@ export interface DraftStepView {
   /** The server's `rows` line for this step was cut at its 1,000-row cap (HEL-1705): the frame is a sample of the step's output.
    *  Absent for a client frame, whose truncation is the root sample's (`sampleTruncated`). */
   truncated?: boolean;
+  /** Why a `notPreviewed` step has no rows. */
+  reason?: NotPreviewedReason;
 }
 
 export type ServerStepResult =
@@ -61,15 +72,7 @@ export interface GoodFrame {
   truncated?: boolean;
 }
 
-const UNAVAILABLE_COPY: Record<DraftPreviewUnavailableReason, string> = {
-  aiStep: NOT_PREVIEWED_AI,
-  downstreamOfAiStep: NOT_PREVIEWED_AI,
-  sourceNotSupplied:
-    "not previewed: a source this step reads is not cached here; runs on Save & run",
-  laneNotSupplied: "not previewed: a lane this step reads has no preview; runs on Save & run",
-  downstreamOfUnavailable: "not previewed: an earlier step has no preview; runs on Save & run",
-  downstreamOfError: "an earlier step has an error",
-};
+const PENDING_SAMPLE = "Loading a sample of the source…";
 
 const NO_SAMPLE = /^root '.*' has no frame$/;
 
@@ -81,6 +84,13 @@ export interface ViewInput {
   lastGood: GoodFrame | undefined;
   /** Root sample state, for a step whose root has no frame yet. */
   sampleLoading: boolean;
+  /** HEL-2288: the step's sample state when it reads a source billed per read; absent for every other step. */
+  billed?: NodeSample;
+  /** A draft exists (the default); without one the words do not mention it. */
+  hasDraft?: boolean;
+  /** Steps only the server can evaluate are asked for (the default). False for a viewer without a draft. */
+  serverPreview?: boolean;
+  sourceName?: (sourceId: string) => string;
 }
 
 const stale = (good: GoodFrame | undefined) => ({
@@ -90,8 +100,44 @@ const stale = (good: GoodFrame | undefined) => ({
   truncated: good?.truncated === true,
 });
 
+/** HEL-2288: a billed node without a usable sample shows no rows, whatever the walk made of the rows it lacks. */
+function viewWithoutSample(
+  billed: NodeSample,
+  lastGood: GoodFrame | undefined,
+  sourceName: (sourceId: string) => string,
+): DraftStepView | null {
+  switch (billed.state) {
+    case "noSample":
+      return {
+        status: "notPreviewed",
+        ...stale(undefined),
+        reason: "noSample",
+        message: NO_SAMPLE_COPY,
+      };
+    case "tooLargeJoin":
+      return {
+        status: "notPreviewed",
+        ...stale(undefined),
+        reason: "tooLargeJoin",
+        message: tooLargeJoinCopy(sourceName(billed.tooLargeSourceId ?? "")),
+      };
+    case "failed":
+    case "waiting":
+      return { status: "waiting", ...stale(undefined), message: null };
+    case "loading":
+      return { status: "pending", ...stale(lastGood), message: PENDING_SAMPLE };
+    case "ready":
+      return null;
+  }
+}
+
 export function mapStepView(input: ViewInput): DraftStepView {
-  const { stepId, node, walk, transport, lastGood, sampleLoading } = input;
+  const { stepId, node, walk, transport, lastGood, sampleLoading, billed } = input;
+  const hasDraft = input.hasDraft !== false;
+  if (billed !== undefined) {
+    const blocked = viewWithoutSample(billed, lastGood, input.sourceName ?? (() => ""));
+    if (blocked !== null) return blocked;
+  }
   if (node === undefined) {
     return { status: "ok", count: null, rows: null, frameStale: false, message: null };
   }
@@ -100,11 +146,16 @@ export function mapStepView(input: ViewInput): DraftStepView {
     case "disabled":
       return { status: "ok", count: node.count, rows: node.rows, frameStale: false, message: null };
     case "notPreviewed":
-      return { status: "notPreviewed", ...stale(undefined), message: NOT_PREVIEWED_AI };
+      return {
+        status: "notPreviewed",
+        ...stale(undefined),
+        reason: "ai",
+        message: notPreviewedAi(hasDraft),
+      };
     case "error":
       if (NO_SAMPLE.test(node.message)) {
         return sampleLoading
-          ? { status: "pending", ...stale(lastGood), message: "Loading a sample of the source…" }
+          ? { status: "pending", ...stale(lastGood), message: PENDING_SAMPLE }
           : {
               status: "error",
               ...stale(lastGood),
@@ -119,9 +170,22 @@ export function mapStepView(input: ViewInput): DraftStepView {
         return { status: "stale", ...stale(lastGood), message: "an earlier step has an error" };
       }
       if (cause.node?.status === "notPreviewed") {
-        return { status: "notPreviewed", ...stale(undefined), message: NOT_PREVIEWED_AI };
+        return {
+          status: "notPreviewed",
+          ...stale(undefined),
+          reason: "ai",
+          message: notPreviewedAi(hasDraft),
+        };
       }
-      return mapServerResolved(stepId, transport, lastGood);
+      if (input.serverPreview === false) {
+        return {
+          status: "notPreviewed",
+          ...stale(undefined),
+          reason: "other",
+          message: NO_SAMPLE_COPY,
+        };
+      }
+      return mapServerResolved(stepId, transport, lastGood, hasDraft);
     }
   }
 }
@@ -130,6 +194,7 @@ function mapServerResolved(
   stepId: string,
   transport: TransportView,
   lastGood: GoodFrame | undefined,
+  hasDraft: boolean,
 ): DraftStepView {
   const result = transport.results.get(stepId);
   if (result?.kind === "ok") {
@@ -149,10 +214,10 @@ function mapServerResolved(
     return { status: "error", ...stale(lastGood), message: result.message };
   }
   if (result?.kind === "unavailable") {
-    const message = UNAVAILABLE_COPY[result.reason];
+    const copy = unavailableCopy(result.reason, hasDraft);
     return result.reason === "downstreamOfError"
-      ? { status: "stale", ...stale(lastGood), message }
-      : { status: "notPreviewed", ...stale(undefined), message };
+      ? { status: "stale", ...stale(lastGood), ...copy }
+      : { status: "notPreviewed", ...stale(undefined), ...copy };
   }
   if (transport.failure !== null) {
     return { status: "error", ...stale(lastGood), message: transport.failure.message };
@@ -178,14 +243,32 @@ export interface ViewTracker {
     baseWalk: WalkResult | null,
     transport: TransportView,
     sampleLoading: boolean,
+    page?: ViewPage,
   ) => Map<string, DraftStepView>;
+}
+
+/** HEL-2288: what the views of billed nodes need from the page. */
+export interface ViewPage {
+  hasDraft: boolean;
+  billed: ReadonlyMap<string, NodeSample>;
+  serverPreview: boolean;
+  sourceName: (sourceId: string) => string;
 }
 
 export function createViewTracker(): ViewTracker {
   const good = new Map<string, GoodFrame>();
+  let inDraft = false;
+  const reset = () => {
+    good.clear();
+    inDraft = false;
+  };
   return {
-    reset: () => good.clear(),
-    derive(walk, baseWalk, transport, sampleLoading) {
+    reset,
+    derive(walk, baseWalk, transport, sampleLoading, page) {
+      const hasDraft = page?.hasDraft !== false;
+      // A draft that ends takes its frames with it, also when the page keeps walking the saved steps.
+      if (inDraft && !hasDraft) good.clear();
+      inDraft = hasDraft;
       if (baseWalk !== null) {
         for (const [id, node] of baseWalk.nodes) {
           if (!good.has(id) && hasFrame(node)) good.set(id, { count: node.count, rows: node.rows });
@@ -200,6 +283,10 @@ export function createViewTracker(): ViewTracker {
           transport,
           lastGood: good.get(id),
           sampleLoading,
+          billed: page?.billed.get(id),
+          hasDraft,
+          serverPreview: page?.serverPreview,
+          sourceName: page?.sourceName,
         });
         views.set(id, view);
         if (view.status === "ok" && view.count !== null && !view.frameStale) {

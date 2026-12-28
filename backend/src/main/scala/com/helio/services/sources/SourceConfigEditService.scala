@@ -76,6 +76,12 @@ final class SourceConfigEditService(
                   case Left(refusal) => Left(refusal)
                   case Right(())     => Left(ServiceError.BadRequest("An Amazon S3 source's config cannot be edited; create a new source"))
                 }
+              // HEL-542: no edit, so the account never changes under the stored key.
+              case Some(_: SnowflakeSource) =>
+                featureGate.require(FeatureFlags.SnowflakeSource, user.id, AuthRefusal.SnowflakeSourceOff).map {
+                  case Left(refusal) => Left(refusal)
+                  case Right(())     => Left(ServiceError.BadRequest("A Snowflake source's config cannot be edited; create a new source"))
+                }
               case Some(w: WebhookSource) => patchWebhook(w, req.name.map(_.trim), cfg, user, unit)
               // HEL-2257: the flag first, then "create a new source": the channel is pinned at create.
               case Some(_: TwitchSource) =>

@@ -1,0 +1,5 @@
+--- a/frontend/src/features/pipelines/state/draftStepView.ts
++++ b/frontend/src/features/pipelines/state/draftStepView.ts
+@@ -270 +270 @@
+-      if (inDraft && !hasDraft) good.clear();
++      void inDraft;

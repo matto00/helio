@@ -1,0 +1,111 @@
+FAIL src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx (29.413 s)
+  ● a pipeline over a billed source › says there is no saved data, not an empty last run, before the first run
+
+    TestingLibraryElementError: Unable to find an element with the text: No saved data yet. Run the pipeline to populate it.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<section[39m
+      [33maria-label[39m=[32m"Live Output"[39m
+      [33mclass[39m=[32m"live-output live-output--column"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"live-output__header"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"live-output__eyebrow eyebrow"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0mOutput[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33maria-label[39m=[32m"Output is saved"[39m
+          [33mclass[39m=[32m"live-output__marker live-output__marker--saved"[39m
+          [33mrole[39m=[32m"status"[39m
+        [36m>[39m
+          [0msaved[0m
+        [36m</span>[39m
+      [36m</header>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"live-output__name"[39m
+      [36m>[39m
+        [0mshown[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"live-output__card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"live-output__table-scroll"[39m
+        [36m>[39m
+          [36m<table[39m
+            [33mclass[39m=[32m"output-preview-table"[39m
+          [36m>[39m
+            [36m<thead>[39m
+              [36m<tr />[39m
+            [36m</thead>[39m
+            [36m<tbody />[39m
+          [36m</table>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"live-output__tiles"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"live-output__tile"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"live-output__tile-label eyebrow"[39m
+          [36m>[39m
+            [0mRows out[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"live-output__tile-value"[39m
+          [36m>[39m
+            [0m0[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"live-output__caption"[39m
+      [36m>[39m
+        [0mShowing the last run.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"live-output__sample"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"live-output__note"[39m
+        [36m>[39m
+          [0mSample not loaded.[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sample-read"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"sample-read__button"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRead a sample of events[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+
+      141 |
+      142 |     expect(
+    > 143 |       within(output()).getByText("No saved data yet. Run the pipeline to populate it."),
+          |                        ^
+      144 |     ).toBeInTheDocument();
+      145 |     expect(within(output()).queryByText("Showing the last run.")).toBeNull();
+      146 |     expect(within(output()).queryByText("Rows out")).toBeNull();
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:143:24)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 13 passed, 14 total
+Snapshots:   0 total
+Time:        29.957 s, estimated 32 s
+Ran all test suites matching billedSource.

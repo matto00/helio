@@ -5,7 +5,7 @@ import org.apache.pekko.stream.{Materializer, SystemMaterializer}
 import com.helio.domain.insights.InsightModelClient
 import com.helio.infrastructure.ai.{ClaudeAiStepClient, ClaudeClient, ClaudeConfig, ClaudeInsightClient, ClaudeModelCatalog}
 import com.helio.domain.ai.AiStepClient
-import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, RestApiConnectorDriver, S3ConnectorDriver}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, RestApiConnectorDriver, S3ConnectorDriver, SnowflakeConnectorDriver}
 import com.helio.domain.features.FeatureFlags
 import com.helio.domain.engine.InProcessPipelineEngine
 import com.helio.services.alerts.AlertEvaluationService
@@ -43,6 +43,7 @@ import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.patchsets.PatchSetApplicationRepository
 import java.net.InetAddress
 import java.time.Instant
+import scala.concurrent.duration.FiniteDuration
 import scala.util.Try
 import org.slf4j.Logger
 import scala.concurrent.ExecutionContextExecutor
@@ -114,6 +115,11 @@ private[api] final class ApiRoutesPipelineWiring(
     new S3ConnectorDriver(connectorCredentialRepo, id => core.featureGate.decide(FeatureFlags.S3Source, id), sqlUrlResolveHost, sqlUrlIsBlocked)
   // HEL-2257: the Twitch grant and driver (`twitchSource`, fail closed); declared before every service that takes the driver.
   private[api] val twitch: TwitchWiring = new TwitchWiring(dbContext, core.emailProvider.appOrigin, twitchSettings, core.featureGate)
+  // HEL-542: the Snowflake driver, gated the same way (`snowflakeSource`, fail closed). Runs read under the run deadline; the
+  // sample service gets a second instance whose engine reads stop at the interactive one, under Pekko's request timeout.
+  private def snowflakeDriver(engineDeadline: FiniteDuration): SnowflakeConnectorDriver =
+    new SnowflakeConnectorDriver(connectorCredentialRepo, id => core.featureGate.decide(FeatureFlags.SnowflakeSource, id), sqlUrlResolveHost, sqlUrlIsBlocked, engineDeadline)
+  private[api] val snowflake: SnowflakeConnectorDriver = snowflakeDriver(SnowflakeConnectorDriver.RunTimeout)
   // HEL-1087: constructed ahead of `panelService` (moved up from its former position below
   // `autoLayoutService`) so `panelService` can wire it in for `submitForm` — no behavior change
   // to `dataSourceService` itself, only its construction ORDER.
@@ -134,9 +140,11 @@ private[api] final class ApiRoutesPipelineWiring(
   // is invoked internally, no extra wiring needed here.
   private[api] val autoLayoutService = new AutoLayoutService(dashboardRepo, panelRepo, accessChecker, auditService)
   // HEL-1628: owns its own engine; shares the run's URL-fetch seam and host guards but never PipelineRunService.
-  private[api] val sourceSampleService = new SourceSampleService(dataSourceRepo, fileSystem, connector, system, sqlUrlResolveHost, sqlUrlIsBlocked, pipelineRepo, pipelineStepRepo, bigQuery = bigQuery, gcs = gcs, s3 = s3, twitch = twitch.driver)
+  private[api] val sourceSampleService = new SourceSampleService(dataSourceRepo, fileSystem, connector, system, sqlUrlResolveHost, sqlUrlIsBlocked, pipelineRepo, pipelineStepRepo, bigQuery = bigQuery, gcs = gcs, s3 = s3,
+    twitch = twitch.driver, snowflake = snowflakeDriver(SnowflakeConnectorDriver.InteractiveTimeout))
   private[api] val sourceService     = new SourceService(dataSourceRepo, connector, auditService, connectorRepo, sqlUrlResolveHost, sqlUrlIsBlocked, bigQuery = bigQuery, featureGate = core.featureGate, gcs = gcs, s3 = s3,
-    webhookRowsPool = webhookSettings.previewRowsPool, webhookBeforeModeWrite = webhookSettings.beforeModeWrite, twitch = twitch.driver, twitchGrants = twitch.grants)
+    webhookRowsPool = webhookSettings.previewRowsPool, webhookBeforeModeWrite = webhookSettings.beforeModeWrite, twitch = twitch.driver, twitchGrants = twitch.grants,
+    snowflake = snowflake)
   // HEL-604: the public delivery route and the owner's token operations.
   // D7a: a stored delivery arms the auto-runs of the pipelines that read it, wherever auto-run is wired.
   private val armingWebhookSettings = webhookSettings.copy(afterDeliveryCommitted = (sourceId, ownerId, payloadId) => {
@@ -251,6 +259,7 @@ private[api] final class ApiRoutesPipelineWiring(
     gcs = gcs,
     s3 = s3,
     twitch = twitch.driver,
+    snowflake = snowflake,
     // HEL-904 (task 3.1/3.14): resolves per-Output alert evaluation +
     // node_snapshots dual-write (`outputRepo`/`nodeSnapshotRepo` above).
     executionBackend = null,

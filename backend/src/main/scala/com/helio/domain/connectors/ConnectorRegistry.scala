@@ -1,5 +1,7 @@
 package com.helio.domain.connectors
 
+import com.helio.domain.model.DataSourceKind
+
 /** Aggregates the `ConnectorMetadata` for all nine source kinds (HEL-527 added `bigquery`, sourced from `BigQueryConnectorDriver.metadata`;
  *  HEL-564 added `gcs` on the `object_storage` transport, from `GcsConnectorDriver.metadata`) — the read/discovery surface
  *  `GET /api/connector-types` and the MCP `list_connector_types` tool serve verbatim (HEL-484).
@@ -36,6 +38,7 @@ object ConnectorRegistry {
     supportsIncremental = false,
     authKind = "none",
     transport = ConnectorTransport.File,
+    billedPerRead = false,
     requiredFields = Vector(ConnectorFieldDescriptor(name = "path", label = "Path", secret = false))
   )
 
@@ -45,6 +48,7 @@ object ConnectorRegistry {
     supportsIncremental = false,
     authKind = "none",
     transport = ConnectorTransport.Manual,
+    billedPerRead = false,
     // No config payload exists for DatasetSource (DatasetSourceResponse carries
     // no `config` field) — drawn instead from StaticDataPayload, the closest
     // analog ("Static connector API types" section of DataSourceProtocol.scala).
@@ -60,6 +64,7 @@ object ConnectorRegistry {
     supportsIncremental = false,
     authKind = "none",
     transport = ConnectorTransport.File,
+    billedPerRead = false,
     requiredFields = Vector(ConnectorFieldDescriptor(name = "path", label = "Path", secret = false))
   )
 
@@ -69,6 +74,7 @@ object ConnectorRegistry {
     supportsIncremental = false,
     authKind = "none",
     transport = ConnectorTransport.File,
+    billedPerRead = false,
     requiredFields = Vector(ConnectorFieldDescriptor(name = "path", label = "Path", secret = false))
   )
 
@@ -78,6 +84,7 @@ object ConnectorRegistry {
     supportsIncremental = false,
     authKind = "none",
     transport = ConnectorTransport.File,
+    billedPerRead = false,
     requiredFields = Vector(ConnectorFieldDescriptor(name = "path", label = "Path", secret = false))
   )
 
@@ -88,6 +95,7 @@ object ConnectorRegistry {
     supportsIncremental = false,
     authKind = "none",
     transport = ConnectorTransport.Push,
+    billedPerRead = false,
     requiredFields = Vector(ConnectorFieldDescriptor(name = "rootSelector", label = "Root selector", secret = false))
   )
 
@@ -107,6 +115,13 @@ object ConnectorRegistry {
     GcsConnectorDriver.metadata,
     S3ConnectorDriver.metadata,
     webhookMetadata,
-    TwitchConnectorDriver.metadata
+    TwitchConnectorDriver.metadata,
+    SnowflakeConnectorDriver.metadata
   )
+
+  /** HEL-2288: whether a read of a source of `kind` is billed. An unknown kind answers `true`, so an unregistered one is never read unasked. */
+  def billedPerRead(kind: String): Boolean = {
+    val canonical = DataSourceKind.canonicalize(kind)
+    all.find(_.kind == canonical).forall(_.billedPerRead)
+  }
 }

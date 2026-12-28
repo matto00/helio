@@ -139,6 +139,7 @@ class SqlConnectorSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll 
         supportsIncremental = false,
         authKind = "basic",
         transport = ConnectorTransport.Sql,
+        billedPerRead = false,
         requiredFields = Vector(
           ConnectorFieldDescriptor(name = "dialect", label = "Dialect", secret = false),
           ConnectorFieldDescriptor(name = "host", label = "Host", secret = false),

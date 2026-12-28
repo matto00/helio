@@ -32,6 +32,7 @@ import {
   removeE2eEvidencePlant,
   getFailures,
   skippedCases,
+  forcedSkip,
 } from "./check-no-credential-in-agent-surface-selftest/harness.mjs";
 import { runFixtureCases } from "./check-no-credential-in-agent-surface-selftest/fixture-cases.mjs";
 import { runHel956Cases } from "./check-no-credential-in-agent-surface-selftest/hel956-cases.mjs";
@@ -59,13 +60,20 @@ removeMutatedIgnoreSetScript();
 // Only ever touches marker-owned files in e2e-evidence/ (C1).
 removeE2eEvidencePlant();
 
+// A forced-skip run (HEL-996's probe of the summary below) runs no case.
+const caseGroups = forcedSkip
+  ? []
+  : [
+      runFixtureCases,
+      runHel956Cases,
+      runHel993Cases,
+      runHel846Cases,
+      runHel996Cases,
+      runHel1369Cases,
+    ];
+
 try {
-  runFixtureCases();
-  runHel956Cases();
-  runHel993Cases();
-  runHel846Cases();
-  runHel996Cases();
-  runHel1369Cases();
+  for (const run of caseGroups) run();
 } finally {
   removePlanted();
   removeMcpPlantedSecret();

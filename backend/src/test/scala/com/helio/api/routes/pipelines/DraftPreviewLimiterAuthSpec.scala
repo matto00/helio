@@ -23,7 +23,9 @@ import scala.concurrent.ExecutionContext
 class DraftPreviewLimiterAuthSpec extends DraftPreviewApiFixture {
 
   override protected def rateLimitConfig: RateLimitConfig           = RateLimitConfig(requestsPerWindow = 3, windowSeconds = 60)
-  override protected def draftPreviewConfig: DraftPreviewConfig     = DraftPreviewConfig(requestsPerWindow = 120, maxInFlight = 8, maxInFlightPerPrincipal = 2)
+  // Small, but above the most requests any other case here sends from one key (six), so only the rate-limit case reaches it.
+  private val PreviewsPerWindow                                     = 7
+  override protected def draftPreviewConfig: DraftPreviewConfig     = DraftPreviewConfig(requestsPerWindow = PreviewsPerWindow, maxInFlight = 8, maxInFlightPerPrincipal = 2)
 
   override protected def apiTokenRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): ApiTokenRepository = new ApiTokenRepository(ctx)(ec)
 
@@ -43,9 +45,9 @@ class DraftPreviewLimiterAuthSpec extends DraftPreviewApiFixture {
   private def me(user: String)       = req(HttpMethods.GET, "/api/auth/me", user)
 
   "the draft-preview limiter" should {
-    "allow 120 requests in a window and answer the 121st 429 with Retry-After and its own message" in {
+    "allow its own limit of requests in a window and answer the next one 429 with Retry-After and its own message" in {
       val seed = seedPipeline()
-      (1 to 120).foreach(i => withClue(s"request $i")(preview(seed, userA, JsObject(Map("roots" -> JsArray(rootOf("r")), "steps" -> JsArray.empty))).status shouldBe StatusCodes.OK))
+      (1 to PreviewsPerWindow).foreach(i => withClue(s"request $i")(preview(seed, userA, JsObject(Map("roots" -> JsArray(rootOf("r")), "steps" -> JsArray.empty))).status shouldBe StatusCodes.OK))
       previewRequest(seed, userA, oneStep) ~> routes ~> check {
         response.status shouldBe StatusCodes.TooManyRequests
         header[`Retry-After`] should not be empty

@@ -1,4 +1,5 @@
 import { useAppSelector } from "../../../hooks/reduxHooks";
+import { useBilledSourceIds } from "../state/billedSources";
 import type { SampleState } from "../state/liveOutput/liveOutputSource";
 import type { PipelineRoot } from "../types/pipelineStep";
 
@@ -16,9 +17,13 @@ export function useLiveSampleState(
   const ownedIds = useAppSelector((state) => state.sources.items);
   const analyzeStatus = useAppSelector((state) => state.pipelines.analyzeStatus?.[pipelineId]);
 
+  // HEL-2288: an Output fed only by free sources is not held up by a billed root nobody has asked for.
+  const billed = useBilledSourceIds(pipelineId);
+
   let ready = false;
   let loading = false;
   for (const root of roots) {
+    if (billed.has(root.dataSourceId)) continue;
     const entry = entries[root.dataSourceId];
     if (entry?.sample !== undefined) {
       ready = true;

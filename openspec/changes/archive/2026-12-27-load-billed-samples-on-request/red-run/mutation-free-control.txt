@@ -1,0 +1,131 @@
+  console.error
+    A non-serializable value was detected in an action, in the path: `payload.action.onClick`. Value: [Function: onClick] 
+    Take a look at the logic that dispatched this action:  {
+      type: 'toasts/pushToast',
+      payload: {
+        variant: 'success',
+        message: 'Saved.',
+        duration: 0,
+        action: { label: 'Undo', onClick: [Function: onClick] },
+        id: '1'
+      }
+    } 
+    (See https://redux.js.org/faq/actions#why-should-type-be-a-string-why-should-my-action-types-be-constants) 
+    (To allow non-serializable values see: https://redux-toolkit.js.org/usage/usage-guide#working-with-non-serializable-data)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:290:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:277:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:188:9
+
+  console.error
+    A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+    Take a look at the reducer(s) handling this action type: toasts/pushToast.
+    (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:318:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:303:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:188:9
+
+  console.error
+    A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+    Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineById/fulfilled.
+    (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:318:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:303:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+    Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineRunHistory/rejected.
+    (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:318:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:303:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+FAIL src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx (12.654 s)
+  ● a pipeline without a billed source (control) › reads and previews by itself as before, under StrictMode
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 1
+
+      Object {
+    -   "GET /api/data-sources/csv/sample?pipelineId=pipe-1": 1,
+        "GET /api/outputs/free-out/history": 4,
+        "GET /api/outputs/free-out/panels": 2,
+    -   "GET /api/outputs/free-out/rows": 2,
+    +   "GET /api/outputs/free-out/rows": 5,
+        "GET /api/pipelines/pipe-1": 3,
+        "GET /api/pipelines/pipe-1/analyze": 1,
+        "GET /api/pipelines/pipe-1/capabilities": 4,
+        "GET /api/pipelines/pipe-1/outputs": 1,
+        "GET /api/pipelines/pipe-1/run-history": 1,
+        "GET /api/pipelines/pipe-1/schedule": 1,
+        "GET /api/pipelines/pipe-1/steps": 1,
+    -   "GET /api/pipelines/pipe-1/steps/__root__/preview": 1,
+    -   "GET /api/pipelines/pipe-1/steps/s1/preview": 2,
+    -   "GET /api/pipelines/pipe-1/steps/s2/preview": 1,
+        "GET /api/pipelines/pipe-1?definition=true": 2,
+        "PATCH /api/pipelines/pipe-1": 1,
+        "POST /api/patch-sets/app-1/undo": 1,
+        "POST /api/pipelines/pipe-1/draft/save": 1,
+        "POST /api/pipelines/pipe-1/outputs": 1,
+    -   "POST /api/pipelines/pipe-1/preview": 3,
+      }
+
+      336 |     const counts: Record<string, number> = {};
+      337 |     for (const line of [...api.sent].sort()) counts[line] = (counts[line] ?? 0) + 1;
+    > 338 |     expect(counts).toEqual(FREE_REQUESTS);
+          |                    ^
+      339 |     // Ten quiet periods of 700 ms.
+      340 |   }, 30_000);
+      341 | });
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:338:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 14 skipped, 15 total
+Snapshots:   0 total
+Time:        13.195 s, estimated 36 s
+Ran all test suites matching PipelineDetailPage.billedSource with tests matching "control".

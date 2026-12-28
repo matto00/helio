@@ -1,0 +1,5 @@
+--- a/frontend/src/features/pipelines/ui/outputEditor/useOutputSheetNode.ts
++++ b/frontend/src/features/pipelines/ui/outputEditor/useOutputSheetNode.ts
+@@ -52 +52 @@
+-  const rootId = output?.rootId ?? (sample?.roots ?? draft?.roots)?.[0]?.id;
++  const rootId = (sample?.roots ?? draft?.roots)?.[0]?.id;

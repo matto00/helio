@@ -8,7 +8,7 @@ import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api._
-import com.helio.api.protocols.sources.{BigQueryCreateSourceRequest, GcsCreateSourceRequest, S3CreateSourceRequest, TwitchCreateSourceRequest, WebhookCreateSourceRequest}
+import com.helio.api.protocols.sources.{BigQueryCreateSourceRequest, GcsCreateSourceRequest, S3CreateSourceRequest, TwitchCreateSourceRequest, SnowflakeCreateSourceRequest, WebhookCreateSourceRequest}
 import com.helio.domain.connectors.{SchemaUnit, SchemaUnits}
 import com.helio.domain.model._
 import com.helio.services.ServiceError
@@ -64,6 +64,12 @@ final class SourceRoutes(
               // HEL-568: its own dispatch too; the service checks the `s3Source` flag before it parses or stores anything.
               Try(json.convertTo[S3CreateSourceRequest]) match {
                 case Success(request) => answerCreate(_ => sourceService.createS3(request, user))
+                case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
+              }
+            } else if (typeStr == DataSourceKind.Snowflake) {
+              // HEL-542: its own dispatch too; the service checks the `snowflakeSource` flag before it parses or stores anything.
+              Try(json.convertTo[SnowflakeCreateSourceRequest]) match {
+                case Success(request) => answerCreate(_ => sourceService.createSnowflake(request, user))
                 case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
               }
             } else if (typeStr == DataSourceKind.Webhook) {

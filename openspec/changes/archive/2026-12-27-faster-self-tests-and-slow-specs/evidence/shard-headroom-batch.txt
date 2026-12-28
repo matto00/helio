@@ -1,0 +1,8 @@
+suites 1555, without a weight 19 (each 3.336 s)
+leg 0: 913 s of weight; step median 506 s, slowest seen 621 s; headroom to 840 s: 219 s
+leg 1: 914 s of weight; step median 507 s, slowest seen 621 s; headroom to 840 s: 219 s
+leg 2: 914 s of weight; step median 507 s, slowest seen 621 s; headroom to 840 s: 219 s
+leg 3: 914 s of weight; step median 507 s, slowest seen 621 s; headroom to 840 s: 219 s
+leg 4: 913 s of weight; step median 506 s, slowest seen 621 s; headroom to 840 s: 219 s
+leg 5: 914 s of weight; step median 507 s, slowest seen 621 s; headroom to 840 s: 219 s
+unknown billed/snowflake: 17

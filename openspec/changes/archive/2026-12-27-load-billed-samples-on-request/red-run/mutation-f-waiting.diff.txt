@@ -1,0 +1,5 @@
+--- a/frontend/src/features/pipelines/state/draftStepView.ts
++++ b/frontend/src/features/pipelines/state/draftStepView.ts
+@@ -126 +126 @@
+-      return { status: "waiting", ...stale(undefined), message: null };
++      return { status: "error", ...stale(undefined), message: "bad" };

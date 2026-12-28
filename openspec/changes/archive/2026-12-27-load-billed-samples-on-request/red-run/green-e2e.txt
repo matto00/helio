@@ -1,0 +1,56 @@
+
+Running 5 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2288-billed-1798380487132-22865@example.test
+HEL2288-COUNT billed {
+ "GET /api/data-sources": 1,
+ "GET /api/outputs/:id/history": 1,
+ "GET /api/outputs/:id/panels": 2,
+ "GET /api/outputs/:id/rows": 5,
+ "GET /api/pipelines": 1,
+ "GET /api/pipelines/:id": 3,
+ "GET /api/pipelines/:id/analyze": 4,
+ "GET /api/pipelines/:id/capabilities": 4,
+ "GET /api/pipelines/:id/outputs": 2,
+ "GET /api/pipelines/:id/run-history": 1,
+ "GET /api/pipelines/:id/schedule": 2,
+ "GET /api/pipelines/:id/steps": 2,
+ "GET /api/pipelines/:id?definition=true": 2,
+ "PATCH /api/pipelines/:id": 1,
+ "POST /api/pipelines/:id/draft/save": 1,
+ "POST /api/pipelines/:id/outputs": 1
+}
+  ✓  1 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:45:7 › HEL-2288 samples of billed sources load on request › a BigQuery pipeline is opened and edited without a read, then loaded once (31.6s)
+[HEL-1300 e2e] throwaway user: hel2288-dark1280-1798380518359-36815@example.test
+  ✓  2 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:96:9 › HEL-2288 samples of billed sources load on request › dark at 1280: the offer fits, and one press shows the rows (8.5s)
+[HEL-1300 e2e] throwaway user: hel2288-light390-1798380526898-42089@example.test
+  ✓  3 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:96:9 › HEL-2288 samples of billed sources load on request › light at 390: the offer fits, and one press shows the rows (8.6s)
+[HEL-1300 e2e] throwaway user: hel2288-dark390-1798380535461-58453@example.test
+  ✓  4 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:96:9 › HEL-2288 samples of billed sources load on request › dark at 390: the offer fits, and one press shows the rows (8.3s)
+[HEL-1300 e2e] throwaway user: hel2288-csv-1798380543798-15481@example.test
+HEL2288-COUNT csv {
+ "GET /api/data-sources": 1,
+ "GET /api/data-sources/:id/sample": 1,
+ "GET /api/outputs/:id/history": 2,
+ "GET /api/outputs/:id/panels": 2,
+ "GET /api/outputs/:id/rows": 4,
+ "GET /api/pipelines": 1,
+ "GET /api/pipelines/:id": 4,
+ "GET /api/pipelines/:id/analyze": 4,
+ "GET /api/pipelines/:id/capabilities": 4,
+ "GET /api/pipelines/:id/outputs": 2,
+ "GET /api/pipelines/:id/run-history": 2,
+ "GET /api/pipelines/:id/schedule": 2,
+ "GET /api/pipelines/:id/steps": 2,
+ "GET /api/pipelines/:id/steps/:id/preview": 6,
+ "GET /api/pipelines/:id?definition=true": 2,
+ "PATCH /api/pipelines/:id": 1,
+ "POST /api/pipelines/:id/draft/save": 1,
+ "POST /api/pipelines/:id/outputs": 1,
+ "POST /api/pipelines/:id/preview?outputId": 3
+}
+  ✓  5 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:135:7 › HEL-2288 samples of billed sources load on request › a CSV pipeline sends the same requests as before (control) (27.6s)
+userCleanup: removed 0 of 5 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 5 recorded throwaway user(s)
+
+  5 passed (1.4m)

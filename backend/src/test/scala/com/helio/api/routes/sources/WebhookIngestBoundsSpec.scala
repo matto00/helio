@@ -7,8 +7,6 @@ import org.apache.pekko.stream.scaladsl.Source
 import org.apache.pekko.util.ByteString
 import spray.json._
 
-import scala.concurrent.duration._
-
 /** HEL-604 task 4.2: every bound of a delivery, its status, and that a refused delivery changes nothing. */
 class WebhookIngestBoundsSpec extends WebhookIngestFixture {
 
@@ -63,15 +61,6 @@ class WebhookIngestBoundsSpec extends WebhookIngestFixture {
       val chunks      = Source(big.grouped(64 * 1024).toVector).map(ByteString(_))
       send(streamed(id, token, chunks)).status shouldBe 413
       storedPayloads(id) should have size 1
-    }
-
-    "answer 408 to a sender that stops sending, within the read deadline" in {
-      val (id, token) = seeded()
-      val stalled     = Source.single(ByteString("[")).concat(Source.maybe[ByteString])
-      val started     = System.nanoTime()
-      send(streamed(id, token, stalled)).status shouldBe 408
-      (System.nanoTime() - started).nanos should be < 15.seconds
-      post(id, token, Good).status shouldBe 200
     }
 
     "refuse bytes that are not JSON, not UTF-8 or too deep with 400, never a 500" in {

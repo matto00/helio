@@ -9,7 +9,7 @@ import org.apache.pekko.http.scaladsl.server.{Directive0, Directives}
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api._
 import com.helio.api.protocols.IdParsing.DataSourceIdSegment
-import com.helio.api.protocols.sources.{BigQueryInferRequest, GcsInferRequest, S3InferRequest}
+import com.helio.api.protocols.sources.{BigQueryInferRequest, GcsInferRequest, S3InferRequest, SnowflakeInferRequest}
 import com.helio.domain.connectors.SchemaUnits
 import com.helio.domain.model._
 import com.helio.services.sources.{SourceService, SourceWebhookOps}
@@ -78,6 +78,11 @@ final class SourcePreviewRoutes(
               } else if (typeStr == DataSourceKind.Twitch) {
                 // HEL-2257: fixed columns, so a `403` while off and a `400` while on; nothing is decoded or read.
                 ServiceResponse.run(sourceService.refuseTwitchProbe[JsValue](user))(identity)
+              } else if (typeStr == DataSourceKind.Snowflake) {
+                Try(json.convertTo[SnowflakeInferRequest]) match {
+                  case Success(request) => ServiceResponse.run(sourceService.inferSnowflake(request, user))(identity)
+                  case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
+                }
               } else if (typeStr == DataSourceKind.Sql) {
                 Try(json.convertTo[SqlInferRequest]) match {
                   case Success(request) =>
@@ -125,6 +130,11 @@ final class SourcePreviewRoutes(
                 }
               } else if (typeStr == DataSourceKind.Twitch) {
                 ServiceResponse.run(sourceService.refuseTwitchProbe[JsValue](user))(identity)
+              } else if (typeStr == DataSourceKind.Snowflake) {
+                Try(json.convertTo[SnowflakeInferRequest]) match {
+                  case Success(request) => ServiceResponse.run(sourceService.testSnowflake(request, user))(identity)
+                  case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
+                }
               } else if (typeStr == DataSourceKind.Sql) {
                 Try(json.convertTo[SqlInferRequest]) match {
                   case Success(request) =>

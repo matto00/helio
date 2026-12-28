@@ -22,7 +22,7 @@ final case class ObjectParseConfig(bytes: Array[Byte], objectKey: String, caps: 
 
 /** A stand-in for the GCS/S3 drivers (HEL-564/568): `inferSchema` is exactly "parse the object, infer from the rows". */
 object ObjectParseDriver extends ConnectorDriver[ObjectParseConfig] {
-  val metadata: ConnectorMetadata = ConnectorMetadata("object-parse-stub", "Object parse stub", supportsIncremental = false, authKind = "none", transport = ConnectorTransport.Manual)
+  val metadata: ConnectorMetadata = ConnectorMetadata("object-parse-stub", "Object parse stub", supportsIncremental = false, authKind = "none", transport = ConnectorTransport.Manual, billedPerRead = false)
 
   def testConnection(c: ObjectParseConfig, r: ConnectorResolveContext, h: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
                      b: (String, InetAddress) => Boolean = (_, a) => ContentSourceSupport.isBlockedAddress(a))(implicit ec: ExecutionContext): Future[Either[String, Unit]] =

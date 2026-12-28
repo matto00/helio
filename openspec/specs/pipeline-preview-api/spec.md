@@ -9,6 +9,9 @@ committing to a real run, without persisting any node snapshot changes.
 ### Requirement: POST /api/pipelines/:id/preview returns per-Output preview rows, outputId optional
 The endpoint SHALL perform a dry run over the whole graph and return preview rows for every Output, including Outputs attached to nodes in any lane and to rejoin steps. Scoping by `outputId` SHALL continue to work for an Output in any lane.
 
+When a previewed Output's node reads a source that is billed per read, the call SHALL answer `409` with code
+`SOURCE_READ_BILLED` and read nothing (see `billed-source-reads`).
+
 #### Scenario: Preview covers Outputs in several lanes
 - **WHEN** a preview is requested for a pipeline with Outputs attached in two sibling lanes
 - **THEN** preview rows are returned for the Outputs in both lanes

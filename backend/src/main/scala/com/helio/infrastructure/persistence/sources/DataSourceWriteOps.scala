@@ -1,7 +1,7 @@
 package com.helio.infrastructure.persistence.sources
 
 import com.helio.infrastructure.persistence.panels.PanelRowLocks
-import com.helio.api.protocols.sources.{BigQueryConfigCodec, DataSourceConfigCodec, GcsConfigCodec, S3ConfigCodec, TwitchConfigCodec, WebhookConfigCodec}
+import com.helio.api.protocols.sources.{BigQueryConfigCodec, DataSourceConfigCodec, GcsConfigCodec, S3ConfigCodec, TwitchConfigCodec, SnowflakeConfigCodec, WebhookConfigCodec}
 import com.helio.infrastructure.persistence.auth.{ConnectorCredentialEncryptionFailed, ConnectorCredentialRepository}
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.engine.PipelineAnalyzeService.schemaFieldJsonFormat
@@ -57,6 +57,7 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
       case x: S3Source       => S3ConfigCodec.encode(x.config)
       case w: WebhookSource  => WebhookConfigCodec.encode(w.config)
       case tw: TwitchSource  => TwitchConfigCodec.encode(tw.config)
+      case f: SnowflakeSource => SnowflakeConfigCodec.encode(f.config)
       case _: DatasetSource => "{}"
       case t: TextSource   => DataSourceConfigCodec.encodeText(t.config)
       case p: PdfSource    => DataSourceConfigCodec.encodePdf(p.config)

@@ -9,7 +9,7 @@ import scala.io.Source
 /** Sections 1-3 of `FlywayNonSuperuserMigrationSpec`'s test: the non-superuser role, the V93 migration, the real-dump seed. */
 private[persistence] object FlywayNonSuperuserSetup extends FlywayNonSuperuserSupport {
 
-  // Same two real ids `V94OutputsMigrationSpec` uses to seed the alert-rules gap in the dump
+  // Same two real ids `V94OutputsMigrationFixture` uses to seed the alert-rules gap in the dump
   // (`select p.id, p.output_data_type_id, p.owner_id from pipelines p where exists (select 1
   // from panels pnl where pnl.type_id = p.output_data_type_id and pnl.type in (...)) limit 1`).
   private val alertPipelineTypeId  = "b1730647-ab3e-40a6-8793-d87d8196ed79"
@@ -56,7 +56,7 @@ private[persistence] object FlywayNonSuperuserSetup extends FlywayNonSuperuserSu
     // checks unconditionally, so the LOAD itself -- as opposed to the migration under test --
     // does not need to run as `helio_migration_test`). This is what round 1 of this gate
     // omitted: without it, V94's backfill DO blocks loop zero times and never reach the
-    // INSERTs that actually trip RLS. Mirrors `V94OutputsMigrationSpec`'s exact fixture-load
+    // INSERTs that actually trip RLS. Mirrors `V94OutputsMigrationFixture`'s exact fixture-load
     // recipe (truncate the dump's target tables first, since V1-V93's own seed migrations
     // already populated a fixed-id baseline user). ────────────────────────────────────────
     val rawConn = superDs.getConnection
@@ -90,7 +90,7 @@ private[persistence] object FlywayNonSuperuserSetup extends FlywayNonSuperuserSu
       try resetSearchPathStmt.execute("SET search_path TO public")
       finally resetSearchPathStmt.close()
 
-      // Supplement exactly what `V94OutputsMigrationSpec` documents as absent from the dump:
+      // Supplement exactly what `V94OutputsMigrationFixture` documents as absent from the dump:
       // the dev DB carries zero `alert_rules` rows, so task 2.9(f)'s `UPDATE alert_rules` /
       // `UPDATE alert_events` backfill (the other DML this migration performs against a
       // FORCE-RLS table) has nothing real to exercise otherwise. One rule + one matching

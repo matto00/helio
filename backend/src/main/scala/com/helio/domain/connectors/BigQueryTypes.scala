@@ -79,14 +79,14 @@ object BigQueryTypes {
     if (raw.length > MaxRawLength) None else Try(new JavaBigDecimal(raw.trim)).toOption
 
   /** INT64: a whole number inside the Long range (at most 19 integer digits, checked before any expansion). */
-  private def int64(raw: String): Option[BigDecimal] =
+  private[connectors] def int64(raw: String): Option[BigDecimal] =
     parsed(raw).filter(d => d.signum == 0 || (magnitude(d) >= 1 && magnitude(d) <= 19)).flatMap { d =>
       Try(d.longValueExact).toOption.map(l => BigDecimal(l))
     }
 
   /** FLOAT64 / NUMERIC / BIGNUMERIC: up to 800 significant digits and 400 integer digits either way, which holds every FLOAT64 (about 1.8E308 down
    *  to 4.9E-324) and every BIGNUMERIC (76.76 digits) value. */
-  private def numeric(raw: String): Option[BigDecimal] =
+  private[connectors] def numeric(raw: String): Option[BigDecimal] =
     parsed(raw).filter(d => d.precision <= 800 && magnitude(d).abs <= 400).map(d => BigDecimal(d))
 
   /** TIMESTAMP: epoch seconds as microseconds, inside years 0001-9999. Below a microsecond (magnitude under -6) the value truncates to 0 without expanding. */

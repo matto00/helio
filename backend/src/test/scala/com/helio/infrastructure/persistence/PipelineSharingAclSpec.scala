@@ -15,7 +15,7 @@ import slick.jdbc.PostgresProfile.api._
 import java.util.UUID
 import scala.concurrent.{Await, ExecutionContext, Future}
 import scala.concurrent.duration.DurationInt
-import scala.util.{Failure, Success, Try}
+import scala.util.Try
 
 /** Integration test for V39 pipeline sharing grants RLS.
  *
@@ -289,6 +289,26 @@ class PipelineSharingAclSpec extends AnyWordSpec with Matchers with BeforeAndAft
     }
   }
 
+
+  "RLS on pipeline_roots" should {
+
+    "let a viewer grantee SELECT a shared pipeline's roots but never INSERT, UPDATE or DELETE one" in {
+      cleanDb()
+      val pid = seedPipeline(ownerA)
+      grantRole(pid, viewerUser, "viewer")
+      val dsId = await(ctx.withSystemContext(sql"SELECT data_source_id FROM pipeline_roots WHERE id = $pid".as[String])).head
+      def asViewer[T](action: DBIO[T]): T = await(ctx.withUserContext(viewerUser.value)(action))
+
+      val seen = asViewer(sql"SELECT id FROM pipeline_roots WHERE pipeline_id = $pid".as[String])
+      val insert = Try(asViewer(sqlu"INSERT INTO pipeline_roots (id, pipeline_id, data_source_id, position) VALUES ('grantee-root', $pid, $dsId, 99)"))
+      val updated = asViewer(sqlu"UPDATE pipeline_roots SET position = position WHERE id = $pid")
+      val deleted = asViewer(sqlu"DELETE FROM pipeline_roots WHERE id = $pid")
+
+      // The message, not SQLSTATE 42501 alone: a missing table grant gives the same code.
+      val refusedByPolicy = insert.failed.toOption.exists(_.getMessage.contains("row-level security"))
+      (seen.contains(pid), refusedByPolicy, updated, deleted) shouldBe ((true, true, 0, 0))
+    }
+  }
 
   "RLS on resource_permissions (pipeline grants)" should {
 

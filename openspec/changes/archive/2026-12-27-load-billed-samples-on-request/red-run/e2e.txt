@@ -1,0 +1,118 @@
+
+Running 2 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2288-billed-1798360810108-36511@example.test
+HEL2288-COUNT billed {
+ "GET /api/data-sources": 1,
+ "GET /api/data-sources/:id/sample": 1,
+ "GET /api/outputs/:id/history": 1,
+ "GET /api/outputs/:id/panels": 2,
+ "GET /api/outputs/:id/rows": 4,
+ "GET /api/pipelines": 1,
+ "GET /api/pipelines/:id": 3,
+ "GET /api/pipelines/:id/analyze": 4,
+ "GET /api/pipelines/:id/capabilities": 4,
+ "GET /api/pipelines/:id/outputs": 2,
+ "GET /api/pipelines/:id/run-history": 1,
+ "GET /api/pipelines/:id/schedule": 2,
+ "GET /api/pipelines/:id/steps": 2,
+ "GET /api/pipelines/:id/steps/:id/preview": 6,
+ "GET /api/pipelines/:id?definition=true": 2,
+ "PATCH /api/pipelines/:id": 1,
+ "POST /api/pipelines/:id/draft/save": 1,
+ "POST /api/pipelines/:id/outputs": 1,
+ "POST /api/pipelines/:id/preview?outputId": 2
+}
+  ✘  1 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:45:7 › HEL-2288 samples of billed sources load on request › a BigQuery pipeline is opened and edited without a read, then loaded once (28.1s)
+[HEL-1300 e2e] throwaway user: hel2288-csv-1798360838670-66531@example.test
+HEL2288-COUNT csv {
+ "GET /api/data-sources": 1,
+ "GET /api/data-sources/:id/sample": 1,
+ "GET /api/outputs/:id/history": 2,
+ "GET /api/outputs/:id/panels": 2,
+ "GET /api/outputs/:id/rows": 4,
+ "GET /api/pipelines": 1,
+ "GET /api/pipelines/:id": 4,
+ "GET /api/pipelines/:id/analyze": 4,
+ "GET /api/pipelines/:id/capabilities": 4,
+ "GET /api/pipelines/:id/outputs": 2,
+ "GET /api/pipelines/:id/run-history": 2,
+ "GET /api/pipelines/:id/schedule": 2,
+ "GET /api/pipelines/:id/steps": 2,
+ "GET /api/pipelines/:id/steps/:id/preview": 6,
+ "GET /api/pipelines/:id?definition=true": 2,
+ "PATCH /api/pipelines/:id": 1,
+ "POST /api/pipelines/:id/draft/save": 1,
+ "POST /api/pipelines/:id/outputs": 1,
+ "POST /api/pipelines/:id/preview?outputId": 3
+}
+  ✓  2 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:68:7 › HEL-2288 samples of billed sources load on request › a CSV pipeline sends the same requests as before (control) (27.0s)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:45:7 › HEL-2288 samples of billed sources load on request › a BigQuery pipeline is opened and edited without a read, then loaded once 
+
+    Error: sample requests before the button
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "GET /api/data-sources/:id/sample",[39m
+    [31m+ ][39m
+
+      55 |     console.log(`HEL2288-COUNT billed ${JSON.stringify(requests.counts(), null, 1)}`);
+      56 |
+    > 57 |     expect.soft(requests.sampleRequests(), "sample requests before the button").toEqual([]);
+         |                                                                                 ^
+      58 |     expect(requests.unlisted(), "requests outside the shared `sent` list").toEqual([]);
+      59 |
+      60 |     await page.getByRole("button", { name: "Read a sample of hel2288-events" }).first().click();
+        at /home/matt/Development/helio/.claude/worktrees/feature/load-billed-samples-on-request/HEL-2288/e2e/hel2288-billed-samples-on-request.spec.ts:57:81
+
+    Error: requests outside the shared `sent` list
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  -  1[39m
+    [31m+ Received  + 11[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "GET /api/pipelines/:id/steps/:id/preview",[39m
+    [31m+   "GET /api/data-sources/:id/sample",[39m
+    [31m+   "GET /api/pipelines/:id/steps/:id/preview",[39m
+    [31m+   "GET /api/pipelines/:id/steps/:id/preview",[39m
+    [31m+   "GET /api/pipelines/:id/steps/:id/preview",[39m
+    [31m+   "GET /api/pipelines/:id/steps/:id/preview",[39m
+    [31m+   "GET /api/pipelines/:id/steps/:id/preview",[39m
+    [31m+   "POST /api/pipelines/:id/preview?outputId",[39m
+    [31m+   "POST /api/pipelines/:id/preview?outputId",[39m
+    [31m+ ][39m
+
+      56 |
+      57 |     expect.soft(requests.sampleRequests(), "sample requests before the button").toEqual([]);
+    > 58 |     expect(requests.unlisted(), "requests outside the shared `sent` list").toEqual([]);
+         |                                                                            ^
+      59 |
+      60 |     await page.getByRole("button", { name: "Read a sample of hel2288-events" }).first().click();
+      61 |     await requests.settle();
+        at /home/matt/Development/helio/.claude/worktrees/feature/load-billed-samples-on-request/HEL-2288/e2e/hel2288-billed-samples-on-request.spec.ts:58:76
+
+    Error Context: ../../../../../.concertino/scratch/HEL-2288/pw/hel2288-billed-samples-on--6a870-out-a-read-then-loaded-once-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2288/pw/hel2288-billed-samples-on--6a870-out-a-read-then-loaded-once-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2288/pw/hel2288-billed-samples-on--6a870-out-a-read-then-loaded-once-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:45:7 › HEL-2288 samples of billed sources load on request › a BigQuery pipeline is opened and edited without a read, then loaded once 
+  1 passed (56.3s)

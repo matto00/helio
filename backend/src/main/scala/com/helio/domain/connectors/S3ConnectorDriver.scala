@@ -24,6 +24,7 @@ object S3ConnectorDriver {
     supportsIncremental = false,
     authKind = "access_key",
     transport = ConnectorTransport.ObjectStorage,
+    billedPerRead = false,
     requiredFields = Vector(
       ConnectorFieldDescriptor(name = "bucket", label = "Bucket", secret = false),
       ConnectorFieldDescriptor(name = "objectKey", label = "Object path", secret = false),

@@ -10,6 +10,7 @@ import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.ServiceError
 import com.helio.testkit.{HelioRouteTest, TempDirectorySupport, VerifiedEmbeddedPostgres}
+import com.helio.testsupport.{TogetherCases, TogetherCasesSupport}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
@@ -31,7 +32,8 @@ import scala.concurrent.{Await, ExecutionContext, Future}
 /** HEL-1987 task 2.6: the sample against a rows pool held FULL, with the real wait bounds (the 10 s request budget, no injected short wait) and Pekko's
  *  real 20 s request timeout. Each kind of source (CSV, dataset, SQL) answers the curated busy refusal as `503` with `Retry-After` after about 10 s,
  *  and through a BOUND HTTP server the client receives it as an HTTP 503 with the `Retry-After` header and the curated body, before 20 s. */
-class SourceRowsSampleBusySpec extends AnyWordSpec with Matchers with HelioRouteTest with TempDirectorySupport with BeforeAndAfterAll {
+class SourceRowsSampleBusySpec extends AnyWordSpec with Matchers with HelioRouteTest with TempDirectorySupport with BeforeAndAfterAll
+    with TogetherCasesSupport {
 
   private implicit val typedSystem: ActorSystem[Nothing] = system.toTyped
 
@@ -53,7 +55,8 @@ class SourceRowsSampleBusySpec extends AnyWordSpec with Matchers with HelioRoute
     "columns" -> JsArray(JsObject("name" -> JsString("a"))),
     "rows"    -> JsArray((1 to 50).map(i => JsArray(JsNumber(i))).toVector))
 
-  private def csv  = { Files.write(baseDir.resolve("s.csv"), ("id,name\n" + (1 to 50).map(i => s"$i,n$i").mkString("\n") + "\n").getBytes(StandardCharsets.UTF_8)); CsvSource(DataSourceId("csv"), "csv-src", owner, now, now, CsvSourceConfig("s.csv")) }
+  // Written once: the two tests run at the same time and both read it.
+  private lazy val csv = { Files.write(baseDir.resolve("s.csv"), ("id,name\n" + (1 to 50).map(i => s"$i,n$i").mkString("\n") + "\n").getBytes(StandardCharsets.UTF_8)); CsvSource(DataSourceId("csv"), "csv-src", owner, now, now, CsvSourceConfig("s.csv")) }
   private def ds   = DatasetSource(DataSourceId("ds"), "ds-src", owner, now, now)
   private def sql   = SqlSource(DataSourceId("sql"), "sql-src", owner, now, now, SqlSourceConfig("postgresql", "localhost", pg.getPort, "postgres", "postgres", "postgres", "select g from generate_series(1, 20) g"))
 
@@ -72,8 +75,11 @@ class SourceRowsSampleBusySpec extends AnyWordSpec with Matchers with HelioRoute
   private def serviceOver(source: DataSource, pool: WeightedReadPool) =
     new SourceSampleService(repoOf(source), fileSystem, null, typedSystem, ContentSourceSupport.defaultResolveHost, admitLocalhost, null, null, clock, rowsPool = pool)
 
+  // Each test waits out the request budget over a pool of its own, so the two are started together.
+  private val together = new TogetherCases(limit = 45.seconds)
+
   "The sample against a full rows pool, at the real bounds" should {
-    "answer 503 with Retry-After and the curated message after the 10 s request budget, for a CSV, a dataset and a SQL source" in {
+    "answer 503 with Retry-After and the curated message after the 10 s request budget, for a CSV, a dataset and a SQL source".startedWith(together) {
       val (pool, filler) = fullPool()
       val t0 = System.nanoTime()
       val sources: Seq[DataSource] = Seq(csv, ds, sql)
@@ -92,7 +98,7 @@ class SourceRowsSampleBusySpec extends AnyWordSpec with Matchers with HelioRoute
       filler.close(); pool.inUse shouldBe 0L; pool.waiting shouldBe 0
     }
 
-    "reach a client of a BOUND HTTP server as 503 + Retry-After + the curated body before Pekko's 20 s request timeout" in {
+    "reach a client of a BOUND HTTP server as 503 + Retry-After + the curated body before Pekko's 20 s request timeout".startedWith(together) {
       val (pool, filler) = fullPool()
       val service = serviceOver(csv, pool)
       val route = path("sample") { get { ServiceResponse.run(service.sample(DataSourceId("csv"), user))(_ => StatusCodes.OK) } }

@@ -121,7 +121,10 @@ final case class RemovePipelineRootResponse(removedStepCount: Int, removedOutput
  *  HEL-1629: `fingerprint` (the `pipeline` patch-set fingerprint the draft save compares, `v1:` + sha256) is present ONLY on
  *  `GET /api/pipelines/:id`; HEL-2077: `accessRole` (`owner`, `editor` or `viewer`) is set on every item of `GET /api/pipelines` and
  *  nowhere else; with `?definition=true` the same response also carries `definition`
- *  (`{steps, outputs}`) read from the SAME snapshot, which is what a draft is based on. The list never carries either. */
+ *  (`{steps, outputs}`) read from the SAME snapshot, which is what a draft is based on. The list never carries either.
+ *
+ *  HEL-2288: `billedSourceIds`, the billed sources the pipeline uses as a root or a step input, is on the single read and the rename
+ *  answer (the client replaces its stored pipeline with that), omitted when there is none, never on lists. */
 final case class PipelineSummaryResponse(
     id: String,
     name: String,
@@ -137,7 +140,8 @@ final case class PipelineSummaryResponse(
     updatedAt: String = "",
     fingerprint: Option[String] = None,
     definition: Option[JsValue] = None,
-    accessRole: Option[String] = None
+    accessRole: Option[String] = None,
+    billedSourceIds: Option[Vector[String]] = None
 )
 
 /** `PipelineProtocol extends PipelineStepProtocol with PipelineAnalyzeProtocol`
@@ -202,7 +206,7 @@ trait PipelineProtocol
     jsonFormat3(PipelineRootSummaryResponse.apply)
   implicit val removePipelineRootResponseFormat: RootJsonFormat[RemovePipelineRootResponse] =
     jsonFormat2(RemovePipelineRootResponse.apply)
-  implicit val pipelineSummaryResponseFormat: RootJsonFormat[PipelineSummaryResponse] = jsonFormat15(PipelineSummaryResponse.apply)
+  implicit val pipelineSummaryResponseFormat: RootJsonFormat[PipelineSummaryResponse] = jsonFormat16(PipelineSummaryResponse.apply)
 
   implicit val assertionFailureDetailFormat: RootJsonFormat[AssertionFailureDetail] =
     jsonFormat4(AssertionFailureDetail.apply)

@@ -82,6 +82,9 @@ final case class NewestObject(key: String, writtenAt: Instant)
  *                             trait once the full set of connector auth needs is known
  *  @param transport           the base transport this kind reads through (HEL-2181); required, so a new
  *                             kind cannot be registered without naming its layer
+ *  @param billedPerRead       whether the provider bills the account holder for each read (HEL-2288). Required, with no default, so a
+ *                             new kind has to answer: nothing but a user's request may read a billed source. This is the only
+ *                             declaration of it; the frontend learns it from the source payload.
  *  @param requiredFields      the connector kind's required config fields (HEL-484) — descriptors
  *                             only, never values; defaults to `Vector.empty`
  */
@@ -91,6 +94,7 @@ final case class ConnectorMetadata(
     supportsIncremental: Boolean,
     authKind: String,
     transport: ConnectorTransport,
+    billedPerRead: Boolean,
     requiredFields: Vector[ConnectorFieldDescriptor] = Vector.empty
 )
 

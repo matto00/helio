@@ -1,0 +1,29 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=SnowflakeForm --maxWorkers=2
+
+FAIL src/features/sources/ui/forms/SnowflakeForm.test.tsx
+  ● SnowflakeForm › says next to the query what a read costs, and that a test starts no warehouse
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      at least one minute each time the warehouse starts. That happens on every pipeline run and preview, and when someone opens or edits a pipeline that uses this source. Create source and Infer schema can start the warehouse too. Testing the connection does not start a warehouse.
+    Received:
+      Helio runs your query on your Snowflake warehouse and uses your credits, at least one minute each time the warehouse starts. That happens on every pipeline run and preview, and when someone opens or edits a pipeline that uses this source. Testing the connection does not start a warehouse.
+
+      79 |     renderForm();
+      80 |     const note = screen.getByText(/uses your credits/);
+    > 81 |     expect(note).toHaveTextContent(
+         |                  ^
+      82 |       "at least one minute each time the warehouse starts. That happens on every pipeline run and preview, and when someone opens or edits a pipeline that uses this source. Create source and Infer schema can start the warehouse too. Testing the connection does not start a warehouse.",
+      83 |     );
+      84 |     expect(screen.getByLabelText("Query").getAttribute("aria-describedby")).toContain(note.id);
+
+      at Object.<anonymous> (src/features/sources/ui/forms/SnowflakeForm.test.tsx:81:18)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 14 passed, 15 total
+Snapshots:   0 total
+Time:        4.992 s
+Ran all test suites matching SnowflakeForm.

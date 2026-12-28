@@ -1,0 +1,5 @@
+--- a/frontend/src/features/pipelines/state/billedSources.ts
++++ b/frontend/src/features/pipelines/state/billedSources.ts
+@@ -26 +26 @@
+-      ...(ownSources ?? []).filter((s) => s.billedPerRead === true).map((s) => s.id),
++      ...(ownSources ?? []).filter(() => false).map((s) => s.id),

@@ -39,10 +39,33 @@ object RequestCpu {
     JsonParser(text.append('}').toString).asJsObject
   }
 
-  /** Three back-to-back pairs of (build one immutable `HashMap` of `names`, then run `request`); asserts that the smallest request CPU is at most `fraction` of the
-   *  smallest baseline CPU. Every figure is printed as `MEASURED`, the ratio last, even when the request's own assertion throws (that run's figure still counts, and the
+  /** Asserts that the smallest request CPU is at most `fraction` of the CPU of building one immutable `HashMap` of `names`.
+   *
+   *  Fast path: build the map once, run `request` three times; if the smallest is within HALF of `fraction`, that is enough (a single baseline can read high, and
+   *  the halved allowance covers that). Otherwise: three back-to-back pairs of (build the map, run `request`), smallest against smallest, at the full `fraction`.
+   *  Every figure is printed as `MEASURED`, the ratio last, even when the request's own assertion throws (that run's figure still counts, and the
    *  assertion error is rethrown after the ratio is printed, so a red run carries its ratio). `request` must be idempotent (a refusal, a GET). */
-  def belowHashedMap(label: String, names: Seq[String], fraction: Double = Fraction)(request: => Any): Unit = {
+  def belowHashedMap(label: String, names: Seq[String], fraction: Double = Fraction)(request: => Any): Unit =
+    if (!wellBelow(label, names, fraction, twin = None)(request)) pairsBelowHashedMap(label, names, fraction)(request)
+
+  /** True when the request (less the twin, if there is one) is within half of `fraction` of one baseline, smallest of three runs each. A throwing
+   *  `request` or `twin` ends it at once with that error, after the figures so far have been printed. */
+  private def wellBelow(label: String, names: Seq[String], fraction: Double, twin: Option[() => Any])(request: => Any): Boolean = {
+    val (base, _) = cpuOf(s"$label, hashed map of the names (fast path)") { consumed = HashMap.from(names.iterator.map(_ -> 1)).size }
+    def smallest(what: String)(work: => Any): Double = (1 to 3).map { run =>
+      val (ms, outcome) = cpuOf(s"$label$what (fast path $run)")(work)
+      outcome.failed.foreach(throw _)
+      ms
+    }.min
+    val twinMin = twin.map(t => smallest(", ordinary-names twin")(t()))
+    val req     = smallest("")(request)
+    val ratio   = (req - twinMin.getOrElse(0.0)) / math.max(base, 1.0)
+    val less    = twinMin.fold("")(t => f" - ordinary twin $t%.0f ms")
+    println(f"MEASURED $label: fast path ratio $ratio%.2f (request $req%.0f ms$less, hashed map $base%.0f ms, fast allowance ${fraction / 2}%.2f)")
+    ratio <= fraction / 2
+  }
+
+  private def pairsBelowHashedMap(label: String, names: Seq[String], fraction: Double)(request: => Any): Unit = {
     val baselines                = Vector.newBuilder[Double]
     val requests                 = Vector.newBuilder[Double]
     var failure: Option[Throwable] = None
@@ -61,12 +84,16 @@ object RequestCpu {
     if (req > fraction * base) fail(f"$label: the request cost $req%.0f ms of CPU, ratio $ratio%.2f of one hashed map of its names ($base%.0f ms); allowed $fraction%.2f")
   }
 
-  /** HEL-2234: for a WHOLE-RUN probe (a pipeline run: CSV read, engine, snapshot write), whose fixed cost is not the quadratic part under test. Three back-to-back triples of
-   *  (build one hashed map of `names`, run `twin`, run `request`), where `twin` is the same work over ordinary names of the same size; asserts that the smallest `request` CPU
-   *  minus the smallest `twin` CPU (the EXCESS the same-hash names add) is at most `fraction` of the smallest baseline. Subtracting the twin removes the fixed cost, which a
-   *  slower CI runner inflates on both sides alike, so the allowance measures only what the crowded names add, not the run's own work. Every figure is printed as `MEASURED`, the excess ratio
-   *  last, even when `request`'s own assertion throws. `twin` and `request` must be repeatable (a run of a stored pipeline is). */
-  def excessBelowHashedMap(label: String, names: Seq[String], fraction: Double = Fraction)(twin: => Any)(request: => Any): Unit = {
+  /** HEL-2234: for a WHOLE-RUN probe (a pipeline run: CSV read, engine, snapshot write), whose fixed cost is not the quadratic part under test. `twin` is the same work over
+   *  ordinary names of the same size; asserts that the smallest `request` CPU minus the smallest `twin` CPU (the EXCESS the same-hash names add) is at most `fraction` of one
+   *  hashed map of `names`. Subtracting the twin removes the fixed cost, which a slower CI runner inflates on both sides alike, so the allowance measures only what the crowded
+   *  names add, not the run's own work. Fast path and fallback as in [[belowHashedMap]]: one baseline, three twins and three requests at half of `fraction`, else three
+   *  back-to-back triples at the full `fraction`. Every figure is printed as `MEASURED`, the excess ratio last, even when `request`'s own assertion throws. `twin` and
+   *  `request` must be repeatable (a run of a stored pipeline is). */
+  def excessBelowHashedMap(label: String, names: Seq[String], fraction: Double = Fraction)(twin: => Any)(request: => Any): Unit =
+    if (!wellBelow(label, names, fraction, twin = Some(() => twin))(request)) triplesExcessBelowHashedMap(label, names, fraction)(twin)(request)
+
+  private def triplesExcessBelowHashedMap(label: String, names: Seq[String], fraction: Double)(twin: => Any)(request: => Any): Unit = {
     val baselines                  = Vector.newBuilder[Double]
     val twins                      = Vector.newBuilder[Double]
     val requests                   = Vector.newBuilder[Double]

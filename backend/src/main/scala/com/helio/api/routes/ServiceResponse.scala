@@ -7,7 +7,7 @@ import org.apache.pekko.http.scaladsl.server.Directives._
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api.protocols.auth.AuthErrorResponse
 import com.helio.services.auth.{AuthRefusal, AuthRefusalKind}
-import com.helio.api.{DraftCascadeImpactResponse, DraftCascadeRequiredResponse, ErrorResponse, JsonProtocols, PatchSetAlreadyAppliedResponse, PatchSetStaleResponse, StaleTargetResponse, StepConfigErrorResponse}
+import com.helio.api.{DraftCascadeImpactResponse, DraftCascadeRequiredResponse, ErrorResponse, JsonProtocols, PatchSetAlreadyAppliedResponse, PatchSetStaleResponse, SourceReadBilledResponse, StaleTargetResponse, StepConfigErrorResponse}
 import com.helio.api.protocols.dashboards.{DashboardResponse, LayoutConflictResponse}
 import com.helio.services.ServiceError
 
@@ -108,6 +108,8 @@ object ServiceResponse extends JsonProtocols {
       complete(statusCodeFor(e), PatchSetAlreadyAppliedResponse(message, PatchSetAlreadyAppliedCode))
     case ServiceError.AuthRefused(refusal) =>
       complete(statusCodeFor(e), AuthErrorResponse(refusal.message, refusal.code))
+    case ServiceError.SourceReadBilled(message) =>
+      complete(statusCodeFor(e), SourceReadBilledResponse(message, SourceReadBilledCode))
     case _ => complete(statusCodeFor(e), ErrorResponse(e.message))
   }
 
@@ -126,6 +128,9 @@ object ServiceResponse extends JsonProtocols {
 
   /** Wire `code` of a [[ServiceError.PatchSetStale]] body (HEL-1458). */
   val PatchSetStaleCode: String = "PATCH_SET_STALE"
+
+  /** Wire `code` of a [[ServiceError.SourceReadBilled]] body (HEL-2288). */
+  val SourceReadBilledCode: String = "SOURCE_READ_BILLED"
 
   /** Wire `code` of a [[ServiceError.StepConfigInvalid]] body (HEL-1147). */
   val StepConfigInvalidCode: String = "STEP_CONFIG_INVALID"
@@ -147,6 +152,7 @@ object ServiceResponse extends JsonProtocols {
     case ServiceError.PatchSetStale(_, _, _) => StatusCodes.Conflict
     case ServiceError.CascadeConfirmationRequired(_, _) => StatusCodes.UnprocessableEntity
     case ServiceError.PatchSetAlreadyApplied(_) => StatusCodes.Conflict
+    case ServiceError.SourceReadBilled(_)    => StatusCodes.Conflict
     case ServiceError.AuthRefused(refusal)   => authRefusalStatus(refusal)
     case ServiceError.BadGateway(_)          => StatusCodes.BadGateway
     case ServiceError.InternalError(_)       => StatusCodes.InternalServerError

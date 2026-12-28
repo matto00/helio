@@ -51,6 +51,13 @@ object AuthRefusal {
     "Amazon S3 is not available for your account"
   )
 
+  /** HEL-542: the refusal of a `snowflake` source create, infer, test or config edit while `snowflakeSource` is off for the caller. */
+  val SnowflakeSourceOff: AuthRefusal = AuthRefusal(
+    AuthRefusalKind.FeatureOff,
+    FeatureOffCode,
+    "Snowflake is not available for your account"
+  )
+
   /** HEL-604: the refusal of a `webhook` source create or ingest-token creation while `webhookSource` is off for the caller. */
   val WebhookSourceOff: AuthRefusal = AuthRefusal(
     AuthRefusalKind.FeatureOff,

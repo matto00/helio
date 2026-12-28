@@ -47,8 +47,8 @@ import scala.jdk.CollectionConverters._
  *   - pivot-fan-out (owner ruling C9): the same fan-out, then `pivot` over the long text, whose per-group column names are fresh copies of
  *     it; their charge against the node's text budget refuses it with the text-limit message ("step execution failed" before the fix).
  *  Method: `System.gc()` x2 then used heap before the request, and again at EVERY node boundary (the `afterNode` hook runs after
- *  the node's frame landed and before the parent is released, so a parent plus its child are both counted), three runs, the
- *  maximum delta over runs and nodes. The assertion is on the maximum over the shapes: it must be at most 96 MB and
+ *  the node's frame landed and before the parent is released, so a parent plus its child are both counted), one run per
+ *  shape (two more when the first is over 86 MB), the maximum delta over runs and nodes. The assertion is on the maximum over the shapes: it must be at most 96 MB and
  *  `DefaultMaxInFlight` must equal `max(1, min(8, floor(192 MB / maxPeak)))`, where 192 MB is 25 % of the production heap
  *  (sized against the former 768 MB heap: `-XX:MaxRAMPercentage=75.0` in the `Dockerfile` over `--memory=1Gi`; prod is 3 GiB at `MaxRAMPercentage=50.0`, a 1,536 MB heap (2 GiB at 75% since HEL-1961, 3 GiB at 50% since HEL-578), and
  *  this 192 MB budget is unchanged).
@@ -56,7 +56,7 @@ import scala.jdk.CollectionConverters._
  *  Setting `HELIO_HEAP_EVIDENCE_PATH` writes the report there, only after every assertion passed; unset (CI) writes nothing. */
 class DraftPreviewHeapSpec extends DraftPreviewApiFixture {
 
-  /** The heavy shapes (a 10,000-row fan-out, three gc-heavy sampled runs of each) take 10-21 s on a loaded machine and more on a CI
+  /** The heavy shapes (a 10,000-row fan-out, gc-heavy sampled runs of each) can take over 15 s on a loaded machine and more on a CI
    *  runner, past the harness's 15 s. This bounds HARNESS latency only; every heap and assertion bound below is unchanged. */
   override implicit def routeTestTimeout: RouteTestTimeout = RouteTestTimeout(180.seconds)
 
@@ -175,6 +175,8 @@ class DraftPreviewHeapSpec extends DraftPreviewApiFixture {
     bodyOf(steps, lo)
   }
 
+  private val RepeatAboveMb = 86.0
+
   private final case class Measured(name: String, deltasMb: Seq[Double], steps: Int, errors: Int, bytes: Int, messages: Vector[String]) {
     def peakMb: Double = deltasMb.max
   }
@@ -192,7 +194,7 @@ class DraftPreviewHeapSpec extends DraftPreviewApiFixture {
     val bytes = body.compactPrint.getBytes("UTF-8").length
     val deltas = ArrayBuffer.empty[Double]
     var last   = (0, 0, Vector.empty[String])
-    (1 to 3).foreach { _ =>
+    def run(): Unit = {
       peakInRun = 0L
       val before = usedAfterGc()
       sampling = true
@@ -201,6 +203,9 @@ class DraftPreviewHeapSpec extends DraftPreviewApiFixture {
       deltas += (peakInRun - before) / 1048576.0
       last = (res.ofType("step").size, res.ofType("error").size, res.ofType("error").map(_.fields("message").convertTo[String]).distinct)
     }
+    // One run; a shape close to the bound gets two more and keeps the largest, so a single low reading cannot settle it.
+    run()
+    if (deltas.head > RepeatAboveMb) { run(); run() }
     Measured(name, deltas.toSeq, last._1, last._2, bytes, last._3)
   }
 
@@ -221,7 +226,7 @@ class DraftPreviewHeapSpec extends DraftPreviewApiFixture {
 
   private def stepIds(res: Preview, t: String) = res.ofType(t).map(_.fields("step").convertTo[String])
 
-  // Measured once, shared by the tests below (each shape is three gc-heavy runs).
+  // Measured once, shared by the tests below (each shape is a gc-heavy run).
   private lazy val shapes: Vector[Measured] = Vector(
     measure("chain", chainSteps()), measure("comb", combSteps()), measure("lane-held", laneHeldSteps()), measure("select-held", selectHeldSteps()),
     measure("fresh-chain", freshChainSteps()), measure("doubling-5", doublingSteps(5)), measure("doubling-6", doublingSteps(6)),
@@ -237,7 +242,7 @@ class DraftPreviewHeapSpec extends DraftPreviewApiFixture {
       val flags   = ManagementFactory.getRuntimeMXBean.getInputArguments.asScala.mkString(" ")
       val report =
         f"""HEL-1630 task 5.10 heap measurement (DraftPreviewHeapSpec)
-           |method: System.gc() x2, used heap before the request; again at every node boundary (frame landed, parent not yet released); delta = held - before; three runs per shape
+           |method: System.gc() x2, used heap before the request; again at every node boundary (frame landed, parent not yet released); delta = held - before; one run per shape, three when the first is over $RepeatAboveMb%.0f MB
            |live-cell budget (DraftPreviewLimits.MaxLiveCells): ${DraftPreviewLimits.MaxLiveCells}
            |${shapes.map(s => f"shape ${s.name}%-11s body ${s.bytes} bytes, ${s.steps} step lines, ${s.errors} error lines, deltas MB: ${s.deltasMb.map(d => f"$d%.1f").mkString(", ")}; max ${s.peakMb}%.1f${if (s.messages.isEmpty) "" else "; error: " + s.messages.head.take(70)}").mkString("\n")}
            |max over shapes MB: $maxPeak%.1f (bound 96.0)

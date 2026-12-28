@@ -1,0 +1,30 @@
+FAIL src/features/pipelines/state/draftStepView.billed.test.ts
+  ● forgets the draft's rows when the draft ends and the page keeps walking the saved steps
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        Object {
+    -     "n": 1,
+    +     "n": 2,
+        },
+      ]
+
+      22 |   tracker.derive(okWalk(2), okWalk(1), NO_TRANSPORT, false, page(true));
+      23 |   const after = tracker.derive(broken, okWalk(1), NO_TRANSPORT, false, page(false));
+    > 24 |   expect(after.get("a")?.rows).toEqual([{ n: 1 }]);
+         |                                ^
+      25 | });
+      26 |
+      27 | const sample = (state: NodeSample["state"]): NodeSample => ({
+
+      at Object.<anonymous> (src/features/pipelines/state/draftStepView.billed.test.ts:24:32)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 6 passed, 7 total
+Snapshots:   0 total
+Time:        4.302 s
+Ran all test suites matching draftStepView.billed.

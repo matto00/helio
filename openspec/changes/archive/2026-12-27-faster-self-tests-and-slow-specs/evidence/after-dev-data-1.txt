@@ -1,0 +1,778 @@
+# command: npm run selftest:dev-data
+# at: 2026-12-27T15:55:00-08:00  commit: ab6773942  load: 4.58 4.81 4.03
+
+> helio@0.7.4 selftest:dev-data
+> node scripts/dev-data.selftest.mjs
+
+TAP version 13
+# Subtest: dev data teardown commands
+    # Subtest: delete removes exactly one recorded item
+        # Subtest: user: the row and what only it owns go, an identical neighbour stays
+        ok 1 - user: the row and what only it owns go, an identical neighbour stays
+          ---
+          duration_ms: 1133.821995
+          type: 'test'
+          ...
+        # Subtest: dashboard: the row and what only it owns go, an identical neighbour stays
+        ok 2 - dashboard: the row and what only it owns go, an identical neighbour stays
+          ---
+          duration_ms: 438.323169
+          type: 'test'
+          ...
+        # Subtest: pipeline: the row and what only it owns go, an identical neighbour stays
+        ok 3 - pipeline: the row and what only it owns go, an identical neighbour stays
+          ---
+          duration_ms: 616.702615
+          type: 'test'
+          ...
+        # Subtest: data-source: the row and what only it owns go, an identical neighbour stays
+        ok 4 - data-source: the row and what only it owns go, an identical neighbour stays
+          ---
+          duration_ms: 392.144238
+          type: 'test'
+          ...
+        # Subtest: user: a row in every owned table, a two-root pipeline and a credentialed connector all go
+        ok 5 - user: a row in every owned table, a two-root pipeline and a credentialed connector all go
+          ---
+          duration_ms: 1980.350284
+          type: 'test'
+          ...
+        # Subtest: user: a new table that constrains the order needs a second pass, and no list edit
+        ok 6 - user: a new table that constrains the order needs a second pass, and no list edit
+          ---
+          duration_ms: 146.200406
+          type: 'test'
+          ...
+        # Subtest: user: rows that no order can delete fail loudly and change nothing
+        ok 7 - user: rows that no order can delete fail loudly and change nothing
+          ---
+          duration_ms: 153.075403
+          type: 'test'
+          ...
+        # Subtest: a delete the database swallows is a failure, not a success
+        ok 8 - a delete the database swallows is a failure, not a success
+          ---
+          duration_ms: 66.598997
+          type: 'test'
+          ...
+        # Subtest: a missing row is a failure, not a success
+        ok 9 - a missing row is a failure, not a success
+          ---
+          duration_ms: 40.453096
+          type: 'test'
+          ...
+        1..9
+    ok 1 - delete removes exactly one recorded item
+      ---
+      duration_ms: 4968.817725
+      type: 'suite'
+      ...
+    # Subtest: a delete that would reach someone else's rows changes nothing
+        # Subtest: another user's panel on this user's dashboard (user and dashboard kinds)
+        ok 1 - another user's panel on this user's dashboard (user and dashboard kinds)
+          ---
+          duration_ms: 213.636
+          type: 'test'
+          ...
+        # Subtest: a panel with no owner
+        ok 2 - a panel with no owner
+          ---
+          duration_ms: 224.827912
+          type: 'test'
+          ...
+        # Subtest: a dashboard with no owner
+        ok 3 - a dashboard with no owner
+          ---
+          duration_ms: 130.78247
+          type: 'test'
+          ...
+        # Subtest: another user's panel bound to this user's output
+        ok 4 - another user's panel bound to this user's output
+          ---
+          duration_ms: 182.41203
+          type: 'test'
+          ...
+        # Subtest: another user's panel committed while the delete runs: it fails and the panel stays
+        ok 5 - another user's panel committed while the delete runs: it fails and the panel stays
+          ---
+          duration_ms: 148.81841
+          type: 'test'
+          ...
+        # Subtest: another user's pipeline reading this user's source, one root or two
+        ok 6 - another user's pipeline reading this user's source, one root or two
+          ---
+          duration_ms: 269.036313
+          type: 'test'
+          ...
+        # Subtest: another user's alert rule on this pipeline's output
+        ok 7 - another user's alert rule on this pipeline's output
+          ---
+          duration_ms: 171.850888
+          type: 'test'
+          ...
+        # Subtest: a pipeline whose output still feeds a panel
+        ok 8 - a pipeline whose output still feeds a panel
+          ---
+          duration_ms: 176.249728
+          type: 'test'
+          ...
+        # Subtest: a data source that still feeds a pipeline, with another root or without
+        ok 9 - a data source that still feeds a pipeline, with another root or without
+          ---
+          duration_ms: 259.011847
+          type: 'test'
+          ...
+        1..9
+    ok 2 - a delete that would reach someone else's rows changes nothing
+      ---
+      duration_ms: 1777.387565
+      type: 'suite'
+      ...
+    # Subtest: linked rows come away in passes
+        # Subtest: a dataset source, its pipeline and a dashboard with a form panel and an output panel
+        ok 1 - a dataset source, its pipeline and a dashboard with a form panel and an output panel
+          ---
+          duration_ms: 383.626966
+          type: 'test'
+          ...
+        # Subtest: two users interlocked one way both go, A recorded first
+        ok 2 - two users interlocked one way both go, A recorded first
+          ---
+          duration_ms: 224.23949
+          type: 'test'
+          ...
+        # Subtest: two users interlocked one way both go, B recorded first
+        ok 3 - two users interlocked one way both go, B recorded first
+          ---
+          duration_ms: 291.40568
+          type: 'test'
+          ...
+        # Subtest: a mutual interlock is refused for both and nothing changes
+        ok 4 - a mutual interlock is refused for both and nothing changes
+          ---
+          duration_ms: 233.64707
+          type: 'test'
+          ...
+        # Subtest: a pipeline with an alert rule and event goes
+        ok 5 - a pipeline with an alert rule and event goes
+          ---
+          duration_ms: 169.259355
+          type: 'test'
+          ...
+        1..5
+    ok 3 - linked rows come away in passes
+      ---
+      duration_ms: 1302.501806
+      type: 'suite'
+      ...
+    # Subtest: protected users
+        # Subtest: the system user, even under a throwaway address
+        ok 1 - the system user, even under a throwaway address
+          ---
+          duration_ms: 107.081378
+          type: 'test'
+          ...
+        # Subtest: the owner account
+        ok 2 - the owner account
+          ---
+          duration_ms: 104.38081
+          type: 'test'
+          ...
+        # Subtest: an address outside the throwaway domains: person@gmail.com
+        ok 3 - an address outside the throwaway domains: person@gmail.com
+          ---
+          duration_ms: 105.50729
+          type: 'test'
+          ...
+        # Subtest: an address outside the throwaway domains: a@example.test.evil.org
+        ok 4 - an address outside the throwaway domains: a@example.test.evil.org
+          ---
+          duration_ms: 103.486786
+          type: 'test'
+          ...
+        # Subtest: an address outside the throwaway domains: a@b@example.com
+        ok 5 - an address outside the throwaway domains: a@b@example.com
+          ---
+          duration_ms: 106.226006
+          type: 'test'
+          ...
+        # Subtest: an address outside the throwaway domains: example.com
+        ok 6 - an address outside the throwaway domains: example.com
+          ---
+          duration_ms: 107.331657
+          type: 'test'
+          ...
+        # Subtest: example.com is a throwaway domain
+        ok 7 - example.com is a throwaway domain
+          ---
+          duration_ms: 117.117937
+          type: 'test'
+          ...
+        1..7
+    ok 4 - protected users
+      ---
+      duration_ms: 751.601695
+      type: 'suite'
+      ...
+    # Subtest: a deleted pipeline's saved rows
+        # Subtest: pipeline: its rows go, another pipeline's stay
+        ok 1 - pipeline: its rows go, another pipeline's stay
+          ---
+          duration_ms: 155.437076
+          type: 'test'
+          ...
+        # Subtest: user: the rows of every pipeline the user owns go, another user's stay
+        ok 2 - user: the rows of every pipeline the user owns go, another user's stay
+          ---
+          duration_ms: 223.277298
+          type: 'test'
+          ...
+        # Subtest: a refused delete keeps them
+        ok 3 - a refused delete keeps them
+          ---
+          duration_ms: 139.375824
+          type: 'test'
+          ...
+        1..3
+    ok 5 - a deleted pipeline's saved rows
+      ---
+      duration_ms: 518.350066
+      type: 'suite'
+      ...
+    # Subtest: the database setting
+        # Subtest: a setting with empty is refused before psql starts
+        ok 1 - a setting with empty is refused before psql starts
+          ---
+          duration_ms: 0.701825
+          type: 'test'
+          ...
+        # Subtest: a setting with not a URL is refused before psql starts
+        ok 2 - a setting with not a URL is refused before psql starts
+          ---
+          duration_ms: 0.1552
+          type: 'test'
+          ...
+        # Subtest: a setting with another scheme is refused before psql starts
+        ok 3 - a setting with another scheme is refused before psql starts
+          ---
+          duration_ms: 0.111939
+          type: 'test'
+          ...
+        # Subtest: a setting with a remote host is refused before psql starts
+        ok 4 - a setting with a remote host is refused before psql starts
+          ---
+          duration_ms: 0.150321
+          type: 'test'
+          ...
+        # Subtest: a setting with localhost.example.com is refused before psql starts
+        ok 5 - a setting with localhost.example.com is refused before psql starts
+          ---
+          duration_ms: 0.151264
+          type: 'test'
+          ...
+        # Subtest: a setting with 127.0.0.1.example.com is refused before psql starts
+        ok 6 - a setting with 127.0.0.1.example.com is refused before psql starts
+          ---
+          duration_ms: 0.150742
+          type: 'test'
+          ...
+        # Subtest: a setting with 127.1 is refused before psql starts
+        ok 7 - a setting with 127.1 is refused before psql starts
+          ---
+          duration_ms: 0.113383
+          type: 'test'
+          ...
+        # Subtest: a setting with 0.0.0.0 is refused before psql starts
+        ok 8 - a setting with 0.0.0.0 is refused before psql starts
+          ---
+          duration_ms: 0.093876
+          type: 'test'
+          ...
+        # Subtest: a setting with several hosts is refused before psql starts
+        ok 9 - a setting with several hosts is refused before psql starts
+          ---
+          duration_ms: 0.126416
+          type: 'test'
+          ...
+        # Subtest: a setting with no host is refused before psql starts
+        ok 10 - a setting with no host is refused before psql starts
+          ---
+          duration_ms: 0.102011
+          type: 'test'
+          ...
+        # Subtest: a setting with a socket path as host is refused before psql starts
+        ok 11 - a setting with a socket path as host is refused before psql starts
+          ---
+          duration_ms: 0.089257
+          type: 'test'
+          ...
+        # Subtest: a setting with a user part is refused before psql starts
+        ok 12 - a setting with a user part is refused before psql starts
+          ---
+          duration_ms: 0.083987
+          type: 'test'
+          ...
+        # Subtest: a setting with another port is refused before psql starts
+        ok 13 - a setting with another port is refused before psql starts
+          ---
+          duration_ms: 0.582602
+          type: 'test'
+          ...
+        # Subtest: a setting with another database is refused before psql starts
+        ok 14 - a setting with another database is refused before psql starts
+          ---
+          duration_ms: 0.155852
+          type: 'test'
+          ...
+        # Subtest: a setting with a look-alike database is refused before psql starts
+        ok 15 - a setting with a look-alike database is refused before psql starts
+          ---
+          duration_ms: 0.127258
+          type: 'test'
+          ...
+        # Subtest: a setting with a trailing newline is refused before psql starts
+        ok 16 - a setting with a trailing newline is refused before psql starts
+          ---
+          duration_ms: 0.103634
+          type: 'test'
+          ...
+        # Subtest: a setting with host= is refused before psql starts
+        ok 17 - a setting with host= is refused before psql starts
+          ---
+          duration_ms: 0.168676
+          type: 'test'
+          ...
+        # Subtest: a setting with hostaddr= is refused before psql starts
+        ok 18 - a setting with hostaddr= is refused before psql starts
+          ---
+          duration_ms: 0.105067
+          type: 'test'
+          ...
+        # Subtest: a setting with service= is refused before psql starts
+        ok 19 - a setting with service= is refused before psql starts
+          ---
+          duration_ms: 0.09625
+          type: 'test'
+          ...
+        # Subtest: a setting with options= is refused before psql starts
+        ok 20 - a setting with options= is refused before psql starts
+          ---
+          duration_ms: 0.134452
+          type: 'test'
+          ...
+        # Subtest: a setting with socketFactory= is refused before psql starts
+        ok 21 - a setting with socketFactory= is refused before psql starts
+          ---
+          duration_ms: 0.105608
+          type: 'test'
+          ...
+        # Subtest: a setting with PGHOST= is refused before psql starts
+        ok 22 - a setting with PGHOST= is refused before psql starts
+          ---
+          duration_ms: 0.110928
+          type: 'test'
+          ...
+        # Subtest: a setting with PGPORT= is refused before psql starts
+        ok 23 - a setting with PGPORT= is refused before psql starts
+          ---
+          duration_ms: 0.097512
+          type: 'test'
+          ...
+        # Subtest: a setting with PGDBNAME= is refused before psql starts
+        ok 24 - a setting with PGDBNAME= is refused before psql starts
+          ---
+          duration_ms: 0.091071
+          type: 'test'
+          ...
+        # Subtest: a setting with a socket path is refused before psql starts
+        ok 25 - a setting with a socket path is refused before psql starts
+          ---
+          duration_ms: 0.090469
+          type: 'test'
+          ...
+        # Subtest: a setting with an unlisted name is refused before psql starts
+        ok 26 - a setting with an unlisted name is refused before psql starts
+          ---
+          duration_ms: 0.10115
+          type: 'test'
+          ...
+        # Subtest: a setting with a name in another case is refused before psql starts
+        ok 27 - a setting with a name in another case is refused before psql starts
+          ---
+          duration_ms: 0.091741
+          type: 'test'
+          ...
+        # Subtest: a setting with an empty parameter is refused before psql starts
+        ok 28 - a setting with an empty parameter is refused before psql starts
+          ---
+          duration_ms: 0.098355
+          type: 'test'
+          ...
+        # Subtest: a setting with a trailing & is refused before psql starts
+        ok 29 - a setting with a trailing & is refused before psql starts
+          ---
+          duration_ms: 0.097382
+          type: 'test'
+          ...
+        # Subtest: a setting with a password holding a raw & is refused before psql starts
+        ok 30 - a setting with a password holding a raw & is refused before psql starts
+          ---
+          duration_ms: 0.099126
+          type: 'test'
+          ...
+        # Subtest: a setting with a name without = is refused before psql starts
+        ok 31 - a setting with a name without = is refused before psql starts
+          ---
+          duration_ms: 0.093054
+          type: 'test'
+          ...
+        # Subtest: a setting with user twice is refused before psql starts
+        ok 32 - a setting with user twice is refused before psql starts
+          ---
+          duration_ms: 0.104195
+          type: 'test'
+          ...
+        # Subtest: a setting with password twice is refused before psql starts
+        ok 33 - a setting with password twice is refused before psql starts
+          ---
+          duration_ms: 0.094086
+          type: 'test'
+          ...
+        # Subtest: a setting with sslmode twice is refused before psql starts
+        ok 34 - a setting with sslmode twice is refused before psql starts
+          ---
+          duration_ms: 0.096
+          type: 'test'
+          ...
+        # Subtest: a setting with an empty user is refused before psql starts
+        ok 35 - a setting with an empty user is refused before psql starts
+          ---
+          duration_ms: 0.099887
+          type: 'test'
+          ...
+        # Subtest: a setting with a user that is not a plain word is refused before psql starts
+        ok 36 - a setting with a user that is not a plain word is refused before psql starts
+          ---
+          duration_ms: 0.128671
+          type: 'test'
+          ...
+        # Subtest: a setting with an empty sslmode is refused before psql starts
+        ok 37 - a setting with an empty sslmode is refused before psql starts
+          ---
+          duration_ms: 0.092052
+          type: 'test'
+          ...
+        # Subtest: a setting with an encoded host is refused before psql starts
+        ok 38 - a setting with an encoded host is refused before psql starts
+          ---
+          duration_ms: 0.085761
+          type: 'test'
+          ...
+        # Subtest: a setting with an encoded user is refused before psql starts
+        ok 39 - a setting with an encoded user is refused before psql starts
+          ---
+          duration_ms: 0.09095
+          type: 'test'
+          ...
+        # Subtest: a setting with an encoded sslmode is refused before psql starts
+        ok 40 - a setting with an encoded sslmode is refused before psql starts
+          ---
+          duration_ms: 0.094567
+          type: 'test'
+          ...
+        # Subtest: a setting with an encoded name is refused before psql starts
+        ok 41 - a setting with an encoded name is refused before psql starts
+          ---
+          duration_ms: 0.09083
+          type: 'test'
+          ...
+        # Subtest: a setting with a broken escape in the password is refused before psql starts
+        ok 42 - a setting with a broken escape in the password is refused before psql starts
+          ---
+          duration_ms: 0.134743
+          type: 'test'
+          ...
+        # Subtest: a setting with a cut escape in the password is refused before psql starts
+        ok 43 - a setting with a cut escape in the password is refused before psql starts
+          ---
+          duration_ms: 0.105828
+          type: 'test'
+          ...
+        # Subtest: a setting with a raw \# in the password is refused before psql starts
+        ok 44 - a setting with a raw \# in the password is refused before psql starts
+          ---
+          duration_ms: 0.13355
+          type: 'test'
+          ...
+        # Subtest: an unset setting, with no backend/.env, is refused before psql starts
+        ok 45 - an unset setting, with no backend/.env, is refused before psql starts
+          ---
+          duration_ms: 0.148929
+          type: 'test'
+          ...
+        # Subtest: the psql shim does record a start (control)
+        ok 46 - the psql shim does record a start (control)
+          ---
+          duration_ms: 7.492423
+          type: 'test'
+          ...
+        # Subtest: the accepted forms reach the server
+        ok 47 - the accepted forms reach the server
+          ---
+          duration_ms: 75.9548
+          type: 'test'
+          ...
+        # Subtest: user, password, sslmode with an encoded password log in, for both verbs
+        ok 48 - user, password, sslmode with an encoded password log in, for both verbs
+          ---
+          duration_ms: 90.368075
+          type: 'test'
+          ...
+        # Subtest: sslmode, password, user with an encoded password log in, for both verbs
+        ok 49 - sslmode, password, user with an encoded password log in, for both verbs
+          ---
+          duration_ms: 91.189283
+          type: 'test'
+          ...
+        # Subtest: a URL user wins over DB_USER, and the password still comes from DB_PASSWORD
+        ok 50 - a URL user wins over DB_USER, and the password still comes from DB_PASSWORD
+          ---
+          duration_ms: 17.596387
+          type: 'test'
+          ...
+        # Subtest: a URL password wins over DB_PASSWORD, and the user still comes from DB_USER
+        ok 51 - a URL password wins over DB_PASSWORD, and the user still comes from DB_USER
+          ---
+          duration_ms: 38.068601
+          type: 'test'
+          ...
+        # Subtest: an empty password= does not fall back to ~/.pgpass either
+        ok 52 - an empty password= does not fall back to ~/.pgpass either
+          ---
+          duration_ms: 8.441561
+          type: 'test'
+          ...
+        # Subtest: a password that decodes to a NUL byte fails with fixed text
+        ok 53 - a password that decodes to a NUL byte fails with fixed text
+          ---
+          duration_ms: 0.504175
+          type: 'test'
+          ...
+        # Subtest: backend/.env supplies the setting, and the process environment wins even when empty
+        ok 54 - backend/.env supplies the setting, and the process environment wins even when empty
+          ---
+          duration_ms: 17.581279
+          type: 'test'
+          ...
+        1..54
+    ok 6 - the database setting
+      ---
+      duration_ms: 410.36281
+      type: 'suite'
+      ...
+    # Subtest: refusals and errors
+        # Subtest: the script as a process refuses with status 2 and an empty stdout
+        ok 1 - the script as a process refuses with status 2 and an empty stdout
+          ---
+          duration_ms: 35.467419
+          type: 'test'
+          ...
+        # Subtest: a server that does not prove it is a local dev server
+            # Subtest: a session that is not a superuser
+            ok 1 - a session that is not a superuser
+              ---
+              duration_ms: 87.624637
+              type: 'test'
+              ...
+            # Subtest: a cloudsqladmin database
+            ok 2 - a cloudsqladmin database
+              ---
+              duration_ms: 117.861309
+              type: 'test'
+              ...
+            # Subtest: a cloudsqlsuperuser role
+            ok 3 - a cloudsqlsuperuser role
+              ---
+              duration_ms: 91.221844
+              type: 'test'
+              ...
+            # Subtest: a loopback port forwarded to another address
+            ok 4 - a loopback port forwarded to another address
+              ---
+              duration_ms: 162.63612
+              type: 'test'
+              ...
+            1..4
+        ok 2 - a server that does not prove it is a local dev server
+          ---
+          duration_ms: 459.678837
+          type: 'suite'
+          ...
+        # Subtest: exists
+            # Subtest: says absent for a row that is not there
+            ok 1 - says absent for a row that is not there
+              ---
+              duration_ms: 48.166213
+              type: 'test'
+              ...
+            # Subtest: says absent when this ticket's lane database is gone, and delete then fails
+            ok 2 - says absent when this ticket's lane database is gone, and delete then fails
+              ---
+              duration_ms: 48.406703
+              type: 'test'
+              ...
+            # Subtest: fails when the helio database is missing
+            ok 3 - fails when the helio database is missing
+              ---
+              duration_ms: 20.50745
+              type: 'test'
+              ...
+            # Subtest: fails when psql answers something other than a count of one row
+            ok 4 - fails when psql answers something other than a count of one row
+              ---
+              duration_ms: 1.502895
+              type: 'test'
+              ...
+            # Subtest: fails when the table is missing
+            ok 5 - fails when the table is missing
+              ---
+              duration_ms: 41.204695
+              type: 'test'
+              ...
+            # Subtest: fails when the server is unreachable or rejects the login
+            ok 6 - fails when the server is unreachable or rejects the login
+              ---
+              duration_ms: 38.224031
+              type: 'test'
+              ...
+            1..6
+        ok 3 - exists
+          ---
+          duration_ms: 198.334311
+          type: 'suite'
+          ...
+        # Subtest: a bad kind, id or database is refused and never answers absent
+        ok 4 - a bad kind, id or database is refused and never answers absent
+          ---
+          duration_ms: 0.667861
+          type: 'test'
+          ...
+        # Subtest: inherited PG variables and ~/.psqlrc have no effect
+        ok 5 - inherited PG variables and ~/.psqlrc have no effect
+          ---
+          duration_ms: 31.227317
+          type: 'test'
+          ...
+        1..5
+    ok 7 - refusals and errors
+      ---
+      duration_ms: 805.372645
+      type: 'suite'
+      ...
+    # Subtest: an item recorded under the wrong kind or database
+        # Subtest: a user recorded as another kind is found, in either database
+        ok 1 - a user recorded as another kind is found, in either database
+          ---
+          duration_ms: 174.574479
+          type: 'test'
+          ...
+        # Subtest: a user in helio recorded under the lane database is found, lane there or gone
+        ok 2 - a user in helio recorded under the lane database is found, lane there or gone
+          ---
+          duration_ms: 240.391162
+          type: 'test'
+          ...
+        # Subtest: a user in the lane database recorded under helio is found
+        ok 3 - a user in the lane database recorded under helio is found
+          ---
+          duration_ms: 131.139919
+          type: 'test'
+          ...
+        # Subtest: a dashboard recorded as another kind is found, in either database
+        ok 4 - a dashboard recorded as another kind is found, in either database
+          ---
+          duration_ms: 198.571024
+          type: 'test'
+          ...
+        # Subtest: a dashboard in helio recorded under the lane database is found, lane there or gone
+        ok 5 - a dashboard in helio recorded under the lane database is found, lane there or gone
+          ---
+          duration_ms: 246.649413
+          type: 'test'
+          ...
+        # Subtest: a dashboard in the lane database recorded under helio is found
+        ok 6 - a dashboard in the lane database recorded under helio is found
+          ---
+          duration_ms: 141.87212
+          type: 'test'
+          ...
+        # Subtest: a pipeline recorded as another kind is found, in either database
+        ok 7 - a pipeline recorded as another kind is found, in either database
+          ---
+          duration_ms: 244.289313
+          type: 'test'
+          ...
+        # Subtest: a pipeline in helio recorded under the lane database is found, lane there or gone
+        ok 8 - a pipeline in helio recorded under the lane database is found, lane there or gone
+          ---
+          duration_ms: 275.11043
+          type: 'test'
+          ...
+        # Subtest: a pipeline in the lane database recorded under helio is found
+        ok 9 - a pipeline in the lane database recorded under helio is found
+          ---
+          duration_ms: 153.417534
+          type: 'test'
+          ...
+        # Subtest: a data-source recorded as another kind is found, in either database
+        ok 10 - a data-source recorded as another kind is found, in either database
+          ---
+          duration_ms: 197.90114
+          type: 'test'
+          ...
+        # Subtest: a data-source in helio recorded under the lane database is found, lane there or gone
+        ok 11 - a data-source in helio recorded under the lane database is found, lane there or gone
+          ---
+          duration_ms: 239.999518
+          type: 'test'
+          ...
+        # Subtest: a data-source in the lane database recorded under helio is found
+        ok 12 - a data-source in the lane database recorded under helio is found
+          ---
+          duration_ms: 139.385954
+          type: 'test'
+          ...
+        # Subtest: an id that is nowhere is absent, also when the other database is missing
+        ok 13 - an id that is nowhere is absent, also when the other database is missing
+          ---
+          duration_ms: 273.918496
+          type: 'test'
+          ...
+        # Subtest: another database that cannot be read is an error, not absent
+        ok 14 - another database that cannot be read is an error, not absent
+          ---
+          duration_ms: 167.587354
+          type: 'test'
+          ...
+        1..14
+    ok 8 - an item recorded under the wrong kind or database
+      ---
+      duration_ms: 2825.68641
+      type: 'suite'
+      ...
+    1..8
+ok 1 - dev data teardown commands
+  ---
+  duration_ms: 15334.039444
+  type: 'suite'
+  ...
+1..1
+# tests 114
+# suites 11
+# pass 114
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15339.376881
+# exit: 0  wall_seconds: 15.4  load_after: 4.23 4.72 4.02

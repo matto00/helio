@@ -33,6 +33,7 @@ export { createBigQuerySource, inferBigQuerySource } from "./dataSourceServiceBi
 export { createGcsSource, inferGcsSource } from "./dataSourceServiceGcs";
 export { createS3Source } from "./dataSourceServiceS3";
 export { createTwitchSource } from "./dataSourceServiceTwitch";
+export { createSnowflakeSource, inferSnowflakeSource } from "./dataSourceServiceSnowflake";
 export {
   appendSourceRows,
   deleteSourceRow,
@@ -85,6 +86,7 @@ const SOURCES_ROUTE_KINDS: ReadonlySet<DataSourceKind> = new Set<DataSourceKind>
   "gcs",
   "s3",
   "twitch",
+  "snowflake",
 ]);
 
 export async function refreshSource(sourceId: string, kind: DataSourceKind): Promise<DataSource> {
@@ -128,9 +130,15 @@ export async function fetchRestPreview(sourceId: string): Promise<RestPreviewRes
 export async function fetchSourceSample(
   sourceId: string,
   pipelineId?: string,
+  load?: boolean,
 ): Promise<SourceSample> {
   // HEL-1648: `pipelineId` scopes the request to a pipeline that uses the source (an editor grantee's access).
-  const query = pipelineId ? `?pipelineId=${encodeURIComponent(pipelineId)}` : "";
+  // HEL-2288: `load=true` is the user asking for a read of a source that bills for every read.
+  const params = [
+    ...(pipelineId ? [`pipelineId=${encodeURIComponent(pipelineId)}`] : []),
+    ...(load ? ["load=true"] : []),
+  ];
+  const query = params.length > 0 ? `?${params.join("&")}` : "";
   const response = await httpClient.get<SourceSample>(
     `/api/data-sources/${sourceId}/sample${query}`,
   );

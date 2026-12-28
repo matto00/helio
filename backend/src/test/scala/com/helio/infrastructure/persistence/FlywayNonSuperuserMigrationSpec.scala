@@ -13,8 +13,8 @@ import slick.jdbc.JdbcBackend
  *  actually uses to run it.
  *
  *  HEL-913 task 3.2a -- why the pipeline-count comparison below is LOAD-BEARING, not
- *  belt-and-braces: `V98PipelineRootsGuardSpec`'s mutation test (removing V98's `pipelines`
- *  bracket and running the mutated script as a genuine non-superuser role) proved that V98's
+ *  belt-and-braces: a mutation test (removed in HEL-2298; it removed V98's `pipelines`
+ *  bracket and ran the mutated script as a genuine non-superuser role) proved that V98's
  *  own in-migration `RAISE EXCEPTION` guard is BLIND to a missing bracket on a fail-SILENT
  *  table (`pipelines`, `outputs`, `node_snapshots`, `binary_refs` -- `helio_can_access_pipeline`
  *  fails closed-to-false, not to an error, on an unset context). The guard's own `SELECT ...
@@ -53,17 +53,17 @@ import slick.jdbc.JdbcBackend
  *  evidence -- exercising the DDL path is not the same as exercising the DML path.
  *
  *  Round 2 fix: seed with `db/fixtures/hel904-real-dump.sql`, a real (scrubbed) `pg_dump` of the
- *  shared dev DB used by `V94OutputsMigrationSpec` -- reused here rather than hand-built, per the
+ *  shared dev DB also used by `V94OutputsMigrationFixture` -- reused here rather than hand-built, per the
  *  archived HEL-904 evaluation notes: hand-built fixtures, no matter how many rows are added after
  *  each review round, only ever cover the exact instance a reviewer already named, never the class
  *  of defect nobody thought to check for yet (that is literally how this gate's own round-1 gap
- *  went unnoticed). On top of the dump this spec supplements exactly what `V94OutputsMigrationSpec`
+ *  went unnoticed). On top of the dump this spec supplements exactly what `V94OutputsMigrationFixture`
  *  already documented as absent from the dump: `alert_rules` (the dev DB carries zero rows) and,
  *  new here, a matching `alert_events` row (task 2.9(f) touches both tables).
  *
- *  What's actually new relative to `V94OutputsMigrationSpec`: that spec proves the DATA migration
- *  is *correct* (right rows land in the right places) but migrates as the `postgres` superuser
- *  throughout, so it cannot see an RLS-context failure either. This spec proves the migration
+ *  What's actually new relative to the V94 data specs: they prove the DATA migration
+ *  is *correct* (right rows land in the right places) but migrate as the `postgres` superuser
+ *  throughout, so they cannot see an RLS-context failure either. This spec proves the migration
  *  *applies at all* under real RLS enforcement -- V1 through the newest migration, including the
  *  fixture load itself, run as a role with the same non-superuser, non-BYPASSRLS, table-owner
  *  shape as production's `helio`. The two specs are complementary, not redundant.

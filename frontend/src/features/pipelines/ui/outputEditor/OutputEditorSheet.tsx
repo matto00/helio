@@ -37,7 +37,7 @@ import { OutputSheetPreviewCard } from "./OutputSheetPreviewCard";
 import { useOutputKindState } from "./useOutputKindState";
 import { useOutputSavedStatus } from "./useOutputSavedStatus";
 import { useOutputSheetNode } from "./useOutputSheetNode";
-import { draftSheetState, type OutputSheetDraft } from "./outputSheetDraft";
+import { draftSheetState, type OutputSheetDraft, type OutputSheetSample } from "./outputSheetDraft";
 import "./OutputEditorSheet.css";
 
 import { OutputSheetTopFields } from "./OutputSheetTopFields";
@@ -74,6 +74,8 @@ interface OutputEditorSheetProps {
   /** HEL-1733: given only while a pipeline draft exists. Save/Delete then record draft entries, the columns and preview come from the
    *  draft, and nothing is written or read by a draft-only id. */
   draft?: OutputSheetDraft;
+  /** HEL-2288: the browser's rows, previewed instead of a server read when the node reads a billed source. */
+  sample?: OutputSheetSample;
   /** HEL-1744: the signed-in user owns this pipeline (never "created the Output"). With the free tier it shows the insight
    *  card's upsell, since renders are charged to the pipeline owner. Omitted in contexts that do not know: no upsell. */
   isPipelineOwner?: boolean;
@@ -92,6 +94,7 @@ export function OutputEditorSheet({
   onRunPipeline,
   actions,
   draft,
+  sample,
   isPipelineOwner = false,
   readOnly = true,
 }: OutputEditorSheetProps) {
@@ -127,13 +130,14 @@ export function OutputEditorSheet({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, output?.id]);
 
-  const { capabilities, typing, previewRows } = useOutputSheetNode({
+  const { capabilities, typing, previewRows, billed, sampleTruncated } = useOutputSheetNode({
     open,
     pipelineId,
     output,
     nodeStepId,
     steps,
     draft,
+    sample,
   });
 
   const previewFieldTypes = useMemo(
@@ -330,6 +334,9 @@ export function OutputEditorSheet({
         fieldTypes={previewFieldTypes}
         onRunPipeline={onRunPipeline}
         readOnly={readOnly}
+        pipelineId={pipelineId}
+        billed={billed}
+        sampleTruncated={sampleTruncated}
       />
 
       {/* HEL-1746: only an Output with a saved server row can be asked about (never create mode, never a draft Output whose

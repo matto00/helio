@@ -34,6 +34,12 @@
     "tag": { "type": ["string", "null"] },
     "createdAt": { "type": "string" },
     "updatedAt": { "type": "string" },
+    "billedSourceIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "description": "The sources this pipeline uses (root or step input) that are billed per read (HEL-2288). Present only on GET and PATCH of one pipeline, omitted when there is none."
+    },
     "accessRole": {
       "type": "string",
       "enum": ["owner", "editor", "viewer"],

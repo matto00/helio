@@ -1,0 +1,8 @@
+# git grep -n openspec over frontend/src, frontend config, scripts test files; comment lines removed
+frontend/src/features/auth/ui/google/SOURCE.md:4:Rules relied on and the date they were read: `openspec/changes/archive/2026-12-16-google-official-signin-button/design.md`.
+frontend/src/features/connectors/ui/ConnectorsPage.css:58:   `openspec/changes/contain-table-scroller-overflow/evidence/measurements-list-pages.txt`). The guard
+frontend/src/shared/ui/DataGrid.frame.css:162:   openspec/changes/draggable-column-widths/evaluation-1.md (cycle 1) for the
+frontend/src/theme/theme.colors.css:24:     (openspec/changes/archive/2026-10-11-conditional-format-followups/evaluation-1.md): 6.20:1 on the .panel-grid-card background rgb(26,24,22) at 1440 and 375, so 60%
+frontend/src/theme/theme.colors.css:120:     measurement (openspec/changes/archive/2026-10-11-conditional-format-followups/evaluation-1.md): 4.69:1 on the .panel-grid-card background rgb(253,252,250) at 1440 and
+jest.config.cjs:10:    "/openspec/",
+# end

@@ -65,7 +65,9 @@ export function useSourcePreview(source: DataSource) {
           isLoading: false,
         });
         // HEL-604: a webhook source's preview reads its stored rows, in the same shape.
-      } else if (["rest_api", "gcs", "s3", "webhook", "twitch"].includes(source.type)) {
+      } else if (
+        ["rest_api", "gcs", "s3", "webhook", "twitch", "snowflake"].includes(source.type)
+      ) {
         const result = await fetchRestPreview(sourceId);
         settle({
           headers: undefined,

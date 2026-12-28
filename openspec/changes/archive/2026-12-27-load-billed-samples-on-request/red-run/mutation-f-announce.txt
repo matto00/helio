@@ -1,0 +1,63 @@
+FAIL src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx (28.568 s)
+  ● a pipeline over a billed source › shows the server's message after a failure and reads again only on a press
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 20
+
+    - Array []
+    + Array [
+    +   <p
+    +     class="sample-read__error"
+    +     role="alert"
+    +   >
+    +     BigQuery refused the query.
+    +   </p>,
+    +   <p
+    +     class="sample-read__error"
+    +     role="alert"
+    +   >
+    +     BigQuery refused the query.
+    +   </p>,
+    +   <p
+    +     class="sample-read__error"
+    +     role="alert"
+    +   >
+    +     BigQuery refused the query.
+    +   </p>,
+    + ]
+
+      128 |     // Still shown on the other step, and not announced a second time.
+      129 |     expect(within(rows()).getByText("BigQuery refused the query.")).toBeInTheDocument();
+    > 130 |     expect(screen.queryAllByRole("alert")).toEqual([]);
+          |                                            ^
+      131 |     expect(api.sampleRequests()).toEqual([LOADED]);
+      132 |
+      133 |     api.samples.bq = sampleOf(["west"]);
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:130:44)
+
+  ● a pipeline over a billed source › announces a failed load once, from the button that was pressed
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 3
+    Received array:  [<p class="sample-read__error" role="alert">BigQuery refused the query.</p>, <p class="sample-read__error" role="alert">BigQuery refused the query.</p>, <p class="sample-read__error" role="alert">BigQuery refused the query.</p>]
+
+      165 |     // All three places show it; only the step table's, which was pressed, is an alert.
+      166 |     expect(screen.getAllByText("BigQuery refused the query.")).toHaveLength(3);
+    > 167 |     expect(screen.getAllByRole("alert")).toHaveLength(1);
+          |                                          ^
+      168 |     expect(within(rows()).getByRole("alert")).toHaveTextContent("BigQuery refused the query.");
+      169 |
+      170 |     await press(card());
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:167:42)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 12 passed, 14 total
+Snapshots:   0 total
+Time:        29.189 s, estimated 30 s
+Ran all test suites matching billedSource.

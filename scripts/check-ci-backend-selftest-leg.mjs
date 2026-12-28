@@ -1,71 +1,76 @@
 #!/usr/bin/env node
-// HEL-1936 static guard: ci.yml's backend job runs the hang-diagnostics selftest on ONE leg, picked by
-// `if: matrix.shard == N`. If the leg count changes and N is not updated, the selftest silently stops running (or runs
-// on a middle leg). This asserts N equals the LAST (largest) value of the backend job's `shard: [..]` matrix list, and
-// (HEL-2267) that the job's `max-parallel`, when present, equals the number of legs.
-// Text parse, node built-ins only: runs in the CI `frontend` job next to the other ci-sbt guards (CI-only, no hook).
+// HEL-1936 / HEL-2298 static guard over two pieces of ci.yml's backend wiring:
+// - the sbt hang-diagnostics selftest must not be able to drop out of CI unnoticed: its step sits in a job that also
+//   runs when `main` reuses a PR's result (KEPT_JOBS, no job condition), and only an explicit "not needed" answer of
+//   scripts/ci-sbt-selftest-needed.mjs skips it;
+// - (HEL-2267) the backend job's `max-parallel`, when present, equals the number of matrix legs.
+// Runs in the CI `frontend` job next to the other ci-sbt guards (CI-only, no hook).
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { load } from "js-yaml";
+import { KEPT_JOBS } from "./ci-main-reuse/verdict.mjs";
 
-const STEP = /^\s*-\s*name:\s*Selftest sbt hang diagnostics/;
-
-// Lines of the top-level `backend:` job (indent 2), up to the next job key.
-function backendJob(lines) {
-  const start = lines.findIndex((l) => /^ {2}backend:\s*$/.test(l));
-  if (start < 0) return null;
-  let end = lines.length;
-  for (let i = start + 1; i < lines.length; i++) {
-    if (/^ {2}[A-Za-z0-9_-]+:\s*$/.test(lines[i])) {
-      end = i;
-      break;
-    }
-  }
-  return lines.slice(start, end);
-}
+export const STEP_NAME = "Selftest sbt hang diagnostics";
+export const DECIDE_ID = "sbt-selftest";
+export const STEP_IF = `steps.${DECIDE_ID}.outputs.run != 'false'`;
+const STEP_RUN = "time npm run selftest:ci-sbt";
+const DECIDE_RUN = "node scripts/ci-sbt-selftest-needed.mjs";
 
 // Returns a list of problem strings (empty = ok).
 export function checkText(text) {
-  const job = backendJob(text.split("\n"));
-  if (!job) return ["no `backend:` job found in the workflow"];
-  const matrix = job.map((l) => /^\s*shard:\s*\[([^\]]*)\]/.exec(l)).find(Boolean);
-  if (!matrix) return ["the backend job has no `shard: [..]` matrix list"];
-  const legs = matrix[1]
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .map(Number);
-  if (legs.length === 0 || legs.some((n) => !Number.isInteger(n)))
-    return [`the backend matrix shard list is not a list of integers: [${matrix[1]}]`];
-  return [...selftestLegProblems(job, legs), ...maxParallelProblems(job, legs)];
+  let jobs;
+  try {
+    jobs = load(text)?.jobs;
+  } catch (e) {
+    return [`the workflow is not parseable YAML: ${String(e.message).split("\n")[0]}`];
+  }
+  if (!jobs?.backend) return ["no `backend:` job found in the workflow"];
+  return [...selftestProblems(jobs), ...maxParallelProblems(jobs.backend)];
 }
 
 // HEL-2267: `max-parallel` below the leg count would make legs wait for each other. Absent means unthrottled.
-function maxParallelProblems(job, legs) {
-  const found = job.map((l) => /^\s*max-parallel:\s*([^#]*?)\s*(?:#.*)?$/.exec(l)).find(Boolean);
-  if (!found || Number(found[1]) === legs.length) return [];
+function maxParallelProblems(job) {
+  const legs = job.strategy?.matrix?.shard;
+  if (!Array.isArray(legs) || legs.length === 0 || legs.some((n) => !Number.isInteger(n)))
+    return ["the backend job has no `shard: [..]` matrix list of integers"];
+  const max = job.strategy["max-parallel"];
+  if (max === undefined || max === legs.length) return [];
   return [
-    `the backend job \`max-parallel\` is ${found[1]} but the matrix has ${legs.length} legs (shard: [${legs.join(", ")}])`,
+    `the backend job \`max-parallel\` is ${max} but the matrix has ${legs.length} legs (shard: [${legs.join(", ")}])`,
   ];
 }
 
-function selftestLegProblems(job, legs) {
-  const last = Math.max(...legs);
-  const stepAt = job.findIndex((l) => STEP.test(l));
-  if (stepAt < 0) return ["the backend job has no `Selftest sbt hang diagnostics` step"];
-  let cond = null;
-  for (let i = stepAt + 1; i < job.length && !/^\s*-\s*name:/.test(job[i]); i++) {
-    const m = /^\s*if:\s*matrix\.shard\s*==\s*(\d+)\s*$/.exec(job[i]);
-    if (m) cond = Number(m[1]);
-  }
-  if (cond === null)
-    return ["the `Selftest sbt hang diagnostics` step has no `if: matrix.shard == <n>` condition"];
-  return cond === last
-    ? []
-    : [
-        `the hang-diagnostics selftest runs on leg ${cond} but the last backend matrix leg is ${last} (shard: [${legs.join(", ")}])`,
-      ];
+function selftestProblems(jobs) {
+  const found = Object.entries(jobs).flatMap(([id, job]) =>
+    (job.steps ?? []).map((step, at) => ({ id, job, step, at })).filter((s) => isSelftest(s.step)),
+  );
+  if (found.length !== 1)
+    return [`expected one \`${STEP_NAME}\` step running the selftest, found ${found.length}`];
+  const { id, job, step, at } = found[0];
+  const problems = [];
+  const bad = (msg) => problems.push(`${id}: ${msg}`);
+  if (!KEPT_JOBS.includes(id))
+    bad(`the selftest sits in a job a reused main run skips (not one of ${KEPT_JOBS.join(", ")})`);
+  if (job.if !== undefined) bad(`the selftest's job has a condition (${job.if})`);
+  if (step.name !== STEP_NAME || step.run !== STEP_RUN)
+    bad(`the selftest step must be named \`${STEP_NAME}\` and run \`${STEP_RUN}\``);
+  if (step.if !== STEP_IF)
+    bad(`the selftest step's condition must be \`${STEP_IF}\`, is ${step.if}`);
+  if (step["continue-on-error"] !== undefined || job["continue-on-error"] !== undefined)
+    bad("a failing selftest must fail the job (no continue-on-error)");
+  const before = job.steps.slice(0, at);
+  const decide = before.find((s) => s.id === DECIDE_ID);
+  if (!decide || decide.run !== DECIDE_RUN || decide.if !== undefined)
+    bad(`an unconditional step \`id: ${DECIDE_ID}\` running \`${DECIDE_RUN}\` must come first`);
+  const checkout = before.find((s) => String(s.uses).startsWith("actions/checkout@"));
+  if (checkout?.with?.["fetch-depth"] !== 2)
+    bad("the job's checkout needs `fetch-depth: 2` (the PR merge commit and its first parent)");
+  return problems;
 }
+
+const isSelftest = (step) =>
+  String(step.name).startsWith(STEP_NAME) || /selftest:ci-sbt(?![\w-])/.test(step.run ?? "");
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = join(dirname(fileURLToPath(import.meta.url)), "..");

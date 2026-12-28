@@ -61,8 +61,9 @@ class V171TwitchGrantNonSuperuserSpec extends AnyWordSpec with Matchers with Bef
       scalar(c, "SELECT string_agg(version, ',' ORDER BY installed_rank) FROM flyway_schema_history WHERE version IN ('169', '170', '171')") shouldBe
         "169,170,171"
       val check = scalar(c, "SELECT pg_get_constraintdef(oid) FROM pg_constraint WHERE conname = 'data_sources_source_type_check'")
+      // The database is at the latest version, so later migrations' kinds follow V171's (HEL-542: V175 adds `snowflake`, also as a non-superuser).
       "'([a-z0-9_]+)'".r.findAllMatchIn(check).map(_.group(1)).toVector shouldBe
-        Vector("rest_api", "csv", "dataset", "sql", "text", "pdf", "image", "bigquery", "gcs", "s3", "webhook", "twitch")
+        Vector("rest_api", "csv", "dataset", "sql", "text", "pdf", "image", "bigquery", "gcs", "s3", "webhook", "twitch", "snowflake")
     }
 
     "force row-level security on both tables" in app { c =>

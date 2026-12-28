@@ -1,0 +1,68 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] BigQueryReadHeapSpec:
+[info] the row estimate
+MEASURED S8 (50 strings of 8 chars, 25001 rows)               estimate    165.72 MB  RestRowEstimate    247.01 MB  retained    165.93 MB  ratio 0.9987  BYTES key=S8 rows=25001 estimate=173768632 retained=173991896
+[info] - should be at least 1.10 times the retained heap of the built rows: S8 (50 strings of 8 chars, 25001 rows) *** FAILED ***
+[info]   0.9987168137991899 was not greater than or equal to 1.1 (BigQueryReadHeapSpec.scala:50)
+MEASURED S9 (50 strings of 9 chars, 25001 rows)               estimate    176.21 MB  RestRowEstimate    249.40 MB  retained    175.41 MB  ratio 1.0046  BYTES key=S9 rows=25001 estimate=184769072 retained=183928512
+[info] - should be at least 1.10 times the retained heap of the built rows: S9 (50 strings of 9 chars, 25001 rows) *** FAILED ***
+[info]   1.004570036428066 was not greater than or equal to 1.1 (BigQueryReadHeapSpec.scala:50)
+MEASURED S12 (50 strings of 12 chars, 25001 rows)             estimate    176.21 MB  RestRowEstimate    256.55 MB  retained    175.47 MB  ratio 1.0042  BYTES key=S12 rows=25001 estimate=184769072 retained=183992600
+[info] - should be at least 1.10 times the retained heap of the built rows: S12 (50 strings of 12 chars, 25001 rows) *** FAILED ***
+[info]   1.0042201262442076 was not greater than or equal to 1.1 (BigQueryReadHeapSpec.scala:50)
+MEASURED N50 (50 null strings, 25001 rows)                    estimate     81.79 MB  RestRowEstimate    227.94 MB  retained     89.57 MB  ratio 0.9131  BYTES key=N50 rows=25001 estimate=85765112 retained=93925216
+[info] - should be at least 1.10 times the retained heap of the built rows: N50 (50 null strings, 25001 rows) *** FAILED ***
+[info]   0.9131212644749201 was not greater than or equal to 1.1 (BigQueryReadHeapSpec.scala:50)
+MEASURED NUM50 (25 INT64 + 25 FLOAT64, 25001 rows)            estimate    188.01 MB  RestRowEstimate    227.94 MB  retained    185.05 MB  ratio 1.0160  BYTES key=NUM50 rows=25001 estimate=197144567 retained=194041648
+[info] - should be at least 1.10 times the retained heap of the built rows: NUM50 (25 INT64 + 25 FLOAT64, 25001 rows) *** FAILED ***
+[info]   1.015990994881676 was not greater than or equal to 1.1 (BigQueryReadHeapSpec.scala:50)
+MEASURED L40 (50 strings of 40 chars, 5000 rows)              estimate     41.54 MB  RestRowEstimate     64.66 MB  retained     40.86 MB  ratio 1.0167  BYTES key=L40 rows=5000 estimate=43561682 retained=42847632
+[info] - should be at least 1.10 times the retained heap of the built rows: L40 (50 strings of 40 chars, 5000 rows) *** FAILED ***
+[info]   1.0166648649334926 was not greater than or equal to 1.1 (BigQueryReadHeapSpec.scala:50)
+MEASURED narrow (1 short string, 20000 rows)                  estimate      5.09 MB  RestRowEstimate      6.85 MB  retained      3.90 MB  ratio 1.3046  BYTES key=narrow rows=20000 estimate=5340230 retained=4093232
+[info] - should be at least 1.10 times the retained heap of the built rows: narrow (1 short string, 20000 rows)
+MEASURED wide (50 short strings, 2000 rows)                   estimate     13.27 MB  RestRowEstimate     19.62 MB  retained     13.27 MB  ratio 0.9999  BYTES key=wide rows=2000 estimate=13911682 retained=13913608
+[info] - should be at least 1.10 times the retained heap of the built rows: wide (50 short strings, 2000 rows) *** FAILED ***
+[info]   0.99986157436662 was not greater than or equal to 1.1 (BigQueryReadHeapSpec.scala:50)
+MEASURED numbers (INT64 + FLOAT64 + NUMERIC, 20000 rows)      estimate     13.58 MB  RestRowEstimate     13.81 MB  retained     10.04 MB  ratio 1.3532  BYTES key=numbers rows=20000 estimate=14240692 retained=10523664
+[info] - should be at least 1.10 times the retained heap of the built rows: numbers (INT64 + FLOAT64 + NUMERIC, 20000 rows)
+MEASURED timestamps (short epoch, 20000 rows)                 estimate      5.59 MB  RestRowEstimate      7.40 MB  retained      4.26 MB  ratio 1.3115  BYTES key=timestamps rows=20000 estimate=5860236 retained=4468280
+[info] - should be at least 1.10 times the retained heap of the built rows: timestamps (short epoch, 20000 rows)
+MEASURED nulls (10 NULLABLE columns, 20000 rows)              estimate     15.07 MB  RestRowEstimate     38.91 MB  retained     15.35 MB  ratio 0.9818  BYTES key=nulls rows=20000 estimate=15802322 retained=16095000
+[info] - should be at least 1.10 times the retained heap of the built rows: nulls (10 NULLABLE columns, 20000 rows) *** FAILED ***
+[info]   0.98181559490525 was not greater than or equal to 1.1 (BigQueryReadHeapSpec.scala:50)
+MEASURED long text (1 string, ("t"+i)*100000: 9 rows of 200000 and 31 of 300000 chars, 40 rows) estimate     11.84 MB  RestRowEstimate     21.18 MB  retained     10.59 MB  ratio 1.1173  BYTES key=long text rows=40 estimate=12411392 retained=11107920
+[info] - should be at least 1.10 times the retained heap of the built rows: long text (1 string, ("t"+i)*100000: 9 rows of 200000 and 31 of 300000 chars, 40 rows)
+MEASURED nested (repeated record, 20 elements, 300 rows)      estimate      2.57 MB  RestRowEstimate      1.24 MB  retained      0.64 MB  ratio 3.9865  BYTES key=nested rows=300 estimate=2696076 retained=676296
+[info] - should be at least 1.10 times the retained heap of the built rows: nested (repeated record, 20 elements, 300 rows)
+MEASURED W8 (50 strings of 8 chars incl. U+0416, 25001 rows)  estimate    176.21 MB  RestRowEstimate    247.01 MB  retained    175.46 MB  ratio 1.0043  BYTES key=W8 rows=25001 estimate=184769072 retained=183983944
+[info] - should be at least 1.10 times the retained heap of the built rows: W8 (50 strings of 8 chars incl. U+0416, 25001 rows) *** FAILED ***
+[info]   1.0042673723746243 was not greater than or equal to 1.1 (BigQueryReadHeapSpec.scala:50)
+MEASURED long text characters: total 11100000, rows of 200000: 9, rows of 300000: 31
+[info] - should carry the long-text fixture's real size: 9 rows of 200000 and 31 of 300000 characters
+[info] the schema estimate
+MEASURED schema 10000 short-named fields                 estimate     2.268 MB  retained     0.354 MB  ratio   6.40
+[info] - should be at least the retained heap of a parsed schema: many short-named fields, and nested single-field records
+[info] rendering one large nested cell
+MEASURED schema 300 nested single-field records          estimate     0.068 MB  retained     0.021 MB  ratio   3.27
+MEASURED one nested cell of 20000 elements: estimate     8.35 MB  peak during rendering above baseline     8.21 MB  (raw cell stays live: 30.49 MB by the REST walk)
+[info] - should peak at a measured multiple of its estimate, reported for the record
+[info] [hel1468-guard] ScalaTest summary: failed=9 aborted=0 unreadable=0
+[info] Run completed in 12 seconds, 788 milliseconds.
+[info] Total number of tests run: 17
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 8, failed 9, canceled 0, ignored 0, pending 0
+[info] *** 9 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.BigQueryReadHeapSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 16 s, cache 93%, 27 disk cache hits, 2 onsite tasks

@@ -1,0 +1,5 @@
+--- a/frontend/src/features/sources/state/sourceSamplesSlice.ts
++++ b/frontend/src/features/sources/state/sourceSamplesSlice.ts
+@@ -87 +87 @@
+-        refused: !load && isSourceReadBilled(err),
++        refused: false,

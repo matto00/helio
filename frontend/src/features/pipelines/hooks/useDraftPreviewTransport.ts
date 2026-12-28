@@ -9,6 +9,13 @@ import { NO_TRANSPORT, type ServerStepResult, type TransportView } from "../stat
 import type { DraftPreviewLine, DraftPreviewRequest } from "../types/draftPreview";
 
 const FAILED_COPY = "Preview unavailable. It will retry on your next change.";
+/** HEL-2288: without a draft there is no next change to retry on. */
+const FAILED_SAVED_COPY = "Preview unavailable. Run the pipeline to see these rows.";
+
+const tooLargeCopy = (cap: string, draft: boolean) =>
+  draft
+    ? `Too large to preview before saving (${cap}). It runs on Save & run.`
+    : `Too large to preview here (${cap}). These rows are shown after a run.`;
 
 interface State {
   /** The request key the answers below belong to. */
@@ -81,18 +88,25 @@ export function useDraftPreviewTransport({
   pipelineId,
   enabled,
   built,
+  draft = true,
 }: {
   pipelineId: string;
-  /** A draft exists. */
+  /** A draft exists, or (HEL-2288) a billed node has its samples and the caller may edit. */
   enabled: boolean;
   /** `null` when every step is client-evaluable. */
   built: BuiltDraftPreview | null;
+  /** A draft exists: chooses the words of a failure. */
+  draft?: boolean;
 }): TransportView {
   const [state, dispatch] = useReducer(reducer, INITIAL);
   const schedulerRef = useRef<DraftPreviewScheduler | null>(null);
   const keyByRequest = useRef(new WeakMap<DraftPreviewRequest, string>());
   const latestKey = useRef<string | null>(null);
   const firedKey = useRef<string | null>(null);
+  const draftRef = useRef(draft);
+  useEffect(() => {
+    draftRef.current = draft;
+  }, [draft]);
 
   useEffect(() => {
     if (!enabled || pipelineId === "") return undefined;
@@ -123,10 +137,7 @@ export function useDraftPreviewTransport({
           dispatch({
             type: "failed",
             key: latestKey.current,
-            failure: {
-              kind: "tooLarge",
-              message: `Too large to preview before saving (${cap}). It runs on Save & run.`,
-            },
+            failure: { kind: "tooLarge", message: tooLargeCopy(cap, draftRef.current) },
           });
       },
     });
@@ -157,7 +168,12 @@ export function useDraftPreviewTransport({
       pending: !(answered && state.ended),
       results: answered ? state.results : NO_TRANSPORT.results,
       rows: answered ? state.rows : NO_TRANSPORT.rows,
-      failure: answered ? state.failure : null,
+      failure:
+        answered && state.failure !== null
+          ? !draft && state.failure.kind === "failed"
+            ? { kind: "failed", message: FAILED_SAVED_COPY }
+            : state.failure
+          : null,
     };
-  }, [enabled, builtKey, state]);
+  }, [enabled, builtKey, state, draft]);
 }

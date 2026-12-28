@@ -15,8 +15,12 @@ import { createColumnOrderResolver } from "../state/draftColumnOrder";
 import { createInputOrderer, type InputOrderer } from "../state/inputFrameOrder";
 import { buildDraftPreviewRequest } from "../state/draftPreviewRequest";
 import { createViewTracker, type DraftStepView } from "../state/draftStepView";
+import { useBilledSourceIds } from "../state/billedSources";
+import type { NodeSample } from "../state/nodeSample";
 import type { PipelineRoot, RootSourceSchema, SchemaField } from "../types/pipelineStep";
 import type { Step } from "../types/step";
+import { NO_NODE_SAMPLES, useBilledNodeSamples } from "./useBilledNodeSamples";
+import { useBilledTransportDefs } from "./useBilledTransportDefs";
 import { useDraftPreviewTransport } from "./useDraftPreviewTransport";
 
 /** What a draft remembers between renders: the last good frame per step and the walker's reuse state. Owned by the page
@@ -37,8 +41,11 @@ export function createDraftFrameMemory(): DraftFrameMemory {
 }
 
 export interface DraftFrames {
-  /** Every step's displayed view; `null` while no draft exists (nothing displayed changes from the saved pipeline). */
+  /** Every step's displayed view; `null` while no draft exists and no source is billed per read (nothing displayed changes
+   *  from the saved pipeline). Without a draft only a billed step's view is shown (HEL-2288). */
   views: ReadonlyMap<string, DraftStepView> | null;
+  /** HEL-2288: the sample state of every billed node (step ids and root ids). */
+  billed: ReadonlyMap<string, NodeSample>;
   /** The saved pipeline's per-step count over the SAME sample, for the "saved -> draft" display. */
   baseCounts: ReadonlyMap<string, number> | null;
   /** A root's sample is the first 1,000 rows of a larger source: the counts are over the sample. */
@@ -63,6 +70,7 @@ const NO_NAMES = (): undefined => undefined;
 
 const NONE: DraftFrames = {
   views: null,
+  billed: NO_NODE_SAMPLES,
   baseCounts: null,
   baseRows: null,
   rootRows: new Map(),
@@ -92,6 +100,7 @@ export function usePipelineDraftFrames({
   memory,
   sourceSchemas = NO_SOURCE_SCHEMAS,
   savedOutputNames = NO_NAMES,
+  canEdit = false,
 }: {
   pipelineId: string;
   roots: PipelineRoot[];
@@ -112,8 +121,14 @@ export function usePipelineDraftFrames({
   sourceSchemas?: readonly RootSourceSchema[];
   /** HEL-1732: a step's output column names in the saved analyze. */
   savedOutputNames?: (stepId: string) => readonly string[] | undefined;
+  /** HEL-2288: the caller may edit, so server-only steps of a billed node may be asked of `/draft-preview` without a draft. */
+  canEdit?: boolean;
 }): DraftFrames {
   const { walker, tracker, orderer } = memory;
+  const billedIds = useBilledSourceIds(pipelineId);
+  const billed = useBilledNodeSamples(pipelineId, roots, draftSteps);
+  // HEL-2288 (design.md D5): a billed node is shown from the samples in the browser, with or without a draft.
+  const evaluate = hasDraft || billed.size > 0;
   const rawRootFrames = useAppSelector((state) => selectRootFrames(state, roots));
   const rawSavedRootFrames = useAppSelector((state) => selectRootFrames(state, savedRoots));
   // A store without the sources slice (a hook-level test store) has no declared orders to offer.
@@ -160,6 +175,8 @@ export function usePipelineDraftFrames({
   );
   const sampleLoading = useAppSelector((state) =>
     roots.some((r) => {
+      // HEL-2288: nothing captures a billed source by itself, so no other node waits for it.
+      if (billedIds.has(r.dataSourceId)) return false;
       const entry = state.sourceSamples.entries[r.dataSourceId];
       return entry === undefined || entry.status === "loading";
     }),
@@ -168,14 +185,14 @@ export function usePipelineDraftFrames({
     roots.some((r) => state.sourceSamples.entries[r.dataSourceId]?.sample?.truncated === true),
   );
 
-  const walkBase = hasDraft || needBase;
+  const walkBase = evaluate || needBase;
   const baseDefs = useMemo(
     () => (walkBase ? toStepDefinitions(baseSteps) : null),
     [baseSteps, walkBase],
   );
   const draftDefs = useMemo(
-    () => (hasDraft ? toStepDefinitions(draftSteps) : null),
-    [draftSteps, hasDraft],
+    () => (evaluate ? toStepDefinitions(draftSteps) : null),
+    [draftSteps, evaluate],
   );
   const baseWalk = useMemo(
     () => (baseDefs === null ? null : evaluatePipeline(baseDefs, savedRootFrames, { sources })),
@@ -186,29 +203,63 @@ export function usePipelineDraftFrames({
     [walker, draftDefs, rootFrames, sources],
   );
 
+  // Without a draft only a billed node's server-only steps are asked for, and only once it has its samples.
+  const transportDefs = useBilledTransportDefs({
+    defs: draftDefs,
+    steps: draftSteps,
+    billed,
+    hasDraft,
+    canEdit,
+  });
   const built = useMemo(
     () =>
-      draftDefs === null || draftWalk === null
+      transportDefs === null || draftWalk === null
         ? null
         : buildDraftPreviewRequest({
-            defs: draftDefs,
+            defs: transportDefs,
             walk: draftWalk,
             rootFrames,
             sources,
             focusStepId,
             outputNodeStepIds,
           }),
-    [draftDefs, draftWalk, rootFrames, sources, focusStepId, outputNodeStepIds],
+    [transportDefs, draftWalk, rootFrames, sources, focusStepId, outputNodeStepIds],
   );
-  const transport = useDraftPreviewTransport({ pipelineId, enabled: hasDraft, built });
+  const transport = useDraftPreviewTransport({
+    pipelineId,
+    enabled: transportDefs !== null,
+    built,
+    draft: hasDraft,
+  });
+
+  const sourceName = useMemo(() => {
+    const names = new Map<string, string>(sourceItems.map((s) => [s.id, s.name]));
+    for (const r of [...savedRoots, ...roots]) names.set(r.dataSourceId, r.dataSourceName);
+    return (sourceId: string) => names.get(sourceId) ?? "The joined source";
+  }, [sourceItems, roots, savedRoots]);
 
   const views = useMemo(() => {
     if (draftWalk === null) {
       tracker.reset();
       return null;
     }
-    return tracker.derive(draftWalk, baseWalk, transport, sampleLoading);
-  }, [tracker, draftWalk, baseWalk, transport, sampleLoading]);
+    return tracker.derive(draftWalk, baseWalk, transport, sampleLoading, {
+      hasDraft,
+      billed,
+      serverPreview: hasDraft || canEdit,
+      sourceName,
+    });
+  }, [
+    tracker,
+    draftWalk,
+    baseWalk,
+    transport,
+    sampleLoading,
+    hasDraft,
+    billed,
+    canEdit,
+    sourceName,
+  ]);
 
   const base = useMemo(() => {
     if (baseWalk === null) return null;
@@ -232,7 +283,7 @@ export function usePipelineDraftFrames({
         : { ...NONE, baseRows: base?.rows ?? null, rootRows, sampleTruncated };
     }
     const inputSchemaOf = (step: Step, saved: readonly SchemaField[]): SchemaField[] | null => {
-      if (draftWalk === null) return null;
+      if (draftWalk === null || !hasDraft) return null;
       const parent = step.parentStepId ?? null;
       let frame: Frame | undefined;
       if (parent !== null) {
@@ -255,6 +306,7 @@ export function usePipelineDraftFrames({
     });
     return {
       views,
+      billed,
       baseCounts: base?.counts ?? null,
       baseRows: base?.rows ?? null,
       rootRows,
@@ -275,5 +327,7 @@ export function usePipelineDraftFrames({
     roots,
     savedRoots,
     savedOutputNames,
+    billed,
+    hasDraft,
   ]);
 }

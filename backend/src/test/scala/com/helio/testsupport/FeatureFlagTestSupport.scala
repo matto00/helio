@@ -12,7 +12,7 @@ object FeatureFlagTestSupport {
 
   private def sheets(tiers: String): FeatureFlagResolver =
     FeatureFlagResolver.build(
-      overrideSpec = Some(s"googleSheets=$tiers;gcsSource=$tiers;bigquerySource=$tiers;s3Source=$tiers;webhookSource=$tiers;twitchSource=$tiers"),
+      overrideSpec = Some(s"googleSheets=$tiers;gcsSource=$tiers;bigquerySource=$tiers;s3Source=$tiers;webhookSource=$tiers;twitchSource=$tiers;snowflakeSource=$tiers"),
       log = FeatureFlagLog.Silent
     )
 

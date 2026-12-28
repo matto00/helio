@@ -1,0 +1,65 @@
+diff --git a/backend/src/main/scala/com/helio/services/pipelines/BilledNodeReads.scala b/backend/src/main/scala/com/helio/services/pipelines/BilledNodeReads.scala
+index fe025c467..b75338f23 100644
+--- a/backend/src/main/scala/com/helio/services/pipelines/BilledNodeReads.scala
++++ b/backend/src/main/scala/com/helio/services/pipelines/BilledNodeReads.scala
+@@ -77,7 +77,7 @@ object BilledNodeReads {
+     stepRepo
+       .listByPipelineInternal(pipelineId)
+       .map(_.flatMap(secondarySourceIdOf))
+-      .recover { case _: IllegalStateException => Vector.empty[String] }
++      // MUTATION M-fallback
+       .flatMap { secondaries =>
+         val used = (rootSourceIds ++ secondaries).distinct
+         billedAmong(used, dataSourceRepo).map(billed => Some(used.filter(billed)).filter(_.nonEmpty))
+diff --git a/backend/src/main/scala/com/helio/services/pipelines/PipelineRunBackfill.scala b/backend/src/main/scala/com/helio/services/pipelines/PipelineRunBackfill.scala
+index 8f75c4372..832660c45 100644
+--- a/backend/src/main/scala/com/helio/services/pipelines/PipelineRunBackfill.scala
++++ b/backend/src/main/scala/com/helio/services/pipelines/PipelineRunBackfill.scala
+@@ -125,7 +125,7 @@ private[pipelines] final class PipelineRunBackfill(
+           case None      => allRoots
+         }
+         if (roots.isEmpty) Future.successful(())
+-        else BilledNodeReads.rootsFor(BilledNodeReads.Reads(roots.map(_._1), Vector.empty), allRoots, Set.empty).fold(
++        else BilledNodeReads.rootsFor(BilledNodeReads.Reads(Vector.empty, Vector.empty), allRoots, Set.empty) /* MUTATION M-backfillroot */.fold(
+           _ => skippedAsBilled(pipelineId),
+           _ => backend
+           // HEL-1108 (C11): threaded for uniformity only -- this arm executes with
+diff --git a/backend/src/main/scala/com/helio/services/pipelines/PipelineRunPreview.scala b/backend/src/main/scala/com/helio/services/pipelines/PipelineRunPreview.scala
+index a9282b163..c919f930f 100644
+--- a/backend/src/main/scala/com/helio/services/pipelines/PipelineRunPreview.scala
++++ b/backend/src/main/scala/com/helio/services/pipelines/PipelineRunPreview.scala
+@@ -197,7 +197,7 @@ private[pipelines] final class PipelineRunPreview(
+                 // HEL-1516: re-verify access right before the source-level execution (any grant suffices).
+                 guardedExecution(pipelineId, user, requireEditor = false) {
+                 // HEL-2288: after the access checks, before any read.
+-                BilledNodeReads.rootsFor(BilledNodeReads.ofRoot(selectedRoot._1), roots, Set.empty).fold(err => Future.successful(Left(err)), _ =>
++                BilledNodeReads.rootsFor(BilledNodeReads.Reads(Vector.empty, Vector.empty), roots, Set.empty) /* MUTATION M-rootarm */.fold(err => Future.successful(Left(err)), _ =>
+                 backend
+                   .execute(pipeline, Vector(selectedRoot), Vector.empty, dataSourceRepo, new AssertionSink, truncationSink,
+                     retain = Set(RootKey(selectedRoot._1)), ownerUserId = Some(pipeline.ownerId.value))
+@@ -280,10 +280,10 @@ private[pipelines] final class PipelineRunPreview(
+                       // run path's sink.
+                       // HEL-2288: after the access checks, before any read. A billed node is refused; a billed root this node does
+                       // not read is left out of the roots, and the truncation notice then names the first root that is read.
+-                      BilledNodeReads.rootsForStep(pipelineId, sortedSteps.toVector, target, roots, pipelineStepRepo, dataSourceRepo).flatMap {
++                      BilledNodeReads.rootsForStep(pipelineId, sortedSteps.toVector, target, roots, pipelineStepRepo, dataSourceRepo).map(_.left.flatMap(_ => Right(roots)) /* MUTATION M-step */).flatMap {
+                         case Left(err) => Future.successful(Left(err))
+                         case Right(nodeRoots) =>
+-                      val dataSource = nodeRoots.head._2
++                      val dataSource = roots.head._2 // MUTATION M-notice
+                       backend
+                         .execute(pipeline, nodeRoots, slicedSteps.toVector, dataSourceRepo, new AssertionSink, truncationSink,
+                           retain = Set(StepKey(target.id.value)), ownerUserId = Some(pipeline.ownerId.value))
+diff --git a/backend/src/main/scala/com/helio/services/pipelines/draft/DraftSaveService.scala b/backend/src/main/scala/com/helio/services/pipelines/draft/DraftSaveService.scala
+index 640a6bbdf..2631190cb 100644
+--- a/backend/src/main/scala/com/helio/services/pipelines/draft/DraftSaveService.scala
++++ b/backend/src/main/scala/com/helio/services/pipelines/draft/DraftSaveService.scala
+@@ -197,7 +197,7 @@ final class DraftSaveService(
+         ).flatMap { case (fingerprint, defn) =>
+           val response = support.toSummaryResponse(summary).copy(fingerprint = Some(fingerprint), definition = defn.map { case (s, o, _) => reads.json(s, o) })
+           BilledNodeReads.billedSourceIds(pipelineId, response.roots.map(_.dataSourceId), pipelineStepRepo, dataSourceRepo)
+-            .map(ids => Right(response.copy(billedSourceIds = ids)))
++            .map(_ => Right(response)) // MUTATION M-read
+         }.recover {
+           case _: PipelineDefinitionGone => Left(ServiceError.NotFound(s"Pipeline not found: ${pipelineId.value}"))
+         }

@@ -35,7 +35,7 @@ read failed, absent when it succeeded). `DataSourceKind.parseKind("bigquery")` S
 - **THEN** the response is `400`, nothing is stored, and no request reaches that host or any token endpoint
 
 #### Scenario: A sample over a BigQuery source returns its rows
-- **WHEN** `GET /api/data-sources/:id/sample` is called for a `bigquery` source and BigQuery answers with rows
+- **WHEN** `GET /api/data-sources/:id/sample?load=true` is called for a `bigquery` source and BigQuery answers with rows
 - **THEN** the sample returns those rows, not an "Unsupported source type" error
 
 ### Requirement: The service-account key is never returned

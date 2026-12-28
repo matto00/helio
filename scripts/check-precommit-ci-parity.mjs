@@ -61,6 +61,74 @@ export function parseHookScripts(hookText) {
 }
 
 /**
+ * HEL-2298: the one allowed early exit of the hook. A commit of report files under openspec/changes/ skips the code
+ * checks; scripts/precommit-scope.mjs decides, and this line is the only way the hook may ask it.
+ */
+export const SKIP_CONDITION = 'if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ]; then';
+
+/**
+ * The checks a report-only commit still runs. `check:openspec` and `check:no-credential-leak` read the report files;
+ * `check:repo-integrity` and `check:spec-structure` do not: they look at the repository and the specs, and are cheap.
+ */
+export const ALWAYS_RUN = [
+  "check:repo-integrity",
+  "check:spec-structure",
+  "check:openspec",
+  "check:no-credential-leak",
+];
+
+/** A line that runs one check and lets `set -e` stop the hook when it fails. */
+const CHECK_LINE = /^npm (test|run [\w:.-]+)$/;
+
+/** The line numbers (within `lines`) of the one allowed report-only block, or none if it isn't there in full. */
+function skipBlock(lines) {
+  const at = lines.indexOf(SKIP_CONDITION);
+  if (at < 0) return new Set();
+  let end = at + 1;
+  while (/^echo "[^"$`\\]*"$/.test(lines[end])) end++;
+  if (lines[end] !== "exit 0" || lines[end + 1] !== "fi") return new Set();
+  return new Set(Array.from({ length: end + 2 - at }, (_, i) => at + i));
+}
+
+/**
+ * A check can be skipped in too many ways to list, so the hook may hold only these lines (comments and blank lines
+ * aside): `set -e`, before the first check; `npm run <name>` or `npm test`; and the one block `SKIP_CONDITION` / echo
+ * lines / `exit 0` / `fi`, after every ALWAYS_RUN check.
+ */
+export function checkHookShape(hookText) {
+  const lines = hookText
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l !== "" && !l.startsWith("#"));
+  const block = skipBlock(lines);
+  const errors = [];
+
+  const other = lines.filter((l, i) => !block.has(i) && l !== "set -e" && !CHECK_LINE.test(l));
+  if (other.length > 0) {
+    errors.push(
+      `.husky/pre-commit may hold only \`set -e\`, \`npm run <name>\`, \`npm test\` and one block ` +
+        `\`${SKIP_CONDITION}\`, echo lines, \`exit 0\`, \`fi\` (other lines: ${other.join(" | ")})`,
+    );
+  }
+
+  const setE = lines.indexOf("set -e");
+  const firstCheck = lines.findIndex((l) => CHECK_LINE.test(l));
+  if (setE < 0 || (firstCheck >= 0 && setE > firstCheck)) {
+    errors.push(".husky/pre-commit: `set -e` must stand before the first check");
+  }
+
+  if (block.size > 0) {
+    const before = lines.slice(0, Math.min(...block));
+    for (const name of ALWAYS_RUN.filter((n) => !before.includes(`npm run ${n}`))) {
+      errors.push(
+        `.husky/pre-commit: \`npm run ${name}\` must always run and must stand before the report-only exit`,
+      );
+    }
+  }
+  return errors;
+}
+
+/**
  * Resolve each hook script name to its underlying `node <path>` invocations
  * via the repo's own package.json `scripts` map -- the single source of
  * truth, so no separate name-to-path table can fall out of sync with it.
@@ -130,6 +198,8 @@ export function checkPrecommitCiParity({ hookText, ciYamlText, packageJsonScript
         `ci-complete's needs or ci-complete itself (${scannedJobs.join(", ")}): ${uncovered.sort().join(", ")}`,
     );
   }
+
+  errors.push(...checkHookShape(hookText));
 
   return {
     errors,

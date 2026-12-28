@@ -16,10 +16,11 @@ import scala.collection.mutable.ArrayBuffer
 class BigQueryReadHeapSpec extends AnyWordSpec with Matchers {
 
   private val memory = ManagementFactory.getMemoryMXBean
-  private def usedAfterGc(): Long = { System.gc(); Thread.sleep(40); System.gc(); memory.getHeapMemoryUsage.getUsed }
+  private def usedAfterGc(): Long =
+    if (!measuring) 0L else { System.gc(); Thread.sleep(40); System.gc(); memory.getHeapMemoryUsage.getUsed }
   private val Mb = 1048576.0
   // Heap-dependent assertions run only as an opt-in measurement (HELIO_MEASURE=1), as in `DefaultReadHeapSpec`, so a slow CI runner cannot block a
-  // merge. Without the flag the shapes are still built and reported.
+  // merge. Without the flag the shapes are still built and reported, with no forced GC, sampler or reading (every retained figure is 0).
   private val measuring = sys.env.get("HELIO_MEASURE").contains("1")
   private val Margin    = 1.10
 
@@ -63,14 +64,16 @@ class BigQueryReadHeapSpec extends AnyWordSpec with Matchers {
       val manyJson = JsObject("fields" -> JsArray((1 to 10000).map(i => JsObject("name" -> JsString(s"c$i"), "type" -> JsString("STRING"), "mode" -> JsString("NULLABLE"))).toVector))
       def nest(d: Int): JsValue = JsObject("name" -> JsString(s"n$d"), "type" -> JsString("RECORD"), "mode" -> JsString("NULLABLE"), "fields" -> JsArray(if (d == 0) Vector.empty else Vector(nest(d - 1))))
       val deepJson = JsObject("fields" -> JsArray(Vector(nest(300))))
-      for ((name, json) <- Seq("10000 short-named fields" -> manyJson, "300 nested single-field records" -> deepJson)) {
+      def depth(fields: Vector[BqField]): Int = fields.map(f => 1 + depth(f.fields)).maxOption.getOrElse(0)
+      // (top-level fields, levels) each wire schema must parse to.
+      for ((name, json, expected) <- Seq(("10000 short-named fields", manyJson, (10000, 1)), ("300 nested single-field records", deepJson, (1, 301)))) {
         val base   = usedAfterGc()
         val fields = BigQueryTypes.parseSchema(json)
         val retained = usedAfterGc() - base // the wire JSON `json` stays live, so only the parsed fields are counted
         val estimate = BigQueryRowEstimate.schemaBytes(fields)
         val line = f"schema $name%-40s estimate ${estimate / Mb}%9.3f MB  retained ${retained / Mb}%9.3f MB  ratio ${estimate.toDouble / retained}%6.2f"
         report += line; println(s"MEASURED $line")
-        fields should not be empty
+        (fields.size, depth(fields)) shouldBe expected
         if (measuring) estimate.toDouble / retained should be >= 1.0
       }
     }
@@ -85,7 +88,7 @@ class BigQueryReadHeapSpec extends AnyWordSpec with Matchers {
       val peak   = new AtomicLong(0L)
       val done   = new AtomicBoolean(false)
       val sampler = new Thread(() => while (!done.get) { peak.accumulateAndGet(usedAfterGc(), math.max(_, _)); Thread.sleep(5) })
-      sampler.setDaemon(true); sampler.start()
+      sampler.setDaemon(true); if (measuring) sampler.start()
       val built = (1 to 5).map(_ => BigQueryTypes.row(fields, raw)).last
       done.set(true); sampler.join()
       val estimate = BigQueryRowEstimate.rowBytes(fields, raw)

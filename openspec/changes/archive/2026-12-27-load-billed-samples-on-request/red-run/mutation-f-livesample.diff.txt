@@ -1,0 +1,5 @@
+--- a/frontend/src/features/pipelines/hooks/useLiveSampleState.ts
++++ b/frontend/src/features/pipelines/hooks/useLiveSampleState.ts
+@@ -26 +26 @@
+-    if (billed.has(root.dataSourceId)) continue;
++    void billed;

@@ -1,0 +1,26 @@
+# command: env HELIO_JEST_MAX_WORKERS=2 TMPDIR=/tmp/claude-1000/s/557565933350/scratchpad/HEL-2298 git commit -F /home/matt/Development/helio/.concertino/scratch/HEL-2298/exec/commit-msg-report.txt
+# at: 2026-12-27T16:38:34-08:00  commit: 2fec94d69  load: 5.47 5.50 4.59
+
+> helio@0.7.4 check:repo-integrity
+> node scripts/check-repo-integrity.mjs
+
+
+> helio@0.7.4 check:spec-structure
+> node scripts/check-spec-structure.mjs
+
+spec-structure check passed (634 canonical specs, 0 issues)
+
+> helio@0.7.4 check:openspec
+> node scripts/check-openspec-hygiene.mjs
+
+openspec/ is clean
+
+> helio@0.7.4 check:no-credential-leak
+> node scripts/check-no-credential-in-agent-surface.mjs
+
+check-no-credential-in-agent-surface: OK (23489 files scanned: 42 assistant-surface, 73 fixture, 293 mcp, 23054 delivery-evidence, 27 docs, 0 violations)
+pre-commit: only report files under openspec/changes/, code checks skipped
+[task/faster-self-tests/HEL-2298 934f17bba] HEL-2298 Record the hook timings of the code commit
+ 3 files changed, 1278 insertions(+), 1 deletion(-)
+ create mode 100644 openspec/changes/faster-self-tests-and-slow-specs/evidence/hook-mixed-commit.txt
+# exit: 0  wall_seconds: 2.9  load_after: 5.47 5.50 4.59

@@ -25,6 +25,7 @@ object TwitchConnectorDriver {
     supportsIncremental = false,
     authKind = "oauth2",
     transport = ConnectorTransport.Http,
+    billedPerRead = false,
     requiredFields = Vector(ConnectorFieldDescriptor(name = "dataset", label = "Data", secret = false))
   )
 

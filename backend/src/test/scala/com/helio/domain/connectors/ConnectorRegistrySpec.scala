@@ -1,5 +1,6 @@
 package com.helio.domain.connectors
 
+import com.helio.api.protocols.sources.ConnectorMetadataResponse
 import com.helio.domain.connectors.{ConnectorRegistry, RestApiConnectorDriver, SqlConnectorDriver}
 import com.helio.domain.model.DataSourceKind
 import org.scalatest.matchers.should.Matchers
@@ -19,13 +20,13 @@ class ConnectorRegistrySpec extends AnyWordSpec with Matchers {
   // DataSourceKind.All. If either production value drifts from this set
   // (a kind added/removed on one side only), one of the assertions below fails.
   private val expectedKinds: Set[String] =
-    Set("csv", "rest_api", "sql", "dataset", "text", "pdf", "image", "bigquery", "gcs", "s3", "webhook", "twitch")
+    Set("csv", "rest_api", "sql", "dataset", "text", "pdf", "image", "bigquery", "gcs", "s3", "webhook", "twitch", "snowflake")
 
   "ConnectorRegistry.all" should {
 
     "contain exactly one entry per source kind, matching the independently-authored kind set" in {
       ConnectorRegistry.all.map(_.kind).toSet shouldBe expectedKinds
-      ConnectorRegistry.all should have size 12
+      ConnectorRegistry.all should have size 13
     }
 
     "equal DataSourceKind.All (pins the derivation invariant against a future literal-Set regression)" in {
@@ -45,6 +46,39 @@ class ConnectorRegistrySpec extends AnyWordSpec with Matchers {
     }
   }
 
+  "ConnectorRegistry billedPerRead" should {
+
+    // HEL-2288: compared in both directions, so a new kind needs a line here as well as an answer in its metadata.
+    "be answered for every kind" in {
+      ConnectorRegistry.all.map(m => m.kind -> m.billedPerRead).toMap shouldBe Map(
+        "rest_api" -> false,
+        "csv"      -> false,
+        "dataset"  -> false,
+        "sql"      -> false,
+        "text"     -> false,
+        "pdf"      -> false,
+        "image"    -> false,
+        "bigquery" -> true,
+        "gcs"      -> false,
+        "s3"       -> false,
+        "webhook"  -> false,
+        "twitch"   -> false,
+        "snowflake" -> true
+      )
+    }
+
+    "canonicalise the kind and answer true for one that is not registered" in {
+      ConnectorRegistry.billedPerRead("static") shouldBe false
+      ConnectorRegistry.billedPerRead("bigquery") shouldBe true
+      ConnectorRegistry.billedPerRead("a-kind-nobody-declared") shouldBe true
+    }
+
+    "reach the connector-types payload for every kind" in {
+      ConnectorRegistry.all.map(ConnectorMetadataResponse.fromDomain).map(r => r.kind -> r.billedPerRead) shouldBe
+        ConnectorRegistry.all.map(m => m.kind -> m.billedPerRead)
+    }
+  }
+
   "ConnectorRegistry transport" should {
 
     "declare http for rest_api and bigquery, sql for sql, file for the four file kinds and manual for dataset" in {
@@ -60,7 +94,8 @@ class ConnectorRegistrySpec extends AnyWordSpec with Matchers {
         "gcs"      -> "object_storage",
         "s3"       -> "object_storage",
         "webhook"  -> "push",
-        "twitch"   -> "http"
+        "twitch"   -> "http",
+        "snowflake" -> "http"
       )
     }
 
@@ -78,7 +113,8 @@ class ConnectorRegistrySpec extends AnyWordSpec with Matchers {
         ("gcs", "Google Cloud Storage", false, "service_account"),
         ("s3", "Amazon S3", false, "access_key"),
         ("webhook", "Incoming webhook", false, "none"),
-        ("twitch", "Twitch", false, "oauth2")
+        ("twitch", "Twitch", false, "oauth2"),
+        ("snowflake", "Snowflake", false, "key_pair")
       )
     }
   }

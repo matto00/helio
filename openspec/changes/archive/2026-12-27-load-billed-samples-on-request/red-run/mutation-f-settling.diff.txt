@@ -1,0 +1,5 @@
+--- a/frontend/src/features/pipelines/state/nodeSample.ts
++++ b/frontend/src/features/pipelines/state/nodeSample.ts
+@@ -80 +80 @@
+-    ? "loading"
++    ? missing.some((id) => info(id).entry?.status === "error") ? "failed" : "loading"

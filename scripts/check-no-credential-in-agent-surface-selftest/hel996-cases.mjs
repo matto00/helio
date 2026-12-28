@@ -11,10 +11,10 @@ export function runHel996Cases() {
   // in this same worktree, so its own `finally` would delete a still-live
   // parent plant if this ran interleaved (skeptic-design-1 note 1).
   //
-  // The forced-skip hook (`HEL996_FORCE_SKIP_SELFTEST`) is ALSO the
-  // recursion guard: only the top-level, non-forced run reaches this block
-  // at all, so a spawned child -- which always runs with the hook set --
-  // never re-spawns probes of its own (design.md Decision 4).
+  // A spawned child always runs with the forced-skip hook set, and a forced
+  // run runs no case group (HEL-2298), so it never spawns probes of its own.
+  const ranNoCase = (result) =>
+    !result.stdout.includes("case: ") && !result.stdout.includes("  ok - ");
   if (!process.env.HEL996_FORCE_SKIP_SELFTEST) {
     console.log(
       "case: forced skip with CI set -> hard failure naming the skip and the fatal branch",
@@ -35,10 +35,12 @@ export function runHel996Cases() {
       forcedSkipCiResult.stdout,
     );
     check(
-      "output carries the fatal-skip-in-CI token",
-      forcedSkipCiResult.stderr.includes("FATAL SKIP IN CI"),
+      "output carries the fatal-skip-in-CI token and names the skipped case there",
+      forcedSkipCiResult.stderr.includes("FATAL SKIP IN CI") &&
+        forcedSkipCiResult.stderr.includes("hel996-forced-skip-probe (no case ran)"),
       forcedSkipCiResult.stderr,
     );
+    check("the forced run ran no case", ranNoCase(forcedSkipCiResult), forcedSkipCiResult.stdout);
 
     // ── HEL-996 case 2: the same forced skip stays a non-fatal warning when
     //    CI is cleared (the local-developer-running-as-root case). ──────────
@@ -56,8 +58,15 @@ export function runHel996Cases() {
       `status=${forcedSkipNoCiResult.status} stderr=${forcedSkipNoCiResult.stderr}`,
     );
     check(
-      "output still names the synthetic skipped case",
-      forcedSkipNoCiResult.stdout.includes("hel996-forced-skip-probe"),
+      "summary still names the skipped case, and says no case ran",
+      forcedSkipNoCiResult.stdout.includes(
+        "OK WITH SKIPS (1 case(s) skipped: hel996-forced-skip-probe (no case ran))",
+      ),
+      forcedSkipNoCiResult.stdout,
+    );
+    check(
+      "the forced run ran no case",
+      ranNoCase(forcedSkipNoCiResult),
       forcedSkipNoCiResult.stdout,
     );
   }

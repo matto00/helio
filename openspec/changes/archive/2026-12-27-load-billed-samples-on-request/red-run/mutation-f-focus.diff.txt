@@ -1,0 +1,5 @@
+--- a/frontend/src/features/sources/ui/SampleReadButton.tsx
++++ b/frontend/src/features/sources/ui/SampleReadButton.tsx
+@@ -25 +25 @@
+-      if (button !== null && document.activeElement === button) target?.current?.focus();
++      void button; void target;

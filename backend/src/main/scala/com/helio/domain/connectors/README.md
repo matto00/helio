@@ -18,7 +18,7 @@ engine that calls connectors (`domain/engine/InProcessPipelineEngine`), or sourc
 
 **Transport** is a declared value, `ConnectorTransport` (`http`, `sql`, `file`, `manual`, `object_storage`, `push`), required on every
 `ConnectorMetadata`. Nothing moved on disk: the files of a transport are named here, not in a sub-package.
-Two kinds ride `http`: `rest_api` and `bigquery` (HEL-527). The BigQuery driver sends its requests through
+Three kinds ride `http`: `rest_api`, `bigquery` (HEL-527) and `snowflake` (HEL-542, see "Snowflake" below). The BigQuery driver sends its requests through
 `RestRequestIssuer`'s SSRF-guarded `issuePage`, but it does not take part in REST retries, paging or rate
 limits: it has its own `pageToken` paging, one 30 s total deadline and a fixed 1 GiB billing cap. Every BigQuery
 reply takes the default-limit REST reservations (HEL-2211): one of the owner's 4 request slots (shared with that owner's
@@ -27,6 +27,20 @@ a wait of at most 10 s that ends in the busy refusal. The server-side wait of on
 gives its slot back between polls. The flag `bigquerySource` (off for every tier, HEL-2252) gates the tile, create/infer/test,
 config edit and every read: the driver asks it for the source's owner (or a draft's caller) before the key is loaded, and a driver
 built without the gate refuses.
+
+### Snowflake (HEL-542)
+
+A query read over Snowflake's SQL REST API, not the JDBC driver. `SnowflakeConnectorDriver` checks the owner's flag, reads the key, then runs
+`SnowflakeStatements` under one deadline (15 s interactive, 30 s through the run engine); an unfinished statement is cancelled once.
+
+- **Streaming.** No body is read whole: `SnowflakeHttp` gunzips in 64 KiB pieces into `SnowflakeReplyReader`, and `SnowflakeHeldRows` prices
+  each cell before it is kept. Limits: `SnowflakeLimits`.
+- **Read-only:** `SnowflakeSqlGuard`, then `EXPLAIN` of the query as a subquery before the query itself (a schema read adds `LIMIT 0`).
+  A table function or a function with outside effects is not stopped: the role is the boundary.
+- **Key and host.** One `connector_credentials` row `snowflake:<sourceId>`; requests carry a five-minute token, only to
+  `<account>.snowflakecomputing.com` (`SnowflakeAccount`).
+- **Cost.** A read starts the user's warehouse, a connection test does not. Send the same statement and parameters every time, so the result
+  cache can answer. `snowflakeSource` is off until HEL-2288 is on main; no real account has been used (`first-real-test.md`, HEL-542 change).
 
 **The `http` deadline** (HEL-2253). Every REST read, REST connection test and URL source fetch is sent by
 `services/sources/PinnedExchange` under one deadline for host lookup, connect, TLS, headers and body, the pool's retries included: at
@@ -139,16 +153,17 @@ edit is refused for these kinds, so the mode is chosen when the source is create
   files that land between two reads are never seen. `supportsIncremental` stays false. Append (HEL-428, HEL-606) is its own setting, not a third
   `refreshMode`, and must refuse a source with `newest`.
 
-| Transport         | Files                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `http`            | `RestApiConnectorDriver`, `RestRequestIssuer`, `RestRequestComposer`, `RestRetry`, `RestRateLimit`, `RestPagination`, `RestPagedFetch`, `PagingEarlyStop`, `RestResponseReads`, `RestRowEstimate`, `TemplateInterpolator`, `ConnectionTestFailure` (test deadline), `LargeReadGate` / `DefaultReadPools` / `ReadReservations`, `OpenWork`, `ReadTimeLimit`, `RestEphemeralReads`, and the SSRF guard and sender in `services/sources/` (`ContentSourceSupport`, `PinnedExchange`, `PinnedLane`, `PinnedPoolSettingsCache`) |
-| `sql`             | `SqlConnectorDriver`, `SqlConnectionPool`, `SqlPoolRegistry`, `SqlPooledAccess`, `SqlQueryGate`, `ReadOnlySqlGuard` / `ReadOnlySqlLexer`, `SqlReadOnlyTxn`, `SqlReadCaps`, `SqlRowReader`, `SqlRowsClaim`, `SqlTls`, `SqlEgressSocketFactories`, `SqlConnectionProbe`, `SqlClaimedRead`, `SqlConnectDeadline`, `SqlOpenConnection`, `SqlHelperPool`, `SqlLoginPlugins`                                                                                                                                                     |
-| `http` (BigQuery) | `BigQueryConnectorDriver`, `BigQueryReader`, `BigQueryTypes`, `ServiceAccountKey`                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `http` (Twitch)   | `TwitchConnectorDriver`, `TwitchReplies`, `TwitchMessages`; `services/twitch/`; `services/sources/SourceTwitchOps`                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `object_storage`  | `GcsConnectorDriver`, `GcsObjectStoreClient`, `GuardedObjectFetch`, `GoogleServiceAccountToken`, and the provider-neutral seam `ObjectStoreClient` / `ObjectStorageRead` (HEL-564); `S3ConnectorDriver`, `S3ObjectStoreClient`, `AwsSigV4`, `S3AccessKey`, `ObjectStorageDriverCore` (HEL-568); `services/sources/SourceGcsOps`, `SourceS3Ops`                                                                                                                                                                             |
-| `file`            | uploads and URL fetches read in `services/sources/` (CSV, text, PDF, image); no `ConnectorDriver`                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `push`            | the `webhook` kind: `api/routes/sources/WebhookIngestRoutes`, `services/sources/WebhookIngestService` and `WebhookPayloadReader`; nothing is fetched                                                                                                                                                                                                                                                                                                                                                                       |
-| `manual`          | the `dataset` kind: rows typed in; nothing is fetched                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Transport          | Files                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `http`             | `RestApiConnectorDriver`, `RestRequestIssuer`, `RestRequestComposer`, `RestRetry`, `RestRateLimit`, `RestPagination`, `RestPagedFetch`, `PagingEarlyStop`, `RestResponseReads`, `RestRowEstimate`, `TemplateInterpolator`, `ConnectionTestFailure` (test deadline), `LargeReadGate` / `DefaultReadPools` / `ReadReservations`, `OpenWork`, `ReadTimeLimit`, `RestEphemeralReads`, and the SSRF guard and sender in `services/sources/` (`ContentSourceSupport`, `PinnedExchange`, `PinnedLane`, `PinnedPoolSettingsCache`) |
+| `sql`              | `SqlConnectorDriver`, `SqlConnectionPool`, `SqlPoolRegistry`, `SqlPooledAccess`, `SqlQueryGate`, `ReadOnlySqlGuard` / `ReadOnlySqlLexer`, `SqlReadOnlyTxn`, `SqlReadCaps`, `SqlRowReader`, `SqlRowsClaim`, `SqlTls`, `SqlEgressSocketFactories`, `SqlConnectionProbe`, `SqlClaimedRead`, `SqlConnectDeadline`, `SqlOpenConnection`, `SqlHelperPool`, `SqlLoginPlugins`                                                                                                                                                     |
+| `http` (BigQuery)  | `BigQueryConnectorDriver`, `BigQueryReader`, `BigQueryTypes`, `ServiceAccountKey`                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `http` (Twitch)    | `TwitchConnectorDriver`, `TwitchReplies`, `TwitchMessages`; `services/twitch/`; `services/sources/SourceTwitchOps`                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `http` (Snowflake) | `SnowflakeConnectorDriver`, `SnowflakeStatements`, `SnowflakeHttp`, `SnowflakeReplyReader`, `SnowflakeHeldRows`, `SnowflakeTypes`, `SnowflakeSqlGuard` / `SnowflakeSqlLexer`, `SnowflakeAccount`, `SnowflakePrivateKey`; `services/sources/SourceSnowflakeOps`                                                                                                                                                                                                                                                             |
+| `object_storage`   | `GcsConnectorDriver`, `GcsObjectStoreClient`, `GuardedObjectFetch`, `GoogleServiceAccountToken`, and the provider-neutral seam `ObjectStoreClient` / `ObjectStorageRead` (HEL-564); `S3ConnectorDriver`, `S3ObjectStoreClient`, `AwsSigV4`, `S3AccessKey`, `ObjectStorageDriverCore` (HEL-568); `services/sources/SourceGcsOps`, `SourceS3Ops`                                                                                                                                                                             |
+| `file`             | uploads and URL fetches read in `services/sources/` (CSV, text, PDF, image); no `ConnectorDriver`                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `push`             | the `webhook` kind: `api/routes/sources/WebhookIngestRoutes`, `services/sources/WebhookIngestService` and `WebhookPayloadReader`; nothing is fetched                                                                                                                                                                                                                                                                                                                                                                       |
+| `manual`           | the `dataset` kind: rows typed in; nothing is fetched                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
 Object storage (S3, GCS) will be the next transport. It is documented, not declared, until it exists.
 
@@ -183,8 +198,8 @@ socket timeout is set.
 ## Where auth lives
 
 `ConnectorAuthType` is the vocabulary: `none`, `bearer`, `api_key`, `basic`, `oauth2`, `service_account` (HEL-527, BigQuery
-only), `access_key` (S3) and `oauth2_client_credentials`. For a Connector, `oauth2` is implemented for the `google_sheets` provider ONLY
-(HEL-504; `config.oauthProvider`, any other provider is refused at create, update and read).
+only), `access_key` (S3), `oauth2_client_credentials` and `key_pair` (Snowflake). For a Connector, `oauth2` is implemented for the
+`google_sheets` provider ONLY (HEL-504; `config.oauthProvider`, any other provider is refused at create, update and read).
 Its token is never stored on the connector: `RestConnectorResolver` asks a `ConnectorTokenSource` for the connector OWNER's
 HEL-492 grant token on every read. A stored `oauth2` row with no provider fails the read
 with a clear error.
@@ -250,6 +265,9 @@ it is for (`expectedBaseUrl`, `baseUrl`, or both), or when the address cannot ha
 Both writes lock the row and decide on it
 (`ConnectorAddressWrites`); any new write of `connectors.base_url` belongs there.
 
+A secret a SOURCE holds (`bigquery`, `gcs`, `s3`, `snowflake`) stays with its address another way: those configs cannot be edited, so a new
+bucket endpoint or account means a new source and the secret again. Making such a config editable needs the same rule.
+
 ### Custom request headers (`defaultHeaders`, HEL-1717)
 
 `ConnectorHeaders.validate` is the one validator, called by `ConnectorEntityService.create` and `update` before any write
@@ -272,7 +290,7 @@ Row shaping from a response sits in the connector package: `RestRootSelector.bou
 is the row-shape seam. The in-unit run path calls it with the rows it was asked for; schema inference and the source
 preview call `RestRootSelector.read(json, config)`, which picks the source's row cap; the paged path (through
 `toRowsEither`) and the ephemeral infer use `rows`, the form with no row limit. A row-shape option has to go through
-`bounded`, so its bounds are checked before a row is built (see "Row shape" under the Google Sheets notes below).
+`bounded`, so its bounds are checked before a row is built (see "Row shape" in `GOOGLE-SHEETS.md`).
 Nested-JSON flattening is not here: it is `domain/engine/JsonFlattener`.
 
 ## Parsing object bytes (HEL-578)
@@ -324,6 +342,23 @@ HEL-606) read the marker from the source and fill it in without changing these s
 `DataSourceProtocol` and `schemas/sources/data-source.schema.json`, the `SourceService` and engine loader, and a
 frontend form. Then add its brand.
 
+The sentence above is the minimum. A kind with its own config also needs these (`git grep -i s3source` lists them all):
+
+- Domain: the config case class (`SourceConfigs.scala`), the `DataSource` subtype and `DataSourceKind`, and its arm in
+  `DataSourceColumns`, the rename in `DataSourceService` and `PatchSetPreviewSourceProjection`.
+- Storage: the stored-config codec, the row arms in `DataSourceRepository` and `DataSourceWriteOps`, and a migration that adds the kind to
+  `data_sources_source_type_check` (copy the newest list from `origin/main` right before merging).
+- A secret: `SourceCredentialLinks`, `insertWithCredential`, `HasSecrets` on the payload, `ConnectorAuthType` if it grows.
+- Wire: payload and response case, the response schema and `data-source.schema.json`, the skip list in
+  `scripts/check-schema-drift/case-classes.mjs`, `SchemaShells`, and the dispatch in `SourceRoutes` and `SourcePreviewRoutes`.
+- Services: create/infer/test/refresh/preview, the config-edit arm, `SourceSampleService`, and `ApiRoutesPipelineWiring`.
+- Engine: `InProcessPipelineEngine`, `EngineSourceLoadOps`, `EnginePreReadOps` (rows claim), `SourceReadLimits`, `PipelineCostEstimator`.
+- A flag: `FeatureFlags`, readiness in `FeatureFlagWiring`, the `AuthRefusal`, the off message, `docs/feature-flags.md`.
+- Pins that enumerate kinds, brands or flags: the registry, auth-type, route and `FeatureFlag*` specs, `StoredSchemaReadSiteSpec`,
+  `shared-test-fixtures/`, the frontend brand tests, the exact flag maps in `e2e/`, and `scripts/e2e-backend.sh`.
+- Frontend: the type and `DataSourceKind`, the service and its refresh route set, `BRAND_FORMS`, `labelForKind`, the list and detail rows,
+  and `useSourcePreview`.
+
 **A new transport.** Add a `ConnectorTransport` value, name its files in the table above, and give it a driver that
 owns its auth, retries, rate limits and timeouts so brands never have to.
 
@@ -343,58 +378,10 @@ it; pre-brand rows read as `brand = None` and re-encode without a `brand` key (`
 `oauthProvider` the matching `authType`/provider; a generic brand id is dropped, not stored), and `update` carries the
 stored brand into a replacement `config` that omits it, exactly as it carries `implicit`.
 
-## Worked example: Google Sheets (HEL-504 and HEL-514, built; a brand with a tile)
+## Worked example: Google Sheets
 
-Sheets is a `rest_api` Connector, not a new kind, and a `ConnectorBrandRegistry` brand (`google_sheets`: `oauth2` only,
-pinned `defaultBaseUrl`, `oauthProvider` `google_sheets`, the generic `sheet` icon with `LogoUsage.NoThirdPartyMark`
-because Google's product icons need an approval form). Its tile opens `GoogleSheetsSourceForm`, and the MCP tool
-`create_google_sheets_data_source` creates the same connector and source. The flow is off in production for now
-(the `googleSheets` feature flag, `FeatureFlags.scala`, is off for every tier): the brand is left out of the list and the Sheets routes answer
-`403 FEATURE_OFF`. With the flag on and `HELIO_APP_URL` unset, Connect answers "Google Sheets is not available yet".
-
-1. Connector: `POST /api/connectors` with `baseUrl` `https://sheets.googleapis.com/v4` and
-   `config {authType: "oauth2", oauthProvider: "google_sheets"}`, no credential. `GoogleSheetsConnectorRules` validates it.
-2. Source: `parameters {spreadsheetId, tab, range}` on a source of that connector; `GoogleSheetsSourceConfig.normalize`
-   derives the endpoint `/spreadsheets/{id}/values/'{tab}'!{range}`, the query, `rootSelector` `values` and `rowShape`
-   `header_row`, so a client never chooses the request. HEL-2227: `SheetsRequestDerivation` is the ONE caller of `normalize`
-   (owner-scoped connector lookup, the `googleSheets` flag, then `normalize`) and every path goes through it: source create
-   (and the inline-root create, dry run and proposal apply that call it), the config edit (`PATCH /api/data-sources/:id`),
-   `POST /api/sources/infer` and `/test` with a `connectorId`, and analyze-proposal's inline `connectorId` root. A config edit of a
-   Sheets source answers `403 FEATURE_OFF` while the flag is off (after the request checks, before any parameter check), refuses an
-   edit of a derived key (`endpoint`, `method`, `queryParams`, `body`, `bodyContentType`, `rootSelector`, `rowShape`, `pagination`,
-   `rateLimit`) with a `400` unless it equals the derived value, and rebuilds the request when `parameters` is sent (so a row whose
-   stored request disagrees is repaired by its next `parameters` edit; a tuning-only edit leaves it untouched). With no connector
-   repository wired, a `connectorId` edit, infer or test fails closed with `400`.
-3. Read-only guard: `GoogleSheetsRequestGuard` (GET, no body, no pagination, pinned base URL, `google_sheets` provider) runs
-   before the token is read and again in `RestRequestComposer.composeRequest`.
-4. Token wiring: `GoogleSheetsTokenWiring.build` makes the ONE provider of the process (`Main`); the driver gets its
-   `ConnectorTokenSource` adapter and `ApiRoutes`/`GoogleSheetsWiring` the same provider.
-5. Row shape: `RowShape.HeaderRow` (`header_row`) in `RestRowShape`: the first array names the columns, later arrays are
-   rows, short rows pad with null, a `""` row cell (Google's blank cell inside a row) reads as null in inference, preview and
-   run reads alike, a missing last selector segment is zero rows. Not combinable with pagination.
-   The row seam is `RestRootSelector.bounded(json, selector, shape, maxRows)`, returning a `RowsRead`: the rows built (at most
-   `maxRows`) and the reply's own row count; `RestRootSelector.read(json, config)` picks the limit for a config's own reads
-   (inference, preview): the source's `rowCap` (default 1,000; a stored value out of range is a read-limit error, never clamped),
-   or no limit for a paged source. A run read passes the `maxRows` it was given. A source without `rowShape` is untouched.
-   Bounds, all in `SourceReadLimits` and all checked before a row is built, in this order: at most 1,000 columns; each
-   name at most 1,000 characters (a number's plain length is computed, not written out); no duplicate names; at most 8
-   names sharing one `String.hashCode`; columns x rows to build at most 750,000 (`MaxJsonValues`); name characters x
-   rows to build at most 16,777,216. "Rows to build" is the smaller of the row limit and the rows in the reply. Each
-   refusal is a read-limit error (422, `fetchError` on create). Rows are `VectorMap`s, so a wide row is not built or
-   looked up in quadratic time. Because inference reads only the rows a run would read, raising a source's `rowCap`
-   does not widen its stored schema: refresh the source to infer from the larger batch.
-6. Errors: an `oauth2` read's upstream error text has the access token replaced (`RestTokenRedaction`).
-
-Background on the token, kept from before:
-
-4. The user's Google token (HEL-492, built): `GoogleSheetsTokenProvider.accessTokenFor(userId)` returns a valid read-only
-   access token, refreshing it when it expires within 60 s, or `NotConnected` / `ReauthorizationRequired` /
-   `Unavailable`. The grant is per user (`google_sheets_grants`), not per connector, and is made through
-   `POST /api/google-sheets/oauth/start`; its tokens are `connector_credentials` rows named `google-sheets:refresh` and
-   `google-sheets:access`. The client-credentials sign-in (HEL-595) does not supply this token. A BigQuery source's
-   service-account key (HEL-527) is also a `connector_credentials` row, named `bigquery:<sourceId>` (one per source, so
-   the name is a prefix, not a fixed pair). A future credentials list route must filter those two names AND every
-   `bigquery:` row out: none of them belongs to a Connector.
+A brand with a tile on an existing kind, step by step (connector, derived request, read-only guard, token, row shape):
+[`GOOGLE-SHEETS.md`](GOOGLE-SHEETS.md).
 
 Flattening stays in `JsonFlattener`.
 

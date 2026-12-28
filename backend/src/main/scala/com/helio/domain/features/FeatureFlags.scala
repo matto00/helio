@@ -77,6 +77,18 @@ object FeatureFlags {
   /** The curated text of a `twitch` read refused because the source owner's tier has [[TwitchSource]] off (see `TwitchMessages`). */
   val TwitchSourceOffMessage: String = "Twitch is turned off for this account. The source and its data are kept."
 
+  /** HEL-542: Snowflake sources, read with the user's own key pair; reads use their warehouse credits. Off for every tier. The key is stored as
+   *  `gcs` keys are, so `FeatureFlagWiring` resolves it off while `CONNECTOR_MASTER_KEY`/`_ID` are unset. HEL-2288 (samples load on request)
+   *  must be on main before it is turned on. */
+  val SnowflakeSource: FeatureFlag = FeatureFlag(
+    "snowflakeSource",
+    "Snowflake sources: the Add source tile, create, config edit and every read.",
+    onFor = Set() // e.g. Set(UserTier.Owner) to turn it on for the owner only
+  )
+
+  /** The curated text of a `snowflake` read refused because the source owner's tier has [[SnowflakeSource]] off (a limit-style refusal). */
+  val SnowflakeSourceOffMessage: String = "Snowflake is turned off for this account. The source and its data are kept."
+
   /** Every declared flag, in the order `/me` lists them. A spec fails when a flag declared above is missing here. */
-  val all: Vector[FeatureFlag] = Vector(GoogleSheets, GcsSource, BigQuerySource, S3Source, WebhookSource, TwitchSource)
+  val all: Vector[FeatureFlag] = Vector(GoogleSheets, GcsSource, BigQuerySource, S3Source, WebhookSource, TwitchSource, SnowflakeSource)
 }

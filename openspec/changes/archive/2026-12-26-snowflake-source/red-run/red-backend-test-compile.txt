@@ -1,0 +1,397 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/project
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:244:8 [0m[0m
+[33m244 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:245:8 [0m[0m
+[33m245 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:246:8 [0m[0m
+[33m246 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:247:8 [0m[0m
+[33m247 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:248:8 [0m[0m
+[33m248 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:249:8 [0m[0m
+[33m249 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:251:8 [0m[0m
+[33m251 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:252:8 [0m[0m
+[33m252 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:253:8 [0m[0m
+[33m253 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:254:8 [0m[0m
+[33m254 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:255:8 [0m[0m
+[33m255 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:256:8 [0m[0m
+[33m256 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/build.sbt:263:8 [0m[0m
+[33m263 |[0m        exclude([32m"commons-pool"[0m, [32m"commons-pool"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1733 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:30:17: not found: value SnowflakeAccount
+[error]         val a = SnowflakeAccount.parse(raw).toOption.get
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:41:46: not found: value SnowflakeAccount
+[error]       for (raw <- bad) withClue(s"<$raw>: ")(SnowflakeAccount.parse(raw) shouldBe Left(SnowflakeAccount.Malformed))
+[error]                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:41:88: not found: value SnowflakeAccount
+[error]       for (raw <- bad) withClue(s"<$raw>: ")(SnowflakeAccount.parse(raw) shouldBe Left(SnowflakeAccount.Malformed))
+[error]                                                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:46:23: not found: value SnowflakeAccount
+[error]         withClue(raw)(SnowflakeAccount.parse(raw) shouldBe Left(SnowflakeAccount.UrlGiven))
+[error]                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:46:65: not found: value SnowflakeAccount
+[error]         withClue(raw)(SnowflakeAccount.parse(raw) shouldBe Left(SnowflakeAccount.UrlGiven))
+[error]                                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:48:23: not found: value SnowflakeAccount
+[error]         withClue(raw)(SnowflakeAccount.parse(raw) shouldBe Left(SnowflakeAccount.PrivateLink))
+[error]                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:48:65: not found: value SnowflakeAccount
+[error]         withClue(raw)(SnowflakeAccount.parse(raw) shouldBe Left(SnowflakeAccount.PrivateLink))
+[error]                                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:50:23: not found: value SnowflakeAccount
+[error]         withClue(raw)(SnowflakeAccount.parse(raw) shouldBe Left(SnowflakeAccount.ChinaRegion))
+[error]                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:50:65: not found: value SnowflakeAccount
+[error]         withClue(raw)(SnowflakeAccount.parse(raw) shouldBe Left(SnowflakeAccount.ChinaRegion))
+[error]                                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:56:17: not found: value SnowflakePrivateKey
+[error]       val key = SnowflakePrivateKey.parse(privatePem).toOption.get
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:58:7: not found: value SnowflakePrivateKey
+[error]       SnowflakePrivateKey.parse(privatePem.replace("\n", "\r\n")).isRight shouldBe true
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:63:94: not found: value SnowflakePrivateKey
+[error]         pem("ENCRYPTED PRIVATE KEY", Array.fill[Byte](64)(1))                             -> SnowflakePrivateKey.Encrypted,
+[error]                                                                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:64:113: not found: value SnowflakePrivateKey
+[error]         "-----BEGIN RSA PRIVATE KEY-----\nProc-Type: 4,ENCRYPTED\nMARKERTEXT\n-----END RSA PRIVATE KEY-----" -> SnowflakePrivateKey.Encrypted,
+[error]                                                                                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:65:93: not found: value SnowflakePrivateKey
+[error]         pem("RSA PRIVATE KEY", pair.getPrivate.getEncoded)                               -> SnowflakePrivateKey.Pkcs1,
+[error]                                                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:66:94: not found: value SnowflakePrivateKey
+[error]         pkcs8Pem(ec())                                                                    -> SnowflakePrivateKey.NotRsa,
+[error]                                                                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:67:94: not found: value SnowflakePrivateKey
+[error]         pkcs8Pem(rsa(1024))                                                               -> SnowflakePrivateKey.TooShort,
+[error]                                                                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:68:94: not found: value SnowflakePrivateKey
+[error]         "MARKERTEXT"                                                                      -> SnowflakePrivateKey.Malformed,
+[error]                                                                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:69:94: not found: value SnowflakePrivateKey
+[error]         ""                                                                                -> SnowflakePrivateKey.Malformed,
+[error]                                                                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:70:94: not found: value SnowflakePrivateKey
+[error]         pem("PRIVATE KEY", "MARKERTEXT".getBytes)                                         -> SnowflakePrivateKey.Malformed,
+[error]                                                                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:71:94: not found: value SnowflakePrivateKey
+[error]         privatePem + privatePem                                                           -> SnowflakePrivateKey.Malformed,
+[error]                                                                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:72:94: not found: value SnowflakePrivateKey
+[error]         pem("PUBLIC KEY", pair.getPublic.getEncoded)                                      -> SnowflakePrivateKey.Malformed
+[error]                                                                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:76:7: not found: value SnowflakePrivateKey
+[error]       SnowflakePrivateKey.Encrypted should include("openssl")
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:77:7: not found: value SnowflakePrivateKey
+[error]       SnowflakePrivateKey.Pkcs1 should include("openssl")
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:81:18: not found: value SnowflakePrivateKey
+[error]       val text = SnowflakePrivateKey.parse(privatePem).toOption.get.toString
+[error]                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:89:21: not found: value SnowflakePrivateKey
+[error]       val key     = SnowflakePrivateKey.parse(privatePem).toOption.get
+[error]                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:90:21: not found: value SnowflakeAccount
+[error]       val account = SnowflakeAccount.parse("myorg-acct_one").toOption.get
+[error]                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeAccountKeySpec.scala:116:17: not found: value SnowflakePrivateKey
+[error]       val key = SnowflakePrivateKey.parse(privatePem).toOption.get
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeStub.scala:3:8: object SnowflakeSourceConfig is not a member of package com.helio.domain.model
+[error] import com.helio.domain.model.{AuthenticatedUser, ConnectorCredentialId, SnowflakeSourceConfig, UserId}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDriverSupport.scala:56:24: not found: type SnowflakeConnectorDriver
+[error]   protected def run(d: SnowflakeConnectorDriver, c: SnowflakeSourceConfig = cfg(), max: Int = 100): Either[String, FetchOutcome] =
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDriverSupport.scala:3:8: object SnowflakeSourceConfig is not a member of package com.helio.domain.model
+[error] import com.helio.domain.model.{SnowflakeSourceConfig, UserId}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDriverSupport.scala:56:53: not found: type SnowflakeSourceConfig
+[error]   protected def run(d: SnowflakeConnectorDriver, c: SnowflakeSourceConfig = cfg(), max: Int = 100): Either[String, FetchOutcome] =
+[error]                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDriverSupport.scala:31:13: not found: type SnowflakeConnectorDriver
+[error]   ) extends SnowflakeConnectorDriver(
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDriverSupport.scala:28:15: not found: type SnowflakeLimits
+[error]       limits: SnowflakeLimits = SnowflakeLimits.Default,
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeStub.scala:219:92: not found: type SnowflakeSourceConfig
+[error]   protected def cfg(query: String = "SELECT ID, NAME FROM t", rowCap: Option[Int] = None): SnowflakeSourceConfig =
+[error]                                                                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeConnectorDriverSpec.scala:27:83: value toOption is not a member of org.scalatest.Status
+[error]       val out = run(new TestDriver(), cfg("SELECT ID, NAME FROM t ORDER BY ID;")).toOption.get
+[error]                                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeConnectorDriverSpec.scala:153:72: not found: value SnowflakeConnectorDriver
+[error]       run(d, cfg("SELECT 1 ->> GRANT ROLE r TO USER u")) shouldBe Left(SnowflakeConnectorDriver.refusedMessage(SnowflakeSqlGuard.ChainMessage))
+[error]                                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeConnectorDriverSpec.scala:153:112: not found: value SnowflakeSqlGuard
+[error]       run(d, cfg("SELECT 1 ->> GRANT ROLE r TO USER u")) shouldBe Left(SnowflakeConnectorDriver.refusedMessage(SnowflakeSqlGuard.ChainMessage))
+[error]                                                                                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeConnectorDriverSpec.scala:161:63: value SnowflakeSourceOffMessage is not a member of object com.helio.domain.features.FeatureFlags
+[error]       for ((flag, message) <- Seq(Some(false) -> FeatureFlags.SnowflakeSourceOffMessage, None -> SnowflakeConnectorDriver.UnavailableMessage)) {
+[error]                                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeConnectorDriverSpec.scala:161:98: not found: value SnowflakeConnectorDriver
+[error]       for ((flag, message) <- Seq(Some(false) -> FeatureFlags.SnowflakeSourceOffMessage, None -> SnowflakeConnectorDriver.UnavailableMessage)) {
+[error]                                                                                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeConnectorDriverSpec.scala:174:19: not found: type SnowflakeConnectorDriver
+[error]       val d = new SnowflakeConnectorDriver(null)(sfSystem)
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeConnectorDriverSpec.scala:188:32: not found: value SnowflakeConnectorDriver
+[error]       message should startWith(SnowflakeConnectorDriver.AuthMessage)
+[error]                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeConnectorDriverSpec.scala:209:51: not found: value SnowflakeMessages
+[error]       only(_ => accepted("../../x?y=1")) shouldBe SnowflakeMessages.MalformedReply
+[error]                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeConnectorDriverSpec.scala:230:19: not found: type SnowflakeConnectorDriver
+[error]       val d = new SnowflakeConnectorDriver(
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeConnectorDriverSpec.scala:233:146: not found: type SnowflakePrivateKey
+[error]         override protected def loadKey(c: com.helio.domain.model.SnowflakeSourceConfig, o: com.helio.domain.model.UserId): Future[Either[String, SnowflakePrivateKey]] =
+[error]                                                                                                                                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeConnectorDriverSpec.scala:233:66: type SnowflakeSourceConfig is not a member of package com.helio.domain.model
+[error]         override protected def loadKey(c: com.helio.domain.model.SnowflakeSourceConfig, o: com.helio.domain.model.UserId): Future[Either[String, SnowflakePrivateKey]] =
+[error]                                                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeConnectorDriverSpec.scala:234:29: not found: value SnowflakePrivateKey
+[error]           Future.successful(SnowflakePrivateKey.parse(SnowflakeTestKeys.privatePem))
+[error]                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDeadlineSpec.scala:45:13: value testConnection is not a member of SnowflakeDeadlineSpec.this.TestDriver
+[error]           _.testConnection(cfg(), ConnectorResolveContext.Owned(caller)),
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDeadlineSpec.scala:46:13: value inferSchemaFor is not a member of SnowflakeDeadlineSpec.this.TestDriver
+[error]           _.inferSchemaFor(cfg(), caller.id),
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDeadlineSpec.scala:47:13: value preview is not a member of SnowflakeDeadlineSpec.this.TestDriver
+[error]           _.preview(cfg(), caller.id)
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDriverSupport.scala:44:25: not found: type SnowflakeHeldRows
+[error]     @volatile var kept: SnowflakeHeldRows   = _
+[error]                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDriverSupport.scala:28:33: not found: value SnowflakeLimits
+[error]       limits: SnowflakeLimits = SnowflakeLimits.Default,
+[error]                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDriverSupport.scala:32:9: no arguments allowed for nullary constructor Object: (): Object
+[error]         null,
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDriverSupport.scala:43:26: not found: type SnowflakeMeter
+[error]     @volatile var meter: SnowflakeMeter     = _
+[error]                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDriverSupport.scala:45:39: not found: type SnowflakeAccount
+[error]     override protected def apiBase(a: SnowflakeAccount): String = origin
+[error]                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDriverSupport.scala:46:96: not found: type SnowflakePrivateKey
+[error]     override protected def loadKey(c: SnowflakeSourceConfig, o: UserId): Future[Either[String, SnowflakePrivateKey]] = {
+[error]                                                                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDriverSupport.scala:46:39: not found: type SnowflakeSourceConfig
+[error]     override protected def loadKey(c: SnowflakeSourceConfig, o: UserId): Future[Either[String, SnowflakePrivateKey]] = {
+[error]                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDriverSupport.scala:48:25: not found: value SnowflakePrivateKey
+[error]       Future.successful(SnowflakePrivateKey.parse(keyText))
+[error]                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDriverSupport.scala:50:54: not found: type SnowflakeMeter
+[error]     override private[connectors] def meterCreated(m: SnowflakeMeter): Unit = meter = m
+[error]                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeDriverSupport.scala:51:53: not found: type SnowflakeHeldRows
+[error]     override private[connectors] def heldCreated(h: SnowflakeHeldRows): Unit = kept = h
+[error]                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeLimitsSpec.scala:33:7: not found: value SnowflakeLimits
+[error]       SnowflakeLimits.Default shouldBe SnowflakeLimits(replyBytes = 256 * Mb, heldBytes = 192 * Mb, cellChars = 4000000, earlyRowBytes = 8 * Mb)
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeLimitsSpec.scala:33:40: not found: value SnowflakeLimits
+[error]       SnowflakeLimits.Default shouldBe SnowflakeLimits(replyBytes = 256 * Mb, heldBytes = 192 * Mb, cellChars = 4000000, earlyRowBytes = 8 * Mb)
+[error]                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeLimitsSpec.scala:33:56: not found: value replyBytes
+[error]       SnowflakeLimits.Default shouldBe SnowflakeLimits(replyBytes = 256 * Mb, heldBytes = 192 * Mb, cellChars = 4000000, earlyRowBytes = 8 * Mb)
+[error]                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeLimitsSpec.scala:33:79: not found: value heldBytes
+[error]       SnowflakeLimits.Default shouldBe SnowflakeLimits(replyBytes = 256 * Mb, heldBytes = 192 * Mb, cellChars = 4000000, earlyRowBytes = 8 * Mb)
+[error]                                                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeLimitsSpec.scala:33:101: not found: value cellChars
+[error]       SnowflakeLimits.Default shouldBe SnowflakeLimits(replyBytes = 256 * Mb, heldBytes = 192 * Mb, cellChars = 4000000, earlyRowBytes = 8 * Mb)
+[error]                                                                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeLimitsSpec.scala:33:122: not found: value earlyRowBytes
+[error]       SnowflakeLimits.Default shouldBe SnowflakeLimits(replyBytes = 256 * Mb, heldBytes = 192 * Mb, cellChars = 4000000, earlyRowBytes = 8 * Mb)
+[error]                                                                                                                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeLimitsSpec.scala:47:37: not found: value SnowflakeMessages
+[error]       SourceReadLimits.isLimitError(SnowflakeMessages.ValueMessage) shouldBe true
+[error]                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeLimitsSpec.scala:74:37: not found: value SnowflakeMessages
+[error]       SourceReadLimits.isLimitError(SnowflakeMessages.ReplyMessage) shouldBe true
+[error]                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeLimitsSpec.scala:106:37: not found: value SnowflakeMessages
+[error]       SourceReadLimits.isLimitError(SnowflakeMessages.TotalMessage) shouldBe true
+[error]                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeReadOnlyGuardSpec.scala:10:10: not found: value SnowflakeSqlGuard
+[error]   import SnowflakeSqlGuard._
+[error]          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeReadOnlyGuardSpec.scala:12:77: value Snowflake is not a member of object com.helio.domain.connectors.ReadOnlySqlGuard
+[error]   private def check(q: String) = ReadOnlySqlGuard.check(q, ReadOnlySqlGuard.Snowflake)
+[error]                                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeReadOnlyGuardSpec.scala:50:9: not found: value ChainMessage
+[error]         ChainMessage,
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeReadOnlyGuardSpec.scala:62:9: not found: value SystemFunctionMessage
+[error]         SystemFunctionMessage,
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeReadOnlyGuardSpec.scala:72:15: not found: value StartMessage
+[error]       refused(StartMessage, "EXECUTE IMMEDIATE $$ x $$", "SHOW TABLES", "DESCRIBE TABLE t", "CALL p()", "USE ROLE r", "GRANT ROLE r TO USER u", "", "  -- only a comment", "'SELECT'", "EXPLAIN SELECT 1")
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeReadOnlyGuardSpec.scala:76:15: not found: value ParenthesesMessage
+[error]       refused(ParenthesesMessage, "SELECT 1) , (SELECT 2", "SELECT (1", "SELECT 1)", "(SELECT 1))", "SELECT ')' , (1")
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeReadOnlyGuardSpec.scala:84:15: not found: value CallMessage
+[error]       refused(CallMessage, "WITH x AS (SELECT 1) CALL p()", "SELECT call FROM t")
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeReadOnlyGuardSpec.scala:85:15: not found: value ProcedureMessage
+[error]       refused(ProcedureMessage, "WITH p AS PROCEDURE () RETURNS INT LANGUAGE SQL AS $$ x $$ SELECT 1", "WITH p AS /* c */ procedure () SELECT 1")
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeReadOnlyGuardSpec.scala:90:15: not found: value IdentifierMessage
+[error]       refused(IdentifierMessage, "SELECT * FROM IDENTIFIER('t')", "SELECT * FROM identifier ($v)", "SELECT identifier /* c */ (1)")
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeReadOnlyGuardSpec.scala:91:15: not found: value TableLiteralMessage
+[error]       refused(TableLiteralMessage, "SELECT * FROM TABLE('t')", "SELECT * FROM table ( $$t$$ )", "SELECT * FROM TABLE($v)", "SELECT * FROM TABLE(:v)", "SELECT * FROM TABLE(?)", "SELECT * FROM TABLE\u00a0('t')")
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeReadOnlyGuardSpec.scala:96:9: not found: value StageMessage
+[error]         StageMessage,
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeReadOnlyGuardSpec.scala:111:9: not found: value UnsureMessage
+[error]         UnsureMessage,
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeReadOnlyGuardSpec.scala:126:7: not found: value statement
+[error]       statement("SELECT 1;") shouldBe Right("SELECT 1")
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeReadOnlyGuardSpec.scala:127:7: not found: value statement
+[error]       statement("SELECT ';' ; -- c") shouldBe Right("SELECT ';'  -- c")
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeReadOnlyGuardSpec.scala:128:7: not found: value statement
+[error]       statement("  SELECT\n 1  ") shouldBe Right("  SELECT\n 1  ")
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeReadOnlyGuardSpec.scala:129:7: not found: value statement
+[error]       statement("SELECT 1 ->> x").isLeft shouldBe true
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeRegistrationSpec.scala:27:18: not found: value SnowflakeConnectorDriver
+[error]       m shouldBe SnowflakeConnectorDriver.metadata
+[error]                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeRegistrationSpec.scala:29:22: value Snowflake is not a member of object com.helio.domain.model.DataSourceKind
+[error]       DataSourceKind.Snowflake shouldBe "snowflake"
+[error]                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeRegistrationSpec.scala:33:25: value KeyPair is not a member of object com.helio.domain.connectors.ConnectorAuthType
+[error]       ConnectorAuthType.KeyPair.wire shouldBe "key_pair"
+[error]                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeRegistrationSpec.scala:34:25: value KeyPair is not a member of object com.helio.domain.connectors.ConnectorAuthType
+[error]       ConnectorAuthType.KeyPair.implemented shouldBe true
+[error]                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeRegistrationSpec.scala:35:62: value KeyPair is not a member of object com.helio.domain.connectors.ConnectorAuthType
+[error]       ConnectorAuthType.all should contain(ConnectorAuthType.KeyPair)
+[error]                                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeRegistrationSpec.scala:48:44: value SnowflakeSource is not a member of object com.helio.domain.features.FeatureFlags
+[error]       b.feature shouldBe Some(FeatureFlags.SnowflakeSource)
+[error]                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeRegistrationSpec.scala:50:53: value KeyPair is not a member of object com.helio.domain.connectors.ConnectorAuthType
+[error]       b.authTypes shouldBe Vector(ConnectorAuthType.KeyPair)
+[error]                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeRegistrationSpec.scala:69:52: value SnowflakeSource is not a member of object com.helio.domain.features.FeatureFlags
+[error]       FeatureFlags.all should contain(FeatureFlags.SnowflakeSource)
+[error]                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeRegistrationSpec.scala:70:20: value SnowflakeSource is not a member of object com.helio.domain.features.FeatureFlags
+[error]       FeatureFlags.SnowflakeSource.name shouldBe "snowflakeSource"
+[error]                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeRegistrationSpec.scala:71:20: value SnowflakeSource is not a member of object com.helio.domain.features.FeatureFlags
+[error]       FeatureFlags.SnowflakeSource.onFor shouldBe empty
+[error]                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeRegistrationSpec.scala:72:20: value SnowflakeSourceOffMessage is not a member of object com.helio.domain.features.FeatureFlags
+[error]       FeatureFlags.SnowflakeSourceOffMessage shouldBe "Snowflake is turned off for this account. The source and its data are kept."
+[error]                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeRegistrationSpec.scala:82:47: value SnowflakeSource is not a member of object com.helio.domain.features.FeatureFlags
+[error]       Tiers.foreach(t => on.isOn(FeatureFlags.SnowflakeSource, t) shouldBe true)
+[error]                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeRegistrationSpec.scala:86:48: value SnowflakeSource is not a member of object com.helio.domain.features.FeatureFlags
+[error]         Tiers.foreach(t => r.isOn(FeatureFlags.SnowflakeSource, t) shouldBe false)
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeRegistrationSpec.scala:97:14: not found: value SnowflakeMessages
+[error]       import SnowflakeMessages._
+[error]              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeRegistrationSpec.scala:98:21: not found: value TotalMessage
+[error]       for (m <- Seq(TotalMessage, ValueMessage, ReplyMessage, IncompleteMessage, EarlyRowsMessage, FeatureFlags.SnowflakeSourceOffMessage))
+[error]                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/domain/connectors/SnowflakeRegistrationSpec.scala:98:35: not found: value ValueMessage
+[error]       for (m <- Seq(TotalMessage, ValueMessage, ReplyMessage, IncompleteMessage, EarlyRowsMessage, FeatureFlags.SnowflakeSourceOffMessage))
+[error]                                   ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/infrastructure/persistence/V114BackfillSignupEventsSpec.scala:103:9: A try without a catch or finally is equivalent to putting its body in a block; no exceptions are handled.
+[warn]         try {
+[warn]         ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/src/test/scala/com/helio/infrastructure/persistence/dashboards/DashboardLayoutRepairRlsSpec.scala:165:17: reference to ctx is ambiguous;
+[warn] it is both defined in the enclosing class DashboardLayoutRepairRlsSpec and inherited in the enclosing anonymous class as value ctx (defined in class DashboardRepository)
+[warn] In Scala 2, symbols inherited from a superclass shadow symbols defined in an outer scope.
+[warn] Such references are ambiguous in Scala 3. To continue using the inherited symbol, write `this.ctx`.
+[warn] Or use `-Wconf:msg=legacy-binding:s` to silence this warning. [quickfixable]
+[warn]           await(ctx.withSystemContext(sqlu"""UPDATE dashboards SET layout = $concurrent WHERE id = ${i.value}"""))
+[warn]                 ^
+[warn] two warnings found
+[error] 100 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] elapsed time: 37 s, cache 94%, 16 disk cache hits, 1 onsite task
