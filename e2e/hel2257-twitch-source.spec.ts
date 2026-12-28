@@ -27,15 +27,21 @@ async function registerOwner(page: Page, request: APIRequestContext, label: stri
 }
 
 test.describe("HEL-2257 Twitch source", () => {
-  test("flag off: no tile, and the routes answer FEATURE_OFF", async ({ page, request }) => {
+  test("flag off: no tile, connecting refused, and the status says nothing is connected", async ({
+    page,
+    request,
+  }) => {
     test.setTimeout(120_000);
     await registerAndLogin(page, request, { ...AUTH, label: "off" });
     const dialog = await openAddSource(page);
     await expect(dialog.getByRole("radio", { name: "REST API" })).toBeVisible();
     await expect(dialog.getByRole("radio", { name: "Twitch" })).toHaveCount(0);
     const status = await request.get("/api/twitch/oauth");
-    expect(status.status()).toBe(403);
-    expect(((await status.json()) as { code?: string }).code).toBe("FEATURE_OFF");
+    expect(status.status()).toBe(200);
+    expect(await status.json()).toEqual({ connected: false, reconnectNeeded: false });
+    const start = await request.post("/api/twitch/oauth/start", { headers: CSRF });
+    expect(start.status()).toBe(403);
+    expect(((await start.json()) as { code?: string }).code).toBe("FEATURE_OFF");
   });
 
   for (const theme of ["light", "dark"] as const) {

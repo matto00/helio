@@ -12,7 +12,6 @@ import com.helio.testsupport.DatasetRowsTestSupport
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
-import slick.dbio.DBIO
 import slick.jdbc.JdbcBackend
 import spray.json.{JsNumber, JsObject}
 
@@ -103,16 +102,21 @@ class PipelineDeleteLateWriteRaceSpec extends AnyWordSpec with Matchers with Bef
     run
   }
 
-  /** The run's snapshot write as the success chain makes it: the guard first, then the replace. */
+  /** The run's snapshot write as the success chain makes it: the guard first, then the replace for the Outputs on the node.
+   *  HEL-2272: the node carries an Output, as every node the chain writes does; with none there is no write to race. */
   private def runWrite(fx: TwoRootPipeline): () => Future[Any] = {
+    seedOutput(owner, fx.pipelineId, Some(fx.root1), None)
     val run   = insertRun(fx.pipelineId, "running", "NULL")
     val saved = Vector(JsObject("n" -> JsNumber(1)), JsObject("n" -> JsNumber(2)))
-    () => snapshots.overwriteRowsWith(fx.pipelineId, None, saved, Some(fx.root1), DBIO.successful(()),
+    () => snapshots.replaceForOutputs(fx.pipelineId, None, saved, Some(fx.root1),
       guard = Some(runRepo.runGuardAction(PipelineId(fx.pipelineId), PipelineRunId(run))))
   }
 
-  /** The Output backfill of `root1`: two source rows, one succeeded run, no saved row yet. */
+  /** The Output backfill of `root1`: two source rows, one succeeded run, no saved row yet. HEL-2272: the node carries an
+   *  Output, as it does whenever production backfills (only an Output create or edit fires it); with none, nothing is
+   *  written and this spec would have no write to race. */
   private def backfillWrite(fx: TwoRootPipeline): () => Future[Any] = {
+    seedOutput(owner, fx.pipelineId, Some(fx.root1), None)
     Await.result(writerDb.run(DatasetRowsTestSupport.seedActionsFromRaw(fx.source1, """{"columns":[{"name":"name","type":"string"}],"rows":[["alice"],["bob"]]}""")), 30.seconds)
     insertRun(fx.pipelineId, "succeeded", "now()")
     () => backfills.backfillOutputNode(PipelineId(fx.pipelineId), None, user, Some(PipelineRootId(fx.root1)))
@@ -141,7 +145,7 @@ class PipelineDeleteLateWriteRaceSpec extends AnyWordSpec with Matchers with Bef
     try {
       exec(gate, s"SELECT pg_advisory_lock($ParkClass, $park)")
       val a = first()
-      awaitLockWaitOf(firstName, a)
+      awaitLockWaitOf(firstName, a, parkedAt = Some((ParkClass, park)))
       val b      = second()
       val waited = awaitWaitOrDone(secondName, b)
       exec(gate, s"SELECT pg_advisory_unlock($ParkClass, $park)")
@@ -194,6 +198,9 @@ class PipelineDeleteLateWriteRaceSpec extends AnyWordSpec with Matchers with Bef
     }
 
     "leave no saved rows when the delete commits first" in {
+      // HEL-2272: this case has more than the guard behind it. The write also checks that an Output is still on the node, and
+      // the delete's own commit removes rows of a node left without one (V174). It stayed green with the guard taken out of
+      // `replaceForOutputs`, where the other five cases here went red.
       val fx      = seedTwoRootPipeline(owner)
       val outcome = deleteFirst(backfillWrite(fx), deletePipeline(fx))
       noRowsLeft(fx, outcome)

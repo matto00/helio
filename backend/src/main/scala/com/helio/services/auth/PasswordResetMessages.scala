@@ -35,6 +35,8 @@ object PasswordResetMessages {
        |
        |Every webhook ingest token was revoked too: deliveries to a webhook source are refused with 401 until you create a new token on the source's page and give it to the sender.
        |
+       |Every webhook signing secret (GitHub, Stripe) was deleted as well: create or paste it again on the source's page, and give a new GitHub secret to GitHub.
+       |
        |Share links for your dashboards were not changed and keep working. If you shared a dashboard by link, you can review those links in Helio.
        |
        |If this was not you, reset your password again right away:

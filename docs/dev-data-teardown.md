@@ -24,12 +24,16 @@ do not record its rows: they would be looked up on 5432 and read as `absent`. De
 
 ## Kinds
 
-| Kind          | What goes with the row                                                                                 |
-| ------------- | ------------------------------------------------------------------------------------------------------ |
-| `user`        | everything the user owns                                                                               |
-| `dashboard`   | its panels, zoom levels, share tokens and folder assignment                                            |
-| `pipeline`    | its roots, steps, runs, schedule, outputs and their history and insights, alert rules and alert events |
-| `data-source` | its dataset rows, webhook deliveries and ingest token, and folder assignment                           |
+| Kind          | What goes with the row                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------ |
+| `user`        | everything the user owns                                                                                     |
+| `dashboard`   | its panels, zoom levels, share tokens and folder assignment                                                  |
+| `pipeline`    | its roots, steps, runs, schedule, outputs and their history and insights, alert rules and alert events       |
+| `data-source` | its dataset rows, webhook deliveries, row state, ingest token and signing-secret link, and folder assignment |
+
+A signed webhook source's secret is a `connector_credentials` row named `webhook:<sourceId>` (HEL-2271), which the source's
+row points at and not the other way round. A `data-source` delete here leaves that encrypted row behind until its user is
+deleted; delete the source through the app (or delete its user) to remove it at once.
 
 A deleted pipeline's saved rows (`node_snapshots`) go with it too, whether the pipeline or its user is recorded. That
 table has no foreign key, so the delete names it. The delete reads the database as it was when it began: rows that a

@@ -1,0 +1,15 @@
+
+Running 4 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2271-layout-1798404979103-56979@example.test
+  ✓  1 [dev] › e2e/hel2271-signed-webhook.spec.ts:182:7 › HEL-2271 signed webhook deliveries › the form and the signed section fit a desktop and a phone in both themes (23.7s)
+[HEL-1300 e2e] throwaway user: hel2271-layout-1798405003142-34934@example.test
+  ✓  2 [dev] › e2e/hel2271-signed-webhook.spec.ts:182:7 › HEL-2271 signed webhook deliveries › the form and the signed section fit a desktop and a phone in both themes (22.1s)
+[HEL-1300 e2e] throwaway user: hel2271-layout-1798405025592-7456@example.test
+  ✓  3 [dev] › e2e/hel2271-signed-webhook.spec.ts:182:7 › HEL-2271 signed webhook deliveries › the form and the signed section fit a desktop and a phone in both themes (25.6s)
+[HEL-1300 e2e] throwaway user: hel2271-layout-1798405051597-11320@example.test
+  ✓  4 [dev] › e2e/hel2271-signed-webhook.spec.ts:182:7 › HEL-2271 signed webhook deliveries › the form and the signed section fit a desktop and a phone in both themes (23.4s)
+userCleanup: removed 0 of 4 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 4 recorded throwaway user(s)
+
+  4 passed (1.6m)

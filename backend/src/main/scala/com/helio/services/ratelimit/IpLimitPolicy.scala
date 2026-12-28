@@ -3,7 +3,7 @@ package com.helio.services.ratelimit
 /** One per-address budget (HEL-837 D6, D7). `message` is the start of the 429 text; the wait is appended. */
 final case class IpLimitPolicy(name: String, limit: Int, windowSeconds: Int, message: String)
 
-/** The six built-in per-address budgets. Variables: `ANON_IP_RATE_LIMIT_PER_WINDOW` (window: the general
+/** The built-in per-address budgets. Variables: `ANON_IP_RATE_LIMIT_PER_WINDOW` (window: the general
  *  `RATE_LIMIT_WINDOW_SECONDS`), `AUTH_REGISTER_IP_LIMIT`, `AUTH_SIGN_IN_IP_LIMIT`, `AUTH_GOOGLE_START_IP_LIMIT`,
  *  (HEL-1716) `AUTH_PASSWORD_RESET_IP_LIMIT` and (HEL-1859) `CSP_REPORT_IP_LIMIT`, the budget of `POST /api/csp-reports`. */
 final case class IpRateLimitConfig(
@@ -15,7 +15,10 @@ final case class IpRateLimitConfig(
     passwordReset: IpLimitPolicy,
     cspReport: IpLimitPolicy,
     // HEL-604: `POST /api/ingest/webhook/:sourceId`, `WEBHOOK_INGEST_IP_LIMIT`, counted before the token is looked at.
-    webhookIngest: IpLimitPolicy
+    webhookIngest: IpLimitPolicy,
+    // HEL-2271: the same endpoint's signed requests, `WEBHOOK_SIGNED_INGEST_IP_LIMIT`: a signing service sends every owner's deliveries from a
+    // few shared addresses, so the budget is far larger. An address is never taken as proof of who is sending.
+    webhookSignedIngest: IpLimitPolicy
 )
 
 object IpRateLimitConfig {
@@ -26,6 +29,7 @@ object IpRateLimitConfig {
   val DefaultPasswordReset: Int = 10
   val DefaultCspReport: Int   = 20
   val DefaultWebhookIngest: Int = 600
+  val DefaultWebhookSignedIngest: Int = 6000
   val WebhookIngestWindowSeconds: Int = 60
 
   val RegisterWindowSeconds: Int    = 3600
@@ -75,6 +79,10 @@ object IpRateLimitConfig {
       ),
       IpLimitPolicy(
         "webhook_ingest", limit("WEBHOOK_INGEST_IP_LIMIT", DefaultWebhookIngest), WebhookIngestWindowSeconds,
+        "Too many deliveries from your network."
+      ),
+      IpLimitPolicy(
+        "webhook_signed_ingest", limit("WEBHOOK_SIGNED_INGEST_IP_LIMIT", DefaultWebhookSignedIngest), WebhookIngestWindowSeconds,
         "Too many deliveries from your network."
       )
     )

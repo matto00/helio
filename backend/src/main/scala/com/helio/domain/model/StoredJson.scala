@@ -15,10 +15,10 @@ object StoredJson {
 
   /** HEL-2270: spray takes a raw U+FFFF as end of input, and `jsonb` writes the character raw. It can only be inside a string
    *  there, so writing it as its escape is exact. Nothing is copied unless the character is present. */
-  def parse(text: String): JsValue = {
-    val readable = if (text.indexOf(0xffff) < 0) text else text.replace(0xffff.toChar.toString, "\\uffff")
-    JsonParser(ParserInput(readable), ParserSettings)
-  }
+  def readable(text: String): String =
+    if (text.indexOf(0xffff) < 0) text else text.replace(0xffff.toChar.toString, "\\uffff")
+
+  def parse(text: String): JsValue = JsonParser(ParserInput(readable(text)), ParserSettings)
 
   /** A stored `data_sources.dataset_schema`. */
   def parseDeclaration(text: String): Vector[DatasetFieldDeclaration] = {

@@ -1,0 +1,26 @@
+# Changed files
+
+- `.github/workflows/ci.yml` — `reuse` and `main-caches` jobs; conditions on the six test jobs; `ci-complete` verdict step; selftest and PR probe steps
+- `.github/actions/e2e-setup/action.yml` — `caches-only` input, so `main-caches` saves the two e2e caches without Java, sbt, backend or browsers
+- `package.json` — `selftest:ci-main-reuse`
+- `scripts/ci-main-reuse.mjs` — CLI: `decide`, `probe`, `verdict`
+- `scripts/ci-main-reuse/decide.mjs` — rules R1-R10
+- `scripts/ci-main-reuse/facts.mjs` — the GitHub records the rules read
+- `scripts/ci-main-reuse/github.mjs` — GET client: timeout, retries, time budget, anonymous retry on 403
+- `scripts/ci-main-reuse/verdict.mjs` — `ci-complete` verdict
+- `scripts/ci-main-reuse/workflow.mjs` — expected job names from ci.yml
+- `docs/ci-main-reuse.md` — the rules, what still runs, off switch, hazards, PR stacks
+- `e2e/README.md` — where timing reports are after a reused run
+- `MISTAKES.md` — what a green `main` run means now
+- `scripts/ci-main-reuse.selftest.mjs` — selftest entry
+- `scripts/ci-main-reuse-selftest/cli-cases.mjs` — selftest cases and helpers
+- `scripts/ci-main-reuse-selftest/client-cases.mjs` — selftest cases and helpers
+- `scripts/ci-main-reuse-selftest/decide-cases.mjs` — selftest cases and helpers
+- `scripts/ci-main-reuse-selftest/fixture.mjs` — selftest cases and helpers
+- `scripts/ci-main-reuse-selftest/harness.mjs` — selftest cases and helpers
+- `scripts/ci-main-reuse-selftest/mutate.mjs` — selftest cases and helpers
+- `scripts/ci-main-reuse-selftest/rule-cases.mjs` — selftest cases and helpers
+- `scripts/ci-main-reuse-selftest/structure-cases.mjs` — selftest cases and helpers
+- `scripts/ci-main-reuse-selftest/structure.mjs` — selftest cases and helpers
+- `scripts/ci-main-reuse-selftest/verdict-cases.mjs` — selftest cases and helpers
+- `scripts/ci-main-reuse-selftest/wiring.mjs` — selftest cases and helpers

@@ -17,9 +17,10 @@ class TwitchWireSeamSpec extends AnyWordSpec with Matchers with JsonProtocols {
 
   "the Twitch wire shapes" should {
     "match the shared fixture" in {
-      TwitchGrantStatusResponse(true, false, Some("streamer_one"), Some(Vector("moderator:read:followers")), Some("2026-12-25T12:00:00Z")).toJson shouldBe
-        wire.fields("grantStatusConnected")
-      TwitchGrantStatusResponse(false, true, Some("streamer_one"), None, None).toJson shouldBe wire.fields("grantStatusReconnect")
+      TwitchGrantStatusResponse(
+        true, false, Some("streamer_one"), Some(Vector("moderator:read:followers")), Some("2026-12-25T12:00:00Z"), Some("1001")
+      ).toJson shouldBe wire.fields("grantStatusConnected")
+      TwitchGrantStatusResponse(false, true, Some("streamer_one"), None, None, Some("1001")).toJson shouldBe wire.fields("grantStatusReconnect")
       wire.fields("createRequest").convertTo[TwitchCreateSourceRequest].config.dataset shouldBe Some("current_stream")
       TwitchSourceConfigPayload(Some("current_stream"), Some("1001"), Some("streamer_one")).toJson shouldBe wire.fields("sourceConfig")
       TwitchDataset.all.map(_.id) shouldBe wire.fields("datasets").convertTo[Vector[String]]

@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceResponse, PreviewSourceResponse, WebhookCreateSourceRequest, WebhookSourceConfigPayload}
-import com.helio.domain.engine.{InProcessPipelineEngine, PipelineRowJson, SourceReadLimitException}
+import com.helio.domain.engine.{InProcessPipelineEngine, PipelineRowJson, PreRead, SourceReadLimitException}
 import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model._
 import com.helio.services.auth.AuthRefusal
@@ -25,7 +25,9 @@ private[sources] trait SourceWebhookOps { self: SourceService =>
           case Right(config) =>
             val now    = Instant.now()
             val source = WebhookSource(DataSourceId(UUID.randomUUID().toString), request.name, user.id, now, now, config)
-            dataSourceRepo.insert(source, user).map { inserted =>
+            val saved =
+              if (config.incremental) dataSourceRepo.insertIncrementalWebhook(source, user) else dataSourceRepo.insert(source, user)
+            saved.map { inserted =>
               audit(Some(inserted.id.value), user)
               Right(CreateSourceResponse(DataSourceResponse.fromDomain(inserted, Vector.empty), None, None))
             }
@@ -36,16 +38,27 @@ private[sources] trait SourceWebhookOps { self: SourceService =>
    *  flattened exactly as a run does it and are never parsed any other way. */
   private lazy val webhookEngine = new InProcessPipelineEngine(fileSystem = null, rowsPoolOverride = webhookRowsPool)
 
-  private[sources] def previewWebhook(source: WebhookSource): Future[Either[ServiceError, PreviewSourceResponse]] =
-    webhookEngine
-      .loadRowsWithStats(source, dataSourceRepo)
+  /** `replace` shows the first rows. HEL-606 D10: `incremental` reads only the newest deliveries that hold that many and shows the newest rows,
+   *  in arrival order, so a sender's test event is in sight. */
+  private[sources] def previewWebhook(source: WebhookSource): Future[Either[ServiceError, PreviewSourceResponse]] = {
+    val newest = source.config.incremental
+    val read =
+      if (newest)
+        dataSourceRepo.readStoredWebhookRows(source.id, Some(PreviewRows))
+          .flatMap(stored => webhookEngine.loadRowsWithStats(source, dataSourceRepo, pre = Some(PreRead.WebhookRows(stored))))
+      else webhookEngine.loadRowsWithStats(source, dataSourceRepo)
+    read
       .map { case (rows, _) =>
-        Right(PreviewSourceResponse(rows.take(10).map(r => JsObject(PipelineRowJson.rowToJsMap(r))).toVector, Vector.empty))
+        val shown = if (newest) rows.takeRight(PreviewRows) else rows.take(PreviewRows)
+        Right(PreviewSourceResponse(shown.map(r => JsObject(PipelineRowJson.rowToJsMap(r))).toVector, Vector.empty))
           : Either[ServiceError, PreviewSourceResponse]
       }
       .recover { case e: SourceReadLimitException =>
         Left(SourceReadRefusal.fromThrowable(e, e.getMessage).getOrElse(ServiceError.UnprocessableEntity(e.getMessage)))
       }
+  }
+
+  private val PreviewRows = 10
 }
 
 object SourceWebhookOps {

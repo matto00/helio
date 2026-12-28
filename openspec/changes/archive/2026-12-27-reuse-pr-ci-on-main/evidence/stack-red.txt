@@ -1,0 +1,109 @@
+
+> helio@0.7.4 selftest:ci-main-reuse
+> node scripts/ci-main-reuse.selftest.mjs
+
+ok   R1: switch set to off -> full
+ok   R1: switch set to an unknown value -> full
+ok   R2: not a push -> full
+ok   R2: not main -> full
+ok   R2: forced push -> full
+ok   R2: re-run of all jobs -> full
+ok   R3: head in a fork -> full
+ok   R3: base is not main -> full
+ok   R3: two merged PRs claim the commit -> full
+FAIL R4: the PR is part of a stack -> full: answered reuse
+ok   R4: a second PR from the same branch -> full
+ok   R4: base_ref_changed -> full
+ok   R4: automatic_base_change_succeeded -> full
+ok   R4: a full page of issue events -> full
+ok   R5: main moved past the PR head -> full
+ok   R5: compare without behind_by -> full
+ok   R6: tree differs from the tested tree -> full
+ok   R7: workflow changed -> full
+ok   R7: file renamed out of scripts/ -> full
+ok   R7: root package.json changed -> full
+ok   R7: 300 changed files -> full
+ok   R8: a newer run is still in progress -> full
+ok   R8: a newer run failed -> full
+ok   R9: one leg skipped -> full
+ok   R9: one leg missing -> full
+ok   R9: an extra job -> full
+ok   R9: a main-only job that ran -> full
+ok   R10: an unarchived change from an earlier merge -> full
+ok   the passing world answers reuse with the PR and run
+ok   a `stack` of null is no stack
+ok   a push of several commits is compared with `before`, not with the parent
+ok   main-only jobs listed as skipped are accepted
+ok   a PR list that lags is read again, then accepted
+ok   an empty PR list is given up after 60 s
+ok   the switch stops before any request
+ok   every rule case is stopped by its own rule only
+ok   every rule R1-R10 has a case
+ok   doubt: the PR list stays empty -> full
+ok   doubt: only another PR is listed -> full
+ok   doubt: no run for the head -> full
+ok   doubt: the run is of another workflow file -> full
+ok   doubt: the run is from another repository -> full
+ok   doubt: a full page of jobs -> full
+ok   doubt: a truncated tree -> full
+ok   doubt: no openspec directory -> full
+ok   doubt: no tree on the commit -> full
+ok   doubt: compare without files -> full
+ok   doubt: an HTTP error -> full
+ok   doubt: jobs unavailable -> full
+ok   doubt: a matrix the parser does not know -> full
+FAIL doubt: the PR's own record is of another PR -> full: answered reuse
+ok   doubt: no before commit -> full
+ok   doubt: a malformed pushed sha -> full
+ok   client: a GET answers with the token
+ok   client: 403 is retried once without the token and reported
+ok   client: 403 twice is an error
+ok   client: server errors and timeouts are retried a bounded number of times
+ok   client: 404 is not retried
+ok   client: the overall time budget ends the requests
+ok   verdict: a full main run is green
+ok   verdict: a PR run (reuse and main-caches skipped) is green
+ok   verdict: a reused main run is green and links the PR run
+ok   verdict: reuse claimed off a main push is red
+ok   verdict: skipped test job without reuse -> red
+ok   verdict: kept job skipped without reuse -> red
+ok   verdict: main-caches ran without reuse -> red
+ok   verdict: reuse job failed -> red
+ok   verdict: a test job ran although reused -> red
+ok   verdict: a kept job failed under reuse -> red
+ok   verdict: main-caches skipped under reuse -> red
+ok   verdict: an unknown job -> red
+ok   verdict: a missing job -> red
+ok   verdict: reuse without a PR number -> red
+ok   verdict: reuse without a run id -> red
+ok   verdict: a run id that is not a number -> red
+ok   real ci.yml and e2e-setup action have the reuse structure
+ok   structure: a gated job drops needs: reuse -> found
+ok   structure: a gated condition changes -> found
+ok   structure: backend drops the compile result -> found
+ok   structure: security waits for reuse -> found
+ok   structure: a new job -> found
+ok   structure: permissions widen -> found
+ok   structure: a ref condition in a gated job -> found
+ok   structure: a ref in with: -> found
+ok   structure: GITHUB_REF in run -> found
+ok   structure: GITHUB_BASE_REF -> found
+ok   structure: GITHUB_HEAD_REF -> found
+ok   structure: GITHUB_EVENT_NAME in env -> found
+ok   structure: a second probe-like step without its condition -> found
+ok   structure: a reuse step that can fail -> found
+ok   structure: main-caches forgets the apt save -> found
+ok   structure: main-caches on another image -> found
+ok   structure: the backend starts under caches-only -> found
+ok   structure: the health wait runs under caches-only -> found
+ok   structure: a save is off under caches-only -> found
+ok   structure: the action reads the ref -> found
+ok   job names: the real ci.yml parses, and larger matrices need no edit
+ok   job names: shapes the parser does not know throw
+ok   cli: decide with the switch off exits 0 and writes reuse=false
+ok   cli: decide with nothing set exits 0 with a reason
+ok   cli: probe without a commit exits 0 with a reason
+ok   cli: verdict exits non-zero on a red answer and on unreadable input
+ok   cli: an unknown command exits non-zero
+ci-main-reuse selftest: 101 passed, 2 failed, 103 total
+exit=1

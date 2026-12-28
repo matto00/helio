@@ -63,11 +63,15 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
       case p: PdfSource    => DataSourceConfigCodec.encodePdf(p.config)
       case i: ImageSource  => DataSourceConfigCodec.encodeImage(i.config)
     }
-    val action = table
-      .filter(_.id === source.id.value)
-      .map(r => (r.name, r.config, r.updatedAt))
-      .update((source.name, configJson, source.updatedAt))
-      .andThen(table.filter(_.id === source.id.value).result.headOption)
+    val target = table.filter(_.id === source.id.value)
+    // HEL-606 D1: a webhook source's config is only written by the mode switch, under the source lock. Writing back the copy this caller read
+    // earlier (a rename) could put an old mode back.
+    val write = source match {
+      case _: WebhookSource => target.map(r => (r.name, r.updatedAt)).update((source.name, source.updatedAt))
+      case _                => target.map(r => (r.name, r.config, r.updatedAt)).update((source.name, configJson, source.updatedAt))
+    }
+    val action = write
+      .andThen(target.result.headOption)
       .map(_.map(rowToDomain))
     ctx.withUserContext(user.id.value)(action)
   }
@@ -92,6 +96,8 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
         locks.choose(LockSite.SourceDeleteSourceRow, owned.map(_.id).forUpdate.result.map(_ => ()), DBIO.successful(())) andThen
           PanelRowLocks.lockForDeletion(dataSources = Seq(sid)) andThen
           locks.lockPipelinesRootedOn(LockSite.SourceDelete, Nil, Seq(sid)) andThen
+          // HEL-2271: a signing secret is found through the source's link row, so it goes BEFORE the source does.
+          WebhookSigningSecretDeletion.ofSource(sid) andThen
           owned.delete.flatMap(n => deleteSourceCredential(n, sourceType, config))
     }
     ctx.withUserContext(user.id.value)(action.transactionally).map(_ > 0)

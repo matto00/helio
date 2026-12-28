@@ -33,8 +33,9 @@ private[sources] trait SourceTwitchOps { self: SourceService =>
           Future.successful(Left(ServiceError.BadRequest(s"dataset must be one of ${TwitchDataset.all.map(_.id).mkString(", ")}")))
         case Some(dataset) =>
           twitchGrants.find(user.id).flatMap {
-            case None => Future.successful(Left(ServiceError.BadRequest(TwitchMessages.NotConnected)))
-            case Some(grant) if grant.refreshCredentialId.isEmpty => Future.successful(Left(ServiceError.BadRequest(TwitchMessages.Reconnect)))
+            case None => Future.successful(Left(ServiceError.BadRequest(TwitchMessages.ConnectToCreate)))
+            case Some(grant) if grant.refreshCredentialId.isEmpty =>
+              Future.successful(Left(ServiceError.BadRequest(TwitchMessages.ReconnectToCreate)))
             case Some(grant) =>
               val now = Instant.now()
               val source = TwitchSource(

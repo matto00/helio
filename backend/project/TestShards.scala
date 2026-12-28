@@ -50,19 +50,22 @@ object TestShards {
         }
         .toMap
 
-  private def medianWeight(weights: Map[String, Double]): Double =
+  /** Weight of a suite with no row: the nearest-rank 75th percentile of the known rows, or 1.0 with no rows.
+    * Set above the median so that a new suite is more likely to leave its shard slack than to overload it.
+    */
+  def defaultWeight(weights: Map[String, Double]): Double =
     if (weights.isEmpty) 1.0
     else {
       val sorted = weights.values.toVector.sorted
-      sorted(sorted.length / 2)
+      sorted(math.ceil(0.75 * sorted.length).toInt - 1)
     }
 
-  /** Longest-processing-time-first greedy bin packing into `bins` bins. Unknown suites weigh the median known
-    * weight. Ties (equal weight, equal bin load) break by suite name / bin index, so the result is a pure
-    * function of its inputs.
+  /** Longest-processing-time-first greedy bin packing into `bins` bins. Unknown suites weigh [[defaultWeight]].
+    * Ties (equal weight, equal bin load) break by suite name / bin index, so the result is a pure function of its
+    * inputs.
     */
   def lpt(names: Seq[String], weights: Map[String, Double], bins: Int): Vector[Vector[String]] = {
-    val default = medianWeight(weights)
+    val default = defaultWeight(weights)
     def w(n: String): Double = weights.getOrElse(n, default)
     val ordered = names.distinct.sortBy(n => (-w(n), n))
     val loads = Array.fill(bins)(0.0)

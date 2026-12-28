@@ -39,6 +39,8 @@ export const ACTION_LABELS: Record<string, string> = {
   "data_source.delete": "Deleted data source",
   "data_source.ingest_token.create": "Created webhook ingest token",
   "data_source.ingest_token.revoke": "Revoked webhook ingest token",
+  "data_source.signing_secret.create": "Set webhook signing secret",
+  "data_source.signing_secret.revoke": "Removed webhook signing secret",
   "image_upload.create": "Uploaded image",
   "data_type.update": "Updated data type",
   "data_type.delete": "Deleted data type",

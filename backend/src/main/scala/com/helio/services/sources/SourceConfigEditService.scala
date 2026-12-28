@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceProtocol, DataSourceResponse, PatchDataSourceRequest, RestApiConfigPayload, SqlSourceConfigPayload, UpdateDataSourceRequest}
-import com.helio.domain.connectors.{RestApiConnectorDriver, SchemaUnit, SqlRowsClaim}
+import com.helio.domain.connectors.{RestApiConnectorDriver, SchemaUnit, SqlRowsClaim, WeightedReadPool}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.{DataSourceRepository, SchemaScope}
 import com.helio.services.ServiceError
@@ -37,13 +37,17 @@ final class SourceConfigEditService(
     derivation:     SheetsRequestDerivation,
     // HEL-564: a `gcs` source's config edit is refused 403 FEATURE_OFF while `gcsSource` is off for the caller (rename stays allowed: it is not this route);
     // a `bigquery` source's likewise with `bigquerySource` (HEL-2252).
-    featureGate:    FeatureGate = FeatureGate.Closed
+    featureGate:    FeatureGate = FeatureGate.Closed,
+    // HEL-606: the rows pool a mode switch prices a stored delivery under (`null`: the shared pool).
+    webhookRowsPool: WeightedReadPool = null,
+    webhookBeforeModeWrite: DataSourceId => Unit = _ => ()
 )(implicit ec: ExecutionContext) {
   import SourceConfigEditService._
 
   private val log = LoggerFactory.getLogger(classOf[SourceConfigEditService])
 
-  private val storedLists = new StoredSchemaLists(dataSourceRepo)
+  private val storedLists    = new StoredSchemaLists(dataSourceRepo)
+  private val syncModeSwitch = new WebhookSyncModeSwitch(dataSourceRepo, webhookRowsPool, webhookBeforeModeWrite)
 
   def patch(id: DataSourceId, req: PatchDataSourceRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceResponse]] =
     req.config match {
@@ -78,8 +82,7 @@ final class SourceConfigEditService(
                   case Left(refusal) => Left(refusal)
                   case Right(())     => Left(ServiceError.BadRequest("A Snowflake source's config cannot be edited; create a new source"))
                 }
-              case Some(_: WebhookSource) =>
-                Future.successful(Left(ServiceError.BadRequest(SourceWebhookOps.NothingToFetch)))
+              case Some(w: WebhookSource) => patchWebhook(w, req.name.map(_.trim), cfg, user, unit)
               // HEL-2257: the flag first, then "create a new source": the channel is pinned at create.
               case Some(_: TwitchSource) =>
                 featureGate.require(FeatureFlags.TwitchSource, user.id, AuthRefusal.TwitchSourceOff).map {
@@ -94,6 +97,46 @@ final class SourceConfigEditService(
             }
         }
     }
+
+  /** HEL-606 D11: a webhook source's one editable config key is `syncMode`, behind the `webhookSource` flag; a name sent with it is written
+   *  in the same transaction. Any other config is refused as before: there is nothing to fetch. */
+  private def patchWebhook(source: WebhookSource, rename: Option[String], patch: JsObject, user: AuthenticatedUser, unit: SchemaUnit)
+      : Future[Either[ServiceError, CreateSourceResponse]] = {
+    val nothingToFetch = Future.successful(Left(ServiceError.BadRequest(SourceWebhookOps.NothingToFetch)))
+    if (!patch.fields.contains("syncMode")) nothingToFetch
+    else
+      featureGate.require(FeatureFlags.WebhookSource, user.id, AuthRefusal.WebhookSourceOff).flatMap {
+        case Left(refusal)                    => Future.successful(Left(refusal))
+        case Right(()) if patch.fields.size > 1 => nothingToFetch
+        case Right(()) =>
+          val mode = patch.fields("syncMode") match {
+            case JsString(s) => WebhookSyncMode.stored(Some(s))
+            case _           => Left(WebhookSyncMode.InvalidMessage)
+          }
+          mode match {
+            case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
+            case Right(stored) =>
+              val now     = Instant.now()
+              val updated = source.copy(config = source.config.copy(syncMode = stored), updatedAt = now)
+              // HEL-2239 D6: the answer's column list is claimed before anything is saved.
+              storedLists.held(updated, SchemaScope.Owned(user), unit).flatMap {
+                case Left(err) => Future.successful(Left(err))
+                case Right(held) =>
+                  syncModeSwitch.write(updated, rename, user, now).flatMap {
+                    case Left(err) => Future.successful(Left(err))
+                    case Right(()) =>
+                      // Read back: the name may have been changed by someone else since this request first read it.
+                      dataSourceRepo.findByIdOwned(source.id, user).map {
+                        case None => Left(ServiceError.NotFound("Data source not found"))
+                        case Some(saved) =>
+                          recordAudit(saved, if (stored == source.config.syncMode) Vector.empty else Vector("syncMode"), user)
+                          Right(plain(DataSourceColumns.attach(saved, held.inferredSchema)))
+                      }
+                  }
+              }
+          }
+      }
+  }
 
   private def plan(source: DataSource, newName: String, patch: JsObject, user: AuthenticatedUser): Future[Either[ServiceError, Plan]] = {
     val now = Instant.now()

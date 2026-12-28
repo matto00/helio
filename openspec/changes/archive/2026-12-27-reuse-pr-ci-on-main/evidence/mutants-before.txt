@@ -1,0 +1,30 @@
+# evaluator's mutant script (eval1/clauses.mjs) on a fresh copy of 4dc012beb, BEFORE the fixes
+SURVIVED R2 unknown forced | 
+SURVIVED R3 base repo | 
+killed   R3 base ref (control) | FAIL R3: base is not main -> full: answered reuse
+SURVIVED R3 merged_at | 
+SURVIVED R4 event name | 
+SURVIVED R8 head_branch filter | 
+SURVIVED R8 head_sha filter | 
+SURVIVED R8 event filter | 
+killed   R8 path filter (control) | FAIL doubt: the run is of another workflow file -> full: answered reuse
+killed   R8 newest | FAIL R8: a newer run is still in progress -> full: answered reuse
+SURVIVED R8 truncated runs | 
+killed   R9 truncated jobs (control) | FAIL doubt: a full page of jobs -> full: answered reuse
+killed   full page | FAIL R4: a full page of issue events -> full: answered reuse
+SURVIVED R6 no tree | 
+SURVIVED R9 dup | 
+SURVIVED R9 status | 
+killed   R7 cap 300 | FAIL R7: 300 changed files -> full: answered reuse
+SURVIVED R7 .github narrowed | 
+SURVIVED R8 conclusion only not failure | 
+killed   verdict kept skipped (control) | FAIL verdict: main-caches skipped under reuse -> red: Expected values to be strictly equal:
+killed   client budget | FAIL client: the overall time budget ends the requests: Missing expected rejection.
+SURVIVED ci.yml: verdict step continue-on-error
+SURVIVED ci.yml: verdict step only on push
+SURVIVED ci.yml: verdict || true
+SURVIVED ci.yml: reuse output hardwired
+SURVIVED ci.yml: CI_RUN_ATTEMPT hardwired
+SURVIVED ci.yml: CI_BEFORE = sha
+SURVIVED ci.yml: off switch dropped
+exit=0

@@ -2,9 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://helio.local/schemas/sources/webhook-token-status-response.schema.json",
   "title": "WebhookTokenStatusResponse",
-  "description": "HEL-604: body of 200 GET /api/data-sources/:id/ingest-token. Never the token or its hash. createdAt is present only while a token is active; lastDelivery outlives a revoked token.",
+  "description": "HEL-604: body of 200 GET /api/data-sources/:id/ingest-token, for both kinds of webhook source. Never a token, a secret or a hash. active says the source has its credential (an ingest token, or a signing service's secret, HEL-2271); createdAt is present only while it has one; lastDelivery outlives a removed credential. lastResult and lastLimitedAt are set for signed sources only, from verified deliveries alone: lastLimitedAt is the time of a recent delivery refused by the per-source limit (written at most once a minute).",
   "type": "object",
-  "required": ["active"],
+  "required": ["active", "stored"],
   "properties": {
     "active": { "type": "boolean" },
     "createdAt": { "type": "string" },
@@ -15,6 +15,29 @@
       "properties": {
         "receivedAt": { "type": "string" },
         "rowCount": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "lastResult": {
+      "type": "object",
+      "required": ["result", "at"],
+      "properties": {
+        "result": { "enum": ["stored", "setup_check", "refused"] },
+        "at": { "type": "string" },
+        "reason": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "lastLimitedAt": { "type": "string" },
+    "stored": {
+      "type": "object",
+      "description": "HEL-606: what the source holds now. droppedRows counts the older rows dropped by the cap since the last replacing delivery.",
+      "required": ["rowCount", "byteCount", "droppedRows"],
+      "properties": {
+        "rowCount": { "type": "integer", "minimum": 0 },
+        "byteCount": { "type": "integer", "minimum": 0 },
+        "droppedRows": { "type": "integer", "minimum": 0 },
+        "lastDroppedAt": { "type": "string" }
       },
       "additionalProperties": false
     }

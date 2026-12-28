@@ -21,6 +21,7 @@ import { useScrollToHashSection } from "./useScrollToHashSection";
 import { MfaSecuritySection } from "./MfaSecuritySection";
 import { PreferencesEditor } from "./PreferencesEditor";
 import { SettingsSection } from "./SettingsLayout";
+import { TwitchAccountSection } from "./TwitchAccountSection";
 import { PageHeader } from "../../../shared/ui/PageHeader";
 import { PageShell } from "../../../shared/ui/PageShell";
 import { PageStatus } from "../../../shared/ui/PageStatus";
@@ -121,6 +122,11 @@ export function SettingsPage() {
           )}
           {!apiTokensLoading && !apiTokens.error && <ApiTokensSection tokens={apiTokens.items} />}
         </SettingsSection>
+
+        {/* HEL-2283: only for a user with a Twitch grant (or when that could not be read). */}
+        <TwitchAccountSection
+          settledFlags={[preferencesLoading, agentMemoryLoading, apiTokensLoading]}
+        />
 
         <SettingsSection
           id="beta-access"

@@ -195,6 +195,13 @@ required, `--auto` waits for it. Watching checks and merging manually is still a
 reasonable habit, and it is what the agent-merge path does, but the _reason_ has
 changed — do not repeat the "no branch protection" claim without re-checking.
 
+### A green `main` run may not have run the tests
+
+Since HEL-2294, a push to `main` whose files are identical to what a green PR run tested skips the test jobs. Green then
+means "the linked PR run passed on these files", not "the tests ran on this run". `ci-complete` says which it was. Do not
+count a reused run as a flake sample or a timing sample. A step added to a gated job must not depend on the event, the ref
+or `origin/main`, or `main` silently stops running it. Rules and off switch: `docs/ci-main-reuse.md`.
+
 ### Poll CI by the exact head SHA, never "the newest run"
 
 The newest run on `main` may belong to a different commit. After a rebase, poll
@@ -208,12 +215,12 @@ CON-166.)
 
 ### The backend CI job is sharded, and sbt's own forked-group limit of 1 beats yours
 
-The `backend` job is a 5-leg matrix (owner decision 2026-12-25, HEL-2267; before that 4, the owner cap of HEL-1288, when backend + e2e shared ~8 legs of a ~20-job free-plan pool; HEL-1698 then took e2e to 6 legs and HEL-1772 to 7 and HEL-1793 to 8 and HEL-2087 to 12 and HEL-2093 to 14 by owner ruling, so backend 5 + e2e 14 = 19 parallel jobs, against an account limit of 20; adding legs is an owner decision) (`HELIO_TEST_SHARD_INDEX/COUNT`; `backend/project/TestShards.scala`
+The `backend` and `e2e` leg counts are each set only by that job's `strategy` block in `ci.yml`, whose comment holds the reason and the total against the account's job limit; adding legs is an owner decision. The backend shards are driven by `HELIO_TEST_SHARD_INDEX/COUNT` (`backend/project/TestShards.scala`
 partitions suites exactly once and fails a leg naming any suite assigned to zero or two shards). Since HEL-2210 the
 backend is compiled ONCE per run by the `backend-compile` job (it restores the cached compile output so zinc compiles
 incrementally -- `backend/target/out` AND `~/.cache/sbt` as one entry, since sbt 2 symlinks into its disk cache, so
 `target/out` alone restores dangling links; saved only by main pushes under the `backend-compile-v3-` prefix, never test
-reports -- and hands the result to the legs as a tar artifact, `scripts/ci-backend-compiled.sh`). Each leg then runs ~1/5
+reports -- and hands the result to the legs as a tar artifact, `scripts/ci-backend-compiled.sh`). Each leg then runs its share
 of the suites from that output and must compile nothing (it warns if it does). Before, every leg compiled inside its own
 840 s deadline, and a change that recompiled every test source (a widely used main type's declared parents or API
 changing; the HEL-2210 probe found a `Test / javaOptions` edit, an added dependency, a `project/*.scala` edit, a new

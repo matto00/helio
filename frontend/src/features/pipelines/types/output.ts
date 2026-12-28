@@ -157,6 +157,8 @@ export interface TruncatedRead {
   dataSourceName: string;
   rowsRead: number;
   availableRowCount?: number;
+  /** HEL-606: a webhook source in `incremental` mode had dropped this many older rows. The notice beside it says so. */
+  olderRowsDropped?: number;
 }
 
 /** Mirrors `RunResultResponse` — the shape a preview or run-history entry

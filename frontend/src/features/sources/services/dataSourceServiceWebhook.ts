@@ -3,18 +3,55 @@
 
 import { httpClient } from "../../../services/httpClient";
 import type { DataSource } from "../types/dataSource";
-import type { WebhookTokenCreated, WebhookTokenStatus } from "../types/webhookSourceConfig";
+import type {
+  WebhookService,
+  WebhookSigningSecretStored,
+  WebhookSyncMode,
+  WebhookTokenCreated,
+  WebhookTokenStatus,
+} from "../types/webhookSourceConfig";
 
 export async function createWebhookSource(
   name: string,
   rootSelector?: string,
+  syncMode?: WebhookSyncMode,
+  service?: WebhookService,
 ): Promise<{ source: DataSource }> {
   const response = await httpClient.post<{ source: DataSource }>("/api/sources", {
     name,
     type: "webhook",
-    config: rootSelector ? { rootSelector } : {},
+    config: {
+      ...(rootSelector ? { rootSelector } : {}),
+      ...(syncMode ? { syncMode } : {}),
+      ...(service ? { service } : {}),
+    },
   });
   return response.data;
+}
+
+/** HEL-606: the one editable setting of a webhook source. It changes no stored row. */
+export async function switchWebhookSyncMode(
+  sourceId: string,
+  syncMode: WebhookSyncMode,
+): Promise<void> {
+  await httpClient.patch(`/api/data-sources/${sourceId}`, { config: { syncMode } });
+}
+
+/** Sets a signed source's secret, replacing (and stopping) any earlier one. `secret` is the pasted value; without
+ *  it Helio makes one and answers it once. The value is sent and kept nowhere else. */
+export async function setWebhookSigningSecret(
+  sourceId: string,
+  secret?: string,
+): Promise<WebhookSigningSecretStored> {
+  const response = await httpClient.post<WebhookSigningSecretStored>(
+    `/api/data-sources/${sourceId}/signing-secret`,
+    secret === undefined ? undefined : { secret },
+  );
+  return response.data;
+}
+
+export async function removeWebhookSigningSecret(sourceId: string): Promise<void> {
+  await httpClient.delete(`/api/data-sources/${sourceId}/signing-secret`);
 }
 
 export async function fetchWebhookTokenStatus(sourceId: string): Promise<WebhookTokenStatus> {

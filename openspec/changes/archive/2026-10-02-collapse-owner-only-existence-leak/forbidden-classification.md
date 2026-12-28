@@ -134,3 +134,9 @@ New producer `ConnectorEntityService.scala -> 2` (`ExistenceNotLeakedRoutesSpec.
 token's move of a credentialed Connector, on `PATCH /api/connectors/:id` and on `PUT /api/connectors/:id/credential`. Both come
 from a write on the row locked by id and owner, after an owner-scoped read, so only the Connector's owner reaches them; another
 user's id and an absent id get the same `404`, with or without a token (`ConnectorOriginRoutesSpec`). Legitimate, not an oracle.
+
+## J. HEL-2271 note (2026-12-26)
+
+New producer `WebhookSigningSecretService.scala -> 1`: setting and removing a webhook source's signing secret refuse a
+personal access token (`This needs a signed-in session, not an access token`) before any source is looked up, so the
+answer depends only on the caller's credential type and names no resource. Legitimate, as the ingest-token service's is.

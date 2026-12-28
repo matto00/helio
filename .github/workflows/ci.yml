@@ -18,7 +18,67 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # HEL-2294 (docs/ci-main-reuse.md): may this push to main reuse the green PR run that tested the same tree? Any doubt,
+  # error or missing record answers no. Every step is continue-on-error, so a failure leaves the output empty and the
+  # gated jobs run. Off switch: `gh variable set HELIO_CI_REUSE --body off`, or change 'on' to 'off' below.
+  reuse:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    # Above the sum of the step bounds (7): a step that stalls fails alone and the answer stays empty. A job that reaches
+    # its own bound is `cancelled`, which turns ci-complete red although every test ran.
+    timeout-minutes: 9
+    outputs:
+      reuse: ${{ steps.decide.outputs.reuse }}
+      pr: ${{ steps.decide.outputs.pr }}
+      run_id: ${{ steps.decide.outputs.run_id }}
+    steps:
+      - uses: actions/checkout@v7
+        continue-on-error: true
+        timeout-minutes: 1
+      - uses: actions/setup-node@v7
+        continue-on-error: true
+        timeout-minutes: 1
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+        continue-on-error: true
+        timeout-minutes: 2
+      - name: Decide whether a PR run already tested this tree
+        id: decide
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          HELIO_CI_REUSE: ${{ vars.HELIO_CI_REUSE || 'on' }}
+          GH_TOKEN: ${{ github.token }}
+          CI_EVENT_NAME: ${{ github.event_name }}
+          CI_REF: ${{ github.ref }}
+          CI_FORCED: ${{ github.event.forced }}
+          CI_RUN_ATTEMPT: ${{ github.run_attempt }}
+          CI_BEFORE: ${{ github.event.before }}
+          CI_SHA: ${{ github.sha }}
+          CI_REPOSITORY: ${{ github.repository }}
+        run: node scripts/ci-main-reuse.mjs decide
+
+  # HEL-2294: under reuse no e2e leg runs, so this job does the one thing leg 1 does for later runs: save the e2e
+  # node_modules and apt archive caches. Same runner image as `e2e`, or the apt cache key differs.
+  main-caches:
+    needs: reuse
+    if: needs.reuse.outputs.reuse == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/e2e-setup
+        with:
+          caches-only: "true"
+          save-node-modules-cache: "true"
+          save-apt-cache: "true"
+
   frontend:
+    needs: reuse
+    if: ${{ !cancelled() && needs.reuse.outputs.reuse != 'true' }}
     runs-on: ubuntu-latest
     # HEL-1287 D11: measured 5-7.7 min (runs 37382209230, 37387080368: 373-455 s); ~2.5x. HEL-2076: it grew to 864-1176 s
     # and was cancelled at 20 min twice with `npm test` inside it; `npm test` now runs in `frontend-jest`, projected
@@ -190,6 +250,19 @@ jobs:
       # HEL-1758: the backend cache-key script's selftest (temp git repo; CI-only like the selftests above, no `.husky/**` change).
       - run: npm run selftest:ci-backend-cache-key
       - run: npm run selftest:cache-janitor
+      # HEL-2294: the main-result reuse decision, the ci-complete verdict and the structure of this file that both rely
+      # on (CI-only like the selftests above, no `.husky/**` change).
+      - run: npm run selftest:ci-main-reuse
+      # HEL-2294 D7: proves on a PR that the job token can read the records the decision reads. Reports only.
+      - name: Probe main result reuse (PR only, report only)
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_REPOSITORY: ${{ github.repository }}
+          CI_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/ci-main-reuse.mjs probe
       - run: npm run selftest:ci-prune-sbt-cas
       # HEL-2210: the backend compile hand-off script's selftest (fake repo and home; CI-only like the selftests above).
       - run: npm run selftest:ci-backend-compiled
@@ -227,6 +300,8 @@ jobs:
   # 48741413898). Projected ~225 s per leg (491 / 3 + ~60 s setup); 10 min is ~2.5x. `check:jest-shards` (in `frontend`)
   # proves every suite runs in exactly one shard. Jest's shard split is by file count, not duration.
   frontend-jest:
+    needs: reuse
+    if: ${{ !cancelled() && needs.reuse.outputs.reuse != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -413,7 +488,12 @@ jobs:
 
   backend:
     runs-on: ubuntu-latest
-    needs: backend-compile
+    # Block list on purpose: check-ci-complete-needs.selftest.mjs rewrites the first inline `needs: [..]` in this file and
+    # expects it to be ci-complete's.
+    needs:
+      - backend-compile
+      - reuse
+    if: ${{ !cancelled() && needs.reuse.outputs.reuse != 'true' && needs.backend-compile.result == 'success' }}
     # HEL-1287: the suite runs as SHARD_COUNT parallel legs of this one job id, so `ci-complete`'s
     # `needs: backend` waits on every leg and sees `failure` if any leg fails. backend/project/TestShards.scala
     # assigns each suite to exactly one shard and fails the leg, naming the suite, if that is ever not true.
@@ -429,13 +509,14 @@ jobs:
     timeout-minutes: 18
     strategy:
       fail-fast: false
-      # Five legs: owner decision 2026-12-25 (HEL-2267); the 840 s deadline and two forks per leg are unchanged.
+      # Six legs: owner decision 2026-12-27 (HEL-2263); the 840 s deadline and two forks per leg are unchanged.
       # `max-parallel` equals the leg count (check-ci-backend-selftest-leg.mjs fails otherwise): a lower value would make
-      # a leg wait for another to end. With four legs, main's slowest reached 759-801 s; planned for five, with HEL-604's
-      # and HEL-2264's suites counted, ~1000 weight-s and ~555 s per leg (~680 s on the slowest runner seen).
-      max-parallel: 5
+      # a leg wait for another to end. Why one more: main's slowest test step reached 749 s on the previous count, and a
+      # replay of 41 finished runs on the new weights put it at 825 s at most there (15 of 41 over 700 s) against 698 s
+      # here (none). With the e2e legs this makes 23 long jobs against an account limit of 20, so some wait for a runner.
+      max-parallel: 6
       matrix:
-        shard: [0, 1, 2, 3, 4]
+        shard: [0, 1, 2, 3, 4, 5]
     env:
       HELIO_TEST_SHARD_INDEX: ${{ matrix.shard }}
       # Derived from the matrix size so the shard count can never disagree with the legs that actually run
@@ -507,11 +588,11 @@ jobs:
         run: scripts/ci-backend-compiled.sh unpack "$RUNNER_TEMP/backend-compiled"
       # HEL-1339: the diagnostics helper's own selftest needs a JDK (jcmd), so it runs here, on ONE leg only
       # (node built-ins only: this job has no setup-node). CI-only, like the other selftests (no `.husky/**` change).
-      # HEL-1926: the LAST leg (matrix.shard == 4, keep in step with `shard: [0, 1, 2, 3, 4]`), not shard 0 (HEL-1926: shard 0
-      # then also carried the main-only prune and cache saves, which moved to `backend-compile` in HEL-2210; its 45 s
+      # HEL-1926: the LAST leg (check-ci-backend-selftest-leg.mjs keeps the condition in step with the matrix), not shard 0
+      # (shard 0 then also carried the main-only prune and cache saves, which moved to `backend-compile` in HEL-2210; its 45 s
       # selftest was part of what pushed it past the job bound).
       - name: Selftest sbt hang diagnostics (last leg)
-        if: matrix.shard == 4
+        if: matrix.shard == 5
         run: time npm run selftest:ci-sbt
       - name: Compile and test
         # HEL-1339: sbt runs through scripts/ci-sbt.sh: `--server` (one foreground JVM, no sbtn -> background-server
@@ -805,6 +886,8 @@ jobs:
     # weekly (both use the .github/actions/e2e-setup composite action for their shared setup steps).
     # HEL-1709: pinned off ubuntu-latest (now 26.04): Playwright 1.55.1 has no 26.04 browser/deps support, so `playwright install`
     # fails there. Revisit when Playwright is bumped to a release that supports 26.04.
+    needs: reuse
+    if: ${{ !cancelled() && needs.reuse.outputs.reuse != 'true' }}
     runs-on: ubuntu-24.04
     # A hung leg frees its runner instead of holding it for the 6 h default (HEL-1288). Measured whole-leg wall on main
     # before HEL-1698 (4 legs): ~16-25 min, slowest 1292-1498 s over five runs; HEL-1698 moved to 6 legs to get the
@@ -815,18 +898,18 @@ jobs:
     # table was regenerated from 5 main runs; the limit is unchanged. Even so the PR's 6-leg runs (run 44410691147, three attempts) had a slowest leg of 1433 / 1395 / 1340 s against a mean leg of about 1100-1118 s, from run-to-run variance in a few heavy specs, so the HEL-1772 owner ruling added a 7th leg. HEL-1793 (owner ruling 2026-11-20): 7-leg main runs still had a slowest leg of 1312-1371 s on older host CPUs (mostly AMD EPYC 7763 at about 1.4x; one 1371 s leg was on an AMD EPYC 9V74), so an 8th leg was added (timeout unchanged). Regenerate it again when a heavy spec is added.
     timeout-minutes: 25
     # HEL-1288 (C8) capped this at 4 legs (account-wide concurrent-job cap, shared with the backend job's legs; see
-    # profile.md). HEL-1698 owner ruling (2026-10-22) knowingly superseded that with 6 legs, the HEL-1772 owner ruling (2026-11-18) with 7 and the HEL-1793 owner ruling (2026-11-20) with 8 and the HEL-2087 owner ruling (2026-12-11) with 12 and the HEL-2093 owner ruling (2026-12-12) with 14 (with HEL-2267's fifth backend leg: backend 5 + e2e 14 = 19
-    # parallel jobs, account limit 20) to keep the slowest leg well under `timeout-minutes`. Per-leg speed still comes from Playwright
-    # `workers` (playwright.config.ts). `scripts/e2e-shard.mjs` selftest asserts its default leg count equals this matrix.
+    # profile.md). HEL-1698 owner ruling (2026-10-22) knowingly superseded that with 6 legs, the HEL-1772 owner ruling (2026-11-18) with 7 and the HEL-1793 owner ruling (2026-11-20) with 8 and the HEL-2087 owner ruling (2026-12-11) with 12 and the HEL-2093 owner ruling (2026-12-12) with 14 and the HEL-2263 owner ruling (2026-12-25) with 17 (with the backend job's legs
+    # that makes 23 long jobs against an account limit of 20, so some of them wait for a runner) to keep the slowest leg well under `timeout-minutes`. Per-leg speed still comes from Playwright
+    # `workers` (playwright.config.ts). The matrix list below is the only place the count is set (scripts/e2e-shard.mjs reads it); its selftest fails when `max-parallel` differs.
     # Sharded across N runners (each with its OWN Postgres service, backend and Vite,
     # so shards share no mutable state). `fail-fast: false` so every shard reports; the matrix
     # job's aggregate result is `failure` if any leg fails, which `ci-complete` (needs: e2e)
     # already treats as a failed required check.
     strategy:
       fail-fast: false
-      max-parallel: 14
+      max-parallel: 17
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
     services:
       postgres:
         # HEL-1452: pulled via mirror.gcr.io (same tag/digest as Docker Hub) to avoid Docker Hub anonymous 429s.
@@ -974,6 +1057,8 @@ jobs:
 
   # HEL-1691: dedicated job for tests that must be measured against a production build (see the steps below).
   e2e-prod-build:
+    needs: reuse
+    if: ${{ !cancelled() && needs.reuse.outputs.reuse != 'true' }}
     # HEL-1709: pinned off ubuntu-latest (now 26.04): Playwright 1.55.1 has no 26.04 browser/deps support, so `playwright install`
     # fails there. Revisit when Playwright is bumped to a release that supports 26.04.
     runs-on: ubuntu-24.04
@@ -1057,7 +1142,7 @@ jobs:
       - name: Run @prod-build e2e tests (production build)
         run: HELIO_E2E_PROD_BUILD=1 npx playwright test --project=prod-build
       # The report is named playwright-json-prod-build, never playwright-json-shard-*: weight regeneration (scripts/e2e-shard.mjs
-      # weights) expects exactly one report per e2e shard leg (14 by default since HEL-2093) and no others.
+      # weights) expects exactly one report per e2e shard leg and no others.
       - name: Upload Playwright JSON report (per-test durations)
         if: always()
         uses: actions/upload-artifact@v7
@@ -1092,6 +1177,8 @@ jobs:
   # ci-complete hazard, and touches no Actions cache (HEL-1299 budget).
   # Base images come from mirror.gcr.io in CI (same tags and digests as Docker Hub, HEL-1452); CD uses Docker Hub.
   docker-image:
+    needs: reuse
+    if: ${{ !cancelled() && needs.reuse.outputs.reuse != 'true' }}
     runs-on: ubuntu-latest
     # HEL-2142 D4, worst case with EVERY bound hit (all sequential), each `timeout` counting its 5 s --kill-after grace:
     # base-image pre-pull 2 images x (3 x (45 s + 5 s) + 5 s + 10 s) = 330 s; build = sbt install 186 s
@@ -1145,15 +1232,17 @@ jobs:
           docker history helio-backend:ci-${{ github.sha }}
           docker image ls
 
-  # Single required status check for the `main` ruleset. Individual jobs may be
-  # skipped by future path filters; a skipped job reports "skipped", which this
-  # gate treats as success. Only failure/cancelled fail the gate. Never add
-  # `paths-ignore` to this workflow's triggers — a skipped WORKFLOW reports no
-  # status at all and would block every affected PR permanently.
+  # Single required status check for the `main` ruleset. Failure and cancelled fail it, and so does any job that was
+  # skipped without reason: the verdict step below allows `skipped` only for the test jobs of a main push that reused a PR
+  # result (HEL-2294), and for `reuse`/`main-caches` where they do not apply. A new conditional job must be taught to
+  # scripts/ci-main-reuse/verdict.mjs. Never add `paths-ignore` to this workflow's triggers — a skipped WORKFLOW reports
+  # no status at all and would block every affected PR permanently.
   ci-complete:
     if: always()
     needs:
       [
+        reuse,
+        main-caches,
         frontend,
         frontend-jest,
         backend-compile,
@@ -1178,7 +1267,7 @@ jobs:
           if ${{ contains(needs.*.result, 'cancelled') }}; then
             echo "A required CI job was cancelled." >&2; exit 1
           fi
-          echo "All CI jobs succeeded or were skipped."
+          echo "No CI job failed or was cancelled; the verdict step below checks the skipped ones."
       # HEL-1462: run the needs guard inside the required job itself (no step-level `if:`). Hosted in `frontend` it was
       # only awaited via `ci-complete.needs`, so dropping `frontend` from needs disarmed it. The guard also fails if
       # this step is removed. Root `npm ci` only: js-yaml is a root devDependency.
@@ -1190,3 +1279,11 @@ jobs:
           cache-dependency-path: package-lock.json
       - run: npm ci
       - run: npm run check:ci-complete-needs
+      # HEL-2294: skipped jobs are red unless this main push reused a PR result; says which run it reused.
+      - name: Verdict (skipped jobs allowed only under reuse)
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+          CI_EVENT_NAME: ${{ github.event_name }}
+          CI_REF: ${{ github.ref }}
+          CI_REPOSITORY: ${{ github.repository }}
+        run: node scripts/ci-main-reuse.mjs verdict

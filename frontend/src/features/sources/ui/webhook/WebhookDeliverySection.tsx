@@ -1,35 +1,57 @@
-// HEL-604: how to send rows to a webhook source, on its detail page. The caller keys this by source id, so a token shown for one source
-// is dropped with that source's section.
+// HEL-604: how to send rows to a webhook source, on its detail page. The caller keys this by source id, so a token or
+// secret shown for one source is dropped with that source's section.
 
 import "./WebhookDeliverySection.css";
 import { apiUrl } from "../../../../services/apiUrl";
 import { InlineError } from "../../../../shared/chrome/InlineError";
 import { useFeature } from "../../../featureFlags/useFeature";
 import { Spinner } from "../../../../shared/ui/Spinner";
+import type { WebhookService } from "../../types/webhookSourceConfig";
 import { CopyButton } from "./CopyButton";
+import type { WebhookSyncMode } from "../../types/webhookSourceConfig";
 import { exampleRequest, TOKEN_PLACEHOLDER } from "./exampleRequest";
+import { SignedDeliveryDetails } from "./SignedDeliveryDetails";
+import { SIGNING_SERVICES } from "./signingServices";
 import { useWebhookTokenStatus } from "./useWebhookTokenStatus";
+import { WebhookStoredRowsPanel } from "./WebhookStoredRowsPanel";
 import { WebhookTokenControls } from "./WebhookTokenControls";
 
 interface WebhookDeliverySectionProps {
   sourceId: string;
   rootSelector?: string;
+  syncMode?: WebhookSyncMode;
+  /** HEL-2271: set for a source whose deliveries are signed by a service. */
+  service?: WebhookService;
 }
 
-export function WebhookDeliverySection({ sourceId, rootSelector }: WebhookDeliverySectionProps) {
-  const { status, setStatus, loadError, retry } = useWebhookTokenStatus(sourceId);
-  // Off: the server refuses deliveries and token creation; the source, its rows and any token are kept.
+export function WebhookDeliverySection({
+  sourceId,
+  rootSelector,
+  syncMode = "replace",
+  service,
+}: WebhookDeliverySectionProps) {
+  const credential = service ? "signing secret" : "token";
+  const { status, setStatus, loadError, retry } = useWebhookTokenStatus(sourceId, credential);
+  // Off: the server refuses deliveries and new credentials; the source, its rows and any credential are kept.
   const deliveriesOn = useFeature("webhookSource");
   // The API's own origin when the app is served from another one (production); this page's origin otherwise.
   const url = new URL(apiUrl(`/api/ingest/webhook/${sourceId}`), window.location.origin).href;
   const last = status?.lastDelivery;
+  const signing = service ? SIGNING_SERVICES[service] : undefined;
 
   return (
     <section className="webhook-delivery" aria-label="Incoming webhook">
       <h4 className="eyebrow source-detail-panel__section-title">Incoming webhook</h4>
       <p className="webhook-delivery__text">
-        Another system sends rows to this source with an HTTP POST, and each delivery replaces all
-        of them. This is not the pipeline run hook, which starts a run and takes no data.
+        {signing ? signing.label : "Another system"} sends rows to this source with an HTTP POST,
+        and each delivery{" "}
+        {syncMode === "incremental" ? "adds its rows to the stored ones" : "replaces all of them"}
+        {!signing
+          ? ""
+          : syncMode === "incremental"
+            ? ". Choose one event type per source in the service"
+            : ", so only the newest event is kept: choose one event type per source in the service, or add to the existing rows below"}
+        . This is not the pipeline run hook, which starts a run and takes no data.
       </p>
 
       {!deliveriesOn && (
@@ -52,9 +74,17 @@ export function WebhookDeliverySection({ sourceId, rootSelector }: WebhookDelive
       {loadError !== null ? (
         <InlineError error={loadError} variant="banner" onRetry={retry} />
       ) : status === null ? (
-        <div role="status" aria-label="Loading token status">
+        <div role="status" aria-label={`Loading ${credential} status`}>
           <Spinner />
         </div>
+      ) : signing ? (
+        <SignedDeliveryDetails
+          sourceId={sourceId}
+          service={signing}
+          status={status}
+          onChange={setStatus}
+          deliveriesOn={deliveriesOn}
+        />
       ) : (
         <>
           <WebhookTokenControls
@@ -71,16 +101,30 @@ export function WebhookDeliverySection({ sourceId, rootSelector }: WebhookDelive
           </p>
         </>
       )}
+      {status?.stored && (
+        <WebhookStoredRowsPanel
+          sourceId={sourceId}
+          syncMode={syncMode}
+          repeatNote={signing?.repeatNote}
+          stored={status.stored}
+          canSwitch={deliveriesOn}
+          onStatus={setStatus}
+        />
+      )}
 
-      <div role="group" aria-label="Example request">
-        <h5 className="eyebrow webhook-delivery__label">Example request</h5>
-        <pre className="webhook-delivery__example">{exampleRequest(url, rootSelector)}</pre>
-        <p className="webhook-delivery__text">
-          Replace {TOKEN_PLACEHOLDER} with the token. The sender must be able to set an
-          Authorization header; senders that only sign their requests (HMAC) are not supported. A
-          delivery holds up to 10,000 rows and 2 MiB, and too many in a minute are refused with 429.
-        </p>
-      </div>
+      {!signing && (
+        <div role="group" aria-label="Example request">
+          <h5 className="eyebrow webhook-delivery__label">Example request</h5>
+          <pre className="webhook-delivery__example">{exampleRequest(url, rootSelector)}</pre>
+          <p className="webhook-delivery__text">
+            Replace {TOKEN_PLACEHOLDER} with the token. The sender must be able to set an
+            Authorization header. For GitHub or Stripe, which sign their requests instead, create a
+            source for that service; other senders that only sign (HMAC) are not supported. A
+            delivery holds up to 10,000 rows and 2 MiB, and too many in a minute are refused with
+            429.
+          </p>
+        </div>
+      )}
     </section>
   );
 }

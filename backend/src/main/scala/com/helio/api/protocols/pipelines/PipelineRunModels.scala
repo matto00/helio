@@ -101,7 +101,9 @@ final case class TruncatedReadResponse(
     pagesFetched: Option[Int],
     rowCap: Int, // HEL-1012: the cap this read was held to, always present
     // HEL-583: `Some(n)` only for a multi-object read that left matching objects out; omitted on the wire when absent.
-    objectsRead: Option[Int] = None
+    objectsRead: Option[Int] = None,
+    // HEL-606: `Some(n)` only for an incremental webhook source that has dropped `n` older rows; omitted on the wire when absent.
+    olderRowsDropped: Option[Long] = None
 )
 
 /** The persisted three-state truncation signal on a `PipelineRunRecord` (HEL-873, design.md

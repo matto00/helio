@@ -73,7 +73,7 @@ case "${1:-}" in
     # HEL-568: Amazon S3 (`s3Source`) is the same again: off for every tier in production, on for the owner tier here; same readiness settings.
     # HEL-604: the incoming webhook source (`webhookSource`) likewise; it needs no readiness setting.
     # HEL-2257: Twitch (`twitchSource`) likewise, with placeholder TWITCH_* values so its readiness check passes. Nothing is ever sent to Twitch: no
-    # spec completes a consent, so no grant exists and the background validation claims nothing.
+    # spec completes a consent, and a spec that inserts a grant row (hel2283) marks it just validated, so the background validation claims nothing.
     # HEL-542: Snowflake (`snowflakeSource`) likewise; same readiness settings as S3.
     # HEL-2216: Google Sheets is OFF for every tier in production; the e2e backend turns it ON for the owner tier only (HELIO_FEATURE_FLAGS), with
     # a placeholder redirect URI so the flag's readiness check passes (GOOGLE_CLIENT_ID/SECRET are already required). A hel514 spec sets its user to

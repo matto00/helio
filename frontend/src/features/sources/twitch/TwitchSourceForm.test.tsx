@@ -161,6 +161,16 @@ describe("TwitchSourceForm", () => {
     expect(screen.queryByRole("button", { name: "Connect Twitch" })).not.toBeInTheDocument();
   });
 
+  it("says beside Disconnect what disconnecting does to existing sources", async () => {
+    renderForm();
+    await screen.findByRole("button", { name: "Disconnect" });
+    expect(
+      screen.getByText(
+        "Disconnecting removes Helio's access to your Twitch account. Your Twitch sources stay, but they can't be read until you connect Twitch again.",
+      ),
+    ).toBeInTheDocument();
+  });
+
   it("maps callback codes to notices and ignores another user's saved record", () => {
     expect(twitchReturnNotice("connected", null).tone).toBe("success");
     expect(twitchReturnNotice("access_denied", null).tone).toBe("error");

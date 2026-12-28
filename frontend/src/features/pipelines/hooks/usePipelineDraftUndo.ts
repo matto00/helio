@@ -4,6 +4,7 @@ import type { MutableRefObject } from "react";
 import type { useAppDispatch } from "../../../hooks/reduxHooks";
 import { getSessionEpoch } from "../../../shared/session/sessionEpoch";
 import { extractErrorMessage } from "../../../services/extractErrorMessage";
+import { forgetHistories } from "../../panels/history/outputHistoryCache";
 import { undoPatchSet } from "../../patchSets/services/patchSetService";
 import type { useToast } from "../../toasts/hooks/useToast";
 import { dismissToast } from "../../toasts/state/toastsSlice";
@@ -14,6 +15,7 @@ import type { Step } from "../types/step";
 import type { DraftNotice } from "./draftSaveRequest";
 import type { PipelineDraft } from "./usePipelineDraft";
 import type { AdoptedDefinition } from "./usePipelineDraftAdopt";
+import { clearSavedOutputRows } from "./useSavedOutputRows";
 
 /** The live "Saved." toast and the Undo of the save it announces; `requestUndo` and `confirmUndoWithDraft` are the page's two entry points. */
 export function usePipelineDraftUndo({
@@ -55,6 +57,10 @@ export function usePipelineDraftUndo({
         await undoPatchSet(applicationId);
         if (getSessionEpoch() !== startEpoch) return;
         undoneRef.current.add(applicationId);
+        // HEL-2272: the save's deletes took saved rows and run history with them and the Undo brings neither back, so no
+        // earlier read holds.
+        clearSavedOutputRows();
+        forgetHistories();
         if (savedToastRef.current?.applicationId === applicationId) dismissSavedToast();
         const summary = await getPipelineWithDefinition(id);
         if (getSessionEpoch() !== startEpoch) return;

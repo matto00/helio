@@ -1,0 +1,158 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=LiveOutputColumn\.(draftUndo|test)
+
+FAIL src/features/pipelines/ui/liveOutput/LiveOutputColumn.draftUndo.test.tsx
+  ● draws no last-run difference for an Output the Undo restored
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <span class="live-output__tile-note">−2 vs last run</span> instead
+
+      93 |
+      94 |   expect(screen.getByText("Rows out")).toBeInTheDocument();
+    > 95 |   expect(screen.queryByText(/last run$/)).not.toBeInTheDocument();
+         |                                               ^
+      96 | });
+      97 |
+      98 | it("keeps the baseline of an Output still on screen through the Undo", async () => {
+
+      at Object.<anonymous> (src/features/pipelines/ui/liveOutput/LiveOutputColumn.draftUndo.test.tsx:95:47)
+
+  ● keeps the baseline of an Output still on screen through the Undo
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 2
+    Received number of calls: 1
+
+      103 |
+      104 |   expect(await screen.findByText("−3 vs last run")).toBeInTheDocument();
+    > 105 |   expect(fetchHistory).toHaveBeenCalledTimes(2);
+          |                        ^
+      106 | });
+      107 |
+
+      at Object.<anonymous> (src/features/pipelines/ui/liveOutput/LiveOutputColumn.draftUndo.test.tsx:105:24)
+
+FAIL src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx
+  ● Console
+
+    console.error
+      The current testing environment is not configured to support act(...)
+
+      43 |       if ((generations.get(key) ?? 0) === generation && epoch === getSessionEpoch()) {
+      44 |         values.set(key, value);
+    > 45 |         listeners.forEach((l) => l());
+         |                                  ^
+      46 |       }
+      47 |       return value;
+      48 |     },
+
+      at isConcurrentActEnvironment (node_modules/react-dom/cjs/react-dom-client.development.js:17819:17)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20463:7)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:8629:11
+      at src/features/panels/history/outputHistoryCache.ts:45:34
+          at Set.forEach (<anonymous>)
+      at src/features/panels/history/outputHistoryCache.ts:45:19
+
+    console.error
+      An update to LiveOutputColumnView inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      31 | const notify = () => {
+      32 |   version += 1;
+    > 33 |   listeners.forEach((l) => l());
+         |                            ^
+      34 | };
+      35 | const subscribe = (l: () => void) => {
+      36 |   listeners.add(l);
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:8629:11
+      at src/features/pipelines/hooks/useSavedOutputRows.ts:33:28
+          at Set.forEach (<anonymous>)
+      at notify (src/features/pipelines/hooks/useSavedOutputRows.ts:33:13)
+      at src/features/pipelines/hooks/useSavedOutputRows.ts:76:7
+
+    console.error
+      An update to LiveOutputColumnView inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      43 |       if ((generations.get(key) ?? 0) === generation && epoch === getSessionEpoch()) {
+      44 |         values.set(key, value);
+    > 45 |         listeners.forEach((l) => l());
+         |                                  ^
+      46 |       }
+      47 |       return value;
+      48 |     },
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:8629:11
+      at src/features/panels/history/outputHistoryCache.ts:45:34
+          at Set.forEach (<anonymous>)
+      at src/features/panels/history/outputHistoryCache.ts:45:19
+
+  ● LiveOutputColumn › says there is no saved data when the server answers materialized: false, never an empty result
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <p class="live-output__caption">Showing the last run.</p> instead
+
+      237 |     ).toBeInTheDocument();
+      238 |     expect(screen.queryByText("Rows out")).not.toBeInTheDocument();
+    > 239 |     expect(screen.queryByText("Showing the last run.")).not.toBeInTheDocument();
+          |                                                             ^
+      240 |     expect(screen.queryByLabelText(/^Output is /)).not.toBeInTheDocument();
+      241 |   });
+      242 |
+
+      at Object.<anonymous> (src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx:239:61)
+
+  ● LiveOutputColumn › does not claim the last run's data for a not-previewed node with no saved data
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <p class="live-output__caption">Not previewed (AI step): showing the last run's data.</p> instead
+
+      258 |       await screen.findByText("No saved data yet. Save & run to populate it."),
+      259 |     ).toBeInTheDocument();
+    > 260 |     expect(screen.queryByText(/showing the last run/)).not.toBeInTheDocument();
+          |                                                            ^
+      261 |     expect(screen.queryByLabelText(/^Output is /)).not.toBeInTheDocument();
+      262 |   });
+      263 |
+
+      at Object.<anonymous> (src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx:260:60)
+
+Test Suites: 2 failed, 2 total
+Tests:       4 failed, 14 passed, 18 total
+Snapshots:   0 total
+Time:        5.024 s
+Ran all test suites matching LiveOutputColumn\.(draftUndo|test).

@@ -58,6 +58,9 @@ export interface TruncatedRead {
   rowCap: number;
   /** HEL-583: present only when a prefix/glob source left matching objects out; the objects read. */
   objectsRead?: number;
+  /** HEL-606: present only for a webhook source in `incremental` mode that had dropped older rows. Everything it holds was read; this
+   *  many rows were dropped earlier as newer ones arrived. */
+  olderRowsDropped?: number;
 }
 
 export interface RunOutcome {
@@ -72,7 +75,8 @@ export interface RunOutcome {
    *  was capped by the 1000-row run limit — ALWAYS `false`, never `undefined`, so a truncated run
    *  is never indistinguishable from a missing field. `guarded`/`jsonResult` stringify this object
    *  verbatim (no bespoke formatter), so this is exactly what an agent reads. RUN-WIDE: `true` if
-   *  ANY source (primary or secondary) was truncated -- see `truncatedReads` for which one(s). */
+   *  ANY source (primary or secondary) was truncated -- see `truncatedReads` for which one(s).
+   *  HEL-606: also `true` for an incremental webhook source that had dropped older rows (`olderRowsDropped`). */
   truncated: boolean;
   /** HEL-890: renamed from `availableRowCount` -- scoped to the PRIMARY source only. A secondary
    *  source's truncation is NOT reflected here; consult `truncatedReads`. */
