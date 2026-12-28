@@ -2,10 +2,10 @@
  * `createServer` — registers every helio-mcp tool + the workspace-context
  * resource onto a fresh `McpServer`. Split out of `index.ts` (HEL-907 task
  * 3.9/5.3) so a unit test can import it directly: `index.ts` itself has a
- * top-level `import.meta.url` direct-invocation guard that ts-jest's CJS-ish
- * compile target cannot parse (`TS1343`), so nothing that needs to be
- * imported from a test may live in that file — `index.ts` now just wires
- * config/transport and calls this.
+ * top-level `import.meta.url` direct-invocation guard that the CommonJS Jest runs
+ * cannot hold (`Cannot use 'import.meta' outside a module`; ts-jest reported it as
+ * `TS1343` until HEL-2302), so nothing that needs to be imported from a test may
+ * live in that file — `index.ts` now just wires config/transport and calls this.
  */
 
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";

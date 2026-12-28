@@ -1,0 +1,41 @@
+config dependabot-old.yml
+window 2026-08-27 to 2026-12-27, 17.6 weeks
+history: 85 version PRs (4.8/week), 255 CI runs (14.5/week); 15 security PRs left out
+model, a week:
+  version PRs, open bundle updated in place: 4.1
+  version PRs, upper bound (new PR per weekly change): 4.2
+  PRs that carry a patch or minor (in place): 4.0
+  patch/minor updates that arrive in a PR: 25.3
+    of which in the sbt bundle, expected red: 0.0
+  patch/minor updates blocked by an open group PR: 0.0
+  updates dropped by ignore rules: 1.7
+  CI runs, estimate: 14.9 (3.4 of it for PRs that stay open)
+PRs by group over the window (in place):
+  github-actions github-actions: 1
+  npm dev-dependencies: 14
+  npm echarts: 1
+  npm mcp-sdk: 4
+  npm react: 2
+  npm redux: 6
+  npm single: 38
+  sbt sbt: 6
+
+config dependabot-old.yml
+window 2026-11-22 to 2026-12-27, 5.1 weeks
+history: 26 version PRs (5.1/week), 63 CI runs (12.2/week); 15 security PRs left out
+model, a week:
+  version PRs, open bundle updated in place: 4.7
+  version PRs, upper bound (new PR per weekly change): 4.7
+  PRs that carry a patch or minor (in place): 4.7
+  patch/minor updates that arrive in a PR: 32.5
+    of which in the sbt bundle, expected red: 0.0
+  patch/minor updates blocked by an open group PR: 0.0
+  updates dropped by ignore rules: 0.0
+  CI runs, estimate: 16.0 (3.4 of it for PRs that stay open)
+PRs by group over the window (in place):
+  npm dev-dependencies: 4
+  npm echarts: 1
+  npm mcp-sdk: 1
+  npm redux: 3
+  npm single: 13
+  sbt sbt: 2

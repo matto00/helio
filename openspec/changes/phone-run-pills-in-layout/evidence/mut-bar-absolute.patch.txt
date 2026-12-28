@@ -1,0 +1,7 @@
+--- a/frontend/src/features/pipelines/ui/mobile/PipelineMobile.rows.css
++++ b/frontend/src/features/pipelines/ui/mobile/PipelineMobile.rows.css
+@@ -292,3 +292,4 @@
+ .mobile-actions__slot .ui-status-chip__dot {
+   background: var(--app-accent);
+ }
++.mobile-actions { position: absolute; right: 0; bottom: 0; }

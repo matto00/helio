@@ -3,11 +3,10 @@
  * (`add_pipeline_step`'s full validate-then-call logic, design.md Decision 1).
  *
  * Imports from `./assertSchemas.js` (NOT `./write.js`) deliberately —
- * `write.ts`'s full ~20-tool Zod-schema surface is pathologically expensive
- * to type-check under this repo's root `tsconfig.json`/ts-jest combination
- * (reproduced against `write.ts` unmodified on `main` too — a pre-existing
- * repo issue, not something this change introduced; flagged as a spinoff
- * candidate rather than fixed here, out of scope for this ticket). Testing
+ * `write.ts`'s full ~20-tool Zod-schema surface was pathologically expensive
+ * to type-check under Jest when this was split out; it no longer is (it was then
+ * reproduced against `write.ts` unmodified on `main`, a pre-existing repo issue,
+ * not something that change introduced, and left out of that ticket's scope). Testing
  * the narrow `assertSchemas.ts` module directly avoids pulling that in.
  *
  * HEL-907 task 3.9 removes this file's `buildUpdateMetricBody` coverage

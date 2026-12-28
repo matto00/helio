@@ -10,10 +10,9 @@
  * story). Split into its own small module — still `write.ts`'s exclusive,
  * local concern — so a unit test can import just this narrow surface without
  * pulling `write.ts`'s full ~20-tool Zod-schema surface into the compile
- * graph (pathologically expensive to type-check under this repo's root
- * `tsconfig.json`/ts-jest combination — see `write.test.ts`, `metricSchemas.ts`,
- * `updateSchemas.ts`, `pipelineProposalHandlers.ts` for the established
- * precedent this mirrors).
+ * graph (which was pathologically expensive to type-check under Jest when this
+ * was split out; it no longer is — see `write.test.ts`, `updateSchemas.ts`,
+ * `pipelineProposalHandlers.ts` for the established precedent this mirrors).
  *
  * Each variant mirrors HEL-454's `AssertRule`/`AssertStep.scala` exactly
  * (verified against the backend source, not re-derived): `notNull`/`unique`

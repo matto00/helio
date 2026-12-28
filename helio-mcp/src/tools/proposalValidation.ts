@@ -1,14 +1,13 @@
 /**
  * `propose_dashboard`'s read-only binding-warning computation (`proposal.ts`,
- * HEL-223), split into its own small module for the same reason
- * `metricSchemas.ts` documents for `write.ts` (HEL-541): a unit test can
+ * HEL-223), split into its own small module so that a unit test can
  * import just this narrow, zod-free surface without pulling `proposal.ts`'s
  * `server.registerTool(...)` calls — combined with `panelSchema`'s full Zod
- * object type — into the compile graph. That combination is TS2589
- * ("Type instantiation is excessively deep and possibly infinite") under
- * this repo's root `tsconfig.json`/ts-jest configuration (probe: importing
- * `proposal.ts` directly from `proposal.test.ts` fails the jest run with
- * TS2589 at both `server.registerTool(...)` call sites) — see
+ * object type — into the compile graph. That combination was TS2589
+ * ("Type instantiation is excessively deep and possibly infinite") under Jest
+ * when this was split out; it no longer is (probe then: importing `proposal.ts`
+ * directly from `proposal.test.ts` failed the jest run with TS2589 at both
+ * `server.registerTool(...)` call sites) — see
  * `write.test.ts`'s docstring for the sibling case this mirrors.
  *
  * HEL-907 task 1.1/1.3 dashboard half: retargeted onto Outputs. The backend

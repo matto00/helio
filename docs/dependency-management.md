@@ -8,17 +8,26 @@ truth — the files listed at the end of each section are what to re-check.
 
 ## Cadence
 
-`.github/dependabot.yml` runs four separate update jobs, all on a **weekly**
-schedule:
+`.github/dependabot.yml` has three update blocks, all **weekly**:
 
-- `npm` at the repo root (grouped: `dev-dependencies`)
-- `npm` under `/frontend` (grouped: `dev-dependencies`, and a `react` group
-  covering `react`, `react-dom`, `@types/react*`)
-- `github-actions` at the repo root (grouped: all actions into one `github-actions`
-  group)
-- `sbt` under `/backend` (grouped: all sbt deps into one `sbt` group)
+| Block            | Covers                                    | Patch and minor arrive in    | Open PR limit |
+| ---------------- | ----------------------------------------- | ---------------------------- | ------------- |
+| `npm`            | `/`, `/frontend`, `/helio-mcp`            | `npm-minor-patch`            | 15            |
+| `github-actions` | workflows and `.github/actions/*`         | `github-actions-minor-patch` | 10            |
+| `sbt`            | `/backend` (`org.scala-sbt:sbt` is alone) | `sbt-minor-patch`            | 10            |
 
-Each job caps at `open-pull-requests-limit: 10` and labels PRs `dependencies`.
+- A major arrives as a PR of its own.
+- The families `echarts`, `redux`, `markdown`, `react` and `mcp-sdk` each have
+  their own PR, with every level in it, majors included.
+- Security updates are not in any of these groups and arrive on their own.
+- A new release waits 3 days before a version update (Dependabot's default
+  cooldown). Security updates do not wait.
+- An `sbt` version with a fourth part (`1.1.10.9` to `1.1.10.13`) can fall
+  outside the bundle and arrive alone.
+
+PRs are labelled `dependencies`. At the open PR limit Dependabot stops opening
+PRs, the bundle included. `npm run check:dependabot` enforces the group rules
+and checks the `ignore` rules.
 
 **sbt is version-updates-only.** Dependabot does not support
 security-advisory-driven updates for the `sbt` ecosystem — the `sbt` job above
@@ -31,6 +40,146 @@ runs on every push/PR regardless of Dependabot's schedule (subject to the
 `paths-ignore` caveat in "CI CVE gate" below).
 
 Source: `.github/dependabot.yml`.
+
+## When a bundle is red
+
+One bad update holds the whole bundle until you leave it out.
+
+1. **Is it a flaky test?** If the failure does not look connected to any package
+   (a timeout, a network error, a known flaky test), use "Re-run failed jobs" on
+   the CI run. A rerun does not stop the auto-merge: it checks who started the
+   run the first time.
+2. **Find the package.** Open a failed job from the PR's "Checks" tab and read
+   the first error. Skip `ci-complete`: it is red whenever another job is. Then
+   look for that package in the table in the PR description, which lists each
+   package with its old and new version. A tool can be the step that fails
+   (`audit-ci`, `prettier`, Playwright's install); an advisory in the `security`
+   job names its package. If several jobs fail for different reasons, there may
+   be more than one bad package.
+3. **Confirm it** by putting that one package back, in a throwaway worktree:
+
+   ```bash
+   git worktree add --detach ../bundle-check
+   cd ../bundle-check
+   gh pr checkout <PR number> --detach
+   npm ci && npm --prefix frontend ci && npm --prefix helio-mcp ci
+   # In the directory whose package.json has the package (here, frontend):
+   (cd frontend && npm install <package>@<old version>)
+   # Then run what failed, for example:
+   npm run lint
+   ```
+
+   If it passes now, you found it. If you cannot tell which package it is, put
+   half of them back and repeat. For `sbt`, set the old version in
+   `backend/build.sbt` and run `cd backend && sbt testFull`. If you cannot run
+   the failed check on your machine, skip this step: CI will tell you after
+   step 5.
+
+   When you are done, clean up from your own checkout:
+
+   ```bash
+   git worktree remove --force ../bundle-check
+   ```
+
+4. **Leave it out** in a normal PR (not on the Dependabot branch): add a rule to
+   the `ignore` list of that ecosystem's block, with a ticket number.
+
+   ```yaml
+   # HEL-1234: 3.2.0 breaks the typecheck.
+   - dependency-name: "some-package"
+     update-types: ["version-update:semver-minor", "version-update:semver-major"]
+   ```
+
+   Name the level that failed and the levels above it: for a failing patch, all
+   three (`semver-patch`, `semver-minor`, `semver-major`). Use `update-types`,
+   **never `versions`**: `versions` also hides security fixes. In a family,
+   name every member that has to move with it.
+
+5. **Get the rest.** After that PR merges, comment `@dependabot recreate` on the
+   red bundle PR, or wait for the next weekly run. If the set of packages
+   changes, Dependabot closes that PR and opens a new one: look for the new one.
+
+**Do not push to the Dependabot branch.** Your push makes you the author of the
+CI run, so the PR no longer merges by itself.
+
+**Take it back in:** remove the rule, in a normal PR, once a release fixes the
+problem.
+
+### What is held back now
+
+| Package                                                                                                                                        | Held         | Why                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ---------------------------------------- |
+| `@playwright/test`                                                                                                                             | minor, major | 1.66.1 failed every e2e leg              |
+| `eslint-plugin-react-hooks`                                                                                                                    | minor, major | 7.1.1 reports 48 lint errors             |
+| `prettier`                                                                                                                                     | minor, major | 3.9 and 3.10 format 39 files differently |
+| `audit-ci`, `parse5`, `typescript`                                                                                                             | major        | failed CI                                |
+| `com.networknt:json-schema-validator`                                                                                                          | major        | does not compile                         |
+| `@types/node`                                                                                                                                  | major        | follows the Node major we run (22)       |
+| `@testing-library/jest-dom`, `@vitejs/plugin-react`, `vite-plugin-pwa`                                                                         | major        | never tried alone                        |
+| `@vite-pwa/assets-generator`                                                                                                                   | major        | needs `vite-plugin-pwa` 2 first          |
+| `com.eatthepath:java-otp`, `com.google.protobuf:protobuf-java`, `com.mysql:mysql-connector-j`, `net.logstash.logback:logstash-logback-encoder` | major        | never tried alone                        |
+
+The older rules (HEL-1725, HEL-1728 and the Scala, Pekko, Spark and Flyway
+majors) are explained in `.github/dependabot.yml`.
+
+**Take a held major:** remove its rule. Dependabot then opens a PR for that major
+(for a family package, in the family's PR). While that major is on offer, the
+package's patches and minors are not in the bundle. If you decide against it, put
+the rule back.
+
+### After the grouping change merges
+
+The config can only be proven by GitHub. After the first weekly run, check:
+
+- Insights, Dependency graph, Dependabot: no error for `dependabot.yml`.
+- One `npm-minor-patch` PR covering the three directories.
+- The old group PRs (1542, 1516, 1447, 1144, 1128) and the single patch PR 1539
+  are closed. If one is still open, close it by hand: it counts against the limit
+  and repeats updates.
+- `actions/upload-artifact` 7 arrives as a PR of its own. It is ready; merging a
+  major is a person's decision, and it costs CI runs while it waits.
+- The `sbt-minor-patch` PR is expected to be red at first (jackson, netty and grpc
+  against Spark).
+
+## Measuring it
+
+Run this on **2027-01-31**, for the four weekly runs from 2027-01-03. If the
+change merged after 2027-01-03, move the window and the date along.
+
+```bash
+R="2027-01-03..2027-01-30"
+gh pr list --repo matto00/helio --author app/dependabot --state all --limit 49 \
+  --search "created:$R" --json number,state,headRefName,commits --jq '
+  def n: [.commits[0].messageBody | scan("update-type: version-update:semver-(?:patch|minor)")] | length;
+  def sbt: .headRefName | startswith("dependabot/sbt/");
+  [.[] | select(.commits[0].messageBody | test("update-type: version-update"))] as $v
+  | "PRs returned: \(length)",
+    "version PRs: \($v | length)",
+    "  merged: \([$v[] | select(.state == "MERGED")] | length)",
+    "  still open: \([$v[] | select(.state == "OPEN")] | length)",
+    "patch/minor updates, npm and actions: \([$v[] | select(sbt | not) | n] | add // 0)",
+    "  of them merged: \([$v[] | select((sbt | not) and .state == "MERGED") | n] | add // 0)",
+    "patch/minor updates, sbt: \([$v[] | select(sbt) | n] | add // 0)"'
+gh run list --repo matto00/helio --workflow CI --event pull_request \
+  --user 'dependabot[bot]' --created "$R" --limit 1000 --json databaseId --jq '"CI runs: \(length)"'
+```
+
+`49` is the most PRs GitHub returns with their commits. If "PRs returned" is 49,
+use two shorter windows. A PR opened before the window and updated inside it is
+not counted. "CI runs" also counts security PRs and PRs opened before the window,
+and the expected figure does not, so a result a few runs higher is as expected.
+
+| Over four weekly runs                       | Before (2026-11-29..12-26) | Expected |
+| ------------------------------------------- | -------------------------- | -------- |
+| version PRs                                 | 17                         | 10 to 14 |
+| patch/minor updates in PRs, npm and actions | 46                         | 30 to 45 |
+| of them merged                              | 6                          | 30 to 45 |
+| Dependabot CI runs                          | 59                         | 40 to 45 |
+
+The expectation comes from replaying 100 past PRs, so treat it as rough. About
+half of the expected CI runs are the two PRs that stay open (`upload-artifact` 7
+and the red `sbt` bundle). **Few PRs together with few merged updates means
+something is blocked, not saved.**
 
 ## Auto-merge policy
 

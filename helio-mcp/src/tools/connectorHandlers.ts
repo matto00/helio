@@ -1,9 +1,9 @@
 /**
  * `create_connector`'s validate-then-call handler + `create_rest_data_source`'s `fetchError`
  * augmentation (HEL-886 design.md Decisions 2/4b). Split into its own small module, mirroring
- * `assertSchemas.ts`'s precedent — `write.ts`'s full ~20-tool Zod-schema surface is
- * pathologically expensive to type-check under this repo's root `tsconfig.json`/ts-jest
- * combination, so a unit test imports just this narrow surface instead.
+ * `assertSchemas.ts`'s precedent — `write.ts`'s full ~20-tool Zod-schema surface was
+ * pathologically expensive to type-check under Jest at one time (it no longer is),
+ * so a unit test imports just this narrow surface instead.
  */
 
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";

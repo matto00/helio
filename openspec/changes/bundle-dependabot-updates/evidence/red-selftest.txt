@@ -1,0 +1,47 @@
+check-dependabot-groups.selftest: running fixture cases
+
+  FAIL  (a) ungrouped family
+        expected an error matching /family "fortawesome" is split\/ungrouped/; got: (no errors — check passed)
+  PASS  (b) family split across two groups
+  PASS  (c) a catch-all also matches a family member
+  PASS  (d) declared member absent from the manifest
+  PASS  (e) production package on neither the family table nor the independent list
+  PASS  (f) families apart, one bundle, all covered
+  FAIL  (g) a mega-group holds every family
+        expected an error matching /group "all" of family "react" also matches "axios"/; got: (no errors — check passed)
+  FAIL  (h) a family group limited by level
+        expected an error matching /family "react": its group "react" sets update-types/; got: (no errors — check passed)
+  FAIL  (i) a bundle without update-types
+        expected an error matching /group "npm-minor-patch" sets no update-types/; got: (no errors — check passed)
+  FAIL  (j) a bundle that lists major
+        expected an error matching /group "npm-minor-patch" lists update type "major"/; got: (no errors — check passed)
+  FAIL  (k) a misspelled update type
+        expected an error matching /group "npm-minor-patch" lists update type "version-update:semver-minor"/; got: (no errors — check passed)
+  FAIL  (l) a major group beside the bundle
+        expected an error matching /"axios" matches 2 groups \(npm-minor-patch, npm-major\)/; got: (no errors — check passed)
+  FAIL  (m) a family member the bundle does not exclude
+        expected an error matching /"react" matches 2 groups \(react, npm-minor-patch\)/; got: (no errors — check passed)
+  FAIL  (n) a package no bundle takes
+        expected an error matching /"axios" in \/frontend matches no minor and patch group/; got: (no errors — check passed)
+  FAIL  (o) a security group
+        expected an error matching /group "sec" sets applies-to: security-updates/; got: (no errors — check passed)
+  FAIL  (p) an unknown key in a group
+        expected an error matching /unknown key "exclude-pattern" in group "npm-minor-patch"/; got: (no errors — check passed)
+  FAIL  (q) an unknown key in a block
+        expected an error matching /unknown key "open-pull-request-limit" in the npm block/; got: (no errors — check passed)
+  FAIL  (r) a listed npm directory without a package.json
+        expected an error matching /no package\.json for npm directory "\/gone"/; got: family "fortawesome": no npm update config for directory "/frontend" | family "react": no npm update config for directory "/frontend"
+  FAIL  (s) one block, two directories, the family declared in both
+        expected no errors; got: family "fortawesome": no npm update config for directory "/frontend" | family "react": no npm update config for directory "/frontend" | family "markdown": no npm update config for directory "/" | family "markdown": no npm update config for directory "/frontend"
+  FAIL  (t) a family name in a directory where the family is not declared
+        expected an error matching /"react-markdown" in \/ is not a declared member of family "markdown"/; got: family "fortawesome": no npm update config for directory "/frontend" | family "react": no npm update config for directory "/frontend" | family "markdown": no npm update config for directory "/frontend"
+  PASS  (u) sbt: one bundle, the other group excluded from it
+  FAIL  (v) sbt: a major group beside the bundle
+        expected an error matching /2 groups match every sbt dependency \(all, big\)/; got: (no errors — check passed)
+  FAIL  (w) sbt: a named group the bundle does not exclude
+        expected an error matching /pattern "a:tool" of group "tool" is not excluded from "all"/; got: (no errors — check passed)
+  FAIL  (x) github-actions without a bundle for everything
+        expected an error matching /github-actions has no minor and patch group with patterns \["\*"\]/; got: (no errors — check passed)
+
+6 passed, 18 failed, 24 total
+exit 1

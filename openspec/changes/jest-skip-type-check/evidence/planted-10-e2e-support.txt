@@ -1,0 +1,23 @@
+== planted diff
+diff --git a/e2e/support/rateWindowReset.ts b/e2e/support/rateWindowReset.ts
+index 3e2d37a0f..a1c84867c 100644
+--- a/e2e/support/rateWindowReset.ts
++++ b/e2e/support/rateWindowReset.ts
+@@ -11,6 +11,7 @@ import { CSRF_HEADER } from "./auth";
+ // reset never shows up in a spec's request recorder or request-budget counter (`isolateLivePage`, `apiRequestCounter`).
+ 
+ export const RATE_WINDOW_RESET_PATH = "/api/test-hooks/rate-limit/reset";
++export const plantedNumber: number = "x";
+ 
+ /** The whole window plus margin: what the reset replaces, and the local fallback when the backend has no hook. */
+ export const RATE_WINDOW_WAIT_MS = 62_000;
+== jest scripts/lib/rateWindowReset.spec.ts (exit 0)
+PASS scripts/lib/rateWindowReset.spec.ts
+Test Suites: 1 passed, 1 total
+Tests:       4 passed, 4 total
+== git commit (exit 1); HEAD before c75800a19d66f58747745b6418a63734186a31fe, after c75800a19d66f58747745b6418a63734186a31fe; output from the last check's header:
+> helio@0.7.4 check:e2e-types
+> tsc --noEmit -p e2e/tsconfig.json
+
+e2e/support/rateWindowReset.ts(14,14): error TS2322: Type 'string' is not assignable to type 'number'.
+husky - pre-commit script failed (code 2)

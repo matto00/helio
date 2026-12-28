@@ -1,0 +1,140 @@
+# Changed files
+
+- `jest.config.cjs` — inline ts-jest options: CommonJS, `esModuleInterop`, `isolatedModules`; NodeNext comment replaced
+- `frontend/tsconfig.json` — `isolatedModules` (turns Jest's type check off; `typecheck` refuses code it can't compile)
+- `helio-mcp/tsconfig.typecheck.json` — `isolatedModules`
+- `e2e/tsconfig.json` — includes `../scripts/**/*.ts`; `isolatedModules`
+- `scripts/type-check-coverage.test.js` — new guard: every tracked TypeScript file is in a type check, hook and CI run them
+- `CONTRIBUTING.md` — Jest doesn't check types; which command covers which files
+- `frontend/src/features/commandPalette/model/resourceSearch.test.ts` — comment only
+- `frontend/src/shared/chrome/resourceNavigation.types.test.ts` — comment only
+- `frontend/src/store/store.test.ts` — comment only
+- `helio-mcp/src/tools/assertSchemas.ts` — comment only
+- `helio-mcp/src/tools/chartTypeDescriptions.test.ts` — comment only
+- `helio-mcp/src/tools/combinedProposalHandlers.test.ts` — comment only
+- `helio-mcp/src/tools/connectorHandlers.ts` — comment only
+- `helio-mcp/src/tools/csvDataSourceSchema.test.ts` — comment only
+- `helio-mcp/src/tools/layoutHandlers.test.ts` — comment only
+- `helio-mcp/src/tools/outputsHandlers.ts` — comment only
+- `helio-mcp/src/tools/pipelineProposalHandlers.test.ts` — comment only
+- `helio-mcp/src/tools/pipelineProposalHandlers.ts` — comment only
+- `helio-mcp/src/tools/pipelineProposalValidation.test.ts` — comment only
+- `helio-mcp/src/tools/pipelineProposalValidation.ts` — comment only
+- `helio-mcp/src/tools/proposal.test.ts` — comment only
+- `helio-mcp/src/tools/proposalValidation.ts` — comment only
+- `helio-mcp/src/tools/refinementHandlers.test.ts` — comment only
+- `helio-mcp/src/tools/refinementSchemas.ts` — comment only
+- `helio-mcp/src/tools/restDataSourceSchema.ts` — comment only
+- `helio-mcp/src/tools/scheduleTools.test.ts` — comment only
+- `helio-mcp/src/tools/scheduleTools.ts` — comment only
+- `helio-mcp/src/tools/updateSchemas.test.ts` — comment only
+- `helio-mcp/src/tools/updateSchemas.ts` — comment only
+- `helio-mcp/src/tools/write.test.ts` — comment only
+
+Added later for HEL-2308, on the same branch (`fc632e992`):
+
+- `PipelineDetailPage.*.test.tsx` in `frontend/src/features/pipelines/ui/` and `PipelineDetailPage.test.tsx` (17 files) —
+  comment only: the phone run pills no longer float
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.spine.header.test.tsx` — one test title's wording
+- `e2e/hel1582-mobile-pipeline-fit-and-touch-touch-floor-and-states.spec.ts` — comment only
+- `helio-mcp/src/tools/connectorHandlers.ts`, `layoutHandlers.test.ts`, `chartTypeDescriptions.test.ts` — "at one time"
+
+## Every other file of the shared pull request (HEL-2308 and HEL-2295 included; reasons in their own folders)
+
+- `.github/dependabot.yml`
+- `DESIGN.md`
+- `docs/dependency-management.md`
+- `e2e/hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts`
+- `e2e/hel1685-draft-polish.spec.ts`
+- `e2e/hel2288-billed-samples-on-request.spec.ts`
+- `e2e/support/hel1582Phone/floor.ts`
+- `e2e/support/hel2288.ts`
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.aiDraftCreate.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.analyzeSuppression.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.cancelConfirmation.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.editSource.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.insertAtPosition.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.renameBeforeunload.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.rootReorder.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.runLifecycle.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.scheduleBar.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.startFromShape.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.stepPreview.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.stepRemoval.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.toggleDuplicate.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.truncation.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.tsx`
+- `frontend/src/features/pipelines/ui/mobile/MobilePipelineActions.tsx`
+- `frontend/src/features/pipelines/ui/mobile/PipelineMobile.layout.css`
+- `frontend/src/features/pipelines/ui/mobile/PipelineMobile.rows.css`
+- `frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.floatingRun.test.tsx`
+- `frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.test.tsx`
+- `frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.tsx`
+- `frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.viewerRunControls.test.tsx`
+- `helio-mcp/src/server.ts`
+- `helio-mcp/src/tools/outputs.ts`
+- `helio-mcp/src/tools/read.ts`
+- `openspec/changes/bundle-dependabot-updates/.openspec.yaml`
+- `openspec/changes/bundle-dependabot-updates/changed-files.md`
+- `openspec/changes/bundle-dependabot-updates/design.md`
+- `openspec/changes/bundle-dependabot-updates/evaluation-1.md`
+- `openspec/changes/bundle-dependabot-updates/evaluation-2.md`
+- `openspec/changes/bundle-dependabot-updates/evaluation-3.md`
+- `openspec/changes/bundle-dependabot-updates/evidence/faults.txt`
+- `openspec/changes/bundle-dependabot-updates/evidence/first-bundle-probe.md`
+- `openspec/changes/bundle-dependabot-updates/evidence/green-selftest.txt`
+- `openspec/changes/bundle-dependabot-updates/evidence/how-to-dry-run.md`
+- `openspec/changes/bundle-dependabot-updates/evidence/measure-past.txt`
+- `openspec/changes/bundle-dependabot-updates/evidence/mutations.mjs`
+- `openspec/changes/bundle-dependabot-updates/evidence/mutations.txt`
+- `openspec/changes/bundle-dependabot-updates/evidence/prs.json`
+- `openspec/changes/bundle-dependabot-updates/evidence/red-check-old.txt`
+- `openspec/changes/bundle-dependabot-updates/evidence/red-selftest-2.txt`
+- `openspec/changes/bundle-dependabot-updates/evidence/red-selftest-3.txt`
+- `openspec/changes/bundle-dependabot-updates/evidence/red-selftest.txt`
+- `openspec/changes/bundle-dependabot-updates/evidence/replay-new.txt`
+- `openspec/changes/bundle-dependabot-updates/evidence/replay-old.txt`
+- `openspec/changes/bundle-dependabot-updates/evidence/replay.mjs`
+- `openspec/changes/bundle-dependabot-updates/evidence/schema.txt`
+- `openspec/changes/bundle-dependabot-updates/evidence/unverified-before-merge.md`
+- `openspec/changes/bundle-dependabot-updates/evidence/validate-schema.mjs`
+- `openspec/changes/bundle-dependabot-updates/proposal.md`
+- `openspec/changes/bundle-dependabot-updates/skeptic-design-1.md`
+- `openspec/changes/bundle-dependabot-updates/skeptic-design-2.md`
+- `openspec/changes/bundle-dependabot-updates/skeptic-design-3.md`
+- `openspec/changes/bundle-dependabot-updates/specs/dependabot-update-grouping/spec.md`
+- `openspec/changes/bundle-dependabot-updates/tasks.md`
+- `openspec/changes/bundle-dependabot-updates/ticket.md`
+- `openspec/changes/phone-run-pills-in-layout/.openspec.yaml`
+- `openspec/changes/phone-run-pills-in-layout/changed-files.md`
+- `openspec/changes/phone-run-pills-in-layout/design.md`
+- `openspec/changes/phone-run-pills-in-layout/evaluation-1.md`
+- `openspec/changes/phone-run-pills-in-layout/evidence/acceptance-fixed.txt`
+- `openspec/changes/phone-run-pills-in-layout/evidence/duration-before.txt`
+- `openspec/changes/phone-run-pills-in-layout/evidence/green.txt`
+- `openspec/changes/phone-run-pills-in-layout/evidence/mut-bar-absolute.patch.txt`
+- `openspec/changes/phone-run-pills-in-layout/evidence/mut-bar-absolute.txt`
+- `openspec/changes/phone-run-pills-in-layout/evidence/mut-hide-offer.patch.txt`
+- `openspec/changes/phone-run-pills-in-layout/evidence/mut-hide-offer.txt`
+- `openspec/changes/phone-run-pills-in-layout/evidence/mut-hide-pill.patch.txt`
+- `openspec/changes/phone-run-pills-in-layout/evidence/mut-hide-pill.txt`
+- `openspec/changes/phone-run-pills-in-layout/evidence/red-on-today.txt`
+- `openspec/changes/phone-run-pills-in-layout/evidence/reproduction-today.txt`
+- `openspec/changes/phone-run-pills-in-layout/proposal.md`
+- `openspec/changes/phone-run-pills-in-layout/skeptic-design-1.md`
+- `openspec/changes/phone-run-pills-in-layout/skeptic-design-2.md`
+- `openspec/changes/phone-run-pills-in-layout/skeptic-design-3.md`
+- `openspec/changes/phone-run-pills-in-layout/specs/pipeline-detail-mobile-layout/spec.md`
+- `openspec/changes/phone-run-pills-in-layout/tasks.md`
+- `openspec/changes/phone-run-pills-in-layout/ticket.md`
+- `scripts/check-dependabot-groups.mjs`
+- `scripts/check-dependabot-groups.selftest.mjs`
+- `scripts/check-dependabot-groups/check.mjs`
+- `scripts/check-dependabot-groups/declared.mjs`
+- `scripts/check-dependabot-groups/matcher.mjs`
+- `scripts/check-dependabot-groups/rules.mjs`
+- `scripts/check-dependabot-groups/selftest-fixtures.mjs`
+- `scripts/check-dependabot-groups/yaml.mjs`
+- `scripts/check-tokens.mjs`

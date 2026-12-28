@@ -15,7 +15,7 @@ import {
 } from "./support/hel1582Phone";
 
 // HEL-1582: the phone pipeline detail page (header, Steps / Preview / Runs tabs, the step list, the step sheet and
-// the floating run pills) proven against the running app at 375x812, 390x844 and 768x1024 in both themes.
+// the run pills) proven against the running app at 375x812, 390x844 and 768x1024 in both themes.
 // AC1 fit, AC2 swipe + close + every step kind editable in the sheet, AC3 pill clearance, AC4 the 44px touch floor
 // (hit extent, via the repo's own tap-target probe), plus phone hover / focus / pressed contrast for the new
 // controls (the HEL-866 guard only measures desktop widths, HEL-1649). Each guard also proves it can go red: a

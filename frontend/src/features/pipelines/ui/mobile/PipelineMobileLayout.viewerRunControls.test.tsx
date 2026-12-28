@@ -1,5 +1,5 @@
 // HEL-1661 (design.md D4/D5): the phone pipeline page for a viewer: no run pills, "View only" in the header, and no empty
-// reserved bar (the clearance variable is never published, so the tab body keeps its no-bar bottom padding).
+// action bar (so the tab body keeps the height).
 import { screen } from "@testing-library/react";
 
 import { httpClient } from "../../../../services/httpClient";
@@ -21,7 +21,6 @@ import {
   renderSpinePageSettled,
   threeSteps,
 } from "../pipelineSpineTestKit";
-import { ACTIONS_HEIGHT_PROPERTY } from "./MobilePipelineActions";
 
 jest.mock("../../../../services/httpClient", () => ({
   httpClient: { get: jest.fn(), post: jest.fn(), patch: jest.fn(), delete: jest.fn() },
@@ -90,8 +89,6 @@ describe("phone run pills by caller role", () => {
     expect(screen.queryByRole("button", { name: "Dry run" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Run pipeline" })).toBeNull();
     expect(document.querySelector(".mobile-actions")).toBeNull();
-    const page = document.querySelector(".pipeline-detail-page--mobile") as HTMLElement;
-    expect(page.style.getPropertyValue(ACTIONS_HEIGHT_PROPERTY)).toBe("");
   });
 
   it("an editor keeps both pills and sees no indicator", async () => {

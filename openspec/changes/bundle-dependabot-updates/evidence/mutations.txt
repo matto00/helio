@@ -1,0 +1,37 @@
+rule switched off -> self-test cases that fail
+  known keys: RED mm p q
+  security groups: RED ii o
+  family group: levels and members: RED g h t
+  update levels: RED i j k
+  one group per name: RED gg l m v w
+  bundle coverage: RED n x
+  missing package.json: RED r
+  exclude-patterns honoured: RED kk dd a b f h s t
+  directories: RED r s t
+  ignore: unknown key: RED y
+  ignore: no dependency-name: RED z
+  ignore: wrong update type: RED aa
+  ignore: new versions rule: RED cc
+  ignore: no update-types: RED bb
+  repeated key: RED ee
+  line left over: RED ff
+  overlapping groups, no manifest: RED gg w
+  required blocks: RED hh
+  applies-to values: RED ii
+  schedule interval: RED jj
+  wrapped lists joined: RED kk ll
+  unclosed list reason: RED ll
+  both directory keys: RED mm
+
+real config broken -> first error of the check
+  a major group beside the npm bundle: RED (63) "react-markdown" matches 2 groups (markdown, npm-major)
+  react-dom not excluded from the bundle: RED (3) "react-dom" matches 2 groups (react, npm-minor-patch)
+  no update-types on the npm bundle: RED (47) group "npm-minor-patch" sets no update-types, so a major would join it — only a family group may
+  a family group with update-types: RED (1) family "react": its group "react" sets update-types — a major would leave the family behind
+  no markdown group: RED (2) family "markdown" is split/ungrouped: react-markdown resolve to no group in npm / — each would arrive as its own PR
+  a security group: RED (1) group "sec" sets applies-to: security-updates — security updates arrive on their own
+  a misspelled key: RED (1) unknown key "open-pull-request-limit" in the npm block — GitHub rejects the file
+  a directory without a package.json: RED (1) no package.json for npm directory "/e2e"
+  no sbt bundle level: RED (2) group "sbt-minor-patch" sets no update-types, so a major would join it — only a family group may
+
+unbroken config: 0 errors

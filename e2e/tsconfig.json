@@ -9,10 +9,12 @@
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
+    "isolatedModules": true,
     "noEmit": true
   },
   "include": [
     "**/*.ts",
+    "../scripts/**/*.ts",
     "../playwright.config.ts",
     "../playwright.regression.config.ts",
     "../playwright.devplan.config.ts"

@@ -1,0 +1,89 @@
+
+== none (control): jest exit 0; (no change)
+    ✓ has every tracked TypeScript file in one of the type checks (37 ms)
+    ✓ frontend/tsconfig.json refuses code that can't be compiled file by file
+    ✓ helio-mcp/tsconfig.typecheck.json refuses code that can't be compiled file by file
+    ✓ e2e/tsconfig.json refuses code that can't be compiled file by file
+    ✓ keeps the three npm scripts on those configs (1 ms)
+    ✓ runs typecheck in the commit hook and in CI's frontend job (9 ms)
+    ✓ runs check:e2e-types in the commit hook and in CI's frontend job (5 ms)
+    ✓ runs check:helio-mcp-types in the commit hook and in CI's frontend job (4 ms)
+Tests:       8 passed, 8 total
+
+== D4 reverted: jest exit 1; e2e/tsconfig.json | 1 -
+    ✕ has every tracked TypeScript file in one of the type checks (26 ms)
+    ✓ frontend/tsconfig.json refuses code that can't be compiled file by file
+    ✓ helio-mcp/tsconfig.typecheck.json refuses code that can't be compiled file by file (1 ms)
+    ✓ e2e/tsconfig.json refuses code that can't be compiled file by file
+    ✓ keeps the three npm scripts on those configs (1 ms)
+    ✓ runs typecheck in the commit hook and in CI's frontend job (7 ms)
+    ✓ runs check:e2e-types in the commit hook and in CI's frontend job (4 ms)
+    ✓ runs check:helio-mcp-types in the commit hook and in CI's frontend job (3 ms)
+    - Expected  - 1
+    + Received  + 3
+    +   "scripts/lib/rateWindowReset.spec.ts",
+Tests:       1 failed, 7 passed, 8 total
+
+== empty include: jest exit 1; frontend/tsconfig.json | 2 +-
+    ✕ has every tracked TypeScript file in one of the type checks (31 ms)
+    ✓ frontend/tsconfig.json refuses code that can't be compiled file by file
+    ✓ helio-mcp/tsconfig.typecheck.json refuses code that can't be compiled file by file
+    ✓ e2e/tsconfig.json refuses code that can't be compiled file by file
+    ✓ keeps the three npm scripts on those configs (1 ms)
+    ✓ runs typecheck in the commit hook and in CI's frontend job (10 ms)
+    ✓ runs check:e2e-types in the commit hook and in CI's frontend job (4 ms)
+    ✓ runs check:helio-mcp-types in the commit hook and in CI's frontend job (3 ms)
+    Expected length: not 0
+    Received array:      []
+Tests:       1 failed, 7 passed, 8 total
+
+== isolatedModules removed from frontend: jest exit 1; frontend/tsconfig.json | 1 -
+    ✓ has every tracked TypeScript file in one of the type checks (25 ms)
+    ✕ frontend/tsconfig.json refuses code that can't be compiled file by file (1 ms)
+    ✓ helio-mcp/tsconfig.typecheck.json refuses code that can't be compiled file by file
+    ✓ e2e/tsconfig.json refuses code that can't be compiled file by file (1 ms)
+    ✓ keeps the three npm scripts on those configs
+    ✓ runs typecheck in the commit hook and in CI's frontend job (7 ms)
+    ✓ runs check:e2e-types in the commit hook and in CI's frontend job (4 ms)
+    ✓ runs check:helio-mcp-types in the commit hook and in CI's frontend job (3 ms)
+    Expected: true
+    Received: undefined
+Tests:       1 failed, 7 passed, 8 total
+
+== hook line removed: jest exit 1; .husky/pre-commit | 1 -
+    ✓ has every tracked TypeScript file in one of the type checks (24 ms)
+    ✓ frontend/tsconfig.json refuses code that can't be compiled file by file
+    ✓ helio-mcp/tsconfig.typecheck.json refuses code that can't be compiled file by file
+    ✓ e2e/tsconfig.json refuses code that can't be compiled file by file (1 ms)
+    ✓ keeps the three npm scripts on those configs
+    ✓ runs typecheck in the commit hook and in CI's frontend job (7 ms)
+    ✕ runs check:e2e-types in the commit hook and in CI's frontend job (5 ms)
+    ✓ runs check:helio-mcp-types in the commit hook and in CI's frontend job (2 ms)
+    Expected value: "npm run check:e2e-types"
+    Received array: ["#!/usr/bin/env sh", "set -e", "", "npm run check:repo-integrity", "npm run check:spec-structure", "npm run check:openspec", "npm run check:no-credential-leak", "", "# HEL-2298: a commit whose files are all report files under openspec/changes/ stops here. Of the four checks above,", "# check:openspec and check:no-credential-leak read those files; the other two are cheap checks of the repository and the", …]
+Tests:       1 failed, 7 passed, 8 total
+
+== CI line removed: jest exit 1; .github/workflows/ci.yml | 1 -
+    ✓ has every tracked TypeScript file in one of the type checks (25 ms)
+    ✓ frontend/tsconfig.json refuses code that can't be compiled file by file
+    ✓ helio-mcp/tsconfig.typecheck.json refuses code that can't be compiled file by file
+    ✓ e2e/tsconfig.json refuses code that can't be compiled file by file (1 ms)
+    ✓ keeps the three npm scripts on those configs
+    ✓ runs typecheck in the commit hook and in CI's frontend job (6 ms)
+    ✓ runs check:e2e-types in the commit hook and in CI's frontend job (4 ms)
+    ✕ runs check:helio-mcp-types in the commit hook and in CI's frontend job (4 ms)
+    Received: undefined
+Tests:       1 failed, 7 passed, 8 total
+
+== npm script repointed: jest exit 1; package.json | 2 +-
+    ✓ has every tracked TypeScript file in one of the type checks (22 ms)
+    ✓ frontend/tsconfig.json refuses code that can't be compiled file by file
+    ✓ helio-mcp/tsconfig.typecheck.json refuses code that can't be compiled file by file
+    ✓ e2e/tsconfig.json refuses code that can't be compiled file by file
+    ✕ keeps the three npm scripts on those configs (2 ms)
+    ✓ runs typecheck in the commit hook and in CI's frontend job (6 ms)
+    ✓ runs check:e2e-types in the commit hook and in CI's frontend job (4 ms)
+    ✓ runs check:helio-mcp-types in the commit hook and in CI's frontend job (3 ms)
+    Expected: "tsc --noEmit -p e2e/tsconfig.json"
+    Received: "tsc --noEmit -p tsconfig.json"
+Tests:       1 failed, 7 passed, 8 total

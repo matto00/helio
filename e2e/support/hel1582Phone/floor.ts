@@ -23,7 +23,7 @@ export const rectOf = (locator: Locator): Promise<Rect> =>
 // ---- AC1: fit -----------------------------------------------------------------------------------------------
 
 /** The Steps tab at scrollTop 0 shows the source card, every step row and every Output card, fully inside the
- *  scroller and above the floating action bar. Returns the measurements for the evidence file. */
+ *  scroller and above the action bar. Returns the measurements for the evidence file. */
 export async function assertFits(page: Page) {
   const body = page.locator(".mobile-body");
   expect(await body.evaluate((el) => el.scrollTop)).toBe(0);

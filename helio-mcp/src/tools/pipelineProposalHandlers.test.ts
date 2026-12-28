@@ -4,8 +4,8 @@
  *
  * Imports from `./pipelineProposalHandlers.js` (NOT `./pipelineProposal.js`)
  * deliberately, per design.md D4b — that module holds no zod/`registerTool`
- * surface, so it never risks the TS2589 combination `pipelineProposal.ts`
- * has.
+ * surface, which avoided the TS2589 combination `pipelineProposal.ts` had under
+ * Jest when this was split out; it no longer does.
  *
  * Uses a minimal hand-rolled `HelioApi`-shaped mock, mirroring
  * `context.test.ts`'s `makeFakeApi` — the only existing precedent in this

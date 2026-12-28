@@ -3,8 +3,8 @@
  * description contracts, and the schedule/rename handlers' call-routing +
  * error-propagation behaviour. Imports from `./scheduleTools.js` (NOT
  * `./write.js`) deliberately — see that module's header and design.md D10:
- * `write.ts`'s full Zod-schema surface OOMs the type-checker under this
- * repo's root `tsconfig.json`/ts-jest combination.
+ * `write.ts`'s full Zod-schema surface OOMed the type-checker under Jest when
+ * this was split out; it no longer does.
  *
  * Tasks 7.3/7.4/7.6/7.8: these handler tests construct a `HelioApiError`
  * directly in a fake `HelioApi` (the `pipelineProposalHandlers.test.ts`/
@@ -12,7 +12,7 @@
  * error's `status`/`message` intact. This proves the handler does not
  * swallow or convert the error into a success value — it does NOT prove
  * `guarded()`'s `isError`/message-wrapper formatting, which is
- * module-private to `write.ts` (unimportable — see design.md D10) and is
+ * module-private to `write.ts` (see design.md D10) and is
  * pre-existing, covered-by-convention logic re-exercised end-to-end only by
  * the section-8 stdio probe.
  */

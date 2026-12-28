@@ -238,6 +238,11 @@ npm run check:no-credential-leak # Credential-shaped strings in agent/delivery s
 npm test                   # Frontend Jest suite
 ```
 
+**Jest doesn't check types (HEL-2302).** Separate checks do, in the hook and in CI: `npm run typecheck` (`frontend/src`
+and the Vite configs), `npm run check:helio-mcp-types` (`helio-mcp`) and `npm run check:e2e-types` (`e2e`, `scripts/`
+and the Playwright configs). `scripts/type-check-coverage.test.js` fails when a tracked TypeScript file is in none of
+them.
+
 **Report-only commits (HEL-2298).** When every path that differs from HEAD is a report file under `openspec/changes/`
 (`.md .txt .json .jsonl .yaml .yml .csv .tsv .log .png .diff .patch`), the hook runs four checks and stops:
 `check:openspec` and `check:no-credential-leak`, which read those files, and `check:repo-integrity` and

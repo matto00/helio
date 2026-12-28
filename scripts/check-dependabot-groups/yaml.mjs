@@ -73,6 +73,42 @@ function tokenize(text) {
   return tokens;
 }
 
+/** How many `[` of this line are still open at its end, quotes aside. */
+function openBrackets(text) {
+  const bare = text.replace(/"[^"]*"|'[^']*'/g, "");
+  return bare.split("[").length - bare.split("]").length;
+}
+
+/**
+ * Put a `[ ... ]` that runs over several lines on the line of its key, which is
+ * how Prettier wraps a long list. A key or a `- ` item inside it means it was
+ * never closed.
+ */
+function joinFlowSequences(tokens) {
+  const joined = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const start = tokens[i];
+    if (!/^(-\s+)?([^\s"'[]+:\s*)?\[/.test(start.text)) {
+      joined.push(start);
+      continue;
+    }
+    let { text } = start;
+    let open = openBrackets(text);
+    while (open > 0) {
+      const next = tokens[++i];
+      if (!next || /^(-(\s|$)|[\w-]+:(\s|$))/.test(next.text))
+        throw new Error(`unclosed "[" on line ${start.line}`);
+      text += ` ${next.text}`;
+      open += openBrackets(next.text);
+    }
+    // A `[` on a line of its own is the value of the key above it.
+    const above = joined.at(-1);
+    if (text.startsWith("[") && above?.text.endsWith(":")) above.text += ` ${text}`;
+    else joined.push({ ...start, text });
+  }
+  return joined;
+}
+
 function parseNode(tokens, pos, indent) {
   if (tokens[pos].text === "-" || tokens[pos].text.startsWith("- ")) {
     return parseSequence(tokens, pos, indent);
@@ -98,7 +134,7 @@ function parseSequence(tokens, pos, indent) {
     }
     if (/^[^:]+:(\s|$)/.test(inline)) {
       const sub = [{ indent: childIndent, text: inline, line: head.line }, ...rest];
-      items.push(parseMapping(sub, 0, childIndent)[0]);
+      items.push(parseAll(sub));
     } else {
       items.push(parseScalar(inline));
     }
@@ -117,6 +153,8 @@ function parseMapping(tokens, pos, indent) {
     const m = /^([^:]+):\s*(.*)$/.exec(token.text);
     if (!m) throw new Error(`unparsable line ${token.line}: ${token.text}`);
     const key = unquote(m[1]);
+    // GitHub rejects it, and keeping the last one would drop the first unseen.
+    if (Object.hasOwn(obj, key)) throw new Error(`duplicate key "${key}" on line ${token.line}`);
     const rest = m[2].trim();
     pos++;
     if (rest !== "") {
@@ -137,9 +175,16 @@ function parseMapping(tokens, pos, indent) {
   return [obj, pos];
 }
 
+/** A mapping that takes every token; a line left over would be ignored unseen. */
+function parseAll(tokens) {
+  const [value, used] = parseMapping(tokens, 0, tokens[0].indent);
+  if (used < tokens.length)
+    throw new Error(`unparsable line ${tokens[used].line}: ${tokens[used].text}`);
+  return value;
+}
+
 /** Parse the dependabot config subset into `{ version, updates: [...] }`. */
 export function parseDependabotYaml(text) {
-  const tokens = tokenize(text);
-  if (tokens.length === 0) return {};
-  return parseMapping(tokens, 0, tokens[0].indent)[0];
+  const tokens = joinFlowSequences(tokenize(text));
+  return tokens.length === 0 ? {} : parseAll(tokens);
 }

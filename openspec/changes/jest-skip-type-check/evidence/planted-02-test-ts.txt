@@ -1,0 +1,26 @@
+== planted diff
+diff --git a/frontend/src/shared/ui/groupFieldsByNamespace.test.ts b/frontend/src/shared/ui/groupFieldsByNamespace.test.ts
+index 688f68155..0e7c75d10 100644
+--- a/frontend/src/shared/ui/groupFieldsByNamespace.test.ts
++++ b/frontend/src/shared/ui/groupFieldsByNamespace.test.ts
+@@ -1,5 +1,7 @@
+ import { groupFieldsByNamespace, ROOT_GROUP_KEY } from "./groupFieldsByNamespace";
+ 
++export const plantedNumber: number = "x";
++
+ interface Field {
+   name: string;
+ }
+== jest src/shared/ui/groupFieldsByNamespace.test.ts (exit 0)
+Test Suites: 1 passed, 1 total
+Tests:       8 passed, 8 total
+== git commit (exit 1); HEAD before c75800a19d66f58747745b6418a63734186a31fe, after c75800a19d66f58747745b6418a63734186a31fe; output from the last check's header:
+> helio@0.7.4 typecheck
+> npm --prefix frontend run typecheck
+
+
+> helio-frontend@0.0.0 typecheck
+> tsc --noEmit
+
+src/shared/ui/groupFieldsByNamespace.test.ts(3,14): error TS2322: Type 'string' is not assignable to type 'number'.
+husky - pre-commit script failed (code 2)

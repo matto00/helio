@@ -1,0 +1,47 @@
+check-dependabot-groups.selftest: running fixture cases
+
+  FAIL  (kk) lists wrapped over several lines
+        expected no errors; got: could not parse .github/dependabot.yml: unparsable line 12: [
+  FAIL  (ll) a list that is never closed
+        expected an error matching /unclosed "\[" on line \d+/; got: could not parse .github/dependabot.yml: unparsable line 12: [
+  FAIL  (mm) both directory and directories
+        expected an error matching /the npm block sets both directory and directories/; got: (no errors — check passed)
+  PASS  (y) an unknown key in an ignore rule
+  PASS  (z) an ignore rule without dependency-name
+  PASS  (aa) an ignore rule with a wrong update type
+  PASS  (bb) an ignore rule that hides every update
+  PASS  (cc) a new ignore rule with versions
+  PASS  (dd) an old versions rule and a level rule
+  PASS  (ee) a second ignore key in one block
+  PASS  (ff) a line at an indentation that belongs nowhere
+  PASS  (gg) sbt: two named groups that overlap
+  PASS  (hh) a required update block is missing
+  PASS  (ii) a wrong applies-to value
+  PASS  (jj) a wrong schedule interval
+  PASS  (a) ungrouped family
+  PASS  (b) family split across two groups
+  PASS  (c) a catch-all also matches a family member
+  PASS  (d) declared member absent from the manifest
+  PASS  (e) production package on neither the family table nor the independent list
+  PASS  (f) families apart, one bundle, all covered
+  PASS  (g) a mega-group holds every family
+  PASS  (h) a family group limited by level
+  PASS  (i) a bundle without update-types
+  PASS  (j) a bundle that lists major
+  PASS  (k) a misspelled update type
+  PASS  (l) a major group beside the bundle
+  PASS  (m) a family member the bundle does not exclude
+  PASS  (n) a package no bundle takes
+  PASS  (o) a security group
+  PASS  (p) an unknown key in a group
+  PASS  (q) an unknown key in a block
+  PASS  (r) a listed npm directory without a package.json
+  PASS  (s) one block, two directories, the family declared in both
+  PASS  (t) a family name in a directory where the family is not declared
+  PASS  (u) sbt: one bundle, the other group excluded from it
+  PASS  (v) sbt: a major group beside the bundle
+  PASS  (w) sbt: a named group the bundle does not exclude
+  PASS  (x) github-actions without a bundle for everything
+
+36 passed, 3 failed, 39 total
+exit 1

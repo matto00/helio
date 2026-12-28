@@ -35,11 +35,10 @@ describe("assertExactlyOneCsvInput", () => {
  *  names both `content`/`sourceUrl` inputs, states the https-only rule, and
  *  does NOT describe a caller-supplied filesystem `path`. Reads `write.ts`'s
  *  SOURCE TEXT directly (never imports the module) — `write.ts`'s full
- *  ~20-tool Zod-schema surface is pathologically expensive to type-check
- *  under this repo's root tsconfig/ts-jest combination (see `write.test.ts`),
- *  so every other test in this codebase testing `write.ts`'s tools does the
- *  same narrow-extraction dance; a tool *description* has no logic to
- *  extract, so reading the raw source text is the equivalent move here. */
+ *  ~20-tool Zod-schema surface was pathologically expensive to type-check
+ *  under Jest when this was written (it no longer is; see `write.test.ts`).
+ *  A tool *description* has no logic to extract into a narrow module, so
+ *  reading the raw source text was the equivalent move here. */
 describe("create_csv_data_source tool description (write.ts source text)", () => {
   const writeTsPath = join(__dirname, "write.ts");
   const source = readFileSync(writeTsPath, "utf8");

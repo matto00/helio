@@ -5,7 +5,7 @@ import { registerAndLogin } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
 
 // HEL-1685: the draft-mode polish bugs that only show in a laid-out page. Item 4: a draft notice takes only its own height
-// on desktop (no empty band under it). Item 5: on a phone the floating action bar's draft-status line never covers an Output
+// on desktop (no empty band under it). Item 5: on a phone the action bar's draft-status line never covers an Output
 // card's menu button, even with the list scrolled to its end. Item 7: finishing a run after a save that removed an Output
 // requests no preview of that Output.
 
@@ -148,7 +148,7 @@ test.describe("HEL-1685 draft polish (live)", () => {
   });
 
   for (const width of [375, 430]) {
-    test(`${width}px: an Output card's menu never takes a tap meant for the floating action bar (item 5)`, async ({
+    test(`${width}px: an Output card's menu never takes a tap meant for the action bar (item 5)`, async ({
       page,
       request,
     }) => {

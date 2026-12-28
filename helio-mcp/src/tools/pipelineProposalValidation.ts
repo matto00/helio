@@ -1,13 +1,12 @@
 /**
  * `propose_pipeline`'s read-only warning computation (HEL-385 design.md D4),
  * split into its own small module for the same reason `proposalValidation.ts`
- * documents for `propose_dashboard` (HEL-549) and `metricSchemas.ts`
- * documents for `write.ts` (HEL-541): a unit test can import just this
+ * documents for `propose_dashboard` (HEL-549): a unit test can import just this
  * narrow, zod-free surface without pulling `pipelineProposal.ts`'s
  * `server.registerTool(...)` calls — combined with the imported
  * `boundPipelineStepSchema`'s full Zod object type — into the compile graph,
- * which is TS2589 ("Type instantiation is excessively deep and possibly
- * infinite") under this repo's root `tsconfig.json`/ts-jest configuration.
+ * which was TS2589 ("Type instantiation is excessively deep and possibly
+ * infinite") under Jest when this was split out; it no longer is.
  *
  * These checks mirror the backend's own apply-time guardrails (HEL-383
  * design.md D1/D2) so an agent sees the problem before an apply-time 400 —
