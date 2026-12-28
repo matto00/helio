@@ -282,4 +282,51 @@ describe("a pipeline over a billed source", () => {
   });
 });
 
+// The control: what a pipeline with no billed source sends, over the same walk. The expected list was measured on main's page
+// code (6c2a8d73f) with this same test.
+describe("a pipeline without a billed source (control)", () => {
+  it("reads and previews by itself as before, under StrictMode", async () => {
+    const { api } = await open({
+      roots: [rootOf("r1", CSV)],
+      steps: oneBilled.steps,
+      // Its own Output id: Output rows and histories are cached per id across a test file.
+      outputs: [outputOn("free-out", "shown", { nodeStepId: "s1" })],
+      billedSourceIds: [],
+      sources: [CSV],
+    });
+    fireEvent.click(stepRow(2));
+    await quiet();
+    fireEvent.click(stepRow(1));
+    await quiet();
+    HTMLDialogElement.prototype.showModal = jest.fn(function (this: HTMLDialogElement) {
+      this.setAttribute("open", "");
+    });
+    HTMLDialogElement.prototype.close = jest.fn();
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Open shown output" }));
+    });
+    await quiet();
+
+    const counts: Record<string, number> = {};
+    for (const line of [...api.sent].sort()) counts[line] = (counts[line] ?? 0) + 1;
+    expect(counts).toEqual(FREE_REQUESTS);
+  });
+});
+
+const FREE_REQUESTS: Record<string, number> = {
+  "GET /api/data-sources/csv/sample?pipelineId=pipe-1": 1,
+  "GET /api/outputs/free-out/history": 1,
+  "GET /api/outputs/free-out/panels": 2,
+  "GET /api/outputs/free-out/rows": 2,
+  "GET /api/pipelines/pipe-1": 1,
+  "GET /api/pipelines/pipe-1/analyze": 1,
+  "GET /api/pipelines/pipe-1/capabilities": 2,
+  "GET /api/pipelines/pipe-1/outputs": 1,
+  "GET /api/pipelines/pipe-1/schedule": 1,
+  "GET /api/pipelines/pipe-1/steps": 1,
+  "GET /api/pipelines/pipe-1/steps/s1/preview": 2,
+  "GET /api/pipelines/pipe-1/steps/s2/preview": 1,
+  "POST /api/pipelines/pipe-1/preview": 1,
+};
+
 export type { FakeApi };

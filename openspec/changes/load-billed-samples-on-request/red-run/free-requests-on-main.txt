@@ -1,0 +1,5 @@
+Test Suites: 1 passed, 1 total
+Tests:       14 skipped, 1 passed, 15 total
+Snapshots:   0 total
+Time:        18.443 s
+Ran all test suites matching PipelineDetailPage.billedSource with tests matching "control".

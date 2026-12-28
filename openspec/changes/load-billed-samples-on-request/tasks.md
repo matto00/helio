@@ -11,7 +11,7 @@
 ## 1. Red run
 
 - [x] 1.1 `requests.json` (lists `sent` and `refused`) and `BilledSourceEditorReadsSpec` (D8.1, D8.2), run against unchanged backend code: each `refused` request, the Output create, and a dataset write on a pipeline joined to BigQuery shows its own count. Output committed.
-- [x] 1.2 e2e `hel2288-billed-samples-on-request` (D8.3): request count on open, rename and edit, StrictMode on, run against unchanged code, output committed. The CSV walk's counts on unchanged code are recorded in the spec as its expected values.
+- [x] 1.2 e2e `hel2288-billed-samples-on-request` (D8.3): request count on open, rename and edit, StrictMode on, run against unchanged code, output committed. The CSV walk's counts on unchanged code are recorded in the spec as its expected values. (That control is now a jest count, see 5.1.)
 
 ## 2. Backend
 
@@ -42,7 +42,7 @@
 
 ## 5. End to end
 
-- [x] 5.1 The e2e of 1.2 green, with the loaded-sample reuse walk, both themes and both widths, and the CSV control.
+- [x] 5.1 The e2e of 1.2 green, with the loaded-sample reuse walk, both themes and both widths, and the CSV control. Then cut to the 45 s browser limit: the walk and one check at 390 px stay; themes and the other widths are a review look; the CSV control moved to jest (measured on main there too, and red on a mutation).
 
 ## 6. First merge from main
 

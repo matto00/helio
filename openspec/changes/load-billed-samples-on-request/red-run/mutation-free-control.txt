@@ -1,0 +1,40 @@
+FAIL src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx (8.786 s)
+  ● a pipeline without a billed source (control) › reads and previews by itself as before, under StrictMode
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 1
+
+      Object {
+    -   "GET /api/data-sources/csv/sample?pipelineId=pipe-1": 1,
+        "GET /api/outputs/free-out/history": 1,
+        "GET /api/outputs/free-out/panels": 2,
+    -   "GET /api/outputs/free-out/rows": 2,
+    +   "GET /api/outputs/free-out/rows": 3,
+        "GET /api/pipelines/pipe-1": 1,
+        "GET /api/pipelines/pipe-1/analyze": 1,
+        "GET /api/pipelines/pipe-1/capabilities": 2,
+        "GET /api/pipelines/pipe-1/outputs": 1,
+        "GET /api/pipelines/pipe-1/schedule": 1,
+        "GET /api/pipelines/pipe-1/steps": 1,
+    -   "GET /api/pipelines/pipe-1/steps/s1/preview": 2,
+    -   "GET /api/pipelines/pipe-1/steps/s2/preview": 1,
+    -   "POST /api/pipelines/pipe-1/preview": 1,
+      }
+
+      310 |     const counts: Record<string, number> = {};
+      311 |     for (const line of [...api.sent].sort()) counts[line] = (counts[line] ?? 0) + 1;
+    > 312 |     expect(counts).toEqual(FREE_REQUESTS);
+          |                    ^
+      313 |   });
+      314 | });
+      315 |
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:312:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 14 skipped, 15 total
+Snapshots:   0 total
+Time:        9.41 s, estimated 33 s
+Ran all test suites matching PipelineDetailPage.billedSource with tests matching "control".

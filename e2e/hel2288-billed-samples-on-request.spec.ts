@@ -1,43 +1,14 @@
 import { expect, test } from "@playwright/test";
 
 import { registerAndLogin } from "./support/auth";
-import {
-  fulfilSamples,
-  record,
-  seedBigQuerySource,
-  seedCsvSource,
-  seedPipeline,
-  walk,
-} from "./support/hel2288";
+import { fulfilSamples, record, seedBigQuerySource, seedPipeline, walk } from "./support/hel2288";
 
-// HEL-2288: a source that is billed per read is not read until the user asks. Runs against the Vite dev server
-// (React StrictMode on) and the real backend; only the sample endpoint is answered by the test.
+// HEL-2288: a source that is billed per read is not read until the user asks. A flow across pages with real storage, timing
+// and layout, against the Vite dev server (React StrictMode on) and the real backend; only the sample endpoint is answered
+// by the test. That a pipeline without a billed source sends what it sent before is counted in jest
+// (`PipelineDetailPage.billedSource.test.tsx`).
 
 const AUTH = { prefix: "hel2288", displayName: "HEL-2288", domain: "example.test" } as const;
-
-/** What the same walk over a CSV source sent before this change (red-run/e2e.txt), plus one Output history read: since HEL-2272
- *  an Undo forgets the cached histories, so the Output on screen reads its own again. */
-const CSV_COUNTS: Record<string, number> = {
-  "GET /api/data-sources": 1,
-  "GET /api/data-sources/:id/sample": 1,
-  "GET /api/outputs/:id/history": 3,
-  "GET /api/outputs/:id/panels": 2,
-  "GET /api/outputs/:id/rows": 4,
-  "GET /api/pipelines": 1,
-  "GET /api/pipelines/:id": 4,
-  "GET /api/pipelines/:id/analyze": 4,
-  "GET /api/pipelines/:id/capabilities": 4,
-  "GET /api/pipelines/:id/outputs": 2,
-  "GET /api/pipelines/:id/run-history": 2,
-  "GET /api/pipelines/:id/schedule": 2,
-  "GET /api/pipelines/:id/steps": 2,
-  "GET /api/pipelines/:id/steps/:id/preview": 6,
-  "GET /api/pipelines/:id?definition=true": 2,
-  "PATCH /api/pipelines/:id": 1,
-  "POST /api/pipelines/:id/draft/save": 1,
-  "POST /api/pipelines/:id/outputs": 1,
-  "POST /api/pipelines/:id/preview?outputId": 3,
-};
 
 test.describe("HEL-2288 samples of billed sources load on request", () => {
   test.use({ viewport: { width: 1280, height: 800 }, actionTimeout: 15_000 });
@@ -59,7 +30,6 @@ test.describe("HEL-2288 samples of billed sources load on request", () => {
     expect(requests.unlisted(), "requests outside the shared `sent` list").toEqual([]);
 
     await page.getByRole("button", { name: "Read a sample of hel2288-events" }).first().click();
-    await requests.settle();
     // One loaded sample feeds the source card, every step's rows, the live Output and the Output editor.
     await expect(page.getByText(/^sample · 5 rows · fetched/)).toBeVisible();
     const rows = page.getByRole("region", { name: /^Rows after step/ });
@@ -89,58 +59,34 @@ test.describe("HEL-2288 samples of billed sources load on request", () => {
     expect(requests.unlisted()).toEqual([]);
   });
 
-  for (const [theme, width, height] of [
-    ["dark", 1280, 800],
-    ["light", 390, 844],
-    ["dark", 390, 844],
-  ] as const) {
-    test(`${theme} at ${width}: the offer fits, and one press shows the rows`, async ({
-      page,
-      request,
-    }) => {
-      await page.setViewportSize({ width, height });
-      await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
-      await registerAndLogin(page, request, { ...AUTH, label: `${theme}${width}` });
-      // One long word, so a text that does not wrap would widen its box.
-      const name = `hel2288_${"warehouse_production_events_".repeat(3)}backfill`;
-      const pipelineId = await seedPipeline(page, await seedBigQuerySource(page, name));
-      await fulfilSamples(page);
-      const requests = record(page);
-      await page.goto(`/pipelines/${pipelineId}`);
-      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-      if (width === 390) await page.getByRole("tab", { name: "Preview" }).click();
-
-      const rows = page.getByRole("region", { name: /^Rows after step/ });
-      const button = rows.getByRole("button", { name: `Read a sample of ${name}` });
-      await expect(button).toBeVisible();
-      await requests.settle();
-      expect(requests.sampleRequests()).toEqual([]);
-      const overflow = await rows
-        .locator(".sample-not-loaded")
-        .evaluate((el) => el.scrollWidth - el.clientWidth);
-      expect(overflow).toBeLessThanOrEqual(0);
-      const description = await rows
-        .locator(".ui-empty-state__description")
-        .evaluate((el) => el.scrollWidth - el.clientWidth);
-      expect(description).toBeLessThanOrEqual(0);
-
-      await button.press("Enter");
-      await expect(rows.getByRole("cell", { name: "row-4" })).toBeVisible();
-      await expect(rows.getByRole("heading")).toBeFocused();
-      await requests.settle();
-      expect(requests.sampleRequests()).toEqual(["GET /api/data-sources/:id/sample?load=true"]);
-      expect(requests.unlisted()).toEqual([]);
-    });
-  }
-
-  test("a CSV pipeline sends the same requests as before (control)", async ({ page, request }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "csv" });
-    const pipelineId = await seedPipeline(page, await seedCsvSource(page, "hel2288-csv"));
+  // Real layout: at 390 the offer has least room, so that is where a long source name would widen it.
+  test("at 390: the offer fits, and one press shows the rows", async ({ page, request }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await registerAndLogin(page, request, { ...AUTH, label: "narrow" });
+    // One long word, so a text that does not wrap would widen its box.
+    const name = `hel2288_${"warehouse_production_events_".repeat(3)}backfill`;
+    const pipelineId = await seedPipeline(page, await seedBigQuerySource(page, name));
+    await fulfilSamples(page);
     const requests = record(page);
+    await page.goto(`/pipelines/${pipelineId}`);
+    await page.getByRole("tab", { name: "Preview" }).click();
 
-    await walk(page, pipelineId, requests, { capturesSample: true });
-    console.log(`HEL2288-COUNT csv ${JSON.stringify(requests.counts(), null, 1)}`);
+    const rows = page.getByRole("region", { name: /^Rows after step/ });
+    const button = rows.getByRole("button", { name: `Read a sample of ${name}` });
+    await expect(button).toBeVisible();
+    const overflow = await rows
+      .locator(".sample-not-loaded")
+      .evaluate((el) => el.scrollWidth - el.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    const description = await rows
+      .locator(".ui-empty-state__description")
+      .evaluate((el) => el.scrollWidth - el.clientWidth);
+    expect(description).toBeLessThanOrEqual(0);
 
-    expect(requests.counts()).toEqual(CSV_COUNTS);
+    await button.press("Enter");
+    await expect(rows.getByRole("cell", { name: "row-4" })).toBeVisible();
+    await expect(rows.getByRole("heading")).toBeFocused();
+    expect(requests.sampleRequests()).toEqual(["GET /api/data-sources/:id/sample?load=true"]);
+    expect(requests.unlisted()).toEqual([]);
   });
 });

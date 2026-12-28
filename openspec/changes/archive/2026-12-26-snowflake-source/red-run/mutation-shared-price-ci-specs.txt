@@ -1,0 +1,155 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] BigQueryRowEstimateMarginSpec:
+[info] the estimate of every measured shape (guard)
+[info] - should have a recorded reading for every shape
+[info] - should be at least 1.10 times the highest retained heap read: S8 (50 strings of 8 chars, 25001 rows) *** FAILED ***
+[info]   estimate 173768632, highest retained reading 174121288, ratio 0.9979746531624554: 1.73768632E8 was not greater than or equal to 1.915334168E8 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] - should be at least 1.10 times the highest retained heap read: S9 (50 strings of 9 chars, 25001 rows) *** FAILED ***
+[info]   estimate 184769072, highest retained reading 183935960, ratio 1.0045293590225641: 1.84769072E8 was not greater than or equal to 2.0232955600000003E8 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] - should be at least 1.10 times the highest retained heap read: S12 (50 strings of 12 chars, 25001 rows) *** FAILED ***
+[info]   estimate 184769072, highest retained reading 183956931, ratio 1.0044148431678281: 1.84769072E8 was not greater than or equal to 2.0235262410000002E8 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] - should be at least 1.10 times the highest retained heap read: N50 (50 null strings, 25001 rows) *** FAILED ***
+[info]   estimate 85765112, highest retained reading 94052025, ratio 0.9118901161351922: 8.5765112E7 was not greater than or equal to 1.0345722750000001E8 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] - should be at least 1.10 times the highest retained heap read: NUM50 (25 INT64 + 25 FLOAT64, 25001 rows) *** FAILED ***
+[info]   estimate 197144567, highest retained reading 194036416, ratio 1.0160183900737478: 1.97144567E8 was not greater than or equal to 2.1344005760000002E8 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] - should be at least 1.10 times the highest retained heap read: L40 (50 strings of 40 chars, 5000 rows) *** FAILED ***
+[info]   estimate 43561682, highest retained reading 42787144, ratio 1.018102119646032: 4.3561682E7 was not greater than or equal to 4.7065858400000006E7 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] - should be at least 1.10 times the highest retained heap read: narrow (1 short string, 20000 rows)
+[info] - should be at least 1.10 times the highest retained heap read: wide (50 short strings, 2000 rows) *** FAILED ***
+[info]   estimate 13911682, highest retained reading 13962992, ratio 0.9963252861564341: 1.3911682E7 was not greater than or equal to 1.5359291200000001E7 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] - should be at least 1.10 times the highest retained heap read: numbers (INT64 + FLOAT64 + NUMERIC, 20000 rows)
+[info] - should be at least 1.10 times the highest retained heap read: timestamps (short epoch, 20000 rows)
+[info] - should be at least 1.10 times the highest retained heap read: nulls (10 NULLABLE columns, 20000 rows) *** FAILED ***
+[info]   estimate 15802322, highest retained reading 16153314, ratio 0.9782712080010331: 1.5802322E7 was not greater than or equal to 1.7768645400000002E7 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] - should be at least 1.10 times the highest retained heap read: long text (1 string, ("t"+i)*100000: 9 rows of 200000 and 31 of 300000 chars, 40 rows)
+[info] - should be at least 1.10 times the highest retained heap read: nested (repeated record, 20 elements, 300 rows)
+[info] - should be at least 1.10 times the highest retained heap read: W8 (50 strings of 8 chars incl. U+0416, 25001 rows) *** FAILED ***
+[info]   estimate 184769072, highest retained reading 183973752, ratio 1.0043230079908356: 1.84769072E8 was not greater than or equal to 2.0237112720000002E8 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] the 192 MB total limit
+[info] - should hold 25,001 rows of 50 STRING columns of 8 characters (the 50 x 25,000 read, plus the row that proves truncation)
+[info] - should hold 25,001 rows of 50 null columns
+MAXROWS S8: 25001 rows fit 201326592 B (of 25001)
+MAXROWS S9: 25001 rows fit 201326592 B (of 25001)
+[info] - should report the most rows of each 50-column shape it holds (the boundary the PR states) *** FAILED ***
+[info]   25001 was not less than 25001 (BigQueryRowEstimateMarginSpec.scala:58)
+[info] - should refuse 25,001 rows of 50 STRING columns of 9 or 12 characters, of 8 characters beyond Latin-1, and of 25 INT64 + 25 FLOAT64 columns (owner ruling 2) *** FAILED ***
+[info]   S9: 184769072 was not greater than 201326592 (BigQueryRowEstimateMarginSpec.scala:63)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] BigQueryReadHeapSpec:
+[info] the row estimate
+MEASURED S8 (50 strings of 8 chars, 25001 rows)               estimate    165.72 MB  RestRowEstimate    247.01 MB  retained      0.00 MB  ratio Infinity  BYTES key=S8 rows=25001 estimate=173768632 retained=0
+[info] - should be at least 1.10 times the retained heap of the built rows: S8 (50 strings of 8 chars, 25001 rows)
+MEASURED S9 (50 strings of 9 chars, 25001 rows)               estimate    176.21 MB  RestRowEstimate    249.40 MB  retained      0.00 MB  ratio Infinity  BYTES key=S9 rows=25001 estimate=184769072 retained=0
+[info] - should be at least 1.10 times the retained heap of the built rows: S9 (50 strings of 9 chars, 25001 rows)
+MEASURED S12 (50 strings of 12 chars, 25001 rows)             estimate    176.21 MB  RestRowEstimate    256.55 MB  retained      0.00 MB  ratio Infinity  BYTES key=S12 rows=25001 estimate=184769072 retained=0
+[info] - should be at least 1.10 times the retained heap of the built rows: S12 (50 strings of 12 chars, 25001 rows)
+MEASURED N50 (50 null strings, 25001 rows)                    estimate     81.79 MB  RestRowEstimate    227.94 MB  retained      0.00 MB  ratio Infinity  BYTES key=N50 rows=25001 estimate=85765112 retained=0
+[info] - should be at least 1.10 times the retained heap of the built rows: N50 (50 null strings, 25001 rows)
+MEASURED NUM50 (25 INT64 + 25 FLOAT64, 25001 rows)            estimate    188.01 MB  RestRowEstimate    227.94 MB  retained      0.00 MB  ratio Infinity  BYTES key=NUM50 rows=25001 estimate=197144567 retained=0
+[info] - should be at least 1.10 times the retained heap of the built rows: NUM50 (25 INT64 + 25 FLOAT64, 25001 rows)
+MEASURED L40 (50 strings of 40 chars, 5000 rows)              estimate     41.54 MB  RestRowEstimate     64.66 MB  retained      0.00 MB  ratio Infinity  BYTES key=L40 rows=5000 estimate=43561682 retained=0
+[info] - should be at least 1.10 times the retained heap of the built rows: L40 (50 strings of 40 chars, 5000 rows)
+MEASURED narrow (1 short string, 20000 rows)                  estimate      5.09 MB  RestRowEstimate      6.85 MB  retained      0.00 MB  ratio Infinity  BYTES key=narrow rows=20000 estimate=5340230 retained=0
+[info] - should be at least 1.10 times the retained heap of the built rows: narrow (1 short string, 20000 rows)
+MEASURED wide (50 short strings, 2000 rows)                   estimate     13.27 MB  RestRowEstimate     19.62 MB  retained      0.00 MB  ratio Infinity  BYTES key=wide rows=2000 estimate=13911682 retained=0
+[info] - should be at least 1.10 times the retained heap of the built rows: wide (50 short strings, 2000 rows)
+MEASURED numbers (INT64 + FLOAT64 + NUMERIC, 20000 rows)      estimate     13.58 MB  RestRowEstimate     13.81 MB  retained      0.00 MB  ratio Infinity  BYTES key=numbers rows=20000 estimate=14240692 retained=0
+[info] - should be at least 1.10 times the retained heap of the built rows: numbers (INT64 + FLOAT64 + NUMERIC, 20000 rows)
+MEASURED timestamps (short epoch, 20000 rows)                 estimate      5.59 MB  RestRowEstimate      7.40 MB  retained      0.00 MB  ratio Infinity  BYTES key=timestamps rows=20000 estimate=5860236 retained=0
+[info] - should be at least 1.10 times the retained heap of the built rows: timestamps (short epoch, 20000 rows)
+MEASURED nulls (10 NULLABLE columns, 20000 rows)              estimate     15.07 MB  RestRowEstimate     38.91 MB  retained      0.00 MB  ratio Infinity  BYTES key=nulls rows=20000 estimate=15802322 retained=0
+[info] - should be at least 1.10 times the retained heap of the built rows: nulls (10 NULLABLE columns, 20000 rows)
+MEASURED long text (1 string, ("t"+i)*100000: 9 rows of 200000 and 31 of 300000 chars, 40 rows) estimate     11.84 MB  RestRowEstimate     21.18 MB  retained      0.00 MB  ratio Infinity  BYTES key=long text rows=40 estimate=12411392 retained=0
+[info] - should be at least 1.10 times the retained heap of the built rows: long text (1 string, ("t"+i)*100000: 9 rows of 200000 and 31 of 300000 chars, 40 rows)
+[info] - should be at least 1.10 times the retained heap of the built rows: nested (repeated record, 20 elements, 300 rows)
+MEASURED nested (repeated record, 20 elements, 300 rows)      estimate      2.57 MB  RestRowEstimate      1.24 MB  retained      0.00 MB  ratio Infinity  BYTES key=nested rows=300 estimate=2696076 retained=0
+MEASURED W8 (50 strings of 8 chars incl. U+0416, 25001 rows)  estimate    176.21 MB  RestRowEstimate    247.01 MB  retained      0.00 MB  ratio Infinity  BYTES key=W8 rows=25001 estimate=184769072 retained=0
+[info] - should be at least 1.10 times the retained heap of the built rows: W8 (50 strings of 8 chars incl. U+0416, 25001 rows)
+MEASURED long text characters: total 11100000, rows of 200000: 9, rows of 300000: 31
+[info] - should carry the long-text fixture's real size: 9 rows of 200000 and 31 of 300000 characters
+[info] the schema estimate
+MEASURED schema 10000 short-named fields                 estimate     2.268 MB  retained     0.000 MB  ratio Infinity
+MEASURED schema 300 nested single-field records          estimate     0.068 MB  retained     0.000 MB  ratio Infinity
+[info] - should be at least the retained heap of a parsed schema: many short-named fields, and nested single-field records
+[info] rendering one large nested cell
+MEASURED one nested cell of 20000 elements: estimate     8.35 MB  peak during rendering above baseline     0.00 MB  (raw cell stays live: 30.49 MB by the REST walk)
+[info] - should peak at a measured multiple of its estimate, reported for the record
+[info] BigQueryRowEstimateSpec:
+[info] BigQueryRowEstimate.rowBytes
+[info] - should never be below the walked heap of the built row, over generated shapes
+[info] - should cover the named shapes: long numbers, short timestamps, control characters, missing cells and passed-through values
+[info] - should cover a long number and a short timestamp inside a record, and names that repeat per element
+[info] - should price a very large Latin-1 cell at 1.10 times its array, before it is built
+[info] - should price a very large cell with a character above U+00FF at two bytes a character
+[info] - should price a long number by its digits, and an INT64 that fails to parse as the text it stays
+[info] BigQueryRowEstimate.schemaBytes
+[info] - should count 200 B per field at any depth plus 2 B per character of its name, type and mode
+20:10:27,085 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+20:10:27,085 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6f58eaf - No custom configurators were discovered as a service.
+20:10:27,085 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6f58eaf - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+20:10:27,086 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6f58eaf - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+20:10:27,087 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+20:10:27,090 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/snowflake-source/HEL-542/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+20:10:27,131 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+20:10:27,133 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@bc3ef8f - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+20:10:27,133 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+20:10:27,136 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+20:10:27,137 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@bc3ef8f - value "plain" substituted for "${LOG_APPENDER}"
+20:10:27,139 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+20:10:27,139 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+20:10:27,139 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+20:10:27,144 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+20:10:27,167 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+20:10:27,167 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+20:10:27,167 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+20:10:27,168 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@bc3ef8f - value "INFO" substituted for "${LOG_LEVEL}"
+20:10:27,168 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+20:10:27,168 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@bc3ef8f - value "plain" substituted for "${LOG_APPENDER}"
+20:10:27,168 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+20:10:27,169 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@4246ece6 - End of configuration.
+20:10:27,169 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@3ed123bb - Registering current configuration as safe fallback point
+20:10:27,178 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6f58eaf - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 83 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+20:10:27.184 INFO  [snowflake-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (3) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+20:10:27.223 INFO  [snowflake-stub-server-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] SnowflakeLimitsSpec:
+[info] the default limits
+[info] - should be the ones of the design
+[info] one giant value
+[info] - should be refused after about 4,000,000 characters, the rest left unread
+[info] a small gzip part that expands past 256 MiB
+[info] - should be refused at the total, having held one piece
+[info] the reply total
+[info] - should count every part and every status reply together
+[info] a row of many large values
+[info] - should stop part way through the row, under the total, before its last value is read
+[info] rows that pass the total across parts
+[info] - should fail the read and ask for no further part
+[info] a partition over 8 MiB expanded
+[info] - should return its rows in order up to the row cap
+[info] - should be read unchanged when it is not compressed
+[info] a full rows pool
+[info] - should refuse the read busy, part way through its rows, and keep nothing
+[info] a fifth request of one owner
+[info] - should be refused busy without being sent
+20:10:37.144 INFO  [snowflake-stub-pekko.actor.default-dispatcher-18] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=11 aborted=0 unreadable=0
+[info] Run completed in 25 seconds, 713 milliseconds.
+[info] Total number of tests run: 53
+[info] Suites: completed 4, aborted 0
+[info] Tests: succeeded 42, failed 11, canceled 0, ignored 0, pending 0
+[info] *** 11 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.BigQueryRowEstimateMarginSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 28 s, cache 90%, 29 disk cache hits, 3 onsite tasks

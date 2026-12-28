@@ -127,6 +127,10 @@ export function installFakeApi(options: FakeOptions): FakeApi {
       return ok(analyzeFor(options.steps, { callerRole: options.callerRole ?? "owner" }));
     }
     if (path === "/api/pipelines/pipe-1/outputs") return ok({ items: outputs });
+    // Only a node without a billed read is previewed by the server.
+    if (path.endsWith("/preview")) {
+      return ok({ rows: [{ name: "from-server" }], rowCount: 1, stepRowCounts: {} });
+    }
     if (path.endsWith("/capabilities")) return ok({ columns: [], capabilities: {} });
     if (path.endsWith("/panels")) return ok([]);
     if (path.endsWith("/rows")) {

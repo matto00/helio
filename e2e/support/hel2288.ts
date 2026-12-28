@@ -122,18 +122,6 @@ COMMIT;`,
   return id;
 }
 
-export async function seedCsvSource(page: Page, name: string): Promise<string> {
-  const res = await page.request.post("/api/data-sources", {
-    multipart: {
-      name,
-      file: { name: "rows.csv", mimeType: "text/csv", buffer: Buffer.from("name,n\na,1\nb,2\n") },
-    },
-    headers: CSRF,
-  });
-  expect(res.status(), await res.text()).toBeLessThan(300);
-  return ((await res.json()) as { id: string }).id;
-}
-
 /** A pipeline over `sourceId` with two limit steps and one Output on the first. */
 export async function seedPipeline(page: Page, sourceId: string): Promise<string> {
   const pipeline = await post<{ id: string }>(page, "/api/pipelines", {
@@ -151,40 +139,17 @@ export async function seedPipeline(page: Page, sourceId: string): Promise<string
   return pipeline.id;
 }
 
-const OUTPUTS_LIST = /\/api\/pipelines\/[^/]+\/outputs$/;
-
-/** Holds the Outputs list, which puts the live Output column on screen, until the steps and the sample have answered. A
- *  column drawn before either one reads the Output's saved rows once, so the count would depend on which came first. */
-async function holdOutputsForFirstPreview(page: Page): Promise<void> {
-  const answered = Promise.all([
-    page.waitForResponse(/\/sample(\?|$)/),
-    page.waitForResponse(/\/api\/pipelines\/[^/]+\/steps$/),
-  ]);
-  await page.route(OUTPUTS_LIST, async (route) => {
-    if (route.request().method() === "GET") await answered;
-    await route.fallback();
-  });
-}
-
-/** Open, select steps, rename, edit, save, undo, add an Output and open the Output editor. `capturesSample`: the page reads
- *  the source's sample by itself on open (not for a billed source). */
-export async function walk(
-  page: Page,
-  pipelineId: string,
-  requests: Recorder,
-  { capturesSample = false } = {},
-): Promise<void> {
+/** Open, select steps, rename, edit, save, undo, add an Output and open the Output editor. It waits for quiet after each
+ *  action that could read a source; the recorder keeps every request, so a later wait also catches an earlier one. */
+export async function walk(page: Page, pipelineId: string, requests: Recorder): Promise<void> {
   const stepRow = (n: number) => page.getByRole("button", { name: new RegExp(`^Step ${n}:`) });
-  if (capturesSample) await holdOutputsForFirstPreview(page);
   await page.goto(`/pipelines/${pipelineId}`);
   await expect(page.getByRole("region", { name: /^Rows after step 1/ })).toBeVisible();
   await requests.settle();
-  if (capturesSample) await page.unroute(OUTPUTS_LIST);
 
   await stepRow(2).click();
   await requests.settle();
   await stepRow(1).click();
-  await requests.settle();
 
   await page.getByRole("button", { name: "Pipeline actions" }).click();
   await page.getByRole("menuitem", { name: "Rename" }).click();
@@ -225,7 +190,6 @@ export async function walk(
   // By keyboard: the "Saved." toast can cover the footer button.
   await editor.getByRole("button", { name: "Save", exact: true }).press("Enter");
   await expect(editor).toBeHidden();
-  await requests.settle();
 
   await page.getByRole("button", { name: "Open shown output" }).click();
   await expect(editor).toBeVisible();

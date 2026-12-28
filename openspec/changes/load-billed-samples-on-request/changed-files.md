@@ -137,7 +137,7 @@ change in the same pull request. One line per file.
 - `schemas/sources/snowflake-source-response.schema.json` — contract
 - `shared-test-fixtures/billed-source-editor/requests.json` — the shared request lists
 - `shared-test-fixtures/billed-source-editor/nodes.json` — the node rule cases
-- `e2e/hel2288-billed-samples-on-request.spec.ts` — the browser walk and its CSV control
+- `e2e/hel2288-billed-samples-on-request.spec.ts` — the browser walk and one layout check at 390 px
 - `e2e/support/hel2288.ts` — its support
 - `.claude/skills/helio-api-contract/SKILL.md` — docs
 - `docs/live-draft-preview.md` — docs
@@ -165,8 +165,15 @@ viewer, focus, transport, ownsources, image, tracker, waiting, kindlist, wrap, n
 each turns a test red.
 
 Guards (no mutation): the request-list guard in `BilledSourceEditorReadsSpec`, its REST control, the stranger-404 case,
-`AssistantNoBilledReadSpec`, the CSV control of the e2e spec, and in the frontend "is busy while reading, and a second press sends
+`AssistantNoBilledReadSpec`, and in the frontend "is busy while reading, and a second press sends
 nothing", "still writes at once on Save without a draft", "survive a saved definition replacing the roots".
+
+## Browser time cut to the 45 s limit
+
+- The CSV control moved from the browser walk to `PipelineDetailPage.billedSource.test.tsx` ("a pipeline without a billed source"):
+  `red-run/free-requests-on-main.txt` (the same counts on main's page code), `red-run/free-requests-branch.txt`,
+  `red-run/mutation-free-control.txt` (every own source treated as billed).
+- The three theme and width checks are one, at 390 px.
 
 ## Notes from before the combination
 

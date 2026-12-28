@@ -156,5 +156,7 @@
 - `docs/feature-flags.md` — launch condition met by this change
 - `openspec/changes/archive/2026-12-26-snowflake-source/first-real-test.md` — launch condition and one cost check
 - `openspec/changes/archive/2026-12-26-snowflake-source/red-run/mutation-cancel-content-type.txt`
+- `openspec/changes/archive/2026-12-26-snowflake-source/red-run/mutation-shared-price-ci-specs.txt` — the shared per-field price lowered: the always-run margin spec is red
+- `openspec/changes/archive/2026-12-26-snowflake-source/red-run/mutation-shared-price-heap-measured.txt` — the same fault: `BigQueryReadHeapSpec` with `HELIO_MEASURE=1` is red
 - `openspec/changes/archive/2026-12-26-snowflake-source/evaluation-3.md`
 - `openspec/changes/archive/2026-12-26-snowflake-source/changed-files.md`
