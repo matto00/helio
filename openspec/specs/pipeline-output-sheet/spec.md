@@ -23,6 +23,9 @@ exists yet — `previewOutputs` requires a persisted Output and 404s otherwise),
 existing single-step preview endpoint, `GET /api/pipelines/:id/steps/:stepId/preview`, against the
 Output's chosen node step.
 
+When the node reads a source that is billed per read, the rows SHALL come from the loaded sample evaluated in the browser,
+no preview request SHALL be sent, and without a loaded sample the pane SHALL offer to load it (see `billed-source-reads`).
+
 #### Scenario: Preview updates after changing chart type (saved Output)
 - **WHEN** a user changes the chart type in the sheet for a previously-saved Output
 - **THEN** the sheet fetches rows from `POST /api/pipelines/:id/preview?outputId=`, applies the new

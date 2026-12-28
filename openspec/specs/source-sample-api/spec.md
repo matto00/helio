@@ -14,6 +14,9 @@ in engine order, with `capturedAt` (ISO-8601 server time of the read), `sourceRo
 It SHALL support `dataset`, `csv` (uploaded or URL-backed), `rest_api`, `sql`, `text` and `pdf` sources, and SHALL
 respond `400` for `image` sources. It SHALL NOT write to the source or persist anything.
 
+For a source of a kind that is billed per read, the endpoint SHALL read it only when the request carries `load=true`,
+and SHALL otherwise answer `409` with code `SOURCE_READ_BILLED` (see `billed-source-reads`). `load` SHALL have no effect for other kinds.
+
 #### Scenario: Static source under the cap
 - **WHEN** the owner requests the sample of an uploaded CSV with 412 rows
 - **THEN** the response is `200` with 412 rows, `sourceRowCount` 412, `truncated` false and `live` false
@@ -53,6 +56,10 @@ respond `400` for `image` sources. It SHALL NOT write to the source or persist a
 - **WHEN** the sample's read is refused because the instance's read pool or the account's concurrent-read slots stay
   full for the bounded wait
 - **THEN** the response is `503` with a `Retry-After` header and the curated busy message naming the source
+
+#### Scenario: Billed source without load
+- **WHEN** the owner requests the sample of a BigQuery source without `load=true`
+- **THEN** the response is `409` with code `SOURCE_READ_BILLED` and BigQuery receives no request
 
 ### Requirement: Sample requests are limited as source fetches, never as runs
 
