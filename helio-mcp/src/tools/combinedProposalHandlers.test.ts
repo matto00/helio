@@ -3,9 +3,9 @@
  *
  * Imports from `./combinedProposalHandlers.js` (NOT `./combinedProposal.js`)
  * deliberately, per design.md D7 / `pipelineProposalHandlers.test.ts`'s own
- * precedent — that module holds no zod/`registerTool` surface, so it never
- * risks the TS2589 combination `combinedProposal.ts` (nested `z.object`
- * shapes) has.
+ * precedent — that module holds no zod/`registerTool` surface, which avoided the
+ * TS2589 that `combinedProposal.ts`'s nested `z.object` shapes risked under Jest
+ * when this was split out; they no longer do.
  *
  * Uses a minimal hand-rolled `HelioApi`-shaped mock, mirroring
  * `pipelineProposalHandlers.test.ts`'s `makeFakeApi`.

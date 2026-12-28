@@ -1,0 +1,55 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2288-narrow-1798461157820-80106@example.test
+  ✘  1 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:70:7 › HEL-2288 samples of billed sources load on request › at 390: the offer fits, never lies under a run pill, and one press shows the rows (5.4s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:70:7 › HEL-2288 samples of billed sources load on request › at 390: the offer fits, never lies under a run pill, and one press shows the rows 
+
+    Error: Preview: offer under a pill
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m0[39m
+    Received: [31m106[39m
+
+      107 |       expect(found, tab).toMatchObject({ offers, fullyShown: offers, pills: 2 });
+      108 |       expect(found.atPillLevel, `${tab}: an offer scrolls past the pills`).toBeGreaterThan(0);
+    > 109 |       expect.soft(found.overlaps, `${tab}: offer under a pill`).toBe(0);
+          |                                                                 ^
+      110 |     }
+      111 |     await page.setViewportSize({ width: 390, height: 844 });
+      112 |     await page.getByRole("tab", { name: "Preview" }).click();
+        at /home/matt/Development/helio/.claude/worktrees/bug/phone-dry-run-overlap/HEL-2308/e2e/hel2288-billed-samples-on-request.spec.ts:109:65
+
+    Error: Steps: offer under a pill
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m0[39m
+    Received: [31m12[39m
+
+      107 |       expect(found, tab).toMatchObject({ offers, fullyShown: offers, pills: 2 });
+      108 |       expect(found.atPillLevel, `${tab}: an offer scrolls past the pills`).toBeGreaterThan(0);
+    > 109 |       expect.soft(found.overlaps, `${tab}: offer under a pill`).toBe(0);
+          |                                                                 ^
+      110 |     }
+      111 |     await page.setViewportSize({ width: 390, height: 844 });
+      112 |     await page.getByRole("tab", { name: "Preview" }).click();
+        at /home/matt/Development/helio/.claude/worktrees/bug/phone-dry-run-overlap/HEL-2308/e2e/hel2288-billed-samples-on-request.spec.ts:109:65
+
+    Error Context: test-results/hel2288-billed-samples-on--8e451-nd-one-press-shows-the-rows-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2288-billed-samples-on--8e451-nd-one-press-shows-the-rows-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2288-billed-samples-on--8e451-nd-one-press-shows-the-rows-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:70:7 › HEL-2288 samples of billed sources load on request › at 390: the offer fits, never lies under a run pill, and one press shows the rows 

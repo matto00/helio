@@ -3,8 +3,8 @@
  * chart-type precedence the dashboard renders with (panel appearance -> Output config.chartType ->
  * line). Wording is behaviour: an agent that reads "chartType lives on the Output itself" never
  * learns a panel can override it. `place_outputs` is read off the registered tool; `write.ts` is
- * read as source text (its full Zod surface is unimportable under ts-jest — see
- * scheduleTools.test.ts's header), sliced to the `update_panel_appearance` registration.
+ * read as source text (its full Zod surface was unimportable under Jest at one time; it
+ * no longer is — see scheduleTools.test.ts's header), sliced to the `update_panel_appearance` registration.
  */
 
 import { readFileSync } from "node:fs";

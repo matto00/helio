@@ -1,7 +1,7 @@
 // HEL-1582: the phone pipeline page (at or below 768px) -- header, Steps / Preview / Runs tabs, the step list, the step
-// sheet, the floating run pills and their clearance slot. jsdom has no `matchMedia`, so every case stubs the phone
+// sheet, the run pills and their draft-status slot. jsdom has no `matchMedia`, so every case stubs the phone
 // shell. The shared sheet primitive has its own tests (`shared/motion/BottomSheet.test.tsx`).
-import { screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { httpClient } from "../../../../services/httpClient";
 import {
   analyzePipeline,
@@ -21,7 +21,6 @@ import {
   renderSpinePageSettled,
   threeSteps,
 } from "../pipelineSpineTestKit";
-import { ACTIONS_HEIGHT_PROPERTY } from "./MobilePipelineActions";
 
 jest.mock("../../../../services/httpClient", () =>
   require("../../test/PipelineMobileLayoutMockFactories").httpClientMock(),
@@ -58,8 +57,8 @@ afterEach(() => {
   jest.clearAllMocks();
 });
 
-describe("phone floating run pills", () => {
-  it("float Dry run (opaque secondary) and the one accent Run pipeline; the draft slot is empty", async () => {
+describe("phone run pills", () => {
+  it("offer Dry run (opaque secondary) and the one accent Run pipeline; the draft slot is empty", async () => {
     await renderSpinePageSettled();
     const dry = screen.getByRole("button", { name: "Dry run" });
     const run = screen.getByRole("button", { name: "Run pipeline" });
@@ -83,21 +82,20 @@ describe("phone floating run pills", () => {
     },
   );
 
-  it("publishes the bar's measured height as the body's bottom-clearance variable", async () => {
-    const original = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetHeight");
-    Object.defineProperty(HTMLElement.prototype, "offsetHeight", {
-      configurable: true,
-      get(this: HTMLElement) {
-        return this.classList.contains("mobile-actions") ? 92 : 0;
-      },
-    });
-    try {
-      await renderSpinePageSettled();
-      const page = document.querySelector(".pipeline-detail-page--mobile") as HTMLElement;
-      expect(page.style.getPropertyValue(ACTIONS_HEIGHT_PROPERTY)).toBe("92px");
-    } finally {
-      if (original) Object.defineProperty(HTMLElement.prototype, "offsetHeight", original);
-      else delete (HTMLElement.prototype as { offsetHeight?: number }).offsetHeight;
+  // HEL-2308: inside the scrolling body the strip takes no fixed height from the list; one instance keeps its live region.
+  it("puts the one status strip first inside the tab body, on every tab", async () => {
+    jest.mocked(analyzePipeline).mockResolvedValue(
+      analyzeFor(threeSteps(), {
+        costVerdict: { autoRunnable: false, stepCount: 3, reasons: [], canRun: true },
+      }),
+    );
+    await renderSpinePageSettled();
+    await screen.findByRole("button", { name: "Run to update" });
+    const strip = document.querySelector(".spine-strip");
+    for (const name of ["Preview", "Runs", "Steps"]) {
+      fireEvent.click(screen.getByRole("tab", { name }));
+      expect(document.querySelectorAll(".spine-strip")).toHaveLength(1);
+      expect(document.querySelector(".mobile-body")?.firstElementChild).toBe(strip);
     }
   });
 });

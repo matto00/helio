@@ -1,8 +1,8 @@
 /**
  * HEL-1071 — `update_dashboard_layout` sets only the breakpoint(s) it names (no more copy-to-all),
  * and the backend's 400 (breakpoint + panel ids) reaches the caller verbatim. Imports the
- * zod-free `layoutHandlers.ts` (not `write.ts`, which is pathologically expensive to type-check
- * under the root jest config — see `write.test.ts`'s header).
+ * zod-free `layoutHandlers.ts` (not `write.ts`, which was pathologically expensive to type-check
+ * under Jest at one time; it no longer is — see `write.test.ts`'s header).
  */
 
 import type { HelioApi } from "../helioApi.js";

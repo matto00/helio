@@ -8,6 +8,7 @@
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
+    "isolatedModules": true,
     "resolveJsonModule": true
   },
   "include": ["src", "vite.config.ts", "pwa-assets.config.ts"]

@@ -90,6 +90,49 @@ export async function fulfilSamples(page: Page): Promise<void> {
   );
 }
 
+/** HEL-2308: scrolls the phone tab body from top to end in 4px steps and compares every "Read a sample" button, clipped
+ *  to what the body shows, with each run pill's 44px hit area. `overlaps` must be 0; the other counts show that the walk
+ *  could have found one. */
+export async function walkOffersUnderPills(page: Page) {
+  return page.locator(".mobile-body").evaluate((body) => {
+    const offers = [...body.querySelectorAll(".sample-read__button")];
+    const pills = [...document.querySelectorAll(".mobile-actions .mobile-pill")].map((pill) => {
+      const r = pill.getBoundingClientRect();
+      const middle = (r.top + r.bottom) / 2;
+      const half = Math.max(r.height, 44) / 2;
+      return { left: r.left, right: r.right, top: middle - half, bottom: middle + half };
+    });
+    const fullyShown = offers.map(() => false);
+    let overlaps = 0;
+    let atPillLevel = 0;
+    const end = body.scrollHeight - body.clientHeight;
+    for (let top = 0; ; top = Math.min(top + 4, end)) {
+      body.scrollTop = top;
+      const view = body.getBoundingClientRect();
+      offers.forEach((offer, i) => {
+        const b = offer.getBoundingClientRect();
+        if (b.top >= view.top && b.bottom <= view.bottom) fullyShown[i] = true;
+        for (const p of pills) {
+          if (b.top < p.bottom && b.bottom > p.top) atPillLevel += 1;
+          const shownTop = Math.max(b.top, view.top);
+          const shownBottom = Math.min(b.bottom, view.bottom);
+          const vertical = shownBottom > shownTop && shownTop < p.bottom && shownBottom > p.top;
+          if (vertical && b.left < p.right && b.right > p.left) overlaps += 1;
+        }
+      });
+      if (top >= end) break;
+    }
+    body.scrollTop = 0;
+    return {
+      offers: offers.length,
+      fullyShown: fullyShown.filter(Boolean).length,
+      pills: pills.filter((p) => p.right > p.left).length,
+      atPillLevel,
+      overlaps,
+    };
+  });
+}
+
 async function post<T>(page: Page, url: string, data: unknown): Promise<T> {
   const res = await page.request.post(url, { data, headers: CSRF });
   expect(res.status(), `${url} ${await res.text()}`).toBeLessThan(300);

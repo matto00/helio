@@ -1,47 +1,24 @@
 version: 2
-# Group ordering is load-bearing: Dependabot assigns each dependency to the
-# FIRST group whose criteria it matches, in declaration order. Pattern groups
-# must therefore be declared BEFORE the `dev-dependencies` catch-all, or the
-# catch-all claims every devDependency a pattern group meant to hold (e.g.
-# `@types/react*`). Do not "tidy" the catch-all back to the top.
+# Patch and minor updates arrive in one bundle per ecosystem. A major arrives as
+# a PR of its own. How to unblock a red bundle: docs/dependency-management.md.
+# `npm run check:dependabot` enforces the group rules below.
 #
-# Every family pattern is an exact package name, with `@types/react*` as the
-# only wildcard anywhere: once specific groups are declared first, a loose
-# pattern such as `react*` would swallow react-dom, react-redux,
-# react-markdown, react-router-dom and react-grid-layout into whichever group
-# is declared earliest. Enforced by `npm run check:dependabot` (HEL-898).
+# - A name matches ONE group. Dependabot prefers the more specific of two
+#   matching groups (`dev-dependencies` once took `@types/react` from `react`),
+#   and an open group PR blocks every name it matches for all other groups. So
+#   each bundle excludes, by name, what another group holds.
+# - A family group has no `update-types`: its packages move together, majors
+#   included. Every other group takes only minor and patch.
+# - No group sets `applies-to`, so security updates are never grouped with these.
+# - In `ignore`, `update-types` leaves security updates alone. `versions` hides
+#   them too: use `update-types` for every new rule.
 updates:
   - package-ecosystem: "npm"
-    directory: "/"
+    directories: ["/", "/frontend", "/helio-mcp"]
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 10
-    labels: ["dependencies"]
-    ignore:
-      # HEL-1725: these majors broke every grouped PR that carried them
-      # (ts-jest peers typescript <7; eslint-plugin-react peers eslint <=9).
-      # Migration tracked in HEL-1726; remove these rules there.
-      - dependency-name: "typescript"
-        versions: [">=7"]
-      - dependency-name: "eslint"
-        versions: [">=10"]
-      - dependency-name: "@eslint/js"
-        versions: [">=10"]
-      - dependency-name: "js-yaml"
-        versions: [">=5"]
-    groups:
-      dev-dependencies:
-        dependency-type: "development"
-
-  - package-ecosystem: "npm"
-    directory: "/frontend"
-    schedule:
-      interval: "weekly"
-    # 15, not 10: this config alone held exactly 10 open PRs against a limit of
-    # 10 in the HEL-898 backlog — saturated, silently suppressing further
-    # frontend updates. 15 with four families grouped is a lower effective
-    # flood than 10 ungrouped was. The other three configs are nowhere near
-    # their limits and stay at 10.
+    # Six groups can be open at once; the rest is room for new majors. At the
+    # limit Dependabot stops opening PRs, the bundle included.
     open-pull-requests-limit: 15
     labels: ["dependencies"]
     ignore:
@@ -65,10 +42,40 @@ updates:
       # the hel1573-motion-grid-chart-entrance spec's `chart: the entrance runs about the standard token ...` test passes 20/20 on it.
       - dependency-name: "react-grid-layout"
         versions: [">=2.3.0"]
+      # HEL-2295: held majors. To take one, remove its rule.
+      # Failed CI:
+      - dependency-name: "audit-ci"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "parse5"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # Follows the Node major we run (22):
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # Never tried alone. assets-generator 2 needs vite-plugin-pwa 2 first:
+      - dependency-name: "@testing-library/jest-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vite-pwa/assets-generator"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vitejs/plugin-react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vite-plugin-pwa"
+        update-types: ["version-update:semver-major"]
+      # HEL-2295: minors that fail CI, left out of the bundle. Patches still come.
+      # 1.66.1 failed every e2e leg.
+      - dependency-name: "@playwright/test"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      # 7.1.1 reports 48 lint errors.
+      - dependency-name: "eslint-plugin-react-hooks"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      # 3.9 and 3.10 format 39 files differently.
+      - dependency-name: "prettier"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
     groups:
-      # Co-versioned families: each shares a compile-time or runtime contract,
-      # so a member raised alone is typechecked against its siblings' old
-      # versions — the HEL-898 failure (`IconDefinition` vs `IconProp`).
+      # The families: each shares a compile-time or runtime contract, so a
+      # member raised alone is checked against its siblings' old versions
+      # (HEL-898). A new member goes here AND in the bundle's exclude-patterns.
       echarts:
         patterns:
           - "echarts"
@@ -77,6 +84,7 @@ updates:
         patterns:
           - "@reduxjs/toolkit"
           - "react-redux"
+      # Covers the root's copy of react-markdown too.
       markdown:
         patterns:
           - "react-markdown"
@@ -86,36 +94,27 @@ updates:
           - "react"
           - "react-dom"
           - "@types/react*"
-      dev-dependencies:
-        dependency-type: "development"
-
-  - package-ecosystem: "npm"
-    directory: "/helio-mcp"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-    labels: ["dependencies"]
-    ignore:
-      # HEL-1725: these majors broke every grouped PR that carried them
-      # (ts-jest peers typescript <7; eslint-plugin-react peers eslint <=9).
-      # Migration tracked in HEL-1726; remove these rules there.
-      - dependency-name: "typescript"
-        versions: [">=7"]
-      - dependency-name: "eslint"
-        versions: [">=10"]
-      - dependency-name: "@eslint/js"
-        versions: [">=10"]
-      - dependency-name: "js-yaml"
-        versions: [">=5"]
-    groups:
       # The SDK declares zod as a peer and helio-mcp passes zod schemas into
-      # `registerTool`, so a lone zod major bump typechecks against the old SDK's types.
+      # `registerTool`.
       mcp-sdk:
         patterns:
           - "@modelcontextprotocol/sdk"
           - "zod"
-      dev-dependencies:
-        dependency-type: "development"
+      npm-minor-patch:
+        patterns: ["*"]
+        exclude-patterns:
+          - "echarts"
+          - "echarts-for-react"
+          - "@reduxjs/toolkit"
+          - "react-redux"
+          - "react-markdown"
+          - "remark-gfm"
+          - "react"
+          - "react-dom"
+          - "@types/react*"
+          - "@modelcontextprotocol/sdk"
+          - "zod"
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "github-actions"
     # "/" covers .github/workflows/*; the glob covers composite actions (HEL-1698: .github/actions/e2e-setup).
@@ -125,8 +124,9 @@ updates:
     open-pull-requests-limit: 10
     labels: ["dependencies"]
     groups:
-      github-actions:
+      github-actions-minor-patch:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "sbt"
     directory: "/backend"
@@ -145,6 +145,25 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "org.flywaydb:*"
         update-types: ["version-update:semver-major"]
+      # HEL-2295: held majors. To take one, remove its rule.
+      # Does not compile:
+      - dependency-name: "com.networknt:json-schema-validator"
+        update-types: ["version-update:semver-major"]
+      # Never tried alone:
+      - dependency-name: "com.eatthepath:java-otp"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "com.google.protobuf:protobuf-java"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "com.mysql:mysql-connector-j"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "net.logstash.logback:logstash-logback-encoder"
+        update-types: ["version-update:semver-major"]
     groups:
-      sbt:
+      sbt-minor-patch:
         patterns: ["*"]
+        # A new sbt always fails CI until the Dockerfile's pinned version and
+        # checksum are changed by hand (selftest:docker-install-sbt), so it
+        # comes alone.
+        exclude-patterns:
+          - "org.scala-sbt:sbt"
+        update-types: ["minor", "patch"]

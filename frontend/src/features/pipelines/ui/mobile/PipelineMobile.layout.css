@@ -1,5 +1,5 @@
 /* HEL-1582: the phone pipeline page (at or below 768px). Header, Steps / Preview / Runs tabs, a scrolling body, the
-   floating Dry run / Run pipeline pills and the step sheet. 12px gutters (--space-3). Accent appears only on the
+   Dry run / Run pipeline pills below it and the step sheet. 12px gutters (--space-3). Accent appears only on the
    Run pipeline pill, the active tab's indicator, the open step's row and focus (DESIGN.md §0). Timing comes only
    from motion tokens. Every control is 44px to touch: a full-width list row is 44px painted, a compact painted
    control takes the invisible ::after expander (shared/ui/tapTarget.css), never an inflated box. */
@@ -263,16 +263,19 @@
      the overflow:hidden page and make it taller than its box, so a screen reader or find-in-page that scrolls one
      into view scrolls the header away with no way back. */
   position: relative;
-  /* The list is its own stacking context: an Output card's menu button (`.actions-menu`, z-index 4, shared) must not
-     paint or hit-test above the floating action bar (`.mobile-actions`, z-index 2), which shares the page's context. */
+  /* The list is its own stacking context: an Output card's menu button (`.actions-menu`, z-index 4, shared) stays
+     ordered within the list and never competes with layers outside it. */
   isolation: isolate;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   padding: var(--mobile-gutter);
-  /* Clears the floating action bar (its measured height), its offset above the page bottom and a gap, so the last
-     item scrolls fully above the pills. */
-  padding-bottom: calc(var(--pipeline-mobile-actions-h, 0px) + var(--space-2) + var(--space-4));
+}
+
+/* HEL-2308: the status strip scrolls with the body, so a short screen keeps its height for the list. The body's gutter
+   replaces the strip's own side and top padding. */
+.mobile-body > .spine-strip {
+  padding: 0 0 var(--space-3);
 }
 
 .mobile-preview {

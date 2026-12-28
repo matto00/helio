@@ -9,10 +9,9 @@
  * the real `api.*` call-routing + `HelioApiError` propagation without
  * pulling `pipelineProposal.ts`'s `server.registerTool(...)` calls —
  * combined with a large zod object type — into the compile graph. That
- * combination is TS2589 ("Type instantiation is excessively deep and
- * possibly infinite") under this repo's root `tsconfig.json`/ts-jest
- * configuration (see `metricSchemas.ts`'s docstring for the precedent this
- * mirrors, and `write.test.ts`'s for the sibling TS2589 case).
+ * combination was TS2589 ("Type instantiation is excessively deep and
+ * possibly infinite") under Jest when this was split out; it no longer is (see
+ * `write.test.ts`'s docstring for the sibling case).
  *
  * `pipelineProposal.ts` itself is a thin shell: zod `inputSchema`
  * declarations + `guarded(() => xHandler(api, ...))` one-liners, with no

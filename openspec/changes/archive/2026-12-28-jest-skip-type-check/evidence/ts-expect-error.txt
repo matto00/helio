@@ -1,0 +1,75 @@
+== planted diff
+diff --git a/frontend/src/shared/chrome/resourceNavigation.types.test.ts b/frontend/src/shared/chrome/resourceNavigation.types.test.ts
+index 63c11f658..e9e26c82a 100644
+--- a/frontend/src/shared/chrome/resourceNavigation.types.test.ts
++++ b/frontend/src/shared/chrome/resourceNavigation.types.test.ts
+@@ -26,7 +26,7 @@ describe("ResourceRef — HEL-503 design.md D1, task 1.1", () => {
+   // Restoring the union fixes it. Both runs observed, not inferred.
+   it("an output ref without pipelineId does not compile", () => {
+     // @ts-expect-error — pipelineId is required for kind "output"; this must NOT typecheck.
+-    const invalid: ResourceRef = { kind: "output", id: "o1" };
++    const invalid: ResourceRef = { kind: "output", id: "o1", pipelineId: "p1" };
+     expect(invalid).toBeDefined();
+   });
+ });
+diff --git a/helio-mcp/src/tools/pipelinesHandlers.test.ts b/helio-mcp/src/tools/pipelinesHandlers.test.ts
+index 3abd98ed3..eaafd13cf 100644
+--- a/helio-mcp/src/tools/pipelinesHandlers.test.ts
++++ b/helio-mcp/src/tools/pipelinesHandlers.test.ts
+@@ -202,7 +202,7 @@ describe("createPipelineHandler", () => {
+       createPipelineHandler(api, {
+         name: "X",
+         // @ts-expect-error -- csv is deliberately not in the accepted inline-type union
+-        roots: [{ type: "csv", config: {} }],
++        roots: [{ type: "csv" as never, config: {} }],
+         steps: [],
+         outputs: [],
+       }),
+== npm run typecheck
+
+> helio@0.7.4 typecheck
+> npm --prefix frontend run typecheck
+
+
+> helio-frontend@0.0.0 typecheck
+> tsc --noEmit
+
+src/shared/chrome/resourceNavigation.types.test.ts(28,5): error TS2578: Unused '@ts-expect-error' directive.
+exit 2
+== npm run check:helio-mcp-types
+
+> helio@0.7.4 check:helio-mcp-types
+> npm --prefix helio-mcp run typecheck
+
+
+> helio-mcp@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.typecheck.json
+
+src/tools/pipelinesHandlers.test.ts(204,9): error TS2578: Unused '@ts-expect-error' directive.
+exit 2
+== jest resourceNavigation.types.test.ts
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        0.75 s, estimated 1 s
+Ran all test suites matching src/shared/chrome/resourceNavigation.types.test.ts.
+exit 0
+== jest pipelinesHandlers.test.ts
+PASS helio-mcp/src/tools/pipelinesHandlers.test.ts
+  createPipelineHandler
+    ✓ calls api.createPipeline with roots: [{sourceId}] set from source.sourceId when an existing source is referenced (3 ms)
+    ✓ resolves MULTIPLE roots, in order, sending all of them as one roots[] array
+    ✓ reports EVERY earlier root's orphaned inline source when a LATER root's resolution fails (8 ms)
+    ✓ creates a static inline source first, then the pipeline, using the freshly-created source's id (1 ms)
+    ✓ reports the orphaned inline source id in the thrown error when the pipeline-create call fails
+    ✓ does NOT mention an orphaned source when the source was an existing sourceId (nothing was created) (1 ms)
+    ✓ rejects an inline source whose type is csv, naming create_csv_data_source as the workaround (1 ms)
+    ✓ follows up with listOutputsByPipeline and attaches its result when outputs were requested
+    ✓ does NOT call listOutputsByPipeline when no outputs were requested
+
+Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        0.563 s, estimated 1 s
+Ran all test suites matching helio-mcp/src/tools/pipelinesHandlers.test.ts.
+exit 0

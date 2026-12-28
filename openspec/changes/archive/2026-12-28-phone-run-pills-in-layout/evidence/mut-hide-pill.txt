@@ -1,0 +1,46 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2288-narrow-1798461167602-1221@example.test
+  ✘  1 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:70:7 › HEL-2288 samples of billed sources load on request › at 390: the offer fits, never lies under a run pill, and one press shows the rows (5.2s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:70:7 › HEL-2288 samples of billed sources load on request › at 390: the offer fits, never lies under a run pill, and one press shows the rows 
+
+    Error: Preview
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoMatchObject[2m([22m[32mexpected[39m[2m)[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 1[39m
+
+    [2m  Object {[22m
+    [2m    "fullyShown": 2,[22m
+    [2m    "offers": 2,[22m
+    [32m-   "pills": 2,[39m
+    [31m+   "pills": 1,[39m
+    [2m  }[22m
+
+      105 |       await expect(page.locator(".mobile-body .sample-read__button")).toHaveCount(offers);
+      106 |       const found = await walkOffersUnderPills(page);
+    > 107 |       expect(found, tab).toMatchObject({ offers, fullyShown: offers, pills: 2 });
+          |                          ^
+      108 |       expect(found.atPillLevel, `${tab}: an offer scrolls past the pills`).toBeGreaterThan(0);
+      109 |       expect.soft(found.overlaps, `${tab}: offer under a pill`).toBe(0);
+      110 |     }
+        at /home/matt/Development/helio/.claude/worktrees/bug/phone-dry-run-overlap/HEL-2308/e2e/hel2288-billed-samples-on-request.spec.ts:107:26
+
+    Error Context: test-results/hel2288-billed-samples-on--8e451-nd-one-press-shows-the-rows-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2288-billed-samples-on--8e451-nd-one-press-shows-the-rows-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2288-billed-samples-on--8e451-nd-one-press-shows-the-rows-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:70:7 › HEL-2288 samples of billed sources load on request › at 390: the offer fits, never lies under a run pill, and one press shows the rows 

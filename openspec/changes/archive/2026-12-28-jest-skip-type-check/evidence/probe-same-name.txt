@@ -1,0 +1,22 @@
+== direct ts-jest transform
+isolatedModules true
+== same.test.ts
+"use strict";
+it("from the .ts file", () => {
+    expect("marker-ts").toBe("marker-ts");
+});
+== same.test.tsx
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const jsx_runtime_1 = require("react/jsx-runtime");
+it("from the .tsx file", () => {
+    expect((0, jsx_runtime_1.jsx)("i", { children: "marker-tsx" })).toBeDefined();
+});
+exit 0
+== jest --no-cache on both
+Test Suites: 2 passed, 2 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        0.752 s
+Ran all test suites matching src/zzHel2302.
+exit 0

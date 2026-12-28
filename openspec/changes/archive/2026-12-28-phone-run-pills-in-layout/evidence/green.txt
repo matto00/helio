@@ -1,0 +1,9 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2288-narrow-1798461141074-4581@example.test
+  ✓  1 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:70:7 › HEL-2288 samples of billed sources load on request › at 390: the offer fits, never lies under a run pill, and one press shows the rows (6.9s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+  1 passed (7.7s)

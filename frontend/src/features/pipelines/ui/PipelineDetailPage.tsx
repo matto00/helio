@@ -36,7 +36,7 @@ export function PipelineDetailPage() {
 
 function PipelineDetailPageContent() {
   // HEL-1579 (design.md D1): above the 768px phone boundary the page is the step spine; at or below it the page is
-  // the phone layout (HEL-1582: header, Steps / Preview / Runs tabs, step list and sheet, floating run pills).
+  // the phone layout (HEL-1582: header, Steps / Preview / Runs tabs, step list and sheet, run pills).
   const isPhoneShell = useIsPhoneShell();
   const page = usePipelineDetailPage();
   // HEL-1668 D1: the initial `?step=` is consumed once, at the first steps load, whichever layout is showing.

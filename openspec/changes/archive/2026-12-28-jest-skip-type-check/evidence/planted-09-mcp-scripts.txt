@@ -1,0 +1,27 @@
+== planted diff
+diff --git a/helio-mcp/scripts/rateLimitRetry.ts b/helio-mcp/scripts/rateLimitRetry.ts
+index 810152625..ebc6e178b 100644
+--- a/helio-mcp/scripts/rateLimitRetry.ts
++++ b/helio-mcp/scripts/rateLimitRetry.ts
+@@ -10,6 +10,7 @@
+ 
+ /** Max re-calls of one tool call after a rate-limit result. */
+ export const MAX_RATE_LIMIT_RECALLS = 3;
++export const plantedNumber: number = "x";
+ /** Max total time spent sleeping for one call site. */
+ export const MAX_RATE_LIMIT_SLEEP_MS = 180_000;
+ 
+== jest helio-mcp/scripts/rateLimitRetry.test.ts (exit 0)
+PASS helio-mcp/scripts/rateLimitRetry.test.ts
+Test Suites: 1 passed, 1 total
+Tests:       7 passed, 7 total
+== git commit (exit 1); HEAD before c75800a19d66f58747745b6418a63734186a31fe, after c75800a19d66f58747745b6418a63734186a31fe; output from the last check's header:
+> helio@0.7.4 check:helio-mcp-types
+> npm --prefix helio-mcp run typecheck
+
+
+> helio-mcp@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.typecheck.json
+
+scripts/rateLimitRetry.ts(13,14): error TS2322: Type 'string' is not assignable to type 'number'.
+husky - pre-commit script failed (code 2)

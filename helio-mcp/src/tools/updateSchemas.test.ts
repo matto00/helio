@@ -8,8 +8,8 @@
  * to call since).
  *
  * Imports from `./updateSchemas.js` (NOT `./write.js`) deliberately:
- * `write.ts`'s full ~20-tool Zod-schema surface is pathologically expensive
- * to type-check under this repo's root `tsconfig.json`/ts-jest combination.
+ * `write.ts`'s full ~20-tool Zod-schema surface was pathologically expensive
+ * to type-check under Jest when this was split out; it no longer is.
  * Testing the narrow `updateSchemas.ts` module directly avoids pulling that in.
  */
 

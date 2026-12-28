@@ -1,0 +1,90 @@
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL scripts/type-check-coverage.test.js (5.124 s)
+  type check coverage
+    ✕ has every tracked TypeScript file in one of the type checks (32 ms)
+    ✕ frontend/tsconfig.json refuses code that can't be compiled file by file (1 ms)
+    ✕ helio-mcp/tsconfig.typecheck.json refuses code that can't be compiled file by file (1 ms)
+    ✕ e2e/tsconfig.json refuses code that can't be compiled file by file
+    ✓ keeps the three npm scripts on those configs (1 ms)
+    ✓ runs typecheck in the commit hook and in CI's frontend job (9 ms)
+    ✓ runs check:e2e-types in the commit hook and in CI's frontend job (4 ms)
+    ✓ runs check:helio-mcp-types in the commit hook and in CI's frontend job (5 ms)
+
+  ● type check coverage › has every tracked TypeScript file in one of the type checks
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "scripts/lib/rateWindowReset.spec.ts",
+    + ]
+
+      51 |
+      52 |     const covered = new Set(configs.flatMap((config) => config.files));
+    > 53 |     expect(tracked.filter((file) => !covered.has(file))).toEqual([]);
+         |                                                          ^
+      54 |   });
+      55 |
+      56 |   it.each(CONFIGS)("%s refuses code that can't be compiled file by file", (file) => {
+
+      at Object.<anonymous> (scripts/type-check-coverage.test.js:53:58)
+
+  ● type check coverage › frontend/tsconfig.json refuses code that can't be compiled file by file
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      55 |
+      56 |   it.each(CONFIGS)("%s refuses code that can't be compiled file by file", (file) => {
+    > 57 |     expect(configs.find((config) => config.file === file).options.isolatedModules).toBe(true);
+         |                                                                                    ^
+      58 |   });
+      59 |
+      60 |   it("keeps the three npm scripts on those configs", () => {
+
+      at scripts/type-check-coverage.test.js:57:84
+
+  ● type check coverage › helio-mcp/tsconfig.typecheck.json refuses code that can't be compiled file by file
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      55 |
+      56 |   it.each(CONFIGS)("%s refuses code that can't be compiled file by file", (file) => {
+    > 57 |     expect(configs.find((config) => config.file === file).options.isolatedModules).toBe(true);
+         |                                                                                    ^
+      58 |   });
+      59 |
+      60 |   it("keeps the three npm scripts on those configs", () => {
+
+      at scripts/type-check-coverage.test.js:57:84
+
+  ● type check coverage › e2e/tsconfig.json refuses code that can't be compiled file by file
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      55 |
+      56 |   it.each(CONFIGS)("%s refuses code that can't be compiled file by file", (file) => {
+    > 57 |     expect(configs.find((config) => config.file === file).options.isolatedModules).toBe(true);
+         |                                                                                    ^
+      58 |   });
+      59 |
+      60 |   it("keeps the three npm scripts on those configs", () => {
+
+      at scripts/type-check-coverage.test.js:57:84
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 4 passed, 8 total
+Snapshots:   0 total
+Time:        5.565 s
+Ran all test suites matching scripts/type-check-coverage.test.js.

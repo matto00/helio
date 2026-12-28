@@ -1,5 +1,5 @@
 // PipelineMobileLayout -- HEL-1582 (design.md D1): the pipeline page body at or below 768px. A compact header, the
-// Steps / Preview / Runs tabs, a scrolling tab body, and the floating Dry run / Run pipeline pills above the glass
+// Steps / Preview / Runs tabs, a scrolling tab body, and below it the Dry run / Run pipeline pills, above the glass
 // nav. Steps is the source card, the numbered step rows on a vertical line, "+ Add step" and the Output cards (the
 // spine pieces with `variant="phone"`); tapping a step opens its editor in a full-height bottom sheet. It owns only
 // the tab, the open step, the save seam and the preview dedupe; all state and handlers come from
@@ -178,12 +178,6 @@ export function PipelineMobileLayout({
         <MobilePipelineHeader page={page} actions={actions} />
         <PipelineDraftNotices page={page} />
         <MobilePipelineTabs active={tab} onChange={setTab} />
-        <SpineStatusStrip
-          costVerdict={page.costVerdict}
-          onRunToUpdate={page.handleRunToUpdate}
-          canRun={canRunFromUi(page.runRole)}
-          truncationNotice={truncationNotice}
-        />
 
         <div
           className="mobile-body"
@@ -191,6 +185,13 @@ export function PipelineMobileLayout({
           id={tabPanelId(tab)}
           aria-labelledby={tabId(tab)}
         >
+          {/* Outside the tab conditionals: it stays mounted across tab switches, so its live region still announces. */}
+          <SpineStatusStrip
+            costVerdict={page.costVerdict}
+            onRunToUpdate={page.handleRunToUpdate}
+            canRun={canRunFromUi(page.runRole)}
+            truncationNotice={truncationNotice}
+          />
           {tab === "steps" &&
             (stepsLoading ? (
               <PipelineRiverSkeleton ariaLabel="Loading steps" />

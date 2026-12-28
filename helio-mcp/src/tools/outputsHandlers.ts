@@ -5,8 +5,8 @@
  * below is a plain async function taking `api: HelioApi` plus plain
  * TS-typed arguments, so a test can import this module directly without
  * pulling `outputs.ts`'s `server.registerTool(...)` + zod surface into the
- * compile graph (the TS2589 "excessively deep" risk `write.test.ts`/
- * `pipelineProposalHandlers.test.ts` already guard against).
+ * compile graph (the TS2589 "excessively deep" risk under Jest that `write.test.ts`/
+ * `pipelineProposalHandlers.test.ts` guarded against when this was split out; it no longer applies).
  *
  * `outputs.ts` itself is a thin shell: zod `inputSchema` declarations +
  * `guarded(() => xHandler(api, ...))` one-liners, with no business logic of

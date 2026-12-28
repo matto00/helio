@@ -12,12 +12,11 @@ import { TOAST_IGNORED_ACTION_PATHS } from "./serializableCheckPaths";
  *  subsequent action while the toast persisted — `duration: 0` means it never auto-dismisses).
  *
  *  Builds an isolated store carrying the EXACT SAME `serializableCheck` config `store.ts` uses,
- *  rather than importing the real singleton `store` directly — doing so trips an unrelated,
- *  pre-existing circular-type reference between `store.ts` and `listenerMiddleware.ts`
- *  (`AppStartListening = typeof listenerMiddleware.startListening<RootState, AppDispatch>`) that
- *  only surfaces when `store.ts` itself is ts-jest's per-file compilation entry point; every
- *  existing test that touches `store.ts` today only ever does `import type { RootState }`, which
- *  doesn't force that resolution. Fixing that latent issue is out of scope for this ticket. */
+ *  rather than importing the real singleton `store` directly — when this test was written, doing
+ *  so tripped an unrelated, pre-existing circular-type reference between `store.ts` and
+ *  `listenerMiddleware.ts`
+ *  (`AppStartListening = typeof listenerMiddleware.startListening<RootState, AppDispatch>`) under
+ *  ts-jest; it no longer does. Fixing that latent issue was out of scope for that ticket. */
 function makeToastsStore(withSerializableCheckFix: boolean) {
   return configureStore({
     reducer: { toasts: toastsReducer },

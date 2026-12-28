@@ -1,0 +1,16 @@
+== root (before: r1-before-root-cold.json, after: final-root.json)
+before 1432 {"passed":1432} after 1440 {"passed":1440}
+only before 0
+only after 8
+  + scripts/type-check-coverage.test.js | type check coverage e2e/tsconfig.json refuses code that can't be compiled file by file | passed
+  + scripts/type-check-coverage.test.js | type check coverage frontend/tsconfig.json refuses code that can't be compiled file by file | passed
+  + scripts/type-check-coverage.test.js | type check coverage has every tracked TypeScript file in one of the type checks | passed
+  + scripts/type-check-coverage.test.js | type check coverage helio-mcp/tsconfig.typecheck.json refuses code that can't be compiled file by file | passed
+  + scripts/type-check-coverage.test.js | type check coverage keeps the three npm scripts on those configs | passed
+  + scripts/type-check-coverage.test.js | type check coverage runs check:e2e-types in the commit hook and in CI's frontend job | passed
+  + scripts/type-check-coverage.test.js | type check coverage runs check:helio-mcp-types in the commit hook and in CI's frontend job | passed
+  + scripts/type-check-coverage.test.js | type check coverage runs typecheck in the commit hook and in CI's frontend job | passed
+== frontend (before: r1-before-frontend-cold.json, after: final-frontend.json)
+before 14195 {"passed":14195} after 14195 {"passed":14195}
+only before 0
+only after 0

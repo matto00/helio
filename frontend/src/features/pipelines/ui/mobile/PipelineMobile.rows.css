@@ -28,25 +28,26 @@
   align-items: stretch;
 }
 
-/* ── Floating action bar ── */
+/* ── Action bar ── */
+/* HEL-2308: the page column's last item, never laid over the body: the body ends at the bar's top edge, so nothing in it
+   can be tapped under a pill. No background or border: only the pills show. It wraps so the draft chip shares the pills'
+   line where the width allows (a landscape phone has no height for two). The top padding holds the pills' 44px hit area. */
 .mobile-actions {
-  position: absolute;
-  right: var(--mobile-gutter);
-  bottom: var(--space-2);
-  z-index: 2;
+  flex: none;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  flex-flow: row wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--mobile-gutter) var(--space-2);
 }
 
-/* The draft status slot: collapses to nothing while empty (no draft), else "Draft · unsaved changes" on an opaque pill so it
-   stays legible over the scrolling list behind the floating bar. */
+/* The draft status slot: collapses to nothing while empty (no draft), else "Draft · unsaved changes" on an opaque pill. */
 .mobile-actions__slot:empty {
   display: none;
 }
 
 .mobile-actions__slot {
-  margin-bottom: var(--space-2);
   border-radius: var(--app-radius-pill);
   background: var(--app-surface);
 }
@@ -56,8 +57,8 @@
   gap: var(--space-2);
 }
 
-/* HEL-1661: while the caller's role is unknown the row holds its pill height, so `--pipeline-mobile-actions-h` is published
-   at its final value from the first paint and an editor's pills arriving move nothing. */
+/* HEL-1661: while the caller's role is unknown the row holds its pill height, so the bar has its final height from the
+   first paint and an editor's pills arriving move nothing. */
 .mobile-actions__pills[data-run-slot="pending"] {
   min-height: var(--control-lg);
 }

@@ -149,7 +149,7 @@ describe("PipelineDetailPage phone path (HEL-1582)", () => {
   });
   afterEach(() => restore());
 
-  it("renders the phone layout at the phone breakpoint: header, Steps / Preview / Runs tabs, step list and floating run pills; no river, Outputs tab or footer, and not the spine", async () => {
+  it("renders the phone layout at the phone breakpoint: header, Steps / Preview / Runs tabs, step list and run pills; no river, Outputs tab or footer, and not the spine", async () => {
     await renderSpinePageSettled();
     expect(screen.getByRole("tab", { name: "Steps" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("tab", { name: "Preview" })).toBeInTheDocument();

@@ -7,8 +7,8 @@
  * `proposal.test.ts`'s own documented import discipline: importing
  * `pipelineProposal.ts` directly would pull its `server.registerTool(...)`
  * calls, combined with the imported `boundPipelineStepSchema`'s full Zod
- * object type, into the compile graph, which is TS2589 under this repo's
- * root `tsconfig.json`/ts-jest configuration.
+ * object type, into the compile graph, which was TS2589 under Jest when
+ * this was split out; it no longer is.
  */
 
 import { computePipelineProposalWarnings } from "./pipelineProposalValidation.js";

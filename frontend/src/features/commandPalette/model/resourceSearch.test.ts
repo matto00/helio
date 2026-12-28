@@ -74,8 +74,9 @@ describe("searchResourceItems — HEL-503 design.md D5/D7 (task 3.1/3.4a)", () =
   // must make a pipeline-less output UNREPRESENTABLE, the same property `ResourceRef` has. This
   // line itself errors (failing typecheck) if `pipelineId` ever became optional again — confirmed
   // directly: making it optional turned this `@ts-expect-error` into a real TS2578 ("Unused
-  // '@ts-expect-error' directive"), failing the suite; restoring `pipelineId: string` (required)
-  // fixed it. Both runs observed, not inferred.
+  // '@ts-expect-error' directive"), which failed the suite then (since HEL-2302 `npm run
+  // typecheck` fails and Jest stays green); restoring `pipelineId: string` (required) fixed it.
+  // Both runs observed, not inferred.
   it("an output item without pipelineId does not compile", () => {
     // @ts-expect-error — pipelineId is required for kind "output"; this must NOT typecheck.
     const invalid: SearchableItem = { kind: "output", id: "o1", title: "No Pipeline" };

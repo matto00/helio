@@ -46,7 +46,7 @@ const getPipelineStepCatalogMock = jest.mocked(getPipelineStepCatalog);
 getPipelineScheduleMock.mockRejectedValue(axiosError(404));
 getPipelineStepCatalogMock.mockResolvedValue(stepCatalogFixture);
 
-// The page tests assert the phone layout (HEL-1582: header, Steps / Preview / Runs tabs, step list and sheet, floating
+// The page tests assert the phone layout (HEL-1582: header, Steps / Preview / Runs tabs, step list and sheet,
 // run pills) and layout-independent page logic reached through its DOM; jsdom has no `matchMedia`, so stub the phone
 // shell. The desktop step spine has its own tests (`PipelineDetailPage.spine*.test.tsx`).
 let restorePhoneShell: () => void = () => {};
