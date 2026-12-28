@@ -480,8 +480,8 @@ Also: `save_comment` with an `id` **replaces** the body (data loss), and a
 e2e, helio-mcp), Prettier, and schema/spec-structure/openspec (+selftest)/
 dependabot (+selftest)/scala-quality/test-temp-dir-hygiene (+selftest)/
 credential-leak (+selftest)/token (+selftest) checks, then the full Jest
-suite (a commit of report files under `openspec/changes/` alone stops after the
-four checks that read them, HEL-2298) — comfortably past a 120s default tool timeout. A `git commit` issued
+suite (a commit of report files under `openspec/changes/` alone stops after four
+checks, two of which read those files, HEL-2298) — comfortably past a 120s default tool timeout. A `git commit` issued
 without an explicit ~600000ms timeout gets backgrounded partway through that
 chain, and the agent's turn ends waiting on a notification that never
 arrives in the expected shape: the hook is still running, not finished and

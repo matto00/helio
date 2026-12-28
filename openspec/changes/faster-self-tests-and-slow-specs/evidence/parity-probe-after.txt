@@ -1,0 +1,14 @@
+# the evaluator's probe (eval/parity2.mjs) against the guard after the allow-list; its last three lines concern the leg guard, unchanged
+PASSES  real | 
+CAUGHT  env var wraps lint..jest | .husky/pre-commit may hold only `set -e`, `npm run <name>`, `npm test` and one block `if [ "$(node scripts/precommit-scope.mjs)" =
+CAUGHT  env var wraps jest | .husky/pre-commit may hold only `set -e`, `npm run <name>`, `npm test` and one block `if [ "$(node scripts/precommit-scope.mjs)" =
+CAUGHT  second git-diff test wraps jest | .husky/pre-commit may hold only `set -e`, `npm run <name>`, `npm test` and one block `if [ "$(node scripts/precommit-scope.mjs)" =
+CAUGHT  always-run credential check behind a condition | .husky/pre-commit may hold only `set -e`, `npm run <name>`, `npm test` and one block `if [ "$(node scripts/precommit-scope.mjs)" =
+CAUGHT  lint made non-fatal | .husky/pre-commit may hold only `set -e`, `npm run <name>`, `npm test` and one block `if [ "$(node scripts/precommit-scope.mjs)" =
+CAUGHT  set -e removed | .husky/pre-commit: `set -e` must stand before the first check
+CAUGHT  extra exit | .husky/pre-commit may hold only `set -e`, `npm run <name>`, `npm test` and one block `if [ "$(node scripts/precommit-scope.mjs)" =
+CAUGHT  credential check after the exit | .husky/pre-commit: `npm run check:no-credential-leak` must always run and must stand before the report-only exit
+PASSES  decide step env fakes the event | 
+PASSES  checkout of the PR head, not the merge | 
+PASSES  job needs a job reuse skips | 
+# exit: 0

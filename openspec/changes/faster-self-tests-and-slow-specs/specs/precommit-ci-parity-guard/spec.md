@@ -1,11 +1,14 @@
 ## ADDED Requirements
 
 ### Requirement: A report-only commit skips the code checks
-The pre-commit hook SHALL run only the checks that read `openspec/changes/` when every path that differs between the commit and HEAD is a report file
-(a listed document or data extension) under `openspec/changes/`. In every other case it SHALL run every check: any path
-outside that folder, a rename or copy into or out of it, a code file inside it, an empty path list, a merge in progress,
-or any error while reading the staged paths. The parity guard SHALL fail when a check that reads `openspec/changes/` is
-not on the always-run part, or when the skip is not decided by the scope script alone.
+The pre-commit hook SHALL run only its always-run checks when every path that differs between the commit and HEAD is a
+report file (a listed document or data extension) under `openspec/changes/`. The always-run checks are the two that read
+those files (`check:openspec`, `check:no-credential-leak`) and two cheap checks of the repository and the specs
+(`check:repo-integrity`, `check:spec-structure`). In every other case it SHALL run every check: any path outside that
+folder, a rename or copy into or out of it, a code file inside it, an empty path list, a merge in progress, or any error
+while reading the staged paths. The parity guard SHALL fail when an always-run check does not stand before the skip, and
+when the hook holds any line other than `set -e` (required, before the first check), `npm run <name>`, `npm test`,
+comments and the one block that the scope script decides.
 
 #### Scenario: Only reports
 - **WHEN** a commit adds, changes or deletes only report files under `openspec/changes/`

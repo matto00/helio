@@ -1,0 +1,52 @@
+# new hook-shape cases against the guard as of 54d64c5af (before the allow-list)
+# command: node scripts/check-precommit-ci-parity.selftest.mjs
+check-precommit-ci-parity.selftest: running fixture cases
+
+  PASS  (a) every hook script covered by an npm-run-name step in ci-complete's scope
+  PASS  (b) bare-alias `npm test` line in the hook is recognized and matched by CI's `npm test`
+  PASS  (c) CI invoking the underlying `node <path>` directly (not the npm-script name) still counts
+  PASS  (d) a hook script absent from ci-complete's scope fails, naming it
+  PASS  (e) a check running only in a job NOT in ci-complete's needs does not count as coverage
+  PASS  (f) a comment decoy listing the full needs above a real list dropping the hook-covering job fails
+  PASS  (g) a block-scalar run string containing `needs: [...]` cannot stand in for the real list
+  PASS  (h) unparseable ci.yml fails closed with a parse error
+  PASS  (i) ci.yml without a ci-complete job fails closed
+  PASS  (j) a scalar ci-complete.needs fails closed
+  PASS  (k) an `npm run` that appears only in a comment of a needed job does not count as coverage
+  PASS  (l) a hook script run only by a step of ci-complete itself counts as covered
+  PASS  (m) a needed job with an empty (null) `steps:` is valid and contributes no commands
+  PASS  (n) a scanned job whose steps is neither null nor a list fails closed
+  PASS  (o) the report-only exit after the four always-run checks passes
+  FAIL  (p) an always-run check standing after the exit fails, naming it
+        expected an error matching /check:no-credential-leak` must always run and must stand before the report-only exit/; got: .husky/pre-commit: `npm run check:no-credential-leak` reads openspec/changes/ and must stand before the report-only exit
+  FAIL  (q) a second exit fails
+        expected an error matching /may hold only/; got: .husky/pre-commit may end early only through one block: `if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ]; then`, echo lines, `exit 0`, `fi` (found: if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ]; then | exit 0 | exit 0)
+  FAIL  (q) an inline exit fails
+        expected an error matching /may hold only/; got: .husky/pre-commit may end early only through one block: `if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ]; then`, echo lines, `exit 0`, `fi` (found: [ -n "$FAST" ] && exit 0)
+  FAIL  (q) another condition fails
+        expected an error matching /may hold only/; got: .husky/pre-commit may end early only through one block: `if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ]; then`, echo lines, `exit 0`, `fi` (found: if [ "$(node scripts/precommit-scope.mjs)" != "full" ]; then | exit 0)
+  FAIL  (q) a condition widened fails
+        expected an error matching /may hold only/; got: .husky/pre-commit may end early only through one block: `if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ]; then`, echo lines, `exit 0`, `fi` (found: if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ] || [ -n "$FAST" ]; then | exit 0)
+  FAIL  (q) a command in the block fails
+        expected an error matching /may hold only/; got: .husky/pre-commit may end early only through one block: `if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ]; then`, echo lines, `exit 0`, `fi` (found: if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ]; then | exit 0)
+  FAIL  (q) the block twice fails
+        expected an error matching /may hold only/; got: .husky/pre-commit may end early only through one block: `if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ]; then`, echo lines, `exit 0`, `fi` (found: if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ]; then | exit 0 | if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ]; then | exit 0)
+  FAIL  (q) the code checks wrapped in a condition fails
+        expected an error matching /may hold only/; got: (no errors — check passed)
+  FAIL  (q) jest behind || fails
+        expected an error matching /may hold only/; got: (no errors — check passed)
+  FAIL  (q) jest behind a second staged-files test fails
+        expected an error matching /may hold only/; got: (no errors — check passed)
+  FAIL  (q) an always-run check wrapped in a condition fails
+        expected an error matching /may hold only/; got: (no errors — check passed)
+  FAIL  (q) a check made non-fatal with || true fails
+        expected an error matching /may hold only/; got: (no errors — check passed)
+  FAIL  (q) set +e later in the hook fails
+        expected an error matching /may hold only/; got: (no errors — check passed)
+  FAIL  (r) a hook without `set -e` fails
+        expected an error matching /`set -e` must stand before the first check/; got: (no errors — check passed)
+  FAIL  (r) `set -e` after the first check fails
+        expected an error matching /`set -e` must stand before the first check/; got: (no errors — check passed)
+
+15 passed, 15 failed, 30 total
+# exit: 1

@@ -7,6 +7,7 @@
 // convention: a standalone script, not a jest test (jest is vacuous inside a
 // worktree -- HEL-880 -- which is exactly where these gates are verified).
 
+import { runHookShapeCases } from "./check-precommit-ci-parity-selftest/hook-shape-cases.mjs";
 import { checkPrecommitCiParity } from "./check-precommit-ci-parity.mjs";
 
 const PACKAGE_SCRIPTS = {
@@ -89,6 +90,7 @@ function expectPass(name, args) {
 function caseA_allCoveredByName() {
   expectPass("(a) every hook script covered by an npm-run-name step in ci-complete's scope", {
     hookText: `#!/usr/bin/env sh
+set -e
 npm run lint
 npm run typecheck
 npm run format:check
@@ -108,6 +110,7 @@ function caseB_bareAliasNpmTestCovered() {
     "(b) bare-alias `npm test` line in the hook is recognized and matched by CI's `npm test`",
     {
       hookText: `#!/usr/bin/env sh
+set -e
 npm run lint
 npm test
 `,
@@ -122,6 +125,7 @@ function caseC_indirectNodePathInvocationCovered() {
     "(c) CI invoking the underlying `node <path>` directly (not the npm-script name) still counts",
     {
       hookText: `#!/usr/bin/env sh
+set -e
 npm run check:schemas
 `,
       ciYamlText: ciYaml({
@@ -137,6 +141,7 @@ function caseD_uncoveredHookScriptFails() {
     "(d) a hook script absent from ci-complete's scope fails, naming it",
     {
       hookText: `#!/usr/bin/env sh
+set -e
 npm run lint
 npm run check:does-not-exist-in-ci
 `,
@@ -152,6 +157,7 @@ function caseE_coverageOutsideCiCompleteScopeDoesNotCount() {
     "(e) a check running only in a job NOT in ci-complete's needs does not count as coverage",
     {
       hookText: `#!/usr/bin/env sh
+set -e
 npm run check:schemas
 `,
       // check:schemas only runs in `backend`, which is deliberately absent
@@ -172,7 +178,7 @@ npm run check:schemas
 // HEL-1462: ci.yml is read as parsed YAML, fail-closed.
 // ---------------------------------------------------------------------------
 
-const HOOK_SCHEMAS = `#!/usr/bin/env sh\nnpm run check:schemas\n`;
+const HOOK_SCHEMAS = `#!/usr/bin/env sh\nset -e\nnpm run check:schemas\n`;
 const RAW = (jobs) => `jobs:\n${jobs}`;
 
 function caseF_commentDecoyAboveRealNeeds() {
@@ -322,63 +328,6 @@ function caseN_nonListSteps() {
   );
 }
 
-// ---------------------------------------------------------------------------
-// HEL-2298: the report-only early exit.
-// ---------------------------------------------------------------------------
-
-const ALWAYS = `npm run check:repo-integrity
-npm run check:spec-structure
-npm run check:openspec
-npm run check:no-credential-leak
-`;
-const SKIP = `if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ]; then
-  echo "code checks skipped"
-  exit 0
-fi
-`;
-const skipArgs = (hookBody) => {
-  const names = ["repo-integrity", "spec-structure", "openspec", "no-credential-leak", "schemas"];
-  return {
-    hookText: `#!/usr/bin/env sh\nset -e\n${hookBody}`,
-    ciYamlText: ciYaml({
-      frontendRun: names.map((n) => `      - run: npm run check:${n}\n`).join(""),
-    }),
-    packageJsonScripts: PACKAGE_SCRIPTS,
-  };
-};
-
-function caseO_skipAfterAlwaysRunChecks() {
-  expectPass(
-    "(o) the report-only exit after every check that reads openspec/changes passes",
-    skipArgs(`${ALWAYS}${SKIP}npm run check:schemas\n`),
-  );
-}
-
-function caseP_alwaysRunCheckBehindTheExit() {
-  expectFailure(
-    "(p) a check that reads openspec/changes standing after the exit fails, naming it",
-    skipArgs(
-      `${ALWAYS.replace("npm run check:no-credential-leak\n", "")}${SKIP}npm run check:no-credential-leak\n`,
-    ),
-    /check:no-credential-leak` reads openspec\/changes\/ and must stand before/,
-  );
-}
-
-function caseQ_otherExits() {
-  const block = /may end early only through one block/;
-  const hooks = {
-    "a second exit": `${ALWAYS}${SKIP}exit 0\nnpm run check:schemas\n`,
-    "an inline exit": `${ALWAYS}[ -n "$FAST" ] && exit 0\nnpm run check:schemas\n`,
-    "another condition": `${ALWAYS}${SKIP.replace('= "reports-only"', '!= "full"')}`,
-    "a condition widened": `${ALWAYS}${SKIP.replace("]; then", '] || [ -n "$FAST" ]; then')}`,
-    "a command in the block": `${ALWAYS}${SKIP.replace("  exit 0", "  npm run check:schemas\n  exit 0")}`,
-    "the block twice": `${ALWAYS}${SKIP}${SKIP}`,
-  };
-  for (const [label, body] of Object.entries(hooks)) {
-    expectFailure(`(q) ${label} fails`, skipArgs(body), block);
-  }
-}
-
 function main() {
   console.log("check-precommit-ci-parity.selftest: running fixture cases\n");
   caseA_allCoveredByName();
@@ -395,13 +344,11 @@ function main() {
   caseL_runOnlyInCiComplete();
   caseM_nullStepsStillValid();
   caseN_nonListSteps();
-  caseO_skipAfterAlwaysRunChecks();
-  caseP_alwaysRunCheckBehindTheExit();
-  caseQ_otherExits();
+  runHookShapeCases({ ciYaml, packageJsonScripts: PACKAGE_SCRIPTS, expectPass, expectFailure });
   const total = passed + failed;
   console.log(`\n${passed} passed, ${failed} failed, ${total} total`);
-  if (total !== 22) {
-    console.error(`check-precommit-ci-parity.selftest: expected 22 cases, ran ${total} — failing.`);
+  if (total !== 30) {
+    console.error(`check-precommit-ci-parity.selftest: expected 30 cases, ran ${total} — failing.`);
     process.exit(1);
   }
   if (failed > 0) process.exit(1);

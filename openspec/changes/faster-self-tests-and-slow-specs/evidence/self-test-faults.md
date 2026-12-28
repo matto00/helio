@@ -46,6 +46,9 @@ one), and every baseline that follows a mutated-copy run.
 - Any extension: `red-scope-any-extension.txt` (includes the real hook skipping jest for a `.mjs` file).
 - Any path: `red-scope-any-path.txt`. Empty list accepted: `red-scope-empty.txt`.
 - `check:no-credential-leak` moved behind the exit in the real hook: `red-parity-real-hook.txt`.
+- Parity guard turned into an allow-list after evaluation-1 (skips without the word `exit` passed it):
+  `red-parity-allow-list.txt` is the new cases against the guard before that fix, `parity-probe-after.txt` the
+  evaluator's probe after it.
 
 ## 5.1: which hook checks read files under openspec/changes/
 

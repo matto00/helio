@@ -239,13 +239,15 @@ npm test                   # Frontend Jest suite
 ```
 
 **Report-only commits (HEL-2298).** When every path that differs from HEAD is a report file under `openspec/changes/`
-(`.md .txt .json .jsonl .yaml .yml .csv .tsv .log .png .diff .patch`), the hook runs only the checks that read those
-files (`check:repo-integrity`, `check:spec-structure`, `check:openspec`, `check:no-credential-leak`) and stops.
+(`.md .txt .json .jsonl .yaml .yml .csv .tsv .log .png .diff .patch`), the hook runs four checks and stops:
+`check:openspec` and `check:no-credential-leak`, which read those files, and `check:repo-integrity` and
+`check:spec-structure`, which do not (they are cheap checks of the repository and the specs that always run).
 `scripts/precommit-scope.mjs` decides; any other file, a rename into or out of the folder, a merge in progress or any
 error runs everything, and CI always runs everything. It compares with HEAD, so a report amended onto a code commit
-skips the code checks too. A new hook check that reads `openspec/changes/` goes above the exit and into `ALWAYS_RUN` in
-`scripts/check-precommit-ci-parity.mjs`, which fails on any other early exit (`npm run selftest:precommit-scope` tests
-the decision).
+skips the code checks too (`npm run selftest:precommit-scope` tests the decision). A new hook check that reads
+`openspec/changes/` goes above the exit and into `ALWAYS_RUN` in `scripts/check-precommit-ci-parity.mjs`. That guard
+allows the hook only these lines, comments aside: `set -e` before the first check, `npm run <name>` or `npm test`, and
+the one report-only block. A condition, `|| true` or any other line fails it.
 
 **sbt hang-diagnostics selftest (HEL-2298).** CI runs `selftest:ci-sbt` in `backend-compile`: on every push to `main`,
 and on a pull request only when it changes a file listed in `scripts/ci-sbt-selftest-needed.mjs` (`COVERED`). A new

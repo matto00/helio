@@ -82,11 +82,11 @@ export function skip(name, reason) {
 // hard-failure branch below is unreachable on a non-root developer machine
 // and on `ubuntu-latest` CI runners, so without a probe it would ship as an
 // unexecuted claim -- the exact defect class this ticket exists to close.
-// This hook can only ADD a synthetic skipped case, never clear or suppress
-// a real one, so it cannot be misused to make a genuinely skipped case
-// report success. HEL-2298: a forced run runs NO case (the entry goes straight
-// to the final summary), and the skipped name says so; the probes prove the
-// summary, not the cases, so a child has no use for them.
+// HEL-2298: a forced run runs NO case (the entry goes straight to the final
+// summary), so it also hides every real failure and skip; the probes prove the
+// summary, not the cases, so a child has no use for them. Only the CI branch
+// (exit 1) stops the switch from giving a green run. Outside CI it exits 0, and
+// the summary line ("no case ran") is the only sign.
 export const forcedSkip = process.env.HEL996_FORCE_SKIP_SELFTEST === "1";
 if (forcedSkip) {
   skip(

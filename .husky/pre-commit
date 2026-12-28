@@ -6,8 +6,9 @@ npm run check:spec-structure
 npm run check:openspec
 npm run check:no-credential-leak
 
-# HEL-2298: a commit whose files are all report files under openspec/changes/ stops here. The four checks above are the
-# ones that read those files; CI runs everything. Any other file, a merge or any doubt runs every check below. A report
+# HEL-2298: a commit whose files are all report files under openspec/changes/ stops here. Of the four checks above,
+# check:openspec and check:no-credential-leak read those files; the other two are cheap checks of the repository and the
+# specs that always run. CI runs everything. Any other file, a merge or any doubt runs every check below. A report
 # amended onto a code commit (or added on top of one made with `-n`) skips them too: that code is left to CI.
 if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ]; then
   echo "pre-commit: only report files under openspec/changes/, code checks skipped"

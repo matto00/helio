@@ -251,7 +251,7 @@ try {
   };
   const reports = hookRuns([R]);
   rec(
-    "the hook on a report-only commit starts exactly the checks that read openspec/",
+    "the hook on a report-only commit starts exactly the four always-run checks",
     JSON.stringify(reports) === JSON.stringify(alwaysRun),
     reports.join(", "),
   );

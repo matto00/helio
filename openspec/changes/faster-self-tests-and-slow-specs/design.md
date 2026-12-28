@@ -92,7 +92,8 @@ Moved checks are shown red with a temporary, uncommitted migration that drops th
 that name a removed class are reworded; unused support files and members go.
 
 **D7 Commit hook.** Order becomes: always-run checks (`check:repo-integrity`, `check:spec-structure`, `check:openspec`,
-`check:no-credential-leak`: the ones that read `openspec/`), then
+`check:no-credential-leak`: `check:openspec` and `check:no-credential-leak` read the report files; the other two do not,
+and stay in front because they are cheap and look at the repository and the specs), then
 `if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ]; then echo ...; exit 0; fi`, then all other checks, unchanged.
 Any crash or other output runs everything. The scope script reads `git diff --cached --name-only --no-renames -z HEAD` with the
 hook's own git environment, so `commit -a` and partial commits use the right index. Amend: git gives a pre-commit hook no sign of an amend, and HEAD
@@ -103,7 +104,9 @@ everything for the first report after each code commit, which is the case this i
 merge in progress, every path under `openspec/changes/` with an extension on a short list (md, txt, json, jsonl, yaml, yml,
 csv, tsv, log, png, diff, patch). `format:check` is not kept: `.prettierignore` excludes `openspec`, so it can't see these
 files (the brief assumed it did). To verify, not assume: which hook checks open a path under `openspec/changes/`.
-The parity guard gains two rules: the always-run checks stand before the exit, and the exit is that exact scope line, once.
+The parity guard allows only these hook lines, comments aside: `set -e` (required, before the first check),
+`npm run <name>` or `npm test`, and the one block of that exact scope line, echo lines, `exit 0` and `fi`, with the
+always-run checks before it. An allow-list, because a check can be skipped in too many ways to name.
 
 ## Gate-Chain Implications Checklist
 

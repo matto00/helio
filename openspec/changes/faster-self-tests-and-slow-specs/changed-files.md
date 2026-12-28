@@ -8,7 +8,7 @@
 - `scripts/precommit-scope.mjs`, `scripts/precommit-scope.selftest.mjs` — new: what does this commit change
 - `scripts/ci-sbt-selftest-needed.mjs`, `scripts/ci-sbt-selftest-needed.selftest.mjs` — new: may a PR skip the sbt selftest
 - `scripts/check-ci-backend-selftest-leg.mjs`, `.selftest.mjs` — guard the new wiring instead of "last leg"; parsed YAML
-- `scripts/check-precommit-ci-parity.mjs`, `.selftest.mjs` — two rules for the early exit
+- `scripts/check-precommit-ci-parity.mjs`, `.selftest.mjs`, `-selftest/hook-shape-cases.mjs` — the hook may hold only the allowed line shapes
 - `scripts/check-no-credential-in-agent-surface.selftest.mjs`, `-selftest/{harness,hel996-cases}.mjs` — forced-skip run runs no case
 - `scripts/check-no-credential-in-agent-surface-selftest/{hel956,hel993,hel846}-cases.mjs` — eight duplicate baseline scans removed
 - `scripts/dev-data/psql.cjs` — own timer, cleared on `error` and `close`
