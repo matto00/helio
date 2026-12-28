@@ -1,0 +1,6 @@
+5749c63e6b3df6a76feef70a7a8c2860826bb6f7758379f25534bc01a7a3d3c5  scripts/check-no-credential-in-agent-surface.mjs
+1158d84fd544b0c3759c1ff41c3b7244ba5faae7525e9a470d466ebe02b99b37  scripts/check-no-credential-in-agent-surface/checks.mjs
+27ffe1a30d75812f5ebd7321e0ee25feeec7a8df9f6ba394a14328f67f65e65a  scripts/check-no-credential-in-agent-surface/collect.mjs
+a280d9667ce894097bd2ed35389f9715b31a2667897dad5b728685937ab0b3c4  scripts/check-no-credential-in-agent-surface/constants.mjs
+adb8252f62604504f167226e93fa59f3a01811eb5b1e9f220f2abf5892721813  scripts/check-no-credential-in-agent-surface/coverage.mjs
+e2b2ef948f61d58ff2dcbac467a753722e9951e03f1623e4b7d2ad9b645bef60  scripts/check-no-credential-in-agent-surface/run.mjs

@@ -1,0 +1,44 @@
+# command: npm run selftest:ci-sbt
+# at: 2026-12-27T15:47:43-08:00  commit: ab6773942  load: 2.86 2.97 3.34
+
+> helio@0.7.4 selftest:ci-sbt
+> node scripts/ci-sbt.selftest.mjs
+
+ok   (a) deadline exits 1
+ok   (a) recorded PID's exe is java (not a tee/wrapper)
+ok   (a) dump of the RECORDED pid has 'Full thread dump'
+ok   (a) dump shows Hang.main's sleep frame
+ok   (a) error names deadline and artifact
+ok   (a) group gone afterwards
+ok   (b) sbt status propagated
+ok   (b) streams sbt output
+ok   (b) no dump
+ok   (c) exits 1
+ok   (c) no dump taken
+ok   (c) message says no dump / no individual signal
+ok   (c) group still stopped
+ok   (d) wait fails fast
+ok   (d) die captured a dump of the recorded PGID's JVM
+ok   (d) die does not stop the group (backend outlives start)
+ok   (d) mode line says server (default flag)
+ok   (e) ci-sbt.sh rejects --mode (exit 2, unknown option)
+ok   (e) e2e-backend.sh ignores an emptied E2E_SBT_SERVER_FLAG (mode stays server)
+ok   (f) ci-sbt.sh: deadline exits 1
+ok   (f) ci-sbt.sh: message says SIGQUIT sent, not 'thread dump captured'
+ok   (f) ci-sbt.sh: group still stopped
+ok   (g) e2e-backend.sh die: stderr says SIGQUIT sent (not 'no verified JVM')
+ok   (h) setup: 4 verified JVMs in the recorded group
+ok   (h) capture finished within budget+1s (measured 4.60s, budget 6s, wall 4.61s)
+ok   (h) candidates with no budget left are logged as skipped
+ok   (i) plain failed summary + sbt exit 0 -> exit 1 with ::error::
+ok   (i) ANSI-wrapped '*** 1 TEST FAILED ***' + sbt exit 0 -> exit 1
+ok   (i) red against an unstripped regex for '*** 1 TEST FAILED ***'
+ok   (i) ANSI-wrapped '*** 1 SUITE ABORTED ***' + sbt exit 0 -> exit 1
+ok   (i) red against an unstripped regex for '*** 1 SUITE ABORTED ***'
+ok   (i) ANSI-wrapped '*** RUN ABORTED ***' + sbt exit 0 -> exit 1
+ok   (i) red against an unstripped regex for '*** RUN ABORTED ***'
+ok   (i) clean log + exit 0 -> exit 0
+ok   (i) sbt non-zero with a failure line -> status unchanged (7), no extra error
+
+all ci-sbt checks passed
+# exit: 0  wall_seconds: 42.1  load_after: 2.64 2.91 3.31

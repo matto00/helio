@@ -1,0 +1,41 @@
+# command: node scripts/precommit-scope.selftest.mjs
+# at: 2026-12-27T16:13:39-08:00  commit: ab6773942  load: 1.86 3.84 3.94
+ok   report files only: reports-only
+ok   a deleted report: reports-only
+ok   a report renamed inside the folder: reports-only
+ok   mixed commit: full
+ok   a document outside openspec/changes: full
+ok   renamed out of the folder: full
+ok   renamed into the folder: full
+ok   a.mjs inside the folder: full
+ok   a.ts inside the folder: full
+ok   A.scala inside the folder: full
+ok   run.sh inside the folder: full
+ok   no-extension inside the folder: full
+ok   a deleted code file: full
+FAIL nothing staged (--allow-empty): full -- answered "reports-only", wanted full
+ok   merge in progress: full
+ok   amend of a report commit: reports-only
+ok   amend of a code commit with a report: reports-only
+ok   partial commit of a report while code is staged: reports-only
+ok   partial commit of code while a report is staged: full
+ok   commit -a with an unstaged code change: full
+ok   linked worktree, report only: reports-only
+ok   linked worktree, mixed: full
+ok   linked worktree, merge in progress: full
+ok   not a repository: full
+ok   no HEAD commit yet: full
+ok   an unreadable index: full
+ok   the hook on a report-only commit starts exactly the checks that read openspec/
+ok   the hook on a commit with src/app.ts starts every check, jest included
+ok   the hook on a commit with openspec/changes/x/a.mjs starts every check, jest included
+ok   the hook on a commit with scripts/a.sh starts every check, jest included
+
+precommit-scope.selftest: 29 passed, 1 failed
+# exit: 1  wall_seconds: 1.2  load_after: 1.86 3.84 3.94
+# mutation:
+--- a/scripts/precommit-scope.mjs
++++ b/scripts/precommit-scope.mjs
+@@ -41,1 +41,1 @@
+-  return paths.length > 0 && paths.every((p) => REPORT_PATH.test(p)) ? "reports-only" : "full";
++  return paths.every((p) => REPORT_PATH.test(p)) ? "reports-only" : "full";

@@ -1,0 +1,16 @@
+run 51853657116 created 2026-12-25T21:55:01Z: end (s after start) backend-compile=137 backend=1241 e2e=2720 e2e-prod-build=281
+run 51866728757 created 2026-12-25T23:50:30Z: end (s after start) backend-compile=81 backend=1065 e2e=1450 e2e-prod-build=235
+run 51872088642 created 2026-12-26T00:39:03Z: end (s after start) backend-compile=331 backend=1162 e2e=1561 e2e-prod-build=246
+run 51899300766 created 2026-12-26T04:52:47Z: end (s after start) backend-compile=96 backend=1240 e2e=1391 e2e-prod-build=310
+run 51907297012 created 2026-12-26T06:09:43Z: end (s after start) backend-compile=95 backend=1229 e2e=2690 e2e-prod-build=285
+run 52001111270 created 2026-12-26T20:02:17Z: end (s after start) backend-compile=151 backend=1375 e2e=2674 e2e-prod-build=305
+run 52009742991 created 2026-12-26T21:15:31Z: end (s after start) backend-compile=78 backend=1637 e2e=1635 e2e-prod-build=304
+run 52016547302 created 2026-12-26T22:14:16Z: end (s after start) backend-compile=111 backend=1069 e2e=1450 e2e-prod-build=226
+run 52023564505 created 2026-12-26T23:16:03Z: end (s after start) backend-compile=152 backend=1224 e2e=1629 e2e-prod-build=274
+run 52077697853 created 2026-12-27T07:53:05Z: end (s after start) backend-compile=295 backend=1288 e2e=1479 e2e-prod-build=282
+run 52096747191 created 2026-12-27T10:44:17Z: end (s after start) backend-compile=213 backend=1226 e2e=1406 e2e-prod-build=299
+run 52137452251 created 2026-12-27T16:26:20Z: end (s after start) backend-compile=280 backend=1318 e2e=2788 e2e-prod-build=308
+run 52170120636 created 2026-12-27T20:54:58Z: end (s after start) backend-compile=132 backend=1338 e2e=2654 e2e-prod-build=287
+credential: CI step median 496 s over 13 main runs: 452 438 493 618 580 440 585 496 588 592 605 389 455
+devData: CI step median 110 s over 13 main runs: 106 104 110 116 112 104 112 109 112 115 115 106 104
+ciSbt: CI step median 45 s over 13 main runs: 45 43 44 45 46 45 44 43 48 45 46 46 44

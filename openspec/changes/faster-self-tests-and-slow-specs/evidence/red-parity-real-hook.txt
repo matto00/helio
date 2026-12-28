@@ -1,0 +1,11 @@
+# command: node scripts/check-precommit-ci-parity.mjs
+# at: 2026-12-27T16:13:41-08:00  commit: ab6773942  load: 1.86 3.84 3.94
+check-precommit-ci-parity: hook scripts (36): check:api-url-guard, check:api-url-guard:selftest, check:ci-complete-needs, check:cloud-run-cpu, check:cloud-run-cpu:selftest, check:dependabot, check:dependabot:selftest, check:e2e-evidence-paths, check:e2e-evidence-paths:selftest, check:e2e-guard-boot-wait, check:e2e-guard-boot-wait:selftest, check:e2e-shard:selftest, check:e2e-types, check:e2e-user-cleanup, check:e2e-user-cleanup-core:selftest, check:e2e-user-cleanup:selftest, check:eslint-ts-rules, check:eslint-ts-rules:selftest, check:helio-mcp-types, check:no-credential-leak, check:no-credential-leak:selftest, check:openspec, check:openspec:selftest, check:prune-orphan-conversations:selftest, check:repo-integrity, check:scala-quality, check:schemas, check:spec-structure, check:test-temp-dir-hygiene, check:test-temp-dir-hygiene:selftest, check:tokens, check:tokens:selftest, format:check, lint, test, typecheck
+check-precommit-ci-parity: ci-complete-covered scripts (36): check:api-url-guard, check:api-url-guard:selftest, check:ci-complete-needs, check:cloud-run-cpu, check:cloud-run-cpu:selftest, check:dependabot, check:dependabot:selftest, check:e2e-evidence-paths, check:e2e-evidence-paths:selftest, check:e2e-guard-boot-wait, check:e2e-guard-boot-wait:selftest, check:e2e-shard:selftest, check:e2e-types, check:e2e-user-cleanup, check:e2e-user-cleanup-core:selftest, check:e2e-user-cleanup:selftest, check:eslint-ts-rules, check:eslint-ts-rules:selftest, check:helio-mcp-types, check:no-credential-leak, check:no-credential-leak:selftest, check:openspec, check:openspec:selftest, check:prune-orphan-conversations:selftest, check:repo-integrity, check:scala-quality, check:schemas, check:spec-structure, check:test-temp-dir-hygiene, check:test-temp-dir-hygiene:selftest, check:tokens, check:tokens:selftest, format:check, lint, test, typecheck
+
+check-precommit-ci-parity: FAILED
+
+  - .husky/pre-commit: `npm run check:no-credential-leak` reads openspec/changes/ and must stand before the report-only exit
+
+Add a `run:` step (by npm script name or the script's underlying `node <path>`) to a job in ci-complete's needs list, or remove the script from .husky/pre-commit.
+# exit: 1  wall_seconds: 0.0  load_after: 1.86 3.84 3.94

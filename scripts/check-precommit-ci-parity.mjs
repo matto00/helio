@@ -61,6 +61,53 @@ export function parseHookScripts(hookText) {
 }
 
 /**
+ * HEL-2298: the one allowed early exit of the hook. A commit of report files under openspec/changes/ skips the code
+ * checks; scripts/precommit-scope.mjs decides, and this line is the only way the hook may ask it.
+ */
+export const SKIP_CONDITION = 'if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ]; then';
+
+/** The hook checks that open files under openspec/changes/, so a report-only commit must still run them. */
+export const ALWAYS_RUN = [
+  "check:repo-integrity",
+  "check:spec-structure",
+  "check:openspec",
+  "check:no-credential-leak",
+];
+
+/** A line that can end the hook early, or that names the scope script. */
+const SKIP_RELATED = /(^|[\s;&|({])(exit|exec|return)($|[\s;&|)}])|precommit-scope/;
+
+/**
+ * The hook either has no early exit, or exactly the block `SKIP_CONDITION` / echo lines / `exit 0` / `fi`, after
+ * every ALWAYS_RUN check.
+ */
+export function checkHookSkip(hookText) {
+  const lines = hookText
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l !== "" && !l.startsWith("#"));
+  const related = lines.filter((l) => SKIP_RELATED.test(l));
+  if (related.length === 0) return [];
+
+  const at = lines.indexOf(SKIP_CONDITION);
+  const end = at < 0 ? -1 : lines.indexOf("fi", at);
+  const body = end < 0 ? [] : lines.slice(at + 1, end);
+  const onlyEchoThenExit =
+    body.at(-1) === "exit 0" && body.slice(0, -1).every((l) => /^echo "[^"$`\\]*"$/.test(l));
+  if (at < 0 || !onlyEchoThenExit || related.length !== 2) {
+    return [
+      `.husky/pre-commit may end early only through one block: \`${SKIP_CONDITION}\`, echo lines, ` +
+        `\`exit 0\`, \`fi\` (found: ${related.join(" | ")})`,
+    ];
+  }
+  return ALWAYS_RUN.filter((name) => !lines.slice(0, at).includes(`npm run ${name}`)).map(
+    (name) =>
+      `.husky/pre-commit: \`npm run ${name}\` reads openspec/changes/ and must stand before the ` +
+      `report-only exit`,
+  );
+}
+
+/**
  * Resolve each hook script name to its underlying `node <path>` invocations
  * via the repo's own package.json `scripts` map -- the single source of
  * truth, so no separate name-to-path table can fall out of sync with it.
@@ -130,6 +177,8 @@ export function checkPrecommitCiParity({ hookText, ciYamlText, packageJsonScript
         `ci-complete's needs or ci-complete itself (${scannedJobs.join(", ")}): ${uncovered.sort().join(", ")}`,
     );
   }
+
+  errors.push(...checkHookSkip(hookText));
 
   return {
     errors,

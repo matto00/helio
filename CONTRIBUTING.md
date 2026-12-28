@@ -238,6 +238,19 @@ npm run check:no-credential-leak # Credential-shaped strings in agent/delivery s
 npm test                   # Frontend Jest suite
 ```
 
+**Report-only commits (HEL-2298).** When every path that differs from HEAD is a report file under `openspec/changes/`
+(`.md .txt .json .jsonl .yaml .yml .csv .tsv .log .png .diff .patch`), the hook runs only the checks that read those
+files (`check:repo-integrity`, `check:spec-structure`, `check:openspec`, `check:no-credential-leak`) and stops.
+`scripts/precommit-scope.mjs` decides; any other file, a rename into or out of the folder, a merge in progress or any
+error runs everything, and CI always runs everything. It compares with HEAD, so a report amended onto a code commit
+skips the code checks too. A new hook check that reads `openspec/changes/` goes above the exit and into `ALWAYS_RUN` in
+`scripts/check-precommit-ci-parity.mjs`, which fails on any other early exit (`npm run selftest:precommit-scope` tests
+the decision).
+
+**sbt hang-diagnostics selftest (HEL-2298).** CI runs `selftest:ci-sbt` in `backend-compile`: on every push to `main`,
+and on a pull request only when it changes a file listed in `scripts/ci-sbt-selftest-needed.mjs` (`COVERED`). A new
+script that the selftest starts or sources must be added there.
+
 The `check:scala-quality` script enforces the **Imports & Qualifiers** rule mechanically — any inline `com.helio.X`, `spray.json.X`, `java.sql.X`, `java.time.X`, `java.util.X` (e.g. `java.util.UUID`), any `scala.X` (e.g. `scala.util.Try`, `scala.collection.mutable.X`), `org.apache.pekko.X`, etc. that isn't a top-of-file `import` or a `package` declaration will fail the commit. The file-size warnings (~250 lines per source, ~80 for aggregators) are informational for the script, not for you: the ~400-line limit still binds (see **Follow-ups**, rule 1).
 
 Backend tests are not in the Husky chain by default — run them yourself before pushing backend changes:

@@ -37,7 +37,10 @@ turned green (R8).
 
 - `reuse`: the decision.
 - `security`: its answer changes with time, not only with the code.
-- `backend-compile`: saves the sbt and compile caches.
+- `backend-compile`: saves the sbt and compile caches, and runs the sbt hang-diagnostics selftest (HEL-2298). It is here
+  because a reused `main` run skips `backend`: after a PR that left the selftest's files alone, nobody would run it. The
+  job may read the event: on a pull request `scripts/ci-sbt-selftest-needed.mjs` skips the selftest when no covered file
+  changed, and on every push it runs. `check-ci-backend-selftest-leg.mjs` fails if the step moves to a job reuse skips.
 - `main-caches`: saves the two caches that `e2e` leg 1 otherwise saves (`node_modules` and apt archives).
 - `ci-complete`: the verdict and the link.
 

@@ -322,6 +322,63 @@ function caseN_nonListSteps() {
   );
 }
 
+// ---------------------------------------------------------------------------
+// HEL-2298: the report-only early exit.
+// ---------------------------------------------------------------------------
+
+const ALWAYS = `npm run check:repo-integrity
+npm run check:spec-structure
+npm run check:openspec
+npm run check:no-credential-leak
+`;
+const SKIP = `if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ]; then
+  echo "code checks skipped"
+  exit 0
+fi
+`;
+const skipArgs = (hookBody) => {
+  const names = ["repo-integrity", "spec-structure", "openspec", "no-credential-leak", "schemas"];
+  return {
+    hookText: `#!/usr/bin/env sh\nset -e\n${hookBody}`,
+    ciYamlText: ciYaml({
+      frontendRun: names.map((n) => `      - run: npm run check:${n}\n`).join(""),
+    }),
+    packageJsonScripts: PACKAGE_SCRIPTS,
+  };
+};
+
+function caseO_skipAfterAlwaysRunChecks() {
+  expectPass(
+    "(o) the report-only exit after every check that reads openspec/changes passes",
+    skipArgs(`${ALWAYS}${SKIP}npm run check:schemas\n`),
+  );
+}
+
+function caseP_alwaysRunCheckBehindTheExit() {
+  expectFailure(
+    "(p) a check that reads openspec/changes standing after the exit fails, naming it",
+    skipArgs(
+      `${ALWAYS.replace("npm run check:no-credential-leak\n", "")}${SKIP}npm run check:no-credential-leak\n`,
+    ),
+    /check:no-credential-leak` reads openspec\/changes\/ and must stand before/,
+  );
+}
+
+function caseQ_otherExits() {
+  const block = /may end early only through one block/;
+  const hooks = {
+    "a second exit": `${ALWAYS}${SKIP}exit 0\nnpm run check:schemas\n`,
+    "an inline exit": `${ALWAYS}[ -n "$FAST" ] && exit 0\nnpm run check:schemas\n`,
+    "another condition": `${ALWAYS}${SKIP.replace('= "reports-only"', '!= "full"')}`,
+    "a condition widened": `${ALWAYS}${SKIP.replace("]; then", '] || [ -n "$FAST" ]; then')}`,
+    "a command in the block": `${ALWAYS}${SKIP.replace("  exit 0", "  npm run check:schemas\n  exit 0")}`,
+    "the block twice": `${ALWAYS}${SKIP}${SKIP}`,
+  };
+  for (const [label, body] of Object.entries(hooks)) {
+    expectFailure(`(q) ${label} fails`, skipArgs(body), block);
+  }
+}
+
 function main() {
   console.log("check-precommit-ci-parity.selftest: running fixture cases\n");
   caseA_allCoveredByName();
@@ -338,10 +395,13 @@ function main() {
   caseL_runOnlyInCiComplete();
   caseM_nullStepsStillValid();
   caseN_nonListSteps();
+  caseO_skipAfterAlwaysRunChecks();
+  caseP_alwaysRunCheckBehindTheExit();
+  caseQ_otherExits();
   const total = passed + failed;
   console.log(`\n${passed} passed, ${failed} failed, ${total} total`);
-  if (total !== 14) {
-    console.error(`check-precommit-ci-parity.selftest: expected 14 cases, ran ${total} — failing.`);
+  if (total !== 22) {
+    console.error(`check-precommit-ci-parity.selftest: expected 22 cases, ran ${total} — failing.`);
     process.exit(1);
   }
   if (failed > 0) process.exit(1);

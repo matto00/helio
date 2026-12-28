@@ -136,6 +136,9 @@ jobs:
       # process-name lookup or kill. CI-only (JDK-free, node built-ins), like the guards above.
       - run: npm run check:ci-sbt-guard
       - run: npm run check:ci-sbt-guard:selftest
+      # HEL-2298: the decision that lets a PR skip the sbt hang selftest, and the report-only skip of the commit hook.
+      - run: npm run selftest:ci-sbt-selftest-needed
+      - run: npm run selftest:precommit-scope
       # HEL-846: check:no-credential-leak[:selftest] existed as runnable npm scripts, wired only
       # into .husky/pre-commit -- bypassable with `git commit -n` (as happened once already, per
       # the HEL-913 precedent comment above), and `npm test` inside the hook is vacuous in the
@@ -364,7 +367,7 @@ jobs:
   # rule is the floor, and three cold samples with a 1.6x spread, plus HEL-527's PR legs projecting a worst case near
   # 310-365 s, argue for more); 480 + ~33 s capture/grace = 513 s < the 10 min (600 s) step bound; worst pre-steps ~45 s + 600 s step
   # bound + worst post-steps (pack + upload ~15 s, main-only prune + two cache saves ~60 s, diagnostics ~10 s) ~85 s = 730 s
-  # < the 15 min (900 s) job bound. This worst-case rule beats the "2-3x typical" rule used elsewhere: typical here is
+  # < the 15 min (900 s) job bound. HEL-2298 added the sbt hang selftest (~45 s, step bound 120 s): 730 + 120 = 850 s. This worst-case rule beats the "2-3x typical" rule used elsewhere: typical here is
   # ~60 s (an exact compile-cache hit), and 2-3x that would kill a legitimate cold compile.
   backend-compile:
     runs-on: ubuntu-latest
@@ -374,7 +377,10 @@ jobs:
       # a single-leg re-run (`gh run rerun --job`) does not re-run this job and so still reads the attempt-1 output.
       handoff: ${{ steps.handoff.outputs.name }}
     steps:
+      # fetch-depth 2: the PR's merge commit and its first parent, for ci-sbt-selftest-needed.mjs below.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -477,6 +483,17 @@ jobs:
             ~/.ivy2/cache
             ~/.cache/coursier
           key: sbt-${{ steps.backend-key.outputs.deps }}
+      # HEL-1339: the diagnostics helper's own selftest needs a JDK (jcmd). HEL-2298: it runs here, after the hand-off
+      # upload and the cache saves, because this job also runs when `main` reuses a PR's result (docs/ci-main-reuse.md):
+      # every push to main runs it, and a pull request runs it when it changes a file the selftest covers. Node built-ins
+      # only: this job has no setup-node. check-ci-backend-selftest-leg.mjs holds the wiring.
+      - name: Decide whether the sbt hang selftest is needed
+        id: sbt-selftest
+        run: node scripts/ci-sbt-selftest-needed.mjs
+      - name: Selftest sbt hang diagnostics
+        if: steps.sbt-selftest.outputs.run != 'false'
+        timeout-minutes: 2
+        run: time npm run selftest:ci-sbt
       - name: Upload sbt hang diagnostics
         if: failure()
         uses: actions/upload-artifact@v4
@@ -501,7 +518,7 @@ jobs:
     # HEL-1926: the job bound was 16 min (960 s). Four `backend (0)` legs were cancelled at 900 s after a green "Compile and
     # test" (main 46708494300, PRs 46668978642 / 46709530217 / 46719330950): the compile-cache prune alone took 107-183 s
     # on every PR leg and 128-182 s on main shard 0, and the hang-diagnostics selftest (45 s) sat on that same leg. The
-    # prune is now one readlink pass and the selftest runs on the last leg.
+    # prune is now one readlink pass and the selftest runs in `backend-compile` (HEL-2298).
     # HEL-2028: 18 min (1080 s), raised with the step's deadline (720 -> 840 s) and step bound (13 -> 15 min): see
     # "Compile and test". It must outlast pre-steps + the 900 s step bound + post-steps (106 + 900 + 31 = 1037 s, 43 s to
     # spare, the margin the 960 s bound left over 917 s). A hang is still stopped by ci-sbt's 840 s deadline (~873 s) and
@@ -585,14 +602,6 @@ jobs:
           exit 1
       - name: Unpack the compile output
         run: scripts/ci-backend-compiled.sh unpack "$RUNNER_TEMP/backend-compiled"
-      # HEL-1339: the diagnostics helper's own selftest needs a JDK (jcmd), so it runs here, on ONE leg only
-      # (node built-ins only: this job has no setup-node). CI-only, like the other selftests (no `.husky/**` change).
-      # HEL-1926: the LAST leg (matrix.shard == 4, keep in step with `shard: [0, 1, 2, 3, 4]`), not shard 0 (HEL-1926: shard 0
-      # then also carried the main-only prune and cache saves, which moved to `backend-compile` in HEL-2210; its 45 s
-      # selftest was part of what pushed it past the job bound).
-      - name: Selftest sbt hang diagnostics (last leg)
-        if: matrix.shard == 4
-        run: time npm run selftest:ci-sbt
       - name: Compile and test
         # HEL-1339: sbt runs through scripts/ci-sbt.sh: `--server` (one foreground JVM, no sbtn -> background-server
         # handoff, the suspect in two silent hangs) plus an in-step deadline (840 s; step bound 15 min) that captures

@@ -1,0 +1,5 @@
+# command: env PATH=/home/matt/Development/helio/.concertino/scratch/HEL-2298/exec/stuck-bin:/usr/bin node /home/matt/Development/helio/.concertino/scratch/HEL-2298/exec/stuck.cjs /home/matt/Development/helio/.claude/worktrees/task/faster-self-tests/HEL-2298/scripts/dev-data/psql.cjs
+# at: 2026-12-27T15:50:42-08:00  commit: ab6773942  load: 3.52 3.00 3.27
+rejected: "dev-data: the query failed" exit=1
+process ended after 2013 ms
+# exit: 0  wall_seconds: 2.0  load_after: 3.23 2.95 3.25
