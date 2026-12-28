@@ -1,0 +1,68 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=SignedDeliverySection|WebhookSourceForm.signed --maxWorkers=2
+
+FAIL src/features/sources/ui/forms/WebhookSourceForm.signed.test.tsx
+  ● WebhookSourceForm, who sends the data › says where each service's secret comes from
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      open the source to get its delivery URL and the set-up steps, and to paste the signing secret Stripe shows you.
+    Received:
+      Who sends the data?Your own systemGitHubStripeStripe sends signed events to this source. After creating it, open the source to get its delivery URL, the set-up steps and the signing secret.Row path (optional)Left empty, each event is one row. data.object gives the object the event is about.CancelCreate source
+
+      70 |     );
+      71 |     choose("Stripe");
+    > 72 |     expect(form).toHaveTextContent(
+         |                  ^
+      73 |       "open the source to get its delivery URL and the set-up steps, and to paste the signing secret Stripe shows you.",
+      74 |     );
+      75 |     expect(form).not.toHaveTextContent("and the signing secret.");
+
+      at Object.<anonymous> (src/features/sources/ui/forms/WebhookSourceForm.signed.test.tsx:72:18)
+
+FAIL src/features/sources/ui/webhook/SignedDeliverySection.test.tsx
+  ● a signed webhook source's page › says nothing of a GitHub limit refusal more than 7 days old
+
+    expect(element).not.toHaveTextContent()
+
+    Expected element not to have text content:
+      /too many arrived/
+    Received:
+      Incoming webhookGitHub sends rows to this source with an HTTP POST, and each delivery replaces all of them, so only the newest event is kept: choose one event type per source in the service. This is not the pipeline run hook, which starts a run and takes no data.Delivery URLhttp://localhost/api/ingest/webhook/wh-1CopySet up in GitHubIn your repository or organization on GitHub, open Settings, then Webhooks, then Add webhook.Payload URL: the delivery URL above. Content type: application/json.Secret: create one below and paste it into GitHub's Secret field.Choose “Let me select individual events”, pick one, then Add webhook. GitHub sends a ping, which shows here as a setup check.Signing secretSecret stored · set 12/2/2026, 2:00:00 AM · not used yetReplace secretRemove secretLast resultNo verified delivery yet.Events were lost. A delivery was refused 12/18/2026, 9:05:33 AM because too many arrived in a minute. GitHub does not send a refused delivery again by itself: open the webhook's Recent Deliveries and choose Redeliver.Nothing stored yet.A 401 in GitHub's Recent Deliveries means the secret does not match. Helio records nothing about a request it cannot verify. A delivery holds up to 10,000 rows and 2 MiB.
+
+      192 |     render();
+      193 |     expect(await screen.findByText("Secret stored")).toBeInTheDocument();
+    > 194 |     expect(section()).not.toHaveTextContent(/too many arrived/);
+          |                           ^
+      195 |     expect(section()).not.toHaveTextContent(/Events were lost|Delivery limit reached/);
+      196 |   });
+      197 |
+
+      at src/features/sources/ui/webhook/SignedDeliverySection.test.tsx:194:27
+
+  ● a signed webhook source's page › says nothing of a Stripe limit refusal more than 7 days old
+
+    expect(element).not.toHaveTextContent()
+
+    Expected element not to have text content:
+      /too many arrived/
+    Received:
+      Incoming webhookStripe sends rows to this source with an HTTP POST, and each delivery replaces all of them, so only the newest event is kept: choose one event type per source in the service. This is not the pipeline run hook, which starts a run and takes no data.Delivery URLhttp://localhost/api/ingest/webhook/wh-1CopySet up in StripeIn Stripe's Dashboard, open Webhooks and add an endpoint with the delivery URL above.Choose the Snapshot payload style (Thin events hold only ids), and one event type.Reveal the endpoint's signing secret, which starts with whsec_, and paste it below. Test and live endpoints have different secrets.Signing secretSecret stored · set 12/2/2026, 2:00:00 AM · not used yetReplace secretRemove secretLast resultNo verified delivery yet.Delivery limit reached. A delivery was refused 12/18/2026, 9:05:33 AM because too many arrived in a minute. Stripe sends it again by itself for up to 3 days.Nothing stored yet.A 401 in Stripe's event delivery log means the secret does not match. Helio records nothing about a request it cannot verify. A delivery holds up to 10,000 rows and 2 MiB.
+
+      192 |     render();
+      193 |     expect(await screen.findByText("Secret stored")).toBeInTheDocument();
+    > 194 |     expect(section()).not.toHaveTextContent(/too many arrived/);
+          |                           ^
+      195 |     expect(section()).not.toHaveTextContent(/Events were lost|Delivery limit reached/);
+      196 |   });
+      197 |
+
+      at src/features/sources/ui/webhook/SignedDeliverySection.test.tsx:194:27
+
+Test Suites: 2 failed, 2 total
+Tests:       3 failed, 18 passed, 21 total
+Snapshots:   0 total
+Time:        4.468 s
+Ran all test suites matching SignedDeliverySection|WebhookSourceForm.signed.

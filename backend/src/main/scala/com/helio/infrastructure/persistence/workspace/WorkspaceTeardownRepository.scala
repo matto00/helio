@@ -6,9 +6,9 @@ import com.helio.infrastructure.persistence.pipelines.{LockSite, PipelineDefinit
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.panels.PanelRowLocks
 import com.helio.infrastructure.persistence.pipelines.PipelineRepository
-import com.helio.infrastructure.persistence.sources.{DataSourceReferenceRepository, DataSourceRepository, SourceCredentialLinks}
+import com.helio.infrastructure.persistence.sources.{DataSourceReferenceRepository, DataSourceRepository, SourceCredentialLinks, WebhookSigningSecretDeletion}
 import com.helio.infrastructure.persistence.sources.DataSourceReferenceRepository.SourceReferences
-import com.helio.domain.model.AuthenticatedUser
+import com.helio.domain.model.{AuthenticatedUser, DataSourceKind}
 import org.postgresql.util.PSQLException
 import org.slf4j.LoggerFactory
 import slick.jdbc.PostgresProfile.api._
@@ -161,13 +161,15 @@ class WorkspaceTeardownRepository(
           val pipelineIds  = taggedPipelines.map(_.id).toSet
           val sourceIds    = taggedSources.map(_.id).toSet
           val dashboardIds = taggedDashboards.map(_.id).toSet
-          // HEL-2265: locks the pipeline rows FOR UPDATE (lock (3) below does not hold a run's write off), then removes
-          // their saved rows and the pipelines.
+          // HEL-2265: locks the pipeline rows FOR UPDATE (already held from lock (3) below), then removes their saved rows
+          // and the pipelines.
           val deletePipelines  = PipelineDeletion.deleteOwnedAction(pipelineIds.toSeq, ownerUuid)
           // HEL-527/HEL-564: a tagged keyed source's (BigQuery, gcs) encrypted key goes in the same transaction as its row (no orphaned key).
           val bigQueryCredentialIds = taggedSources.flatMap(s => SourceCredentialLinks.credentialUuid(s.sourceType, s.config)).toSet
+          // HEL-2271: signing secrets are found through their source's link row, so they go before the sources.
           val deleteSources    =
-            dataSourcesTable.filter(_.id.inSet(sourceIds)).delete andThen
+            DBIO.sequence(taggedSources.filter(_.sourceType == DataSourceKind.Webhook).map(s => WebhookSigningSecretDeletion.ofSource(s.id))) andThen
+              dataSourcesTable.filter(_.id.inSet(sourceIds)).delete andThen
               TableQuery[ConnectorCredentialRepository.ConnectorCredentialTable].filter(_.id.inSet(bigQueryCredentialIds)).delete
           // Dashboards have no cross-resource dependent to sequence around
           // (see the constructor-site comment above) -- deleted alongside

@@ -1,0 +1,27 @@
+# judge6.py (scratch copy): replays 41 finished runs on 5 and 6 groups. 'given table' is the file passed.
+
+$ python3 -I judge6.py new/ new/base/test-suite-weights.tsv    # main 8c5e5b1c2's table
+newest main run 52137452251 suites 1531 | without a row in the given table 57 | judged from main because no PR run has them 0
+MEASURED (5 groups) main runs 11 slowest step per run: median 661 max 749 over 700: 2 over 840: 0
+MEASURED (5 groups) PR runs 30 slowest step per run: median 660 max 790 over 700: 3 over 840: 0
+local to CI factor 1.46 | suites not on main 42 seconds 265 | growth of existing suites on open branches 17
+main | given table | 5 groups [1106, 1105, 1062, 1088, 1030] heaviest/mean 1.026 | slowest step per run: median 696 max 795, over 700: 18 of 41, over 840: 0
+main | given table | 6 groups [893, 920, 893, 918, 878, 888] heaviest/mean 1.024 | slowest step per run: median 571 max 682, over 700: 0 of 41, over 840: 0
+open branches landed | given table (p75 for new suites) | 5 groups [1170, 1128, 1149, 1163, 1062] heaviest/mean 1.032 | slowest step per run: median 726 max 819, over 700: 25 of 41, over 840: 0
+open branches landed | given table (p75 for new suites) | 6 groups [954, 934, 899, 970, 962, 952] heaviest/mean 1.026 | slowest step per run: median 604 max 745, over 700: 1 of 41, over 840: 0
+open branches landed | table with rows for them | 5 groups [1143, 1103, 1149, 1121, 1156] heaviest/mean 1.019 | slowest step per run: median 718 max 889, over 700: 27 of 41, over 840: 1
+open branches landed | table with rows for them | 6 groups [936, 955, 971, 935, 970, 905] heaviest/mean 1.027 | slowest step per run: median 607 max 751, over 700: 1 of 41, over 840: 0
+exit=0
+
+$ python3 -I judge6.py new/ new/regen/test-suite-weights.tsv    # the regenerated table
+newest main run 52137452251 suites 1531 | without a row in the given table 0 | judged from main because no PR run has them 0
+MEASURED (5 groups) main runs 11 slowest step per run: median 661 max 749 over 700: 2 over 840: 0
+MEASURED (5 groups) PR runs 30 slowest step per run: median 660 max 790 over 700: 3 over 840: 0
+local to CI factor 1.46 | suites not on main 42 seconds 265 | growth of existing suites on open branches 17
+main | given table | 5 groups [1079, 1076, 1076, 1089, 1070] heaviest/mean 1.01 | slowest step per run: median 684 max 825, over 700: 15 of 41, over 840: 0
+main | given table | 6 groups [902, 895, 907, 894, 899, 893] heaviest/mean 1.01 | slowest step per run: median 575 max 698, over 700: 0 of 41, over 840: 0
+open branches landed | given table (p75 for new suites) | 5 groups [1149, 1110, 1141, 1134, 1137] heaviest/mean 1.013 | slowest step per run: median 722 max 875, over 700: 27 of 41, over 840: 1
+open branches landed | given table (p75 for new suites) | 6 groups [938, 926, 951, 979, 951, 927] heaviest/mean 1.035 | slowest step per run: median 598 max 737, over 700: 1 of 41, over 840: 0
+open branches landed | table with rows for them | 5 groups [1137, 1138, 1136, 1135, 1127] heaviest/mean 1.003 | slowest step per run: median 722 max 867, over 700: 27 of 41, over 840: 1
+open branches landed | table with rows for them | 6 groups [952, 947, 951, 933, 938, 951] heaviest/mean 1.007 | slowest step per run: median 606 max 727, over 700: 1 of 41, over 840: 0
+exit=0

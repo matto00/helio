@@ -1,5 +1,8 @@
-// HEL-604: an incoming webhook source and its ingest token, mirroring schemas/sources/webhook-*.schema.json.
+// HEL-604: an incoming webhook source and its credential, mirroring schemas/sources/webhook-*.schema.json.
 // `dataSource.ts` re-exports the config.
+
+/** HEL-2271: a service that signs its deliveries. */
+export type WebhookService = "github" | "stripe";
 
 /** HEL-606: what a delivery does to the stored rows. */
 export type WebhookSyncMode = "replace" | "incremental";
@@ -10,6 +13,8 @@ export interface WebhookSourceConfig {
   rootSelector?: string;
   /** Present only when deliveries add their rows; absent means each delivery replaces them. */
   syncMode?: "incremental";
+  /** HEL-2271: set at create for a signed source; absent means the source takes an ingest token. */
+  service?: WebhookService;
 }
 
 /** What the source holds now. `droppedRows` counts the older rows dropped since the last replacing delivery. */
@@ -20,7 +25,15 @@ export interface WebhookStoredRows {
   lastDroppedAt?: string;
 }
 
-/** `GET /api/data-sources/:id/ingest-token`. Never the token or its hash. */
+/** What became of the last verified delivery of a signed source. */
+export interface WebhookLastResult {
+  result: "stored" | "setup_check" | "refused";
+  at: string;
+  /** For `refused`: the fixed text the sender got. */
+  reason?: string;
+}
+
+/** `GET /api/data-sources/:id/ingest-token`, for both kinds. Never a token, a secret or a hash. */
 export interface WebhookTokenStatus {
   active: boolean;
   createdAt?: string;
@@ -28,12 +41,21 @@ export interface WebhookTokenStatus {
   lastDelivery?: { receivedAt: string; rowCount: number };
   /** Always sent by this server; optional so a page served against an older one still renders. */
   stored?: WebhookStoredRows;
+  lastResult?: WebhookLastResult;
+  /** When a delivery was last refused by the per-source limit. */
+  lastLimitedAt?: string;
 }
 
 /** The 201 of a token create: the only response that carries the token. */
 export interface WebhookTokenCreated {
   token: string;
   createdAt: string;
+}
+
+/** The 201 of setting a signing secret. `secret` is present only when Helio made it, and only here. */
+export interface WebhookSigningSecretStored {
+  createdAt: string;
+  secret?: string;
 }
 
 /** The row cap of a source in `incremental` mode, as the server enforces it (`StoredRowsCap.Default`). */

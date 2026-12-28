@@ -43,6 +43,10 @@ export const MODULE_STATE_NOT_USER_DATA_APP: readonly { id: string; reason: stri
       "Subscriber set kept across sign-out on purpose (design D3): a mounted consumer must still receive the next user's loads.",
   },
   {
+    id: "features/panels/history/outputHistoryCache.ts#forgottenCount",
+    reason: "Monotonic id or epoch counter; holds no user data.",
+  },
+  {
     id: "features/panels/history/outputHistoryCache.ts#listeners",
     reason:
       "Subscriber set kept across sign-out on purpose (design D3): a mounted consumer must still receive the next user's loads.",

@@ -1,0 +1,19 @@
+Task 3.1 (design D4). Raw runner output: timing-batched.txt (this change) and timing-one-insert-per-row.txt (the same probe with
+the insert reverted to one statement per row). Probe source: timing-probe-spec.scala.txt, run from
+backend/src/test/scala/com/helio/api/routes/pipelines/ and then removed from the test tree. Command, from backend/:
+
+  HELIO_TEST_JVM_XMX=2g timeout 590 nice -n 19 sbt -J-Xmx6g "testOnly com.helio.api.routes.pipelines.Hel2272TimingProbeSpec"
+
+Setup: embedded PostgreSQL 14.10 (the dev database is 18), every application connection on the NOSUPERUSER / NOBYPASSRLS app
+pool or the privileged pool, a shared desktop at load average 10 to 13. Three runs each, milliseconds.
+
+| Measurement                                                                    | run 1 | run 2 | run 3 |
+| ------------------------------------------------------------------------------ | ----- | ----- | ----- |
+| DELETE /api/outputs/:id, node of 100,000 rows, whole request                   |  1003 |   136 |   144 |
+| Source delete reaching 5 nodes, 500,000 rows (repository call, through COMMIT) |   447 |   491 |   713 |
+| Output delete started while a 100,000-row node is written, 500 statements      |  1158 |  1136 |  1271 |
+| The same, one insert per row (100,000 statements, the code before this change) |  7122 |  8423 |  8334 |
+
+None passes 10 s. The source delete is timed at the repository: the REST route refuses to delete a source that a pipeline still
+references (409), so the cascade is reached only past that check. The wait on a production network is not measured: it scales with
+round trips, about 500 for 100,000 narrow rows now.

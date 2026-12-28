@@ -19,7 +19,7 @@ sealed trait WebhookStoreResult
 object WebhookStoreResult {
   /** `payload`: a payload row was stored (not so for an empty delivery in `incremental` mode). */
   final case class Stored(payload: Boolean) extends WebhookStoreResult
-  /** The token is no longer the source's, or the source is gone. */
+  /** The delivery's credential (its token, or the signing secret that verified it) is no longer the source's, or the source is gone. */
   case object TokenGone extends WebhookStoreResult
   /** The mode or the paths changed since the parse: parse again. */
   case object Changed extends WebhookStoreResult
@@ -51,14 +51,15 @@ private[sources] trait DataSourceWebhookStoreOps { self: DataSourceRepository =>
     ctx.withUserContext(owner.value)(planOf(id))
 
   /** Stores a delivery parsed under `parsedWith` in ONE transaction under the owner's RLS context, the source row locked: the mode in force is
-   *  the one stored now. Anything but `Stored` leaves nothing changed, the token's `last_used_at` included. */
-  def storeWebhookDelivery(owner: UserId, id: DataSourceId, tokenHash: String, delivery: WebhookDelivery, parsedWith: WebhookPlan)
+   *  the one stored now, and `credential` must still be the source's (checked first, on every try). Anything but `Stored` leaves nothing
+   *  changed, the credential's `last_used_at` and result included. */
+  def storeWebhookDelivery(owner: UserId, id: DataSourceId, credential: WebhookCredential, delivery: WebhookDelivery, parsedWith: WebhookPlan)
       : Future[WebhookStoreResult] = {
     val at = Timestamp.from(delivery.receivedAt)
     def undo(r: WebhookStoreResult): DBIO[Nothing] = DBIO.failed(Undo(r))
     val action = for {
       _      <- lockSource(id)
-      used   <- sqlu"UPDATE webhook_ingest_tokens SET last_used_at = $at WHERE data_source_id = ${id.value} AND token_hash = $tokenHash"
+      used   <- credential.claim(id.value, at)
       _      <- if (used == 1) DBIO.successful(()) else undo(TokenGone)
       plan   <- planOf(id)
       _      <- if (plan.exists(parsedWith.sameParseAs)) DBIO.successful(()) else undo(Changed)

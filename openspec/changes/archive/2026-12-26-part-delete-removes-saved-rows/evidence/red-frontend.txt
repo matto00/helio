@@ -1,0 +1,213 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=usePipelineDraftUndo.savedRows|LiveOutputColumn.test --maxWorkers=2
+
+FAIL src/features/pipelines/hooks/usePipelineDraftUndo.savedRows.test.tsx (6.325 s)
+  ● reads the saved rows again after an Undo, for a column still showing them
+
+    TypeError: Cannot read properties of undefined (reading 'ops')
+
+      40 | export function isOverlayEmpty(overlay: DraftOverlay): boolean {
+      41 |   return (
+    > 42 |     overlay.ops.length === 0 &&
+         |             ^
+      43 |     Object.keys(overlay.configs).length === 0 &&
+      44 |     Object.keys(overlay.enabled).length === 0 &&
+      45 |     Object.keys(overlay.outputEdits).length === 0
+
+      at isOverlayEmpty (src/features/pipelines/state/pipelineDraft.ts:42:13)
+      at hasDraft (src/features/pipelines/state/pipelineDraft.ts:56:11)
+      at Object.requestUndo (src/features/pipelines/hooks/usePipelineDraftUndo.ts:94:26)
+      at src/features/pipelines/hooks/usePipelineDraftUndo.savedRows.test.tsx:55:25
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at Object.<anonymous> (src/features/pipelines/hooks/usePipelineDraftUndo.savedRows.test.tsx:54:12)
+
+FAIL src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx (8.048 s)
+  ● Console
+
+    console.error
+      The current testing environment is not configured to support act(...)
+
+      43 |       if ((generations.get(key) ?? 0) === generation && epoch === getSessionEpoch()) {
+      44 |         values.set(key, value);
+    > 45 |         listeners.forEach((l) => l());
+         |                                  ^
+      46 |       }
+      47 |       return value;
+      48 |     },
+
+      at isConcurrentActEnvironment (node_modules/react-dom/cjs/react-dom-client.development.js:17819:17)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20463:7)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:8629:11
+      at src/features/panels/history/outputHistoryCache.ts:45:34
+          at Set.forEach (<anonymous>)
+      at src/features/panels/history/outputHistoryCache.ts:45:19
+
+    console.error
+      An update to LiveOutputColumnView inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      24 | const notify = () => {
+      25 |   version += 1;
+    > 26 |   listeners.forEach((l) => l());
+         |                            ^
+      27 | };
+      28 | const subscribe = (l: () => void) => {
+      29 |   listeners.add(l);
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:8629:11
+      at src/features/pipelines/hooks/useSavedOutputRows.ts:26:28
+          at Set.forEach (<anonymous>)
+      at notify (src/features/pipelines/hooks/useSavedOutputRows.ts:26:13)
+      at src/features/pipelines/hooks/useSavedOutputRows.ts:68:7
+
+    console.error
+      An update to LiveOutputColumnView inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      43 |       if ((generations.get(key) ?? 0) === generation && epoch === getSessionEpoch()) {
+      44 |         values.set(key, value);
+    > 45 |         listeners.forEach((l) => l());
+         |                                  ^
+      46 |       }
+      47 |       return value;
+      48 |     },
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:8629:11
+      at src/features/panels/history/outputHistoryCache.ts:45:34
+          at Set.forEach (<anonymous>)
+      at src/features/panels/history/outputHistoryCache.ts:45:19
+
+  ● LiveOutputColumn › says there is no saved data when the server answers materialized: false, never an empty result
+
+    Unable to find an element with the text: No saved data yet. Save & run to populate it.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Live Output"[39m
+          [33mclass[39m=[32m"live-output live-output--column"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"live-output__header"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"live-output__eyebrow eyebrow"[39m
+            [36m>[39m
+              [0mOutput[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33maria-label[39m=[32m"Output is saved"[39m
+              [33mclass[39m=[32m"live-output__marker live-output__marker--saved"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m>[39m
+              [0msaved[0m
+            [36m</span>[39m
+          [36m</header>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"live-output__name"[39m
+          [36m>[39m
+            [0mTotal[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"live-output__card"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"panel-content panel-content--metric"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"panel-content__metric-value"[39m
+              [36m>[39m
+                [0m0[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"live-output__tiles"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"live-output__tile"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"live-output__tile-label eyebrow"[39m
+              [36m>[39m
+                [0mRows out[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"live-output__tile-value"[39m
+              [36m>[39m
+                [0m0[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"live-output__tile"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"live-output__tile-label eyebrow"[39m
+              [36m>[39m
+                [0mSUM AMOUNT[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"live-output__tile-value"[39m
+              [36m>[39m
+                [0m0[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"live-output__caption"[39m
+          [36m>[39m
+            [0mShowing the last run.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      234 |     renderWithStore(column());
+      235 |     expect(
+    > 236 |       await screen.findByText("No saved data yet. Save & run to populate it."),
+          |                    ^
+      237 |     ).toBeInTheDocument();
+      238 |     expect(screen.queryByText("Rows out")).not.toBeInTheDocument();
+      239 |   });
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx:236:20)
+
+Test Suites: 2 failed, 2 total
+Tests:       2 failed, 14 passed, 16 total
+Snapshots:   0 total
+Time:        8.574 s
+Ran all test suites matching usePipelineDraftUndo.savedRows|LiveOutputColumn.test.

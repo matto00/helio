@@ -36,6 +36,14 @@ final class ClientIpLimits(source: ClientIpSource, clock: Clock, log: TopologyLo
       case _ => RateLimitResult.Allowed
     }
 
+  /** HEL-2271: the client's WIDE key (IPv4 address, IPv6 /48), so one network cannot take many shares of a cap. Every request with no
+   *  usable address shares one entry. */
+  def networkOf(xffLines: Seq[String], peer: Option[InetAddress]): String =
+    ClientIpResolver.resolve(source, xffLines, peer) match {
+      case IpResolution.Resolved(key) => key.wide.getOrElse(key.primary)
+      case _                          => "unresolved"
+    }
+
   /** Reports the chain of one `/api` request to the monitor (forwarded mode only). */
   def observe(xffLines: Seq[String], peer: Option[InetAddress]): Unit =
     monitor.foreach(_.observe(ClientIpResolver.chainLength(xffLines), ClientIpResolver.resolve(source, xffLines, peer)))

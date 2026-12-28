@@ -33,6 +33,8 @@ interface WebhookStoredRowsPanelProps {
   sourceId: string;
   syncMode: WebhookSyncMode;
   stored: WebhookStoredRows;
+  /** How this source's sender comes to send one delivery twice; a signing service words its own (HEL-2271). */
+  repeatNote?: string;
   /** False while the owner's `webhookSource` flag is off: the server refuses the switch. */
   canSwitch: boolean;
   /** Takes a status read again before a switch, so the page shows what it decided on. */
@@ -43,6 +45,7 @@ export function WebhookStoredRowsPanel({
   sourceId,
   syncMode,
   stored,
+  repeatNote = WEBHOOK_REPEAT_NOTE,
   canSwitch,
   onStatus,
 }: WebhookStoredRowsPanelProps) {
@@ -138,7 +141,7 @@ export function WebhookStoredRowsPanel({
       )}
       {syncMode === "incremental" && (
         <p className="webhook-delivery__text">
-          {WEBHOOK_CAP_NOTE} {WEBHOOK_REPEAT_NOTE}
+          {WEBHOOK_CAP_NOTE} {repeatNote}
         </p>
       )}
       {!canSwitch ? null : confirmCount !== null ? (

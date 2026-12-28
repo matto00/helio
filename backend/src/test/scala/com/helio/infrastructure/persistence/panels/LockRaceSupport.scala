@@ -57,12 +57,20 @@ trait LockRaceSupport extends LayoutStripDbSupport {
   }
 
   /** Blocks until a session whose `application_name` starts with `appNamePrefix` is waiting on a lock: per-racer
-   *  detection, so a third session's wait is never mistaken for this racer's. */
-  protected def awaitLockWaitOf(appNamePrefix: String, side: Future[Any]): Unit = {
+   *  detection, so a third session's wait is never mistaken for this racer's.
+   *
+   *  `parkedAt = Some((classId, objId))` accepts only a wait for that two-key advisory lock, the one a harness holds to
+   *  park a racer. A racer's other, passing lock waits (HEL-2272: a run's parallel `pipeline_runs` status update waiting
+   *  on its own write's row lock) then do not count as the park. */
+  protected def awaitLockWaitOf(appNamePrefix: String, side: Future[Any], parkedAt: Option[(Int, Int)] = None): Unit = {
     val su       = superConn()
     val deadline = System.nanoTime() + 20.seconds.toNanos
-    def waiting  = rows(su, s"""SELECT count(*) FROM pg_stat_activity WHERE datname = 'postgres' AND wait_event_type = 'Lock'
-                               |AND application_name LIKE '$appNamePrefix%'""".stripMargin)(_.getInt(1)).head > 0
+    val atPark = parkedAt.fold("") { case (classId, objId) =>
+      s"""AND EXISTS (SELECT 1 FROM pg_locks l WHERE l.pid = a.pid AND l.locktype = 'advisory' AND l.classid = $classId
+         |AND l.objid = $objId AND l.objsubid = 2 AND NOT l.granted)""".stripMargin
+    }
+    def waiting  = rows(su, s"""SELECT count(*) FROM pg_stat_activity a WHERE a.datname = 'postgres' AND a.wait_event_type = 'Lock'
+                               |AND a.application_name LIKE '$appNamePrefix%' $atPark""".stripMargin)(_.getInt(1)).head > 0
     try while (!waiting) {
         require(System.nanoTime() < deadline, s"racer '$appNamePrefix' never waited on a lock: the interleave did not form (${side.value})")
         Thread.sleep(20)

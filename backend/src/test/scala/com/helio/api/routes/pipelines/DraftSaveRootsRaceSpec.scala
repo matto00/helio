@@ -41,9 +41,15 @@ class DraftSaveRootsRaceSpec extends DraftRaceFixture {
   private def dropOd(s: DraftSaveSeed): Unit = exec(s"DELETE FROM outputs WHERE id='${s.od}'")
 
   private val writers: Vector[RaceWriter] = Vector(
-    RaceWriter("root add (standalone) vs a root-REMOVING save", Set(LockSite.RootAdd),
+    // HEL-2272: a save that removes something holds the pipeline row FOR UPDATE, which the root insert's foreign-key
+    // key-share waits for even without the add's own lock, so this control removes both. The next entry keeps the proof that
+    // the add's lock alone matters: against a save that removes nothing (FOR NO KEY UPDATE) nothing else holds it off.
+    RaceWriter("root add (standalone) vs a root-REMOVING save", Set(LockSite.RootAdd, LockSite.SavePipeline),
       (h, s) => h.rootRepo.add(pid(s), DataSourceId(s.id("ds3")), owner),
       s => { seedDs3(s); dropOd(s) }, draft = Some(removesR2)),
+    RaceWriter("root add (standalone) vs a save that removes nothing", Set(LockSite.RootAdd),
+      (h, s) => h.rootRepo.add(pid(s), DataSourceId(s.id("ds3")), owner),
+      s => seedDs3(s)),
     RaceWriter("root remove (standalone) vs a root-ADDING save", Set(LockSite.RootRemove),
       (h, s) => h.rootRepo.removeRoot(h.stepRepo, pid(s), PipelineRootId(s.r2), actor = owner),
       s => { seedDs3(s); dropOd(s) }, draft = Some(addsDs3)),

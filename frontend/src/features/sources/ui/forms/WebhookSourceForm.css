@@ -16,8 +16,28 @@
   white-space: normal;
 }
 
+/* HEL-2271: on the modal (`--app-surface-strong`) DESIGN.md section 3 (HEL-866) gives a selected state `--app-surface-soft`; the
+   shared indicator's `--app-surface-raised` is invisible there. */
+.webhook-source-form .ui-segmented__indicator {
+  background: var(--app-surface-soft);
+}
+
 .webhook-source-form__intro {
   margin: 0;
   font-size: var(--text-xs);
   color: var(--app-text-muted);
+}
+
+/* HEL-2271: the shared segmented control is as wide as its labels and cannot shrink, so on a phone the three senders
+   share the width instead, with less side padding. */
+@media (max-width: 768px) {
+  .webhook-source-form .ui-segmented {
+    display: flex;
+  }
+
+  .webhook-source-form .ui-segmented__option {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 var(--space-2);
+  }
 }

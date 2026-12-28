@@ -12,7 +12,14 @@ import { getOutputRows } from "../services/outputService";
  */
 export type SavedRowsState =
   | { status: "loading" }
-  | { status: "ready"; rows: Record<string, unknown>[]; columns?: string[]; truncated: boolean }
+  | {
+      status: "ready";
+      rows: Record<string, unknown>[];
+      columns?: string[];
+      truncated: boolean;
+      /** HEL-2272: the server has no saved rows for the node (never written, or removed): not the same as an empty result. */
+      neverSaved: boolean;
+    }
   | { status: "error" };
 
 // The rows route clamps `limit` to its page maximum (500), so one read is the first page, as a panel loads.
@@ -64,6 +71,7 @@ function load(outputId: string): void {
         rows: items,
         columns: result?.columns,
         truncated: (result?.total ?? 0) > items.length,
+        neverSaved: result?.materialized === false,
       });
       notify();
     },

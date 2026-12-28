@@ -11,8 +11,8 @@ import java.util.UUID
 import scala.collection.immutable.TreeSet
 import scala.concurrent.Future
 
-/** HEL-604: what a token hash resolves to. `config` is the source's stored config text. */
-final case class WebhookAdmission(sourceId: DataSourceId, ownerId: UserId, tokenHash: String, config: String)
+/** HEL-604: an admitted delivery's source, owner and credential. `config` is the source's stored config text. */
+final case class WebhookAdmission(sourceId: DataSourceId, ownerId: UserId, credential: WebhookCredential, config: String)
 
 /** HEL-604: one accepted delivery. `rows` is the compact JSON array of the selected row objects; `schema` is `None` for an empty one, which
  *  keeps the columns the source already has. `id` becomes the stored payload's id, which marks its auto-run arming. */
@@ -52,7 +52,7 @@ private[sources] trait DataSourceWebhookOps { self: DataSourceRepository =>
    *  established (as `ApiTokenRepository.findUserByTokenHash`). The caller's source id is never part of the query. */
   def findWebhookByTokenHash(hash: String): Future[Option[WebhookAdmission]] = {
     implicit val read: GetResult[WebhookAdmission] =
-      GetResult(r => WebhookAdmission(DataSourceId(r.nextString()), UserId(r.nextString()), r.nextString(), r.nextString()))
+      GetResult(r => WebhookAdmission(DataSourceId(r.nextString()), UserId(r.nextString()), WebhookCredential.IngestToken(r.nextString()), r.nextString()))
     ctx.withSystemContext(
       sql"""SELECT t.data_source_id, ds.owner_id::text, t.token_hash, ds.config::text
             FROM webhook_ingest_tokens t JOIN data_sources ds ON ds.id = t.data_source_id

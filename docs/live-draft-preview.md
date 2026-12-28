@@ -493,7 +493,7 @@ show itself red. Evidence is kept in `openspec/changes/archive/2026-10-17-atomic
 0. `data_sources` rows (`FOR UPDATE` by a source delete or a teardown of tagged sources; `FOR KEY SHARE` by a root add, and, since HEL-1734, by a draft save that adds roots: `LockSite.SaveRootSources`, one statement per added source in id order, taken before `lockDefinition`; a source gone by then answers 404 `Data source not found` (409 "Undo refused" on an undo), never an FK error)
 1. `PanelRowLocks.lockForDeletion`: panels, then dashboards, **once and first** (`hel1498_lock_panels`)
 2. the cycle advisory lock (`PipelineCycleValidator.AdvisoryLockKey`), only when an `upsertsource` ExistingSource edge is added or changed
-3. the pipeline row `FOR NO KEY UPDATE`, through the SECURITY DEFINER `hel1629_lock_pipelines(text[], text[])` (migration **V137**)
+3. the pipeline row, at one of two strengths (HEL-2272): `FOR UPDATE` through `hel2272_lock_pipelines_for_delete(text[], text[])` (migration **V174**) for a transaction that can delete an Output, a step or a root (step delete, Output delete, root removal, source delete, teardown, and a draft save whose plan removes one); `FOR NO KEY UPDATE` through `hel1629_lock_pipelines(text[], text[])` (migration **V137**) for every other writer. Both are SECURITY DEFINER functions. `FOR UPDATE` conflicts with the `FOR KEY SHARE` a run's or backfill's snapshot transaction holds, so a delete waits for the write and a later write sees the delete; an ordinary save does not wait there. A draft save picks the strength from its pre-lock plan and never upgrades it (after (5) that could deadlock with a run's history insert): a plan that removes something only under the locks answers 409 `PATCH_SET_STALE`
 4. alert rules `FOR UPDATE` by id
 5. Outputs `FOR UPDATE` by (position, id)
 
@@ -581,6 +581,13 @@ rules, `PatchSetPipelineDefinition.scala:12-15`). Undo of such a row is the bulk
 **post-save fingerprint as `baseFingerprint`**: atomic, reorder-correct, and stale-checked (it refuses to undo over later edits). It appears in the same
 application history as patch-set applications, with its own `kind`, and `/undo` dispatches on it. Not covered by undo, as today: data (run history,
 snapshots) and the run itself.
+
+**Saved rows (HEL-2272).** A node's saved rows (`node_snapshots`) are deleted in the same transaction as the last Output on it (a deferred
+trigger on `outputs`, V174), so a save that replaces a node's only Output with another keeps them. An Undo recreates the step or Output under
+its original id but not its rows: the restored Output's rows endpoint answers `materialized: false` and the editor says "No saved data yet"
+until a run that started after the Undo succeeds (owner ruling: nothing refills it). One accepted window: a run that was already going when
+the save removed the Output skips its node, and if it then succeeds after the Undo, the restored Output answers `materialized: true` with no
+rows until the next run.
 
 **A save that deleted steps or Outputs.** The bulk body (8.1) knows existing ids and new `clientId`s; a step or Output the save deleted is neither, and
 its cascade (the Outputs on deleted nodes, their bound panels, possibly on other users' dashboards, and targeting alert rules, HEL-1522) cannot be

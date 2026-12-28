@@ -129,19 +129,19 @@ abstract class LateFinisherSpecBase extends AnyWordSpec with Matchers with Befor
   /** HEL-1594: completed when a node write FAILS (the chain's failure point), whatever the error; the error itself is re-failed unchanged. */
   @volatile protected var nodeWriteFailed: Promise[Unit]      = Promise[Unit]()
   protected final class HookSnapshotRepo(c: DbContext) extends NodeSnapshotRepository(c) {
-    override def overwriteRowsWith(
+    override def replaceForOutputs(
         pipelineId: String, nodeStepId: Option[String], rows: Seq[JsObject], explicitRootId: Option[String],
-        andThen: DBIO[Unit], guard: Option[DBIO[Unit]] = None
-    ): Future[Unit] = {
+        guard: Option[DBIO[Unit]], andThen: Set[String] => DBIO[Unit]
+    ): Future[Set[String]] = {
       // HEL-1565: per-test state bound at call start, never re-read after the transaction commits.
       val counter = nodeWrites
       val fold    = foldDone
       val hook    = afterNodeWrite
       val failed  = nodeWriteFailed
-      super.overwriteRowsWith(pipelineId, nodeStepId, rows, explicitRootId, andThen, guard).andThen { case Failure(_) => failed.trySuccess(()) }.flatMap { _ =>
+      super.replaceForOutputs(pipelineId, nodeStepId, rows, explicitRootId, guard, andThen).andThen { case Failure(_) => failed.trySuccess(()) }.flatMap { present =>
         val n = counter.incrementAndGet()
         if (n == 2) fold.trySuccess(())
-        hook(n)
+        hook(n).map(_ => present)
       }
     }
   }

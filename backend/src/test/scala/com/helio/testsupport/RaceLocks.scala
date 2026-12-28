@@ -5,7 +5,8 @@ import slick.jdbc.PostgresProfile.api._
 
 import scala.concurrent.{ExecutionContext, Future}
 
-/** Locks that run one armed racer inside the write's transaction. `site = None`: before the next `lockPipelines`; `Some(s)`: at `choose(s)`. */
+/** Locks that run one armed racer inside the write's transaction. `site = None`: before the next pipeline-row lock of either
+ *  strength (`lockPipelines`, or `lockPipelinesForDelete` for a delete: HEL-2272); `Some(s)`: at `choose(s)`. */
 final class RaceLocks extends PipelineDefinitionLocks {
   private case class Armed(site: Option[LockSite], racer: () => Future[Any])
   @volatile private var armed: Option[Armed] = None
@@ -17,6 +18,8 @@ final class RaceLocks extends PipelineDefinitionLocks {
   }
   override def lockPipelines(site: LockSite, ids: Seq[String])(implicit e: ExecutionContext): DBIO[Boolean] =
     fireIf(_.isEmpty).flatMap(_ => super.lockPipelines(site, ids))
+  override def lockPipelinesForDelete(site: LockSite, ids: Seq[String])(implicit e: ExecutionContext): DBIO[Boolean] =
+    fireIf(_.isEmpty).flatMap(_ => super.lockPipelinesForDelete(site, ids))
   override def choose[A](site: LockSite, action: => DBIO[A], otherwise: => DBIO[A]): DBIO[A] =
     fireIf(_.contains(site))(ExecutionContext.parasitic).flatMap(_ => super.choose(site, action, otherwise))(ExecutionContext.parasitic)
 }

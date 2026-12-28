@@ -31,8 +31,9 @@ assigned to no leg or to more than one, or if the set of specs a leg is about to
 
 ### Requirement: e2e shard assignment is weighted from CI evidence
 Shard assignment SHALL be a deterministic function of the discovered spec files and a checked-in per-spec weight table
-derived from CI Playwright reports (not local runs). Specs absent from the table SHALL receive a defined default
-weight. The table SHALL be regenerable from CI artifacts by a documented command. When the regeneration is given the
+derived from CI Playwright reports (not local runs). Specs absent from the table SHALL receive a cautious default
+weight: the 75th percentile of the rows for currently discovered specs, so that a new spec is more likely to leave its leg
+with slack than to overload it, and SHALL be printed as defaulted. The table SHALL be regenerable from CI artifacts by a documented command. When the regeneration is given the
 current discovered test list, each test result in a report SHALL be weighted to a current spec file by its title path
 (the describe chain plus the test title, excluding the file-level suite and the project) as follows: to the
 file the report names if that file still contains a test with the same title path; otherwise to the one current file
@@ -58,6 +59,10 @@ file is no longer discovered SHALL be left out of the table and named on the reg
 #### Scenario: Regeneration without the test list is unchanged
 - **WHEN** the table is regenerated without the current test list
 - **THEN** each result is weighted to the file its report names, exactly as before this change
+
+#### Scenario: A spec without a row is weighed cautiously
+- **WHEN** a discovered spec has no row in the weight table
+- **THEN** it is packed at the 75th percentile of the discovered specs' rows and the plan names it as defaulted
 
 ### Requirement: e2e shard balance is measured in CI
 A change to e2e shard assignment SHALL report, from at least five sequential CI runs measured through the GitHub API,
@@ -98,8 +103,10 @@ the planned spread being bounded and the measured imbalance only being reported,
 ### Requirement: e2e CI legs keep headroom under the job timeout
 The e2e CI matrix SHALL have enough legs that, across 5 consecutive main-branch CI runs in which every e2e leg
 succeeded, the slowest e2e leg's wall time (job `completedAt - startedAt` from the GitHub API) is at most 20 minutes.
-The leg count is an owner decision recorded with the change that sets it (14 legs since the HEL-2093 owner ruling of
-2026-12-12, up from 12 under HEL-2087); the job `timeout-minutes` SHALL NOT be raised to meet this requirement. A change to the leg count SHALL
+A `main` run that reused a PR result (`ci-main-result-reuse`) runs no e2e leg and is not one of them.
+The leg count is an owner decision recorded with the change that sets it (17 legs since the HEL-2263 owner ruling of
+2026-12-25, up from 14 under HEL-2093). It SHALL be set by the e2e job's matrix list in the CI workflow; the planning
+command SHALL take its default from that list, and a check SHALL fail when `max-parallel` differs from the list's length; the job `timeout-minutes` SHALL NOT be raised to meet this requirement. A change to the leg count SHALL
 also be measured on at least 5 counting CI runs of that change (every e2e leg succeeded and every leg's test report
 and runner record is present), reporting per run the slowest and mean leg wall time and, per leg, the CPU model from
 that leg's runner record. Every such measurement (before and after) SHALL also report leg wall time grouped by CPU
@@ -125,6 +132,9 @@ it as measured.
 > and the owner accepted that too (accept-and-deliver). The post-merge main watch is the confirming measurement and is not claimed by
 > this change.
 
+> Delivery note (HEL-2263, 17 legs, 2026-12-26): not measured yet. The owner asked for no CI runs that night, so both
+> the five counting runs of this change and the five consecutive main runs after it are still to come.
+
 #### Scenario: Headroom measured on main
 - **WHEN** 5 consecutive all-green main runs complete after a change to the leg count
 - **THEN** the slowest e2e leg in each of them is at most 20 minutes, reported as a before/after table with run ids
@@ -144,6 +154,10 @@ it as measured.
 - **THEN** the requirement is reported as not met with the measured table, naming the leg's CPU model and its leg factor
   against the run's other legs as the stated cause, and the leg count or per-leg cost is revisited rather than the
   timeout raised
+
+#### Scenario: The leg count has one source
+- **WHEN** the matrix list is changed and `max-parallel` keeps its old value
+- **THEN** the check fails and names both values, and the planning command's default already follows the list
 
 ### Requirement: Each e2e CI leg records the runner it ran on
 Each e2e CI leg SHALL record, as an artifact separate from its test report, the runner's CPU model, vCPU count and total
