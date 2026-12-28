@@ -55,6 +55,15 @@ class OutputHistoryBatchedThinSpec extends AnyWordSpec with Matchers with Before
 
   private def survivorIds(): Set[String] = awaitDb(db.run(sql"SELECT id::text FROM output_snapshot_history".as[String])).toSet
 
+  private def keepSeed(): Unit =
+    awaitDb(db.run(DBIO.seq(sqlu"DROP TABLE IF EXISTS thin_seed", sqlu"CREATE TABLE thin_seed AS TABLE output_snapshot_history")))
+
+  private def restoreSeed(): Unit = {
+    clear()
+    awaitDb(db.run(sqlu"INSERT INTO output_snapshot_history SELECT * FROM thin_seed"))
+    ()
+  }
+
   /** The oracle's survivors: the old statements run in a transaction that is rolled back. */
   private def oracleSurvivors(caps: Map[UserTier, Duration], protectedNewest: Int): Set[String] = {
     val probe = OldSingleStatementThin.run(now, policy, caps, protectedNewest)
@@ -97,13 +106,20 @@ class OutputHistoryBatchedThinSpec extends AnyWordSpec with Matchers with Before
         ThinBatchLimits(1000, 1000000, 1000), ThinBatchLimits(1000, 10, 1000), ThinBatchLimits(1000, 120, 1000)
       )
       val capSets = Seq[Map[UserTier, Duration]](fullCaps, Map(UserTier.Free -> Duration.ofDays(30)), Map.empty)
-      for (trial <- 0 until 12; protectedNewest <- Seq(0, 5, 101); shape <- shapes) {
+      for (trial <- 0 until 12; protectedNewest <- Seq(0, 5, 101)) {
+        // One seeding and one oracle result per combination; every batch shape thins an identical copy of those rows.
         clear()
         seedRandom(fixtureOutputs, new Random(trial * 1000L + protectedNewest))
+        val seeded = survivorIds()
         val caps = capSets(trial % capSets.size)
         val expected = oracleSurvivors(caps, protectedNewest)
-        withClue(s"trial=$trial protected=$protectedNewest shape=$shape caps=${caps.keys}: ") {
-          batchedSurvivors(caps, protectedNewest, shape) shouldBe expected
+        keepSeed()
+        for (shape <- shapes) {
+          restoreSeed()
+          withClue(s"trial=$trial protected=$protectedNewest shape=$shape caps=${caps.keys}: ") {
+            survivorIds() shouldBe seeded
+            batchedSurvivors(caps, protectedNewest, shape) shouldBe expected
+          }
         }
       }
     }

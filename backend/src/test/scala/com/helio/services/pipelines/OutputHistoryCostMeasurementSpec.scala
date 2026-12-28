@@ -30,10 +30,15 @@ import scala.concurrent.{Await, ExecutionContext, Future}
 /** HEL-1271 per-run cost measurement (NOT a gate: it asserts only that history adds work, never a
  *  threshold -- timings are single-machine and flaky as assertions). Runs one real pipeline over a
  *  ~1000-row node with a metric and a chart Output, with and without the history repository, and
- *  prints JDBC statement / batch counts, wall time and reducer CPU time (median of 7). */
+ *  prints JDBC statement / batch counts, wall time and reducer CPU time (median of 7 with `HELIO_MEASURE=1`, one sample without). */
 class OutputHistoryCostMeasurementSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll {
 
   private implicit val ec: ExecutionContext = ExecutionContext.global
+
+  // The medians are worth printing only as an opt-in measurement (HELIO_MEASURE=1). Without it each side is run once, with no warm-up:
+  // the statement counts the assertion compares are the same on every run.
+  private val measuring = sys.env.get("HELIO_MEASURE").contains("1")
+  private val Samples   = if (measuring) 7 else 1
 
   private val statements = new AtomicInteger(0)
   private val batches    = new AtomicInteger(0)
@@ -120,8 +125,8 @@ class OutputHistoryCostMeasurementSpec extends AnyWordSpec with Matchers with Be
 
       def measure(withHistory: Boolean): (Long, Long, Long) = {
         val svc = service(withHistory)
-        await(svc.submit(pid, isDry = false, user)) // warm-up, discarded
-        val samples = (1 to 7).map { _ =>
+        if (measuring) await(svc.submit(pid, isDry = false, user)) // warm-up, discarded
+        val samples = (1 to Samples).map { _ =>
           statements.set(0); batches.set(0)
           val t0 = System.nanoTime()
           await(svc.submit(pid, isDry = false, user)) shouldBe a[Right[_, _]]
@@ -144,12 +149,12 @@ class OutputHistoryCostMeasurementSpec extends AnyWordSpec with Matchers with Be
         OutputSummaryReducer.summarize(rows, OutputKind.Chart, chartCfg)
         (System.nanoTime() - t0) / 1000
       }
-      (1 to 20).foreach(_ => cpuMicros()) // JIT warm-up
-      val reducerUs = median((1 to 7).map(_ => cpuMicros()))
+      if (measuring) (1 to 20).foreach(_ => cpuMicros()) // JIT warm-up
+      val reducerUs = median((1 to Samples).map(_ => cpuMicros()))
 
       // scalastyle:off println
       println(
-        s"""[HEL-1271 cost] rows=${rows.size} outputs=2 (metric+chart), median of 7 runs
+        s"""[HEL-1271 cost] rows=${rows.size} outputs=2 (metric+chart), median of $Samples runs
            |[HEL-1271 cost] without history: wall=${msOff}ms statements=$stmtOff batches=$batchOff
            |[HEL-1271 cost] with history:    wall=${msOn}ms statements=$stmtOn batches=$batchOn
            |[HEL-1271 cost] delta: wall=${msOn - msOff}ms statements=+${stmtOn - stmtOff} batches=+${batchOn - batchOff}; reducer cpu (both Outputs)=${reducerUs}us""".stripMargin

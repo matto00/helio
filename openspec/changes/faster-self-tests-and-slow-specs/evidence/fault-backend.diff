@@ -1,0 +1,155 @@
+--- a/backend/src/main/scala/com/helio/services/pipelines/draftpreview/DraftPreviewLimits.scala
++++ b/backend/src/main/scala/com/helio/services/pipelines/draftpreview/DraftPreviewLimits.scala
+@@ -29 +29 @@
+-  val MaxLiveCells: Long = 1800000L
++  val MaxLiveCells: Long = 3600000L
+--- a/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
++++ b/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
+@@ -85 +85 @@
+-    lazy val deadline = system.classicSystem.scheduler.scheduleOnce(timeout)(abort())
++    lazy val deadline = system.classicSystem.scheduler.scheduleOnce(timeout + scala.concurrent.duration.DurationInt(10).seconds)(abort())
+--- a/backend/src/main/scala/com/helio/domain/connectors/SqlConnectDeadline.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/SqlConnectDeadline.scala
+@@ -41 +41 @@
+-    SqlConnectDeadline.after(leftNanos, TimeUnit.NANOSECONDS)(sockets.expire())
++    SqlConnectDeadline.after(leftNanos + 5000000000L, TimeUnit.NANOSECONDS)(sockets.expire())
+--- a/backend/src/main/scala/com/helio/domain/connectors/GuardedObjectFetch.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/GuardedObjectFetch.scala
+@@ -96 +96 @@
+-        val deadline = system.classicSystem.scheduler.scheduleOnce(timeout) {
++        val deadline = system.classicSystem.scheduler.scheduleOnce(timeout + 3.seconds) {
+--- a/backend/src/main/scala/com/helio/api/ApiRoutesCoreWiring.scala
++++ b/backend/src/main/scala/com/helio/api/ApiRoutesCoreWiring.scala
+@@ -195 +195 @@
+-    draftPreviewConfig.requestsPerWindow,
++    draftPreviewConfig.requestsPerWindow + 1,
+--- a/backend/src/main/scala/com/helio/domain/connectors/RestRowShape.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/RestRowShape.scala
+@@ -82 +82 @@
+-    JsObject(VectorMap.from(columns.iterator.zipWithIndex.map { case (name, i) => name -> blankAsNull(cells.lift(i).getOrElse(JsNull)) }))
++    JsObject(scala.collection.immutable.ListMap.from(columns.iterator.zipWithIndex.map { case (name, i) => name -> blankAsNull(cells.lift(i).getOrElse(JsNull)) }))
+--- a/backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala
++++ b/backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala
+@@ -223 +223 @@
+-  val SourceRowsRequestWaitSeconds: Int    = 10
++  val SourceRowsRequestWaitSeconds: Int    = 22
+--- a/backend/src/main/resources/application.conf
++++ b/backend/src/main/resources/application.conf
+@@ -115 +115 @@
+-  connectionTimeout = 5000
++
+--- a/backend/src/main/scala/com/helio/domain/insights/InsightContextBuilder.scala
++++ b/backend/src/main/scala/com/helio/domain/insights/InsightContextBuilder.scala
+@@ -189 +189 @@
+-      JsObject(if (SourceReadLimits.tooManySameHash(cells.map(_._1))) LinkedNameMap.from(cells) else cells.toMap)
++      JsObject(if (false) LinkedNameMap.from(cells) else cells.toMap)
+--- a/backend/src/main/scala/com/helio/domain/engine/RequestNameLimits.scala
++++ b/backend/src/main/scala/com/helio/domain/engine/RequestNameLimits.scala
+@@ -23 +23 @@
+-    if (SourceReadLimits.tooManySameHash(names)) Some(Message) else None
++    { names.toSet[String]; if (SourceReadLimits.tooManySameHash(names)) Some(Message) else None }
+--- a/backend/src/main/scala/com/helio/domain/steps/PivotStep.scala
++++ b/backend/src/main/scala/com/helio/domain/steps/PivotStep.scala
+@@ -154 +154 @@
+-      if (SourceReadLimits.tooManySameHash(valueColumns.iterator.map(_._1).toSeq)) LinkedNameMap.from(indexMap.iterator ++ valueColumns.iterator)
++      if (SourceReadLimits.tooManySameHash(valueColumns.iterator.map(_._1).toSeq)) { valueColumns.iterator.map(_._1).toSet; LinkedNameMap.from(indexMap.iterator ++ valueColumns.iterator) }
+--- a/backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala
++++ b/backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala
+@@ -80 +80 @@
+-  private val BytesPerValue         = 82L
++  private val BytesPerValue         = 90L
+--- a/backend/src/main/scala/com/helio/domain/connectors/BigQueryTypes.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/BigQueryTypes.scala
+@@ -33 +33 @@
+-    BqField(s("name").getOrElse(""), s("type").getOrElse("STRING"), s("mode").getOrElse("NULLABLE"), parseSchema(f))
++    BqField(s("name").getOrElse(""), s("type").getOrElse("STRING"), s("mode").getOrElse("NULLABLE"), Vector.empty)
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/DebounceDeliveryOps.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/DebounceDeliveryOps.scala
+@@ -58 +58 @@
+-              nextDeliveryTime(pipelineId, owner, now, notBefore = Some(retryAfter)).flatMap { due =>
++              DBIO.successful(retryAfter).flatMap { due =>
+--- a/backend/src/main/scala/com/helio/services/sources/WebhookIngestSettings.scala
++++ b/backend/src/main/scala/com/helio/services/sources/WebhookIngestSettings.scala
+@@ -32 +32 @@
+-  val BodyReadDeadline: FiniteDuration = 10.seconds
++  val BodyReadDeadline: FiniteDuration = 16.seconds
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/HistoryThinBatching.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/HistoryThinBatching.scala
+@@ -105 +105 @@
+-    val deleteAbove  = protectedNewest + 1
++    val deleteAbove  = protectedNewest
+--- a/backend/src/main/scala/com/helio/api/routes/pipelines/DraftPreviewRoutes.scala
++++ b/backend/src/main/scala/com/helio/api/routes/pipelines/DraftPreviewRoutes.scala
+@@ -144 +144 @@
+-        rateLimit.rateLimit(config.requestsPerWindow) {
++        rateLimit.rateLimit(config.requestsPerWindow + 1) {
+--- a/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
++++ b/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
+@@ -85 +85 @@
+-    lazy val deadline = system.classicSystem.scheduler.scheduleOnce(timeout)(abort())
++    lazy val deadline = system.classicSystem.scheduler.scheduleOnce(timeout + scala.concurrent.duration.DurationInt(10).seconds)(abort())
+--- a/backend/src/main/scala/com/helio/domain/connectors/RestRequestIssuer.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/RestRequestIssuer.scala
+@@ -221 +221 @@
+-        case Some(timeout) => response.entity.toStrict(timeout, limit).map(entity => Right((entity, response)))
++        case Some(timeout) => response.entity.toStrict(timeout + scala.concurrent.duration.DurationInt(10).seconds, limit).map(entity => Right((entity, response)))
+--- a/backend/src/main/scala/com/helio/services/sources/ContentSourceSupport.scala
++++ b/backend/src/main/scala/com/helio/services/sources/ContentSourceSupport.scala
+@@ -238 +238 @@
+-              response.entity.toStrict(timeout, fetchSizeLimitBytes).map(entity => Right(entity.data.toArray))
++              response.entity.toStrict(timeout + scala.concurrent.duration.DurationInt(10).seconds, fetchSizeLimitBytes).map(entity => Right(entity.data.toArray))
+--- a/backend/src/main/scala/com/helio/domain/connectors/GuardedObjectFetch.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/GuardedObjectFetch.scala
+@@ -96 +96 @@
+-        val deadline = system.classicSystem.scheduler.scheduleOnce(timeout) {
++        val deadline = system.classicSystem.scheduler.scheduleOnce(timeout + 3.seconds) {
+--- a/backend/src/main/scala/com/helio/domain/connectors/GuardedObjectFetch.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/GuardedObjectFetch.scala
+@@ -58 +58 @@
+-        response.entity.toStrict(timeout, maxBytes).map(e => Right(e.data.toArray))
++        response.entity.toStrict(timeout + 3.seconds, maxBytes).map(e => Right(e.data.toArray))
+--- a/backend/src/main/scala/com/helio/domain/connectors/RestRowShape.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/RestRowShape.scala
+@@ -82 +82 @@
+-    JsObject(VectorMap.from(columns.iterator.zipWithIndex.map { case (name, i) => name -> blankAsNull(cells.lift(i).getOrElse(JsNull)) }))
++    ; { Thread.sleep(15); JsObject(VectorMap.from(columns.iterator.zipWithIndex.map { case (name, i) => name -> blankAsNull(cells.lift(i).getOrElse(JsNull)) })) }
+--- a/backend/src/main/scala/com/helio/domain/connectors/BigQueryRowEstimate.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/BigQueryRowEstimate.scala
+@@ -24 +24 @@
+-  val HeapMargin: Double = 1.10
++  val HeapMargin: Double = 1.0
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineAutoRunDebounceRepository.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineAutoRunDebounceRepository.scala
+@@ -144 +144 @@
+-      sqlu"""DELETE FROM pipeline_auto_run_debounce WHERE pipeline_id = ${pipelineId.value} AND claimed_at = $claimedTs"""
++      sqlu"""DELETE FROM pipeline_auto_run_debounce WHERE pipeline_id = ${pipelineId.value} AND claimed_at = $claimedTs AND false"""
+--- a/backend/src/main/scala/com/helio/services/sources/StoredSchemaLists.scala
++++ b/backend/src/main/scala/com/helio/services/sources/StoredSchemaLists.scala
+@@ -83 +83 @@
+-    within(refs, () => (SqlRowsClaim.default, 0L))(f)
++    within(refs, () => (SqlRowsClaim(new com.helio.domain.connectors.WeightedReadPool(SourceReadLimits.SourceRowsPoolBytes), () => com.helio.domain.connectors.ClaimBudget.request()), 0L))(f)
+--- a/backend/src/main/scala/com/helio/services/sources/SourceWebhookOps.scala
++++ b/backend/src/main/scala/com/helio/services/sources/SourceWebhookOps.scala
+@@ -39 +39 @@
+-  private lazy val webhookEngine = new InProcessPipelineEngine(fileSystem = null, rowsPoolOverride = webhookRowsPool)
++  private lazy val webhookEngine = new InProcessPipelineEngine(fileSystem = null, rowsPoolOverride = new com.helio.domain.connectors.WeightedReadPool(16L * 1024 * 1024))
+--- a/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
+@@ -38 +38 @@
+-    if (overdue && result.isLeft) Left(timeoutMessage) else result
++    result
+--- a/backend/src/main/resources/application.conf
++++ b/backend/src/main/resources/application.conf
+@@ -161 +161 @@
+-    connectionTimeout = 5000
++
+--- a/backend/src/test/scala/com/helio/services/pipelines/OutputHistoryCostMeasurementSpec.scala
++++ b/backend/src/test/scala/com/helio/services/pipelines/OutputHistoryCostMeasurementSpec.scala
+@@ -123 +123 @@
+-        outputHistoryRepo = if (withHistory) new OutputHistoryRepository(ctx) else null
++        outputHistoryRepo = null
+--- a/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
+@@ -71 +71 @@
+-  val timeoutMessage: String = s"$readLabel read did not finish within ${totalTimeout.toSeconds} s"
++  val timeoutMessage: String = s"$readLabel read did not finish within ${totalTimeout.toSeconds + 1} s"

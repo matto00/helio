@@ -14,3 +14,17 @@
 - `scripts/dev-data/psql.cjs` — own timer, cleared on `error` and `close`
 - `scripts/dev-data/selftest/{cases-refusals,harness}.mjs` — a missing psql ends the process within 10 s
 - `CONTRIBUTING.md`, `MISTAKES.md` — report-only commits and where the sbt selftest runs
+
+## Slow backend specs (tasks 1.1 backend part, 2.x); paths under `backend/src/test/scala/com/helio/`
+
+- `testsupport/TogetherCases.scala`, `TogetherCasesSpec.scala` — new: start waiting cases together; its own spec
+- `domain/connectors/{RestReadDeadline,SqlConnectDeadlineStall,GuardedObjectFetchDeadline}Spec.scala` — cases grouped with the helper; `using` renamed `serving` in two (Scala reads `(using ...)` as a using clause)
+- `infrastructure/persistence/DatabaseConnectionTimeoutSpec.scala` — reads both pools built from the real `application.conf`, no waiting
+- `api/routes/pipelines/DraftPreviewHeapSpec.scala` — one run per shape, two more over 86 MB
+- `testsupport/RequestCpu.scala` — fast path at half the limit, else the old pairs and triples
+- `domain/connectors/{DefaultReadHeap,BigQueryReadHeap}Spec.scala` — forced GC and sampling only with `HELIO_MEASURE=1`; two always-run schema assertions
+- `domain/connectors/RestRowShapeCornersSpec.scala`, `services/pipelines/OutputHistoryCostMeasurementSpec.scala` — no warm-up repeats
+- `services/pipelines/{WebhookAutoRunPileup,AutoRunTwoInstanceDeadline}Spec.scala` — 4 s steps; five trials side by side
+- `infrastructure/persistence/pipelines/OutputHistoryBatchedThinSpec.scala` — one seed and oracle result per combination, restored by copy
+- `api/routes/pipelines/{DraftPreviewLimiterAuth,WideSchemaStepClaim}Spec.scala`, `services/sources/SourceRowsSampleBusySpec.scala` — smaller limit; waits overlap
+- `api/routes/sources/{WebhookIngestCapacity,WebhookIngestBounds}Spec.scala` — the 408 checks moved to Capacity, the Bounds copy removed; preview wait overlaps the stalled sender

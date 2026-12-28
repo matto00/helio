@@ -6,6 +6,9 @@ import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
 import java.time.Instant
+import java.util.concurrent.Executors
+import scala.concurrent.duration._
+import scala.concurrent.{Await, ExecutionContext, Future}
 
 /** HEL-1167 (design.md Verification 2 and 3): two independent instance stacks on one database. The deadline spec splits ten
  *  writes across both within two seconds and asserts one run at the deadline; the exclusivity spec forces the interleaving
@@ -14,6 +17,11 @@ class AutoRunTwoInstanceDeadlineSpec extends AnyWordSpec with Matchers with Auto
 
   private val DebounceSeconds = 5L
 
+  /** Time between the starts of two side-by-side trials, and so between their deadlines. A tick claims EVERY due row, so the deadlines
+   *  are kept further apart than the 300 ms after which a trial's own tick runs: that tick cannot find the next trial's row due, and
+   *  each trial still races its own wake against a tick. */
+  private val TrialSpacingMillis = 500L
+
   "two instances sharing one database" should {
 
     "submit exactly one run at the deadline for ten writes split across both within two seconds (5 trials)" in {
@@ -21,7 +29,7 @@ class AutoRunTwoInstanceDeadlineSpec extends AnyWordSpec with Matchers with Auto
       val owner = seedUser()
       val a = newInstance(DebounceSeconds)
       val b = newInstance(DebounceSeconds)
-      (1 to 5).foreach { trial =>
+      def runTrial(trial: Int): Unit = {
         val dsId = seedDataset(owner)
         val pid  = seedPipeline(owner, dsId)
 
@@ -50,7 +58,17 @@ class AutoRunTwoInstanceDeadlineSpec extends AnyWordSpec with Matchers with Auto
           runCount(pid) shouldBe 1
           debounceRowCount(pid) shouldBe 0
         }
+        ()
       }
+
+      // The five trials overlap, each on a thread of its own (they block); all of them finish before any failure is rethrown.
+      val threads = Executors.newFixedThreadPool(5)
+      try {
+        val trials = (1 to 5).map { trial =>
+          Future { Thread.sleep((trial - 1) * TrialSpacingMillis); runTrial(trial) }(ExecutionContext.fromExecutor(threads))
+        }
+        trials.map(Await.ready(_, 60.seconds)).foreach(_.value.get.get)
+      } finally threads.shutdown()
     }
 
     "give exactly one run when a held claim is raced by the other instance's wake pass" in {

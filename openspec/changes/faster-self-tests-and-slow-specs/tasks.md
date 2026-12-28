@@ -7,18 +7,18 @@
 
 ## 1. Baseline
 
-- [ ] 1.1 Before-timings: credential self-test, dev-data self-test, sbt hang self-test, D3 specs, D6 classes (2 runs each; CI medians beside them)
+- [x] 1.1 Before-timings: credential self-test, dev-data self-test, sbt hang self-test, D3 specs, D6 classes (2 runs each; CI medians beside them)
 
 ### Backend
 
 ## 2. Backend specs
 
-- [ ] 2.1 D5: DatabaseConnectionTimeoutSpec reads the pools of the real application.conf; red with each line deleted
-- [ ] 2.2 Shared helper that starts a group of waiting cases together (contract in D3), its own small spec; the three deadline specs use it
-- [ ] 2.3 DraftPreviewHeap, RequestCpu, DefaultReadHeap, BigQueryReadHeap, OutputHistoryCostMeasurement, RestRowShapeCorners
-- [ ] 2.4 WebhookAutoRunPileup, AutoRunTwoInstanceDeadline, OutputHistoryBatchedThin, DraftPreviewLimiterAuth
-- [ ] 2.5 WideSchemaStepClaim, SourceRowsSampleBusy, WebhookIngestCapacity; move the 408 checks, then drop the Bounds copy
-- [ ] 2.6 One red run per D3 row on its deliberate fault; overlap specs 5 green runs with a heavy JVM beside them
+- [x] 2.1 D5: DatabaseConnectionTimeoutSpec reads the pools of the real application.conf; red with each line deleted
+- [x] 2.2 Shared helper that starts a group of waiting cases together (contract in D3), its own small spec; the three deadline specs use it
+- [x] 2.3 DraftPreviewHeap, RequestCpu, DefaultReadHeap, BigQueryReadHeap, OutputHistoryCostMeasurement, RestRowShapeCorners
+- [x] 2.4 WebhookAutoRunPileup, AutoRunTwoInstanceDeadline, OutputHistoryBatchedThin, DraftPreviewLimiterAuth
+- [x] 2.5 WideSchemaStepClaim, SourceRowsSampleBusy, WebhookIngestCapacity; move the 408 checks, then drop the Bounds copy
+- [x] 2.6 One red run per D3 row on its deliberate fault; overlap specs 5 green runs with a heavy JVM beside them
 
 ## 3. Finished migrations
 

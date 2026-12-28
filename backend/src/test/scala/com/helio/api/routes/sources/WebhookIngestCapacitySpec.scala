@@ -3,7 +3,7 @@ package com.helio.api.routes.sources
 import com.helio.domain.connectors.{DefaultReadPools, PrincipalSlots, WeightedReadPool}
 import com.helio.domain.model.{DataSourceId, UserId}
 import com.helio.services.sources.WebhookIngestSettings
-import com.helio.testsupport.{RootLogCapture, WebhookIngestFixture}
+import com.helio.testsupport.{Reply, RootLogCapture, WebhookIngestFixture}
 import org.apache.pekko.http.scaladsl.model._
 import org.apache.pekko.stream.scaladsl.Source
 import org.apache.pekko.util.ByteString
@@ -12,8 +12,8 @@ import spray.json._
 import java.net.InetAddress
 import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
-import scala.concurrent.Await
 import scala.concurrent.duration._
+import scala.concurrent.{Await, Future}
 import scala.jdk.CollectionConverters._
 
 /** HEL-604: the capacity, budget and per-address bounds of a delivery over injected pools, the one lookup a refusal costs, and the call point
@@ -51,6 +51,19 @@ class WebhookIngestCapacitySpec extends WebhookIngestFixture {
   private def from(request: HttpRequest, address: String): HttpRequest =
     request.addAttribute(AttributeKeys.remoteAddress, RemoteAddress(InetAddress.getByName(address)))
 
+  /** A preview sent while the rows pool is full, which releases the pool when answered. It waits out the rows budget, so the stalled-sender case
+   *  starts it early and the two waits overlap; the preview case below reads its answer (and starts it itself when run alone). */
+  private def previewOnFullRowsPool: Future[Reply] = sentPreview.getOrElse {
+    val (id, token) = newHook()
+    post(id, token, Good).status shouldBe 200
+    Await.result(rows.acquire(rows.capacity, 1.second).future, 2.seconds) shouldBe true
+    val answer = sendF(req(HttpMethods.GET, s"/api/sources/$id/preview", userA)).andThen { case _ => rows.release(rows.capacity) }(system.dispatcher)
+    sentPreview = Some(answer)
+    answer
+  }
+
+  private var sentPreview = Option.empty[Future[Reply]]
+
   "a delivery" should {
     "release everything it held after a stored delivery, a refused body and a stalled sender" in {
       val (id, token) = newHook()
@@ -58,8 +71,13 @@ class WebhookIngestCapacitySpec extends WebhookIngestFixture {
       nothingHeld(userA)
       post(id, token, "[").status shouldBe 400
       nothingHeld(userA)
+      previewOnFullRowsPool
+      // The sender that stops sending is answered within the read deadline, and the source takes the next delivery.
+      val started = System.nanoTime()
       send(streamed(id, token, Source.single(ByteString("[")).concat(Source.maybe[ByteString]))).status shouldBe 408
+      (System.nanoTime() - started).nanos should be < 15.seconds
       nothingHeld(userA)
+      post(id, token, Good).status shouldBe 200
     }
 
     "be refused as too dense over the budget, before it is parsed" in {
@@ -99,10 +117,7 @@ class WebhookIngestCapacitySpec extends WebhookIngestFixture {
 
   "a preview" should {
     "be answered the busy 503 when the rows pool is full" in {
-      val (id, token) = newHook()
-      post(id, token, Good).status shouldBe 200
-      Await.result(rows.acquire(rows.capacity, 1.second).future, 2.seconds) shouldBe true
-      val reply = try send(req(HttpMethods.GET, s"/api/sources/$id/preview", userA)) finally rows.release(rows.capacity)
+      val reply = Await.result(previewOnFullRowsPool, 30.seconds)
       reply.status shouldBe 503
       reply.headers.map(_._1.toLowerCase) should contain("retry-after")
       rows.inUse shouldBe 0L

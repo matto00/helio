@@ -3,6 +3,7 @@ package com.helio.domain.connectors
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.ConnectorRepository
 import com.helio.services.sources.ContentSourceSupport
+import com.helio.testsupport.{TogetherCases, TogetherCasesSupport}
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.Behaviors
 import org.scalatest.BeforeAndAfterAll
@@ -16,7 +17,7 @@ import scala.concurrent.{Await, ExecutionContext, Future}
 
 /** One deadline covers connect, TLS, response headers and body of every REST read, REST connection test and URL source fetch. When it passes the
  *  caller gets the curated error, the SERVER sees the connection close and no capacity stays held. Real loopback sockets ([[StallingServer]]). */
-class RestReadDeadlineSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll {
+class RestReadDeadlineSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll with TogetherCasesSupport {
 
   private implicit val system: ActorSystem[Nothing] = ActorSystem[Nothing](Behaviors.empty[Nothing], "rest-read-deadline-spec")
   private implicit val ec: ExecutionContext         = system.executionContext
@@ -100,7 +101,7 @@ class RestReadDeadlineSpec extends AnyWordSpec with Matchers with BeforeAndAfter
     }
   }
 
-  private def using(server: StallingServer)(body: (StallingServer, Fixture) => Unit): Unit =
+  private def serving(server: StallingServer)(body: (StallingServer, Fixture) => Unit): Unit =
     try body(server, new Fixture(server)) finally server.close()
 
   /** The call's answer, which must arrive at the deadline: not before it and not later than the margin after it. */
@@ -114,41 +115,45 @@ class RestReadDeadlineSpec extends AnyWordSpec with Matchers with BeforeAndAfter
   private val PagingError = "Pagination exceeded its 2 s total time budget after 0 completed pages"
   private val TestError   = "The server did not respond within 2 seconds."
 
+  /** The longest any one case may take, its own waits included; the deadline bounds themselves are in [[atDeadline]]. */
+  private val CaseLimit = 30.seconds
+
   stalls.foreach { case (name, server) =>
+    val group = new TogetherCases(CaseLimit)
     s"a server that $name" should {
-      "fail a single REST GET at the deadline, close the connection and free the slot and reservation" in using(server()) { (s, f) =>
+      "fail a single REST GET at the deadline, close the connection and free the slot and reservation".startedWith(group)(serving(server()) { (s, f) =>
         atDeadline(f.single("GET")) shouldBe Left("Request failed")
         f.assertCapacityFree()
         s.clientClosedWithin(CloseWait) shouldBe true
-      }
+      })
 
-      "fail a single REST POST at the deadline and close the connection" in using(server()) { (s, f) =>
+      "fail a single REST POST at the deadline and close the connection".startedWith(group)(serving(server()) { (s, f) =>
         atDeadline(f.single("POST")) shouldBe Left("Request failed")
         f.assertCapacityFree()
         s.clientClosedWithin(CloseWait) shouldBe true
-      }
+      })
 
-      "fail an opt-in REST read at the deadline, close the connection and free the permit" in using(server()) { (s, f) =>
+      "fail an opt-in REST read at the deadline, close the connection and free the permit".startedWith(group)(serving(server()) { (s, f) =>
         atDeadline(f.read(maxBytes = Some(OptIn))) shouldBe Left("Request failed")
         f.assertCapacityFree()
         s.clientClosedWithin(CloseWait) shouldBe true
-      }
+      })
 
-      "fail a paged read at its budget and close the connection" in using(server()) { (s, f) =>
+      "fail a paged read at its budget and close the connection".startedWith(group)(serving(server()) { (s, f) =>
         atDeadline(f.read(pagination = Some(RestPagination.Page(pageParam = Some("page"))))) shouldBe Left(PagingError)
         s.clientClosedWithin(CloseWait) shouldBe true
         eventuallyFree(f)
-      }
+      })
 
-      "fail a connection test at its deadline and close the connection" in using(server()) { (s, f) =>
+      "fail a connection test at its deadline and close the connection".startedWith(group)(serving(server()) { (s, f) =>
         atDeadline(f.connectionTest()) shouldBe Left(TestError)
         s.clientClosedWithin(CloseWait) shouldBe true
-      }
+      })
 
-      "fail a URL fetch at the deadline and close the connection" in using(server()) { (s, f) =>
+      "fail a URL fetch at the deadline and close the connection".startedWith(group)(serving(server()) { (s, f) =>
         atDeadline(f.fetchUrl(url(s))) shouldBe Left("Request failed")
         s.clientClosedWithin(CloseWait) shouldBe true
-      }
+      })
     }
   }
 
@@ -158,27 +163,30 @@ class RestReadDeadlineSpec extends AnyWordSpec with Matchers with BeforeAndAfter
     f.assertCapacityFree()
   }
 
+  /** The retry and TLS cases, which follow the four stall kinds, as one group. */
+  private val rest = new TogetherCases(CaseLimit)
+
   "a GET past its deadline" should {
     Seq("never sends a byte" -> (() => silent), "trickles the headers" -> (() => trickledHeaders)).foreach { case (name, server) =>
-      s"open no further connection, the pool's retries included, when the server $name" in using(server()) { (s, f) =>
+      s"open no further connection, the pool's retries included, when the server $name".startedWith(rest)(serving(server()) { (s, f) =>
         atDeadline(f.single("GET")) shouldBe Left("Request failed")
         s.clientClosedWithin(CloseWait) shouldBe true
         Thread.sleep(RetryWatch.toMillis)
         s.accepted shouldBe 1
-      }
+      })
     }
   }
 
   "a server that accepts TCP and never answers the TLS handshake" should {
-    "fail a single REST GET at the deadline and close the connection" in using(silent) { (s, f) =>
+    "fail a single REST GET at the deadline and close the connection".startedWith(rest)(serving(silent) { (s, f) =>
       atDeadline(f.single("GET", "https")) shouldBe Left("Request failed")
       f.assertCapacityFree()
       s.clientClosedWithin(CloseWait) shouldBe true
-    }
+    })
 
-    "fail a URL fetch at the deadline and close the connection" in using(silent) { (s, f) =>
+    "fail a URL fetch at the deadline and close the connection".startedWith(rest)(serving(silent) { (s, f) =>
       atDeadline(f.fetchUrl(url(s, "https"))) shouldBe Left("Request failed")
       s.clientClosedWithin(CloseWait) shouldBe true
-    }
+    })
   }
 }
