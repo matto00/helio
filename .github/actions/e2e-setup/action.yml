@@ -66,6 +66,37 @@ runs:
           ~/.cache/coursier
         key: sbt-${{ steps.backend-key.outputs.deps }}
         restore-keys: sbt-
+    # HEL-2312: start from the compile output the last push to `main` saved, when the change under test is small
+    # (scripts/ci-e2e-compile-cache.sh). Restore only. In the foreground: sbt must not start while files are being
+    # unpacked. The callers' checkouts need `fetch-depth: 2` for `decide`.
+    - name: Decide whether to restore the backend compile output
+      id: compile-decide
+      if: inputs.caches-only != 'true'
+      shell: bash
+      run: scripts/ci-e2e-compile-cache.sh decide
+    # Same key, prefix and path list as ci.yml `backend-compile` (the path list is part of the entry's version, so
+    # another list never matches); scripts/ci-e2e-compile-cache.selftest.sh fails when they differ.
+    - name: Restore backend compile output
+      id: compile-cache
+      if: inputs.caches-only != 'true' && steps.compile-decide.outputs.restore == 'true'
+      continue-on-error: true
+      uses: actions/cache/restore@v6
+      env:
+        SEGMENT_DOWNLOAD_TIMEOUT_MINS: "1"
+      with:
+        path: |
+          backend/target/out
+          ~/.cache/sbt
+          !backend/target/out/**/test-reports
+        key: backend-compile-v3-${{ runner.os }}-${{ steps.backend-key.outputs.compile }}
+        restore-keys: backend-compile-v3-${{ runner.os }}-
+    - name: Check the restored compile output
+      if: inputs.caches-only != 'true' && steps.compile-decide.outputs.restore == 'true'
+      shell: bash
+      env:
+        MATCHED_KEY: ${{ steps.compile-cache.outputs.cache-matched-key }}
+        RESTORE_OUTCOME: ${{ steps.compile-cache.outcome }}
+      run: scripts/ci-e2e-compile-cache.sh check "$MATCHED_KEY" "$RESTORE_OUTCOME"
     # HEL-1288 — the backend (sbt compile + boot, ~85 s) is the longest non-test step, so it
     # is started in the background right after the sbt cache restores and overlaps the npm /
     # browser steps below; the health wait is a separate, later step that still fails loudly

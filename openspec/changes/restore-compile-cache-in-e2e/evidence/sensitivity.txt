@@ -1,0 +1,11 @@
+READY0=60 f=1 extra restore 0s pull_request n=62 used 36: mean 6.7 min; among used mean 11.6, worst 8.3, negative 0, under5 0
+READY0=60 f=1 extra restore 0s push n=32 used 21: mean 7.2 min; among used mean 11.0, worst 6.0, negative 0, under5 0
+READY0=60 f=1.5 extra restore 0s pull_request n=62 used 36: mean 6.0 min; among used mean 10.3, worst 4.8, negative 0, under5 2
+READY0=60 f=1.5 extra restore 0s push n=32 used 21: mean 6.2 min; among used mean 9.5, worst 2.0, negative 0, under5 3
+READY0=60 f=2 extra restore 0s pull_request n=62 used 36: mean 5.2 min; among used mean 9.0, worst 0.7, negative 0, under5 12
+READY0=60 f=2 extra restore 0s push n=32 used 21: mean 5.2 min; among used mean 7.9, worst -2.0, negative 1, under5 8
+READY0=70 f=1 extra restore 3s pull_request n=62 used 36: mean 4.9 min; among used mean 8.4, worst 4.6, negative 0, under5 1
+READY0=70 f=1 extra restore 3s push n=32 used 21: mean 5.1 min; among used mean 7.8, worst 2.3, negative 0, under5 3
+READY0=60 f=1 extra restore 6s pull_request n=62 used 36: mean 5.7 min; among used mean 9.8, worst 6.5, negative 0, under5 0
+READY0=60 f=1 extra restore 6s push n=32 used 21: mean 6.1 min; among used mean 9.2, worst 4.2, negative 0, under5 1
+replayed runs: 52196669117:44/2 52202642855:44/2 52239446383:75/1 52243676734:75/1 52278792844:4/0 52309336646:0/0 52315408713:0/0 52326580881:0/0 52330782610:0/0 52331027167:0/0 52331126329:0/0 52350585438:0/0 52354010874:0/0 52363287616:4/0 52368388159:4/0

@@ -1,0 +1,22 @@
+run	event	groups	main files	inc_s	R_s	wait_min(ceiling)	saved f=1	saved f=1.5	saved f=2	setup-sbt disk cache min	slowest group change s (f=1.5)
+52196669117	pull_request	17	316	52	13	18.2	3.3	-4.1	-11.5	3.3	40
+52202642855	push	17	316	53	18	17.6	-0.4	-8.0	-15.5	3.2	51
+52239446383	pull_request	18	489	97	14	17.9	-10.5	-25.0	-39.6	3.3	118
+52243676734	push	18	489	64	16	19.6	-3.1	-12.7	-22.3	3.9	77
+52278792844	pull_request	17	24	22	14	21.6	10.2	7.3	4.3	3.3	6
+52309336646	pull_request	18	0	5	12	23.9	16.2	15.5	14.8	3.4	-17
+52315408713	push	17	0	3	13	20.7	15.2	15.0	14.7	3.2	-23
+52326580881	pull_request	18	0	4	10	17.9	11.3	10.7	10.2	3.0	-0
+52330782610	push	18	0	3	16	20.9	13.3	12.9	12.5	3.3	-10
+52331027167	pull_request	18	0	4	13	17.8	12.9	12.7	12.5	3.5	-11
+52331126329	pull_request	18	0	3	16	21.2	13.8	13.4	13.0	3.6	16
+52350585438	push	18	0	3	15	22.5	14.7	14.3	13.9	3.5	-15
+52354010874	pull_request	17	0	4	12	13.0	9.1	9.0	8.8	3.0	12
+52363287616	pull_request	18	24	24	15	16.2	7.2	3.8	0.4	3.5	14
+52368388159	push	18	24	28	19	17.9	3.2	-0.8	-4.7	3.8	26
+mean saved, these runs: f=1: 7.7 min, f=1.5: 4.3 min, f=2: 0.8 min
+pull_request n=62: f=1: mean 7.4, median 9.5, worst -12.4, under 5 min 19, negative 10 | f=1.5: mean 3.8, median 7.1, worst -26.7, under 5 min 24, negative 19 | f=2: mean 0.1, median 4.6, worst -41.0, under 5 min 35, negative 21
+push n=32: f=1: mean 8.0, median 9.7, worst -4.9, under 5 min 7, negative 4 | f=1.5: mean 4.9, median 6.9, worst -14.5, under 5 min 13, negative 7 | f=2: mean 1.6, median 4.0, worst -24.2, under 5 min 18, negative 11
+pull_request n=62 and setup-sbt's own disk cache off: f=1: mean 10.8, median 12.9, worst -9.0, under 5 min 14, negative 5 | f=1.5: mean 7.2, median 10.5, worst -23.3, under 5 min 20, negative 16 | f=2: mean 3.5, median 8.0, worst -37.6, under 5 min 24, negative 19
+push n=32 and setup-sbt's own disk cache off: f=1: mean 11.4, median 13.1, worst -1.5, under 5 min 6, negative 2 | f=1.5: mean 8.2, median 10.3, worst -11.1, under 5 min 8, negative 7 | f=2: mean 5.0, median 7.4, worst -20.8, under 5 min 12, negative 8
+pool: 15 runs, 265 groups; T median 123, other median 62

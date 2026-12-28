@@ -1,0 +1,37 @@
+FAIL decide: 15 main files changed -> restore=true
+FAIL decide: 16 main files changed -> restore=false
+FAIL decide: 8 renames count as 16 files -> restore=false
+FAIL decide: test sources do not count -> restore=true
+FAIL decide: build definition backend/build.sbt -> restore=false
+FAIL decide: build definition backend/project/Extra.scala -> restore=false
+FAIL decide: build definition backend/project/plugins.sbt -> restore=false
+FAIL decide: build definition backend/project/build.properties -> restore=false
+FAIL decide: test weights beside the build definition -> restore=true
+FAIL decide: shallow checkout with no parent commit -> restore=false
+FAIL check: a whole restore is kept and names the restored key
+FAIL check: no key and no target/out -> nothing arrived, nothing deleted
+FAIL check: no matched key but target/out exists (no dangling link) -> thrown away with a warning
+FAIL check: failed restore step -> thrown away with a warning
+FAIL check: key but no target/out -> thrown away with a warning
+FAIL check: key but no store -> thrown away with a warning
+FAIL check: a link that points nowhere -> thrown away with a warning
+FAIL check: outside CI without explicit roots -> refused, nothing deleted
+ok   check: outside CI with only one root -> refused, nothing deleted
+FAIL check: on the runner, roots default to the checkout and $HOME -> thrown away with a warning
+FAIL wiring: decide, restore, check all run before the backend starts
+FAIL wiring: restore key equals backend-compile's
+FAIL wiring: restore restore-keys equals backend-compile's
+FAIL wiring: restore path equals backend-compile's
+FAIL wiring: decide is skipped under caches-only
+FAIL wiring: restore is skipped under caches-only and when decide says no
+FAIL wiring: check is skipped under caches-only and when decide says no
+FAIL wiring: a failed restore does not fail the job
+FAIL wiring: a stuck download is bounded
+FAIL wiring: check gets the matched key and the restore step's outcome
+ok   wiring: the action saves no backend compile entry
+FAIL wiring: ci.yml job e2e checks out with fetch-depth 2
+FAIL wiring: ci.yml job e2e-prod-build checks out with fetch-depth 2
+FAIL wiring: e2e-slow.yml job e2e-slow checks out with fetch-depth 2
+ok   wiring: the jobs that run a backend were found
+FAIL wiring checks
+ci-e2e-compile-cache selftest: 20 FAILED

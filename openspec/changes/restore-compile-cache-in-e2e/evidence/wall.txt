@@ -1,0 +1,21 @@
+run	event	groups	compile s	always: runner min	always: whole run s	guarded: runner min	guarded: whole run s
+52196669117	pull_request	17	52	-3.3	6	0 (not used)	0
+52202642855	push	17	53	0.4	15	0 (not used)	0
+52239446383	pull_request	18	97	10.5	55	0 (not used)	0
+52243676734	push	18	64	3.1	20	0 (not used)	0
+52278792844	pull_request	17	22	-10.2	-23	-10.2	-23
+52309336646	pull_request	18	5	-16.2	-39	-16.2	-39
+52315408713	push	17	3	-15.2	-37	-15.2	-37
+52326580881	pull_request	18	4	-11.3	-35	-11.3	-35
+52330782610	push	18	3	-13.3	-29	-13.3	-29
+52331027167	pull_request	18	4	-12.9	-21	-12.9	-21
+52331126329	pull_request	18	3	-13.8	-31	-13.8	-31
+52350585438	push	18	3	-14.7	-34	-14.7	-34
+52354010874	pull_request	17	4	-9.1	-26	-9.1	-26
+52363287616	pull_request	18	24	-7.2	-16	-7.2	-16
+52368388159	push	18	28	-3.2	8	-3.2	8
+mean of 15 runs: always -7.7 min, -12 s | guarded -8.5 min, -19 s
+pull_request n=62 always: mean saved 7.4 min, median 9.5, worst -12.4, longer in 10, not used in 0
+pull_request n=62 guarded: mean saved 6.7 min, median 9.1, worst 0.0, longer in 0, not used in 26
+push n=32 always: mean saved 8.0 min, median 9.7, worst -4.9, longer in 4, not used in 0
+push n=32 guarded: mean saved 7.2 min, median 9.6, worst 0.0, longer in 0, not used in 11

@@ -81,6 +81,28 @@ out="$(DEV_PORT=7131 BACKEND_PORT="$port" bash "$S" lane-start 2>&1)"; rc=$?
 { [ "$rc" = 1 ] && grep -q "refused: port $port already answers /health" <<< "$out"; }; check "answering BACKEND_PORT refused (exit 1, names the port)" $?
 [ ! -e "$REC" ]; check "refusal on an answering port wrote no record" $?
 
+# 6. HEL-2312: `wait` says how many main source files the group compiled. HEALTH_URL is a file:// URL, so the first poll
+# succeeds; the pgid is one no process can have, and the success path signals nothing.
+echo ok > "$T/health"
+echo 999999999 > "$T/count.pgid"
+compiled() { # $1 = case name, $2 = expected value, rest = log lines
+  local name="$1" want="$2"
+  shift 2
+  printf '%s\n' "$@" > "$T/count.log"
+  out="$(HEALTH_URL="file://$T/health" BACKEND_LOG="$T/count.log" BACKEND_PGIDFILE="$T/count.pgid" bash "$S" wait 2>&1)"; rc=$?
+  { [ "$rc" = 0 ] && grep -qx "e2e-backend: main source files compiled: $want" <<< "$out"; }; check "wait: $name -> $want" $?
+}
+classes=/w/backend/target/out/jvm/scala-2.13.15/helio-backend/classes
+# The build definition's own path as sbt 2 logs it in CI (backend-compile job logs).
+meta='[info] compiling 5 Scala sources to /w/backend/target/out/jvm/scala-3.8.4/backend-build/classes ...'
+forked='[info] running (fork) com.helio.app.Main'
+compiled "coloured compile lines are summed, the build definition is not counted" 6 \
+  "$meta" $'\033[0m[\033[0minfo\033[0m] compiling 3 Scala sources to '"$classes ..." \
+  "[info] compiling 2 Scala sources and 1 Java source to $classes ..." "$forked"
+compiled "a fork with no compile line" 0 "$meta" "$forked"
+compiled "a log without the fork line" unknown "[info] set current project to helio-backend"
+compiled "a compile line for an unknown directory" unknown "[info] compiling 4 Scala sources to /w/backend/elsewhere/classes ..." "$forked"
+
 # C2: the real worktree's record is byte-identical (or still absent)
 after="$(snap)"
 [ "$before" = "$after" ]; check "real worktree backend.pid unchanged by this selftest ($before)" $?

@@ -1,0 +1,16 @@
+52196669117 groups 17; saved -3.2 runner min by W, -2.4 by job start to healthy replayed whole run with the restore against without: 8 s 
+52202642855 groups 17; saved -1.2 runner min by W, -0.6 by job start to healthy replayed whole run with the restore against without: 4 s 
+52239446383 groups 18; saved -3.4 runner min by W, -2.9 by job start to healthy replayed whole run with the restore against without: 12 s 
+52243676734 groups 18; saved -1.5 runner min by W, 0.2 by job start to healthy replayed whole run with the restore against without: 4 s 
+52278792844 groups 17; saved -3.1 runner min by W, -2.1 by job start to healthy replayed whole run with the restore against without: 10 s 
+52309336646 groups 18; saved -2.0 runner min by W, -0.7 by job start to healthy replayed whole run with the restore against without: 6 s 
+52315408713 groups 17; saved -2.1 runner min by W, -0.6 by job start to healthy replayed whole run with the restore against without: 7 s 
+52326580881 groups 18; saved 2.5 runner min by W, 3.8 by job start to healthy replayed whole run with the restore against without: -8 s 
+52330782610 groups 18; saved -0.4 runner min by W, 0.3 by job start to healthy replayed whole run with the restore against without: 1 s 
+52331027167 groups 18; saved -1.4 runner min by W, -2.0 by job start to healthy replayed whole run with the restore against without: 4 s 
+52331126329 groups 18; saved -2.2 runner min by W, -2.5 by job start to healthy replayed whole run with the restore against without: 7 s 
+52350585438 groups 18; saved -1.4 runner min by W, -1.3 by job start to healthy replayed whole run with the restore against without: 4 s 
+52354010874 no verdict: no healthy line for e2e15 
+52363287616 groups 18; saved -0.8 runner min by W, 0.0 by job start to healthy replayed whole run with the restore against without: 2 s 
+52368388159 groups 18; saved 1.6 runner min by W, 2.6 by job start to healthy replayed whole run with the restore against without: -5 s 
+52392002968 groups 18; saved -2.9 runner min by W, -2.4 by job start to healthy replayed whole run with the restore against without: 9 s 

@@ -1,0 +1,10 @@
+--- main side, as compiled
+class files under classes: 6450
+Hel2312Body$.class Hel2312Body.class Hel2312Const$.class Hel2312Const.class Hel2312Gone$.class Hel2312Gone.class Hel2312Inlines$.class Hel2312Inlines.class 
+Hel2312Const$.class sha256=92269ecf767dea17 strings: hel2312-old-constant 
+Hel2312Inlines$.class sha256=083a649d2c6ad015 strings: hel2312-old-constant 
+Hel2312Body$.class sha256=a8d71e222f6ab804 strings: hel2312-old-body 
+Hel2312Gone$.class sha256=e2f79189af071efb strings: hel2312-deleted-source 
+links under target/out: 25, into the private store: 25, dangling: 0
+-rw-r--r-- 1 matt matt 26693169 Dec 28 12:32 /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/sbt.tar.zst
+-rw-r--r-- 1 matt matt 15517205 Dec 28 12:32 /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/target-out.tar.zst

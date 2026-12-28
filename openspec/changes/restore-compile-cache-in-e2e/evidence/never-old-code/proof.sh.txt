@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# HEL-2312 task 3.2, never old code on the real backend. Run from anywhere; one sbt at a time, private sbt store.
+#   proof.sh compile <name>   sbt compile of the detached worktree, raw output in raw/<name>.txt
+#   proof.sh state <label>    what the class files hold
+#   proof.sh pack             tar target/out + the private store, as the cache action does (tar, zstd)
+#   proof.sh restore          delete both, give every source a fresh time, unpack
+set -u
+P=/home/matt/Development/helio/.concertino/scratch/HEL-2312/proof
+WT="$P/wt"
+H="$P/home"
+OUT="$WT/backend/target/out"
+CLASSES="$OUT/jvm/scala-2.13.15/helio-backend/classes"
+
+case "$1" in
+  compile)
+    touch "$P/raw/$2.marker"
+    (cd "$WT/backend" && nice -n 19 sbt -J-Xmx6g "-Dsbt.global.localcache=$H/.cache/sbt" -batch compile) > "$P/raw/$2.txt" 2>&1
+    echo "compile exit $?"
+    sed 's/\x1b\[[0-9;?]*[A-Za-z]//g' "$P/raw/$2.txt" | grep -aE 'compiling [0-9]+|done compiling|\[success\]|\[error\]|cache ' | head -20
+    (cd "$H/.cache/sbt" && find . -type f -printf '%P\n' | sort) > "$P/raw/priv.lst"
+    (cd /home/matt/.cache/sbt && find . -type f -newer "$P/raw/$2.marker" -printf '%P\n' | sort) > "$P/raw/shared-new.lst"
+    echo "shared store: $(wc -l < "$P/raw/shared-new.lst") file(s) newer than this compile's start, $(comm -12 "$P/raw/priv.lst" "$P/raw/shared-new.lst" | wc -l) of them also in the private store (of $(wc -l < "$P/raw/priv.lst"))"
+    ;;
+  state)
+    echo "--- $2"
+    echo "class files under classes: $(find -L "$CLASSES" -name '*.class' | wc -l)"
+    ls "$CLASSES/hel2312probe" 2> /dev/null | tr '\n' ' '
+    echo
+    for c in Hel2312Const Hel2312Inlines Hel2312Body Hel2312Gone; do
+      f="$CLASSES/hel2312probe/$c\$.class"
+      if [ -e "$f" ]; then
+        echo "$c\$.class sha256=$(sha256sum < "$f" | cut -c1-16) strings: $(javap -c -p -constants "$f" | grep -oE 'hel2312-[a-z-]+' | sort -u | tr '\n' ' ')"
+      else
+        echo "$c\$.class ABSENT"
+      fi
+    done
+    echo "links under target/out: $(find "$OUT" -type l | wc -l), into the private store: $(find "$OUT" -type l -lname "$H/*" | wc -l), dangling: $(find "$OUT" -xtype l | wc -l)"
+    ;;
+  pack)
+    tar --zstd --exclude='*/test-reports' -cf "$P/target-out.tar.zst" -C "$WT" backend/target/out
+    tar --zstd -cf "$P/sbt.tar.zst" -C "$H" .cache/sbt
+    ls -l "$P"/*.tar.zst
+    ;;
+  restore)
+    rm -rf "$OUT" "$H/.cache/sbt"
+    find "$WT/backend/src" "$WT/backend/project" -maxdepth 8 -type f \( -name '*.scala' -o -name '*.java' -o -name '*.sbt' \) -exec touch {} +
+    find "$WT/backend/src/main/resources" -type f -exec touch {} +
+    mkdir -p "$H/.cache" "$WT/backend/target"
+    tar --zstd -xf "$P/sbt.tar.zst" -C "$H"
+    tar --zstd -xf "$P/target-out.tar.zst" -C "$WT"
+    echo "restored: $(find "$H/.cache/sbt" -type f | wc -l) store files; target/out $([ -d "$OUT" ] && echo present || echo missing)"
+    ;;
+  restore-cut) # the target/out archive is cut off at 60 %, so unpacking it fails part-way and leaves what it wrote
+    rm -rf "$OUT" "$H/.cache/sbt"
+    mkdir -p "$H/.cache" "$WT/backend/target"
+    tar --zstd -xf "$P/sbt.tar.zst" -C "$H"
+    size="$(stat -c %s "$P/target-out.tar.zst")"
+    head -c $((size * 60 / 100)) "$P/target-out.tar.zst" > "$P/cut.tar.zst"
+    tar --zstd -xf "$P/cut.tar.zst" -C "$WT"
+    echo "cut-short unpack exit $?"
+    ;;
+esac

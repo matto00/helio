@@ -126,6 +126,9 @@ jobs:
       - run: npm run format:check
       - run: npm run check:dependabot
       - run: npm run check:dependabot:selftest
+      # HEL-2314: a lock file that ignores an override still installs with `npm ci` until an unrelated update.
+      - run: npm run check:npm-lock
+      - run: npm run check:npm-lock:selftest
       - run: npm run check:cloud-run-cpu
       - run: npm run check:cloud-run-cpu:selftest
       # HEL-1852: the owner-email allowlist is a Secret Manager secret, never a literal deploy flag.
@@ -275,6 +278,8 @@ jobs:
       - run: npm run selftest:ci-prune-sbt-cas
       # HEL-2210: the backend compile hand-off script's selftest (fake repo and home; CI-only like the selftests above).
       - run: npm run selftest:ci-backend-compiled
+      # HEL-2312: the browser groups' compile cache restore (decide, check and the workflow wiring).
+      - run: npm run selftest:ci-e2e-compile-cache
       # HEL-1699: lane-start selftest (throwaway git repo, stub sbt; CI-only like the selftests above, no `.husky/**` change).
       - run: npm run selftest:e2e-backend-lane
       # HEL-1700: e2e apt-deps installer selftest (stub apt-get/timeout/dpkg-query on PATH; CI-only like the selftests above, no `.husky/**` change).
@@ -972,7 +977,10 @@ jobs:
       CONNECTOR_MASTER_KEY: Npxr5hOsyxOtPW4HWFBYHmWKcbPDP+ss+3x1fAdNaP0=
       CONNECTOR_MASTER_KEY_ID: ci-test-2026-08
     steps:
+      # HEL-2312: e2e-setup compares HEAD^1 with HEAD to decide whether to restore the compile cache.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
       # HEL-1789: a per-leg runner record, so a slow leg can be attributed (a whole leg sometimes runs 1.2-1.4x slow, every
       # file together; the job log names the cloud and region but not the CPU, and nothing records steal or load). Started
       # first after checkout so it covers setup and the whole suite; it stops itself after 1400 s (before the 1500 s job
@@ -1126,7 +1134,10 @@ jobs:
       CONNECTOR_MASTER_KEY: Npxr5hOsyxOtPW4HWFBYHmWKcbPDP+ss+3x1fAdNaP0=
       CONNECTOR_MASTER_KEY_ID: ci-test-2026-08
     steps:
+      # HEL-2312: as in `e2e`.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
       - uses: ./.github/actions/e2e-setup
         with:
           start-dev-frontend: "false"

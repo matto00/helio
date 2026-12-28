@@ -58,6 +58,25 @@ die() {
   exit 1
 }
 
+# HEL-2312: how many main source files this group compiled, so that a compile cache that stopped working shows in the
+# job log. sbt prints no `compiling` line when nothing changed, so 0 needs the `running (fork)` line; a log without it,
+# or with a compile line for a directory this does not know, answers `unknown`, never 0.
+compiled_count() {
+  local plain line total=0
+  plain="$(sed 's/\x1b\[[0-9;?]*[A-Za-z]//g' "$LOG")"
+  grep -aqF 'running (fork)' <<< "$plain" || { echo unknown; return; }
+  local re='compiling ([0-9]+) (Scala|Java) sources?( and ([0-9]+) (Scala|Java) sources?)? to ([^ ]+)'
+  while IFS= read -r line; do
+    [[ "$line" =~ $re ]] || continue
+    case "${BASH_REMATCH[6]}" in
+      */helio-backend/classes) total=$((total + BASH_REMATCH[1] + ${BASH_REMATCH[4]:-0})) ;;
+      */backend-build/classes) ;; # the build definition, not the backend's sources
+      *) echo unknown; return ;;
+    esac
+  done <<< "$plain"
+  echo "$total"
+}
+
 case "${1:-}" in
   start)
     : > "$LOG"
@@ -93,7 +112,7 @@ case "${1:-}" in
     t0=$SECONDS
     echo "e2e-backend: mode=$MODE pgid=$pgid exe=$(readlink "/proc/$pgid/exe" 2> /dev/null || echo unknown)"
     while :; do
-      curl -sf --max-time 3 "$HEALTH_URL" > /dev/null 2>&1 && { echo "backend healthy after $((SECONDS - t0))s"; grep -a 'ans: Long' "$LOG" | tail -1; echo "e2e-backend: mode=$MODE pgid=$pgid exe=$(readlink "/proc/$pgid/exe" 2> /dev/null || echo unknown)"; exit 0; }
+      curl -sf --max-time 3 "$HEALTH_URL" > /dev/null 2>&1 && { echo "backend healthy after $((SECONDS - t0))s"; grep -a 'ans: Long' "$LOG" | tail -1; echo "e2e-backend: main source files compiled: $(compiled_count)"; echo "e2e-backend: mode=$MODE pgid=$pgid exe=$(readlink "/proc/$pgid/exe" 2> /dev/null || echo unknown)"; exit 0; }
       elapsed=$((SECONDS - t0))
       [ "$elapsed" -ge "$TOTAL_TIMEOUT" ] && die "did not become healthy within ${TOTAL_TIMEOUT}s"
       if ! kill -0 -- "-$pgid" 2> /dev/null; then

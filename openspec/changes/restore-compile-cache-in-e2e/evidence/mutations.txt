@@ -1,0 +1,61 @@
+=== fault: file count limit removed (scripts/ci-e2e-compile-cache.sh: sed -E 's/"\$count" -gt "\$MAX_MAIN_FILES"/false/')
+FAIL decide: 15 main files changed -> restore=true
+FAIL decide: test sources do not count -> restore=true
+FAIL decide: test weights beside the build definition -> restore=true
+ci-e2e-compile-cache selftest: 3 FAILED
+exit 1
+=== fault: build definition check removed (scripts/ci-e2e-compile-cache.sh: sed -E 's/if \[ -n "\$build_files" \]; then/if false; then/')
+FAIL decide: build definition backend/build.sbt -> restore=false
+FAIL decide: build definition backend/project/Extra.scala -> restore=false
+FAIL decide: build definition backend/project/plugins.sbt -> restore=false
+FAIL decide: build definition backend/project/build.properties -> restore=false
+ci-e2e-compile-cache selftest: 4 FAILED
+exit 1
+=== fault: dangling link check removed (scripts/ci-e2e-compile-cache.sh: sed -E 's/"\$dangling" -ne 0/"$dangling" -lt 0/')
+FAIL check: a link that points nowhere -> thrown away with a warning
+ci-e2e-compile-cache selftest: 1 FAILED
+exit 1
+=== fault: matched key and outcome check removed (scripts/ci-e2e-compile-cache.sh: sed -E 's/\[ -z "\$key" \] \|\| \[ "\$outcome" != success \]/false/')
+FAIL check: no key and no target/out -> nothing arrived, nothing deleted
+FAIL check: no matched key but target/out exists (no dangling link) -> thrown away with a warning
+FAIL check: failed restore step -> thrown away with a warning
+FAIL check: on the runner, roots default to the checkout and $HOME -> thrown away with a warning
+ci-e2e-compile-cache selftest: 4 FAILED
+exit 1
+=== fault: outside-CI refusal removed (scripts/ci-e2e-compile-cache.sh: sed -E 's/^    exit 2$/    :/')
+FAIL check: outside CI without explicit roots -> refused, nothing deleted
+FAIL check: outside CI with only one root -> refused, nothing deleted
+FAIL check: on the runner, roots default to the checkout and $HOME -> thrown away with a warning
+ci-e2e-compile-cache selftest: 3 FAILED
+exit 1
+=== fault: path list order swapped in the restore (.github/actions/e2e-setup/action.yml: sed -E '/^          backend\/target\/out$/{h;d}; /^          ~\/.cache\/sbt$/{G}')
+FAIL wiring: restore path equals backend-compile's
+FAIL wiring checks
+ci-e2e-compile-cache selftest: 1 FAILED
+exit 1
+=== fault: key prefix changed in the restore (.github/actions/e2e-setup/action.yml: sed -E 's/restore-keys: backend-compile-v3-/restore-keys: backend-compile-v2-/')
+FAIL wiring: restore restore-keys equals backend-compile's
+FAIL wiring checks
+ci-e2e-compile-cache selftest: 1 FAILED
+exit 1
+=== fault: fetch-depth dropped in ci.yml (.github/workflows/ci.yml: sed -E 's/fetch-depth: 2/fetch-depth: 1/')
+FAIL wiring: ci.yml job e2e checks out with fetch-depth 2
+FAIL wiring: ci.yml job e2e-prod-build checks out with fetch-depth 2
+FAIL wiring checks
+ci-e2e-compile-cache selftest: 1 FAILED
+exit 1
+=== fault: fetch-depth dropped in e2e-slow.yml (.github/workflows/e2e-slow.yml: sed -E 's/fetch-depth: 2/fetch-depth: 1/')
+FAIL wiring: e2e-slow.yml job e2e-slow checks out with fetch-depth 2
+FAIL wiring checks
+ci-e2e-compile-cache selftest: 1 FAILED
+exit 1
+=== fault: a save of the compile entry added (.github/actions/e2e-setup/action.yml: sed -E 's#^      uses: actions/cache/restore@v6\n#&#; s#^(    - uses: actions/setup-node@v7)$#    - uses: actions/cache/save@v6\n      with:\n        path: backend/target/out\n        key: backend-compile-v3-x\n\1#')
+FAIL wiring: the action saves no backend compile entry
+FAIL wiring checks
+ci-e2e-compile-cache selftest: 1 FAILED
+exit 1
+=== fault: restore no longer allowed to fail (.github/actions/e2e-setup/action.yml: sed -E 's/^      continue-on-error: true$/      continue-on-error: false/')
+FAIL wiring: a failed restore does not fail the job
+FAIL wiring checks
+ci-e2e-compile-cache selftest: 1 FAILED
+exit 1

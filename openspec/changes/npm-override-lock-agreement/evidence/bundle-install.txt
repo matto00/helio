@@ -1,0 +1,67 @@
+npm 10.9.9, head 2eb51e7be
+--- package.json difference between own and fix:
+118,120d117
+<     "minimatch@3.1.5": {
+<       "brace-expansion": "^2.1.4"
+<     },
+identical: package-lock.json
+identical: frontend/package.json
+identical: frontend/package-lock.json
+identical: helio-mcp/package.json
+identical: helio-mcp/package-lock.json
+
+=== own: .: npm ci --ignore-scripts
+npm error code EUSAGE
+npm error
+npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.
+npm error
+npm error Invalid: lock file's brace-expansion@1.1.22 does not satisfy brace-expansion@2.1.8
+npm error
+npm error Clean install a project
+npm error
+npm error Usage:
+npm error npm ci
+npm error
+npm error Options:
+npm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]
+npm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]
+npm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]
+npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]
+npm error [--no-bin-links] [--no-fund] [--dry-run]
+npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]
+npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]
+npm error
+npm error aliases: clean-install, ic, install-clean, isntall-clean
+npm error
+npm error Run "npm help ci" for more info
+npm error A complete log of this run can be found in: /home/matt/Development/helio/.concertino/scratch/HEL-2314/tmp/npmcache/_logs/2026-12-28T19_32_36_543Z-debug-0.log
+exit 1
+
+=== own: frontend: npm ci --ignore-scripts
+npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+npm warn deprecated source-map@0.8.0-beta.0: The work that was done in this beta branch won't be included in future versions
+
+added 857 packages in 3s
+exit 0
+
+=== own: helio-mcp: npm ci --ignore-scripts
+
+added 110 packages in 570ms
+exit 0
+
+=== fix: .: npm ci --ignore-scripts
+
+added 589 packages in 1s
+exit 0
+
+=== fix: frontend: npm ci --ignore-scripts
+npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+npm warn deprecated source-map@0.8.0-beta.0: The work that was done in this beta branch won't be included in future versions
+
+added 857 packages in 3s
+exit 0
+
+=== fix: helio-mcp: npm ci --ignore-scripts
+
+added 110 packages in 556ms
+exit 0
