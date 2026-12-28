@@ -141,7 +141,9 @@ export function usePipelineStepStructure({
         // HEL-908 Cycle 13 -- same staleness gap as the sheet's create path:
         // without this the new tail's rail chip shows no preview until its
         // sheet is opened once.
-        void dispatch(previewOutput({ pipelineId: id, outputId: output.id }));
+        // HEL-2288: the new Output is not in the store yet, so its node is named for the billed-read gate.
+        const node = { nodeStepId: persistedStep.id };
+        void dispatch(previewOutput({ pipelineId: id, outputId: output.id, node }));
         return output;
       } catch (err: unknown) {
         // Rollback (design.md decision 5): the step was created but the

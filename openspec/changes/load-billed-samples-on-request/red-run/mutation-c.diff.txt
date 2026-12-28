@@ -1,0 +1,13 @@
+diff --git a/backend/src/main/scala/com/helio/services/pipelines/PipelineRunBackfill.scala b/backend/src/main/scala/com/helio/services/pipelines/PipelineRunBackfill.scala
+index 8f75c4372..832660c45 100644
+--- a/backend/src/main/scala/com/helio/services/pipelines/PipelineRunBackfill.scala
++++ b/backend/src/main/scala/com/helio/services/pipelines/PipelineRunBackfill.scala
+@@ -125,7 +125,7 @@ private[pipelines] final class PipelineRunBackfill(
+           case None      => allRoots
+         }
+         if (roots.isEmpty) Future.successful(())
+-        else BilledNodeReads.rootsFor(BilledNodeReads.Reads(roots.map(_._1), Vector.empty), allRoots, Set.empty).fold(
++        else BilledNodeReads.rootsFor(BilledNodeReads.Reads(Vector.empty, Vector.empty), allRoots, Set.empty) /* MUTATION M-backfillroot */.fold(
+           _ => skippedAsBilled(pipelineId),
+           _ => backend
+           // HEL-1108 (C11): threaded for uniformity only -- this arm executes with

@@ -293,7 +293,8 @@ class BigQuerySourceServiceSpec extends AnyWordSpec with Matchers with BigQueryS
       okScript()
       val created = create(payload(), "sample-source").toOption.get
       val sampler = new SourceSampleService(sources, new LocalFileSystem(Paths.get("/")), null, bqSystem, ContentSourceSupport.defaultResolveHost, (_, _) => false, null, null, bigQuery = driver)(bqEc)
-      val r = await(sampler.sample(DataSourceId(created.source.id), user)).toOption.get
+      // HEL-2288: a billed source's sample is read only on request.
+      val r = await(sampler.sample(DataSourceId(created.source.id), user, load = true)).toOption.get
       r.rows should have size 2
       r.live shouldBe true
     }

@@ -122,6 +122,10 @@ kept." before the key is decrypted or anything is sent to Google. Sources create
 and deleting them stay allowed. Turning it on for production is the owner's call: `bigquerySource=owner` first. The e2e backend runs with
 `bigquerySource=owner`.
 
+Launch condition (owner ruling 2026-12-26, HEL-2288): a kind that is billed per read (`billedPerRead` in its connector metadata, today
+`bigquery` and `snowflake`) is turned on for users only with the load-on-request behaviour on main: nothing in the pipeline editor reads it
+until the user asks. That behaviour ships with the Snowflake source (HEL-542). Both flags stay off until the owner turns them on.
+
 ## Twitch (`twitchSource`, HEL-2257)
 
 `twitchSource` gates the Twitch tile, connecting and reconnecting, create/infer/test, a config edit and every read of a `twitch` source
@@ -160,9 +164,8 @@ tier and has the same readiness settings as `gcsSource` (`CONNECTOR_MASTER_KEY`,
 encrypted under them). Create, infer, test and a config edit answer `403 FEATURE_OFF` by the CALLER's tier; a read is decided by the
 SOURCE OWNER's tier and is refused before the key is decrypted or anything is sent. The e2e backend runs with `snowflakeSource=owner`.
 
-**Condition before it is turned on: HEL-2288 must be on main.** It makes Snowflake and BigQuery samples load only when asked. Today
-opening or editing a pipeline reads the source by itself, which spends the source owner's Snowflake credits, including when someone the
-pipeline is shared with opens it. After that, `snowflakeSource=owner` first, and run
+The launch condition above (HEL-2288, load on request) is met by the change that adds this source. Turning it on is still the owner's call:
+`snowflakeSource=owner` first, and run
 [`first-real-test.md`](../openspec/changes/archive/2026-12-26-snowflake-source/first-real-test.md) against a real account. See
 [snowflake-sources.md](snowflake-sources.md).
 

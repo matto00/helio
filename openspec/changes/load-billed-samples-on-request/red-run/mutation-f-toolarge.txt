@@ -1,0 +1,343 @@
+FAIL src/features/pipelines/ui/PipelineDetailPage.billedJoin.test.tsx (25.869 s)
+  ● a billed joined source › says after its read that a joined source over 1,000 rows needs a run
+
+    TestingLibraryElementError: Unable to find an element with the text: /events has more than 1,000 rows/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<section[39m
+      [33maria-label[39m=[32m"Rows after step 2"[39m
+      [33mclass[39m=[32m"step-preview"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"step-preview__header"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"step-preview__title"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0mRows after step [0m
+          [0m2[0m
+        [36m</h2>[39m
+        [36m<span[39m
+          [33maria-label[39m=[32m"Preview is stale"[39m
+          [33mclass[39m=[32m"step-preview__state step-preview__state--stale"[39m
+          [33mrole[39m=[32m"status"[39m
+        [36m>[39m
+          [0mstale[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33maria-label[39m=[32m"Output schema"[39m
+          [33mclass[39m=[32m"step-preview__schema"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mdate[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mstatus[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mduration_s[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</header>[39m
+      [36m<ul[39m
+        [33mclass[39m=[32m"step-preview__joined"[39m
+      [36m>[39m
+        [36m<li[39m
+          [33mclass[39m=[32m"step-preview__joined-line"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__joined-name"[39m
+          [36m>[39m
+            [0mevents[0m
+          [36m</span>[39m
+          [36m<div[39m
+            [33maria-busy[39m=[32m"false"[39m
+            [33mclass[39m=[32m"source-sample-label"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"source-sample-label__line"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-sample-label__text"[39m
+              [36m>[39m
+                [0msample · first 1 of 5,000 rows · fetched just now[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Refresh sample of events"[39m
+                [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--xs"[39m
+                [33mtitle[39m=[32m"Refresh sample"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-refresh-cw"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M21 3v5h-5"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M8 16H3v5"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"source-sample-label__caveat"[39m
+            [36m>[39m
+              [0mCounts and aggregates describe this sample, not the whole source.[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"step-preview__body"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"step-preview__error"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0mPreview unavailable. Run the pipeline to see these rows.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+
+      115 |     await click(within(rows()).getByRole("button", { name: "Read a sample of events" }));
+      116 |
+    > 117 |     expect(within(rows()).getByText(/events has more than 1,000 rows/)).toBeInTheDocument();
+          |                           ^
+      118 |     expect(within(rows()).queryByRole("button", { name: /^Read/ })).toBeNull();
+      119 |     expect(within(output()).getByText(/events has more than 1,000 rows/)).toBeInTheDocument();
+      120 |     expect(within(output()).getByText("Showing the last run.")).toBeInTheDocument();
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedJoin.test.tsx:117:27)
+
+  ● a billed joined source › offers no read where a free joined source is already too large
+
+    TestingLibraryElementError: Unable to find an element with the text: /regions has more than 1,000 rows/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<section[39m
+      [33maria-label[39m=[32m"Rows after step 1"[39m
+      [33mclass[39m=[32m"step-preview"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"step-preview__header"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"step-preview__title"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0mRows after step [0m
+          [0m1[0m
+        [36m</h2>[39m
+        [36m<span[39m
+          [33maria-label[39m=[32m"Output schema"[39m
+          [33mclass[39m=[32m"step-preview__schema"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mdate[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mstatus[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__schema-chip"[39m
+          [36m>[39m
+            [0mduration_s[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</header>[39m
+      [36m<ul[39m
+        [33mclass[39m=[32m"step-preview__joined"[39m
+      [36m>[39m
+        [36m<li[39m
+          [33mclass[39m=[32m"step-preview__joined-line"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"step-preview__joined-name"[39m
+          [36m>[39m
+            [0mregions[0m
+          [36m</span>[39m
+          [36m<div[39m
+            [33maria-busy[39m=[32m"false"[39m
+            [33mclass[39m=[32m"source-sample-label"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"source-sample-label__line"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-sample-label__text"[39m
+              [36m>[39m
+                [0msample · first 1 of 12,000 rows · fetched just now[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Refresh sample of regions"[39m
+                [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--xs"[39m
+                [33mtitle[39m=[32m"Refresh sample"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-refresh-cw"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M21 3v5h-5"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M8 16H3v5"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"source-sample-label__caveat"[39m
+            [36m>[39m
+              [0mCounts and aggregates describe this sample, not the whole source.[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"step-preview__body"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sample-not-loaded"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Sample not loaded"[39m
+            [33mclass[39m=[32m"ui-empty-state ui-empty-state--sidebar"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-empty-state__icon-wrap"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-empty-state__icon"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-database"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<ellipse[39m
+                    [33mcx[39m=[32m"12"[39m
+                    [33mcy[39m=[32m"5"[39m
+                    [33mrx[39m=[32m"9"[39m
+                    [33mry[39m=[32m"3"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M3 5v14a9 3 0 0 0 18 0V5"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M3 12a9 3 0 0 0 18 0"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__title"[39m
+            [36m>[39m
+              [0mSample not loaded[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__description"[39m
+            [36m>[39m
+              [0mevents bills for every read, so Helio reads it only when you ask. One sample is used for every step.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"sample-read"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"sample-read__button"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRead a sample of events[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+
+      144 |     await quiet();
+      145 |
+    > 146 |     expect(within(rows()).getByText(/regions has more than 1,000 rows/)).toBeInTheDocument();
+          |                           ^
+      147 |     expect(within(rows()).queryByRole("button", { name: /^Read/ })).toBeNull();
+      148 |     expect(api.sampleRequests()).toEqual([FREE_CSV]);
+      149 |   });
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedJoin.test.tsx:146:27)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 8 passed, 10 total
+Snapshots:   0 total
+Time:        26.444 s, estimated 28 s
+Ran all test suites matching billedJoin.

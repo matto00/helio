@@ -1,0 +1,5 @@
+--- a/frontend/src/features/pipelines/hooks/usePipelineDraftFrames.ts
++++ b/frontend/src/features/pipelines/hooks/usePipelineDraftFrames.ts
+@@ -131 +131 @@
+-  const evaluate = hasDraft || billed.size > 0;
++  const evaluate = hasDraft;

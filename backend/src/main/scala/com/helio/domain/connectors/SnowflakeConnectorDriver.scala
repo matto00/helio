@@ -25,6 +25,7 @@ object SnowflakeConnectorDriver {
     supportsIncremental = false,
     authKind = "key_pair",
     transport = ConnectorTransport.Http,
+    billedPerRead = true,
     requiredFields = Vector(
       ConnectorFieldDescriptor(name = "account", label = "Account identifier", secret = false),
       ConnectorFieldDescriptor(name = "user", label = "User", secret = false),

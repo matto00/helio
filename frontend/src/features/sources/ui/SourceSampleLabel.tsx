@@ -44,7 +44,7 @@ export function SourceSampleLabelView({
   sourceId,
   sourceName,
   pipelineId,
-  label: { text, caveat, loading, entry, canRefresh },
+  label: { text, caveat, loading, entry, canRefresh, billed },
 }: SourceSampleLabelViewProps) {
   const dispatch = useAppDispatch();
 
@@ -61,7 +61,9 @@ export function SourceSampleLabelView({
             title="Refresh sample"
             icon={<RefreshCw size={ICON_SIZE.sm} />}
             disabled={loading}
-            onClick={() => void dispatch(fetchSourceSample({ sourceId, pipelineId, force: true }))}
+            onClick={() =>
+              void dispatch(fetchSourceSample({ sourceId, pipelineId, force: true, load: billed }))
+            }
           />
         )}
       </span>

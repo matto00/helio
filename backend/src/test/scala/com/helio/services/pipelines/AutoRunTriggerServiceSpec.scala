@@ -187,7 +187,7 @@ class AutoRunTriggerServiceSpec extends AnyWordSpec with Matchers with BeforeAnd
       // denial always has real content to report.
       val verdict = PipelineCostEstimator.estimate(
         PipelineCostEstimator.CostInput(
-          steps = Vector(PipelineCostEstimator.StepInput("s1", "analyzewithai")),
+          steps = Vector(PipelineCostEstimator.StepInput("s1", "analyzewithai", readsBilledSource = false)),
           roots = Vector(PipelineCostEstimator.RootCost("r1", Some("dataset"), hasSourceUrl = false, datasetRowCount = Some(1L))),
           lastRunRowCount = Some(1L)
         )

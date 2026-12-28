@@ -152,6 +152,9 @@ export interface PipelineSummary {
   /** HEL-1629: present ONLY on `GET /api/pipelines/:id` (never the list): the `pipeline` fingerprint
    *  `POST /api/pipelines/:id/draft/save` compares in its own transaction. */
   fingerprint?: string;
+  /** HEL-2288: present only on `GET` and `PATCH /api/pipelines/:id`, and only when the pipeline uses a source that bills
+   *  for every read: the ids of those sources. */
+  billedSourceIds?: string[];
   /** HEL-1629: present only on `GET /api/pipelines/:id?definition=true`: the steps and Outputs `fingerprint` was computed
    *  from, read from the SAME snapshot. This is what a draft is based on. */
   definition?: { steps: PipelineStep[]; outputs: Output[] };

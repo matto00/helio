@@ -1,0 +1,5 @@
+--- a/frontend/src/features/sources/hooks/useSourceSamples.ts
++++ b/frontend/src/features/sources/hooks/useSourceSamples.ts
+@@ -39 +39 @@
+-  const shared = scope?.canSampleShared === true;
++  const shared = scope?.canSampleShared === true && String(scope) !== "bigquery";

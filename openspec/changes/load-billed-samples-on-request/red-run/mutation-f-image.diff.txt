@@ -1,0 +1,5 @@
+--- a/frontend/src/features/pipelines/state/nodeSample.ts
++++ b/frontend/src/features/pipelines/state/nodeSample.ts
+@@ -62 +62 @@
+-    return s.image || (!s.billed && (s.access === "no" || s.access === "unavailable"));
++    return !s.billed && (s.access === "no" || s.access === "unavailable");

@@ -1,6 +1,8 @@
 // outputSheetDraft -- HEL-1733 (design.md D3/D5): what the Output editor sheet needs from the page while a pipeline draft exists. The
 // sheet then records its Save/Delete as draft entries through these handlers (never a thunk), reads its node's columns from the
 // draft, and renders its preview from the draft frames. With no draft the sheet is given none and keeps its immediate path.
+// HEL-2288: the frames are their own input (`OutputSheetSample`), read with or without a draft for a node that reads a billed
+// source; `draft` alone decides that a Save becomes a draft entry.
 
 import type { DraftFrames } from "../../hooks/usePipelineDraftFrames";
 import { frameToRecords } from "../../state/liveOutput/frameRecords";
@@ -20,9 +22,14 @@ export const PICK_STEP_HINT = "Pick a step: this pipeline has several sources";
 export interface OutputSheetDraft {
   pipelineName: string;
   roots: PipelineRoot[];
-  /** The draft frames the active layout last published for the sheet's node (`null` before the first publish). */
-  frames: DraftFrames | null;
   onNodeChange: (stepId: string | undefined) => void;
+}
+
+/** HEL-2288: the rows evaluated in the browser, for a preview that must not read a source. */
+export interface OutputSheetSample {
+  /** What the active layout last published for the sheet's node (`null` before the first publish). */
+  frames: DraftFrames | null;
+  roots: PipelineRoot[];
 }
 
 /** The kinds with a Numeric or Orderable slot: the only ones the sheet cannot save without the server's typed schema. */

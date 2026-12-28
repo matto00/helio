@@ -1,0 +1,5 @@
+--- a/frontend/src/features/pipelines/state/nodeSample.ts
++++ b/frontend/src/features/pipelines/state/nodeSample.ts
+@@ -71 +71 @@
+-  if (tooLarge !== undefined) return { ...base, state: "tooLargeJoin", tooLargeSourceId: tooLarge };
++  void tooLarge;

@@ -1,0 +1,57 @@
+diff --git a/backend/src/main/scala/com/helio/services/pipelines/BilledNodeReads.scala b/backend/src/main/scala/com/helio/services/pipelines/BilledNodeReads.scala
+index fe025c467..9c3fcb513 100644
+--- a/backend/src/main/scala/com/helio/services/pipelines/BilledNodeReads.scala
++++ b/backend/src/main/scala/com/helio/services/pipelines/BilledNodeReads.scala
+@@ -31,7 +31,7 @@ object BilledNodeReads {
+     val closure = NodeDependencyClosure.closureOf(steps, target)
+     Reads(
+       rootIds = closure.filter(_.parentStepId.isEmpty).map(s => rootIdOfStep.getOrElse(s.id.value, firstRootId)).distinct,
+-      secondarySourceIds = closure.filter(_.enabled).flatMap(secondarySourceIdOf).distinct
++      secondarySourceIds = closure.flatMap(secondarySourceIdOf).distinct /* MUTATION M-enabled */
+     )
+   }
+ 
+@@ -44,7 +44,7 @@ object BilledNodeReads {
+   def rootsFor(reads: Reads, roots: Vector[(String, DataSource)], billed: Set[String]): Either[ServiceError, Vector[(String, DataSource)]] = {
+     val billedRootIds = roots.collect { case (rootId, ds) if ConnectorRegistry.billedPerRead(ds.kind) => rootId }.toSet
+     if (reads.rootIds.exists(billedRootIds) || reads.secondarySourceIds.exists(billed)) Left(ServiceError.SourceReadBilled(PreviewRefusal))
+-    else if (billedRootIds.nonEmpty) Right(roots.filter { case (rootId, _) => reads.rootIds.contains(rootId) })
++    else if (billedRootIds.nonEmpty && false /* MUTATION M-narrow */) Right(roots.filter { case (rootId, _) => reads.rootIds.contains(rootId) })
+     else Right(roots)
+   }
+ 
+@@ -80,7 +80,7 @@ object BilledNodeReads {
+       .recover { case _: IllegalStateException => Vector.empty[String] }
+       .flatMap { secondaries =>
+         val used = (rootSourceIds ++ secondaries).distinct
+-        billedAmong(used, dataSourceRepo).map(billed => Some(used.filter(billed)).filter(_.nonEmpty))
++        billedAmong(used, dataSourceRepo).map(billed => Some(used.filter(billed)) /* MUTATION M-omit */)
+       }
+ 
+   /** Which of `sourceIds` are of a billed kind. Privileged: only the kind is used. A source that is not found is not billed (the read
+diff --git a/backend/src/main/scala/com/helio/services/pipelines/PipelineRunBackfill.scala b/backend/src/main/scala/com/helio/services/pipelines/PipelineRunBackfill.scala
+index 8f75c4372..adcfd46f3 100644
+--- a/backend/src/main/scala/com/helio/services/pipelines/PipelineRunBackfill.scala
++++ b/backend/src/main/scala/com/helio/services/pipelines/PipelineRunBackfill.scala
+@@ -147,7 +147,7 @@ private[pipelines] final class PipelineRunBackfill(
+               // no third, independently-authored notion of "depends on" survives here.
+               val slicedSteps = NodeDependencyClosure.closureOf(allSteps.toVector, target)
+               // HEL-2288: nobody asked for this read, so a node that reads a billed source stays "not run yet" until a run.
+-              BilledNodeReads.rootsForStep(pipelineId, allSteps.toVector, target, roots, pipelineStepRepo, dataSourceRepo).flatMap {
++              BilledNodeReads.rootsForStep(pipelineId, allSteps.toVector, target, roots, pipelineStepRepo, dataSourceRepo).map(_.left.flatMap(_ => Right(roots)) /* MUTATION M-backfillstep */).flatMap {
+                 case Left(_) => skippedAsBilled(pipelineId)
+                 case Right(nodeRoots) =>
+               backend
+diff --git a/backend/src/main/scala/com/helio/services/pipelines/PipelineService.scala b/backend/src/main/scala/com/helio/services/pipelines/PipelineService.scala
+index 3a407502c..c2add185d 100644
+--- a/backend/src/main/scala/com/helio/services/pipelines/PipelineService.scala
++++ b/backend/src/main/scala/com/helio/services/pipelines/PipelineService.scala
+@@ -145,7 +145,7 @@ final class PipelineService(
+           pipelineRepo.updateName(pipelineId, req.name.trim, user).flatMap {
+             case Some(summary) =>
+               audit("pipeline.update", "pipeline", Some(pipelineId.value), user)
+-              withBilledSources(toSummaryResponse(summary)).map(Right(_))
++              Future.successful(Right(toSummaryResponse(summary))) // MUTATION M-rename
+             case None          => Future.successful(Left(ServiceError.NotFound(s"Pipeline not found: ${pipelineId.value}")))
+           }
+       }

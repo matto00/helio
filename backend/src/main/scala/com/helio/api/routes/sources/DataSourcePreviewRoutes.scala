@@ -84,10 +84,11 @@ final class DataSourcePreviewRoutes(
         path(DataSourceIdSegment / "sample") { sourceId =>
           get {
             // HEL-1648: `pipelineId` is the optional pipeline scope; a bad value is just another 404 in the service.
-            parameter("pipelineId".optional) { raw =>
+            // HEL-2288: `load=true` is the user's request to read a source that is billed per read; no effect for others.
+            parameters("pipelineId".optional, "load".optional) { (raw, load) =>
               val pipelineId = raw.filter(SourceSampleService.isPlausiblePipelineId).map(PipelineId(_))
               if (sampleService == null) reject
-              else ServiceResponse.run(sampleService.sample(sourceId, user, pipelineId))(identity)
+              else ServiceResponse.run(sampleService.sample(sourceId, user, pipelineId, load.contains("true")))(identity)
             }
           }
         },

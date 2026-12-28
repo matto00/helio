@@ -1,0 +1,5 @@
+--- a/frontend/src/features/sources/hooks/useSampleOffer.ts
++++ b/frontend/src/features/sources/hooks/useSampleOffer.ts
+@@ -56 +56 @@
+-        fetchSourceSample({ sourceId, pipelineId, force: true, load: billed.has(sourceId) }),
++        fetchSourceSample({ sourceId, pipelineId, force: true }),

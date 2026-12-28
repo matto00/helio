@@ -31,6 +31,10 @@ export const NON_TABLE_SCROLLERS: Record<string, string> = {
   "app/App.layout.css: .app-content":
     "the page scroller itself (main): the box a table must never widen, so it is the thing the guard protects",
   "app/shell/ContextList.css: .context-list__body": "the sidebar context list: navigation rows",
+  "features/pipelines/ui/spine/StepPreviewTable.css: .step-preview__joined":
+    "a list of joined-source sample lines (name, age, refresh)",
+  "features/sources/ui/SampleNotLoaded.css: .sample-not-loaded":
+    "the offer to load a billed sample: an empty state and one button",
   "features/assistant/ui/AssistantMarkdown.css: .message-turn__markdown pre":
     "a fenced `<pre>` code block",
   "features/assistant/ui/ToolCallIndicator.css: .tool-call-indicator__detail":

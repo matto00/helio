@@ -21,6 +21,8 @@ final case class PatchSetStaleResponse(message: String, code: String, staleTarge
 /** HEL-1522: 409 body for a patch-set apply refused because its `proposalId` was already applied by the caller.
  *  Titled `PatchSetAlreadyAppliedResponse` in `schemas/shared/`. */
 final case class PatchSetAlreadyAppliedResponse(message: String, code: String)
+/** HEL-2288: 409 body for a preview or sample of a source that is billed per read. Titled `SourceReadBilledResponse` in `schemas/shared/`. */
+final case class SourceReadBilledResponse(message: String, code: String)
 final case class HealthResponse(status: String)
 
 object ResourceMetaResponse {
@@ -48,5 +50,7 @@ trait ResourceProtocol extends SprayJsonSupport with DefaultJsonProtocol {
     jsonFormat4(PatchSetStaleResponse.apply)
   implicit val patchSetAlreadyAppliedResponseFormat: RootJsonFormat[PatchSetAlreadyAppliedResponse] =
     jsonFormat2(PatchSetAlreadyAppliedResponse.apply)
+  implicit val sourceReadBilledResponseFormat: RootJsonFormat[SourceReadBilledResponse] =
+    jsonFormat2(SourceReadBilledResponse.apply)
   implicit val healthResponseFormat: RootJsonFormat[HealthResponse] = jsonFormat1(HealthResponse.apply)
 }

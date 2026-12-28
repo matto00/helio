@@ -23,6 +23,8 @@ export interface LiveOutputBodyProps {
   saved: SavedRowsState | null;
   history: OutputHistory | null;
   sampleTruncated: boolean;
+  /** HEL-2288: said instead of the saved rows when no run has ever saved any (billed nodes only). */
+  noSavedData?: string;
 }
 
 /** "+7 vs last run" -- shown only with a baseline point and counts over the same rows (never over a truncated sample). */
@@ -50,6 +52,7 @@ function LiveOutputBodyImpl({
   saved,
   history,
   sampleTruncated,
+  noSavedData,
 }: LiveOutputBodyProps) {
   // The records and the column order they render in. The order is carried apart from the records: a record's own key order is
   // not it (a browser lists integer-like keys first), so the renderers' headers come from `columns` (HEL-1705).
@@ -94,6 +97,7 @@ function LiveOutputBodyImpl({
   if (source.kind === "loading" || (source.kind === "saved" && saved?.status === "loading")) {
     return <p className="live-output__hint">Loading the Output&hellip;</p>;
   }
+  if (noSavedData !== undefined) return <p className="live-output__hint">{noSavedData}</p>;
   if (records === null) {
     return <p className="live-output__hint">No saved data yet. Save &amp; run to populate it.</p>;
   }

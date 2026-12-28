@@ -133,7 +133,7 @@ class PipelineRoutes(
                   parameter("definition".as[Boolean].?) { definition =>
                     ServiceResponse.run(svc.read(pipelineId, user, definition.contains(true)))(identity)
                   }
-                case None => ServiceResponse.run(pipelineService.findSummaryById(pipelineId, user))(identity)
+                case None => ServiceResponse.run(pipelineService.findDetailById(pipelineId, user))(identity)
               }
             },
             patch {

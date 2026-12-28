@@ -58,7 +58,7 @@ object PipelineCostEstimator {
 
   /** One enabled step's op, as gathered by the caller (enabled steps only -- disabled steps
    *  never execute and are neither counted nor classified). */
-  final case class StepInput(stepId: String, op: String)
+  final case class StepInput(stepId: String, op: String, readsBilledSource: Boolean)
 
   /** One pipeline root's resolved source, as gathered by the caller. `datasetRowCount` is the stored row count of a root that keeps its
    *  rows in the database (a dataset, or a webhook source's deliveries, HEL-604). `kind = None` means the
@@ -86,7 +86,12 @@ object PipelineCostEstimator {
   /** Classify `input` into a `CostVerdict`. Pure, no IO. Reasons are collected (not first-match)
    *  so the caller sees every problem, not just the first one found. */
   def estimate(input: CostInput): CostVerdict = {
-    val stepReasons = input.steps.flatMap(classifyStep)
+    // HEL-2288: nobody asked for an automatic run, so it must not read a billed source a step joins. The source may not be the
+    // pipeline owner's, so the text names the step only.
+    val billedJoinReasons = input.steps.collect {
+      case s if s.readsBilledSource => CostReason("remote-fetch", s"Step '${s.stepId}' joins a source that bills for every read", Some(s.stepId))
+    }
+    val stepReasons = input.steps.flatMap(classifyStep) ++ billedJoinReasons
     val sourceReasons = if (input.roots.isEmpty) {
       Vector(CostReason("no-roots", "Pipeline has no roots"))
     } else {

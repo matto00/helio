@@ -3,6 +3,7 @@ package com.helio.api.protocols.sources
 import com.helio.domain.json.CuratedDecode.{curatedDecodeError}
 import org.apache.pekko.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
 import com.helio.api.protocols.pipelines.PipelineAnalyzeProtocol
+import com.helio.domain.connectors.ConnectorRegistry
 import com.helio.domain.model._
 import com.helio.domain.engine.SchemaField
 import com.helio.services.auth.SecretRedaction
@@ -117,7 +118,9 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
         case p: PdfSourceResponse    => pdfSourceResponseFormat.write(p).asJsObject
         case i: ImageSourceResponse  => imageSourceResponseFormat.write(i).asJsObject
       }
-      JsObject(inner.fields + ("type" -> JsString(d.`type`)))
+      // HEL-2288: written only when true, so every other kind's payload is unchanged.
+      val billed = if (ConnectorRegistry.billedPerRead(d.`type`)) Map("billedPerRead" -> JsTrue) else Map.empty[String, JsValue]
+      JsObject(inner.fields ++ billed + ("type" -> JsString(d.`type`)))
     }
 
     override def read(json: JsValue): DataSourceResponse = json.asJsObject.fields.get("type") match {

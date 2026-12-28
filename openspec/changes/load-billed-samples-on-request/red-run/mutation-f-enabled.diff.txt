@@ -1,0 +1,5 @@
+--- a/frontend/src/features/pipelines/state/billedNodes.ts
++++ b/frontend/src/features/pipelines/state/billedNodes.ts
+@@ -75 +75 @@
+-        .filter((s) => s.enabled !== false)
++        .filter(() => true)

@@ -1,0 +1,51 @@
+FAIL src/features/pipelines/state/billedPreviewGate.test.ts
+  ● the preview gate › sends only the previews of nodes that read no billed source
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 4
+
+      Array [
+        "/api/pipelines/p/preview",
+    +   "/api/pipelines/p/preview",
+    +   "/api/pipelines/p/preview",
+    +   "/api/pipelines/p/steps/b/preview",
+        "/api/pipelines/p/steps/f/preview",
+    +   "/api/pipelines/p/steps/__root__/preview",
+      ]
+
+      92 |
+      93 |   it("sends only the previews of nodes that read no billed source", async () => {
+    > 94 |     expect(await sentFor(["bq"])).toEqual([
+         |                                   ^
+      95 |       "/api/pipelines/p/preview",
+      96 |       "/api/pipelines/p/steps/f/preview",
+      97 |     ]);
+
+      at Object.<anonymous> (src/features/pipelines/state/billedPreviewGate.test.ts:94:35)
+
+  ● the preview gate › uses the named node for an Output the store does not hold yet
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 1
+
+    1: "/api/pipelines/p/preview", {}, {"params": {"outputId": "new"}}
+
+      111 |       previewOutput({ pipelineId: "p", outputId: "new", node: { nodeStepId: "b" } }),
+      112 |     );
+    > 113 |     expect(http.post).not.toHaveBeenCalled();
+          |                           ^
+      114 |   });
+      115 | });
+      116 |
+
+      at Object.<anonymous> (src/features/pipelines/state/billedPreviewGate.test.ts:113:27)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 4 passed, 6 total
+Snapshots:   0 total
+Time:        4.795 s
+Ran all test suites matching billedPreviewGate.

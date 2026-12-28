@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { fetchSourceSample } from "../state/sourceSamplesSlice";
@@ -21,25 +21,44 @@ export interface SourceSampleScope {
  * (anything else would 404 and spend source-fetch budget for nothing). With it (HEL-1648) every id is requested,
  * with the page's `pipelineId`, as soon as analyze has answered -- the role wins over a pending or failed list.
  * A request never carries a pipeline id other than the current page's.
+ *
+ * HEL-2288: the caller leaves out sources that bill for every read. `recaptureIds` names sources whose entry from an
+ * earlier page visit is read again; the rows held stay until the answer arrives.
  */
-export function useSourceSamples(sourceIds: readonly string[], scope?: SourceSampleScope): void {
+export function useSourceSamples(
+  sourceIds: readonly string[],
+  scope?: SourceSampleScope,
+  recaptureIds: readonly string[] = [],
+): void {
   const dispatch = useAppDispatch();
   const sourcesStatus = useAppSelector((state) => state.sources.status);
   const ownedIds = useAppSelector((state) => state.sources.items);
   const key = sourceIds.join(",");
+  const againKey = recaptureIds.join(",");
   const pipelineId = scope?.pipelineId;
   const shared = scope?.canSampleShared === true;
+  // The start of this pipeline's page visit: an entry requested before it belongs to an earlier one. A ref, so a
+  // StrictMode double effect stays one visit.
+  const visit = useRef<{ pipelineId: string | undefined; since: number } | null>(null);
 
   useEffect(() => {
-    const ids = key === "" ? [] : key.split(",");
-    if (shared) {
-      for (const id of ids) void dispatch(fetchSourceSample({ sourceId: id, pipelineId }));
-      return;
+    if (visit.current === null || visit.current.pipelineId !== pipelineId) {
+      visit.current = { pipelineId, since: Date.now() };
     }
-    if (sourcesStatus !== "succeeded") return;
-    const owned = new Set(ownedIds.map((s) => s.id));
+    const since = visit.current.since;
+    if (!shared && sourcesStatus !== "succeeded") return;
+    const again = new Set(againKey === "" ? [] : againKey.split(","));
+    const ids = new Set([...(key === "" ? [] : key.split(",")), ...again]);
+    const owned = new Set(shared ? [] : ownedIds.map((s) => s.id));
     for (const id of ids) {
-      if (owned.has(id)) void dispatch(fetchSourceSample({ sourceId: id, pipelineId }));
+      if (!shared && !owned.has(id)) continue;
+      void dispatch(
+        fetchSourceSample({
+          sourceId: id,
+          pipelineId,
+          ...(again.has(id) ? { staleBefore: since } : {}),
+        }),
+      );
     }
-  }, [dispatch, key, sourcesStatus, ownedIds, pipelineId, shared]);
+  }, [dispatch, key, againKey, sourcesStatus, ownedIds, pipelineId, shared]);
 }

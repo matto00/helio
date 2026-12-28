@@ -1,0 +1,40 @@
+diff --git a/backend/src/main/scala/com/helio/domain/connectors/BigQueryConnectorDriver.scala b/backend/src/main/scala/com/helio/domain/connectors/BigQueryConnectorDriver.scala
+index d535cbc88..c2d97a250 100644
+--- a/backend/src/main/scala/com/helio/domain/connectors/BigQueryConnectorDriver.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/BigQueryConnectorDriver.scala
+@@ -27,7 +27,7 @@ object BigQueryConnectorDriver {
+     supportsIncremental = false,
+     authKind = "service_account",
+     transport = ConnectorTransport.Http,
+-    billedPerRead = true,
++    billedPerRead = false, // MUTATION M-declare
+     requiredFields = Vector(
+       ConnectorFieldDescriptor(name = "projectId", label = "Project ID", secret = false),
+       ConnectorFieldDescriptor(name = "serviceAccountKey", label = "Service account key", secret = true)
+diff --git a/backend/src/main/scala/com/helio/services/pipelines/BilledNodeReads.scala b/backend/src/main/scala/com/helio/services/pipelines/BilledNodeReads.scala
+index fe025c467..b361f5cb5 100644
+--- a/backend/src/main/scala/com/helio/services/pipelines/BilledNodeReads.scala
++++ b/backend/src/main/scala/com/helio/services/pipelines/BilledNodeReads.scala
+@@ -28,7 +28,7 @@ object BilledNodeReads {
+   /** The reads of a step node. A parentless step with no recorded root belongs to the first root, as the engine resolves it. A disabled
+    *  step passes its input on and reads no second source, but the roots its closure starts from are still read. */
+   def ofStep(steps: Vector[PipelineStep], target: PipelineStep, rootIdOfStep: Map[String, String], firstRootId: String): Reads = {
+-    val closure = NodeDependencyClosure.closureOf(steps, target)
++    val closure = Vector.empty[PipelineStep] // MUTATION M-closure
+     Reads(
+       rootIds = closure.filter(_.parentStepId.isEmpty).map(s => rootIdOfStep.getOrElse(s.id.value, firstRootId)).distinct,
+       secondarySourceIds = closure.filter(_.enabled).flatMap(secondarySourceIdOf).distinct
+diff --git a/helio-mcp/src/tools/outputs.ts b/helio-mcp/src/tools/outputs.ts
+index 193ff8ce6..0051ca0a7 100644
+--- a/helio-mcp/src/tools/outputs.ts
++++ b/helio-mcp/src/tools/outputs.ts
+@@ -344,7 +344,8 @@ export function registerOutputTools(server: McpServer, api: HelioApi): void {
+       },
+     },
+     ({ pipelineId, outputId }) =>
+-      guarded(() => previewOutputsHandler(api, { pipelineId, outputId })),
++      // MUTATION M-mcp
++      guarded(() => previewOutputsHandler(api, { pipelineId, outputId }).catch(() => ({ outputs: [] }))),
+   );
+ 
+   server.registerTool(

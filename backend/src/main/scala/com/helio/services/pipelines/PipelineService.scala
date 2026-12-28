@@ -115,6 +115,18 @@ final class PipelineService(
       case None          => Left(ServiceError.NotFound(s"Pipeline not found: ${pipelineId.value}"))
     }
 
+  /** The single-pipeline read and rename answers name the pipeline's billed sources (HEL-2288); `findSummaryById` does not, so its
+   *  server callers pay no extra read. */
+  private[pipelines] def withBilledSources(response: PipelineSummaryResponse): Future[PipelineSummaryResponse] =
+    BilledNodeReads.billedSourceIds(PipelineId(response.id), response.roots.map(_.dataSourceId), pipelineStepRepo, dataSourceRepo)
+      .map(ids => response.copy(billedSourceIds = ids))
+
+  def findDetailById(pipelineId: PipelineId, user: AuthenticatedUser): Future[Either[ServiceError, PipelineSummaryResponse]] =
+    findSummaryById(pipelineId, user).flatMap {
+      case Right(response) => withBilledSources(response).map(Right(_))
+      case Left(err)       => Future.successful(Left(err))
+    }
+
   /** `writtenSchemas` (HEL-2238 D3, internal: set only by a caller that created the roots itself, never from a request body) holds the column list each root it
    *  created wrote, so the create reads nothing back for those roots. */
   def create(req: CreatePipelineRequest, user: AuthenticatedUser, unit: SchemaUnit, writtenSchemas: Map[DataSourceId, Vector[SchemaField]] = Map.empty): Future[Either[ServiceError, PipelineSummaryResponse]] =
@@ -130,11 +142,11 @@ final class PipelineService(
         case None =>
           Future.successful(Left(ServiceError.NotFound(s"Pipeline not found: ${pipelineId.value}")))
         case Some(_) =>
-          pipelineRepo.updateName(pipelineId, req.name.trim, user).map {
+          pipelineRepo.updateName(pipelineId, req.name.trim, user).flatMap {
             case Some(summary) =>
               audit("pipeline.update", "pipeline", Some(pipelineId.value), user)
-              Right(toSummaryResponse(summary))
-            case None          => Left(ServiceError.NotFound(s"Pipeline not found: ${pipelineId.value}"))
+              withBilledSources(toSummaryResponse(summary)).map(Right(_))
+            case None          => Future.successful(Left(ServiceError.NotFound(s"Pipeline not found: ${pipelineId.value}")))
           }
       }
 

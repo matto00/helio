@@ -6,7 +6,7 @@ import { useAppDispatch } from "../../../hooks/reduxHooks";
 import { updateSource } from "../state/sourcesSlice";
 import type { DataSource } from "../types/dataSource";
 import { TwitchConnectionNotice } from "../twitch/TwitchConnectionNotice";
-import { twitchDatasetLabel } from "../twitch/twitchDatasets";
+import { SourceLocationLine } from "./SourceLocationLine";
 import { WebhookDeliverySection } from "./webhook/WebhookDeliverySection";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { DataGrid, TextField } from "../../../shared/ui/index";
@@ -23,7 +23,6 @@ import { SqlTlsWarning } from "./SqlTlsWarning";
 import { ICON_SIZE } from "../../../shared/ui/iconSize";
 import { useNow } from "../../../hooks/useNow";
 import { formatRelativeTime } from "../../../utils/formatRelativeTime";
-import { objectLocationText } from "../utils/objectMatchText";
 import { PagingStoppedEarlyBadge } from "../../pipelines/ui/TruncatedRowCountBadge";
 
 interface SourceDetailPanelProps {
@@ -166,27 +165,7 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
             </>
           )}
           <span className="source-detail-panel__type">{labelForKind(source.type)}</span>
-          {source.type === "twitch" && (
-            <span className="source-detail-panel__type source-detail-panel__type--location">
-              {`${source.config.channel} · ${twitchDatasetLabel(source.config.dataset)}`}
-            </span>
-          )}
-          {source.type === "s3" && (
-            <span className="source-detail-panel__type source-detail-panel__type--location">
-              {`${objectLocationText("s3", source.config)} · ${source.config.region}`}
-              {source.config.endpoint && ` · ${source.config.endpoint}`}
-            </span>
-          )}
-          {source.type === "snowflake" && (
-            <span className="source-detail-panel__type source-detail-panel__type--location">
-              {`${source.config.account} · Warehouse: ${source.config.warehouse} · Role: ${source.config.role}`}
-            </span>
-          )}
-          {source.type === "gcs" && (
-            <span className="source-detail-panel__type source-detail-panel__type--location">
-              {`${objectLocationText("gs", source.config)} · Service account: ${source.config.clientEmail}`}
-            </span>
-          )}
+          <SourceLocationLine source={source} />
         </div>
         {/* HEL-1080 design.md Decision 7: a dataset-kind source's rows ARE its data —
             `DatasetRowGrid` below replaces the read-only Preview entirely for this kind, so the

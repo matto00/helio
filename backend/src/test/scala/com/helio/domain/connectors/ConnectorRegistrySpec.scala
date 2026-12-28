@@ -1,5 +1,6 @@
 package com.helio.domain.connectors
 
+import com.helio.api.protocols.sources.ConnectorMetadataResponse
 import com.helio.domain.connectors.{ConnectorRegistry, RestApiConnectorDriver, SqlConnectorDriver}
 import com.helio.domain.model.DataSourceKind
 import org.scalatest.matchers.should.Matchers
@@ -42,6 +43,39 @@ class ConnectorRegistrySpec extends AnyWordSpec with Matchers {
 
     "source the rest_api entry from RestApiConnectorDriver.metadata (companion object), dependency-free" in {
       ConnectorRegistry.all.find(_.kind == "rest_api") shouldBe Some(RestApiConnectorDriver.metadata)
+    }
+  }
+
+  "ConnectorRegistry billedPerRead" should {
+
+    // HEL-2288: compared in both directions, so a new kind needs a line here as well as an answer in its metadata.
+    "be answered for every kind" in {
+      ConnectorRegistry.all.map(m => m.kind -> m.billedPerRead).toMap shouldBe Map(
+        "rest_api" -> false,
+        "csv"      -> false,
+        "dataset"  -> false,
+        "sql"      -> false,
+        "text"     -> false,
+        "pdf"      -> false,
+        "image"    -> false,
+        "bigquery" -> true,
+        "gcs"      -> false,
+        "s3"       -> false,
+        "webhook"  -> false,
+        "twitch"   -> false,
+        "snowflake" -> true
+      )
+    }
+
+    "canonicalise the kind and answer true for one that is not registered" in {
+      ConnectorRegistry.billedPerRead("static") shouldBe false
+      ConnectorRegistry.billedPerRead("bigquery") shouldBe true
+      ConnectorRegistry.billedPerRead("a-kind-nobody-declared") shouldBe true
+    }
+
+    "reach the connector-types payload for every kind" in {
+      ConnectorRegistry.all.map(ConnectorMetadataResponse.fromDomain).map(r => r.kind -> r.billedPerRead) shouldBe
+        ConnectorRegistry.all.map(m => m.kind -> m.billedPerRead)
     }
   }
 

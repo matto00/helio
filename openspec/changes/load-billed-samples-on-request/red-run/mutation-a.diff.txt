@@ -1,0 +1,90 @@
+diff --git a/backend/src/main/scala/com/helio/api/protocols/sources/ConnectorProtocol.scala b/backend/src/main/scala/com/helio/api/protocols/sources/ConnectorProtocol.scala
+index 52c3f53c4..d45c21f71 100644
+--- a/backend/src/main/scala/com/helio/api/protocols/sources/ConnectorProtocol.scala
++++ b/backend/src/main/scala/com/helio/api/protocols/sources/ConnectorProtocol.scala
+@@ -29,7 +29,7 @@ object ConnectorMetadataResponse {
+       supportsIncremental = metadata.supportsIncremental,
+       authKind            = metadata.authKind,
+       transport           = metadata.transport.wire,
+-      billedPerRead       = metadata.billedPerRead,
++      billedPerRead       = false, // MUTATION M-types
+       requiredFields     = metadata.requiredFields.map(f =>
+         ConnectorFieldDescriptorResponse(name = f.name, label = f.label, secret = f.secret)
+       )
+diff --git a/backend/src/main/scala/com/helio/api/protocols/sources/DataSourceProtocol.scala b/backend/src/main/scala/com/helio/api/protocols/sources/DataSourceProtocol.scala
+index b06b99666..dad34b46a 100644
+--- a/backend/src/main/scala/com/helio/api/protocols/sources/DataSourceProtocol.scala
++++ b/backend/src/main/scala/com/helio/api/protocols/sources/DataSourceProtocol.scala
+@@ -107,7 +107,7 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with
+         case i: ImageSourceResponse  => imageSourceResponseFormat.write(i).asJsObject
+       }
+       // HEL-2288: written only when true, so every other kind's payload is unchanged.
+-      val billed = if (ConnectorRegistry.billedPerRead(d.`type`)) Map("billedPerRead" -> JsTrue) else Map.empty[String, JsValue]
++      val billed = if (ConnectorRegistry.billedPerRead(d.`type`)) Map.empty[String, JsValue] /* MUTATION M-mark */ else Map.empty[String, JsValue]
+       JsObject(inner.fields ++ billed + ("type" -> JsString(d.`type`)))
+     }
+ 
+diff --git a/backend/src/main/scala/com/helio/domain/connectors/ConnectorRegistry.scala b/backend/src/main/scala/com/helio/domain/connectors/ConnectorRegistry.scala
+index e83e63115..0b84f7c4c 100644
+--- a/backend/src/main/scala/com/helio/domain/connectors/ConnectorRegistry.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/ConnectorRegistry.scala
+@@ -120,6 +120,6 @@ object ConnectorRegistry {
+   /** HEL-2288: whether a read of a source of `kind` is billed. An unknown kind answers `true`, so an unregistered one is never read unasked. */
+   def billedPerRead(kind: String): Boolean = {
+     val canonical = DataSourceKind.canonicalize(kind)
+-    all.find(_.kind == canonical).forall(_.billedPerRead)
++    all.find(_.kind == canonical).exists(_.billedPerRead) /* MUTATION M-unknown */
+   }
+ }
+diff --git a/backend/src/main/scala/com/helio/domain/engine/PipelineCostEstimator.scala b/backend/src/main/scala/com/helio/domain/engine/PipelineCostEstimator.scala
+index 502ee5b61..129cf81a1 100644
+--- a/backend/src/main/scala/com/helio/domain/engine/PipelineCostEstimator.scala
++++ b/backend/src/main/scala/com/helio/domain/engine/PipelineCostEstimator.scala
+@@ -89,7 +89,7 @@ object PipelineCostEstimator {
+     // HEL-2288: nobody asked for an automatic run, so it must not read a billed source a step joins. The source may not be the
+     // pipeline owner's, so the text names the step only.
+     val billedJoinReasons = input.steps.collect {
+-      case s if s.readsBilledSource => CostReason("remote-fetch", s"Step '${s.stepId}' joins a source that bills for every read", Some(s.stepId))
++      case s if s.readsBilledSource && false /* MUTATION M-cost */ => CostReason("remote-fetch", s"Step '${s.stepId}' joins a source that bills for every read", Some(s.stepId))
+     }
+     val stepReasons = input.steps.flatMap(classifyStep) ++ billedJoinReasons
+     val sourceReasons = if (input.roots.isEmpty) {
+diff --git a/backend/src/main/scala/com/helio/services/pipelines/PipelineRunPreview.scala b/backend/src/main/scala/com/helio/services/pipelines/PipelineRunPreview.scala
+index a9282b163..85435c643 100644
+--- a/backend/src/main/scala/com/helio/services/pipelines/PipelineRunPreview.scala
++++ b/backend/src/main/scala/com/helio/services/pipelines/PipelineRunPreview.scala
+@@ -95,7 +95,7 @@ private[pipelines] final class PipelineRunPreview(
+               }.map { resultsByNode =>
+                 resultsByNode.collectFirst { case (_, Left(err)) => err } match {
+                   case Some(ServiceError.SourceReadBilled(message)) =>
+-                    Left(ServiceError.SourceReadBilled(message + " Or preview one Output that does not use it."))
++                    Left(ServiceError.SourceReadBilled(message)) // MUTATION M-text
+                   case Some(err) => Left(err)
+                   case None =>
+                     val byNodeKey = resultsByNode.collect { case (k, Right(r)) => k -> r }.toMap
+diff --git a/backend/src/main/scala/com/helio/services/sources/SourceConfigEditService.scala b/backend/src/main/scala/com/helio/services/sources/SourceConfigEditService.scala
+index 7c49ea87d..2262c4de7 100644
+--- a/backend/src/main/scala/com/helio/services/sources/SourceConfigEditService.scala
++++ b/backend/src/main/scala/com/helio/services/sources/SourceConfigEditService.scala
+@@ -56,7 +56,7 @@ final class SourceConfigEditService(
+             dataSourceRepo.findByIdOwned(id, user).flatMap {
+               case None => Future.successful(Left(ServiceError.NotFound("Data source not found")))
+               // HEL-2252: a BigQuery source the same way: its flag first, then "create a new source".
+-              case Some(_: BigQuerySource) =>
++              case Some(_: BigQuerySource) if false /* MUTATION M-edit */ =>
+                 featureGate.require(FeatureFlags.BigQuerySource, user.id, AuthRefusal.BigQuerySourceOff).map {
+                   case Left(refusal) => Left(refusal)
+                   case Right(())     => Left(ServiceError.BadRequest("A BigQuery source's config cannot be edited; create a new source"))
+diff --git a/backend/src/main/scala/com/helio/services/sources/SourceSampleService.scala b/backend/src/main/scala/com/helio/services/sources/SourceSampleService.scala
+index 87dd64fee..dec2bc936 100644
+--- a/backend/src/main/scala/com/helio/services/sources/SourceSampleService.scala
++++ b/backend/src/main/scala/com/helio/services/sources/SourceSampleService.scala
+@@ -138,7 +138,7 @@ final class SourceSampleService(
+       case None                  => Future.successful(notFound)
+       case Some(_: ImageSource)  =>
+         Future.successful(Left(ServiceError.BadRequest("Image sources cannot be sampled")))
+-      case Some(ds) if !load && ConnectorRegistry.billedPerRead(ds.kind) =>
++      case Some(ds) if false /* MUTATION M-sample */ && !load &&ConnectorRegistry.billedPerRead(ds.kind) =>
+         Future.successful(Left(ServiceError.SourceReadBilled(BilledNodeReads.SampleRefusal)))
+       case Some(ds) =>
+         engine

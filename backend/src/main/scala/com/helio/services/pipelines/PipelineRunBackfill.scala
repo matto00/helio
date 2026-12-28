@@ -125,15 +125,18 @@ private[pipelines] final class PipelineRunBackfill(
           case None      => allRoots
         }
         if (roots.isEmpty) Future.successful(())
-        else backend
-          // HEL-1108 (C11): threaded for uniformity only -- this arm executes with
-          // Vector.empty steps (no step, hence no AI step, ever evaluates here).
-          .execute(pipeline, roots, Vector.empty, dataSourceRepo, new AssertionSink, new TruncationSink(ClaimBudget.background()),
-            retain = roots.map(r => RootKey(r._1): NodeKey).toSet, ownerUserId = Some(pipeline.ownerId.value))
-          .flatMap(outcome => persistBackfilledRows(pipelineId, None, outcome.rows, explicitRootId, user))
-          .recover { case ex =>
-            logExecutionFailure(s"HEL-947: backfill source-level evaluation failed for pipeline ${pipelineId.value}", ex)
-          }
+        else BilledNodeReads.rootsFor(BilledNodeReads.Reads(roots.map(_._1), Vector.empty), allRoots, Set.empty).fold(
+          _ => skippedAsBilled(pipelineId),
+          _ =>
+            backend
+              // HEL-1108 (C11): threaded for uniformity only -- this arm executes with
+              // Vector.empty steps (no step, hence no AI step, ever evaluates here).
+              .execute(pipeline, roots, Vector.empty, dataSourceRepo, new AssertionSink, new TruncationSink(ClaimBudget.background()),
+                retain = roots.map(r => RootKey(r._1): NodeKey).toSet, ownerUserId = Some(pipeline.ownerId.value))
+              .flatMap(outcome => persistBackfilledRows(pipelineId, None, outcome.rows, explicitRootId, user))
+              .recover { case ex =>
+                logExecutionFailure(s"HEL-947: backfill source-level evaluation failed for pipeline ${pipelineId.value}", ex)
+              })
       case roots =>
         val stepId = targetStepId.get.value
         pipelineStepRepo.listByPipelineInternal(pipelineId).flatMap { allSteps =>
@@ -144,22 +147,32 @@ private[pipelines] final class PipelineRunBackfill(
               // HEL-970 (design.md D2): same shared closure helper as `previewStep` --
               // no third, independently-authored notion of "depends on" survives here.
               val slicedSteps = NodeDependencyClosure.closureOf(allSteps.toVector, target)
-              backend
-                .execute(pipeline, roots, slicedSteps.toVector, dataSourceRepo, new AssertionSink, new TruncationSink(ClaimBudget.background()),
-                  retain = Set(StepKey(target.id.value)), ownerUserId = Some(pipeline.ownerId.value))
-                .flatMap { outcome =>
-                  val targetRows = outcome.nodeOutcomes.get(StepKey(target.id.value)).map(_.rows).getOrElse(outcome.rows)
-                  // Step-bound write (`nodeKey = Some(stepId)`) -- `explicitRootId` only
-                  // governs the ROOT-BOUND case (`persistBackfilledRows`'s own doc below),
-                  // so `None` here is exactly correct, not a re-introduced silent default.
-                  persistBackfilledRows(pipelineId, targetStepId, targetRows, explicitRootId = None, user)
-                }
-                .recover { case ex =>
-                  logExecutionFailure(s"HEL-947: backfill evaluation failed for pipeline ${pipelineId.value}, step $stepId", ex)
-                }
+              // HEL-2288: nobody asked for this read, so a node that reads a billed source stays "not run yet" until a run.
+              BilledNodeReads.rootsForStep(pipelineId, allSteps.toVector, target, roots, pipelineStepRepo, dataSourceRepo).flatMap {
+                case Left(_) => skippedAsBilled(pipelineId)
+                case Right(nodeRoots) =>
+                  backend
+                    .execute(pipeline, nodeRoots, slicedSteps.toVector, dataSourceRepo, new AssertionSink, new TruncationSink(ClaimBudget.background()),
+                      retain = Set(StepKey(target.id.value)), ownerUserId = Some(pipeline.ownerId.value))
+                    .flatMap { outcome =>
+                      val targetRows = outcome.nodeOutcomes.get(StepKey(target.id.value)).map(_.rows).getOrElse(outcome.rows)
+                      // Step-bound write (`nodeKey = Some(stepId)`) -- `explicitRootId` only
+                      // governs the ROOT-BOUND case (`persistBackfilledRows`'s own doc below),
+                      // so `None` here is exactly correct, not a re-introduced silent default.
+                      persistBackfilledRows(pipelineId, targetStepId, targetRows, explicitRootId = None, user)
+                    }
+                    .recover { case ex =>
+                      logExecutionFailure(s"HEL-947: backfill evaluation failed for pipeline ${pipelineId.value}, step $stepId", ex)
+                    }
+              }
           }
         }
     }
+
+  private def skippedAsBilled(pipelineId: PipelineId): Future[Unit] = {
+    log.info(s"HEL-2288: backfill for pipeline ${pipelineId.value} skipped: the node reads a source that bills for every read")
+    Future.successful(())
+  }
 
   private def persistBackfilledRows(pipelineId: PipelineId, nodeKey: Option[PipelineStepId], rows: Seq[Map[String, Any]], explicitRootId: Option[PipelineRootId], user: AuthenticatedUser): Future[Unit] = {
     // HEL-1679 (design.md D3): the same wide-row limit a run applies; a refused backfill writes nothing and fails through the callers' logged `.recover`.

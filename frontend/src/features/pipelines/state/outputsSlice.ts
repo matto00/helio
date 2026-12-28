@@ -29,6 +29,9 @@ import type {
   UpdateOutputPayload,
 } from "../types/output";
 import { addAllOutputsCases, fetchAllOutputs, refreshAllOutputs } from "./allOutputsThunks";
+import { outputNode, previewReadsBilled, type PreviewNode } from "./billedPreviewGate";
+import { refreshBilledSources } from "./refreshBilledSources";
+import { isSourceReadBilled } from "../../sources/services/sourceReadBilled";
 import {
   capabilitiesCacheKey,
   extractErrorMessage,
@@ -111,7 +114,7 @@ export const fetchNodeCapabilities = createAsyncThunk<
  *  faster newer one can never overwrite fresher data. */
 export const previewOutput = createAsyncThunk<
   { key: string; result: RunResult; requestToken: number },
-  { pipelineId: string; outputId: string },
+  { pipelineId: string; outputId: string; node?: PreviewNode },
   { state: RootState; rejectValue: string }
 >(
   "outputs/previewOutput",
@@ -127,8 +130,17 @@ export const previewOutput = createAsyncThunk<
       }
       return { key, result: entry.preview, requestToken };
     } catch (err) {
+      if (isSourceReadBilled(err)) void dispatch(refreshBilledSources(pipelineId));
       return rejectWithValue(previewFailureMessage(err, "Failed to preview output."));
     }
+  },
+  // HEL-2288: one gate for every dispatch site.
+  {
+    condition: ({ pipelineId, outputId, node }, { getState }) => {
+      const state = getState();
+      const target = outputNode(state, pipelineId, outputId) ?? node;
+      return target === undefined || !previewReadsBilled(state, pipelineId, target);
+    },
   },
 );
 
@@ -146,8 +158,16 @@ export const previewUnsavedOutputStep = createAsyncThunk<
       const result = await previewStepRequest(pipelineId, stepId);
       return { key, result, requestToken };
     } catch (err) {
+      if (isSourceReadBilled(err)) void dispatch(refreshBilledSources(pipelineId));
       return rejectWithValue(previewFailureMessage(err, "Failed to preview step."));
     }
+  },
+  {
+    // `__root__` is the Output editor with no node: it stands for the first root.
+    condition: ({ pipelineId, stepId }, { getState }) =>
+      !previewReadsBilled(getState(), pipelineId, {
+        nodeStepId: stepId === "__root__" ? undefined : stepId,
+      }),
   },
 );
 

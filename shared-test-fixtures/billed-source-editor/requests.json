@@ -1,0 +1,42 @@
+{
+  "$comment": "HEL-2288: what the pipeline editor may send for a pipeline that uses a billed source (`sent`), and the source-reading requests it sends today that it must not (`refused`). Path only, plus the query keys that change the meaning. Read by BilledSourceEditorReadsSpec and e2e/hel2288-billed-samples-on-request.",
+  "sent": [
+    "GET /api/pipelines",
+    "GET /api/pipelines/:pipelineId",
+    "GET /api/pipelines/:pipelineId?definition=true",
+    "PATCH /api/pipelines/:pipelineId",
+    "GET /api/pipelines/:pipelineId/steps",
+    "POST /api/pipelines/:pipelineId/steps",
+    "PUT /api/pipelines/:pipelineId/steps/order",
+    "GET /api/pipelines/:pipelineId/analyze",
+    "POST /api/pipelines/analyze-proposal",
+    "GET /api/pipelines/:pipelineId/capabilities",
+    "POST /api/pipelines/:pipelineId/validate-expression",
+    "POST /api/pipelines/:pipelineId/draft-preview",
+    "POST /api/pipelines/:pipelineId/draft/save",
+    "GET /api/pipelines/:pipelineId/run-history",
+    "GET /api/pipelines/:pipelineId/run-history/:runId",
+    "GET /api/pipelines/:pipelineId/runs/:runId",
+    "GET /api/pipelines/:pipelineId/run-events",
+    "GET /api/pipelines/:pipelineId/schedule",
+    "GET /api/pipelines/:pipelineId/permissions",
+    "GET /api/pipelines/:pipelineId/outputs",
+    "POST /api/pipelines/:pipelineId/outputs",
+    "POST /api/pipelines/:pipelineId/run",
+    "GET /api/outputs",
+    "GET /api/outputs/:outputId",
+    "PATCH /api/outputs/:outputId",
+    "GET /api/outputs/:outputId/rows",
+    "GET /api/outputs/:outputId/panels",
+    "GET /api/outputs/:outputId/history",
+    "GET /api/data-sources",
+    "PATCH /api/data-sources/:sourceId",
+    "GET /api/data-sources/:sourceId/sample?load=true"
+  ],
+  "refused": [
+    "GET /api/pipelines/:pipelineId/steps/:stepId/preview",
+    "POST /api/pipelines/:pipelineId/preview",
+    "POST /api/pipelines/:pipelineId/preview?outputId=:outputId",
+    "GET /api/data-sources/:sourceId/sample"
+  ]
+}

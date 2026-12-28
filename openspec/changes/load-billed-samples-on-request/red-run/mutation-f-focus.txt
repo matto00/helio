@@ -1,0 +1,25 @@
+FAIL src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx (26.767 s)
+  ● a pipeline over a billed source › moves the focus to the region's heading when the pressed button goes away
+
+    expect(element).toHaveFocus()
+
+    Expected element with focus:
+      <h2 class="step-preview__title" tabindex="-1">Rows after step 1</h2>
+    Received element with focus:
+      <body><div><div class="pipeline-detail-page pipeline-detail-page--spine"><header class="spine-header"><nav aria-label="Pipeline path" class="spine-header__crumbs"><a … /><span … /><button … /></nav><div class="spine-header__trailing"><button … /><button … /><button … /><div … /></div></header><div class="spine-notice-slot" /><div class="spine-strip-slot" /><div class="spine-body" data-live-layout="column"><aside aria-label="Steps and outputs" class="spine-body__spine" id="pipeline-spine-pane"><div … /></aside><div aria-controls="pipeline-spine-pane" aria-label="Resize steps list" aria-orientation="vertical" aria-valuemax="480" aria-valuemin="180" aria-valuenow="0" class="pane-separator pane-separator--vertical spine-pane-handle spine-pane-handle--spine" role="separator" tabindex="0" /><section aria-label="Step editor and preview" class="spine-body__main"><div … /><div … /><section … /></section><div aria-controls="pipeline-output-pane" aria-label="Resize output pane" aria-orientation="vertical" aria-valuemax="720" aria-valuemin="280" aria-valuenow="0" class="pane-separator pane-separator--vertical spine-pane-handle spine-pane-handle--output" role="separator" tabindex="0" /><div class="spine-body__live-output"><div … /></div></div><dialog aria-label="Add step" class="ui-modal ui-modal--lg command-palette"><div class="ui-modal__inner"><header … /><div … /></div></dialog></div><dialog aria-label="Share pipeline Revenue rollup" class="ui-modal ui-modal--md"><div class="ui-modal__inner"><header class="ui-modal__header"><div … /><button … /></header><div class="ui-modal__body"><div … /></div><footer class="ui-modal__footer"><button … /></footer></div></dialog><dialog aria-label="Pipeline schedule" class="ui-modal ui-modal--sm"><div class="ui-modal__inner"><header class="ui-modal__header"><div … /><button … /></header><div class="ui-modal__body"><div … /></div><footer class="ui-modal__footer"><div … /></footer></div></dialog><output data-testid="location-search" /></div></body>
+
+      104 |     within(rows()).getByRole("button", { name: READ }).focus();
+      105 |     await press(rows());
+    > 106 |     expect(screen.getByRole("heading", { name: "Rows after step 1" })).toHaveFocus();
+          |                                                                        ^
+      107 |   });
+      108 |
+      109 |   it("is busy while reading, and a second press sends nothing", async () => {
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedSource.test.tsx:106:72)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 10 passed, 11 total
+Snapshots:   0 total
+Time:        27.397 s
+Ran all test suites matching billedSource.

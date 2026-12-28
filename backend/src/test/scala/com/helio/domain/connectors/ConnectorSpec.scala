@@ -26,7 +26,8 @@ object FixtureConnector extends ConnectorDriver[FixtureConfig] {
     displayName = "Fixture Connector",
     supportsIncremental = false,
     authKind = "none",
-    transport = ConnectorTransport.Manual
+    transport = ConnectorTransport.Manual,
+    billedPerRead = false
   )
 
   def testConnection(
@@ -84,7 +85,8 @@ class ConnectorSpec extends AnyWordSpec with Matchers {
         displayName = "Fixture Connector",
         supportsIncremental = false,
         authKind = "none",
-        transport = ConnectorTransport.Manual
+        transport = ConnectorTransport.Manual,
+        billedPerRead = false
       )
     }
 

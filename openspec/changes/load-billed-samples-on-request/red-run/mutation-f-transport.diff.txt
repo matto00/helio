@@ -1,0 +1,5 @@
+--- a/frontend/src/features/pipelines/hooks/useBilledTransportDefs.ts
++++ b/frontend/src/features/pipelines/hooks/useBilledTransportDefs.ts
+@@ -31 +31 @@
+-        .filter((s) => billed.get(s.id)?.state === "ready")
++        .filter(() => false)
