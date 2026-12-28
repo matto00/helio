@@ -124,10 +124,10 @@ class InsightRenderGuardsSpec extends InsightRenderServiceSpecBase {
       val reached    = Promise[Unit]()
       val commitGate = Promise[Unit]()
       val gated = new NodeSnapshotRepository(ctx)(harnessEc) {
-        override def overwriteRowsWith(
+        override def replaceForOutputs(
             pipelineId: String, nodeStepId: Option[String], rows: Seq[JsObject], explicitRootId: Option[String],
-            andThen: DBIO[Unit], guard: Option[DBIO[Unit]]
-        ): Future[Unit] = { reached.trySuccess(()); commitGate.future.flatMap(_ => super.overwriteRowsWith(pipelineId, nodeStepId, rows, explicitRootId, andThen, guard)) }
+            guard: Option[DBIO[Unit]], andThen: Set[String] => DBIO[Unit]
+        ): Future[Set[String]] = { reached.trySuccess(()); commitGate.future.flatMap(_ => super.replaceForOutputs(pipelineId, nodeStepId, rows, explicitRootId, guard, andThen)) }
       }
       val trigger2 = new RecordingTrigger(svc)
       setAmounts(fx, Seq("111", "222"))

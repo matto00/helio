@@ -120,6 +120,41 @@
   min-width: 0;
 }
 
+/* HEL-2271: a signed source's set-up steps and the pasted secret's row. */
+.webhook-delivery__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: var(--space-5);
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.webhook-delivery__paste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--space-2);
+}
+
+.webhook-delivery__paste .ui-input {
+  flex: 0 1 24rem;
+  min-width: 0;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .webhook-delivery__paste {
+    row-gap: var(--space-4);
+  }
+
+  .webhook-delivery__paste .ui-input {
+    flex-basis: 100%;
+  }
+}
+
 .webhook-delivery__btn {
   display: inline-flex;
   align-items: center;

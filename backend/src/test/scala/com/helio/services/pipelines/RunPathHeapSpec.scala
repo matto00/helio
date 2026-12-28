@@ -66,11 +66,8 @@ class RunPathHeapSpec extends AnyWordSpec with Matchers with RunServiceHarness {
   }
 
   private final class SamplingSnapshotRepo(ctx: DbContext) extends NodeSnapshotRepository(ctx) {
-    override def overwriteRows(pipelineId: String, nodeStepId: Option[String], rows: Seq[JsObject], explicitRootId: Option[String], guard: Option[DBIO[Unit]]): Future[Unit] = {
-      sample(); super.overwriteRows(pipelineId, nodeStepId, rows, explicitRootId, guard)
-    }
-    override def overwriteRowsWith(pipelineId: String, nodeStepId: Option[String], rows: Seq[JsObject], explicitRootId: Option[String], andThen: DBIO[Unit], guard: Option[DBIO[Unit]]): Future[Unit] = {
-      sample(); super.overwriteRowsWith(pipelineId, nodeStepId, rows, explicitRootId, andThen, guard)
+    override def replaceForOutputs(pipelineId: String, nodeStepId: Option[String], rows: Seq[JsObject], explicitRootId: Option[String], guard: Option[DBIO[Unit]], andThen: Set[String] => DBIO[Unit]): Future[Set[String]] = {
+      sample(); super.replaceForOutputs(pipelineId, nodeStepId, rows, explicitRootId, guard, andThen)
     }
   }
 

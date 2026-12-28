@@ -38,6 +38,12 @@ export function rowsDeltaText(
   return `${diff > 0 ? "+" : "−"}${Math.abs(diff).toLocaleString()} vs last run`;
 }
 
+/** The server has no saved rows for the node the column must fall back on (HEL-2272), so nothing around the body may say
+ *  that it shows the last run. */
+export function isNeverSaved(source: LiveOutputSource, saved: SavedRowsState | null): boolean {
+  return source.kind === "saved" && saved?.status === "ready" && saved.neverSaved;
+}
+
 function LiveOutputBodyImpl({
   output,
   source,
@@ -48,6 +54,7 @@ function LiveOutputBodyImpl({
   // The records and the column order they render in. The order is carried apart from the records: a record's own key order is
   // not it (a browser lists integer-like keys first), so the renderers' headers come from `columns` (HEL-1705).
   const shown = useMemo(() => {
+    if (isNeverSaved(source, saved)) return null;
     if (source.kind === "frame") {
       return {
         records: frameToRecords(source.rows, output.schema),

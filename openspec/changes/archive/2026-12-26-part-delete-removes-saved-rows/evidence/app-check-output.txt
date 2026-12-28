@@ -1,0 +1,13 @@
+created user "2e11ad9f-be57-4a23-be4d-801a8783d415"
+created source 32ad5e60-f7a5-4e96-98cd-45149ac6c37b pipeline 219bc2dc-77ac-4d9d-9af7-71e284379117
+steps 0188081f-96e9-4910-a7fe-d6f20f7c92a3 86c39335-23a2-49cf-b90d-3a166c949d58 output e962e423-953d-4e93-9201-9ccf7fe7e49d
+[before] rows endpoint: items=4 total=4 materialized=true
+[save] dialog: This save removes other things Confirm to save the draft and remove everything listed here. Step: Limit rows Output: Limited rows Keep editing Remove and save
+[save] status 422
+[after Save & run] toasts: ["Search currently covers dashboards, sources, pipelines. Still loading: outputs.","Saved. Undo","Saved.","Saved."]
+[after Save & run] live column: OUTPUT No Output yet. Add one from the spine.
+[undo] status 200
+[after Undo] toasts: ["Search currently covers dashboards, sources, pipelines. Still loading: outputs.","Undone.","Undone.","Undone."]
+[after Undo] rows endpoint: items=0 total=0 materialized=false
+[after Undo] live column: OUTPUT Limited rows amount name 100 row 0 101 row 1 102 row 2 103 row 3 ROWS OUT 4 same as last run Rendered from the saved pipeline over the cached sample.
+[after Undo] Output editor: Edit Limited rows Name Kind Table An Output's kind can't be changed after it's created. Create a new Output for a different kind. CONFIGURATION Cell density Normal Columns name None ↑ ↓ amount None ↑ ↓ Reset column widths Conditional formatting Colour values by threshold. Rules compare the raw value (before number formatting) and the first matching rule wins. Each coloured value also shows a symbol, so colour is never the only signal. Add rule HISTORY Keep each run's rows Stores the full rows of every run from the next run on, so History can show what changed. Very large runs keep only their summary; how many runs are kept depends on the pipeline owner's plan. Turning this off stops storing rows; rows already kept expire on the normal schedule. Free stores run summaries only Request Beta access (opens in a new tab) PREVIEW This output hasn’t been included in a saved run yet, so any dashboard panel bound to it currently shows “No data available.” Run the pipeline to populate it. Run pipeline name amount row 0 100 row 1 101 row 2 102 row 3 103 Ask about this Output Placements (0) Not placed on any dashboard yet. Delete Cancel Save

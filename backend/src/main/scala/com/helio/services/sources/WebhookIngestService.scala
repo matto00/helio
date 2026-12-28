@@ -6,7 +6,7 @@ import com.helio.domain.engine.JsonFlattener
 import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model.{DataSourceId, UserId}
 import com.helio.infrastructure.crypto.TokenHashing
-import com.helio.infrastructure.persistence.sources.{DataSourceRepository, WebhookAdmission, WebhookDelivery, WebhookStoreResult}
+import com.helio.infrastructure.persistence.sources.{DataSourceRepository, WebhookAdmission, WebhookCredential, WebhookDelivery, WebhookStoreResult}
 import com.helio.services.features.FeatureGate
 import com.helio.services.ratelimit.{InMemoryRateLimiter, RateLimitResult}
 import org.apache.pekko.util.ByteString
@@ -38,6 +38,8 @@ object WebhookRefusal {
   val TooLarge: WebhookRefusal   = WebhookRefusal(413, "A delivery may be at most 2 MiB")
   val ReadTimeout: WebhookRefusal = WebhookRefusal(408, "The body was not received within 10 seconds")
   val ReadFailed: WebhookRefusal  = WebhookRefusal(400, "The body could not be read")
+  /** HEL-2271: the shorter deadline of a body read before its sender is known. */
+  val SignedReadTimeout: WebhookRefusal = WebhookRefusal(408, "The body was not received within 5 seconds")
 
   def rateLimited(retryAfterSeconds: Long): WebhookRefusal =
     WebhookRefusal(429, "Too many deliveries to this source; try again later", Some(retryAfterSeconds))
@@ -57,6 +59,10 @@ final class WebhookIngestService(
 
   private val log     = LoggerFactory.getLogger(classOf[WebhookIngestService])
   private val perSource = new InMemoryRateLimiter()
+  /** HEL-2271: one `429` note per signing secret (so per source, and a replaced secret starts clean) and minute. The statement keeps its own
+   *  condition for a second instance. */
+  private val limitNotes       = new InMemoryRateLimiter()
+  private val LimitNoteSeconds = 60
 
   /** The lookup is by the hash of the presented token only; the path id is compared, never queried. A token that cannot be one of ours costs
    *  the same one lookup, of a fixed hash. A failed lookup, or an unreadable tier, is 503: many senders treat 401 as permanent. */
@@ -64,7 +70,8 @@ final class WebhookIngestService(
     val token = authorization.flatMap(bearerToken).filter(_.startsWith(TokenPrefix))
     val hash  = token.fold(DummyHash)(TokenHashing.sha256Hex)
     dataSourceRepo.findWebhookByTokenHash(hash).flatMap {
-      case Some(found) if token.isDefined && constantTimeEquals(found.tokenHash, hash) && constantTimeEquals(found.sourceId.value, pathSourceId) =>
+      case Some(found @ WebhookAdmission(sourceId, _, WebhookCredential.IngestToken(stored), _))
+          if token.isDefined && constantTimeEquals(stored, hash) && constantTimeEquals(sourceId.value, pathSourceId) =>
         featureGate.decide(FeatureFlags.WebhookSource, found.ownerId).map {
           case Some(true)  => Right(found)
           case Some(false) => Left(WebhookRefusal.Unauthorized)
@@ -78,7 +85,7 @@ final class WebhookIngestService(
     }
   }
 
-  /** Stores an admitted delivery. `body` is called at most once, and only after the type, rate, declared length and capacity checks. */
+  /** Stores a token's admitted delivery. `body` is called at most once, and only after the type, rate, declared length and capacity checks. */
   def deliver(
       admitted: WebhookAdmission,
       acceptableType: Boolean,
@@ -86,12 +93,69 @@ final class WebhookIngestService(
       body: () => Future[Either[WebhookRefusal, ByteString]]
   ): Future[Either[WebhookRefusal, WebhookDeliveryResponse]] =
     if (!acceptableType) refused(WebhookRefusal.ContentTypeUnsupported)
-    else
-      perSource.tryAcquire(admitted.sourceId.value, settings.deliveriesPerMinute, WebhookIngestSettings.PerSourceWindowSeconds) match {
-        case RateLimitResult.Exceeded(after) => refused(WebhookRefusal.rateLimited(after))
-        case RateLimitResult.Allowed if declaredLength.exists(_ > WebhookPayloadReader.MaxBodyBytes) => refused(WebhookRefusal.TooLarge)
-        case RateLimitResult.Allowed => held(admitted, declaredLength, body)
-      }
+    else countDelivery(admitted).fold(storeCounted(admitted, declaredLength, body))(refused)
+
+  /** Counts one delivery against its source's limit: `Some` is the refusal. Once per delivery, and first after the sender is known. */
+  def countDelivery(admitted: WebhookAdmission): Option[WebhookRefusal] =
+    perSource.tryAcquire(admitted.sourceId.value, settings.deliveriesPerMinute, WebhookIngestSettings.PerSourceWindowSeconds) match {
+      case RateLimitResult.Exceeded(after) => Some(WebhookRefusal.rateLimited(after))
+      case RateLimitResult.Allowed         => None
+    }
+
+  /** Stores a delivery already counted by [[countDelivery]]. `release` gives back what the caller still holds for the body (HEL-2271, design
+   *  D4a); it is called before any note is written, so nothing is held while the database is waited on. */
+  def storeCounted(
+      admitted: WebhookAdmission,
+      declaredLength: Option[Long],
+      body: () => Future[Either[WebhookRefusal, ByteString]],
+      release: () => Unit = () => ()
+  ): Future[Either[WebhookRefusal, WebhookDeliveryResponse]] = {
+    val outcome =
+      if (declaredLength.exists(_ > WebhookPayloadReader.MaxBodyBytes)) refused(WebhookRefusal.TooLarge)
+      else held(admitted, declaredLength, body)
+    outcome.flatMap { answered => release(); noted(admitted, answered) }
+  }
+
+  /** HEL-2271 (design D4a): refuses a VERIFIED delivery before it is stored, recorded for the owner as any other refusal of one. The caller
+   *  has released everything it held. */
+  def refuseVerified(admitted: WebhookAdmission, refusal: WebhookRefusal): Future[Either[WebhookRefusal, WebhookDeliveryResponse]] =
+    noted(admitted, Left(refusal))
+
+  /** HEL-2271: a verified set-up check writes its own result only; a secret replaced since the check is the 401. */
+  def answerSetupCheck(admitted: WebhookAdmission): Future[Either[WebhookRefusal, WebhookDeliveryResponse]] =
+    admitted.credential match {
+      case WebhookCredential.SigningSecret(credentialId) =>
+        val at = Instant.now().truncatedTo(ChronoUnit.MICROS)
+        dataSourceRepo.noteWebhookSetupCheck(admitted.ownerId, admitted.sourceId, credentialId, at).map {
+          case true  => Right(WebhookDeliveryResponse(0, at.toString)): Either[WebhookRefusal, WebhookDeliveryResponse]
+          case false => Left(WebhookRefusal.Unauthorized)
+        }.recover { case NonFatal(e) =>
+          log.error(s"Webhook set-up check write failed for source ${admitted.sourceId.value}: ${e.getClass.getName}")
+          Left(WebhookRefusal.StoreFailed)
+        }
+      case _ => refused(WebhookRefusal.Unauthorized)
+    }
+
+  /** HEL-2271 (design D7): what a VERIFIED signed delivery was refused for is kept for the owner: the content or capacity reason, and apart
+   *  from it the time of a per-source limit refusal. A failing database (503) is not noted, and a failed note never changes the answer. */
+  private def noted(
+      admitted: WebhookAdmission,
+      outcome: Either[WebhookRefusal, WebhookDeliveryResponse]
+  ): Future[Either[WebhookRefusal, WebhookDeliveryResponse]] = {
+    def at = Instant.now().truncatedTo(ChronoUnit.MICROS)
+    val note = (admitted.credential, outcome) match {
+      // D4a: decided here, so that past the first 429 in a minute no statement is sent (a conditional UPDATE is still a round trip).
+      case (WebhookCredential.SigningSecret(credentialId), Left(r))
+          if r.status == 429 && limitNotes.tryAcquire(credentialId.toString, 1, LimitNoteSeconds) == RateLimitResult.Allowed =>
+        dataSourceRepo.noteWebhookLimited(admitted.ownerId, admitted.sourceId, credentialId, at)
+      case (WebhookCredential.SigningSecret(credentialId), Left(r)) if r.status == 400 || r.status == 422 || r == WebhookRefusal.Busy =>
+        dataSourceRepo.noteWebhookRefusal(admitted.ownerId, admitted.sourceId, credentialId, r.message, at)
+      case _ => Future.unit
+    }
+    note.recover { case NonFatal(e) =>
+      log.error(s"Webhook result note failed for source ${admitted.sourceId.value}: ${e.getClass.getName}")
+    }.map(_ => outcome)
+  }
 
   /** The body, then its parse, are held under the instance's default-read pools, as principal `webhook:<owner>` so pushes never take the
    *  owner's REST slots. Every outcome releases what it holds. */
@@ -148,7 +212,8 @@ final class WebhookIngestService(
             val delivery = WebhookDelivery(payload.rows, payload.rowCount, payload.byteCount, payload.schema, receivedAt,
               incremental = payload.incremental)
             settings.beforeDeliveryWrite(admitted.sourceId)
-            dataSourceRepo.storeWebhookDelivery(admitted.ownerId, admitted.sourceId, admitted.tokenHash, delivery, plan).flatMap {
+            // HEL-2271: the credential (token or signing secret) that admitted the delivery is re-checked under the lock, on every try.
+            dataSourceRepo.storeWebhookDelivery(admitted.ownerId, admitted.sourceId, admitted.credential, delivery, plan).flatMap {
               case WebhookStoreResult.Stored(storedPayload) =>
                 log.info(s"Webhook delivery stored: source=${admitted.sourceId.value} rows=${payload.rowCount} bytes=${payload.byteCount}")
                 if (storedPayload) committed(admitted.sourceId, admitted.ownerId, delivery.id)

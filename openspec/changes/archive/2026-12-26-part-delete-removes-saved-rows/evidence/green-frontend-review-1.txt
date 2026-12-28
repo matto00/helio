@@ -1,0 +1,10 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests
+
+
+Test Suites: 1400 passed, 1400 total
+Tests:       13998 passed, 13998 total
+Snapshots:   20 passed, 20 total
+Time:        112.203 s, estimated 126 s
+Ran all test suites.

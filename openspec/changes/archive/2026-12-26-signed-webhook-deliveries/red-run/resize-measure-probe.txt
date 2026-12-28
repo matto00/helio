@@ -1,0 +1,113 @@
+
+Running 4 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2271-layout-1798404863047-30681@example.test
+PROBE-NOW github-reveal light-390 {"doc":390,"animations":["source-detail-panel__preview-btn running","source-detail-panel__preview-btn running","source-detail-panel__preview-btn running","source-detail-panel__preview-btn running","ui-input ui-input--mono running","ui-input ui-input--mono running","ui-input ui-input--mono running","ui-input ui-input--mono running","ui-input ui-input--mono running"],"past":[]}
+PROBE-LATER github-reveal light-390 {"doc":390,"animations":[],"past":[]}
+  ✘  1 [dev] › e2e/hel2271-signed-webhook.spec.ts:182:7 › HEL-2271 signed webhook deliveries › the form and the signed section fit a desktop and a phone in both themes (5.4s)
+[HEL-1300 e2e] throwaway user: hel2271-layout-1798404868862-67154@example.test
+PROBE-NOW github-confirm light-390 {"doc":390,"animations":[],"past":[]}
+PROBE-LATER github-confirm light-390 {"doc":390,"animations":[],"past":[]}
+  ✘  2 [dev] › e2e/hel2271-signed-webhook.spec.ts:182:7 › HEL-2271 signed webhook deliveries › the form and the signed section fit a desktop and a phone in both themes (5.2s)
+[HEL-1300 e2e] throwaway user: hel2271-layout-1798404874503-92321@example.test
+  ✓  3 [dev] › e2e/hel2271-signed-webhook.spec.ts:182:7 › HEL-2271 signed webhook deliveries › the form and the signed section fit a desktop and a phone in both themes (19.6s)
+[HEL-1300 e2e] throwaway user: hel2271-layout-1798404894529-98833@example.test
+PROBE-NOW stripe light-390 {"doc":390,"animations":["source-detail-panel__preview-btn running","source-detail-panel__preview-btn running","source-detail-panel__preview-btn running","source-detail-panel__preview-btn running","webhook-delivery__btn webhook-delivery__btn--prima running"],"past":[]}
+PROBE-LATER stripe light-390 {"doc":390,"animations":[],"past":[]}
+  ✘  4 [dev] › e2e/hel2271-signed-webhook.spec.ts:182:7 › HEL-2271 signed webhook deliveries › the form and the signed section fit a desktop and a phone in both themes (7.1s)
+userCleanup: removed 0 of 4 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 4 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2271-signed-webhook.spec.ts:182:7 › HEL-2271 signed webhook deliveries › the form and the signed section fit a desktop and a phone in both themes 
+
+    Error: document width at github-reveal light-390
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m390[39m
+    Received:    [31m393[39m
+
+      344 |     console.log("PROBE-LATER", tag, JSON.stringify(await probe()));
+      345 |   }
+    > 346 |   expect(doc, `document width at ${tag}`).toBeLessThanOrEqual(width);
+          |                                           ^
+      347 | }
+      348 |
+        at expectNoSidewaysScroll (/home/matt/Development/helio/.claude/worktrees/feature/signed-webhook-deliveries/HEL-2271/e2e/hel2271-signed-webhook.spec.ts:346:43)
+        at atEveryWidth (/home/matt/Development/helio/.claude/worktrees/feature/signed-webhook-deliveries/HEL-2271/e2e/hel2271-signed-webhook.spec.ts:224:11)
+        at /home/matt/Development/helio/.claude/worktrees/feature/signed-webhook-deliveries/HEL-2271/e2e/hel2271-signed-webhook.spec.ts:238:7
+
+    Error Context: test-results/hel2271-signed-webhook-HEL-dbae8--and-a-phone-in-both-themes-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2271-signed-webhook-HEL-dbae8--and-a-phone-in-both-themes-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2271-signed-webhook-HEL-dbae8--and-a-phone-in-both-themes-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel2271-signed-webhook.spec.ts:182:7 › HEL-2271 signed webhook deliveries › the form and the signed section fit a desktop and a phone in both themes 
+
+    Error: document width at github-confirm light-390
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m390[39m
+    Received:    [31m393[39m
+
+      344 |     console.log("PROBE-LATER", tag, JSON.stringify(await probe()));
+      345 |   }
+    > 346 |   expect(doc, `document width at ${tag}`).toBeLessThanOrEqual(width);
+          |                                           ^
+      347 | }
+      348 |
+        at expectNoSidewaysScroll (/home/matt/Development/helio/.claude/worktrees/feature/signed-webhook-deliveries/HEL-2271/e2e/hel2271-signed-webhook.spec.ts:346:43)
+        at atEveryWidth (/home/matt/Development/helio/.claude/worktrees/feature/signed-webhook-deliveries/HEL-2271/e2e/hel2271-signed-webhook.spec.ts:224:11)
+        at /home/matt/Development/helio/.claude/worktrees/feature/signed-webhook-deliveries/HEL-2271/e2e/hel2271-signed-webhook.spec.ts:235:7
+
+    Error Context: test-results/hel2271-signed-webhook-HEL-dbae8--and-a-phone-in-both-themes-dev-repeat1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2271-signed-webhook-HEL-dbae8--and-a-phone-in-both-themes-dev-repeat1/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2271-signed-webhook-HEL-dbae8--and-a-phone-in-both-themes-dev-repeat1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [dev] › e2e/hel2271-signed-webhook.spec.ts:182:7 › HEL-2271 signed webhook deliveries › the form and the signed section fit a desktop and a phone in both themes 
+
+    Error: document width at stripe light-390
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m390[39m
+    Received:    [31m393[39m
+
+      344 |     console.log("PROBE-LATER", tag, JSON.stringify(await probe()));
+      345 |   }
+    > 346 |   expect(doc, `document width at ${tag}`).toBeLessThanOrEqual(width);
+          |                                           ^
+      347 | }
+      348 |
+        at expectNoSidewaysScroll (/home/matt/Development/helio/.claude/worktrees/feature/signed-webhook-deliveries/HEL-2271/e2e/hel2271-signed-webhook.spec.ts:346:43)
+        at atEveryWidth (/home/matt/Development/helio/.claude/worktrees/feature/signed-webhook-deliveries/HEL-2271/e2e/hel2271-signed-webhook.spec.ts:224:11)
+        at /home/matt/Development/helio/.claude/worktrees/feature/signed-webhook-deliveries/HEL-2271/e2e/hel2271-signed-webhook.spec.ts:243:7
+
+    Error Context: test-results/hel2271-signed-webhook-HEL-dbae8--and-a-phone-in-both-themes-dev-repeat3/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2271-signed-webhook-HEL-dbae8--and-a-phone-in-both-themes-dev-repeat3/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2271-signed-webhook-HEL-dbae8--and-a-phone-in-both-themes-dev-repeat3/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [dev] › e2e/hel2271-signed-webhook.spec.ts:182:7 › HEL-2271 signed webhook deliveries › the form and the signed section fit a desktop and a phone in both themes 
+    [dev] › e2e/hel2271-signed-webhook.spec.ts:182:7 › HEL-2271 signed webhook deliveries › the form and the signed section fit a desktop and a phone in both themes 
+    [dev] › e2e/hel2271-signed-webhook.spec.ts:182:7 › HEL-2271 signed webhook deliveries › the form and the signed section fit a desktop and a phone in both themes 
+  1 passed (39.4s)

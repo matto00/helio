@@ -2,6 +2,8 @@ package com.helio.services.sources
 
 import com.helio.domain.connectors.{DefaultReadPools, WeightedReadPool}
 import com.helio.domain.model.{DataSourceId, UserId}
+import com.helio.services.auth.MasterKeyProvider
+import com.helio.services.sources.signing.UnverifiedBodyPool
 
 import java.util.UUID
 import scala.concurrent.duration._
@@ -17,6 +19,9 @@ final case class WebhookIngestSettings(
     readPools: DefaultReadPools = DefaultReadPools.shared,
     // `null` is the instance's shared rows pool.
     previewRowsPool: WeightedReadPool = null,
+    // HEL-2271: `null` is the instance's shared pool of unverified bodies, and the environment's master keys.
+    unverified: UnverifiedBodyPool = null,
+    masterKeys: MasterKeyProvider = null,
     afterDeliveryCommitted: (DataSourceId, UserId, UUID) => Unit = (_, _, _) => (),
     // HEL-606: between a delivery's parse and its write; only a spec of the mid-delivery change injects one.
     beforeDeliveryWrite: DataSourceId => Unit = _ => (),

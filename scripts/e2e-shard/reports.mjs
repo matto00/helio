@@ -1,15 +1,25 @@
-// CI report validation and `weights` argument parsing (moved verbatim from e2e-shard.mjs).
+// CI report validation, the leg count and `weights` argument parsing.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { load } from "js-yaml";
 
-// The `e2e` matrix leg count in .github/workflows/ci.yml (HEL-1698 owner ruling: 6; HEL-1772 owner ruling: 7; HEL-1793 owner ruling: 8; HEL-2087 owner ruling: 12; HEL-2093 owner ruling: 14). The selftest asserts this equals
-// that matrix's length, so the two cannot drift. `weights` expects this many reports per run unless `--legs <n>` says
-// the run predates a leg-count change (weights are per-file sums across all reports, so they do not depend on n).
-export const DEFAULT_E2E_LEGS = 14;
-export const EXPECTED_SHARD_REPORTS = DEFAULT_E2E_LEGS;
+const CI_WORKFLOW = fileURLToPath(new URL("../../.github/workflows/ci.yml", import.meta.url));
+
+/**
+ * The e2e leg count: the length of the `e2e` job's matrix list, the only place it is set. `weights` expects this many
+ * reports per run unless `--legs <n>` says the run predates a leg-count change (weights are per-file sums across all
+ * reports, so they do not depend on n).
+ */
+export function defaultE2eLegs(workflow = CI_WORKFLOW) {
+  const shard = load(readFileSync(workflow, "utf8"))?.jobs?.e2e?.strategy?.matrix?.shard;
+  if (!Array.isArray(shard) || shard.length === 0)
+    throw new Error(`${workflow}: jobs.e2e.strategy.matrix.shard is missing or empty`);
+  return shard.length;
+}
 
 /** Throws naming runDir and shard unless the run holds exactly `expected` clean reports. */
-export function validateRunReports(runDir, reports, expected = EXPECTED_SHARD_REPORTS) {
+export function validateRunReports(runDir, reports, expected = defaultE2eLegs()) {
   if (reports.length !== expected) {
     throw new Error(
       `${runDir}: expected exactly ${expected} shard reports, found ${reports.length} [${reports.map((r) => r.shard)}]`,
@@ -26,7 +36,7 @@ export function validateRunReports(runDir, reports, expected = EXPECTED_SHARD_RE
   }
 }
 
-export function findReports(runDir, expected = EXPECTED_SHARD_REPORTS) {
+export function findReports(runDir, expected = defaultE2eLegs()) {
   const out = [];
   for (const d of readdirSync(runDir, { withFileTypes: true })) {
     const p = join(runDir, d.name, "results.json");
@@ -37,10 +47,10 @@ export function findReports(runDir, expected = EXPECTED_SHARD_REPORTS) {
   return out.map((r) => r.doc);
 }
 
-/** `--legs <n>` and `--list <file>` (any position) -> { legs, runDirs[, list] }; legs defaults to EXPECTED_SHARD_REPORTS. */
+/** `--legs <n>` and `--list <file>` (any position) -> { legs, runDirs[, list] }; legs defaults to defaultE2eLegs(). */
 export function parseWeightsArgs(args) {
   const runDirs = [];
-  let legs = EXPECTED_SHARD_REPORTS;
+  let legs;
   let list;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--legs") {
@@ -52,5 +62,6 @@ export function parseWeightsArgs(args) {
         throw new Error("usage: --list <list.json from playwright --list --reporter=json>");
     } else runDirs.push(args[i]);
   }
+  legs ??= defaultE2eLegs();
   return list === undefined ? { legs, runDirs } : { legs, runDirs, list };
 }

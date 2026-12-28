@@ -3,6 +3,7 @@ package com.helio.infrastructure.persistence.pipelines
 import com.helio.domain.engine.RunLimits
 import com.helio.domain.model.{DataFieldType, Page, PagedResult, StoredJson}
 import com.helio.infrastructure.persistence.DbContext
+import com.helio.infrastructure.persistence.SqlTextArrays.setTextArray
 import slick.jdbc.PostgresProfile.api._
 import slick.jdbc.SQLActionBuilder
 import spray.json._
@@ -125,17 +126,15 @@ class NodeSnapshotRepository(private[pipelines] val ctx: DbContext)(implicit pri
     val action = rootIdAction.flatMap { rootIdOpt =>
       // HEL-1660: each batch's JSON text is built only when the batch runs, inside the same transaction, so the write holds one batch of
       // `compactPrint` strings at a time instead of a second full copy of the node's text (which the post-walk accounting cannot price).
-      def insertBatch(batch: Seq[(JsObject, Int)]): DBIO[Unit] = DBIO.seq(batch.map { case (row, idx) =>
-        val jsonStr = render(row)
-        (nodeStepId, rootIdOpt) match {
-          case (Some(stepId), _) =>
-            sqlu"INSERT INTO node_snapshots (pipeline_id, node_step_id, row_index, data) VALUES ($pipelineId, $stepId, $idx, $jsonStr::jsonb)"
-          case (None, Some(rootId)) =>
-            sqlu"INSERT INTO node_snapshots (pipeline_id, node_step_id, row_index, data, root_id) VALUES ($pipelineId, NULL, $idx, $jsonStr::jsonb, $rootId)"
-          case (None, None) =>
-            sqlu"INSERT INTO node_snapshots (pipeline_id, node_step_id, row_index, data) VALUES ($pipelineId, NULL, $idx, $jsonStr::jsonb)"
-        }
-      }: _*)
+      // HEL-2272 D4: ONE statement per batch, so a delete waiting on this transaction's pipeline-row lock waits for hundreds of
+      // round trips at most, not one per row. A batch's indexes are contiguous, so `row_index` is the first one plus the ordinal.
+      def insertBatch(batch: Seq[(JsObject, Int)]): DBIO[Unit] = {
+        val texts: Seq[String] = batch.map { case (row, _) => render(row) }
+        val firstIndex         = batch.head._2
+        sqlu"""INSERT INTO node_snapshots (pipeline_id, node_step_id, root_id, row_index, data)
+               SELECT $pipelineId::text, $nodeStepId::text, $rootIdOpt::text, $firstIndex::int + t.ord::int - 1, t.data::jsonb
+               FROM unnest($texts::text[]) WITH ORDINALITY AS t(data, ord)""".map(_ => ())
+      }
       batchesOf(rows, SnapshotBatchMaxChars).foldLeft(deleteAction.map(_ => ()): DBIO[Unit]) { (acc, batch) =>
         acc.andThen(DBIO.successful(()).flatMap(_ => insertBatch(batch)))
       }

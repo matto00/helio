@@ -4,7 +4,7 @@ import com.helio.domain.engine.PipelineAnalyzeService
 import com.helio.domain.model._
 import com.helio.domain.panels.{OutputPanel, OutputPanelConfig}
 import com.helio.domain.steps.{UpsertMode, UpsertSourceConfig, UpsertTarget}
-import com.helio.infrastructure.persistence.pipelines.{LockSite, OutputHistoryInsert}
+import com.helio.infrastructure.persistence.pipelines.{BinaryRefRepository, LockSite, OutputHistoryInsert}
 import com.helio.infrastructure.persistence.workspace.WorkspaceTeardownRepository.TeardownOutcome
 import com.helio.services.panels.PlacementSizes
 import com.helio.testsupport.{DraftRaceFixture, DraftSaveSeed, RaceOutcome, RaceWriter, SaveFirst, WriterFirst}
@@ -60,6 +60,22 @@ class DraftSaveDeadlockSpec extends DraftRaceFixture {
     }
     "deadlock when the delete holds the Output and cascades into rules the save already holds" in {
       check("control", race(outputDelete, SaveFirst, removed = Set(LockSite.OutputDelete), parkAfter = Some(LockSite.SaveRules)), expectDeadlock = true)
+    }
+  }
+
+  // ── 2a. a run's binary_refs write (HEL-2272: a removing save holds the pipeline row FOR UPDATE, which the insert's FK
+  // key-share on that row conflicts with; the insert key-shares the pipeline and then the step, the save's own order) ──────
+  private val binaryRefsWrite = RaceWriter("a run's binary_refs write for step t4, which the save removes", Set.empty,
+    (h, s) => new BinaryRefRepository(h.ctx).overwriteForNode(s.pipeline, Some(s.t4),
+      Vector(BinaryRef(UUID.randomUUID().toString, s.pipeline, Some(s.t4), 0, "f", "k", "text/plain", "f.txt", 1L, now)), None),
+    draft = Some((s, fingerprint, definition) => {
+      val d = draftOf(fingerprint, definition)
+      withConfirm(withSteps(d, without(stepsOf(d), s.t4)), confirm(steps = Seq(s.t4)))
+    }))
+
+  "a binary_refs write against a save that removes its step" should {
+    "not deadlock: the write waits for the save at the pipeline row" in {
+      check("protected", race(binaryRefsWrite, SaveFirst), expectDeadlock = false)
     }
   }
 

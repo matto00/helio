@@ -37,7 +37,8 @@ class DataSourceRepository(
     with DataSourceSchemaOps
     with DataSourceWebhookOps
     with DataSourceWebhookStoreOps
-    with DataSourceWebhookModeOps {
+    with DataSourceWebhookModeOps
+    with DataSourceWebhookSigningOps {
 
   import DataSourceRepository._
 

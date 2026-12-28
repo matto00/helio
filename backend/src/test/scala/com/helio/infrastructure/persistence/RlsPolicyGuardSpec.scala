@@ -9,8 +9,7 @@ import org.scalatest.wordspec.AnyWordSpec
 import slick.jdbc.JdbcBackend
 import slick.jdbc.PostgresProfile.api._
 
-import scala.concurrent.duration.DurationInt
-import scala.concurrent.{Await, ExecutionContext}
+import scala.concurrent.ExecutionContext
 
 /** Automated guard proving that every ACL'd table in the Helio schema has
  *  FORCE ROW LEVEL SECURITY enabled with at least one policy.
@@ -60,7 +59,7 @@ import scala.concurrent.{Await, ExecutionContext}
  *  (V36). This spec is the regression guard: it ensures the structural
  *  database properties cannot silently regress.
  */
-class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll {
+class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll with RlsStructureChecks {
 
   private implicit val ec: ExecutionContext = ExecutionContext.global
 
@@ -176,6 +175,7 @@ class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     "webhook_ingest_tokens" -> None,
     // V172 — a source's flattening shape and dropped count, indirect owner via data_source_id (HEL-606)
     "source_row_state" -> None,
+    "webhook_signing_secrets" -> None, // V173, a signing-secret link, owner via data_source_id (HEL-2271)
     // V109 — pipeline_run_rate_window, direct owner (user_id is part of the composite PK),
     // V88 (assistant_daily_usage) pattern (HEL-505)
     "pipeline_run_rate_window" -> None,
@@ -219,52 +219,6 @@ class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     if (db != null) db.close()
     if (embeddedPostgres != null) embeddedPostgres.close()
     super.afterAll()
-  }
-
-  private def run[T](action: DBIO[T])(implicit database: JdbcBackend.Database): T =
-    Await.result(database.run(action), 10.seconds)
-
-  /** Structural checks shared by the main per-table loop below AND the
-   *  non-vacuousness probe test (D3), so a future weakening of one cannot
-   *  drift from the other — the probe must exercise the exact code path the
-   *  spec ships, not a copy of it.
-   */
-  private def checkRowSecurity(tableName: String)(implicit database: JdbcBackend.Database): Either[String, Unit] = {
-    val result = run(
-      sql"""SELECT relrowsecurity FROM pg_class WHERE relname = $tableName AND relkind = 'r'"""
-        .as[Boolean]
-        .headOption
-    )
-    if (result == Some(true)) Right(())
-    else Left(s"Table '$tableName' not found or relrowsecurity is false")
-  }
-
-  private def checkForceRowSecurity(
-      tableName: String
-  )(implicit database: JdbcBackend.Database): Either[String, Unit] = {
-    val result = run(
-      sql"""SELECT relforcerowsecurity FROM pg_class WHERE relname = $tableName AND relkind = 'r'"""
-        .as[Boolean]
-        .headOption
-    )
-    if (result == Some(true)) Right(())
-    else Left(s"Table '$tableName' not found or relforcerowsecurity is false")
-  }
-
-  private def checkPolicies(tableName: String, expectedPolicyNames: Option[Set[String]])(implicit
-      database: JdbcBackend.Database
-  ): Either[String, Unit] = expectedPolicyNames match {
-    case None =>
-      val count = run(
-        sql"""SELECT COUNT(*) FROM pg_policies WHERE tablename = $tableName""".as[Int].head
-      )
-      if (count > 0) Right(()) else Left(s"Table '$tableName' has no policies")
-    case Some(expected) =>
-      val actual = run(
-        sql"""SELECT policyname FROM pg_policies WHERE tablename = $tableName""".as[String]
-      ).toSet
-      if (actual == expected) Right(())
-      else Left(s"Table '$tableName' expected policies $expected but found $actual")
   }
 
   "helio_privileged role (V34)" should {

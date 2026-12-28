@@ -33,6 +33,9 @@ final class ClientIpRateLimiter(limits: ClientIpLimits) extends Directives with 
       pass
     }
 
+  /** HEL-2271: the network a request is counted with where a cap is not a rate (see [[ClientIpLimits.networkOf]]). */
+  def addressKey(request: HttpRequest): String = limits.networkOf(forwardedLines(request), peerOf(request))
+
   def sweep(): Unit = limits.sweep()
 
   def storedKeys: Int = limits.storedKeys

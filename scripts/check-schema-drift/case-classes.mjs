@@ -79,6 +79,8 @@ const SKIP = new Set([
   "S3SourceResponse", // HEL-568: same as the three below (the `type` discriminator is injected by the write).
   "WebhookSourceResponse", // HEL-604: likewise.
   "TwitchSourceResponse", // HEL-2257: likewise.
+  "WebhookSigningSecretRequest", // HEL-2271: read from raw text so that no parse failure can quote the secret, so no case class exists;
+  // WebhookSigningSecretSpec proves the refusals and the response's schema is checked by WebhookSignedSchemaSeamSpec.
   "GcsSourceResponse", // schema has one property the case class lacks; they were unchecked while inside the skipped DataSourceResponse.
 ]);
 

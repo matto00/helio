@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://helio.local/schemas/sources/webhook-source-response.schema.json",
   "title": "WebhookSourceResponse",
-  "description": "HEL-604: an incoming webhook source, which receives rows on POST /api/ingest/webhook/:sourceId. Its config holds no secret; the ingest token is never part of a source response. One branch of the DataSourceResponse union (data-source.schema.json).",
+  "description": "HEL-604: an incoming webhook source, which receives rows on POST /api/ingest/webhook/:sourceId. Its config holds no secret; the ingest token and the signing secret are never part of a source response. config.service (HEL-2271), set only at create, names the signing service whose signature deliveries carry; without it the source takes an ingest token. One branch of the DataSourceResponse union (data-source.schema.json).",
   "type": "object",
   "required": ["id", "name", "createdAt", "updatedAt", "type", "config", "inferredSchema"],
   "properties": {
@@ -18,7 +18,8 @@
         "syncMode": {
           "const": "incremental",
           "description": "HEL-606: present only when deliveries add their rows to the stored ones; absent means each delivery replaces them."
-        }
+        },
+        "service": { "enum": ["github", "stripe"] }
       },
       "additionalProperties": false
     },

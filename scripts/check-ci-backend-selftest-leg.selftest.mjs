@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Selftest for scripts/check-ci-backend-selftest-leg.mjs: passes on the real ci.yml, and fails on mutated copies (the
 // selftest step moved, removed or rewired, max-parallel changed, matrix removed).
+// The leg numbers come from the workflow, so a change of the leg count needs no edit here.
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,22 +28,34 @@ const one = (name, text, pattern) => {
   rec(name, problems.length === 1 && pattern.test(problems[0]), problems.join("; "));
 };
 
-// The first `shard: [0, 1, 2, 3, 4]` and `max-parallel: 5` in the file belong to the backend job.
+const fromBackendJob = (pattern) => {
+  const found = pattern.exec(real.split(/^ {2}backend:\s*$/m)[1] ?? "");
+  if (!found) throw new Error(`selftest: the ci.yml backend job has no match for ${pattern}`);
+  return found[1];
+};
+const list = fromBackendJob(/^\s*shard: \[([^\]]*)\]/m);
+const ids = list.split(",").map(Number);
+const legs = ids.length;
+const parallel = Number(fromBackendJob(/^\s*max-parallel: (\d+)/m));
+// The first occurrence of each anchor in the file belongs to the backend job.
+const matrix = `shard: [${list}]`;
+const maxParallel = `      max-parallel: ${parallel}\n`;
+
 one(
   "leg list extended: fails for max-parallel, naming both values",
-  swap("shard: [0, 1, 2, 3, 4]", "shard: [0, 1, 2, 3, 4, 5]"),
-  /`max-parallel` is 5 .* 6 legs/,
+  swap(matrix, `shard: [${list}, ${Math.max(...ids) + 1}]`),
+  new RegExp(`\`max-parallel\` is ${parallel} .* ${legs + 1} legs`),
 );
 one(
   "max-parallel differs from the leg count: fails naming both values",
-  swap("max-parallel: 5\n", "max-parallel: 4\n"),
-  /`max-parallel` is 4 .* 5 legs/,
+  swap(maxParallel, `      max-parallel: ${legs - 1}\n`),
+  new RegExp(`\`max-parallel\` is ${legs - 1} .* ${legs} legs`),
 );
-const unthrottled = checkText(swap("      max-parallel: 5\n", ""));
+const unthrottled = checkText(swap(maxParallel, ""));
 rec("max-parallel absent: passes", unthrottled.length === 0, unthrottled.join("; "));
 one(
   "matrix not a literal list: fails",
-  swap("shard: [0, 1, 2, 3, 4]", "shard: ${{ fromJSON(inputs.x) }}"),
+  swap(matrix, "shard: ${{ fromJSON(inputs.x) }}"),
   /no `shard/,
 );
 

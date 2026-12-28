@@ -12,6 +12,7 @@ const values = new Map<string, OutputHistory>();
 const listeners = new Set<() => void>();
 const generations = new Map<string, number>();
 const retryTimers = new Map<string, ReturnType<typeof setTimeout>>();
+let forgottenCount = 0;
 
 /** The run's `succeeded` event is published before the history write lands, so a fan-out refetch
  *  can read the pre-run head; one delayed retry covers that window. */
@@ -60,6 +61,21 @@ export function loadHistory(
 export function invalidateHistory(key: string): void {
   generations.set(key, (generations.get(key) ?? 0) + 1);
   promises.delete(key);
+}
+
+/** HEL-2272: the server deleted history points (a draft save that was then undone), so no cached value holds, not even as a
+ *  stand-in. Every value goes and mounted consumers read again, so an untouched Output gets its baseline back. */
+export function forgetHistories(): void {
+  promises.forEach((_, key) => generations.set(key, (generations.get(key) ?? 0) + 1));
+  promises.clear();
+  values.clear();
+  forgottenCount += 1;
+  listeners.forEach((l) => l());
+}
+
+/** Changes on each `forgetHistories`, for a consumer's load effect. */
+export function getForgottenCount(): number {
+  return forgottenCount;
 }
 
 /** A pipeline run just reached a terminal state: refetch, and if the head did not advance (the

@@ -281,6 +281,9 @@ object ExistenceNotLeakedRows {
     // HEL-604: `WebhookIngestTokenService.create`/`revoke` refuse a PAT caller before any source is looked up (one shared value), so the
     // answer is the same for any id. The check sits on the credential type, as `ApiTokenService`'s does. Legitimate.
     "WebhookIngestTokenService.scala" -> 1,
+    // HEL-2271: `WebhookSigningSecretService.set`/`revoke` refuse a PAT caller before any source is looked up (one shared value), as the
+    // token service above does: the answer depends only on the caller's credential type. Legitimate.
+    "WebhookSigningSecretService.scala" -> 1,
     // HEL-1743: `InsightRenderService.refresh` -- a viewer grantee refused a manual refresh, reached only after `InsightAccess.resolve`
     // (the sharing-aware `OutputRepository.findById` plus `requireAccess`) returned a grant, so the caller already knows the Output
     // exists; a stranger, an unknown id and a non-insight Output are the same 404. Legitimate. HEL-1897: the render-start
