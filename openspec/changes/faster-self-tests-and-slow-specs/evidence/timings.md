@@ -14,6 +14,7 @@ each file records the load). CI median: the step's duration over 13 successful `
 
 The sbt self-test now runs in `backend-compile`, so `backend` legs start about 45 s later on a `main` run. In 12 of the
 13 runs read, `e2e` ended after `backend`, as design D4 says; in run 52009742991 `backend` ended 2 s after `e2e`.
+Those runs had 5 backend and 14 `e2e` legs; `main` has had 6 and 17 since, and no run on those counts was read.
 
 Backend specs are in the table below, the removed migration classes (design D6) in their own section after it.
 
@@ -60,4 +61,7 @@ DraftPreviewHeap peaks (MB), one run per shape against the old maxima of three (
 | Moved checks, added to 4 existing specs (the fifth extends a test) | n/a | 0.08, 0.09 together, no new database (`after-d6-moved-times.txt`) | 0 -> 4 new tests, 1 extended | `red-d6.txt` |
 
 Weight of the removed suites in the committed CI weights (JUnit time plus setup): 59.8 s of about 5,000 s; heaviest
-backend leg 1000 -> 988 s of weight (`shard-headroom.txt`). No regeneration is asked for: times only go down.
+backend leg 1000 -> 988 s of weight on the five legs and weights of that time. After merging `main` (six legs, new
+weights, unknown suite at the 75th percentile) the heaviest leg is 914 s of weight, 903 s without the removed suites
+(62.9 s of rows), which at the same runner ratios is a 501 s step on the median runner and 614 s on the slowest seen,
+under the 840 s limit (`shard-headroom.txt`). No regeneration is asked for: times only go down.
