@@ -1,0 +1,7 @@
+check-test-rules: two-commits, base 6c2a8d73f3579ed4ac456217ebba6676525a877a, head fdb8598006278d06e3c83da5e6d3f4620fe7aaec, 5 test file(s) compared
+Not checked here (see CONTRIBUTING.md, Test rules): whether a label, reason or survivor is true; protected subjects; the two time limits.
+
+check-test-rules: FAILED, 2 finding(s)
+
+  [loop] e2e/support/modalScrollExtent/suite.ts:27 new loop over themes and sizes (const [vp, theme] of [ [VIEWPORTS[0], "dark"], [VIEWPORTS[1], "light"], ] as const) applies to test "every modal in the group ends at its content, natural and with an injected hidden element". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/support/modalScrollExtent/suite.ts:94 new loop over sizes (const vp of VIEWPORTS) applies to test "the Select listbox opens adjacent to its trigger". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>

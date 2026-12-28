@@ -1,6 +1,6 @@
 package com.helio.infrastructure.persistence.sources
 
-import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import com.helio.infrastructure.persistence.sources.{DataSourceRepository, DataSourceUpdateRefusal}
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.model._
 import spray.json.DefaultJsonProtocol._
@@ -121,15 +121,14 @@ class DataSourceRepositorySpec extends AnyWordSpec with Matchers with DataSource
       await(repo.insert(source, user1))
       val updated = source.asInstanceOf[RestSource].copy(name = "Renamed", updatedAt = Instant.now())
       val result  = await(repo.update(updated, user1))
-      result shouldBe defined
-      result.get.name shouldBe "Renamed"
+      result.toOption.map(_.name) shouldBe Some("Renamed")
     }
 
-    "update returns None for unknown id" in {
+    "update returns NotFound for unknown id" in {
       cleanDb()
       val source = newSource().asInstanceOf[RestSource].copy(id = DataSourceId(UUID.randomUUID().toString))
       val result = await(repo.update(source, user1))
-      result shouldBe None
+      result shouldBe Left(DataSourceUpdateRefusal.NotFound)
     }
 
     "round-trips each ADT subtype through insert + findById" in {

@@ -31,7 +31,7 @@ function localWorkers(): number {
 }
 
 // HEL-1691: opt-in production-build measurement. A latency test that must not be measured against the React
-// development build tags itself `@prod-build` (and nothing else). The environment alone picks the build: with
+// development build tags itself `@prod-build`, with no other opt-in. The environment alone picks the build: with
 // HELIO_E2E_PROD_BUILD unset the only project is `dev` (every test except the tagged ones); with it set to 1 the
 // only projects are `prod-build-guard` and `prod-build` (only the tagged tests, against `vite preview`, behind a
 // fail-closed build check). `dev` is omitted when it is set, so a dropped or mistyped `--project` can never run dev

@@ -1,0 +1,5 @@
+cd /home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305
+for c in $(git log --first-parent -60 --format=%h origin/main); do
+  echo "=== $c $(git log -1 --format=%s $c | cut -c1-120)"
+  node scripts/check-test-rules.mjs --base $c^1 --head $c 2>&1 | grep -E '^  \[|^  note|^check-test-rules' 
+done

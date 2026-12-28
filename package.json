@@ -47,6 +47,8 @@
     "check:openspec-version": "node scripts/check-openspec-version.mjs",
     "check:openspec:selftest": "node scripts/check-openspec-hygiene.selftest.mjs",
     "check:spec-structure": "node scripts/check-spec-structure.mjs",
+    "check:test-rules": "node scripts/check-test-rules.mjs",
+    "check:test-rules:selftest": "node scripts/check-test-rules.selftest.mjs",
     "check:jest-shards": "node scripts/check-jest-shards.mjs",
     "check:jest-shards:selftest": "node scripts/check-jest-shards.selftest.mjs",
     "check:ci-complete-needs": "node scripts/check-ci-complete-needs.mjs",

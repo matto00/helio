@@ -347,8 +347,8 @@ function main() {
   runHookShapeCases({ ciYaml, packageJsonScripts: PACKAGE_SCRIPTS, expectPass, expectFailure });
   const total = passed + failed;
   console.log(`\n${passed} passed, ${failed} failed, ${total} total`);
-  if (total !== 30) {
-    console.error(`check-precommit-ci-parity.selftest: expected 30 cases, ran ${total} — failing.`);
+  if (total !== 31) {
+    console.error(`check-precommit-ci-parity.selftest: expected 31 cases, ran ${total} — failing.`);
     process.exit(1);
   }
   if (failed > 0) process.exit(1);

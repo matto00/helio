@@ -3,7 +3,7 @@ package com.helio.services.sources
 import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceProtocol, DataSourceResponse, PatchDataSourceRequest, RestApiConfigPayload, SqlSourceConfigPayload, UpdateDataSourceRequest}
 import com.helio.domain.connectors.{RestApiConnectorDriver, SchemaUnit, SqlRowsClaim, WeightedReadPool}
 import com.helio.domain.model._
-import com.helio.infrastructure.persistence.sources.{DataSourceRepository, SchemaScope}
+import com.helio.infrastructure.persistence.sources.{DataSourceRepository, DataSourceUpdateRefusal, SchemaScope}
 import com.helio.services.ServiceError
 import com.helio.domain.engine.SourceReadLimits
 import com.helio.domain.features.FeatureFlags
@@ -152,7 +152,7 @@ final class SourceConfigEditService(
       case s: SqlSource =>
         Future.successful(edit[SqlSourceConfigPayload](patch, SqlEditable, SqlSourceConfigPayload.fromDomain(s.config)).flatMap { case (payload, changed) =>
           SourceConfigValidation.sql(payload, sqlResolveHost, sqlIsBlocked).map { config =>
-            Plan(s.copy(name = newName, config = config, updatedAt = now), changed, changed.contains("query"), clearsWarning = false)
+            Plan(s.copy(name = newName, config = config, updatedAt = now), changed, changed.contains("query"), clearsWarning = false, namesTlsMode = patch.fields.contains("tlsMode"))
           }
         })
       case _ => Future.successful(Left(ServiceError.BadRequest("config can only be edited on rest_api and sql sources")))
@@ -219,8 +219,11 @@ final class SourceConfigEditService(
       case Left(err) => Future.successful(Left(err))
       case Right(held) =>
         dataSourceRepo.update(plan.updated, user).flatMap {
-          case None => Future.successful(Left(ServiceError.NotFound("Data source not found")))
-          case Some(updated) =>
+          case Left(DataSourceUpdateRefusal.NotFound) => Future.successful(Left(ServiceError.NotFound("Data source not found")))
+          // HEL-2281: the request's own keys pick the answer. One that does not name `tlsMode` only carried the older value it read.
+          case Left(DataSourceUpdateRefusal.TlsWeakenedByToken) =>
+            Future.successful(Left(if (plan.namesTlsMode) ServiceError.Forbidden(TokenCannotTurnOffTlsMessage) else ServiceError.Conflict(SourceChangedMessage)))
+          case Right(updated) =>
             val saved = held.fold(updated)(h => DataSourceColumns.attach(updated, h.inferredSchema))
             recordAudit(saved, plan.changed, user)
             clearWarning(saved, plan).flatMap(_ => if (plan.shaping) reinfer(saved, plan.updated.updatedAt, user, unit) else Future.successful(Right(plain(saved))))
@@ -275,7 +278,11 @@ final class SourceConfigEditService(
 }
 
 object SourceConfigEditService {
-  private final case class Plan(updated: DataSource, changed: Vector[String], shaping: Boolean, clearsWarning: Boolean)
+  private final case class Plan(updated: DataSource, changed: Vector[String], shaping: Boolean, clearsWarning: Boolean, namesTlsMode: Boolean = false)
+
+  private val TokenCannotTurnOffTlsMessage: String =
+    "Turning off TLS verification on a source that keeps its password needs a signed-in session, not an access token: change it in the app, in the source's settings"
+  private val SourceChangedMessage: String = "This source changed while you were editing it: reload and try again"
 
   /** HEL-2239 D6: the answer to a saved edit whose column list cannot be held right now. */
   val SavedButListUnavailableMessage: String =

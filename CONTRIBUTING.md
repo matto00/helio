@@ -235,6 +235,7 @@ npm run check:schemas      # JSON Schema ↔ Scala protocol parity
 npm run check:openspec     # OpenSpec hygiene
 npm run check:scala-quality # No inline FQNs; file-size soft budgets
 npm run check:no-credential-leak # Credential-shaped strings in agent/delivery surfaces (HEL-846)
+npm run check:test-rules   # New and removed tests against the Test rules (HEL-2305)
 npm test                   # Frontend Jest suite
 ```
 
@@ -244,8 +245,8 @@ and the Playwright configs). `scripts/type-check-coverage.test.js` fails when a 
 them.
 
 **Report-only commits (HEL-2298).** When every path that differs from HEAD is a report file under `openspec/changes/`
-(`.md .txt .json .jsonl .yaml .yml .csv .tsv .log .png .diff .patch`), the hook runs four checks and stops:
-`check:openspec` and `check:no-credential-leak`, which read those files, and `check:repo-integrity` and
+(`.md .txt .json .jsonl .yaml .yml .csv .tsv .log .png .diff .patch`), the hook runs five checks and stops:
+`check:test-rules`, `check:openspec` and `check:no-credential-leak`, which read those files, and `check:repo-integrity` and
 `check:spec-structure`, which do not (they are cheap checks of the repository and the specs that always run).
 `scripts/precommit-scope.mjs` decides; any other file, a rename into or out of the folder, a merge in progress or any
 error runs everything, and CI always runs everything. It compares with HEAD, so a report amended onto a code commit
@@ -367,13 +368,126 @@ a hung run the load data ends there. To try it locally (this keeps the local cap
 `HELIO_JEST_TIMING_DIR=/tmp/jest-timing npm --prefix frontend test -- --testPathPatterns=<file>`; opting in swaps an
 agent session's `agent` reporter for `default`.
 
+## Test rules
+
+The owner's six rules (2026-12-27). They are stated only here.
+
+1. **Use the cheapest test that can catch the fault.** A new browser test carries a label that says why it needs a
+   browser: `@flow`, `@layout`, `@colour`, `@focus` or `@browser`.
+
+   _Example:_ a helper that adds up a total wrongly is caught by a jest test. A card that overflows its column needs a
+   browser: `test("card stays in its column", { tag: "@layout" }, async ({ page }) => { ... })`.
+
+2. **One theme and one size, except for colour tests and width limits.** The second theme and the extra sizes run
+   nightly.
+
+   _Example:_ a sidebar test runs in one theme at one width. A chart colour test checks light and dark. A layout that
+   changes at 768px is checked at 767px and 768px.
+
+3. **A ticket adds at most 45 seconds of browser test time, and a whole CI run stays under 350 runner minutes.**
+
+   _Example:_ two new browser tests of about half a minute each are over the ticket's limit, so one of them has to
+   become a jest test.
+
+4. **Extend an existing test before adding a file. Name browser files by feature, not by ticket.**
+
+   _Example:_ a new sort order gets a step in the list page's existing spec. A new file is `e2e/pipeline-sorting.spec.ts`,
+   not `e2e/hel1234-sorting.spec.ts`.
+
+5. **A fix's proof becomes a permanent test only if the fault could come back.**
+
+   _Example:_ a probe that showed a one-off data repair worked can't fail again, so no test is kept for it.
+
+6. **Any ticket may remove a test if the PR names the test that still catches the fault and shows it failing on a
+   deliberate fault. Tests for sign-in, permissions, row-level security, secrets, billing and data loss need the owner's
+   yes.**
+
+   When no test can survive (a feature deleted or a change reverted), the PR says `behaviour removed: <what>`
+   instead. Reviewers must check that it is true. Tests of the six protected subjects still
+   need the owner's yes. The check can't judge a note or reliably spot a protected subject.
+
+   _Example:_ a browser test of a required form field is removed. The PR names the jest test of that field and links its
+   red run with the validation taken out.
+
+### Notes on the check (not rules)
+
+`npm run check:test-rules` runs in the commit hook and in CI's `frontend` job. It judges only what a change adds or
+removes: locally the staged files against the merge base with `origin/main`, in CI the commit against its first parent.
+Existing files are left alone. To compare two commits: `node scripts/check-test-rules.mjs --base <ref> --head <ref>`.
+The numbers and labels are in `test-rules.json`, and the check fails if this section states others.
+
+- A test is **new** or **removed** only if it can't be paired with one on the other side, so a moved, split or reworded
+  test is neither. Changing a browser test into a jest test removes the browser test.
+- A test retitled and edited in the same file is paired too, when 85% of the lines of both versions are shared, or half
+  are shared and either 85% of the old lines are kept or the title is nearly the same (80% of the words; a body of three
+  lines or fewer pairs only this last way). Each such pair is printed as a note with both titles: read it and check that
+  the same fault is still caught.
+- The labels: `@flow` several pages through the real backend, `@layout` real sizes, `@colour` colour, `@focus` focus,
+  `@browser` storage, timing or network.
+- Proof that doesn't become a test (rule 5) is saved with the ticket.
+- The nightly run isn't built yet (HEL-2306). No check of the two time limits is built yet (HEL-2307).
+
+**Answering a finding**
+
+- **label:** add the tag to the test or to a `describe` around it. With `@prod-build`: `{ tag: ["@prod-build", "@browser"] }`.
+  A new spec file that only calls a shared suite holds no test the check reads: put the call in
+  `test.describe("...", { tag: "@layout" }, () => { ... })`. A moved or split file is usually left alone; a
+  split into a new shared suite, or one that puts a list entry that left one file into two places, asks for one label.
+- **name:** rename the added file or folder under `e2e/` after the feature. A renamed or split file is a new name too.
+- **loop:** run one theme and one size, or write `// sweep: <at least three words>` on the loop's line or in the comment
+  above it. A loop over themes alone needs no comment on a `@colour` test.
+- **removal:** name the survivor in `openspec/changes/<name>/removed-tests.json`. A PR without an OpenSpec change uses
+  `openspec/changes/archive/<date>-<name>/removed-tests.json`. The survivor must exist after the change. A deleted test
+  file in which the check reads no test is one removed test titled `(whole file)`.
+  A survivor must be a test the check can read, so a case registered through a helper call or living in a
+  `*.selftest.*` script can't be named.
+  A skipped, `fixme` or ignored test can't be named either.
+  Under rule 6's note, the entry is `{ "removed": [...], "behaviour removed": "<what>" }`, with no `survivor` or
+  `fault`. The check prints every note it accepts.
+- **parse:** fix the named file. A file that can't be read on the base side, which your change can't fix, only gets
+  a warning: it counts as holding no test.
+
+```json
+[
+  {
+    "removed": [{ "file": "e2e/form.spec.ts", "title": "a required field blocks submit" }],
+    "survivor": {
+      "file": "frontend/src/features/forms/Form.test.tsx",
+      "title": "blocks submit when empty"
+    },
+    "fault": "removed the required check; red run in openspec/changes/form-tests/evidence/red.txt"
+  }
+]
+```
+
+Don't name a survivor that isn't one.
+
+**What the check can't see** (reviewers do):
+
+- whether a label, a reason, a survivor or a `behaviour removed` note is true, or whether a test is for one of rule 6's
+  protected subjects;
+- tests registered through a helper call (`family("...") {`, `rejected(...)`, `behave like ...`), and removed cases in a
+  `*.selftest.*` script;
+- a test emptied, skipped or excluded by `testIgnore`; a list of cases that got shorter;
+- the same check written out twice instead of looped; a list imported from another file under a neutral name;
+- a title that moved to an unrelated test;
+- a test replaced by a very similar one (one assertion changed or dropped, or a new case copied from a removed one):
+  the two are paired as one test, so nothing asks for a survivor. Only the note shows it;
+- a new test that calls an existing helper with a theme or size loop in it, and a new call to a shared suite in a
+  file that already exists;
+- a `while` loop, and a `.map` whose callback isn't written in place or has no `await`
+  (`Promise.all(THEMES.map((t) => check(page, t)))`);
+- an existing test that loses its label;
+- a test file that isn't TypeScript, JavaScript or Scala (`backend/project/test_gen_test_suite_weights.py`).
+
 ## E2E latency tests: the `@prod-build` tag (HEL-1691)
 
 The e2e suite runs against the Vite **development** build, whose React runtime alone costs about 60% of a draft edit on a CI
-runner. A test that asserts a latency budget opts in to a **production build** with the tag and nothing else:
+runner. A test that asserts a latency budget opts in to a **production build** with the `@prod-build` tag; no flag or
+config entry is needed. A new one also carries its label from **Test rules**:
 
 ```ts
-test("...", { tag: "@prod-build" }, async ({ page }) => { ... });
+test("...", { tag: ["@prod-build", "@browser"] }, async ({ page }) => { ... });
 ```
 
 `HELIO_E2E_PROD_BUILD` picks the projects, never a flag: unset, the only project is `dev` (every test except the tagged ones);

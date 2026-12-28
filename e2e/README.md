@@ -1,9 +1,8 @@
 # E2E
 
-Playwright end-to-end specs, one file per scenario. Most are named after the
-ticket that added them (e.g. `hel909-output-picker-panel-sheet.spec.ts`),
-but not all — `auth-cookie-migration.spec.ts` is named for the scenario
-instead. Consistent naming is not enforced.
+Playwright end-to-end specs. Before you add, extend or remove a test, read
+[`CONTRIBUTING.md`, "Test rules"](../CONTRIBUTING.md#test-rules). Many existing
+files are named after the ticket that added them; they stay as they are.
 
 **Belongs here:** browser-driven, full-stack test scenarios.
 **Does not belong here:** unit/component tests. Frontend unit/component
@@ -88,8 +87,8 @@ fails mid-case, but this is the final belt-and-suspenders check.
 
 ## Production-build latency tests: `@prod-build` (HEL-1691)
 
-A test that asserts a latency budget opts in to a production build with `test(title, { tag: "@prod-build" }, ...)` and
-nothing else. `HELIO_E2E_PROD_BUILD` picks the projects (`playwright.config.ts`): unset, the only project is `dev` (every
+A test that asserts a latency budget opts in to a production build with `test(title, { tag: "@prod-build" }, ...)`; no
+flag or config entry is needed (a new test also carries its label, see "Test rules"). `HELIO_E2E_PROD_BUILD` picks the projects (`playwright.config.ts`): unset, the only project is `dev` (every
 untagged test, against the Vite dev server); set to `1`, the only projects are `prod-build-guard` (`prod-build.guard.ts`,
 fails closed unless `baseURL` serves a production build, not the dev server) and `prod-build` (only the tagged tests, service
 workers blocked). In CI the tagged tests run in the dedicated `e2e-prod-build` job (build, `vite preview`, same backend setup),

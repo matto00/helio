@@ -228,6 +228,7 @@ try {
     .map((l) => l.slice(4));
   const alwaysRun = [
     "run check:repo-integrity",
+    "run check:test-rules",
     "run check:spec-structure",
     "run check:openspec",
     "run check:no-credential-leak",
@@ -251,7 +252,7 @@ try {
   };
   const reports = hookRuns([R]);
   rec(
-    "the hook on a report-only commit starts exactly the four always-run checks",
+    "the hook on a report-only commit starts exactly the five always-run checks",
     JSON.stringify(reports) === JSON.stringify(alwaysRun),
     reports.join(", "),
   );

@@ -1,0 +1,360 @@
+=== 6c2a8d73f Bump axios from 1.22.0 to 1.23.0 in /frontend (#1603)
+check-test-rules: two-commits, base 43f20a8b57f1cc573af92f8017d2793d9e5b4e55, head 6c2a8d73f3579ed4ac456217ebba6676525a877a, 0 test file(s) compared
+check-test-rules: OK
+=== 43f20a8b5 HEL-2271 HEL-2263 HEL-2272 Signed webhooks from GitHub and Stripe (flag off), more even CI groups, and saved rows delete
+check-test-rules: two-commits, base 0c5db38aed95ff36b41c3c806097bb70669c6032, head 43f20a8b57f1cc573af92f8017d2793d9e5b4e55, 47 test file(s) compared
+check-test-rules: FAILED, 7 finding(s)
+  [label] e2e/hel2271-signed-webhook.spec.ts:78 new browser test "GitHub: set up, ping, a signed delivery and a wrong signature" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2271-signed-webhook.spec.ts:130 new browser test "Stripe: paste the secret, a signed delivery, an old one, and the flag turned off" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2271-signed-webhook.spec.ts:182 new browser test "the form and the signed section fit a desktop and a phone in both themes" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel2271-signed-webhook.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [loop] e2e/hel2271-signed-webhook.spec.ts:218 new loop over themes (const theme of ["light", "dark"] as const) applies to test "the form and the signed section fit a desktop and a phone in both themes". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2271-signed-webhook.spec.ts:221 new loop over sizes (const width of [1280, 390, 375, 360]) applies to test "the form and the signed section fit a desktop and a phone in both themes". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2271-signed-webhook.spec.ts:260 new loop over sizes (const width of [1280, 390, 375, 360]) applies to test "the form and the signed section fit a desktop and a phone in both themes". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+=== 0c5db38ae Bump the redux group in /frontend with 2 updates (#1601)
+check-test-rules: two-commits, base e9bb73cc2713b34d3412aa4de9a3344397cd799e, head 0c5db38aed95ff36b41c3c806097bb70669c6032, 0 test file(s) compared
+check-test-rules: OK
+=== e9bb73cc2 Bump @modelcontextprotocol/sdk in /helio-mcp in the mcp-sdk group (#1604)
+check-test-rules: two-commits, base ab6773942a1d55c746755f1d03b0dd453e2b42fd, head e9bb73cc2713b34d3412aa4de9a3344397cd799e, 0 test file(s) compared
+check-test-rules: OK
+=== ab6773942 HEL-2294 Skip the test jobs on main when a green PR run tested the same code (#1607)
+check-test-rules: two-commits, base 178e3862a4705a351fbc7fef216161378fcee632, head ab6773942a1d55c746755f1d03b0dd453e2b42fd, 0 test file(s) compared
+check-test-rules: OK
+=== 178e3862a HEL-2283 Say where to reconnect Twitch, and disconnect while the feature is off (#1606)
+check-test-rules: two-commits, base 8c5e5b1c267dcdfaa2b130608f77cb998232343e, head 178e3862a4705a351fbc7fef216161378fcee632, 14 test file(s) compared
+  note: e2e/hel1774-modal-scroll-shell.spec.ts: no test recognised in this changed file, so neither a new nor a removed test in it is seen
+  note: backend/src/test/scala/com/helio/api/routes/twitch/TwitchMessageSurfaceSpec.scala: "refuse create, connect and status with 403 and send Twitch nothing" -> "refuse create and connect with 403 and send Twitch nothing" is paired as one test, edited (92% of the old lines kept, 96% alike); check that it still catches the same fault
+check-test-rules: FAILED, 20 finding(s)
+  [label] e2e/hel2257-twitch-source.spec.ts:30 new browser test "flag off: no tile, connecting refused, and the status says nothing is connected" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2283-twitch-reconnect-disconnect.spec.ts:171 new browser test "reconnect from the source's page and back, ${size}" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2283-twitch-reconnect-disconnect.spec.ts:206 new browser test "another account is connected, ${size}" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2283-twitch-reconnect-disconnect.spec.ts:221 new browser test "flag off: the source's page, then disconnect in Settings, ${size}" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2283-twitch-reconnect-disconnect.spec.ts:276 new browser test "Settings and the source's page with a revoked grant, ${theme}" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2283-twitch-reconnect-disconnect.spec.ts:313 new browser test "both Retry buttons reach the touch floor at 390px" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2283-twitch-reconnect-disconnect.spec.ts:331 new browser test "declined at Twitch: back on the source's page, and able to try again" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2283-twitch-reconnect-disconnect.spec.ts:350 new browser test "never connected, flag ${flag}: no Connected accounts section" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel1774-modal-scroll-settings.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [name] e2e/hel2283-twitch-reconnect-disconnect.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [loop] e2e/hel2283-twitch-reconnect-disconnect.spec.ts:167 new loop over themes (const theme of ["light", "dark"] as const) applies to test "reconnect from the source's page and back, ${size}". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2283-twitch-reconnect-disconnect.spec.ts:167 new loop over themes (const theme of ["light", "dark"] as const) applies to test "another account is connected, ${size}". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2283-twitch-reconnect-disconnect.spec.ts:167 new loop over themes (const theme of ["light", "dark"] as const) applies to test "flag off: the source's page, then disconnect in Settings, ${size}". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2283-twitch-reconnect-disconnect.spec.ts:167 new loop over themes (const theme of ["light", "dark"] as const) applies to test "Settings and the source's page with a revoked grant, ${theme}". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2283-twitch-reconnect-disconnect.spec.ts:168 new loop over sizes (const viewport of [DESKTOP, PHONE]) applies to test "reconnect from the source's page and back, ${size}". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2283-twitch-reconnect-disconnect.spec.ts:168 new loop over sizes (const viewport of [DESKTOP, PHONE]) applies to test "another account is connected, ${size}". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2283-twitch-reconnect-disconnect.spec.ts:168 new loop over sizes (const viewport of [DESKTOP, PHONE]) applies to test "flag off: the source's page, then disconnect in Settings, ${size}". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2283-twitch-reconnect-disconnect.spec.ts:285 new loop over sizes (const viewport of [DESKTOP, PHONE]) applies to test "Settings and the source's page with a revoked grant, ${theme}". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2283-twitch-reconnect-disconnect.spec.ts:300 new loop over sizes (const viewport of [DESKTOP, PHONE]) applies to test "Settings and the source's page with a revoked grant, ${theme}". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [removal] e2e/hel2257-twitch-source.spec.ts:30 removed test "flag off: no tile, and the routes answer FEATURE_OFF" has no survivor and no note
+=== 8c5e5b1c2 HEL-606 Webhook sources can add rows instead of replacing them, up to a cap (#1595)
+check-test-rules: two-commits, base eafddcf19df5bb3bffc50d16fb0291ffd7d7cb20, head 8c5e5b1c267dcdfaa2b130608f77cb998232343e, 26 test file(s) compared
+check-test-rules: FAILED, 5 finding(s)
+  [label] e2e/hel606-incremental-sync.spec.ts:35 new browser test "create adding rows, two deliveries, newest rows in preview, switch with a warning" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel606-incremental-sync.spec.ts:96 new browser test "the form, the stored rows and the warning fit a desktop and a phone in both themes" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel606-incremental-sync.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [loop] e2e/hel606-incremental-sync.spec.ts:118 new loop over themes (const theme of ["light", "dark"] as const) applies to test "the form, the stored rows and the warning fit a desktop and a phone in both themes". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel606-incremental-sync.spec.ts:119 new loop over sizes (const [width, height] of [ [1280, 900], [390, 844], ]) applies to test "the form, the stored rows and the warning fit a desktop and a phone in both themes". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+=== eafddcf19 HEL-595 Sign in to REST APIs with OAuth 2.0 client credentials (#1605)
+check-test-rules: two-commits, base 9a5696e645e97740db6352fa53f857a243e27412, head eafddcf19df5bb3bffc50d16fb0291ffd7d7cb20, 30 test file(s) compared
+check-test-rules: FAILED, 2 finding(s)
+  [label] e2e/hel595-oauth-client-credentials.spec.ts:10 new browser test "create, sign-in error and change of sign-in settings" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel595-oauth-client-credentials.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+=== 9a5696e64 HEL-2257 Twitch connector: sign in with Twitch and read live, channel and follower data (flag off) (#1592)
+check-test-rules: two-commits, base 19936da84d28a37415ca90b67a0a80dc6b58e832, head 9a5696e645e97740db6352fa53f857a243e27412, 31 test file(s) compared
+  note: backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala: "hold the 11 kind brands in picker order with their auth types" -> "hold the 12 kind brands in picker order with their auth types" is paired as one test, edited (92% of the old lines kept, 88% alike); check that it still catches the same fault
+  note: backend/src/test/scala/com/helio/api/routes/sources/ConnectorRoutesSpec.scala: "return 200 with exactly 11 entries, one per source kind" -> "return 200 with exactly 12 entries, one per source kind" is paired as one test, edited (60% of the old lines kept, 60% alike); check that it still catches the same fault
+check-test-rules: FAILED, 6 finding(s)
+  [label] e2e/hel2257-twitch-source.spec.ts:30 new browser test "flag off: no tile, and the routes answer FEATURE_OFF" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2257-twitch-source.spec.ts:43 new browser test "the form before connecting, ${theme} ${viewport.width}px" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2257-twitch-source.spec.ts:71 new browser test "an owner without a grant: status, start and a create that stores nothing" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel2257-twitch-source.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [loop] e2e/hel2257-twitch-source.spec.ts:41 new loop over themes (const theme of ["light", "dark"] as const) applies to test "the form before connecting, ${theme} ${viewport.width}px". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2257-twitch-source.spec.ts:42 new loop over sizes (const viewport of [DESKTOP, PHONE]) applies to test "the form before connecting, ${theme} ${viewport.width}px". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+=== 19936da84 Bump lucide-react from 1.89.0 to 1.96.0 in /frontend (#1602)
+check-test-rules: two-commits, base 3e0b4692131e9624c038ee9f9f299818d8b43a07, head 19936da84d28a37415ca90b67a0a80dc6b58e832, 0 test file(s) compared
+check-test-rules: OK
+=== 3e0b46921 HEL-2270 Refuse dataset values that can't be read back, and read stored U+FFFF (#1594)
+check-test-rules: two-commits, base 01776fa433edf32a1c3cd498fb716545489177a4, head 3e0b4692131e9624c038ee9f9f299818d8b43a07, 12 test file(s) compared
+check-test-rules: FAILED, 1 finding(s)
+  [removal] backend/src/test/scala/com/helio/api/http/MalformedBodyNoEchoSpec.scala:239 removed test "not echo a truncated multipart `values` part (the parse is uncaught, so a generic 500)" has no survivor and no note
+=== 01776fa43 HEL-2268 Show the schema's dotted columns in the preview of a single GCS or S3 file (#1593)
+check-test-rules: two-commits, base 79437e2f694774dd58fabc9f86a21347cfadf957, head 01776fa433edf32a1c3cd498fb716545489177a4, 2 test file(s) compared
+check-test-rules: OK
+=== 79437e2f6 HEL-2286 Show a failed dataset load as an error with Retry, not as an empty dataset (#1598)
+check-test-rules: two-commits, base ad2f6335d3f7e48ea3cde7b80b40b508781c4f06, head 79437e2f694774dd58fabc9f86a21347cfadf957, 10 test file(s) compared
+  note: frontend/src/features/sources/state/datasetRowsSlice.test.ts: "resetCursorStack (skeptic-final-2.md CR-C) discards any prior stack back to just page 1" -> "page one's arrival discards any prior stack back to just page 1 (skeptic-final-2.md CR-C)" is paired as one test, edited (80% of the old lines kept, 53% alike); check that it still catches the same fault
+check-test-rules: FAILED, 7 finding(s)
+  [label] e2e/hel2286-dataset-rows-load-error.spec.ts:45 new browser test "first load: an error with Retry, never the empty message, in both themes at 1280 and 390 px" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2286-dataset-rows-load-error.spec.ts:98 new browser test "a further page fails: the rows and page number stay, and Retry loads that page" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel2286-dataset-rows-load-error.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [loop] e2e/hel2286-dataset-rows-load-error.spec.ts:61 new loop over themes (const theme of ["light", "dark"]) applies to test "first load: an error with Retry, never the empty message, in both themes at 1280 and 390 px". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2286-dataset-rows-load-error.spec.ts:62 new loop over sizes (const width of [1280, 390]) applies to test "first load: an error with Retry, never the empty message, in both themes at 1280 and 390 px". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2286-dataset-rows-load-error.spec.ts:120 new loop over themes (const theme of ["light", "dark"]) applies to test "a further page fails: the rows and page number stay, and Retry loads that page". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2286-dataset-rows-load-error.spec.ts:121 new loop over sizes (const width of [1280, 390]) applies to test "a further page fails: the rows and page number stay, and Retry loads that page". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+=== ad2f6335d HEL-2274 Ask for the credential again when a Connector moves to another address (#1597)
+check-test-rules: two-commits, base 92dcc42bf55baaf23b767e3e7d27f3cdebdd0295, head ad2f6335d3f7e48ea3cde7b80b40b508781c4f06, 19 test file(s) compared
+  note: backend/src/test/scala/com/helio/services/sources/ConnectorAuthChangeCredentialSpec.scala: "keep a real secret held under a stored none authType when the PATCH sends no config (a rename only)" -> "keep a real secret held under a stored none authType when the PATCH sends no config and keeps the origin" is paired as one test, edited (80% of the old lines kept, 80% alike); check that it still catches the same fault
+  note: backend/src/test/scala/com/helio/api/routes/sources/ConnectorCompletionLookupApiSpec.scala: "return exactly the auth shape for a live token, never defaultHeaders or credential material" -> "return exactly the auth shape and the destination origin for a live token, never defaultHeaders or credential material" is paired as one test, edited (78% of the old lines kept, 61% alike); check that it still catches the same fault
+check-test-rules: FAILED, 7 finding(s)
+  [label] e2e/hel2274-connector-address.spec.ts:74 new browser test "HEL-2274: a move asks for the credential and saves both (${size.width}px, both themes)" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2274-connector-address.spec.ts:158 new browser test "HEL-2274: a long address wraps in the server message and in Replace credential (${size.width}px, both themes)" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel2274-connector-address.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [loop] e2e/hel2274-connector-address.spec.ts:73 new loop over sizes (const size of WIDTHS) applies to test "HEL-2274: a move asks for the credential and saves both (${size.width}px, both themes)". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2274-connector-address.spec.ts:73 new loop over sizes (const size of WIDTHS) applies to test "HEL-2274: a long address wraps in the server message and in Replace credential (${size.width}px, both themes)". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2274-connector-address.spec.ts:100 new loop over themes (const [index, theme] of THEMES.entries()) applies to test "HEL-2274: a move asks for the credential and saves both (${size.width}px, both themes)". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2274-connector-address.spec.ts:193 new loop over themes (const theme of THEMES) applies to test "HEL-2274: a long address wraps in the server message and in Replace credential (${size.width}px, both themes)". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+=== 92dcc42bf HEL-2269 Pick up a run that ends while the dashboard's event stream opens (#1590)
+check-test-rules: two-commits, base 538c5bc97a241da7bc99f8e9daf24ef0a9c788b7, head 92dcc42bf55baaf23b767e3e7d27f3cdebdd0295, 9 test file(s) compared
+check-test-rules: FAILED, 4 finding(s)
+  [label] e2e/hel2269-run-while-stream-opens.spec.ts:87 new browser test "first connect: a run that ends before the stream opens reaches the open dashboard" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2269-run-while-stream-opens.spec.ts:107 new browser test "six pipelines on one dashboard: a run still reaches its card" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2269-run-while-stream-opens.spec.ts:164 new browser test "return: a run that ends before the stream reopens reaches the dashboard" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel2269-run-while-stream-opens.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+=== 538c5bc97 HEL-2278 Give the backend image build a 4 GB sbt heap (#1591)
+check-test-rules: two-commits, base ca0b532479c1ac0ace6ec66d132fec6335edfc0f, head 538c5bc97a241da7bc99f8e9daf24ef0a9c788b7, 0 test file(s) compared
+check-test-rules: OK
+=== ca0b53247 HEL-604 Incoming webhook source: a token-gated URL that replaces a source's rows (flag off) (#1584)
+check-test-rules: two-commits, base fef23d2dd9a6980440540a8abc00dfb131e6d675, head ca0b532479c1ac0ace6ec66d132fec6335edfc0f, 50 test file(s) compared
+  note: backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala: "hold the 10 kind brands in picker order with their auth types" -> "hold the 11 kind brands in picker order with their auth types" is paired as one test, edited (91% of the old lines kept, 87% alike); check that it still catches the same fault
+  note: backend/src/test/scala/com/helio/api/routes/sources/ConnectorRoutesSpec.scala: "return 200 with exactly 10 entries, one per source kind" -> "return 200 with exactly 11 entries, one per source kind" is paired as one test, edited (60% of the old lines kept, 60% alike); check that it still catches the same fault
+check-test-rules: FAILED, 9 finding(s)
+  [label] e2e/hel604-webhook-source.spec.ts:35 new browser test "a free user sees no tile and cannot create one" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel604-webhook-source.spec.ts:56 new browser test "create, token, delivery without a session, preview, rotate and revoke" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel604-webhook-source.spec.ts:134 new browser test "the section fits a desktop and a phone in both themes" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel604-webhook-source.spec.ts:202 new browser test "keeps the whole name at phone widths in both themes, and one line on a desktop" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel604-webhook-source.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [loop] e2e/hel604-webhook-source.spec.ts:157 new loop over themes (const theme of ["light", "dark"] as const) applies to test "the section fits a desktop and a phone in both themes". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel604-webhook-source.spec.ts:158 new loop over sizes (const [width, height] of [ [1280, 900], [390, 844], ]) applies to test "the section fits a desktop and a phone in both themes". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel604-webhook-source.spec.ts:226 new loop over themes (const theme of ["light", "dark"] as const) applies to test "keeps the whole name at phone widths in both themes, and one line on a desktop". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel604-webhook-source.spec.ts:235 new loop over sizes (const width of [1280, 520, 431, 390, 360, 320]) applies to test "keeps the whole name at phone widths in both themes, and one line on a desktop". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+=== fef23d2dd HEL-2267 Run backend CI in five legs and refresh the suite weights (#1589)
+check-test-rules: two-commits, base 2769a5ba2caf0b61a19dd82c74e0f735dccecd6b, head fef23d2dd9a6980440540a8abc00dfb131e6d675, 0 test file(s) compared
+check-test-rules: OK
+=== 2769a5ba2 HEL-2264 Limit the steps around the query on an open SQL source connection (#1588)
+check-test-rules: two-commits, base d398d6561446ca3c7d00fd19c2314d32dede6811, head 2769a5ba2caf0b61a19dd82c74e0f735dccecd6b, 8 test file(s) compared
+check-test-rules: OK
+=== d398d6561 HEL-2265 Delete a pipeline's saved rows with the pipeline (#1587)
+check-test-rules: two-commits, base 20e0bbe360ca8c9fa855b3bf297072a3f6aa7034, head d398d6561446ca3c7d00fd19c2314d32dede6811, 7 test file(s) compared
+check-test-rules: FAILED, 1 finding(s)
+  [removal] backend/src/test/scala/com/helio/services/pipelines/LateFinisherDeleteAfterWonSpec.scala:42 removed test "answer success, keeping the node already written, when the delete landed between two node writes (HEL-1564)" has no survivor and no note
+=== 20e0bbe36 HEL-587 Read only the newest file of a GCS or S3 prefix or pattern (#1586)
+check-test-rules: two-commits, base aa1568811afd71aeb07b6d20794e2ff0a86f6f2e, head 20e0bbe360ca8c9fa855b3bf297072a3f6aa7034, 16 test file(s) compared
+check-test-rules: FAILED, 4 finding(s)
+  [label] e2e/hel587-newest-object-source.spec.ts:76 new browser test "HEL-587 newest file, ${theme} at ${viewport.width}px" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel587-newest-object-source.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [loop] e2e/hel587-newest-object-source.spec.ts:71 new loop over themes (const theme of ["light", "dark"] as const) applies to test "HEL-587 newest file, ${theme} at ${viewport.width}px". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel587-newest-object-source.spec.ts:72 new loop over sizes (const viewport of [ { width: 1280, height: 800 }, { width: 390, height: 844 }, ]) applies to test "HEL-587 newest file, ${theme} at ${viewport.width}px". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+=== aa1568811 HEL-2256 Add one deadline for opening a SQL source connection (#1585)
+check-test-rules: two-commits, base 6f3ac786c23fb7e140d53b4ec284b85da5b6619a, head aa1568811afd71aeb07b6d20794e2ff0a86f6f2e, 13 test file(s) compared
+check-test-rules: OK
+=== 6f3ac786c HEL-2240 Send the column list once in create and config-edit responses (#1583)
+check-test-rules: two-commits, base e401f67d52ca020068380a2b207eea1065a3bda0, head 6f3ac786c23fb7e140d53b4ec284b85da5b6619a, 11 test file(s) compared
+check-test-rules: FAILED, 1 finding(s)
+  [removal] backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:89 removed test "be byte-identical with the schema in source.inferredSchema and in inferredSchema, with and without the optional parts" has no survivor and no note
+=== e401f67d5 HEL-583 Read every file under a prefix or matching a pattern as one GCS or S3 source (#1580)
+check-test-rules: two-commits, base a3fb755b5b13deef09d952ece02c445dfc3e6d4b, head e401f67d52ca020068380a2b207eea1065a3bda0, 26 test file(s) compared
+check-test-rules: FAILED, 4 finding(s)
+  [label] e2e/hel583-multi-object-source.spec.ts:73 new browser test "HEL-583 files to read, ${theme} at ${viewport.width}px" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel583-multi-object-source.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [loop] e2e/hel583-multi-object-source.spec.ts:68 new loop over themes (const theme of ["light", "dark"] as const) applies to test "HEL-583 files to read, ${theme} at ${viewport.width}px". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel583-multi-object-source.spec.ts:69 new loop over sizes (const viewport of [ { width: 1280, height: 800 }, { width: 390, height: 844 }, ]) applies to test "HEL-583 files to read, ${theme} at ${viewport.width}px". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+=== a3fb755b5 HEL-2152 Regenerate e2e shard weights and record the after-profile (#1581)
+check-test-rules: two-commits, base a1e7600e23901df9bb149ad96937c10c231d97c7, head a3fb755b5b13deef09d952ece02c445dfc3e6d4b, 0 test file(s) compared
+check-test-rules: OK
+=== a1e7600e2 HEL-2256 Treat SQL driver errors as ordinary connection failures (#1582)
+check-test-rules: two-commits, base c150c80cd8b7e280230e60391283bfe1d7315e38, head a1e7600e23901df9bb149ad96937c10c231d97c7, 6 test file(s) compared
+check-test-rules: OK
+=== c150c80cd HEL-2239 Read stored column lists only where used, within the shared budget (#1579)
+check-test-rules: two-commits, base 1d03d8b9fe18424fe3a6397cb50608cdcb6a1d45, head c150c80cd8b7e280230e60391283bfe1d7315e38, 68 test file(s) compared
+  note: backend/src/test/scala/com/helio/domain/connectors/SchemaUnitSpec.scala: "refuse a second Sleeper-sized build while one Sleeper schema is held (the two-wide-roots busy cost), without building" -> "refuse a second Sleeper-sized build while one Sleeper schema is held (two wide roots in one request) as too wide, without building" is paired as one test, edited (88% of the old lines kept, 88% alike); check that it still catches the same fault
+  note: backend/src/test/scala/com/helio/api/routes/firstrun/FirstRunStoredRootReadsSpec.scala: "build the dashboard on a pool with room, reading the stored list once projected under its claim" -> "build the dashboard on a pool without room, reading the stored list projected and taking no claim for it" is paired as one test, edited (100% of the old lines kept, 62% alike); check that it still catches the same fault
+  note: backend/src/test/scala/com/helio/api/routes/pipelines/StoredRootReadCountsSpec.scala: "move on a direct findByIdOwned of a stored list (the instrument works)" -> "move on a direct whole read of a stored list (the instrument works)" is paired as one test, edited (50% of the old lines kept, 50% alike); check that it still catches the same fault
+check-test-rules: FAILED, 4 finding(s)
+  [removal] backend/src/test/scala/com/helio/api/routes/firstrun/FirstRunStoredRootReadsSpec.scala:39 removed test "be refused busy when the pool has no room for the stored-list read, deleting the source it created and restoring the pool" has no survivor and no note
+  [removal] backend/src/test/scala/com/helio/api/routes/pipelines/StoredSchemaProjectedReadSpec.scala:75 removed test "stop and say so when the list is wider than its precount" has no survivor and no note
+  [removal] backend/src/test/scala/com/helio/api/routes/pipelines/StoredSchemaProjectedReadSpec.scala:81 removed test "read nothing of a source the caller does not own or that does not exist" has no survivor and no note
+  [removal] backend/src/test/scala/com/helio/api/routes/pipelines/StoredSchemaProjectedReadSpec.scala:89 removed test "give the schema-free owned read an empty column list for a source that has one" has no survivor and no note
+=== 1d03d8b9f HEL-1873 Refuse special-use address ranges in the shared egress guard (#1578)
+check-test-rules: two-commits, base 211392b7a62fc4133f720ce336dc6794c5e80fdd, head 1d03d8b9fe18424fe3a6397cb50608cdcb6a1d45, 3 test file(s) compared
+check-test-rules: OK
+=== 211392b7a HEL-2254 Give concertino devData commands that delete a run's dev database rows (#1577)
+check-test-rules: two-commits, base 8af1ba481f53f9c06a6d61582da1fad1f0156399, head 211392b7a62fc4133f720ce336dc6794c5e80fdd, 0 test file(s) compared
+check-test-rules: OK
+=== 8af1ba481 HEL-2253 One deadline for connect, headers and body of every REST and URL read (#1576)
+check-test-rules: two-commits, base 3bb55c6700161bbf4714f38dbf31b568900c1cbf, head 8af1ba481f53f9c06a6d61582da1fad1f0156399, 6 test file(s) compared
+check-test-rules: FAILED, 1 finding(s)
+  [removal] backend/src/test/scala/com/helio/domain/connectors/ConnectionTestLateBodySpec.scala:62 removed test "have its endless body cancelled, so the connection is released (not drained without bound)" has no survivor and no note
+=== 3bb55c670 HEL-2235 Show the row-cap notice after editing a source's settings (#1575)
+check-test-rules: two-commits, base 64907848335306dd1e8e8c8b78570093a48bb73d, head 3bb55c6700161bbf4714f38dbf31b568900c1cbf, 3 test file(s) compared
+check-test-rules: FAILED, 6 finding(s)
+  [label] e2e/hel2235-edit-source-row-cap-notice.spec.ts:99 new browser test "REST: the notice is shown after the form closes" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2235-edit-source-row-cap-notice.spec.ts:107 new browser test "Google Sheets: the notice is shown after the form closes" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2235-edit-source-row-cap-notice.spec.ts:131 new browser test "the notice toast fits and clears the nav: ${vp.name}, ${theme}" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel2235-edit-source-row-cap-notice.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [loop] e2e/hel2235-edit-source-row-cap-notice.spec.ts:129 new loop over sizes (const vp of VIEWPORTS) applies to test "the notice toast fits and clears the nav: ${vp.name}, ${theme}". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2235-edit-source-row-cap-notice.spec.ts:130 new loop over themes (const theme of THEMES) applies to test "the notice toast fits and clears the nav: ${vp.name}, ${theme}". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+=== 649078483 HEL-568 Amazon S3 source with the user's own access key, behind the s3Source flag (off) (#1574)
+check-test-rules: two-commits, base 240cfaa848dabe077eb39c7e36338f8ba74897d5, head 64907848335306dd1e8e8c8b78570093a48bb73d, 30 test file(s) compared
+  note: backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala: "hold the 9 generic brands in picker order with their auth types" -> "hold the 10 kind brands in picker order with their auth types" is paired as one test, edited (90% of the old lines kept, 86% alike); check that it still catches the same fault
+  note: backend/src/test/scala/com/helio/api/routes/sources/ConnectorRoutesSpec.scala: "return 200 with exactly 9 entries, one per source kind" -> "return 200 with exactly 10 entries, one per source kind" is paired as one test, edited (60% of the old lines kept, 60% alike); check that it still catches the same fault
+check-test-rules: FAILED, 5 finding(s)
+  [label] e2e/hel568-s3-source.spec.ts:23 new browser test "a free user sees no tile and /me says off" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel568-s3-source.spec.ts:35 new browser test "an owner-tier user sees the tile and form, and a create with no keys gets the curated 400" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel568-s3-source.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [loop] e2e/hel568-s3-source.spec.ts:78 new loop over sizes (const width of [440, 434, 430, 390, 360, 320]) applies to test "an owner-tier user sees the tile and form, and a create with no keys gets the curated 400". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [removal] backend/src/test/scala/com/helio/domain/connectors/GcsConnectorDriverSpec.scala:186 removed test "hold the permit until the read returns even after the caller stopped waiting (D6 a)" has no survivor and no note
+=== 240cfaa84 HEL-2252 Put the BigQuery source behind the bigquerySource flag (off) (#1573)
+check-test-rules: two-commits, base 4d3988e12b438b0486e7216ebd26f565c5e656e9, head 240cfaa848dabe077eb39c7e36338f8ba74897d5, 27 test file(s) compared
+  note: frontend/src/features/sources/ui/AddSourceModal.brands.test.tsx: "keeps the 8 fallback tiles when the brand fetch fails" -> "keeps the 7 fallback tiles when the brand fetch fails" is paired as one test, edited (75% of the old lines kept, 75% alike); check that it still catches the same fault
+  note: frontend/src/features/sources/ui/AddSourceModal.brands.test.tsx: "renders the 8 fallback tiles before the fetch resolves" -> "renders the 7 fallback tiles before the fetch resolves" is paired as one test, edited (67% of the old lines kept, 67% alike); check that it still catches the same fault
+check-test-rules: FAILED, 1 finding(s)
+  [label] e2e/hel527-bigquery-source.spec.ts:115 new browser test "a free user sees no BigQuery tile and cannot create; an owner-tier user sees the tile" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+=== 4d3988e12 HEL-2251 Run the converse timeout spec's setup calls outside the timeout it measures (#1572)
+check-test-rules: two-commits, base 33b8fb18a42ce782f08d3cf7f3623eda7dee9ca6, head 4d3988e12b438b0486e7216ebd26f565c5e656e9, 2 test file(s) compared
+  note: backend/src/test/scala/com/helio/api/routes/assistant/ConverseRequestTimeoutSpec.scala: "still end at the 2 s Pekko default (the raise is converse-only)" -> "still end at the Pekko default (the raise is converse-only)" is paired as one test, edited (75% of the old lines kept, 75% alike); check that it still catches the same fault
+check-test-rules: OK
+=== 33b8fb18a HEL-2234 Keep wide same-hash pivot rows linear after the step (#1571)
+check-test-rules: two-commits, base d5ab82734fe3116cc2f147838008722be575a331, head 33b8fb18a42ce782f08d3cf7f3623eda7dee9ca6, 8 test file(s) compared
+check-test-rules: FAILED, 1 finding(s)
+  [removal] backend/src/test/scala/com/helio/domain/steps/ValueKeyedDifferentialSpec.scala:87 removed test "give today's rows, columns and order for any values" has no survivor and no note
+=== d5ab82734 Bump axios from 1.21.1 to 1.22.0 in /frontend (#1385)
+check-test-rules: two-commits, base f4c9bf578502ff5b51452e4936de2b8c380a4246, head d5ab82734fe3116cc2f147838008722be575a331, 0 test file(s) compared
+check-test-rules: OK
+=== f4c9bf578 HEL-2238 Read a stored root's column list once, under a rows-pool claim, in pipeline create and apply (#1569)
+check-test-rules: two-commits, base cb5ad311503ffcb6d87c70278e95d960a504fad0, head f4c9bf578502ff5b51452e4936de2b8c380a4246, 15 test file(s) compared
+check-test-rules: OK
+=== cb5ad3115 HEL-564 Google Cloud Storage source with the user's own key, behind the gcsSource flag (off) (#1570)
+check-test-rules: two-commits, base 3d483a317c88075cdbaf85956f30953c76f4b27e, head cb5ad311503ffcb6d87c70278e95d960a504fad0, 21 test file(s) compared
+  note: backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala: "hold the 8 generic brands in picker order with their auth types" -> "hold the 9 generic brands in picker order with their auth types" is paired as one test, edited (89% of the old lines kept, 84% alike); check that it still catches the same fault
+  note: backend/src/test/scala/com/helio/api/routes/sources/ConnectorRoutesSpec.scala: "return 200 with exactly 8 entries, one per source kind" -> "return 200 with exactly 9 entries, one per source kind" is paired as one test, edited (60% of the old lines kept, 60% alike); check that it still catches the same fault
+check-test-rules: FAILED, 2 finding(s)
+  [label] e2e/hel564-gcs-source.spec.ts:23 new browser test "a free user sees no tile; an owner-tier user can open the form and gets a curated refusal for a bad key" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel564-gcs-source.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+=== 3d483a317 HEL-2248 Compare each same-hash CPU probe with one hashed map of its names, measured in the same run (#1568)
+check-test-rules: two-commits, base 4f50199c2b88e85197c31e4825711aa8fe3b555a, head 3d483a317c88075cdbaf85956f30953c76f4b27e, 6 test file(s) compared
+check-test-rules: OK
+=== 4f50199c2 HEL-2227 Rebuild a Google Sheets source's request from its parameters on every path (#1567)
+check-test-rules: two-commits, base 44937da21425cb58ff242a69e5c07d8a536ac31f, head 4f50199c2b88e85197c31e4825711aa8fe3b555a, 12 test file(s) compared
+check-test-rules: FAILED, 3 finding(s)
+  [label] e2e/hel2227-sheets-edit-range.spec.ts:31 new browser test "editing the Range stores the endpoint derived for the new range" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel2227-sheets-edit-range.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [loop] e2e/hel2227-sheets-edit-range.spec.ts:62 new loop over themes (const theme of THEMES) applies to test "editing the Range stores the endpoint derived for the new range". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+=== 44937da21 HEL-2221 Refuse request names that share one hash code, and keep same-hash decodes linear (#1566)
+check-test-rules: two-commits, base c7a0af5c916a3242480075663b67e55d9300f3de, head 44937da21425cb58ff242a69e5c07d8a536ac31f, 12 test file(s) compared
+check-test-rules: OK
+=== c7a0af5c9 HEL-518 Read a blank Google Sheets cell inside a row as null (#1565)
+check-test-rules: two-commits, base 2b4ea63ee07ee109874fe93cad52d00b0d5b25a7, head c7a0af5c916a3242480075663b67e55d9300f3de, 2 test file(s) compared
+check-test-rules: OK
+=== 2b4ea63ee HEL-2218 Size BigQuery pages from the bytes a row takes, and price held rows by the measured heap (#1564)
+check-test-rules: two-commits, base 8969f98fea5a28c3f74cb8ef3b98adf093f9a74e, head 2b4ea63ee07ee109874fe93cad52d00b0d5b25a7, 8 test file(s) compared
+  note: backend/src/test/scala/com/helio/domain/connectors/BigQueryReadHeapSpec.scala: "be at least the retained heap of the built rows: ${shape.name}" -> "be at least 1.10 times the retained heap of the built rows: ${shape.name}" is paired as one test, edited (73% of the old lines kept, 73% alike); check that it still catches the same fault
+check-test-rules: FAILED, 1 finding(s)
+  [removal] backend/src/test/scala/com/helio/domain/connectors/BigQueryRowEstimateSpec.scala:84 removed test "price a very large cell by its characters, before it is built" has no survivor and no note
+=== 8969f98fe HEL-2216 Feature flags per user tier from one config object, starting with Google Sheets (off) (#1554)
+check-test-rules: two-commits, base ed3de9e817d526f75b3065b17c3eec04ff837a70, head 8969f98fea5a28c3f74cb8ef3b98adf093f9a74e, 36 test file(s) compared
+  note: frontend/src/features/sources/ui/AddSourceModal.brands.test.tsx: "keeps the 9 fallback tiles when the brand fetch fails" -> "keeps the 8 fallback tiles when the brand fetch fails" is paired as one test, edited (75% of the old lines kept, 75% alike); check that it still catches the same fault
+  note: frontend/src/features/sources/ui/AddSourceModal.brands.test.tsx: "renders the 9 fallback tiles before the fetch resolves" -> "renders the 8 fallback tiles before the fetch resolves" is paired as one test, edited (67% of the old lines kept, 67% alike); check that it still catches the same fault
+check-test-rules: FAILED, 3 finding(s)
+  [label] e2e/hel2216-feature-flag-sheets-tile.spec.ts:27 new browser test "a free user sees no Google Sheets tile; an owner-tier user sees it after a reload" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel2216-feature-flag-sheets-tile.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [removal] frontend/src/features/connectors/connectorBrands.test.ts:6 removed test "pins the production fallback list to the fixture the backend route test pins" has no survivor and no note
+=== ed3de9e81 HEL-2215 Bound the memory a wide reply's column list can take, and refuse or queue the rest (#1563)
+check-test-rules: two-commits, base 37ae812dc7c066be93fc1502b2c7308bc816a81d, head ed3de9e817d526f75b3065b17c3eec04ff837a70, 56 test file(s) compared
+check-test-rules: OK
+=== 37ae812dc HEL-2225 Show the row cap notice after creating a Sheets, REST or BigQuery source (#1558)
+check-test-rules: two-commits, base cf912ba6a9b90cb547eccf704545576e95d6077d, head 37ae812dc7c066be93fc1502b2c7308bc816a81d, 3 test file(s) compared
+check-test-rules: FAILED, 7 finding(s)
+  [label] e2e/hel2225-add-source-row-cap-notice.spec.ts:94 new browser test "REST: the notice is shown after the modal closes" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2225-add-source-row-cap-notice.spec.ts:135 new browser test "Google Sheets: the notice is shown after the modal closes" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2225-add-source-row-cap-notice.spec.ts:155 new browser test "BigQuery: the notice is shown after the modal closes" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2225-add-source-row-cap-notice.spec.ts:166 new browser test "the notice toast fits and clears the nav: ${vp.name}, ${theme}" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel2225-add-source-row-cap-notice.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [loop] e2e/hel2225-add-source-row-cap-notice.spec.ts:164 new loop over sizes (const vp of VIEWPORTS) applies to test "the notice toast fits and clears the nav: ${vp.name}, ${theme}". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2225-add-source-row-cap-notice.spec.ts:165 new loop over themes (const theme of THEMES) applies to test "the notice toast fits and clears the nav: ${vp.name}, ${theme}". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+=== cf912ba6a HEL-2222 Group, join and de-duplicate by cell value without going quadratic on same-hash values (#1562)
+check-test-rules: two-commits, base 3d3f9808d9a46c7340e734802a09893fb7fbb794, head cf912ba6a9b90cb547eccf704545576e95d6077d, 9 test file(s) compared
+check-test-rules: OK
+=== 3d3f9808d HEL-2233 Wait for the Google round trip before asserting in the hel514 e2e specs (#1560)
+check-test-rules: two-commits, base 12e626cd42d63c5c5608cf459fed31ee229edb18, head 3d3f9808d9a46c7340e734802a09893fb7fbb794, 3 test file(s) compared
+check-test-rules: OK
+=== 12e626cd4 HEL-2213 Show the connector-list failure with a Retry in every connector picker (#1561)
+check-test-rules: two-commits, base 8f571f2f19cf5dfc1eec15ca76f9208d272f84fc, head 12e626cd42d63c5c5608cf459fed31ee229edb18, 4 test file(s) compared
+check-test-rules: FAILED, 6 finding(s)
+  [label] e2e/hel2213-rest-connector-list-failure.spec.ts:33 new browser test "REST form, failed connector list, ${vp.name} ${theme}: failure + Retry, then the picker with the fields kept" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2213-rest-connector-list-failure.spec.ts:71 new browser test "REST form, a list that loaded and is empty: the empty state, no failure" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel2213-rest-connector-list-failure.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [loop] e2e/hel2213-rest-connector-list-failure.spec.ts:31 new loop over sizes (const vp of VIEWPORTS) applies to test "REST form, failed connector list, ${vp.name} ${theme}: failure + Retry, then the picker with the fields kept". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel2213-rest-connector-list-failure.spec.ts:32 new loop over themes (const theme of THEMES) applies to test "REST form, failed connector list, ${vp.name} ${theme}: failure + Retry, then the picker with the fields kept". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [removal] frontend/src/features/sources/ui/forms/RestApiForm.failedList.test.tsx:21 removed test "GUARD: a failed connector list in the REST form shows the empty state and no Retry" has no survivor and no note
+=== 8f571f2f1 HEL-2210 Compile the backend once per CI run and rebalance the backend test legs (#1559)
+check-test-rules: two-commits, base 92412ad1e5dd9728a1872057297648c2255b5ebd, head 8f571f2f19cf5dfc1eec15ca76f9208d272f84fc, 0 test file(s) compared
+check-test-rules: OK
+=== 92412ad1e HEL-2228 Retire a connector's old credential when its auth kind stops using it (#1557)
+check-test-rules: two-commits, base 99190745510dfe4d04d56f3414c6b989b0a6096c, head 92412ad1e5dd9728a1872057297648c2255b5ebd, 2 test file(s) compared
+check-test-rules: OK
+=== 991907455 HEL-2231 Remove notes/: move the mobile PWA spec to docs/ and drop the notes surface from the credential gate (#1555)
+check-test-rules: two-commits, base a7a4c4c5db8233c2c3d0b123c5c6ecf3a57c2fe6, head 99190745510dfe4d04d56f3414c6b989b0a6096c, 2 test file(s) compared
+check-test-rules: OK
+=== a7a4c4c5d Ignore .claude/settings.local.json and stop tracking .cursor/ (#1553)
+check-test-rules: two-commits, base 81bce1272faa2d648ce0387bcb8d55b66ef457e1, head a7a4c4c5db8233c2c3d0b123c5c6ecf3a57c2fe6, 0 test file(s) compared
+check-test-rules: OK
+=== 81bce1272 Commit the Concertino sync's filing guard in settings.json (#1552)
+check-test-rules: two-commits, base de75fa4bfba7578f1d88f3055711e3f8099ed19f, head 81bce1272faa2d648ce0387bcb8d55b66ef457e1, 0 test file(s) compared
+check-test-rules: OK
+=== de75fa4bf HEL-2212 Refuse names that share one hash code, and keep name collections linear (#1548)
+check-test-rules: two-commits, base 8ba6580176b7da820fcb1cdadbc16a4ea494bbe5, head de75fa4bfba7578f1d88f3055711e3f8099ed19f, 15 test file(s) compared
+check-test-rules: OK
+=== 8ba658017 HEL-2184 Split the source-detail spacing e2e per theme so each test fits its budget (#1549)
+check-test-rules: two-commits, base 44cef5165f3e2f9c3da2872630b87eeae40e32c2, head 8ba6580176b7da820fcb1cdadbc16a4ea494bbe5, 1 test file(s) compared
+  note: e2e/hel2010-source-warning-spacing.spec.ts: "source detail panel: warnings keep a 12px gap from the open form, form closed unchanged" -> "source detail panel (${theme}): warnings keep a 12px gap from the open form, form closed unchanged" is paired as one test, edited (93% of the old lines kept, 93% alike); check that it still catches the same fault
+check-test-rules: OK
+=== 44cef5165 HEL-514 Google Sheets source: config UI with the read-only grant step, brand-aware create sites, and an MCP create tool 
+check-test-rules: two-commits, base 497b1431ccf5e6d93d5106079c95e268fb99faa0, head 44cef5165f3e2f9c3da2872630b87eeae40e32c2, 43 test file(s) compared
+  note: frontend/src/features/sources/ui/AddSourceModal.brands.test.tsx: "keeps the 8 fallback tiles when the brand fetch fails" -> "keeps the 9 fallback tiles when the brand fetch fails" is paired as one test, edited (75% of the old lines kept, 75% alike); check that it still catches the same fault
+  note: frontend/src/features/sources/ui/AddSourceModal.brands.test.tsx: "renders the 8 fallback tiles before the fetch resolves" -> "renders the 9 fallback tiles before the fetch resolves" is paired as one test, edited (67% of the old lines kept, 67% alike); check that it still catches the same fault
+check-test-rules: FAILED, 23 finding(s)
+  [label] e2e/hel514-google-sheets-connector-list.spec.ts:20 new browser test "after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect)" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel514-google-sheets-connector-list.spec.ts:59 new browser test "after the return, a failed connector list shows the failure with Retry, and Retry restores the connector" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel514-google-sheets-connector-list.spec.ts:114 new browser test "failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel514-google-sheets-form.spec.ts:20 new browser test "no grant: Create is disabled; Connect against the real backend says it is not available yet" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel514-google-sheets-form.spec.ts:44 new browser test "keyboard only: the name error clears, Enter submits once, focus lands in the unread state" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel514-google-sheets-form.spec.ts:84 new browser test "a create still running when the user picks another tile is said where they are, and the modal and their typing stay" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel514-google-sheets-return.spec.ts:23 new browser test "round trip: values return after Google, a failed read offers Reconnect, a good read closes" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel514-google-sheets-return.spec.ts:102 new browser test "a record saved by one user is not shown to a second user on the same tab" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel514-google-sheets-return.spec.ts:134 new browser test "disconnect is a real 204 and the form returns to the connect state" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel514-google-sheets-return.spec.ts:160 new browser test "API: a Sheets source created with no grant exists and carries the read failure" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel514-google-sheets-connector-list.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [name] e2e/hel514-google-sheets-form.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [name] e2e/hel514-google-sheets-return.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [name] e2e/support/hel514Sheets.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [loop] e2e/hel514-google-sheets-connector-list.spec.ts:18 new loop over sizes (const vp of VIEWPORTS) applies to test "after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect)". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel514-google-sheets-connector-list.spec.ts:18 new loop over sizes (const vp of VIEWPORTS) applies to test "after the return, a failed connector list shows the failure with Retry, and Retry restores the connector". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel514-google-sheets-connector-list.spec.ts:18 new loop over sizes (const vp of VIEWPORTS) applies to test "failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel514-google-sheets-form.spec.ts:18 new loop over sizes (const vp of VIEWPORTS) applies to test "no grant: Create is disabled; Connect against the real backend says it is not available yet". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel514-google-sheets-form.spec.ts:18 new loop over sizes (const vp of VIEWPORTS) applies to test "keyboard only: the name error clears, Enter submits once, focus lands in the unread state". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel514-google-sheets-form.spec.ts:18 new loop over sizes (const vp of VIEWPORTS) applies to test "a create still running when the user picks another tile is said where they are, and the modal and their typing stay". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel514-google-sheets-form.spec.ts:28 new loop over themes (const theme of THEMES) applies to test "no grant: Create is disabled; Connect against the real backend says it is not available yet". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel514-google-sheets-return.spec.ts:21 new loop over sizes (const vp of VIEWPORTS) applies to test "round trip: values return after Google, a failed read offers Reconnect, a good read closes". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+  [loop] e2e/hel514-google-sheets-return.spec.ts:38 new loop over themes (const theme of THEMES) applies to test "round trip: values return after Google, a failed read offers Reconnect, a good read closes". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>
+=== 497b1431c HEL-2220 Allow the dev-only parse5 advisory so CI's security job passes (#1551)
+check-test-rules: two-commits, base d8260a94772ba6ca4579c0c0edfe515b79185792, head 497b1431ccf5e6d93d5106079c95e268fb99faa0, 0 test file(s) compared
+check-test-rules: OK
+=== d8260a947 HEL-2211 Limit the total size of a BigQuery read (#1547)
+check-test-rules: two-commits, base e40b09aee69e73295c689357c1eb29b8e9401ba6, head d8260a94772ba6ca4579c0c0edfe515b79185792, 12 test file(s) compared
+check-test-rules: OK
+=== e40b09aee Park small follow-ups instead of closing them after 14 days (#1546)
+check-test-rules: two-commits, base 88ca5c2ec5bfad1c46bf2025b1699fc8d4262148, head e40b09aee69e73295c689357c1eb29b8e9401ba6, 0 test file(s) compared
+check-test-rules: OK
+=== cc598434d HEL-2301 HEL-2299 Backend tests start from a copied database, and leaner browser tests (#1609)
+check-test-rules: two-commits, base c0708b141c015ce23e7e2d58ea8a79f15209826e, head cc598434ddae4476f099b5a32777c0873aac0084, 147 test file(s) compared
+  note: e2e/hel1573-motion-primitives-full-subtle.spec.ts: no test recognised in this changed file, so neither a new nor a removed test in it is seen
+  note: e2e/hel1582-sweep-375-maximal.spec.ts: no test recognised in this changed file, so neither a new nor a removed test in it is seen
+  note: e2e/hel1582-sweep-768.spec.ts: no test recognised in this changed file, so neither a new nor a removed test in it is seen
+  note: e2e/hel1583-glass-nav-dark.spec.ts: no test recognised in this changed file, so neither a new nor a removed test in it is seen
+  note: e2e/hel1579-pipeline-spine-layout-selection-and-sweep.spec.ts: "sweep 769-1100px: header and editor actions fit, both themes, list at default and max width" -> "sweep 769-1100px: header and editor actions fit, list at default and max width" is paired as one test, edited (99% of the old lines kept, 99% alike); check that it still catches the same fault
+  note: e2e/hel1582-mobile-pipeline-motion-and-states-sheet-motion-and-probes.spec.ts: "the sheet composes HEL-1584's Modal motion: one entrance, no transform at rest, a held exit with no flash, an anchored popover, under Full, Subtle and Off in both themes" -> "the sheet composes HEL-1584's Modal motion: one entrance, no transform at rest, a held exit with no flash, an anchored popover, under Full, Subtle and Off, and in dark under Full" is paired as one test, edited (98% of the old lines kept, 99% alike); check that it still catches the same fault
+check-test-rules: OK
+=== 0ad269da6 HEL-2302 HEL-2308 HEL-2295 Jest leaves type checks to the separate steps, phone run buttons no longer cover the list, an
+check-test-rules: two-commits, base cc598434ddae4476f099b5a32777c0873aac0084, head 0ad269da65fba753b9156047a5baa12b009ea410, 41 test file(s) compared
+  note: e2e/hel2288-billed-samples-on-request.spec.ts: "at 390: the offer fits, and one press shows the rows" -> "at 390: the offer fits, never lies under a run pill, and one press shows the rows" is paired as one test, edited (100% of the old lines kept, 76% alike); check that it still catches the same fault
+check-test-rules: FAILED, 1 finding(s)
+  [removal] frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.floatingRun.test.tsx:86 removed test "publishes the bar's measured height as the body's bottom-clearance variable" has no survivor and no note

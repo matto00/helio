@@ -1,0 +1,44 @@
+# Changed files
+
+- `CONTRIBUTING.md` - new `## Test rules` section (six rules, examples, notes on the check); `@prod-build` text and the pre-commit list corrected
+- `e2e/README.md` - "one file per scenario" and "naming is not enforced" replaced by a pointer to the rules; `@prod-build` text
+- `playwright.config.ts` - comment only
+- `test-rules.json` - 45 seconds, 350 runner minutes, five labels
+- `package.json` - `check:test-rules` and `check:test-rules:selftest`
+- `.husky/pre-commit` - the two hook lines
+- `.github/workflows/ci.yml` - `frontend` checkout depth 2 and the two steps
+- `scripts/check-test-rules.mjs` - command line and report
+- `scripts/check-test-rules/run.mjs` - one run: trees, settings, files, rules
+- `scripts/check-test-rules/git.mjs` - runs git, reads blobs
+- `scripts/check-test-rules/trees.mjs` - which change is judged
+- `scripts/check-test-rules/settings.mjs` - settings file and its agreement with CONTRIBUTING.md
+- `scripts/check-test-rules/kinds.mjs` - which files hold tests
+- `scripts/check-test-rules/collect.mjs` - reads changed test files at base and head
+- `scripts/check-test-rules/ts-source.mjs` - syntax tree helpers
+- `scripts/check-test-rules/ts-tests.mjs` - TypeScript and JavaScript test reader
+- `scripts/check-test-rules/scala-lex.mjs` - small Scala lexer
+- `scripts/check-test-rules/scala-tests.mjs` - Scala test reader
+- `scripts/check-test-rules/matching.mjs` - pairs tests of base and head
+- `scripts/check-test-rules/similar.mjs` - when two left-over tests are one test, edited
+- `scripts/check-test-rules/rule-labels.mjs` - labels
+- `scripts/check-test-rules/rule-suites.mjs` - new specs that only call a shared suite
+- `scripts/check-test-rules/rule-names.mjs` - ticket-named files
+- `scripts/check-test-rules/loop-scan.mjs` - finds theme and size loops
+- `scripts/check-test-rules/rule-loops.mjs` - new loops need a reason
+- `scripts/check-test-rules/rule-removals.mjs` - removed tests need a survivor
+- `scripts/check-test-rules.selftest.mjs` - self-test entry
+- `scripts/check-test-rules-selftest/fixture.mjs` - throwaway repositories
+- `scripts/check-test-rules-selftest/sources.mjs` - small test sources
+- `scripts/check-test-rules-selftest/trees.cases.mjs` - which change is judged
+- `scripts/check-test-rules-selftest/settings.cases.mjs` - settings
+- `scripts/check-test-rules-selftest/labels-names.cases.mjs` - labels and names
+- `scripts/check-test-rules-selftest/loops.cases.mjs` - loops
+- `scripts/check-test-rules-selftest/removals.cases.mjs` - removals
+- `scripts/check-test-rules-selftest/readers.cases.mjs` - Scala forms
+- `scripts/check-test-rules-selftest/edited.cases.mjs` - retitled and edited tests
+- `scripts/check-test-rules-selftest/gaps.cases.mjs` - ways round the check, and guards
+- `scripts/check-test-rules-selftest/note.cases.mjs` - the `behaviour removed` note
+- `scripts/check-precommit-ci-parity.mjs` - `check:test-rules` added to `ALWAYS_RUN` (task 3.5)
+- `scripts/check-precommit-ci-parity.selftest.mjs` - case count 31
+- `scripts/check-precommit-ci-parity-selftest/hook-shape-cases.mjs` - the case that keeps `check:test-rules` above the report-only exit
+- `scripts/precommit-scope.selftest.mjs` - a report-only commit starts five checks

@@ -87,6 +87,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        # HEL-2305: check:test-rules judges HEAD^1..HEAD (on a pull request, the merge commit against the base tip).
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -173,6 +176,9 @@ jobs:
       # HEL-1361: proves the e2e shard partition (scripts/e2e-shard.mjs) is exact-once and failable.
       # Wired into BOTH .husky/pre-commit and here, like check:tokens:selftest above.
       - run: npm run check:e2e-shard:selftest
+      # HEL-2305: the test rules of CONTRIBUTING.md, on what this change adds or removes; in the hook too.
+      - run: npm run check:test-rules
+      - run: npm run check:test-rules:selftest
       # HEL-1698: proves the e2e-slow weekly lane's results guard (scripts/check-e2e-slow-results.mjs) is failable.
       - run: npm run check:e2e-slow-results:selftest
       # HEL-1691: the `@prod-build` partition of the e2e suite (env unset -> only `dev`, none tagged; env set -> only the

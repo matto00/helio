@@ -260,6 +260,10 @@ object ExistenceNotLeakedRows {
     // HEL-595: `ClientCredentialsConnectorOps.MovedByToken`, the same 403 for a client-credentials Connector (base URL or token URL, by
     // `PATCH` or rotation). Reached only after an owner-scoped read of the Connector, so another user's id and an absent id are the same 404.
     "ClientCredentialsConnectorOps.scala" -> 1,
+    // HEL-2281: `SourceConfigEditService` answers a PAT's turning off TLS verification on a SQL source that keeps its password with
+    // 403. Reached only after the owner-scoped read of the source, so only its own owner gets it; another user's id and an absent id
+    // are the same 404. Legitimate. Pinned by `SqlTlsTokenEditRoutesSpec` (a stranger's edit is 404).
+    "SourceConfigEditService.scala"  -> 1,
     "DashboardContentsService.scala" -> 1,
     "DashboardService.scala"         -> 5,
     // HEL-1889: `DashboardWriteRefusal.apply` -- the in-transaction owner-or-editor re-check of a privileged panel / dashboard-contents

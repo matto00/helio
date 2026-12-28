@@ -231,24 +231,8 @@ final class DataSourceService(
             Future.successful(Left(ServiceError.NotFound("Data source not found")))
           case Some(source) =>
             val newName = req.name.map(_.trim).getOrElse(source.name)
-            val now     = Instant.now()
-            val updated = source match {
-              case c: CsvSource    => c.copy(name = newName, updatedAt = now)
-              case r: RestSource   => r.copy(name = newName, updatedAt = now)
-              case s: SqlSource    => s.copy(name = newName, updatedAt = now)
-              case b: BigQuerySource => b.copy(name = newName, updatedAt = now)
-              case g: GcsSource    => g.copy(name = newName, updatedAt = now)
-              case x: S3Source     => x.copy(name = newName, updatedAt = now)
-              case w: WebhookSource => w.copy(name = newName, updatedAt = now)
-              case tw: TwitchSource => tw.copy(name = newName, updatedAt = now)
-              case f: SnowflakeSource => f.copy(name = newName, updatedAt = now)
-              case s: DatasetSource => s.copy(name = newName, updatedAt = now)
-              case t: TextSource   => t.copy(name = newName, updatedAt = now)
-              case p: PdfSource    => p.copy(name = newName, updatedAt = now)
-              case i: ImageSource  => i.copy(name = newName, updatedAt = now)
-            }
-            // HEL-2239: no column list; each consumer that puts one on the wire says where it comes from.
-            dataSourceRepo.update(updated, user).map {
+            // HEL-2281: name only, never the config read above. HEL-2239: no column list; each consumer that puts one on the wire says where it comes from.
+            dataSourceRepo.rename(source.id, newName, Instant.now(), user).map {
               case None     => Left(ServiceError.NotFound("Data source not found"))
               case Some(ds) =>
                 audit("data_source.update", Some(ds.id.value), user)

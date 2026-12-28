@@ -65,7 +65,7 @@ class PatchSetUndoCombinedConnectorWiringSpec extends PatchSetInlineSourceFixtur
 
     "still remove the Connector and credential when only the source was renamed" in {
       val created = applyBareUrlRest()
-      await(dataSourceRepo.update(created.source.copy(name = s"renamed-${UUID.randomUUID()}"), user)).isDefined shouldBe true
+      await(dataSourceRepo.update(created.source.copy(name = s"renamed-${UUID.randomUUID()}"), user)).isRight shouldBe true
 
       results(undoOutcome(created.applicationId)) shouldBe Vector("removed")
 

@@ -110,7 +110,9 @@ export const UPDATE_DATA_SOURCE_DESCRIPTION =
   "create tools' (`rowCap` 1..25000, `maxResponseBytes` 1..16777216, `pagination` and `rateLimit` as in create_rest_data_source); an " +
   "out-of-range value is refused before any request, never clamped. The connector (`connectorId`), a bare `url`, auth secrets and the " +
   "SQL connection fields (dialect, host, port, database, user, password) cannot be changed after create and are refused by name; " +
-  "`tlsMode` is the one SQL connection setting that can.\n" +
+  "`tlsMode` is the one SQL connection setting that can. This tool can turn verification on but NOT off: on a source that keeps " +
+  'a password, changing "verify" to "insecure" is refused (403) and must be done by the user in the app, in the source\'s ' +
+  "settings; so after turning it on here you cannot undo it.\n" +
   "A data-shaping change re-reads the source and RE-DETECTS every column type (a type picked at create is not kept); a pipeline that " +
   "reads the source uses the new config on its next run (nothing auto-runs; `analyze` reports schema drift). A tuning-only edit never " +
   "reads the source. A `pagination` or `rowCap` change clears the source's stored paging warning.\n" +
