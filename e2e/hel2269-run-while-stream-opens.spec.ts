@@ -143,12 +143,16 @@ test("six pipelines on one dashboard: a run still reaches its card", async ({ pa
     { dashboardName: "HEL-2269 six", panels },
   );
 
-  let streams = 0;
+  // Distinct pipelines, so a stream that reconnects is not counted twice.
+  const streams = new Set<string>();
   page.on("response", (r) => {
-    if (r.url().endsWith("/run-events")) streams += 1;
+    if (r.url().endsWith("/run-events")) streams.add(r.url());
   });
   await page.goto(`/dashboards/${dash.id}`);
-  await expect.poll(() => streams).toBe(6);
+  // The streams are asked for only once their cards are there, so wait for the cards first. Opening all six then took
+  // 4.9 s after the cards at 6x CPU throttling and 7.9 s at 12x (HEL-2299), past the 5 s default.
+  await expect(page.locator(".panel-grid-card")).toHaveCount(6);
+  await expect.poll(() => streams.size, { timeout: 15_000 }).toBe(6);
   const card = page.locator(".panel-grid-card", { hasText: "HEL-2269 card 0" });
   await expect(card.getByRole("cell", { name: "East", exact: true })).toBeVisible();
 

@@ -36,7 +36,7 @@ class SqlConnectorTlsSpec extends AnyWordSpec with Matchers with BeforeAndAfterA
       require(exit == 0, "openssl failed to mint the test certificate")
       Files.setPosixFilePermissions(key, PosixFilePermissions.fromString("rw-------"))
       tlsPostgres = Some(
-        VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder()
+        VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder()
           .setServerConfig("ssl", "on")
           .setServerConfig("ssl_cert_file", cert.toString)
           .setServerConfig("ssl_key_file", key.toString)

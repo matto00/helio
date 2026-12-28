@@ -45,7 +45,7 @@ class SourceRowsSampleBusySpec extends AnyWordSpec with Matchers with HelioRoute
   private val fileSystem = new LocalFileSystem(baseDir)
 
   private var pg: EmbeddedPostgres = _
-  override def beforeAll(): Unit = pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+  override def beforeAll(): Unit = pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
   override def afterAll(): Unit  = { pg.close(); super.afterAll() }
 
   private val admitLocalhost: (String, InetAddress) => Boolean =

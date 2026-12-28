@@ -1,13 +1,12 @@
-import { writeFileSync } from "node:fs";
-
 import { expect, test, type Page } from "@playwright/test";
 import { registerAndLogin } from "./support/auth";
-import { evidencePath } from "./support/evidencePath";
 
 // HEL-1749 -- Home's opening-line loading placeholder shows one skeleton bar per rendered line of the hidden default
 // sentence (it was one bar centred over two lines at 431-604px in Sans). The placeholder is held in its loading
-// state by never fulfilling /api/home-summary. Geometry is read from a screenshot (mechanism independent), not from
-// the CSS: bar thickness 0.8em +/-1px, gap between bars >= 8px (--space-2), rounded corners.
+// state by never fulfilling /api/home-summary, so ONE page is resized through the widths and switched between type
+// styles (HEL-2299; it used to be a page load per width and theme). Geometry is read from a screenshot (mechanism
+// independent), not from the CSS: bar thickness 0.8em +/-1px, gap between bars >= 8px (--space-2), rounded corners.
+// Only the flat fill compares a colour, so only that runs in both themes.
 
 test.describe.configure({ mode: "parallel" });
 test.setTimeout(120_000);
@@ -50,9 +49,35 @@ async function openPlaceholder(
   });
   await page.route("**/api/home-summary**", () => {});
   await page.goto("/home", { waitUntil: "load" });
+  await settle(page, width);
+}
+
+/** Waits until the window is `width` wide, fonts are ready and the placeholder's box and bar fragments have stayed the
+ *  same for ten frames (a resize across a shell breakpoint remounts the placeholder). */
+async function settle(page: Page, width: number): Promise<void> {
+  await page.waitForFunction((w) => window.innerWidth === w, width);
   await page.waitForSelector(".home-opening__ghost", { state: "attached" });
-  await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  await page.waitForTimeout(300);
+  await page.evaluate(async (barSel) => {
+    await document.fonts.ready;
+    const read = () =>
+      JSON.stringify([
+        document.querySelector(".home-opening__ghost")?.getBoundingClientRect(),
+        [...(document.querySelector(barSel)?.getClientRects() ?? [])],
+      ]);
+    let last = read();
+    let same = 0;
+    while (same < 10) {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      const next = read();
+      same = next === last ? same + 1 : 0;
+      last = next;
+    }
+  }, BAR);
+}
+
+async function resize(page: Page, width: number): Promise<void> {
+  await page.setViewportSize({ width, height: 900 });
+  await settle(page, width);
 }
 
 async function probe(page: Page): Promise<Probe> {
@@ -184,7 +209,7 @@ async function expectBarLook(page: Page, width: number) {
   for (const bar of bars) {
     expect(
       Math.abs(bar.thickness - 0.8 * p.fontSize),
-      `thickness ${bar.thickness}`,
+      `thickness ${bar.thickness} at ${width}px`,
     ).toBeLessThanOrEqual(1);
     // Rounded ends: the very corner is page background, a few px along the top edge is bar.
     expect(bar.cornerOutside, "top-left corner pixel is the page, not the bar").toEqual([]);
@@ -199,151 +224,140 @@ async function expectBarLook(page: Page, width: number) {
   return { p, bars };
 }
 
-for (const theme of ["light", "dark"] as const) {
-  test.describe(`HEL-1749 home opening skeleton lines (${theme})`, () => {
+/** The bar's classes and hiding: one fragment per line, one skeleton, masked, shimmering, hidden from assistive tech. */
+async function expectFragmentPerLine(page: Page, width: number) {
+  const p = await probe(page);
+  expect(p.frags.length, `bar fragments at ${width}px`).toBe(lineCount(p));
+  for (const f of p.frags) expect(f.w).toBeGreaterThan(0);
+  // The default sentence ("All quiet: nothing failed or needs you.") is one line in Sans from 431px up.
+  if (width >= 431) expect(p.frags.length, `one line at ${width}px`).toBe(1);
+
+  const style = await page.evaluate((barSel) => {
+    const bar = document.querySelector(barSel) as HTMLElement;
+    const cs = getComputedStyle(bar);
+    const skeletons = document.querySelectorAll(".home-opening__loading .ui-skeleton");
+    return {
+      visibility: cs.visibility,
+      color: cs.color,
+      display: cs.display,
+      clone: cs.getPropertyValue("box-decoration-break"),
+      wclone: cs.getPropertyValue("-webkit-box-decoration-break"),
+      backgroundImage: cs.backgroundImage,
+      animationName: cs.animationName,
+      maskImage: cs.maskImage,
+      skeletons: skeletons.length,
+      skeletonIsBar: skeletons[0] === bar,
+      ghostHidden: getComputedStyle(bar.parentElement!).visibility,
+      ghostAria: bar.parentElement!.getAttribute("aria-hidden"),
+    };
+  }, BAR);
+  expect(style.visibility).toBe("visible");
+  expect(style.color).toBe("rgba(0, 0, 0, 0)");
+  expect(style.display).toBe("inline");
+  expect(style.clone).toBe("clone");
+  expect(style.wclone).toBe("clone");
+  expect(style.backgroundImage).toContain("linear-gradient");
+  expect(style.animationName).toBe("ui-skeleton-shimmer");
+  expect(style.maskImage).not.toBe("none");
+  expect(style.skeletons, "exactly one skeleton under the placeholder").toBe(1);
+  expect(style.skeletonIsBar).toBe(true);
+  expect(style.ghostHidden).toBe("hidden");
+  expect(style.ghostAria).toBe("true");
+}
+
+/** The reduced-motion flat fill at 500px in Mono: no shimmer, the soft surface colour, still one bar per line. */
+async function expectFlatFill(page: Page) {
+  // Let the page's colour transitions settle: the fill changes from the gradient (no colour) to the flat one.
+  await page.waitForTimeout(800);
+  const style = await page.evaluate(
+    ([barSel]) => {
+      const bar = document.querySelector(barSel) as HTMLElement;
+      const cs = getComputedStyle(bar);
+      const probeEl = document.createElement("div");
+      probeEl.style.background = "var(--app-surface-soft)";
+      document.body.append(probeEl);
+      const soft = getComputedStyle(probeEl).backgroundColor;
+      probeEl.remove();
+      return {
+        animationName: cs.animationName,
+        image: cs.backgroundImage,
+        color: cs.backgroundColor,
+        soft,
+      };
+    },
+    [BAR],
+  );
+  expect(style.animationName).toBe("none");
+  expect(style.image).toBe("none");
+  expect(style.color).toBe(style.soft);
+  const { p } = await expectBarLook(page, 500);
+  expect(p.frags.length, "one bar per line, and the sentence wraps").toBe(lineCount(p));
+  expect(p.frags.length).toBeGreaterThanOrEqual(2);
+}
+
+test(
+  "HEL-1749 one painted bar fragment per line of the hidden sentence, at every width",
+  { tag: "@layout" },
+  async ({ page, request }) => {
+    await openPlaceholder(page, request, "light", WIDTHS[0], "fragments");
+    // sweep: one page resized across the wrap points, which is what this test is about
     for (const width of WIDTHS) {
-      test(`HEL-1749 ${theme} ${width}px: one painted bar fragment per line of the hidden sentence`, async ({
-        page,
-        request,
-      }) => {
-        await openPlaceholder(page, request, theme, width, `fr${width}${theme}`);
-        const p = await probe(page);
-        expect(p.frags.length, "bar fragments").toBe(lineCount(p));
-        for (const f of p.frags) expect(f.w).toBeGreaterThan(0);
-        // The default sentence ("All quiet: nothing failed or needs you.") is one line in Sans from 431px up.
-        if (width >= 431) expect(p.frags.length).toBe(1);
-
-        const style = await page.evaluate((barSel) => {
-          const bar = document.querySelector(barSel) as HTMLElement;
-          const cs = getComputedStyle(bar);
-          const skeletons = document.querySelectorAll(".home-opening__loading .ui-skeleton");
-          return {
-            visibility: cs.visibility,
-            color: cs.color,
-            display: cs.display,
-            clone: cs.getPropertyValue("box-decoration-break"),
-            wclone: cs.getPropertyValue("-webkit-box-decoration-break"),
-            backgroundImage: cs.backgroundImage,
-            animationName: cs.animationName,
-            maskImage: cs.maskImage,
-            skeletons: skeletons.length,
-            skeletonIsBar: skeletons[0] === bar,
-            ghostHidden: getComputedStyle(bar.parentElement!).visibility,
-            ghostAria: bar.parentElement!.getAttribute("aria-hidden"),
-          };
-        }, BAR);
-        expect(style.visibility).toBe("visible");
-        expect(style.color).toBe("rgba(0, 0, 0, 0)");
-        expect(style.display).toBe("inline");
-        expect(style.clone).toBe("clone");
-        expect(style.wclone).toBe("clone");
-        expect(style.backgroundImage).toContain("linear-gradient");
-        expect(style.animationName).toBe("ui-skeleton-shimmer");
-        expect(style.maskImage).not.toBe("none");
-        expect(style.skeletons, "exactly one skeleton under the placeholder").toBe(1);
-        expect(style.skeletonIsBar).toBe(true);
-        expect(style.ghostHidden).toBe("hidden");
-        expect(style.ghostAria).toBe("true");
-      });
+      await resize(page, width);
+      await expectFragmentPerLine(page, width);
     }
+  },
+);
 
+test(
+  "HEL-1749 bars are 0.8em thick, >= 8px apart, with rounded ends, at every width and type style",
+  { tag: "@layout" },
+  async ({ page, request }) => {
+    // A flat fill (reduced motion): in the light theme the shimmer gradient passes through the page background's
+    // own colour (soft < page < raised), which a pixel scan cannot tell from "no bar". Geometry does not depend on it.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await openPlaceholder(page, request, "light", GEOMETRY_WIDTHS[0], "geometry");
+    // sweep: one page resized through the widths where the bar can wrap
     for (const width of GEOMETRY_WIDTHS) {
-      test(`HEL-1749 ${theme} ${width}px: bars are 0.8em thick, >= 8px apart, with rounded ends`, async ({
-        page,
-        request,
-      }) => {
-        // A flat fill (reduced motion): in the light theme the shimmer gradient passes through the page background's
-        // own colour (soft < page < raised), which a pixel scan cannot tell from "no bar". Geometry does not depend on it.
-        await page.emulateMedia({ reducedMotion: "reduce" });
-        await openPlaceholder(page, request, theme, width, `geo${width}${theme}`);
-        await expectBarLook(page, width);
-        if ([431, 500, 604, 1280].includes(width)) {
-          writeFileSync(
-            evidencePath("HEL-1749", `lines-${theme}-${width}.png`),
-            await page.screenshot(),
-          );
-        }
-      });
+      await resize(page, width);
+      await expectBarLook(page, width);
     }
-
-    test(`HEL-1749 ${theme} 1280px: one bar spans the one-line sentence`, async ({
-      page,
-      request,
-    }) => {
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      await openPlaceholder(page, request, theme, 1280, `one${theme}`);
-      const { p } = await expectBarLook(page, 1280);
-      expect(p.frags.length).toBe(1);
-      writeFileSync(evidencePath("HEL-1749", `lines-${theme}-1280.png`), await page.screenshot());
-    });
-
-    for (const mode of ["os", "off"] as const) {
-      test(`HEL-1749 ${theme} reduced motion (${mode}): flat fill, still one bar per line`, async ({
-        page,
-        request,
-      }) => {
-        if (mode === "os") await page.emulateMedia({ reducedMotion: "reduce" });
-        await openPlaceholder(page, request, theme, 500, `rm${mode}${theme}`);
-        // The shorter default sentence no longer wraps in Sans at 500px, so Mono (a wider face) supplies the two lines
-        // this test is about.
-        await page.evaluate(() => {
-          document.documentElement.dataset.typeStyle = "mono";
-        });
-        if (mode === "off") {
-          await page.evaluate(() => {
-            document.documentElement.dataset.motion = "off";
-          });
-        }
-        // Let the page's colour transitions settle: the fill changes from the gradient (no colour) to the flat one.
-        await page.waitForTimeout(800);
-        const style = await page.evaluate(
-          ([barSel]) => {
-            const bar = document.querySelector(barSel) as HTMLElement;
-            const cs = getComputedStyle(bar);
-            const probeEl = document.createElement("div");
-            probeEl.style.background = "var(--app-surface-soft)";
-            document.body.append(probeEl);
-            const soft = getComputedStyle(probeEl).backgroundColor;
-            probeEl.remove();
-            return {
-              animationName: cs.animationName,
-              image: cs.backgroundImage,
-              color: cs.backgroundColor,
-              soft,
-            };
-          },
-          [BAR],
-        );
-        expect(style.animationName).toBe("none");
-        expect(style.image).toBe("none");
-        expect(style.color).toBe(style.soft);
-        const { p } = await expectBarLook(page, 500);
-        expect(p.frags.length, "one bar per line, and the sentence wraps").toBe(lineCount(p));
-        expect(p.frags.length).toBeGreaterThanOrEqual(2);
-        if (mode === "os") {
-          writeFileSync(
-            evidencePath("HEL-1749", `lines-${theme}-500-reduced.png`),
-            await page.screenshot(),
-          );
-        }
-      });
-    }
+    await resize(page, 1280);
+    const { p } = await expectBarLook(page, 1280);
+    expect(p.frags.length, "one bar spans the one-line sentence").toBe(1);
 
     for (const style of ["serif", "mono"] as const) {
-      test(`HEL-1749 ${theme} ${style} 1280px: one fragment per line`, async ({
-        page,
-        request,
-      }) => {
-        await page.emulateMedia({ reducedMotion: "reduce" });
-        await openPlaceholder(page, request, theme, 1280, `${style}${theme}`);
-        await page.evaluate((s) => {
-          document.documentElement.dataset.typeStyle = s;
-        }, style);
-        await page.waitForTimeout(300);
-        const p = await probe(page);
-        expect(p.frags.length).toBe(lineCount(p));
-        await expectBarLook(page, 1280);
-      });
+      await page.evaluate((s) => {
+        document.documentElement.dataset.typeStyle = s;
+      }, style);
+      await settle(page, 1280);
+      const styled = await probe(page);
+      expect(styled.frags.length, `${style}: one fragment per line`).toBe(lineCount(styled));
+      await expectBarLook(page, 1280);
     }
-  });
+  },
+);
+
+// sweep: the flat fill is a theme colour, so both themes
+for (const theme of ["light", "dark"] as const) {
+  test(
+    `HEL-1749 ${theme} reduced motion (os and off): flat fill, still one bar per line`,
+    { tag: "@colour" },
+    async ({ page, request }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await openPlaceholder(page, request, theme, 500, `rm${theme}`);
+      // The shorter default sentence no longer wraps in Sans at 500px, so Mono (a wider face) supplies the two lines
+      // this test is about.
+      await page.evaluate(() => {
+        document.documentElement.dataset.typeStyle = "mono";
+      });
+      await test.step("OS reduced motion", () => expectFlatFill(page));
+      // The OS setting off again, so the app's own "off" is what makes the second check flat.
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await expect(page.locator(BAR)).toHaveCSS("animation-name", "ui-skeleton-shimmer");
+      await page.evaluate(() => {
+        document.documentElement.dataset.motion = "off";
+      });
+      await test.step("app motion off", () => expectFlatFill(page));
+    },
+  );
 }

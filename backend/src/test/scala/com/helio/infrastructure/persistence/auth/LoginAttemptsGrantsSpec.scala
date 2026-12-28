@@ -37,7 +37,7 @@ class LoginAttemptsGrantsSpec extends AnyWordSpec with Matchers with BeforeAndAf
     priv(sql"SELECT has_table_privilege('helio_privileged', 'login_attempts', $privilege)".as[Boolean].head)
 
   override def beforeAll(): Unit = {
-    pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
     val superConn = pg.getPostgresDatabase.getConnection
     try {
       val st = superConn.createStatement()

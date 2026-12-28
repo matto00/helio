@@ -11,10 +11,10 @@ import {
   type AlertLogEntry,
 } from "./support/hel1668";
 
-// HEL-1668: phone pipeline detail polish, items 1, 2, 3 and 5, against the running app at 375, 390 and 768 in both
-// themes: the `?step=` deep link opens the step sheet, a toast renders above the sheet and is announced through live
-// regions connected (and empty) for whole frames first, Escape on the schema panel / a menu inside the sheet closes
-// only that popover, and a touch tap leaves no sticky hover fill.
+// HEL-1668: phone pipeline detail polish, items 1, 2, 3 and 5, against the running app at 375, 390 and 768 (items 1-3
+// in light; item 5 compares colours and runs both themes): the `?step=` deep link opens the step sheet, a toast renders
+// above the sheet and is announced through live regions connected (and empty) for whole frames first, Escape on the
+// schema panel / a menu inside the sheet closes only that popover, and a touch tap leaves no sticky hover fill.
 
 const PHONE_SIZES = [
   { width: 375, height: 812 },
@@ -42,7 +42,7 @@ for (const size of PHONE_SIZES) {
       const pipelineId = await seedPipeline(page, false, false, true);
       const steps = await stepsOf(page, pipelineId);
       expect(steps.length).toBeGreaterThanOrEqual(3);
-      for (const theme of THEMES) {
+      for (const theme of ["light"] as const) {
         await setTheme(page, theme);
         await page.goto(`/pipelines/${pipelineId}?step=${steps[1].id}&keep=1`);
         await expect(sheet(page)).toBeVisible();
@@ -91,7 +91,7 @@ for (const size of PHONE_SIZES) {
       await installFrameRecorder(page);
       await registerAndLogin(page, request, { ...AUTH, label: `toast-${size.width}` });
       const pipelineId = await seedPipeline(page, false, false, true);
-      for (const theme of THEMES) {
+      for (const theme of ["light"] as const) {
         // HEL-1631: Remove is a draft edit now (no request to fail), so the failing action is Move up (a PUT of the order).
         await page.route(/\/api\/pipelines\/[^/]+\/steps\/order$/, (route) =>
           route.request().method() === "PUT"
@@ -188,7 +188,7 @@ for (const size of PHONE_SIZES) {
       test.setTimeout(150_000);
       await registerAndLogin(page, request, { ...AUTH, label: `escape-${size.width}` });
       const pipelineId = await seedPipeline(page, false, false, true);
-      for (const theme of THEMES) {
+      for (const theme of ["light"] as const) {
         await openPipeline(page, pipelineId, theme);
         await page.locator(".spine-row__select").nth(2).tap();
         await expect(sheet(page)).toBeVisible();

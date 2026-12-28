@@ -16,7 +16,7 @@ import {
 
 // HEL-1444 -- a short (h=4) desktop chart card carrying footnotes, optionally with a viewer-control bar,
 // keeps a usable canvas at every width, its value-axis labels never overprint, and its title is a native
-// tooltip. Measured in the running app (layout geometry only reads in a browser), light + dark, 1440 + 1900.
+// tooltip. Measured in the running app (layout geometry only reads in a browser), light theme, 1440 + 1900.
 // Red-first on unfixed main; the floors are the specs/ floors, never loosened.
 
 const FLOOR = { plain: { two: 96, three: 84 }, ctl: { two: 60, three: 48 } } as const;
@@ -147,7 +147,8 @@ async function openDashboard(page: Page, id: string, width: number) {
 }
 
 const VIEWPORTS = [1504, 1900];
-for (const theme of ["light", "dark"] as const) {
+// One theme: geometry only (themeSizeParity.css.test.ts keeps themes size-free).
+for (const theme of ["light"] as const) {
   for (const width of VIEWPORTS) {
     test(`HEL-1444 canvas floors, containment, title, y-axis @${width}px (${theme})`, async ({
       page,

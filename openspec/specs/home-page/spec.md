@@ -212,7 +212,7 @@ be a font-independent measure (in `em`, per type style) equal to the web font's 
 does not change when the web font replaces the fallback, and with the web fonts loaded the settled sentence wraps as it
 did with a `40ch` cap. When the summary data has settled before the web fonts arrive, the run timeline card's top edge
 SHALL move by at most 4px when they arrive, at 1024, 1280 and 1440px wide, in light and dark themes, under the
-CI-like font set. The swap is asserted by the e2e at the listed widths as well as recorded in its evidence; the measured
+CI-like font set. The swap is asserted by the e2e at a sample of the listed widths, in one theme, as well as recorded in its evidence; the measured
 numbers, base versus each change, are in the HEL-1678 and HEL-1737 changes' evidence.
 Under a larger browser default font size (Home is sized in rem) Home SHALL render without horizontal scroll at
 375px and 1280px, and the 0px-after-fonts-load rule above SHALL hold.

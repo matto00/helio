@@ -17,7 +17,7 @@ class SqlConnectDeadlineOpenConnectionSpec extends AnyWordSpec with Matchers wit
 
   private var pg: EmbeddedPostgres = _
 
-  override def beforeAll(): Unit = { super.beforeAll(); pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder()) }
+  override def beforeAll(): Unit = { super.beforeAll(); pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder()) }
   override def afterAll(): Unit = { pg.close(); super.afterAll() }
 
   private val Limit = 1.second

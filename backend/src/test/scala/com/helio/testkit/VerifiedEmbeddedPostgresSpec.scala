@@ -26,7 +26,7 @@ class VerifiedEmbeddedPostgresSpec extends AnyWordSpec with Matchers with Before
   private val marker = "hel1445_marker"
 
   private lazy val clusterA: EmbeddedPostgres = {
-    val a = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+    val a = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
     withConnection(a)(_.createStatement().execute(s"CREATE TABLE $marker (id int)"))
     a
   }
@@ -82,11 +82,11 @@ class VerifiedEmbeddedPostgresSpec extends AnyWordSpec with Matchers with Before
     }
   }
 
-  "VerifiedEmbeddedPostgres.start pinned to a port another cluster holds" should {
+  "VerifiedEmbeddedPostgres.startEmpty pinned to a port another cluster holds" should {
     "end on its own cluster on a different port and leave the foreign cluster untouched" in {
       val a    = clusterA
       val aDir = showDataDirectory(a)
-      val own  = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setPort(a.getPort))
+      val own  = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setPort(a.getPort))
       try {
         own.getPort should not be a.getPort
         showDataDirectory(own) should not be aDir

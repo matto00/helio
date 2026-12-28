@@ -228,7 +228,8 @@ function expectNoJump(r: Awaited<ReturnType<typeof finish>>) {
 }
 
 for (const width of [375, 430] as const) {
-  for (const theme of ["light", "dark"] as const) {
+  // Layout tops and shifts, no colour: one theme.
+  for (const theme of ["light"] as const) {
     test.describe(`${width}px ${theme}`, () => {
       test.beforeEach(async ({ page }) => {
         await page.setViewportSize({ width, height: 800 });

@@ -160,10 +160,27 @@ export async function expectSaved(page: Page, order: string[], activeId: string 
     .toEqual({ ids: order, activeId });
 }
 
+/** The app ignores a visibility trigger within `SIGNALS_VISIBLE_MIN_GAP_MS` (30 s, `tabsBrowserTriggers.ts`) of the
+ *  last one, and otherwise the next refresh comes only with its 2 minute timer. */
+const SIGNALS_MIN_GAP_MS = 30_000;
+/** When this helper last fired the trigger on a page; dropped when the page loads a new document. */
+const lastTrigger = new WeakMap<Page, number>();
+const watched = new WeakSet<Page>();
+
 /** Fires the visibility trigger (the same one a user returning to the browser tab fires) and waits for the
- *  change signals to land. */
+ *  change signals to land, after waiting out what is left of the app's minimum gap. A trigger the app ignored
+ *  fails here, instead of passing 2 minutes later on the timer's refresh. */
 export async function refreshSignals(page: Page) {
-  const done = page.waitForResponse((r) => r.url().includes("/api/dashboard-changes"));
+  if (!watched.has(page)) {
+    watched.add(page);
+    page.on("load", () => lastTrigger.delete(page));
+  }
+  const left = (lastTrigger.get(page) ?? -Infinity) + SIGNALS_MIN_GAP_MS + 500 - Date.now();
+  if (left > 0) await page.waitForTimeout(left);
+  const done = page.waitForResponse((r) => r.url().includes("/api/dashboard-changes"), {
+    timeout: 10_000,
+  });
+  lastTrigger.set(page, Date.now());
   await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
   await done;
   await page.waitForTimeout(400);

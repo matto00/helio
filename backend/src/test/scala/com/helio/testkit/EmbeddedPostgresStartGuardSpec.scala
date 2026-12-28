@@ -92,6 +92,14 @@ class EmbeddedPostgresStartGuardSpec extends AnyWordSpec with Matchers {
       withClue(s"wrongly flagged:\n${flagged.mkString("\n---\n")}\n") { flagged shouldBe empty }
     }
 
+    "apply the same rules to startEmpty, and reject a locale setting on a copy (HEL-2301)" in {
+      violations(s"val pg = $Ver.startEmpty($Epg.builder())") shouldBe empty
+      violations(s"val pg = $Ver.startEmpty($Epg.builder().start())").mkString should include("still calls start()")
+      val locale = s"$Epg.builder().setLocaleConfig(\"locale\", \"C\")"
+      violations(s"val pg = $Ver.start($locale)").mkString should include("setLocaleConfig needs startEmpty")
+      violations(s"val pg = $Ver.startEmpty($locale)") shouldBe empty
+    }
+
     "not mistake the verified start for a static zonky start" in {
       violations(s"$Ver.start($Epg.builder())") shouldBe empty
       violations(s"$Epg.start()") should not be empty

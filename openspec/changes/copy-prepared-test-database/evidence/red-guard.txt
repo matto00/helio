@@ -1,0 +1,76 @@
+planted (git diff --stat plus new files):
+ M src/test/scala/com/helio/infrastructure/persistence/TriggerSourceMigrationSpec.scala
+ M src/test/scala/com/helio/infrastructure/persistence/UserTierMigrationSpec.scala
+?? src/test/scala/com/helio/testkit/PlantedLocaleSpec.scala
+?? src/test/scala/com/helio/testkit/PlantedUnlistedSpec.scala
+diff --git a/backend/src/test/scala/com/helio/infrastructure/persistence/TriggerSourceMigrationSpec.scala b/backend/src/test/scala/com/helio/infrastructure/persistence/TriggerSourceMigrationSpec.scala
+index 58d572536..2e0255663 100644
+--- a/backend/src/test/scala/com/helio/infrastructure/persistence/TriggerSourceMigrationSpec.scala
++++ b/backend/src/test/scala/com/helio/infrastructure/persistence/TriggerSourceMigrationSpec.scala
+@@ -42,4 +42,6 @@ class TriggerSourceMigrationSpec extends AnyWordSpec with Matchers with BeforeAn
+ 
++  private def planted(): EmbeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
++
+   override def beforeAll(): Unit = {
+-    embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
++    embeddedPostgres =VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+     val jdbcUrl = embeddedPostgres.getJdbcUrl("postgres", "postgres")
+diff --git a/backend/src/test/scala/com/helio/infrastructure/persistence/UserTierMigrationSpec.scala b/backend/src/test/scala/com/helio/infrastructure/persistence/UserTierMigrationSpec.scala
+index 1c230a711..6b2139435 100644
+--- a/backend/src/test/scala/com/helio/infrastructure/persistence/UserTierMigrationSpec.scala
++++ b/backend/src/test/scala/com/helio/infrastructure/persistence/UserTierMigrationSpec.scala
+@@ -38,3 +38,3 @@ class UserTierMigrationSpec extends AnyWordSpec with Matchers with BeforeAndAfte
+   override def beforeAll(): Unit = {
+-    embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
++    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+     val jdbcUrl = embeddedPostgres.getJdbcUrl("postgres", "postgres")
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 4 Scala sources to /home/matt/Development/helio/.claude/worktrees/task/copy-prepared-test-database/HEL-2301/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] EmptyClusterGuardSpec:
+[info] EmbeddedPostgresStartGuardSpec:
+[info] EmptyClusterGuard
+[info] EmbeddedPostgresStartGuardSpec
+[info] - should reject an empty cluster that is not listed, and a list entry that is out of date
+[info] - should reject a staged migration whose database came from the default start
+[info] - should reject a file that mixes both starts, unless its entry says why
+[info] - should accept a staging support file only while the files that start its database are empty starts
+[info] - should scan a real, non-trivial source tree (non-vacuity)
+[info] - should find the helper and a migrated spec and recognise the wrapped form as clean
+[info] - should reject every direct-start spelling
+[info] - should reject static-member imports, backticks and other cluster-starting entry points (allowlist)
+[info] - should accept the verified spellings, plain imports and type positions
+[info] - should apply the same rules to startEmpty, and reject a locale setting on a copy (HEL-2301)
+[info] - should not mistake the verified start for a static zonky start
+[info] - should honour the exemption marker only on the marked line of the regression spec
+[info] - should exempt the helper and the regression spec by exact path, not by bare file name
+[info] - should find no unlisted, stale or staged-on-a-copy test source in the tree *** FAILED ***
+[info]   com/helio/infrastructure/persistence/TriggerSourceMigrationSpec.scala calls both startEmpty and the default start: a staged migration could run on the copy
+[info]   com/helio/infrastructure/persistence/UserTierMigrationSpec.scala is in EmptyClusterList but does not call startEmpty
+[info]   com/helio/infrastructure/persistence/UserTierMigrationSpec.scala migrates to a chosen version without calling startEmpty: on a copy that migration does nothing
+[info]   com/helio/testkit/PlantedUnlistedSpec.scala calls startEmpty and is not in EmptyClusterList
+[info]   Vector("com/helio/infrastructure/persistence/TriggerSourceMigrationSpec.scala calls both startEmpty and the default start: a staged migration could run on the copy", "com/helio/infrastructure/persistence/UserTierMigrationSpec.scala is in EmptyClusterList but does not call startEmpty", "com/helio/infrastructure/persistence/UserTierMigrationSpec.scala migrates to a chosen version without calling startEmpty: on a copy that migration does nothing", "com/helio/testkit/PlantedUnlistedSpec.scala calls startEmpty and is not in EmptyClusterList") was not empty (EmptyClusterGuardSpec.scala:58)
+[info] - should have no test source that starts embedded Postgres without the verified helper *** FAILED ***
+[info]   These specs start embedded Postgres directly; use com.helio.testkit.VerifiedEmbeddedPostgres.start(...):
+[info]   src/test/scala/com/helio/testkit/PlantedLocaleSpec.scala
+[info]   Vector("src/test/scala/com/helio/testkit/PlantedLocaleSpec.scala") was not empty (EmbeddedPostgresStartGuardSpec.scala:128)
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 1 second, 326 milliseconds.
+[info] Total number of tests run: 15
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 13, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.testkit.EmbeddedPostgresStartGuardSpec
+[error] 	com.helio.testkit.EmptyClusterGuardSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 93%, 27 disk cache hits, 2 onsite tasks
+exit 1

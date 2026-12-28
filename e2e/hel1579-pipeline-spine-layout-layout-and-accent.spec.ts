@@ -146,7 +146,8 @@ test.describe("HEL-1579 pipeline detail step spine (live)", () => {
   }
 
   // One test (one fresh user) per theme: both themes on one user took 8 loads and exceeded the per-user budget (HEL-1620).
-  for (const theme of ["dark", "light"] as const) {
+  // One theme for the header's geometry; the accent audit above reads colours and keeps both.
+  for (const theme of ["light"] as const) {
     test(`820/900/1100px [${theme}]: the header keeps one row and the page does not scroll (screenshots)`, async ({
       page,
       request,

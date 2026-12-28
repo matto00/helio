@@ -18,19 +18,13 @@ export const VIEWPORTS = [
   { width: 375, height: 667, sentenceLines: 1 },
   { width: 375, height: 812, sentenceLines: 1 },
   { width: 430, height: 932, sentenceLines: 1 },
-  // Inside the 431-604px band, still the phone shell. The default sentence ("All quiet: nothing failed or needs you.") is
-  // one line here now; it was two lines until HEL-2030 shortened it (HEL-1665 cycle 2 measured the two-line band).
+  // 431 is the first width where the default sentence ("All quiet: nothing failed or needs you.") is one line in the
+  // desktop type size, so the narrowest fit. It replaces the 605-613 band (HEL-2299): that band guarded the longer
+  // sentence HEL-2030 removed.
+  { width: 431, height: 900, sentenceLines: 1 },
   { width: 480, height: 900, sentenceLines: 1 },
   { width: 540, height: 900, sentenceLines: 1 },
-  // HEL-1737: 605-613 is the band where the fallback-rendered default sentence is wider than the content box while the
-  // web font's still fits, so the loading placeholder wrapped to two lines before the font arrived (30px).
-  { width: 605, height: 900, sentenceLines: 1 },
-  { width: 606, height: 900, sentenceLines: 1 },
-  { width: 608, height: 900, sentenceLines: 1 },
-  { width: 610, height: 900, sentenceLines: 1 },
-  { width: 612, height: 900, sentenceLines: 1 },
-  { width: 613, height: 900, sentenceLines: 1 },
-  // 620 is just above the band; 1024 is a tablet-landscape desktop layout.
+  // 620 is above the 605px placeholder rule; 1024 is a tablet-landscape desktop layout.
   { width: 620, height: 900, sentenceLines: 1 },
   { width: 1024, height: 900, sentenceLines: 1 },
   { width: 1280, height: 900, sentenceLines: 1 },
@@ -92,8 +86,9 @@ export function lastSettled(samples: Sample[]): Sample {
   return samples[samples.length - 1];
 }
 
-// The theme x viewport x order matrix of the original spec, registered once per part (C18).
+// The viewport x order matrix of the original spec, registered once per part (C18); PR CI runs it in one theme.
 export function describeHomeLoadMatrix(theme: "light" | "dark", order: Order) {
+  // sweep: the sentence wraps and shell breakpoints are width limits
   for (const viewport of VIEWPORTS) {
     const name = `${viewport.width}x${viewport.height} ${theme} ${order}`;
     test(`Home load (${name}): the timeline and the shelf do not move`, async ({

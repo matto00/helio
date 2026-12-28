@@ -7,7 +7,7 @@ import { MIN_CANVAS_PX, seed } from "./support/hel1398-chart-narrow-footnotes";
 
 // HEL-1398 -- a w=2, h=4 chart (the grid's narrowest/shortest card) carrying BOTH the annotation
 // footnote and the truncation note must keep a usable chart canvas. Red-first: on the unfixed code the
-// two footnotes eat the card and the canvas collapses. Measured in the running app, light + dark,
+// two footnotes eat the card and the canvas collapses. Measured in the running app, light theme,
 // plus the phone stack (reported only -- HEL-1438 owns the stack card height) and the live
 // "matching rows" wording under a viewer filter (item 4).
 
@@ -41,7 +41,8 @@ async function geometry(page: Page): Promise<Record<string, Rect | null>> {
 
 // HEL-1398 cycle 3 -- the title/footer tightening is scoped to chart cards that carry a footnote:
 // a table card and a footnote-less chart at the same w=2,h=4 keep their wrapping title and footer.
-for (const theme of ["light", "dark"] as const) {
+// One theme: nothing in this file reads a colour (themeSizeParity.css.test.ts keeps themes size-free).
+for (const theme of ["light"] as const) {
   test(`HEL-1398 scope: non-footnote w=2,h=4 cards keep an unclamped title (${theme})`, async ({
     page,
     request,
@@ -142,7 +143,7 @@ for (const theme of ["light", "dark"] as const) {
 // sits below the header / control bar and above the footer, at both viewports the w=2 card has two
 // widths (1504 -> 216px with a wrapping title; 1900 -> 254px), with and without a control bar.
 const TOL = 0.5;
-for (const theme of ["light", "dark"] as const) {
+for (const theme of ["light"] as const) {
   for (const vw of [1504, 1900]) {
     for (const controls of [false, true]) {
       test(`HEL-1398 containment: w=2,h=4 @${vw}px ${controls ? "with" : "no"} control bar (${theme})`, async ({

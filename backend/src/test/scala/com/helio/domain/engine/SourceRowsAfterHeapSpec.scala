@@ -34,7 +34,7 @@ class SourceRowsAfterHeapSpec extends AnyWordSpec with Matchers with BeforeAndAf
   private val enabled      = evidencePath.isDefined && scenario.isDefined
 
   private var pg: EmbeddedPostgres = _
-  override def beforeAll(): Unit = if (enabled) pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+  override def beforeAll(): Unit = if (enabled) pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
   override def afterAll(): Unit  = if (pg != null) pg.close()
 
   private def append(text: String): Unit =

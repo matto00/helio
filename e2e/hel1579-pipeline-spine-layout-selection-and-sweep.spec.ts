@@ -6,7 +6,6 @@ import {
   type ApiRequestCounter,
 } from "./support/apiRequestCounter";
 import { registerAndLogin } from "./support/auth";
-import { evidencePath } from "./support/evidencePath";
 import { waitForWebFonts } from "./support/webFonts";
 import { AUTH, CSRF, seedPipeline } from "./support/hel1579-pipeline-spine-layout";
 
@@ -118,41 +117,11 @@ test.describe("HEL-1579 pipeline detail step spine (live)", () => {
     expect(patches).toEqual([]);
   });
 
-  // One test (one fresh user) per theme, to stay inside the per-user rate budget (HEL-1620).
-  for (const theme of ["dark", "light"] as const) {
-    test(`evidence: the running page at 1440, 1280 and 820 wide [${theme}]`, async ({
-      page,
-      request,
-    }) => {
-      test.setTimeout(120_000);
-      await registerAndLogin(page, request, { ...AUTH, label: `evidence-${theme}` });
-      const { pipelineId } = await seedPipeline(page, true);
-      await page.evaluate((t) => window.localStorage.setItem("helio-theme", t), theme);
-      for (const [width, height] of [
-        [1440, 900],
-        [1280, 800],
-        [820, 900],
-      ] as const) {
-        await page.setViewportSize({ width, height });
-        await page.goto(`/pipelines/${pipelineId}`);
-        await expect(page.getByRole("region", { name: /^Rows after step/ })).toBeVisible();
-        await expect(page.locator(".step-preview__body tbody tr").first()).toBeVisible();
-        const noScroll = await page.evaluate(
-          () => document.documentElement.scrollHeight <= window.innerHeight,
-        );
-        expect(noScroll, `${width}x${height} ${theme}: the document must not scroll`).toBe(true);
-        await page.screenshot({
-          path: evidencePath("HEL-1579", `spine-${width}x${height}-${theme}.png`),
-        });
-      }
-    });
-  }
-
   // Every desktop width from 769 to 1100px, with the context list at its default (248px) and at its max (400px):
   // nothing in the header overflows or is clipped, Run and the actions menu stay inside the viewport, the editor's
   // action row stays inside the centre column and the document never scrolls. One page load per theme and list
   // width; the viewport is resized in a loop (8px steps plus 1100).
-  test("sweep 769-1100px: header and editor actions fit, both themes, list at default and max width", async ({
+  test("sweep 769-1100px: header and editor actions fit, list at default and max width", async ({
     page,
     request,
   }) => {
@@ -167,7 +136,8 @@ test.describe("HEL-1579 pipeline detail step spine (live)", () => {
     const widths = [...Array.from({ length: 42 }, (_, i) => 769 + i * 8), 1100];
     const sampled = new Set([769, 825, 897, 1100]);
     for (const listWidth of ["default", "max"] as const) {
-      for (const theme of ["dark", "light"] as const) {
+      // One theme: the sweep measures widths and overlaps only.
+      for (const theme of ["light"] as const) {
         await page.setViewportSize({ width: 1280, height: 900 });
         await page.evaluate((t) => window.localStorage.setItem("helio-theme", t), theme);
         await page.goto(`/pipelines/${pipelineId}`);

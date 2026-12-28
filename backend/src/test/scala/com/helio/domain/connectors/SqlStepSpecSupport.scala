@@ -18,7 +18,7 @@ trait SqlStepSpecSupport extends SqlDeadlineSpecSupport { self: Suite with Match
   private var started: Option[EmbeddedPostgres] = None
 
   protected lazy val postgres: EmbeddedPostgres = {
-    val pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+    val pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
     started = Some(pg)
     pg
   }

@@ -23,7 +23,7 @@ class SourceRowsSqlSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll
 
   private implicit val ec: ExecutionContext = ExecutionContext.global
   private var pg: EmbeddedPostgres          = _
-  override def beforeAll(): Unit = pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+  override def beforeAll(): Unit = pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
   override def afterAll(): Unit  = pg.close()
 
   private val admitLocalhost: (String, InetAddress) => Boolean =

@@ -62,8 +62,10 @@ function probeLastSection(page: Page) {
   });
 }
 
+// Position and hit tests only: one theme per size, light at desktop and dark on the phone.
 for (const theme of ["light", "dark"] as const) {
-  for (const size of SIZES) {
+  // sweep: each window size fits the popover differently
+  for (const size of SIZES.filter((s) => s.name.startsWith("desktop") === (theme === "light"))) {
     test(`provenance popover: last section reachable (${size.name} ${size.width}x${size.height}, ${theme})`, async ({
       page,
       request,

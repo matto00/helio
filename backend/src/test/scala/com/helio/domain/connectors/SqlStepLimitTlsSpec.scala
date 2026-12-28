@@ -31,7 +31,7 @@ class SqlStepLimitTlsSpec extends AnyWordSpec with Matchers with SqlStepSpecSupp
     val cert = pem(dir.resolve("server.crt"), "CERTIFICATE", store.getCertificate("srv").getEncoded)
     val key  = pem(dir.resolve("server.key"), "PRIVATE KEY", store.getKey("srv", certs.password.toCharArray).getEncoded)
     Files.setPosixFilePermissions(key, PosixFilePermissions.fromString("rw-------"))
-    tls = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder()
+    tls = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder()
       .setServerConfig("ssl", "on").setServerConfig("ssl_cert_file", cert.toString).setServerConfig("ssl_key_file", key.toString))
   }
 

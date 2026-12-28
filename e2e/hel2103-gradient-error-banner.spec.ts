@@ -10,6 +10,7 @@ import {
   TINT_ALLOWANCE,
   contrast,
   loginFor,
+  meanColor,
   seedBoard,
 } from "./support/hel2029-backgrounds";
 import {
@@ -31,19 +32,28 @@ test.setTimeout(240_000);
 const CSRF = { "X-Helio-Requested-With": "1" };
 const MIN_PIXELS = 1000;
 
+// sweep: each group carries its own width
 for (const group of GROUPS) {
+  // sweep: contrast of the banner needs both themes
   for (const theme of ["light", "dark"] as const) {
-    for (const width of [1280, 390]) {
-      test(`error banner contrast: ${group.name}, ${theme}, ${width}px`, async ({
-        page,
-        request,
-      }) => {
+    const { width } = group;
+    test(
+      `error banner contrast: ${group.name}, ${theme}, ${width}px`,
+      { tag: "@colour" },
+      async ({ page, request }) => {
         const counter = attachApiRequestCounter(page);
         await loginFor(page, request, `banner-g${GROUPS.indexOf(group)}-${theme}-${width}`);
         const board = await seedBoard(page.request, NONE, "banner");
-        const imageId = group.cells.some((c) => c.image)
-          ? await uploadSolidImage(page.request, group.cells.find((c) => c.image)!.image!)
-          : null;
+        // One upload per image cell: a single shared image would show black under the "white" cell too.
+        const uploads = new Map<string, string>();
+        const cells = theme === "dark" ? (group.darkCells ?? group.cells) : group.cells;
+        for (const cell of cells) {
+          if (cell.image) {
+            uploads.set(cell.name, await uploadSolidImage(page.request, cell.image));
+          }
+        }
+        expect(new Set(uploads.values()).size, "one upload per image cell").toBe(uploads.size);
+        const painted: number[] = [];
         // HEL-2171: the app's panel-list read carries `?limit=200`, so the matcher accepts a query string.
         await page.route(
           new RegExp(`/api/dashboards/${board.dashboardId}/panels(\\?.*)?$`),
@@ -59,11 +69,11 @@ for (const group of GROUPS) {
         await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });
         await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
 
-        for (const cell of group.cells) {
-          const appearance =
-            cell.image && imageId
-              ? { ...NONE, canvas: { kind: "image", uploadId: imageId, fit: "cover" } }
-              : cell.appearance;
+        for (const cell of cells) {
+          const imageId = uploads.get(cell.name);
+          const appearance = imageId
+            ? { ...NONE, canvas: { kind: "image", uploadId: imageId, fit: "cover" } }
+            : cell.appearance;
           const patched = await page.request.patch(`/api/dashboards/${board.dashboardId}`, {
             data: { appearance },
             headers: CSRF,
@@ -78,7 +88,28 @@ for (const group of GROUPS) {
           } else {
             await expect(shell, cell.name).toHaveAttribute("data-dashboard-canvas", cell.canvas);
           }
+          if (imageId) {
+            // The shell paints THIS cell's image, and the canvas below the banner is measurably the same.
+            await page.waitForFunction(
+              (id) =>
+                Array.from(document.querySelectorAll(".app-content")).some((el) =>
+                  getComputedStyle(el).backgroundImage.includes(id),
+                ),
+              imageId,
+            );
+          }
           await page.waitForTimeout(800);
+          if (imageId) {
+            const box = (await banner.boundingBox())!;
+            const beside = await meanColor(page, {
+              x: box.x + 8,
+              y: box.y + box.height + 40,
+              width: 8,
+              height: 8,
+            });
+            console.log(`HEL2103-CANVAS ${cell.name} ${theme} ${JSON.stringify(beside)}`);
+            painted.push(beside[0] + beside[1] + beside[2]);
+          }
 
           const stats = await patchStats(page, await bannerBand(banner));
           const colors = await textColors(banner);
@@ -125,9 +156,16 @@ for (const group of GROUPS) {
             expect.soft(stats.spread, `${cell.name}: uniform plate`).toBeLessThanOrEqual(3);
           }
         }
+        if (uploads.size > 0) {
+          const [black, white] = painted;
+          expect(
+            white - black,
+            "the white image paints a lighter canvas than the black one",
+          ).toBeGreaterThan(30);
+        }
         await counter.settle();
         console.log(`HEL2103 requests ${theme} ${width}px ${group.name}: ${counter.describe()}`);
-      });
-    }
+      },
+    );
   }
 }

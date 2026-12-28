@@ -43,7 +43,7 @@ trait V100ZeroRootGuardSupport extends BeforeAndAfterAll with TempDirectorySuppo
   protected var service: DataSourceService         = _
 
   override def beforeAll(): Unit = {
-    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
 
     val superConn = embeddedPostgres.getPostgresDatabase.getConnection
     try {

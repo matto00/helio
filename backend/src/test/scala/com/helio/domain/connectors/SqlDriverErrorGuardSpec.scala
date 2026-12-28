@@ -46,7 +46,7 @@ class SqlDriverErrorGuardSpec extends AnyWordSpec with Matchers {
   "the login methods of a postgresql source" should {
 
     "all connect as before: trust, password, md5 and scram" in {
-      val postgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+      val postgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
       try {
         val logins = Seq("login_trust" -> "trust", "login_password" -> "password", "login_md5" -> "md5", "login_scram" -> "scram-sha-256")
         Using.resource(postgres.getPostgresDatabase.getConnection) { admin =>

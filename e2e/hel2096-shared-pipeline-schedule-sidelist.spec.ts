@@ -126,7 +126,9 @@ test("a grantee sees a shared pipeline's next run in the side list, read-only, a
   await grantee.context.close();
 });
 
-for (const theme of ["light", "dark"] as const) {
+// One case (HEL-2299): the phone detail chip is only checked here.
+{
+  const theme = "light" as const;
   test(`evidence: ${theme} desktop side list and phone detail chip`, async ({
     page,
     request,

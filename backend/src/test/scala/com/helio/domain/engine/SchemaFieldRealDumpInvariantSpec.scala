@@ -48,7 +48,7 @@ class SchemaFieldRealDumpInvariantSpec extends AnyWordSpec with Matchers with Be
   private val manyStepsPipelineId = "6ba5075b-2291-4508-881b-a517b1f300cf"
 
   override def beforeAll(): Unit = {
-    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
 
     // Migrate only to pre-V94 first so the dump (captured against the pre-V94 schema) loads
     // cleanly, exactly like V94OutputsMigrationFixture -- then migrate the rest of the way so the

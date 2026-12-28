@@ -16,7 +16,8 @@ import scala.util.matching.Regex
  *   (a) a plain import of the class from the zonky embedded package, alone or as an unrenamed item
  *       of a `{...}` selector;
  *   (b) a type position (`: T`, `[T]`, `Map[K, T]`, `T => R`), never followed by `.` or `(`;
- *   (c) the builder reference wrapped directly by `VerifiedEmbeddedPostgres.start(`/`startWith(`.
+ *   (c) the builder reference wrapped directly by `VerifiedEmbeddedPostgres.start(`/`startWith(`/`startEmpty(`.
+ *  `setLocaleConfig` inside `start(` is rejected too (HEL-2301; who may call `startEmpty` is [[EmptyClusterGuard]]).
  *  Everything else is an offender: static-member imports, renames, backticks, qualified uses,
  *  nested `import X._`. The other cluster-starting zonky classes (`PreparedDbProvider`, the JUnit
  *  rules and the JUnit 5 extensions) and a wildcard import of the embedded package are banned by
@@ -34,8 +35,8 @@ object EmbeddedPostgresStartGuard {
 
   private val Id          = """[A-Za-z0-9_$]"""
   private val token       = new Regex("""(?<!""" + Id + """)""" + Epg + """(?!""" + Id + """)""")
-  private val wrapPrefix  = new Regex(Ver + """\s*\.\s*(?:start|startWith)\s*\(\s*$""")
-  private val wrapOpen    = new Regex(Ver + """\s*\.\s*(start|startWith)\s*\(""")
+  private val wrapPrefix  = new Regex(Ver + """\s*\.\s*(?:start|startWith|startEmpty)\s*\(\s*$""")
+  private val wrapOpen    = new Regex(Ver + """\s*\.\s*(start|startWith|startEmpty)\s*\(""")
   private val chainStart  = new Regex("""\.\s*start\s*\(\s*\)|\.\s*start(?![A-Za-z0-9_$(])""")
   private val builderNext = new Regex("""^\s*\.\s*builder\b""")
   private val zonkyImport = new Regex("""import\s+io\.zonky\.test\.db\.postgres\.embedded\.\s*(\{[^}]*\}|[A-Za-z0-9_$`]+)""")
@@ -111,8 +112,10 @@ object EmbeddedPostgresStartGuard {
     bannedNames.findAllMatchIn(code).foreach(m => out += s"banned zonky entry point ${m.matched}")
     bannedPkgs.findAllMatchIn(code).foreach(_ => out += "import from the zonky junit packages")
     wrapOpen.findAllMatchIn(code).foreach { m =>
-      if (chainStart.findFirstIn(builderArgument(code, m.end, m.group(1) == "startWith")).isDefined)
-        out += "wrapped builder chain still calls start()"
+      val argument = builderArgument(code, m.end, m.group(1) == "startWith")
+      if (chainStart.findFirstIn(argument).isDefined) out += "wrapped builder chain still calls start()"
+      // HEL-2301: locale settings act only at initdb, which a start on a prepared copy never runs.
+      if (m.group(1) == "start" && argument.contains("setLocaleConfig")) out += "setLocaleConfig needs startEmpty: a copy never runs initdb"
     }
     out.result().distinct
   }

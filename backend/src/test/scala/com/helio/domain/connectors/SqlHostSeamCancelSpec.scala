@@ -31,7 +31,7 @@ class SqlHostSeamCancelSpec extends AnyWordSpec with Matchers {
 
     "be cancelled by pgjdbc's side connection, which connects to the pinned address" in {
       // HEL-2126: the only case that needs a server, so it starts (and closes) its own embedded Postgres; the MySQL cases pay nothing.
-      val embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+      val embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
       try {
         val cfg = SqlTestTls.insecure(SqlSourceConfig("postgresql", "db.seam-f.invalid", embeddedPostgres.getPort, "postgres", "postgres", "postgres", "SELECT 1"))
         val conn = SqlConnectorDriver.connect(cfg, _ => Success(Array(loopback)), (_, _) => false)

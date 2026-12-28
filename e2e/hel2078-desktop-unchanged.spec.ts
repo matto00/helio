@@ -95,7 +95,8 @@ const SURFACES: readonly (readonly [string, (ids: Ids) => string, string, string
 // carries headroom.
 test.describe.configure({ timeout: 60_000 });
 
-for (const theme of ["light", "dark"] as const) {
+// Boxes and request lists, no colour: one theme.
+for (const theme of ["light"] as const) {
   for (const [name, url, folder, scope] of SURFACES) {
     test(`1280 px folder header and menu boxes, ${name}, ${theme}`, async ({ page, request }) => {
       await page.setViewportSize({ width: 1280, height: 900 });

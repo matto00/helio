@@ -22,7 +22,7 @@ class PipelineStepsOpCheckOwnershipRequiredSpec extends AnyWordSpec with Matcher
   "a non-superuser, non-BYPASSRLS role that does not own pipeline_steps" should {
 
     "be denied with SQLSTATE 42501 (must be owner of table pipeline_steps) when attempting V107's own drop/re-add of pipeline_steps_op_check" in {
-      val embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+      val embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
       try {
         val superConn = embeddedPostgres.getPostgresDatabase.getConnection
         try {

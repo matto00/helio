@@ -42,7 +42,7 @@ class PipelineRunCrossInstanceSpec
   private var jdbcUrl: String                    = _
 
   override def beforeAll(): Unit = {
-    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
+    embeddedPostgres = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder())
     db      = JdbcBackend.Database.forDataSource(embeddedPostgres.getPostgresDatabase, Some(10))
     jdbcUrl = embeddedPostgres.getJdbcUrl("postgres", "postgres")
   }

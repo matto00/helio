@@ -44,7 +44,8 @@ async function start(
   await expect(page.locator("main").getByRole("rowgroup", { name: "Folder Raw" })).toBeVisible();
 }
 
-for (const theme of ["light", "dark"] as const) {
+// Geometry and focus only, no colour: one theme.
+for (const theme of ["light"] as const) {
   for (const { kind, moving: base } of TABLES) {
     const moving = kind === "sources" ? LONG : base;
     test(`${kind}: the picker is a sheet that names the item, ${theme}`, async ({

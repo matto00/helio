@@ -19,13 +19,15 @@ import { loginThenIsolate } from "./support/isolateLivePage";
 // combined reviews are reached through the REAL assistant handoff ("Review proposal" on a route-stubbed transcript; no
 // model call) with the command palette never opened, so naming on the path people take is proven against the real
 // backend. The patch set is built from this run's real dashboard/panel ids, so its preview runs against the real
-// backend (the seam). One test per kind at 390 and 1280 px in light and dark.
+// backend (the seam). One test per kind at 390 px (dark) and 1280 px (light).
 
 const TIMESTAMP = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
 
 for (const kind of KINDS) {
   for (const width of [390, 1280]) {
-    for (const theme of ["light", "dark"] as const) {
+    // One theme per size: nothing here reads a colour.
+    // sweep: the review dialog lays out differently on a phone
+    for (const theme of [width === 1280 ? "light" : "dark"] as const) {
       test(`HEL-2042 ${kind} review reads as a summary at ${width}px, ${theme}`, async ({
         page,
         request,

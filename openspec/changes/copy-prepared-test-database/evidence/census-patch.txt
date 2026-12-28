@@ -1,0 +1,40 @@
+diff --git a/backend/src/test/scala/com/helio/testkit/VerifiedEmbeddedPostgres.scala b/backend/src/test/scala/com/helio/testkit/VerifiedEmbeddedPostgres.scala
+index 8db97369f..3960408ae 100644
+--- a/backend/src/test/scala/com/helio/testkit/VerifiedEmbeddedPostgres.scala
++++ b/backend/src/test/scala/com/helio/testkit/VerifiedEmbeddedPostgres.scala
+@@ -34,8 +34,33 @@ object VerifiedEmbeddedPostgres {
+   /** Starts the builder's embedded Postgres and verifies it reached its own cluster.
+    *  The builder is by-name because zonky's `start()` mutates it (port and data directory), so each
+    *  attempt must evaluate a fresh one. */
+-  def start(builder: => EmbeddedPostgres.Builder): EmbeddedPostgres =
+-    startWith(builder, MaxAttempts, () => 0, showDataDirectory)
++  def start(builder: => EmbeddedPostgres.Builder): EmbeddedPostgres = {
++    // HEL-2301 THROWAWAY census patch, never committed.
++    val frames = Thread.currentThread().getStackTrace.toVector
++      .filter(f => f.getClassName.startsWith("com.helio.") && !f.getClassName.startsWith("com.helio.testkit.VerifiedEmbeddedPostgres$"))
++    val site  = frames.headOption.map(f => s"${f.getClassName.takeWhile(_ != '$')}\t${f.getFileName}\t${f.getLineNumber}").getOrElse("-\t-\t0")
++    val suite = frames.lastOption.map(_.getClassName.takeWhile(_ != '$')).getOrElse("-")
++    val root  = Paths.get("/home/matt/Development/helio/.concertino/scratch/HEL-2301/census/logs")
++    Files.createDirectories(root)
++    val dir = Files.createTempDirectory(root, suite + "-")
++    Files.write(dir.resolve("meta.tsv"), s"$suite\t$site\n".getBytes(StandardCharsets.UTF_8))
++    startWith(
++      builder
++        .setServerConfig("logging_collector", "on")
++        .setServerConfig("log_destination", "csvlog")
++        .setServerConfig("log_directory", dir.toString)
++        .setServerConfig("log_filename", "pg.log")
++        .setServerConfig("log_rotation_age", "0")
++        .setServerConfig("log_rotation_size", "0")
++        .setServerConfig("log_statement", "all")
++        .setServerConfig("log_connections", "on")
++        .setServerConfig("log_parameter_max_length", "200")
++        .setServerConfig("log_parameter_max_length_on_error", "200"),
++      MaxAttempts,
++      () => 0,
++      showDataDirectory
++    )
++  }
+ 
+   /** The data directory the server behind `pg` reports, over the superuser connection. The
+    *  connection is closed on every path. */

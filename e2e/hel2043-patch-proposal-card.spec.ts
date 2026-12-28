@@ -13,13 +13,15 @@ import {
 // HEL-2043 -- a patch-set proposal is reviewed, applied and rejected IN the conversation against the real backend: apply
 // (with the Undo toast once), reject, and a failed apply (the target panel is deleted elsewhere after the preview, so the
 // apply records a retryable failure; the retry re-previews first, the re-preview fails, nothing is re-sent, and Reject
-// still works), each followed by a refresh, at 390x844 and 1280x800 in light and dark. A stale refusal (the target
+// still works), each followed by a refresh, at 390x844 (dark) and 1280x800 (light). A stale refusal (the target
 // changed after the preview) then Re-preview and Apply covers a successful retry.
 
 const CARD = ".proposal-card";
 
+// One theme per size: nothing here reads a colour.
 for (const viewport of VIEWPORTS) {
-  for (const theme of THEMES) {
+  // sweep: the card lays out differently on a phone
+  for (const theme of THEMES.filter((t) => (t === "light") === (viewport.width === 1280))) {
     const tag = `${viewport.width}px ${theme}`;
 
     test(`HEL-2043 patch: apply, then refresh, at ${tag}`, async ({ page, request }) => {

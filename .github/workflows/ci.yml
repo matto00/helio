@@ -892,8 +892,8 @@ jobs:
   # `testIgnore` entry in `playwright.config.ts`, each carrying a comment
   # naming its follow-up ticket — see that file for the current list.
   e2e:
-    # The HELIO_E2E_SLOW=1 390/768 MAXIMAL phone sweeps are skipped here; .github/workflows/e2e-slow.yml runs them
-    # weekly (both use the .github/actions/e2e-setup composite action for their shared setup steps).
+    # The HELIO_E2E_SLOW=1 sweeps (390/768 MAXIMAL and the 768 every-kind sweep) are skipped here;
+    # .github/workflows/e2e-slow.yml runs them weekly (both use the .github/actions/e2e-setup composite action).
     # HEL-1709: pinned off ubuntu-latest (now 26.04): Playwright 1.55.1 has no 26.04 browser/deps support, so `playwright install`
     # fails there. Revisit when Playwright is bumped to a release that supports 26.04.
     needs: reuse

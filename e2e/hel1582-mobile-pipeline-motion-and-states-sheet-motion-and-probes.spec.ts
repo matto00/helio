@@ -28,7 +28,7 @@ test.use({
 });
 
 test.describe("HEL-1582 phone pipeline page (live)", () => {
-  test("the sheet composes HEL-1584's Modal motion: one entrance, no transform at rest, a held exit with no flash, an anchored popover, under Full, Subtle and Off in both themes", async ({
+  test("the sheet composes HEL-1584's Modal motion: one entrance, no transform at rest, a held exit with no flash, an anchored popover, under Full, Subtle and Off, and in dark under Full", async ({
     page,
     request,
   }) => {
@@ -44,8 +44,9 @@ test.describe("HEL-1582 phone pipeline page (live)", () => {
         headers: CSRF,
       });
       expect(res.status()).toBe(200);
-      for (const theme of THEMES) {
-        await page.waitForTimeout(6_000);
+      // One theme, plus one dark pass under Full: the backdrop colour asserted below comes from a per-theme token.
+      // sweep: the dark backdrop is a theme colour
+      for (const theme of mode === "full" ? THEMES : (["light"] as const)) {
         await openPipeline(page, pipelineId, theme);
         await expect(page.locator("html")).toHaveAttribute("data-motion", mode);
         const cell = `${mode}/${theme}`;
@@ -241,8 +242,8 @@ test.describe("HEL-1582 phone pipeline page (live)", () => {
       await page.setViewportSize(size);
       await registerAndLogin(page, request, { ...AUTH, label: `panel${size.width}` });
       const pipelineId = await seedPipeline(page, false, true, true);
-      for (const theme of THEMES) {
-        await page.waitForTimeout(8_000);
+      // One theme: this test measures where the panel opens and how big its filter is.
+      for (const theme of ["light"] as const) {
         await openPipeline(page, pipelineId, theme);
         const checkPanel = async (where: string) => {
           const panel = page.getByRole("dialog", { name: "Output schema" });

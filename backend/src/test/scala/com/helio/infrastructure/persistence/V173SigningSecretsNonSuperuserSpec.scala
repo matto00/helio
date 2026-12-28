@@ -23,7 +23,7 @@ class V173SigningSecretsNonSuperuserSpec extends AnyWordSpec with Matchers with 
   private val credential = UUID.randomUUID().toString
 
   override def beforeAll(): Unit = {
-    pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
+    pg = VerifiedEmbeddedPostgres.startEmpty(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
     withConn(pg.getPostgresDatabase.getConnection) { c =>
       exec(c, "CREATE ROLE helio_migration_test LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD 'test'")
       exec(c, "ALTER SCHEMA public OWNER TO helio_migration_test")

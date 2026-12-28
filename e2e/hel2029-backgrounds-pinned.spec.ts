@@ -29,6 +29,10 @@ test.setTimeout(180_000);
 for (const theme of ["light", "dark"] as const) {
   for (const width of [1280, 390]) {
     for (const c of canvasCases(theme)) {
+      // At 390 px one case per theme stays: scrimmed in light, unscrimmed in dark (HEL-2299).
+      if (width === 390 && c.name !== (theme === "light" ? "scrimmed-flat" : "soft-gradient")) {
+        continue;
+      }
       test(`pinned body cell matches the surface beside it: ${c.name} ${theme} ${width}px`, async ({
         page,
         request,
