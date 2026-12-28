@@ -35,6 +35,7 @@ test.describe("HEL-1837 grantee schedule chip (live)", () => {
         prefix: "hel1837",
         label: `owner-${label}`,
         displayName: "HEL-1837",
+        isolate: true,
       });
       const editor = await collaborator(browser, baseURL, `editor-${label}`);
       const viewer = await collaborator(browser, baseURL, `viewer-${label}`);

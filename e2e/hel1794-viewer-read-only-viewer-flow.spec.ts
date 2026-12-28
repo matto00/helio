@@ -295,6 +295,7 @@ test.describe("HEL-1794 viewer read-only pipeline page (live)", () => {
         prefix: "hel1794",
         label: `owner-${label}`,
         displayName: "HEL-1794",
+        isolate: true,
       });
       const editor = await collaborator(browser, baseURL, `editor-${label}`);
       const viewer = await collaborator(browser, baseURL, `viewer-${label}`);

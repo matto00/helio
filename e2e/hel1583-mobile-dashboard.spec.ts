@@ -1,7 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { registerAndLogin } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
-import { isolateLivePage } from "./support/isolateLivePage";
 import { LIVE_STACK_ITEMS, waitForPanelStack } from "./support/panelGridReady";
 
 // Every test registers its own user and seeds its own data, so tests are independently schedulable.
@@ -75,8 +74,7 @@ async function open(
 ) {
   await page.setViewportSize({ width, height: 800 });
   await setTheme(page, theme);
-  await registerAndLogin(page, request, { ...AUTH, label });
-  await isolateLivePage(page);
+  await registerAndLogin(page, request, { ...AUTH, label, isolate: true });
   const seeded = await seed(page, label);
   await page.goto(`/dashboards/${seeded.dashboardIds[0]}`);
   // HEL-1724: the first dashboard has 3 panels. Wait out the loading skeleton's stubs (also `.mobile-panel-stack__item`s,

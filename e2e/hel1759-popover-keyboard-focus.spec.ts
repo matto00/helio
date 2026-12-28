@@ -114,7 +114,7 @@ for (const theme of ["light", "dark"] as const) {
       test.setTimeout(120_000);
       await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
       await page.setViewportSize({ width: 390, height: 800 });
-      await registerAndLogin(page, request, { ...AUTH, label: `hidden-${theme}` });
+      await registerAndLogin(page, request, { ...AUTH, label: `hidden-${theme}`, isolate: true });
       await expectNoEditorOnPhone(page, `HEL-1759 hidden ${theme}`);
     });
   }
@@ -136,6 +136,7 @@ for (const theme of ["light", "dark"] as const) {
         await registerAndLogin(page, request, {
           ...AUTH,
           label: `save-${vp.name}-${theme}`,
+          isolate: true,
         });
         const trigger = await openDashboardWithEditor(page, `HEL-1759 save ${vp.name} ${theme}`);
         const form = await keyboardOpenEditor(page, trigger);
@@ -201,6 +202,7 @@ for (const theme of ["light", "dark"] as const) {
         await registerAndLogin(page, request, {
           ...AUTH,
           label: `back-${vp.name}-${theme}`,
+          isolate: true,
         });
         const trigger = await openDashboardWithEditor(page, `HEL-1759 back ${vp.name} ${theme}`);
         const form = await keyboardOpenEditor(page, trigger);
@@ -313,7 +315,11 @@ for (const theme of ["light", "dark"] as const) {
       }) => {
         test.skip(vp.name === "phone", PHONE_EDITOR_REASON);
         test.setTimeout(120_000);
-        await registerAndLogin(page, request, { ...AUTH, label: `fwd-editor-${vp.name}-${theme}` });
+        await registerAndLogin(page, request, {
+          ...AUTH,
+          label: `fwd-editor-${vp.name}-${theme}`,
+          isolate: true,
+        });
         const trigger = await openDashboardWithEditor(page, `HEL-1776 fwd ${vp.name} ${theme}`);
         const next = await nativeNextAfter(page, trigger);
         const form = await keyboardOpenEditor(page, trigger);

@@ -9,7 +9,7 @@ import { evidencePath } from "./support/evidencePath";
 // in the add-source modal's SQL tab. Computed boxes are measured in the real app (jsdom has no layout) at 1280 px
 // (light) and 390 px (dark); spacing does not depend on the theme. Each measurement is logged as `M|...` so the committed run output doubles as the measurement record.
 const CSRF_HEADER = "X-Helio-Requested-With";
-const AUTH = { prefix: "hel2010", displayName: "HEL-2010" } as const;
+const AUTH = { prefix: "hel2010", displayName: "HEL-2010", isolate: true } as const;
 const WIDTHS = [
   { name: "desktop", width: 1280, height: 900 },
   { name: "phone", width: 390, height: 844 },

@@ -1,0 +1,580 @@
+
+## shell: 45 call sites
+hel1003-actions-menu-keyboard-reach.spec.ts:147	tests=1	next=getByRole
+hel1003-actions-menu-keyboard-reach.spec.ts:35	tests=1	next=locator
+hel1003-actions-menu-keyboard-reach.spec.ts:46	tests=1	next=getByRole
+hel1003-actions-menu-keyboard-reach.spec.ts:83	tests=1	next=getByRole
+hel1079-dataset-management-ui-live.spec.ts:44	tests=1	next="/sources"
+hel1574-shell-rail-rail-and-list.spec.ts:106	tests=1	next=getByRole
+hel1574-shell-rail-rail-and-list.spec.ts:134	tests=1	next=getByRole
+hel1574-shell-rail-rail-and-list.spec.ts:160	tests=1	next=getByRole
+hel1574-shell-rail-rail-and-list.spec.ts:221	tests=1	next="/pipelines"
+hel1717-connector-custom-headers.spec.ts:112	tests=1	next="/connectors"
+hel1717-connector-custom-headers.spec.ts:53	tests=1	next="/connectors"
+hel1717-connector-custom-headers.spec.ts:90	tests=1	next="/connectors"
+hel1750-actions-menu-viewport-fit.spec.ts:109	tests=2	next="/dashboards"
+hel1750-actions-menu-viewport-fit.spec.ts:153	tests=2	next="/dashboards"
+hel1750-actions-menu-viewport-fit.spec.ts:198	tests=1	next="/dashboards"
+hel1759-popover-keyboard-focus.spec.ts:219	tests=2	next=`/pipelines/${pipelineId}`
+hel1759-popover-keyboard-focus.spec.ts:271	tests=2	next=`/pipelines/${pipelineId}`
+hel1899-rest-form-pagination.spec.ts:94	tests=1	next=getByRole
+hel1907-edit-source-settings.spec.ts:64	tests=1	next=`/sources/${sourceId}`
+hel2225-add-source-row-cap-notice.spec.ts:97	tests=1	next="/sources"
+hel2235-edit-source-row-cap-notice.spec.ts:101	tests=1	next=`/sources/${sourceId}`
+hel2235-edit-source-row-cap-notice.spec.ts:136	tests=4	next=`/sources/${sourceId}`
+hel2274-connector-address.spec.ts:163	tests=2	next="/connectors"
+hel2274-connector-address.spec.ts:79	tests=2	next="/connectors"
+hel510-keyboard-shortcuts.spec.ts:104	tests=1	next=locator
+hel510-keyboard-shortcuts.spec.ts:142	tests=1	next=getByLabel
+hel510-keyboard-shortcuts.spec.ts:154	tests=1	next=locator
+hel510-keyboard-shortcuts.spec.ts:174	tests=1	next=locator
+hel510-keyboard-shortcuts.spec.ts:21	tests=1	next=locator
+hel510-keyboard-shortcuts.spec.ts:39	tests=1	next=locator
+hel510-keyboard-shortcuts.spec.ts:88	tests=1	next=getByRole
+hel516-palette-quick-create.spec.ts:106	tests=1	next="/sources"
+hel516-palette-quick-create.spec.ts:121	tests=1	next="/pipelines"
+hel516-palette-quick-create.spec.ts:137	tests=1	next="/sources"
+hel516-palette-quick-create.spec.ts:173	tests=1	next="/sources"
+hel516-palette-quick-create.spec.ts:55	tests=1	next="/pipelines"
+hel519-recent-navigation.spec.ts:114	tests=1	next=`/pipelines/${pipelineA.id}`
+hel519-recent-navigation.spec.ts:138	tests=1	next=reload
+hel519-recent-navigation.spec.ts:160	tests=1	next="/sources"
+hel519-recent-navigation.spec.ts:191	tests=1	next=evaluate
+hel519-recent-navigation.spec.ts:202	tests=1	next="/sources"
+hel519-recent-navigation.spec.ts:230	tests=1	next="/sources"
+hel519-recent-navigation.spec.ts:74	tests=1	next="/sources"
+hel519-recent-navigation.spec.ts:96	tests=1	next=`/pipelines/${pipeline.id}`
+hel595-oauth-client-credentials.spec.ts:12	tests=1	next="/connectors"
+
+## blank, separate call: 34 call sites
+hel1023-breakpoint-layout-derivation-invalid-states.spec.ts:114	tests=4	next=blank
+hel1023-breakpoint-layout-derivation-valid-layout.spec.ts:58	tests=1	next=blank
+hel1028-layout-undo-redo-visual-revert.spec.ts:179	tests=4	next=blank
+hel1028-layout-undo-redo-visual-revert.spec.ts:241	tests=2	next=blank
+hel1028-layout-undo-redo-visual-revert.spec.ts:274	tests=2	next=blank
+hel1028-layout-undo-redo-visual-revert.spec.ts:304	tests=1	next=blank
+hel1065-pin-toggle-css-fixes.spec.ts:189	tests=2	next=blank
+hel1065-pin-toggle-css-fixes.spec.ts:214	tests=2	next=blank
+hel1065-pin-toggle-css-fixes.spec.ts:282	tests=1	next=blank
+hel1260-orphan-owner-repair.spec.ts:150	tests=2	next=blank
+hel1260-orphan-owner-repair.spec.ts:74	tests=2	next=blank
+hel1275-metric-delta-sparkline.spec.ts:82	tests=2	next=blank
+hel1307-conditional-formatting.spec.ts:239	tests=2	next=blank
+hel1392-remount-request-burst.spec.ts:105	tests=3	next=blank
+hel1572-appearance-preferences-type-style-no-flash.spec.ts:115	tests=1	next=blank
+hel1575-delayed-restore-no-update-loop.spec.ts:42	tests=1	next=blank
+hel1575-reload-after-edit.spec.ts:27	tests=5	next=blank
+hel1583-mobile-dashboard.spec.ts:78	tests=17	next=blank
+hel1681-refresh-control.spec.ts:53	tests=14	next=blank
+hel1692-table-header-touch-scroll.spec.ts:319	tests=1	next=blank
+hel1692-table-header-touch-scroll.spec.ts:81	tests=8	next=blank
+hel1738-refresh-during-first-load.spec.ts:123	tests=7	next=blank
+hel1835-no-update-depth-loop-on-load.spec.ts:90	tests=3	next=blank
+hel773-top-anchored-mobile-nav-sheet-anchor-and-tap-targets.spec.ts:189	tests=1	next=blank
+hel773-top-anchored-mobile-nav-sheet-anchor-and-tap-targets.spec.ts:34	tests=1	next=blank
+hel773-top-anchored-mobile-nav-sheet-anchor-and-tap-targets.spec.ts:87	tests=1	next=blank
+hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts:123	tests=1	next=blank
+hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts:163	tests=1	next=blank
+hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts:34	tests=1	next=blank
+hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts:87	tests=1	next=blank
+hel813-mobile-touch-target-floor.spec.ts:259	tests=4	next=blank
+hel813-mobile-touch-target-floor.spec.ts:299	tests=4	next=blank
+hel813-mobile-touch-target-floor.spec.ts:95	tests=4	next=blank
+support/hel1656-pull-to-refresh.ts:28	tests=15	next=blank
+
+## shell-then-blank, separate call: 7 call sites
+hel1079-dataset-management-ui-live.spec.ts:101	tests=1	next=blank
+hel1079-dataset-management-ui-live.spec.ts:133	tests=1	next=blank
+hel1079-dataset-management-ui-live.spec.ts:190	tests=1	next=blank
+hel1079-dataset-management-ui-live.spec.ts:232	tests=1	next=blank
+hel516-palette-quick-create.spec.ts:149	tests=1	next=blank
+hel516-palette-quick-create.spec.ts:216	tests=1	next=blank
+hel516-palette-quick-create.spec.ts:82	tests=1	next=blank
+
+## shell-then-blank: 5 call sites
+hel1080-dataset-row-grid-live.spec.ts:120	tests=1	next=`/sources/${id}`
+hel1080-dataset-row-grid-live.spec.ts:201	tests=1	next=`/sources/${id}`
+hel1080-dataset-row-grid-live.spec.ts:256	tests=1	next=`/sources/${id}`
+hel1080-dataset-row-grid-live.spec.ts:56	tests=1	next=`/sources/${id}`
+hel2094-shared-pipelines-palette-recents.spec.ts:162	tests=1	next="/"
+
+## blank: 218 call sites
+hel1085-form-field-renderers-keyboard.spec.ts:112	tests=1	next="/dashboards"
+hel1087-form-submit-path.spec.ts:101	tests=1	next=
+hel1087-form-submit-path.spec.ts:133	tests=1	next="/dashboards"
+hel1087-form-submit-path.spec.ts:191	tests=1	next="/dashboards"
+hel1087-form-submit-path.spec.ts:231	tests=1	next="/dashboards"
+hel1088-compact-counter-chrome.spec.ts:106	tests=1	next="/dashboards"
+hel1090-form-panel-assembled-a11y-aria-live.spec.ts:128	tests=1	next="/dashboards"
+hel1090-form-panel-assembled-a11y-aria-live.spec.ts:27	tests=1	next="/dashboards"
+hel1090-form-panel-assembled-a11y-aria-live.spec.ts:72	tests=1	next="/dashboards"
+hel1090-form-panel-assembled-a11y-keyboard-focus.spec.ts:138	tests=1	next="/dashboards"
+hel1090-form-panel-assembled-a11y-keyboard-focus.spec.ts:34	tests=1	next="/dashboards"
+hel1094-sse-fan-out-panel-refresh.spec.ts:36	tests=1	next="/dashboards"
+hel1095-optimistic-pending-writing-panel-a11y.spec.ts:111	tests=2	next="/dashboards"
+hel1095-optimistic-pending-writing-panel-a11y.spec.ts:189	tests=2	next="/dashboards"
+hel1096-run-to-update-affordance.spec.ts:135	tests=1	next="/dashboards"
+hel1096-run-to-update-affordance.spec.ts:191	tests=1	next="/dashboards"
+hel1169-network-vs-rejection-reconcile-a11y.spec.ts:158	tests=2	next="/dashboards"
+hel1169-network-vs-rejection-reconcile-a11y.spec.ts:98	tests=2	next="/dashboards"
+hel1172-multi-denial-toast-overflow-fade.spec.ts:154	tests=4	next="/dashboards"
+hel1172-multi-denial-toast-overflow-fade.spec.ts:212	tests=1	next="/dashboards"
+hel1172-multi-denial-toast-overflow-fade.spec.ts:24	tests=2	next="/dashboards"
+hel1172-multi-denial-toast-overflow-fade.spec.ts:78	tests=1	next="/dashboards"
+hel1172-multi-denial-toast-rows-and-alignment.spec.ts:118	tests=1	next="/dashboards"
+hel1172-multi-denial-toast-rows-and-alignment.spec.ts:130	tests=1	next="/dashboards"
+hel1172-multi-denial-toast-rows-and-alignment.spec.ts:149	tests=1	next="/dashboards"
+hel1172-multi-denial-toast-rows-and-alignment.spec.ts:173	tests=1	next="/dashboards"
+hel1172-multi-denial-toast-rows-and-alignment.spec.ts:216	tests=3	next="/dashboards"
+hel1172-multi-denial-toast-rows-and-alignment.spec.ts:38	tests=1	next="/dashboards"
+hel1189-output-panel-controls-live.spec.ts:110	tests=2	next="/dashboards"
+hel1230-drag-then-create-persists.spec.ts:72	tests=1	next=`/dashboards/${ids.dashboardId}`
+hel1277-output-history-scrubber.spec.ts:214	tests=2	next=`/dashboards/${dashboard.id}`
+hel1277-output-history-scrubber.spec.ts:74	tests=2	next=`/pipelines/${pipeline.id}`
+hel1304-output-charttype-render.spec.ts:95	tests=2	next="/dashboards"
+hel1305-chart-time-axis-dashboard.spec.ts:57	tests=4	next="/dashboards"
+hel1305-chart-time-axis-narrow-labels.spec.ts:36	tests=2	next="/dashboards"
+hel1306-chart-reference-lines-editor.spec.ts:42	tests=4	next=`/pipelines/${pipeline.id}`
+hel1306-chart-reference-lines-render.spec.ts:57	tests=4	next="/dashboards"
+hel1311-heatmap-histogram-charts-editor.spec.ts:54	tests=4	next=`/pipelines/${pipeline.id}`
+hel1311-heatmap-histogram-charts-render.spec.ts:141	tests=5	next="/dashboards"
+hel1331-history-payloads-toggle.spec.ts:143	tests=2	next=`/pipelines/${pipelineId}`
+hel1331-history-payloads-toggle.spec.ts:81	tests=2	next=`/pipelines/${pipelineId}`
+hel1350-chart-compare-picker.spec.ts:49	tests=2	next=`/pipelines/${pipeline.id}`
+hel1351-aggregated-chart-overlay.spec.ts:91	tests=2	next="/dashboards"
+hel1390-chart-tail-aggregate-live.spec.ts:34	tests=1	next=`/pipelines/${created.pipeline}`
+hel1392-remount-staleness.spec.ts:71	tests=2	next=`/dashboards/${dash.id}`
+hel1398-chart-narrow-footnotes-geometry.spec.ts:155	tests=4	next=`/dashboards/${ids.dashboard}`
+hel1398-chart-narrow-footnotes-geometry.spec.ts:52	tests=1	next=`/dashboards/${dash.id}`
+hel1398-chart-narrow-footnotes-measure.spec.ts:179	tests=2	next=`/dashboards/${ids.dashboard}`
+hel1398-chart-narrow-footnotes-measure.spec.ts:99	tests=2	next=`/dashboards/${ids.dashboard}`
+hel1444-footnoted-chart-canvas-inline-control.spec.ts:133	tests=2	next=`/dashboards/${ids.dashboard}`
+hel1444-footnoted-chart-canvas-inline-control.spec.ts:27	tests=1	next=`/dashboards/${ids.dashboard}`
+hel1444-footnoted-chart-canvas-inline-control.spec.ts:90	tests=2	next=`/dashboards/${ids.dashboard}`
+hel1444-footnoted-chart-canvas-widths.spec.ts:159	tests=2	next=`/dashboards/${id}`
+hel1457-stale-tab-layout-save.spec.ts:102	tests=1	next=`/dashboards/${dashboardId}`
+hel1457-stale-tab-layout-save.spec.ts:26	tests=1	next=`/dashboards/${dashboardId}`
+hel1508-chart-time-axis-followups.spec.ts:130	tests=4	next="/dashboards"
+hel1510-output-editor-table-overflow.spec.ts:43	tests=1	next=`/pipelines/${pipeline.id}`
+hel1512-category-axis-labels.spec.ts:149	tests=4	next="/dashboards"
+hel1517-chart-followups.spec.ts:123	tests=4	next="/dashboards"
+hel1572-appearance-preferences-density-numerals.spec.ts:126	tests=1	next="/sources"
+hel1572-appearance-preferences-density-numerals.spec.ts:172	tests=1	next=`/pipelines/${pipelineId}`
+hel1572-appearance-preferences-density-numerals.spec.ts:75	tests=1	next="/dashboards"
+hel1572-appearance-preferences-motion-tap-targets.spec.ts:116	tests=3	next="/settings"
+hel1572-appearance-preferences-motion-tap-targets.spec.ts:159	tests=1	next="/settings"
+hel1572-appearance-preferences-motion-tap-targets.spec.ts:186	tests=1	next="/settings"
+hel1572-appearance-preferences-motion-tap-targets.spec.ts:70	tests=1	next="/settings"
+hel1573-motion-grid-chart-entrance.spec.ts:25	tests=1	next="/dashboards"
+hel1573-motion-grid-chart-grid.spec.ts:106	tests=1	next=`/dashboards/${world.dashboardId}`
+hel1573-motion-grid-chart-grid.spec.ts:210	tests=1	next=`/dashboards/${world.dashboardId}`
+hel1573-motion-grid-chart-grid.spec.ts:24	tests=1	next="/dashboards"
+hel1573-motion-primitives-off-reduce-snap.spec.ts:24	tests=1	next="/settings"
+hel1574-shell-rail-folders-and-phone.spec.ts:106	tests=2	next="/sources"
+hel1574-shell-rail-folders-and-phone.spec.ts:171	tests=1	next=route
+hel1574-shell-rail-folders-and-phone.spec.ts:232	tests=2	next=route
+hel1574-shell-rail-folders-and-phone.spec.ts:34	tests=2	next="/pipelines"
+hel1574-shell-rail-rail-and-list.spec.ts:186	tests=1	next="/dashboards"
+hel1574-shell-rail-rail-and-list.spec.ts:237	tests=1	next="/dashboards"
+hel1575-dashboard-tabs-warm-and-palette-palette.spec.ts:26	tests=1	next=`/dashboards/${ws.dashboards["Tabs A"]}`
+hel1575-dashboard-tabs-warm-and-palette-palette.spec.ts:54	tests=1	next=`/dashboards/${ws.dashboards["Tabs A"]}`
+hel1575-dashboard-tabs-warm-and-palette-palette.spec.ts:93	tests=1	next="/chat"
+hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts:119	tests=1	next=`/dashboards/${ws.dashboards["Tabs A"]}`
+hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts:146	tests=1	next=`/dashboards/${ws.dashboards["Tabs A"]}`
+hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts:162	tests=1	next=`/dashboards/${ws.dashboards["Tabs A"]}`
+hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts:36	tests=1	next=`/dashboards/${ws.dashboards["Tabs A"]}`
+hel1575-dashboard-tabs-warm-and-palette-warm-cache.spec.ts:163	tests=1	next=`/dashboards/${ws.dashboards["Tabs A"]}`
+hel1575-dashboard-tabs-warm-and-palette-warm-cache.spec.ts:87	tests=1	next=`/dashboards/${ws.dashboards["Tabs A"]}`
+hel1575-switch-measurement.spec.ts:85	tests=1	next=waitForTimeout
+hel1578-home-changed-dot.spec.ts:103	tests=5	next=`/dashboards/${id}`
+hel1578-home-page.spec.ts:65	tests=1	next="/home"
+hel1583-home-375.spec.ts:31	tests=4	next="/home"
+hel1584-motion-perf.spec.ts:174	tests=1	next=`/dashboards/${dashboardId}`
+hel1605-row-delete-confirm.spec.ts:151	tests=3	next=route
+hel1605-row-delete-confirm.spec.ts:210	tests=1	next=route
+hel1605-row-delete-confirm.spec.ts:266	tests=1	next=route
+hel1605-row-delete-confirm.spec.ts:89	tests=2	next=route
+hel1615-panel-modal-appearance-save-modal-save.spec.ts:38	tests=1	next="/dashboards"
+hel1633-panel-grid-ready.spec.ts:68	tests=1	next=`/dashboards/${dashboardId}`
+hel1642-home-phone-timeline.spec.ts:135	tests=4	next="/home"
+hel1642-home-phone-timeline.spec.ts:38	tests=6	next="/home"
+hel1657-layout-save-last-saved.spec.ts:12	tests=1	next=`/dashboards/${world.dashboardId}`
+hel1724-panel-stack-ready.spec.ts:47	tests=1	next=`/dashboards/${dashboardId}`
+hel1743-insight-refresh.spec.ts:54	tests=1	next=`/dashboards/${dashboard.id}`
+hel1744-insight-panel-author-and-public-viewer.spec.ts:56	tests=2	next=`/pipelines/${pipeline.id}`
+hel1744-insight-panel-free-tier-upsell.spec.ts:32	tests=1	next=`/dashboards/${dashboard.id}`
+hel1749-home-opening-skeleton-lines.spec.ts:43	tests=4	next="/home"
+hel1818-compact-counter-single-error.spec.ts:93	tests=4	next="/dashboards"
+hel1880-form-enter-submit.spec.ts:103	tests=3	next="/dashboards"
+hel1880-form-enter-submit.spec.ts:129	tests=3	next="/dashboards"
+hel1880-form-enter-submit.spec.ts:156	tests=1	next="/dashboards"
+hel2028-panel-group-editing.spec.ts:15	tests=1	next=`/dashboards/${dashboardId}`
+hel2028-panel-group-editing.spec.ts:86	tests=1	next=`/dashboards/${dashboardId}`
+hel2028-panel-group-roles.spec.ts:16	tests=1	next=`/dashboards/${dashboardId}`
+hel2028-panel-groups.spec.ts:154	tests=1	next=`/dashboards/${dashboardId}`
+hel2028-panel-groups.spec.ts:20	tests=1	next=`/dashboards/${dashboardId}`
+hel2028-panel-groups.spec.ts:252	tests=1	next=`/dashboards/${dashboardId}`
+hel2028-panel-groups.spec.ts:302	tests=1	next=`/dashboards/${dashboardId}`
+hel2028-panel-groups.spec.ts:69	tests=1	next=`/dashboards/${dashboardId}`
+hel2035-resource-folders-layout.spec.ts:142	tests=2	next=toolbar.path
+hel2035-resource-folders-layout.spec.ts:184	tests=1	next="/pipelines"
+hel2035-resource-folders-layout.spec.ts:46	tests=4	next="/pipelines"
+hel2035-resource-folders-layout.spec.ts:95	tests=1	next="/pipelines"
+hel2035-resource-folders.spec.ts:110	tests=2	next="/connectors"
+hel2035-resource-folders.spec.ts:155	tests=1	next="/pipelines"
+hel2035-resource-folders.spec.ts:181	tests=1	next="/pipelines"
+hel2035-resource-folders.spec.ts:34	tests=2	next="/pipelines"
+hel2035-resource-folders.spec.ts:76	tests=2	next="/sources"
+hel2038-converse-cutoff-recovery.spec.ts:74	tests=3	next="/chat"
+hel2039-chat-opens-at-latest.spec.ts:28	tests=10	next="/chat"
+hel2040-assistant-markdown.spec.ts:41	tests=9	next="/chat"
+hel2041-tool-step-sentences.spec.ts:30	tests=4	next="/chat"
+hel2042-proposal-review-summary.spec.ts:45	tests=8	next="/chat"
+hel2047-audit-server-sort.spec.ts:43	tests=4	next="/settings"
+hel2048-home-output-kind-glyph.spec.ts:33	tests=4	next="/home"
+hel2063-quick-launcher-send-fit.spec.ts:73	tests=9	next=path
+hel2064-live-grid-locator.spec.ts:23	tests=1	next=`/dashboards/${dashboardId}`
+hel2075-audit-table-stable-widths.spec.ts:141	tests=2	next="/settings"
+hel2077-shared-pipeline-lists.spec.ts:143	tests=1	next=
+hel2077-shared-pipeline-lists.spec.ts:42	tests=1	next=locator
+hel2078-deeplink-pipelines-list.spec.ts:42	tests=1	next=
+hel2078-deeplink-pipelines-list.spec.ts:76	tests=1	next=
+hel2078-deeplink-pipelines-list.spec.ts:97	tests=1	next=
+hel2078-desktop-unchanged.spec.ts:104	tests=6	next=url(ids)
+hel2078-desktop-unchanged.spec.ts:133	tests=2	next=
+hel2078-folder-header-pinned.spec.ts:118	tests=3	next=`/${path}`
+hel2078-folder-header-pinned.spec.ts:168	tests=3	next=`/${path}`
+hel2078-folder-header-pinned.spec.ts:193	tests=3	next=`/${path}`
+hel2078-folder-header-pinned.spec.ts:247	tests=1	next=url
+hel2078-move-picker-pinned.spec.ts:26	tests=2	next="/sources"
+hel2078-overview-widths.spec.ts:173	tests=2	next=`/${path}`
+hel2078-overview-widths.spec.ts:46	tests=5	next=`/${path}`
+hel2078-phone-sheet-folders.spec.ts:114	tests=2	next="/pipelines"
+hel2078-phone-sheet-folders.spec.ts:176	tests=1	next="/pipelines"
+hel2078-phone-sheet-folders.spec.ts:188	tests=1	next=getByRole
+hel2078-phone-sheet-folders.spec.ts:226	tests=1	next="/sources"
+hel2078-phone-sheet-folders.spec.ts:61	tests=2	next="/dashboards"
+hel2078-phone-sheet-folders.spec.ts:91	tests=2	next="/sources"
+hel2079-move-focus-lists.spec.ts:160	tests=1	next="/sources"
+hel2079-move-focus-lists.spec.ts:65	tests=14	next=`/${kind}`
+hel2079-move-focus-tables.spec.ts:139	tests=1	next="/sources"
+hel2079-move-focus-tables.spec.ts:159	tests=1	next="/pipelines"
+hel2079-move-focus-tables.spec.ts:70	tests=15	next=`/${kind}`
+hel2080-home-glyph-fit.spec.ts:52	tests=4	next="/home"
+hel2082-home-neutral-glyph.spec.ts:34	tests=4	next="/home"
+hel2094-shared-pipelines-palette-recents.spec.ts:186	tests=1	next=evaluate
+hel2096-shared-pipeline-schedule-sidelist.spec.ts:137	tests=1	next=
+hel2096-shared-pipeline-schedule-sidelist.spec.ts:87	tests=1	next=
+hel2097-move-picker-desktop.spec.ts:61	tests=3	next=`/${kind}`
+hel2097-move-picker-desktop.spec.ts:81	tests=3	next=`/${kind}`
+hel2097-move-picker-hit-areas.spec.ts:21	tests=3	next=`/${kind}`
+hel2097-move-picker-sheet-states.spec.ts:54	tests=2	next="/pipelines"
+hel2097-move-picker-sheet.spec.ts:41	tests=11	next=`/${kind}`
+hel2106-empty-folder-width.spec.ts:20	tests=2	next="/sources"
+hel2107-folder-header-heights.spec.ts:128	tests=4	next=`/${path}`
+hel2107-folder-header-heights.spec.ts:209	tests=1	next="/sources"
+hel2107-folder-header-heights.spec.ts:274	tests=2	next="/sources"
+hel2107-folder-header-heights.spec.ts:333	tests=2	next="/sources"
+hel2108-folder-move-error.spec.ts:165	tests=6	next=`/${kind}`
+hel2125-audit-id-focus-ring.spec.ts:41	tests=5	next="/settings"
+hel2171-deleted-panel-edits.spec.ts:20	tests=1	next=`/dashboards/${dashboard.id}`
+hel2171-deleted-panel-edits.spec.ts:90	tests=1	next=`/dashboards/${dashboard.id}`
+hel2172-warm-output-settings-draft.spec.ts:49	tests=1	next=`/dashboards/${id}`
+hel2172-warm-output-settings-draft.spec.ts:66	tests=1	next=`/dashboards/${id}`
+hel2172-warm-output-settings-elsewhere.spec.ts:28	tests=1	next=`/dashboards/${id}`
+hel2172-warm-output-settings-elsewhere.spec.ts:59	tests=1	next=`/dashboards/${id}`
+hel2172-warm-output-settings-elsewhere.spec.ts:96	tests=1	next=`/dashboards/${id}`
+hel2172-warm-output-settings-this-tab.spec.ts:29	tests=1	next=`/dashboards/${id}`
+hel2172-warm-output-settings-this-tab.spec.ts:44	tests=1	next=`/dashboards/${id}`
+hel2172-warm-output-settings-this-tab.spec.ts:60	tests=1	next=`/dashboards/${id}`
+hel2172-warm-output-settings-this-tab.spec.ts:74	tests=1	next=`/dashboards/${id}`
+hel2185-picker-url-fast-back.spec.ts:26	tests=3	next=`/dashboards/${ids["Pick A"]}`
+hel2185-picker-url-fast-back.spec.ts:40	tests=3	next=`/dashboards/${ids["Pick A"]}`
+hel2185-picker-url-lifecycle.spec.ts:116	tests=1	next="/dashboards"
+hel2185-picker-url-lifecycle.spec.ts:133	tests=1	next=`/dashboards/${ids["Pick A"]}`
+hel2185-picker-url-lifecycle.spec.ts:30	tests=1	next=`/dashboards/${ids["Pick A"]}`
+hel2185-picker-url-lifecycle.spec.ts:48	tests=1	next=`/dashboards/${ids["Pick A"]}`
+hel2185-picker-url-lifecycle.spec.ts:66	tests=1	next=`/dashboards/${ids["Pick A"]}`
+hel2185-picker-url-lifecycle.spec.ts:94	tests=1	next="/dashboards/00000000-0000-4000-8000-000
+hel2185-picker-url-picks.spec.ts:106	tests=1	next="/dashboards"
+hel2185-picker-url-picks.spec.ts:33	tests=2	next=`/dashboards/${ids["Pick A"]}`
+hel2185-picker-url-picks.spec.ts:59	tests=1	next=`/dashboards/${ids["Pick A"]}`
+hel2185-picker-url-picks.spec.ts:85	tests=1	next=`/dashboards/${ids["Pick A"]}`
+hel2269-run-while-stream-opens.spec.ts:112	tests=1	next=`/dashboards/${dash.id}`
+hel2269-run-while-stream-opens.spec.ts:18	tests=2	next=`/dashboards/${seeded.dashboardId}`
+hel503-palette-global-resource-search.spec.ts:22	tests=6	next="/dashboards"
+hel572-chart-click-drilldown.spec.ts:187	tests=1	next="/dashboards"
+hel572-chart-click-drilldown.spec.ts:229	tests=1	next="/dashboards"
+hel572-chart-click-drilldown.spec.ts:273	tests=1	next="/dashboards"
+hel588-cross-filter-panels-fullscreen-inspect.spec.ts:36	tests=1	next="/dashboards"
+hel588-cross-filter-panels-table-narrowing-and-indicator.spec.ts:207	tests=1	next="/dashboards"
+hel588-cross-filter-panels-table-narrowing-and-indicator.spec.ts:287	tests=1	next="/dashboards"
+hel588-cross-filter-panels-truncation-disclosure.spec.ts:34	tests=1	next="/dashboards"
+support/hel1566-chart-defaults.ts:195	tests=19	next=`/dashboards/${dash.id}`
+support/hel1573-motion-primitives.ts:164	tests=4	next="/settings"
+support/hel1575-dashboard-tabs.ts:306	tests=13	next=`/dashboards/${ws.dashboards["Tabs A"]}`
+support/hel1584-motion-surfaces.ts:22	tests=10	next="/settings"
+support/hel1746-ask-ui.ts:156	tests=29	next=`/dashboards/${dashboardId}` ; `/pipelines/${world.pipeline}` ; "/chat"
+support/hel2043-proposal-card.ts:155	tests=154	next=typeof options.startAt === "function" ? 
+support/homeLoadProbe.ts:42	tests=50	next="/home"
+
+## goto-next: 121 call sites
+hel1521-lane-picker-dependents.spec.ts:17	tests=1	next=`/pipelines/${pipeline.id}`
+hel1572-appearance-preferences-type-style-no-flash.spec.ts:135	tests=1	next="/dashboards"
+hel1572-appearance-preferences-type-style-no-flash.spec.ts:41	tests=1	next="/dashboards"
+hel1572-appearance-preferences-type-style-saves.spec.ts:102	tests=1	next="/settings"
+hel1572-appearance-preferences-type-style-saves.spec.ts:150	tests=2	next="/settings"
+hel1579-pipeline-spine-layout-layout-and-accent.spec.ts:56	tests=1	next=`/pipelines/${pipelineId}`
+hel1579-pipeline-spine-layout-layout-and-accent.spec.ts:92	tests=1	next=`/pipelines/${pipelineId}`
+hel1579-pipeline-spine-layout-selection-and-sweep.spec.ts:101	tests=1	next=`/pipelines/${pipelineId}`
+hel1579-pipeline-spine-layout-selection-and-sweep.spec.ts:56	tests=1	next=`/pipelines/${pipelineId}`
+hel1579-pipeline-spine-layout-selection-and-sweep.spec.ts:80	tests=1	next=`/pipelines/${pipelineId}`
+hel1583-refresh-line-no-shift.spec.ts:122	tests=2	next=`/dashboards/${dash.id}`
+hel1583-refresh-line-no-shift.spec.ts:56	tests=2	next=`/dashboards/${dash.id}`
+hel1628-source-sample-label.spec.ts:113	tests=1	next=`/pipelines/${pipelineId}`
+hel1631-draft-mode-burst-discard-save.spec.ts:146	tests=1	next=`/pipelines/${pipelineId}`
+hel1631-draft-mode-burst-discard-save.spec.ts:229	tests=1	next=`/pipelines/${pipelineId}`
+hel1631-draft-mode-burst-discard-save.spec.ts:94	tests=1	next=`/pipelines/${pipelineId}`
+hel1631-draft-mode-server-step-and-navigation.spec.ts:105	tests=1	next=`/pipelines/${pipelineId}`
+hel1631-draft-mode-server-step-and-navigation.spec.ts:142	tests=1	next=`/pipelines/${pipelineId}`
+hel1631-draft-mode-server-step-and-navigation.spec.ts:173	tests=1	next="/pipelines"
+hel1631-draft-mode-server-step-and-navigation.spec.ts:194	tests=1	next="/pipelines"
+hel1631-draft-mode-server-step-and-navigation.spec.ts:229	tests=1	next=`/pipelines/${pipelineId}`
+hel1631-draft-mode-server-step-and-navigation.spec.ts:248	tests=1	next=`/pipelines/${pipelineId}`
+hel1631-draft-mode-server-step-and-navigation.spec.ts:53	tests=1	next=`/pipelines/${pipelineId}`
+hel1632-live-output-baseline-burst-and-stale.spec.ts:126	tests=1	next=`/pipelines/${pipelineId}`
+hel1632-live-output-baseline-burst-and-stale.spec.ts:48	tests=1	next=`/pipelines/${pipelineId}`
+hel1632-live-output-server-step-and-screenshots.spec.ts:46	tests=1	next=`/pipelines/${pipelineId}`
+hel1632-live-output-server-step-and-screenshots.spec.ts:73	tests=1	next=`/pipelines/${pipelineId}`
+hel1646-skeleton-refresh-slot.spec.ts:243	tests=2	next=`/dashboards/${ids.fedId}`
+hel1646-skeleton-refresh-slot.spec.ts:267	tests=2	next=`/dashboards/${ids.mdId}`
+hel1646-skeleton-refresh-slot.spec.ts:302	tests=2	next=`/dashboards/${fromId}`
+hel1646-skeleton-refresh-slot.spec.ts:365	tests=1	next=`/dashboards/${ids.soloId}`
+hel1648-pipeline-scoped-source-sample.spec.ts:41	tests=1	next="/home"
+hel1661-grantee-source-banner.spec.ts:27	tests=1	next="/home"
+hel1661-viewer-run-controls.spec.ts:25	tests=1	next="/home"
+hel1661-viewer-run-controls.spec.ts:65	tests=1	next="/home"
+hel1668-editor-phone-refresh.spec.ts:48	tests=2	next="/home"
+hel1668-phone-sheet.spec.ts:72	tests=3	next=`/pipelines/${pipelineId}?step=${steps[1
+hel1684-draft-structural-phone-and-kept.spec.ts:111	tests=1	next="/pipelines"
+hel1684-draft-structural-phone-and-kept.spec.ts:51	tests=1	next="/pipelines"
+hel1685-draft-polish.spec.ts:258	tests=1	next=`/pipelines/${pipelineId}`
+hel1705-live-output-refresh.spec.ts:136	tests=1	next=`/pipelines/${pipelineId}`
+hel1705-live-output-refresh.spec.ts:181	tests=2	next=`/pipelines/${pipelineId}`
+hel1705-live-output-refresh.spec.ts:247	tests=1	next=`/dashboards/${dashboard.id}`
+hel1733-draft-outputs-shapes-drafts-kept-drafts.spec.ts:109	tests=1	next="/pipelines"
+hel1733-draft-outputs-shapes-drafts-kept-drafts.spec.ts:52	tests=1	next="/pipelines"
+hel1750-actions-menu-viewport-fit.spec.ts:232	tests=1	next=`/pipelines/${pipelineId}`
+hel1756-popover-viewport-fit-appearance-editor.spec.ts:123	tests=1	next=`/dashboards/${id}`
+hel1756-popover-viewport-fit-appearance-editor.spec.ts:147	tests=2	next=`/dashboards/${id}`
+hel1756-popover-viewport-fit-appearance-editor.spec.ts:181	tests=2	next=`/dashboards/${id}`
+hel1756-popover-viewport-fit-appearance-editor.spec.ts:71	tests=4	next=`/dashboards/${id}`
+hel1756-popover-viewport-fit-provenance-popover.spec.ts:130	tests=1	next=`/dashboards/${dashboardId}`
+hel1756-popover-viewport-fit-provenance-popover.spec.ts:164	tests=1	next=`/dashboards/${dashboardId}`
+hel1756-popover-viewport-fit-provenance-popover.spec.ts:204	tests=1	next=`/dashboards/${dashboardId}`
+hel1756-popover-viewport-fit-provenance-popover.spec.ts:76	tests=3	next=`/dashboards/${dashboardId}`
+hel1759-popover-keyboard-focus.spec.ts:117	tests=1	next=`/dashboards/${id}`
+hel1759-popover-keyboard-focus.spec.ts:136	tests=2	next=`/dashboards/${id}`
+hel1759-popover-keyboard-focus.spec.ts:201	tests=2	next=`/dashboards/${id}`
+hel1759-popover-keyboard-focus.spec.ts:316	tests=2	next=`/dashboards/${id}`
+hel1762-popover-clears-bottom-nav.spec.ts:157	tests=4	next=`/dashboards/${dashboardId}`
+hel1762-popover-clears-bottom-nav.spec.ts:190	tests=2	next=`/pipelines/${pipelineId}`
+hel1794-viewer-read-only-scan-self-test-and-editor.spec.ts:38	tests=1	next="/home"
+hel1794-viewer-read-only-scan-self-test-and-editor.spec.ts:76	tests=1	next="/home"
+hel1794-viewer-read-only-viewer-flow.spec.ts:294	tests=2	next="/home"
+hel1837-grantee-schedule-chip.spec.ts:34	tests=2	next="/home"
+hel1838-viewer-beta-upsell.spec.ts:37	tests=4	next="/home"
+hel2010-source-warning-spacing.spec.ts:156	tests=2	next=`/sources/${rest.id}`
+hel2010-source-warning-spacing.spec.ts:260	tests=2	next="/sources"
+hel2010-source-warning-spacing.spec.ts:313	tests=2	next="/sources"
+hel2034-button-groups.spec.ts:32	tests=1	next="/sources"
+hel2034-button-groups.spec.ts:79	tests=1	next="/sources"
+hel2034-panel-header-box.spec.ts:59	tests=1	next="/sources"
+hel2034-steps-lane-clearance.spec.ts:33	tests=2	next="/sources"
+hel2054-confirm-row-narrow.spec.ts:137	tests=1	next=`/sources/${source.id}`
+hel2083-image-background.spec.ts:168	tests=1	next=`/dashboards/${board.dashboardId}`
+hel2181-add-source-brand-tiles.spec.ts:36	tests=1	next="/sources"
+hel2181-add-source-brand-tiles.spec.ts:72	tests=1	next="/sources"
+hel2213-rest-connector-list-failure.spec.ts:38	tests=4	next="/sources"
+hel2213-rest-connector-list-failure.spec.ts:75	tests=1	next="/sources"
+hel2216-feature-flag-sheets-tile.spec.ts:32	tests=1	next="/sources"
+hel2225-add-source-row-cap-notice.spec.ts:138	tests=1	next="/sources"
+hel2225-add-source-row-cap-notice.spec.ts:159	tests=1	next="/sources"
+hel2225-add-source-row-cap-notice.spec.ts:173	tests=4	next="/sources"
+hel2227-sheets-edit-range.spec.ts:36	tests=1	next=`/sources/${sourceId}`
+hel2235-edit-source-row-cap-notice.spec.ts:109	tests=1	next=`/sources/${sourceId}`
+hel2257-twitch-source.spec.ts:35	tests=1	next="/sources"
+hel2271-signed-webhook.spec.ts:136	tests=1	next="/sources"
+hel2271-signed-webhook.spec.ts:86	tests=1	next="/sources"
+hel2286-dataset-rows-load-error.spec.ts:102	tests=1	next=`/sources/${id}`
+hel2288-billed-samples-on-request.spec.ts:21	tests=1	next=`/pipelines/${pipelineId}`
+hel2288-billed-samples-on-request.spec.ts:65	tests=1	next=`/pipelines/${pipelineId}`
+hel514-google-sheets-connector-list.spec.ts:118	tests=2	next="/sources"
+hel514-google-sheets-connector-list.spec.ts:26	tests=2	next="/sources"
+hel514-google-sheets-connector-list.spec.ts:64	tests=2	next="/sources"
+hel514-google-sheets-form.spec.ts:25	tests=2	next="/sources"
+hel514-google-sheets-form.spec.ts:49	tests=2	next="/sources"
+hel514-google-sheets-form.spec.ts:89	tests=2	next="/sources"
+hel514-google-sheets-return.spec.ts:109	tests=1	next="/sources"
+hel514-google-sheets-return.spec.ts:141	tests=1	next="/sources"
+hel514-google-sheets-return.spec.ts:30	tests=2	next="/sources"
+hel527-bigquery-source.spec.ts:102	tests=1	next="/sources"
+hel527-bigquery-source.spec.ts:120	tests=1	next="/sources"
+hel527-bigquery-source.spec.ts:157	tests=1	next="/sources"
+hel527-bigquery-source.spec.ts:36	tests=2	next="/sources"
+hel527-bigquery-source.spec.ts:61	tests=1	next="/sources"
+hel542-snowflake-source.spec.ts:25	tests=1	next="/sources"
+hel564-gcs-source.spec.ts:28	tests=1	next="/sources"
+hel568-s3-source.spec.ts:25	tests=1	next="/sources"
+hel583-multi-object-source.spec.ts:77	tests=4	next="/sources"
+hel587-newest-object-source.spec.ts:80	tests=4	next="/sources"
+hel604-webhook-source.spec.ts:37	tests=1	next="/sources"
+hel604-webhook-source.spec.ts:64	tests=1	next="/sources"
+hel606-incremental-sync.spec.ts:41	tests=1	next="/sources"
+hel813-mobile-touch-target-floor.spec.ts:151	tests=4	next="/settings"
+hel813-mobile-touch-target-floor.spec.ts:184	tests=4	next="/settings"
+hel813-mobile-touch-target-floor.spec.ts:202	tests=4	next="/sources"
+hel813-mobile-touch-target-floor.spec.ts:324	tests=4	next="/connectors"
+support/hel1583-glass-nav/basics.ts:29	tests=18	next=path
+support/hel1608-spine-count-overlap.ts:9	tests=5	next=`/pipelines/${pipelineId}`
+support/hel2034-add-source-suite.ts:197	tests=2	next="/sources"
+support/hel2034-add-source-suite.ts:216	tests=2	next="/sources"
+support/hel2034-add-source-suite.ts:227	tests=2	next="/sources"
+
+## shell KEEP: 1 call sites
+hel1562-landing-page.spec.ts:59	tests=1	next=evaluate
+
+## needs-page: 100 call sites
+hel1572-appearance-preferences-type-style-no-flash.spec.ts:63	tests=1	next=evaluate
+hel1572-appearance-preferences-type-style-no-flash.spec.ts:97	tests=1	next=
+hel1572-appearance-preferences-type-style-saves.spec.ts:39	tests=1	next=
+hel1574-shell-rail-rail-and-list.spec.ts:27	tests=3	next=getByRole
+hel1574-shell-rail-rail-and-list.spec.ts:67	tests=1	next=locator
+hel1574-shell-rail-rail-and-list.spec.ts:85	tests=1	next=locator
+hel1578-home-page.spec.ts:35	tests=1	next=getByRole
+hel1578-home-page.spec.ts:55	tests=1	next=getByRole
+hel1579-pipeline-spine-layout-layout-and-accent.spec.ts:115	tests=4	next=evaluate
+hel1579-pipeline-spine-layout-layout-and-accent.spec.ts:157	tests=1	next=evaluate
+hel1579-pipeline-spine-layout-selection-and-sweep.spec.ts:129	tests=1	next=evaluate
+hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts:173	tests=1	next=evaluate
+hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts:219	tests=1	next=evaluate
+hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts:272	tests=1	next=evaluate
+hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts:42	tests=1	next=evaluate
+hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts:58	tests=1	next=evaluate
+hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts:72	tests=1	next=evaluate
+hel1582-mobile-pipeline-fit-and-touch-touch-floor-and-states.spec.ts:110	tests=3	next=evaluate
+hel1582-mobile-pipeline-fit-and-touch-touch-floor-and-states.spec.ts:135	tests=1	next=evaluate
+hel1582-mobile-pipeline-fit-and-touch-touch-floor-and-states.spec.ts:149	tests=1	next=evaluate
+hel1582-mobile-pipeline-fit-and-touch-touch-floor-and-states.spec.ts:197	tests=1	next=evaluate
+hel1582-mobile-pipeline-fit-and-touch-touch-floor-and-states.spec.ts:246	tests=1	next=evaluate
+hel1582-mobile-pipeline-fit-and-touch-touch-floor-and-states.spec.ts:43	tests=3	next=evaluate
+hel1582-mobile-pipeline-motion-and-states-sheet-motion-and-probes.spec.ts:199	tests=1	next=evaluate
+hel1582-mobile-pipeline-motion-and-states-sheet-motion-and-probes.spec.ts:243	tests=2	next=evaluate
+hel1582-mobile-pipeline-motion-and-states-sheet-motion-and-probes.spec.ts:326	tests=1	next=evaluate
+hel1582-mobile-pipeline-motion-and-states-sheet-motion-and-probes.spec.ts:357	tests=1	next=evaluate
+hel1582-mobile-pipeline-motion-and-states-sheet-motion-and-probes.spec.ts:36	tests=1	next=evaluate
+hel1582-mobile-pipeline-motion-and-states-state-contrast.spec.ts:173	tests=1	next=evaluate
+hel1582-mobile-pipeline-motion-and-states-state-contrast.spec.ts:47	tests=1	next=evaluate
+hel1585-document-never-scrolls-guard-preconditions.spec.ts:46	tests=1	next=evaluate
+hel1585-document-never-scrolls-route-tour.spec.ts:138	tests=2	next=reload
+hel1628-source-sample-label.spec.ts:152	tests=1	next=evaluate
+hel1628-source-sample-label.spec.ts:211	tests=1	next=evaluate
+hel1668-header-meta.spec.ts:25	tests=6	next=evaluate
+hel1668-header-meta.spec.ts:83	tests=2	next=evaluate
+hel1668-phone-sheet.spec.ts:189	tests=3	next=evaluate
+hel1668-phone-sheet.spec.ts:222	tests=3	next=evaluate
+hel1668-phone-sheet.spec.ts:41	tests=3	next=evaluate
+hel1668-phone-sheet.spec.ts:92	tests=3	next=evaluate
+hel1668-schema-panel-copy.spec.ts:118	tests=2	next=evaluate
+hel1668-schema-panel-copy.spec.ts:178	tests=1	next=evaluate
+hel1668-schema-panel-copy.spec.ts:260	tests=5	next=evaluate
+hel1668-schema-panel-copy.spec.ts:50	tests=2	next=evaluate
+hel1668-schema-panel-copy.spec.ts:79	tests=2	next=evaluate
+hel1675-shared-hover.spec.ts:310	tests=2	next=evaluate
+hel1675-shared-hover.spec.ts:362	tests=2	next=evaluate
+hel1684-draft-structural-phone-and-kept.spec.ts:151	tests=1	next=evaluate
+hel1684-draft-structural-phone-and-kept.spec.ts:189	tests=1	next=evaluate
+hel1684-draft-structural-phone-and-kept.spec.ts:72	tests=1	next=evaluate
+hel1685-draft-polish.spec.ts:116	tests=1	next=evaluate
+hel1685-draft-polish.spec.ts:156	tests=2	next=evaluate
+hel1685-draft-polish.spec.ts:212	tests=1	next=evaluate
+hel1704-narrow-preview-title.spec.ts:66	tests=1	next=evaluate
+hel1733-draft-outputs-shapes-drafts-kept-drafts.spec.ts:146	tests=1	next=evaluate
+hel1733-draft-outputs-shapes-drafts-kept-drafts.spec.ts:179	tests=1	next=evaluate
+hel1733-draft-outputs-shapes-drafts-kept-drafts.spec.ts:213	tests=1	next=evaluate
+hel1733-draft-outputs-shapes-drafts-kept-drafts.spec.ts:71	tests=1	next=evaluate
+hel1733-draft-outputs-shapes-drafts-live-output-and-discard.spec.ts:116	tests=1	next=evaluate
+hel1733-draft-outputs-shapes-drafts-live-output-and-discard.spec.ts:169	tests=4	next=evaluate
+hel1733-draft-outputs-shapes-drafts-live-output-and-discard.spec.ts:40	tests=1	next=evaluate
+hel1733-draft-outputs-shapes-drafts-live-output-and-discard.spec.ts:74	tests=1	next=evaluate
+hel1734-draft-roots-add-and-remove.spec.ts:42	tests=2	next=evaluate
+hel1734-draft-roots-add-and-remove.spec.ts:81	tests=2	next=evaluate
+hel1734-draft-roots-discard-keep-and-screenshots.spec.ts:34	tests=1	next=evaluate
+hel1734-draft-roots-discard-keep-and-screenshots.spec.ts:56	tests=1	next=evaluate
+hel1734-draft-roots-discard-keep-and-screenshots.spec.ts:93	tests=1	next=evaluate
+hel1735-feature-hover-desktop-hover.spec.ts:261	tests=4	next=evaluate
+hel1735-feature-hover-row-actions-reveal.spec.ts:61	tests=2	next=evaluate
+hel1735-feature-hover-touch-tap.spec.ts:36	tests=4	next=evaluate
+hel1752-output-editor-footer-fit.spec.ts:266	tests=2	next=evaluate
+hel1752-output-editor-footer-fit.spec.ts:282	tests=2	next=evaluate
+hel1752-output-editor-footer-fit.spec.ts:301	tests=1	next=evaluate
+hel1752-output-editor-footer-fit.spec.ts:319	tests=1	next=evaluate
+hel1763-output-editor-preview-scroll.spec.ts:150	tests=4	next=evaluate
+hel1763-output-editor-preview-scroll.spec.ts:170	tests=1	next=evaluate
+hel1775-output-editor-chart-fills-card.spec.ts:88	tests=4	next=evaluate
+hel1790-hover-probe.spec.ts:35	tests=2	next=evaluate
+hel1822-auto-run-trigger-badge.spec.ts:64	tests=2	next=evaluate
+hel1905-deleted-output-preview.spec.ts:69	tests=2	next=evaluate
+hel2033-pipeline-resizable-panes-fit-and-chart.spec.ts:32	tests=9	next=evaluate
+hel2257-twitch-source.spec.ts:26	tests=5	next=evaluate ; 
+hel2271-signed-webhook.spec.ts:188	tests=1	next=evaluate
+hel2286-dataset-rows-load-error.spec.ts:49	tests=1	next=getByRole
+hel514-google-sheets-return.spec.ts:166	tests=1	next=
+hel542-snowflake-source.spec.ts:40	tests=1	next=reload
+hel568-s3-source.spec.ts:40	tests=1	next=reload
+hel604-webhook-source.spec.ts:140	tests=1	next=evaluate
+hel604-webhook-source.spec.ts:207	tests=1	next=getByRole
+hel606-incremental-sync.spec.ts:102	tests=1	next=evaluate
+hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts:239	tests=4	next=evaluate
+hel908-tail-attach.spec.ts:47	tests=4	next=evaluate
+support/hel1582Phone/c8.ts:21	tests=2	next=evaluate
+support/hel1582Phone/maximal.ts:25	tests=3	next=evaluate
+support/hel1684-draft-structural/mode.ts:39	tests=15	next=evaluate
+support/hel1684-draft-structural/mode.ts:93	tests=6	next=evaluate
+support/hel1733-draft-outputs-shapes/mode.ts:39	tests=18	next=evaluate
+support/hel1733-draft-outputs-shapes/mode.ts:83	tests=1	next=evaluate
+support/modalScrollExtent/suite.ts:103	tests=2	next=getByRole
+support/modalScrollExtent/suite.ts:46	tests=14	next=evaluate
+
+## goto-next KEEP: 6 call sites
+hel1577-session-check-failure.spec.ts:15	tests=5	next="/dashboards"
+hel1634-logout-user-switch.spec.ts:121	tests=1	next=`/dashboards/${wsA.dashboard}`
+hel1715-email-verification-states.spec.ts:161	tests=4	next="/verify-email"
+hel1715-email-verification.spec.ts:180	tests=1	next="/home"
+hel1715-email-verification.spec.ts:326	tests=1	next="/settings#beta-access"
+hel1715-email-verification.spec.ts:69	tests=4	next="/home"
+
+## blank, separate call KEEP: 4 call sites
+hel1715-email-verification-states.spec.ts:135	tests=2	next=blank
+hel1715-email-verification-states.spec.ts:79	tests=4	next=blank
+hel1715-email-verification.spec.ts:104	tests=1	next=blank
+hel1715-email-verification.spec.ts:161	tests=1	next=blank
+
+## goto-next+needs-page: 4 call sites
+hel2033-pipeline-resizable-panes-handles.spec.ts:27	tests=16	next=evaluate ; `/pipelines/${pipelineId}`
+hel2283-twitch-reconnect-disconnect.spec.ts:93	tests=18	next=evaluate ; "/settings"
+hel2283-twitch-reconnect-disconnect.spec.ts:94	tests=18	next=evaluate ; "/settings"
+support/hel2029-backgrounds.ts:114	tests=109	next=`/dashboards/${dashboardId}` ; evaluate ; `/dashboards/${board.dashboardId}` ; `/dashboards/${id}`
+
+## tests that open "/"
+hel1562-landing-page.spec.ts:49 no-ui-login
+hel1562-landing-page.spec.ts:55 shell
+hel1562-landing-page.spec.ts:81 no-ui-login
+hel1562-landing-page.spec.ts:93 no-ui-login
+hel1562-landing-page.spec.ts:112 no-ui-login
+hel1562-landing-page.spec.ts:122 no-ui-login
+hel1562-landing-page.spec.ts:134 no-ui-login
+hel1562-landing-page.spec.ts:149 no-ui-login
+hel1562-landing-page.spec.ts:164 no-ui-login
+hel1591-landing-hotspots.spec.ts:68 no-ui-login
+hel2094-shared-pipelines-palette-recents.spec.ts:156 shell-then-blank

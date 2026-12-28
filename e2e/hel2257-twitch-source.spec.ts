@@ -32,7 +32,7 @@ test.describe("HEL-2257 Twitch source", () => {
     request,
   }) => {
     test.setTimeout(120_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "off" });
+    await registerAndLogin(page, request, { ...AUTH, label: "off", isolate: true });
     const dialog = await openAddSource(page);
     await expect(dialog.getByRole("radio", { name: "REST API" })).toBeVisible();
     await expect(dialog.getByRole("radio", { name: "Twitch" })).toHaveCount(0);

@@ -1,0 +1,13 @@
+diff --git a/backend/src/main/scala/com/helio/domain/engine/SchemaInferenceEngine.scala b/backend/src/main/scala/com/helio/domain/engine/SchemaInferenceEngine.scala
+index d08106ccf..742fcbde1 100644
+--- a/backend/src/main/scala/com/helio/domain/engine/SchemaInferenceEngine.scala
++++ b/backend/src/main/scala/com/helio/domain/engine/SchemaInferenceEngine.scala
+@@ -174,7 +174,7 @@ object SchemaInferenceEngine {
+             // (design D7), not StringType. HEL-868: it also increments nothing, so it makes the
+             // path nullable by the same arithmetic as absence does.
+             m.updated(path, prior)
+-          case _ if prior.dataType.contains(DataFieldType.StringType) =>
++          case _ if prior.dataType.exists(t => t == DataFieldType.StringType || t == DataFieldType.TimestampType) =>
+             // HEL-2284: joining string with any type is string, so the value is counted but not typed (typing text tries four date formats).
+             m.updated(path, prior.copy(presentNonNullCount = prior.presentNonNullCount + 1))
+           case other =>

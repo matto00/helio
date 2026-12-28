@@ -12,7 +12,12 @@ import { setUserTierForTest } from "./support/historySeed";
 // tier only). No storage endpoint is contacted: nothing is submitted, the sources are seeded rows, and the preview answer is stubbed in the
 // browser. A single-object preview is stubbed the way the endpoint answers it today: raw rows, a nested object left as it is.
 
-const AUTH = { prefix: "hel587", displayName: "HEL-587", domain: "example.test" } as const;
+const AUTH = {
+  prefix: "hel587",
+  displayName: "HEL-587",
+  domain: "example.test",
+  isolate: true,
+} as const;
 
 const VENDORS = [
   { tile: "Google Cloud Storage", id: "gcs", permission: "storage.objects.list" },

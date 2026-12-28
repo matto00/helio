@@ -22,7 +22,7 @@ async function openAddSource(page: Page) {
 test.describe("HEL-568 Amazon S3 source", () => {
   test("a free user sees no tile and /me says off", async ({ page, request }) => {
     test.setTimeout(120_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "s3-free" });
+    await registerAndLogin(page, request, { ...AUTH, label: "s3-free", isolate: true });
     const me = (await (await request.get("/api/auth/me")).json()) as {
       features: Record<string, boolean>;
     };

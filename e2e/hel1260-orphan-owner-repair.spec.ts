@@ -11,7 +11,13 @@ import { LIVE_GRID_ITEMS, waitForPanelGrid } from "./support/panelGridReady";
 const CSRF = { "X-Helio-Requested-With": "1" };
 const BREAKPOINTS = ["lg", "md", "sm", "xs"] as const;
 
-const AUTH = { prefix: "hel1260", displayName: "HEL-1260", logEmail: false } as const;
+// `isolate`: no app page runs while a test seeds, so the explicit open is the only app load.
+const AUTH = {
+  prefix: "hel1260",
+  displayName: "HEL-1260",
+  logEmail: false,
+  isolate: true,
+} as const;
 
 async function storedLayout(request: APIRequestContext, dashboardId: string) {
   const res = await request.get("/api/dashboards");
@@ -73,9 +79,8 @@ for (const theme of ["light", "dark"] as const) {
     });
     const { email } = await registerAndLogin(page, request, AUTH);
     console.log(`[HEL-1260 e2e] throwaway user: ${email}`);
-    // After login the page is live on `/home`, whose mount fetches race the API seeding below and can
-    // observe the orphan and repair it there. Idle the page so the explicit open is the only app load.
-    await page.goto("about:blank");
+    // A live `/home` would race the API seeding below and could observe the orphan and repair it there; the
+    // sign-in leaves the page on about:blank (AUTH's `isolate`).
 
     const dash = await request.post("/api/dashboards", {
       data: { name: `HEL-1260 orphan ${theme}` },
@@ -149,8 +154,6 @@ for (const theme of ["light", "dark"] as const) {
     });
     const { email } = await registerAndLogin(page, request, AUTH);
     console.log(`[HEL-1260 e2e] throwaway user: ${email}`);
-    // Idle the page so no app code runs while the dashboard is seeded (see the orphan test).
-    await page.goto("about:blank");
 
     const dash = await request.post("/api/dashboards", {
       data: { name: `HEL-1260 ui create ${theme}` },

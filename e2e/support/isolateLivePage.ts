@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import { signInWithCookie } from "./cookieSignIn";
 
 // HEL-1289 / HEL-1300 — the seed-while-`/home`-is-live race.
 //
@@ -13,7 +14,8 @@ import type { Page } from "@playwright/test";
 // `page.goto(<app route>)` is the first app load that can see the seed. The session cookie lives in
 // the browser context and `addInitScript` re-applies on the next goto, so nothing else changes.
 //
-// Call it right after a UI login and before any API seeding.
+// Call it right after a UI login and before any API seeding. (`loginThenIsolate` signs in by cookie and never
+// loads an app page, so it has nothing to isolate from.)
 //
 // HAZARD: `about:blank` has no app origin. Never follow it with `page.reload()` (it reloads a blank
 // page), `page.evaluate`, or a localStorage step before the next app-origin `page.goto`. Where a spec
@@ -39,11 +41,12 @@ export async function uiLogin(
   await page.waitForURL("/home", { waitUntil: "domcontentloaded" });
 }
 
-/** The UI login (`uiLogin`), then idle the post-login `/home` on `about:blank`. */
+/** Sign in with the page left on `about:blank`. HEL-2300: by cookie (`signInWithCookie`), not the form, so no
+ *  app page ever loads here and nothing is written to browser storage. A test that needs the form's leftovers,
+ *  or whose subject is signing in or out, calls `uiLogin` (or passes `form: true` to `registerAndLogin`). */
 export async function loginThenIsolate(
   page: Page,
   credentials: { email: string; password: string },
 ): Promise<void> {
-  await uiLogin(page, credentials);
-  await isolateLivePage(page);
+  await signInWithCookie(page, credentials);
 }

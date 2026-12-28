@@ -1,0 +1,122 @@
+// One-off proofs for HEL-2300 (design D2). Scratch only: never committed.
+import { createServer, type Server } from "node:http";
+import type { AddressInfo } from "node:net";
+import { expect, request as apiRequests, test, type Page } from "@playwright/test";
+import { registerUser, uniqueEmail } from "./support/auth";
+import { signInWithCookie } from "./support/cookieSignIn";
+import { uiLogin } from "./support/isolateLivePage";
+
+const AUTH = { prefix: "hel2300p", displayName: "HEL-2300 proof" };
+const BASE = `http://localhost:${process.env.DEV_PORT}`;
+
+async function whoOnThePage(page: Page): Promise<string> {
+  await page.goto("/dashboards");
+  await expect(page.getByRole("button", { name: "Add dashboard" })).toBeVisible();
+  // asked by the loaded app's own document, with the browser's cookie
+  return page.evaluate(async () => {
+    const res = await fetch("/api/auth/me", { credentials: "include" });
+    return `${res.status} ${((await res.json()) as { email: string }).email}`;
+  });
+}
+
+async function signedInRows(page: Page): Promise<{ signedIn: number; registered: number }> {
+  const res = await page.request.get("/api/audit-events?limit=100");
+  expect(res.status()).toBe(200);
+  const text = await res.text();
+  return {
+    signedIn: (text.match(/"auth\.login"/g) ?? []).length,
+    registered: (text.match(/"auth\.register"/g) ?? []).length,
+  };
+}
+
+test("a: two pages, two users, each page is signed in as its own", async ({ browser }) => {
+  const users: { email: string; password: string; page: Page }[] = [];
+  for (const label of ["one", "two"]) {
+    const api = await apiRequests.newContext({ baseURL: BASE });
+    const credentials = await registerUser(api, { ...AUTH, label });
+    const context = await browser.newContext({ baseURL: BASE });
+    users.push({ ...credentials, page: await context.newPage() });
+  }
+  for (const user of users) await signInWithCookie(user.page, user);
+  for (const user of users) {
+    expect(user.page.url()).toBe("about:blank");
+    const who = await whoOnThePage(user.page);
+    console.log(`PROOF-A asked=${user.email} page answers=${who}`);
+    expect(who).toBe(`200 ${user.email}`);
+    const rows = await signedInRows(user.page);
+    console.log(`PROOF-A audit rows: ${JSON.stringify(rows)}`);
+    expect(rows).toEqual({ signedIn: 1, registered: 1 });
+  }
+});
+
+test("b1: RED wrong password (expected to fail with the helper's message)", async ({
+  page,
+  request,
+}) => {
+  const credentials = await registerUser(request, AUTH);
+  await signInWithCookie(page, { email: credentials.email, password: "not-the-password-1" });
+});
+
+test("b1b: RED an email nobody registered", async ({ page }) => {
+  await signInWithCookie(page, { email: uniqueEmail("hel2300p", "nobody"), password: "x".repeat(12) });
+});
+
+/** A fake sign-in server on a free loopback port: always 200 for `email`, with the given Set-Cookie (or none). */
+async function fakeSignIn(email: string, setCookie: string | undefined): Promise<Server> {
+  const server = createServer((_req, res) => {
+    res.writeHead(200, {
+      "content-type": "application/json",
+      ...(setCookie ? { "set-cookie": setCookie } : {}),
+    });
+    res.end(JSON.stringify({ expiresAt: "2027-01-01T00:00:00Z", user: { email } }));
+  });
+  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+  return server;
+}
+
+for (const [name, setCookie, askFor] of [
+  ["b2: RED a 200 answer with no cookie", undefined, "fake@example.test"],
+  [
+    "b3: RED a cookie the page's jar does not take",
+    "helio_session=placeholder; Domain=other.example; Path=/; HttpOnly",
+    "fake@example.test",
+  ],
+  ["b4: RED a 200 for a different user", "helio_session=placeholder; Path=/", "asked@example.test"],
+] as const) {
+  test(name, async ({ browser }) => {
+    const server = await fakeSignIn("fake@example.test", setCookie);
+    const context = await browser.newContext({
+      baseURL: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
+    });
+    try {
+      await signInWithCookie(await context.newPage(), { email: askFor, password: "x".repeat(12) });
+    } finally {
+      await context.close();
+      server.close();
+    }
+  });
+}
+
+test("c: the cookie has the same attributes as the form's", async ({ browser }) => {
+  const api = await apiRequests.newContext({ baseURL: BASE });
+  const credentials = await registerUser(api, { ...AUTH, label: "attrs" });
+  const read = async (signIn: (page: Page) => Promise<void>) => {
+    const context = await browser.newContext({ baseURL: BASE });
+    const page = await context.newPage();
+    const before = Date.now() / 1000;
+    await signIn(page);
+    const cookies = await context.cookies();
+    await context.close();
+    // the value is reduced to "present"; expiry to whole days from now
+    return cookies.map(({ value, expires, ...rest }) => ({
+      ...rest,
+      valuePresent: value.length > 0,
+      lifetimeDays: Math.round((expires - before) / 86_400),
+    }));
+  };
+  const form = await read((page) => uiLogin(page, credentials));
+  const helper = await read((page) => signInWithCookie(page, credentials));
+  console.log(`PROOF-C form   ${JSON.stringify(form)}`);
+  console.log(`PROOF-C helper ${JSON.stringify(helper)}`);
+  expect(helper).toEqual(form);
+});

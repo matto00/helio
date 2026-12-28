@@ -1,0 +1,13 @@
+diff --git a/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala b/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
+index f9f4390aa..e94571a32 100644
+--- a/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
+@@ -152,7 +152,7 @@ private[connectors] final class ObjectStorageDriverCore(
+     val inferred = plan.objectMatch match {
+       case None =>
+         withFileRows(plan, principal) { (rows, cap, cut) =>
+-          SchemaInferenceEngine.inferSchemaFromRows(rows).map(_.copy(readNotice = Option.when(cut)(MultiObjectMessages.fileRowsNotice(cap))))
++          SchemaInferenceEngine.inferSchemaFromRows(rows).map(_.copy(readNotice = Option.when(false)(MultiObjectMessages.fileRowsNotice(cap))))
+         }
+       case Some(mode) =>
+         SourceReadLimits.storedRowCap(plan.rowCap) match {

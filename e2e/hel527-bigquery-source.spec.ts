@@ -12,7 +12,12 @@ import { setUserTierForTest } from "./support/historySeed";
 // HEL-527: the BigQuery tile shows its form, and a malformed service-account key is refused by the real backend
 // with a 400 that does not echo what was pasted. LIMIT (HEL-2200): CI cannot reach Google, so no real BigQuery read
 // is exercised here; the read path is covered by the backend stub specs and a real-project run is tracked separately.
-const AUTH = { prefix: "hel527", displayName: "HEL-527", domain: "example.test" } as const;
+const AUTH = {
+  prefix: "hel527",
+  displayName: "HEL-527",
+  domain: "example.test",
+  isolate: true,
+} as const;
 const BAD_KEY = '{"marker":"hel527-do-not-echo","type":"not_a_service_account"}';
 
 async function openBigQuery(page: Page): Promise<void> {

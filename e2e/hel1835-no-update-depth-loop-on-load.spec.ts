@@ -91,8 +91,8 @@ for (const win of windows) {
       prefix: "hel1835",
       displayName: "HEL-1835",
       logEmail: false,
+      isolate: true,
     });
-    await page.goto("about:blank");
     const { dashboardId, layout } = await seed(request);
     try {
       const layoutWrites: string[] = [];

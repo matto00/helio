@@ -233,6 +233,7 @@ test.describe("HEL-1750 actions menu fits the viewport", () => {
         prefix: "hel1750",
         displayName: "HEL-1750",
         label: "phone",
+        isolate: true,
       });
       const pipelineId = await seedPipeline(page);
       await page.goto(`/pipelines/${pipelineId}`);

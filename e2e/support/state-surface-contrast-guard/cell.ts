@@ -2,6 +2,7 @@ import { type APIRequestContext, expect, type Locator, type Page } from "@playwr
 import { gotoAndAwaitAppBoot } from "../appBootWait";
 import { isolateLivePage } from "../isolateLivePage";
 import { currentUserId, registerUser } from "../auth";
+import { signInWithCookie } from "../cookieSignIn";
 import { seedPipelineRuns } from "../homeSeed";
 import { assertTypeStyleActive, seedTypeStyle, typeStyleUnderTest } from "../typeStyle";
 import {
@@ -124,19 +125,14 @@ export async function newCell(
   // Root cause of the earlier `/settings` 24-vs-25 (probe, HEL-1288 cycle 5): the audit-log table on
   // `/settings` lists the user's audit events and `INTERACTIVE_SELECTOR` includes `tbody tr`, so a
   // session that never LOGGED IN has one row ("Registered account") while a real login adds a second
-  // ("Signed in", `auth.login`). The harness therefore performs a real login over the API (same
-  // audit event as the UI form, no browser round-trips) and hands that session's cookie to the page,
-  // which keeps the measured population identical to a UI login. The audit table's 5 sort buttons
-  // also load async, so the `/settings` cell gates on them.
-  const loginRes = await request.post("/api/auth/login", {
-    data: { email: creds.email, password: creds.password },
-    headers: { [CSRF_HEADER]: "1" },
-  });
-  expect(loginRes.status()).toBe(200);
-  // HEL-1572: `HEL1572_TYPE_STYLE=mono` re-runs the whole guard with Mono saved server-side (the same session
-  // cookie the page receives below), and the cell asserts Mono is really on before probing.
+  // ("Signed in", `auth.login`). The harness therefore signs the page in through the real sign-in API
+  // (same audit event as the UI form, no browser round-trips, once per cell), which keeps the measured
+  // population identical to a UI login. The audit table's 5 sort buttons also load async, so the
+  // `/settings` cell gates on them.
+  await signInWithCookie(page, creds);
+  // HEL-1572: `HEL1572_TYPE_STYLE=mono` re-runs the whole guard with Mono saved server-side (on the same
+  // user), and the cell asserts Mono is really on before probing.
   await seedTypeStyle(request, typeStyleUnderTest());
-  await page.context().addCookies((await request.storageState()).cookies);
   await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
   await gotoAndAwaitAppBoot(page, "/dashboards");
   await assertTypeStyleActive(page, typeStyleUnderTest());

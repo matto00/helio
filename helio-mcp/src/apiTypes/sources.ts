@@ -24,8 +24,8 @@ export interface InferredSchemaResponse {
    *  header or a paging body field), so the source may be limited to its first page. Non-blocking;
    *  omitted when absent. Never set for a source that configures `pagination`. */
   pagingNotice?: string;
-  /** HEL-583: set on infer of a Cloud Storage or S3 prefix/glob source whose read left rows or objects out;
-   *  omitted when absent. */
+  /** HEL-583, HEL-2284: set on infer of a Cloud Storage or S3 source (one object, prefix or glob) whose read
+   *  left rows or objects out; omitted when absent. */
   readNotice?: string;
 }
 

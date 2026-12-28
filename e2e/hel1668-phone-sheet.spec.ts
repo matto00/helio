@@ -69,7 +69,11 @@ for (const size of PHONE_SIZES) {
       request,
     }) => {
       test.setTimeout(150_000);
-      await registerAndLogin(page, request, { ...AUTH, label: `resize-${size.width}` });
+      await registerAndLogin(page, request, {
+        ...AUTH,
+        label: `resize-${size.width}`,
+        isolate: true,
+      });
       const pipelineId = await seedPipeline(page, false, false, true);
       const steps = await stepsOf(page, pipelineId);
       await page.setViewportSize({ width: 1280, height: 800 });

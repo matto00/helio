@@ -9,7 +9,12 @@ import { CSRF_HEADER, registerAndLogin } from "./support/auth";
 test.describe.configure({ mode: "parallel" });
 test.setTimeout(120_000);
 
-const AUTH = { prefix: "hel1583r", displayName: "HEL-1583 R", domain: "example.com" } as const;
+const AUTH = {
+  prefix: "hel1583r",
+  displayName: "HEL-1583 R",
+  domain: "example.com",
+  isolate: true,
+} as const;
 
 async function post<T>(request: APIRequestContext, url: string, data: unknown): Promise<T> {
   const res = await request.post(url, { data, headers: { [CSRF_HEADER]: "1" } });

@@ -159,7 +159,7 @@ test("the owner's own pipeline row in the palette carries no Shared marker", asy
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   // A UI login (it sets the signed-in hint the app's `/` needs to open the shell, which a bare API register does not).
-  await registerAndLogin(page, request, { ...AUTH, label: "ownerrow", isolate: true });
+  await registerAndLogin(page, request, { ...AUTH, label: "ownerrow", isolate: true, form: true });
   const source = await seedSource(page.request, "Palette source");
   await seedPipeline(page.request, "Palette private pipe", source);
 

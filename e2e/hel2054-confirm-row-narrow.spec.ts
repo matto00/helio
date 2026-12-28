@@ -8,7 +8,7 @@ import { registerAndLogin } from "./support/auth";
 // re-read" / "Back to editing" row (the reported one) and the sources page's row delete. Layout is measured in the
 // real app (jsdom has no layout); one theme is enough here, the measurement tables cover both.
 const CSRF_HEADER = "X-Helio-Requested-With";
-const AUTH = { prefix: "hel2054", displayName: "HEL-2054" } as const;
+const AUTH = { prefix: "hel2054", displayName: "HEL-2054", isolate: true } as const;
 const TOLERANCE = 1;
 
 test.use({ viewport: { width: 390, height: 844 } });

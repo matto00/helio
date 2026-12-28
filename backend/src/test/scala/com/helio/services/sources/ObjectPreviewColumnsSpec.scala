@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.domain.connectors.{FakeObject, MultiObjectHarness}
-import com.helio.domain.engine.SourceReadLimits
+import com.helio.domain.engine.{FileSourceMessages, SourceReadLimitException, SourceReadLimits}
 import com.helio.domain.model.DataSourceId
 import com.helio.services.ServiceError
 import com.helio.testsupport.SameHashNames
@@ -21,20 +21,20 @@ trait ObjectPreviewColumnsBehaviours extends BeforeAndAfterAll { this: AnyWordSp
 
   private def array(rows: Seq[String]): String = rows.mkString("[", ",", "]")
 
-  private def serveFile(key: String, body: String): Unit = serve(Seq(FakeObject(key, body)), 1000, _ => None, None)
+  protected def serveFile(key: String, body: String): Unit = serve(Seq(FakeObject(key, body)), 1000, _ => None, None)
 
   /** A single-object source over `body`, whether or not its first read inferred a schema. */
-  private def singleSource(name: String, key: String, body: String): DataSourceId = {
+  protected def singleSource(name: String, key: String, body: String): DataSourceId = {
     serveFile(key, body)
     DataSourceId(create(name, key, None).fold(err => fail(s"create failed: ${err.message}"), identity).source.id)
   }
 
-  private def previewRows(id: DataSourceId): Vector[JsObject] =
+  protected def previewRows(id: DataSourceId): Vector[JsObject] =
     await(service.preview(id, user)).fold(err => fail(s"preview failed: ${err.message}"), _.rows.map(_.asJsObject))
 
-  private def columns(rows: Vector[JsObject]): Set[String] = rows.flatMap(_.fields.keySet).toSet
+  protected def columns(rows: Vector[JsObject]): Set[String] = rows.flatMap(_.fields.keySet).toSet
 
-  private def runColumns(id: DataSourceId): Set[String] = {
+  protected def runColumns(id: DataSourceId): Set[String] = {
     val source    = await(sources.findByIdInternal(id)).getOrElse(fail("no source"))
     val (rows, _) = await(engine.loadRowsWithStats(source, sources))
     rows.flatMap(_.keySet).toSet
@@ -48,13 +48,21 @@ trait ObjectPreviewColumnsBehaviours extends BeforeAndAfterAll { this: AnyWordSp
     preview.flatMap(_.fields.values).collect { case o: JsObject => o } shouldBe empty
   }
 
-  /** The preview is refused as a `422` carrying the schema inference's own text behind the source's name; the text comes back. */
-  private def refusedLikeInference(name: String, body: String): String = {
-    val id       = singleSource(name, "d/data.json", body)
-    val inferred = inferWith(configJson("d/data.json", None, None, None)).swap.getOrElse(fail("inference was not refused")).message
-    val refused  = await(service.preview(id, user)).swap.getOrElse(fail("the preview was not refused"))
+  /** Create's `fetchError` and `/infer` carry one text; the preview (a `422`) and a run carry the same text behind the source's name. The text
+   *  comes back. The source reads one object, or the prefix `p/` that holds it. */
+  private def refusedEverywhere(name: String, body: String, objectMatch: Option[String] = None): String = {
+    val key       = if (objectMatch.isEmpty) "d/data.json" else "p/"
+    serveFile(if (objectMatch.isEmpty) key else "p/data.json", body)
+    val response  = create(name, key, objectMatch).fold(err => fail(s"create failed: ${err.message}"), identity)
+    val id        = DataSourceId(response.source.id)
+    val inferred  = inferWith(configJson(key, objectMatch, None, None)).swap.getOrElse(fail("inference was not refused")).message
+    val refused   = await(service.preview(id, user)).swap.getOrElse(fail("the preview was not refused"))
+    val runFailed = intercept[SourceReadLimitException](runColumns(id)).getMessage
+    val named     = s"""Source "$name": $inferred"""
+    response.fetchError shouldBe Some(inferred)
     refused shouldBe a[ServiceError.UnprocessableEntity]
-    refused.message shouldBe s"""Source "$name": $inferred"""
+    (refused.message, runFailed) shouldBe ((named, named))
+    inferred should not include "root selector"
     inferred
   }
 
@@ -124,38 +132,43 @@ trait ObjectPreviewColumnsBehaviours extends BeforeAndAfterAll { this: AnyWordSp
   "a single file over a limit" should {
     val names = SameHashNames.sameHash(9)
 
-    "have its preview refused with the schema's text for nine nested names of one hash code, quoting none" in {
+    "be refused on every path for nine nested names of one hash code, quoting none" in {
       val row  = JsObject("id" -> JsNumber(1), "o" -> SameHashNames.obj(names)).compactPrint
-      val text = refusedLikeInference("limit-hash", array(Seq(row)))
-      text shouldBe SourceReadLimits.FlattenSameHashMessage
+      val text = refusedEverywhere("limit-hash", array(Seq(row)))
+      text shouldBe SourceReadLimits.HeaderSameHashMessage
       names.filter(text.contains(_)) shouldBe empty
     }
 
-    "be refused when those names are spread over rows past the tenth" in {
+    "be refused when those names are spread over rows past row 100, as one object and through a prefix" in {
       // `s` is in every one of these rows, so `o` is a struct and each name under it is a column.
-      val late = names.zipWithIndex.map { case (n, i) => JsObject("id" -> JsNumber(11 + i), "o" -> SameHashNames.obj(Seq("s", n))).compactPrint }
-      val text = refusedLikeInference("limit-hash-late", array((1 to 10).map(i => s"""{"id":$i}""") ++ late))
-      text shouldBe SourceReadLimits.FlattenSameHashMessage
+      val late = names.zipWithIndex.map { case (n, i) => JsObject("id" -> JsNumber(101 + i), "o" -> SameHashNames.obj(Seq("s", n))).compactPrint }
+      val body = array((1 to 100).map(i => s"""{"id":$i}""") ++ late)
+      refusedEverywhere("limit-hash-late", body) shouldBe SourceReadLimits.HeaderSameHashMessage
+      refusedEverywhere("limit-hash-prefix", body, Some("prefix")) shouldBe SourceReadLimits.HeaderSameHashMessage
     }
 
-    "have its preview refused with the schema's text for nested names that are too long" in {
+    "be refused on every path for nested names that are too long, as one object and through a prefix" in {
       val parent = "p" * 100000
       val row    = JsObject(parent -> SameHashNames.obj((1 to 100).map(i => s"child$i"))).compactPrint
-      val text   = refusedLikeInference("limit-long", array(Seq(row)))
-      text shouldBe SourceReadLimits.NestedNamesTooLongMessage
+      val text   = refusedEverywhere("limit-long", array(Seq(row)))
+      text shouldBe FileSourceMessages.NamesTooLongMessage
       text should not include "child1"
+      refusedEverywhere("limit-long-prefix", array(Seq(row)), Some("prefix")) shouldBe text
     }
 
     "be refused for its JSON values before anything is flattened" in {
       // The same nine names are in the file: the value limit answering instead of the name limit shows the file was never classified.
       val many = Vector.fill(SourceReadLimits.MaxJsonValues.toInt)("0").mkString("[", ",", "]")
       val body = s"""[{"o":${SameHashNames.obj(names).compactPrint},"many":$many}]"""
-      val text = refusedLikeInference("limit-values", body)
-      text should include(s"${SourceReadLimits.MaxJsonValues} JSON values")
+      serveFile("d/data.json", body)
+      val id       = DataSourceId(create("limit-values", "d/data.json", None).fold(err => fail(err.message), identity).source.id)
+      val inferred = inferWith(configJson("d/data.json", None, None, None)).swap.getOrElse(fail("inference was not refused")).message
+      await(service.preview(id, user)).swap.map(_.message) shouldBe Right(s"""Source "limit-values": $inferred""")
+      inferred should include(s"${SourceReadLimits.MaxJsonValues} JSON values")
     }
   }
 }
 
-class S3ObjectPreviewColumnsSpec extends AnyWordSpec with S3ObjectSourceFixture with ObjectPreviewColumnsBehaviours
+class S3ObjectPreviewColumnsSpec extends AnyWordSpec with S3ObjectSourceFixture with ObjectPreviewColumnsBehaviours with ObjectRowWindowBehaviours
 
-class GcsObjectPreviewColumnsSpec extends AnyWordSpec with GcsObjectSourceFixture with ObjectPreviewColumnsBehaviours
+class GcsObjectPreviewColumnsSpec extends AnyWordSpec with GcsObjectSourceFixture with ObjectPreviewColumnsBehaviours with ObjectRowWindowBehaviours

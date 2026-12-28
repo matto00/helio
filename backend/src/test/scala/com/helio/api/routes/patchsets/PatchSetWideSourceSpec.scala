@@ -4,7 +4,7 @@ import com.helio.api.JsonProtocols
 import com.helio.api.protocols.sources.DataSourceResponse
 import com.helio.api.routes.pipelines.{PipelineApplyProposalSpecBase, WideSchemaReadFixture}
 import com.helio.domain.connectors.SchemaUnits
-import com.helio.domain.engine.{SchemaReadLimits, SourceReadLimits}
+import com.helio.domain.engine.{FileSourceMessages, SchemaReadLimits, SourceReadLimits}
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, UserId}
 import com.helio.domain.steps.LimitConfig
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -67,13 +67,13 @@ class PatchSetWideSourceSpec extends PipelineApplyProposalSpecBase with WideSche
     super.afterAll()
   }
 
-  private def seed(name: String): String = {
+  private def seed(name: String, sourceType: String = "csv", config: String = """{"path":"w.csv"}""", columns: Int = Columns): String = {
     val id = UUID.randomUUID().toString
     await(systemDb.withSystemContext(
       sqlu"""INSERT INTO data_sources (id, name, source_type, config, owner_id, created_at, updated_at, inferred_schema)
-             VALUES ($id, $name, 'csv', '{"path":"w.csv"}'::jsonb, $userId::uuid, now(), now(),
+             VALUES ($id, $name, $sourceType, $config::jsonb, $userId::uuid, now(), now(),
                      (SELECT jsonb_agg(jsonb_build_object('name', 'sleeper_f' || lpad(i::text, 7, '0'), 'type', 'integer') ORDER BY i)
-                        FROM generate_series(1, $Columns) AS g(i)))"""
+                        FROM generate_series(1, $columns) AS g(i)))"""
     ))
     id
   }
@@ -245,6 +245,26 @@ class PatchSetWideSourceSpec extends PipelineApplyProposalSpecBase with WideSche
       }
       nameOf(wideA) shouldBe "patch-wide-a"
       nameOf(wideB) shouldBe "patch-wide-b"
+    }
+  }
+
+  "a rename of a source whose list alone is too wide" should {
+    // 60,000 columns are charged about 33 MiB, over this pool.
+    "advise what a file source's owner can do for gcs and s3, and keep the root-selector advice for REST" in {
+      Seq(
+        ("gcs", """{"bucket":"b","objectKey":"w.json","clientEmail":"sa@p.iam.gserviceaccount.com","credentialId":"c"}""", FileSourceMessages.TooWideMessage),
+        ("s3", """{"bucket":"b","objectKey":"w.json","region":"us-east-1","credentialId":"c"}""", FileSourceMessages.TooWideMessage),
+        ("rest_api", """{"connectorId":"c-x","endpoint":"/rows","queryParams":[]}""", SchemaReadLimits.TooWideMessage)
+      ).foreach { case (sourceType, config, message) =>
+        val id = seed(s"patch-too-wide-$sourceType", sourceType, config, columns = 60000)
+        Seq(preview _, applySet _).foreach { call =>
+          val (status, body) = call(Seq(rename(id, "nope")))
+          withClue(s"$sourceType: ${body.take(300)}")(status shouldBe StatusCodes.UnprocessableEntity)
+          body.parseJson.asJsObject.fields("message") shouldBe JsString(message)
+          restored()
+        }
+        nameOf(id) shouldBe s"patch-too-wide-$sourceType"
+      }
     }
   }
 

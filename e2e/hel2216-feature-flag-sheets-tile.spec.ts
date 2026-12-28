@@ -14,7 +14,12 @@ import { setUserTierForTest } from "./support/historySeed";
 //   DEV_PORT=<dev> BACKEND_PORT=<backend> DATABASE_URL=<lane jdbc url> DB_USER=$USER scripts/e2e-backend.sh lane-start
 // which applies the override itself (docs/feature-flags.md, "Running the Sheets e2e specs in a lane").
 
-const AUTH = { prefix: "hel2216", displayName: "HEL-2216", domain: "example.test" } as const;
+const AUTH = {
+  prefix: "hel2216",
+  displayName: "HEL-2216",
+  domain: "example.test",
+  isolate: true,
+} as const;
 
 async function openAddSource(page: import("@playwright/test").Page) {
   await page.goto("/sources");

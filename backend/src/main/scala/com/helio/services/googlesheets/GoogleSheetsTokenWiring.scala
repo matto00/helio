@@ -1,6 +1,6 @@
 package com.helio.services.googlesheets
 
-import com.helio.domain.connectors.{ConnectorTokenSource, GoogleSheetsApi}
+import com.helio.domain.connectors.{ConnectorTokenSource, GoogleSheetsApi, GoogleSheetsMessages}
 import com.helio.domain.features.{FeatureFlagResolver, FeatureFlags}
 import com.helio.domain.model.{UserId, UserTier}
 import com.helio.domain.util.Clock
@@ -25,14 +25,10 @@ final class GatedGoogleSheetsTokenSource private[googlesheets] (inner: GoogleShe
     else
       gate.decide(FeatureFlags.GoogleSheets, owner).flatMap {
         case Some(true)  => inner.accessTokenFor(owner, providerName)
-        case Some(false) => Future.successful(Left(GatedGoogleSheetsTokenSource.OffMessage))
+        case Some(false) => Future.successful(Left(GoogleSheetsMessages.Off))
         // The tier could not be read: fail closed with the existing curated "unavailable" text, never the lookup's own error.
         case None => Future.successful(Left(GoogleSheetsConnectorTokenSource.message(GoogleSheetsTokenError.Unavailable)))
       }(ExecutionContext.parasitic)
-}
-
-object GatedGoogleSheetsTokenSource {
-  val OffMessage: String = FeatureFlags.GoogleSheetsOffMessage
 }
 
 /** HEL-504 D6: the ONE Google Sheets token provider of a process, and the adapter the REST driver reads tokens through. `Main` builds this

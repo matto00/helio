@@ -14,7 +14,7 @@ import { evidencePath } from "./support/evidencePath";
 test.describe.configure({ mode: "parallel" });
 test.setTimeout(180_000);
 
-const AUTH = { prefix: "hel1646", displayName: "HEL-1646", domain: "example.com" } as const;
+const AUTH = { prefix: "hel1646", displayName: "HEL-1646", domain: "example.com", isolate: true };
 const PANELS_DELAY_MS = 2500;
 
 async function post<T>(request: APIRequestContext, url: string, data: unknown): Promise<T> {

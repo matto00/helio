@@ -103,6 +103,7 @@ test.describe("HEL-2286 dataset rows that can't be loaded", () => {
       prefix: "hel2286",
       label: "page",
       displayName: "HEL-2286",
+      isolate: true,
     });
     const id = await createDataset(request, 101);
     try {

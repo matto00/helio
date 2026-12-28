@@ -170,7 +170,7 @@ class S3ConnectorDriver(
       case Right(owner) => inferSchemaFor(config, owner)
     }
 
-  /** The schema inferred from the object's first 100 rows, the stored key read as `ownerId`. */
+  /** The schema inferred from the rows a run reads (the row cap), the stored key read as `ownerId`. */
   def inferSchemaFor(config: S3SourceConfig, ownerId: UserId): Future[Either[String, InferredSchema]] =
     inferSchemaWithKey(config, () => loadKey(config, ownerId), ownerId)
 

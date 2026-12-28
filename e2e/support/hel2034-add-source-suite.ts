@@ -194,7 +194,11 @@ export function defineAddSourceSpacingSuite(viewport: Viewport): void {
     }) => {
       test.setTimeout(180_000);
       // HEL-2252 set-up: TYPES includes Google BigQuery, on for the owner tier only on the e2e backend.
-      await registerSheetsOwner(page, request, { ...AUTH, label: `rhythm${viewport.width}` });
+      await registerSheetsOwner(page, request, {
+        ...AUTH,
+        label: `rhythm${viewport.width}`,
+        isolate: true,
+      });
       for (const theme of themes) {
         // One modal per theme; each type is chosen from the chips, as a user does.
         await openModal(page, theme);
@@ -213,7 +217,11 @@ export function defineAddSourceSpacingSuite(viewport: Viewport): void {
       request,
     }) => {
       test.setTimeout(120_000);
-      await registerAndLogin(page, request, { ...AUTH, label: `dataset${viewport.width}` });
+      await registerAndLogin(page, request, {
+        ...AUTH,
+        label: `dataset${viewport.width}`,
+        isolate: true,
+      });
       for (const theme of themes) {
         await openModalOfType(page, theme, "Manual");
         await measureDatasetForm(page, viewport, theme);
@@ -224,7 +232,11 @@ export function defineAddSourceSpacingSuite(viewport: Viewport): void {
 
     test("SQL tab: no 0px pair, role note attached to the TLS group", async ({ page, request }) => {
       test.setTimeout(120_000);
-      await registerAndLogin(page, request, { ...AUTH, label: `sql${viewport.width}` });
+      await registerAndLogin(page, request, {
+        ...AUTH,
+        label: `sql${viewport.width}`,
+        isolate: true,
+      });
       for (const theme of themes) {
         await openModalOfType(page, theme, "SQL Database");
         await measureSqlTab(page, viewport, theme);

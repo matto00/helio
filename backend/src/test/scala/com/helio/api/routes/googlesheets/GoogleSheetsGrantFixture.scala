@@ -2,7 +2,7 @@ package com.helio.api.routes.googlesheets
 
 import com.helio.api.ApiRoutes
 import com.helio.api.http.{AuthDirectives, SessionCookies}
-import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.domain.connectors.{GoogleSheetsApi, RestApiConnectorDriver}
 import com.helio.domain.model.{AuthenticatedUser, UserId}
 import com.helio.domain.util.Clock
 import com.helio.infrastructure.email.{AppOrigin, EmailProvider}
@@ -12,11 +12,12 @@ import com.helio.infrastructure.persistence.auth.{ApiTokenRepository, ConnectorC
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.googlesheets.{GoogleSheetsGrantRepository, GoogleSheetsGrantStateRepository}
 import com.helio.infrastructure.persistence.panels.PanelRepository
-import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineStepRepository}
+import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunRepository, PipelineScheduleRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
-import com.helio.services.googlesheets.{GoogleSheetsScopes, GoogleSheetsSettings, GoogleTokenClient, GoogleTokenGrant}
+import com.helio.services.googlesheets.{GoogleSheetsScopes, GoogleSheetsSettings, GoogleSheetsTokenProvider, GoogleTokenClient, GoogleTokenGrant}
+import com.helio.services.sources.ContentSourceSupport
 import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
 import com.helio.testkit.{HelioRouteTest, VerifiedEmbeddedPostgres}
 import com.helio.domain.features.FeatureFlagResolver
@@ -37,6 +38,7 @@ import slick.jdbc.PostgresProfile.api._
 import spray.json._
 import spray.json.DefaultJsonProtocol._
 
+import java.net.InetAddress
 import java.security.SecureRandom
 import java.time.Instant
 import java.util.Base64
@@ -158,17 +160,34 @@ trait GoogleSheetsGrantFixture extends HelioRouteTest with BeforeAndAfterAll { t
       realClientEndpoint: Option[String] = None,
       // HEL-2216 D2b: Sheets is off by default (as in production), so these specs pass an explicit Sheets-on resolver as set-up.
       flags: FeatureFlagResolver = FeatureFlagTestSupport.sheetsOn
-  ): Route = {
+  ): Route = buildApiRoutes(redirect, origin, backend, realClientEndpoint, flags).routes
+
+  /** The same tree as an `ApiRoutes`, for a spec that reads through a real driver (`restDriver`, with the shared token provider, the Sheets
+   *  base address and an egress rule that lets its local fake through) or needs the run service. */
+  protected def buildApiRoutes(
+      redirect: Option[String] = Some(RedirectUri),
+      origin: Option[AppOrigin] = Some(AppOriginValue),
+      backend: EncryptedSecretBackend = keyedBackend,
+      realClientEndpoint: Option[String] = None,
+      flags: FeatureFlagResolver = FeatureFlagTestSupport.sheetsOn,
+      restDriver: Option[RestApiConnectorDriver] = None,
+      apiBaseUrl: String = GoogleSheetsApi.BaseUrl,
+      tokenProvider: Option[GoogleSheetsTokenProvider] = None,
+      urlIsBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
+  ): ApiRoutes = {
     val ec             = typedSystem.executionContext
     val dataSourceRepo = new DataSourceRepository(ctx)(ec)
     new ApiRoutes(
       new DashboardRepository(ctx)(ec), new PanelRepository(ctx)(ec), dataSourceRepo,
       new ResourcePermissionRepository(ctx)(ec), noFileSystem,
-      new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP in tests")))),
+      restDriver.getOrElse(new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP in tests"))))),
       new UserRepository(appDb)(ec), sessionRepo, new UserPreferenceRepository(appDb)(ec),
       new PipelineRepository(ctx, dataSourceRepo)(ec), new PipelineStepRepository(ctx)(ec),
       new PipelineRunCache(),
       new SparkJobSubmitter("local", dataSourceRepo, new PipelineRepository(ctx, dataSourceRepo)(ec))(ec),
+      pipelineRunRepo = new PipelineRunRepository(ctx)(ec),
+      pipelineScheduleRepo = new PipelineScheduleRepository(ctx)(ec),
+      dataSourceUrlIsBlocked = urlIsBlocked,
       apiTokenRepo = new ApiTokenRepository(ctx)(ec),
       auditEventRepo = new AuditEventRepository(ctx)(ec),
       googleClientId = "test-client",
@@ -183,9 +202,11 @@ trait GoogleSheetsGrantFixture extends HelioRouteTest with BeforeAndAfterAll { t
         tokenClient = if (realClientEndpoint.isDefined) None else Some(stub),
         secretBackend = Some(backend),
         clock = clock,
-        tokenEndpoint = realClientEndpoint
+        tokenEndpoint = realClientEndpoint,
+        apiBaseUrl = apiBaseUrl,
+        tokenProvider = tokenProvider
       )
-    ).routes
+    )
   }
 
   override def beforeAll(): Unit = {

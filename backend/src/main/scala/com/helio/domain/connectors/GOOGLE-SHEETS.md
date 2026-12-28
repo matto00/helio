@@ -41,6 +41,13 @@ because Google's product icons need an approval form). Its tile opens `GoogleShe
    looked up in quadratic time. Because inference reads only the rows a run would read, raising a source's `rowCap`
    does not widen its stored schema: refresh the source to infer from the larger batch.
 6. Errors: an `oauth2` read's upstream error text has the access token replaced (`RestTokenRedaction`).
+   HEL-2266: every fixed text a Sheets read can end with is written in `GoogleSheetsMessages` (matched whole by
+   `SourceReadLimits.isLimitError`, so a run, a dry run and a step preview show it as written; `GoogleSheetsMessagesSpec`
+   fails for a sentence written in the producer files it scans, not anywhere: add a new producer file to its list). A direct read answers `503` with `Retry-After` for "unavailable right now" and `422`
+   for the rest; the header-row shape texts are the same for a plain REST source with `rowShape` `header_row`. A `401` from
+   Google (access revoked while the stored token still looks valid) reads as the reconnect text, after one request: the mark
+   of `RestSignIn` on the request, never the reply's text. `403`, `404`, `429`, `5xx` and a duplicate column name quote Google
+   or the sheet, so they stay out of a run's error. Until the stored token expires the grant status can still say connected.
 
 Background on the token, kept from before:
 

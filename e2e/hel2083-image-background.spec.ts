@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { currentUserId, registerUser } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
-import { uiLogin } from "./support/isolateLivePage";
+import { loginThenIsolate } from "./support/isolateLivePage";
 import { solidPng, uploadSolidImage } from "./support/hel2083-image";
 import {
   NONE,
@@ -165,7 +165,7 @@ test("an editor grantee sees the owner-only copy and no upload control", async (
 
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const editorPage = await context.newPage();
-  await uiLogin(editorPage, credentials);
+  await loginThenIsolate(editorPage, credentials);
   await editorPage.goto(`/dashboards/${board.dashboardId}`);
   await expect(editorPage.locator(".app-shell")).toHaveAttribute("data-dashboard-canvas", "image", {
     timeout: 30_000,

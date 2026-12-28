@@ -59,9 +59,11 @@ class GoogleSheetsDriverReadSpec extends AnyWordSpec with Matchers with BeforeAn
     val auth = req.headers.find(_.lowercaseName == "authorization").map(_.value)
     seen.add(Seen(req.method.value, req.uri.path.toString, auth))
     val path = req.uri.path.toString
+    def echoed(status: StatusCode) =
+      HttpResponse(status, entity = HttpEntity(ContentTypes.`application/json`, s"""{"error":"bad header ${auth.getOrElse("")}"}"""))
     val response =
-      if (path.contains("/denied") || path == "/echo")
-        HttpResponse(StatusCodes.Unauthorized, entity = HttpEntity(ContentTypes.`application/json`, s"""{"error":"bad header ${auth.getOrElse("")}"}"""))
+      if (path.contains("/denied") || path == "/echo") echoed(StatusCodes.Unauthorized)
+      else if (path.contains("/forbidden")) echoed(StatusCodes.Forbidden)
       else HttpResponse(entity = HttpEntity(ContentTypes.`application/json`, """{"range":"S!A1:B3","values":[["name","qty"],["a",1],["b"]]}"""))
     Future.successful(response)
   }
@@ -143,9 +145,9 @@ class GoogleSheetsDriverReadSpec extends AnyWordSpec with Matchers with BeforeAn
 
     "answer a curated, token-free error for each token failure and for a missing token source" in {
       reset()
-      tokenAnswer = _ => Left("Google Sheets is not connected: connect your Google account, then try again")
+      tokenAnswer = _ => Left(GoogleSheetsMessages.NotConnected)
       await(driver.fetch(config("sheets"), 100, ConnectorResolveContext.Internal)) shouldBe
-        Left("Google Sheets is not connected: connect your Google account, then try again")
+        Left(GoogleSheetsMessages.NotConnected)
       seen.size shouldBe 0
       await(driverWithoutSource.fetch(config("sheets"), 100, ConnectorResolveContext.Internal)) shouldBe
         Left("Google Sheets reads are not configured on this server")
@@ -187,15 +189,22 @@ class GoogleSheetsDriverReadSpec extends AnyWordSpec with Matchers with BeforeAn
       logAppender.start(); driverLogger.addAppender(logAppender)
       try {
         val token = s"tok-${OwnerA.value}"
-        val read  = await(driver.fetch(config("sheets", endpoint = "/spreadsheets/denied/values/A1"), 100, ConnectorResolveContext.Internal))
+        val read  = await(driver.fetch(config("sheets", endpoint = "/spreadsheets/forbidden/values/A1"), 100, ConnectorResolveContext.Internal))
         read.isLeft shouldBe true
-        read.left.toOption.get should startWith("HTTP 401:")
+        read.left.toOption.get should startWith("HTTP 403:")
         read.left.toOption.get should include("[redacted]")
         read.left.toOption.get should not include token
-        val test = await(driver.testConnection(config("sheets", endpoint = "/spreadsheets/denied/values/A1"), ConnectorResolveContext.Internal))
+        val test = await(driver.testConnection(config("sheets", endpoint = "/spreadsheets/forbidden/values/A1"), ConnectorResolveContext.Internal))
         test.left.toOption.get should not include token
-        val infer = await(driver.inferSchema(config("sheets", endpoint = "/spreadsheets/denied/values/A1"), ConnectorResolveContext.Internal))
+        val infer = await(driver.inferSchema(config("sheets", endpoint = "/spreadsheets/forbidden/values/A1"), ConnectorResolveContext.Internal))
         infer.left.toOption.get should not include token
+        // A 401 is not quoted at all: it reads as revoked access, after one request per read.
+        seen.clear()
+        val denied = config("sheets", endpoint = "/spreadsheets/denied/values/A1")
+        await(driver.fetch(denied, 100, ConnectorResolveContext.Internal)) shouldBe Left(GoogleSheetsMessages.Reconnect)
+        await(driver.testConnection(denied, ConnectorResolveContext.Internal)) shouldBe Left(GoogleSheetsMessages.Reconnect)
+        await(driver.inferSchema(denied, ConnectorResolveContext.Internal)) shouldBe Left(GoogleSheetsMessages.Reconnect)
+        seen.size shouldBe 3
         logAppender.list.asScala.map(_.getFormattedMessage).mkString("\n") should not include token
       } finally driverLogger.detachAppender(logAppender)
     }

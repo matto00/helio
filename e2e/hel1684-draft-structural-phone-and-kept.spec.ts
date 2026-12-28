@@ -48,7 +48,7 @@ test.describe("HEL-1684 draft structure: kept drafts, stale base, undo, delete (
     page,
     request,
   }) => {
-    const creds = await registerAndLogin(page, request, { ...AUTH, label: "back" });
+    const creds = await registerAndLogin(page, request, { ...AUTH, label: "back", isolate: true });
     const { pipelineId } = await seed(page, creds.email);
     await page.goto("/pipelines");
     await page.locator(`a[href="/pipelines/${pipelineId}"]`).first().click();
@@ -108,7 +108,7 @@ test.describe("HEL-1684 draft structure: kept drafts, stale base, undo, delete (
     page,
     request,
   }) => {
-    const creds = await registerAndLogin(page, request, { ...AUTH, label: "stale" });
+    const creds = await registerAndLogin(page, request, { ...AUTH, label: "stale", isolate: true });
     const { pipelineId, stepIds } = await seed(page, creds.email);
     await page.goto("/pipelines");
     await page.locator(`a[href="/pipelines/${pipelineId}"]`).first().click();

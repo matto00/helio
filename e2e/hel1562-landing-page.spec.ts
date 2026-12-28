@@ -61,6 +61,7 @@ test.describe("HEL-1562 landing page", () => {
       label: "hint",
       displayName: "HEL-1562 E2E Hint",
       waitForShell: true,
+      form: true, // HEL-2300: a sign-in/sign-out test; the hint asserted below is the form's
     });
     expect(await page.evaluate((k) => localStorage.getItem(k), HINT_KEY)).toBe("1");
 

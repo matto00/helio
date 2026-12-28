@@ -45,7 +45,7 @@ test.describe("HEL-1632 live Output column", () => {
     page,
     request,
   }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "burst" });
+    await registerAndLogin(page, request, { ...AUTH, label: "burst", isolate: true });
     const { pipelineId, chartId } = await seed(page);
     const histories: string[] = [];
     page.on("request", (r) => {
@@ -123,7 +123,7 @@ test.describe("HEL-1632 live Output column", () => {
     page,
     request,
   }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "error" });
+    await registerAndLogin(page, request, { ...AUTH, label: "error", isolate: true });
     const { pipelineId } = await seed(page);
     await openPipeline(page, pipelineId);
     await page.getByRole("button", { name: /^Step 3:/ }).click();

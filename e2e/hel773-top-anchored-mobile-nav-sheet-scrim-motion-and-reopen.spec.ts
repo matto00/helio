@@ -31,9 +31,7 @@ test.describe("HEL-773 top-anchored mobile nav sheet — live verification", () 
     page,
     request,
   }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "stacking" });
-    // HEL-1300: seeding below must not race the live post-login `/home`.
-    await isolateLivePage(page);
+    await registerAndLogin(page, request, { ...AUTH, label: "stacking", isolate: true });
     const dashboardRes = await page.request.post("/api/dashboards", {
       data: { name: "HEL-773 Stacking" },
       headers: { [CSRF_HEADER]: "1" },
@@ -84,9 +82,7 @@ test.describe("HEL-773 top-anchored mobile nav sheet — live verification", () 
     page,
     request,
   }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "clearance" });
-    // HEL-1300: seeding below must not race the live post-login `/home`.
-    await isolateLivePage(page);
+    await registerAndLogin(page, request, { ...AUTH, label: "clearance", isolate: true });
     for (let i = 0; i < 8; i++) {
       const res = await page.request.post("/api/dashboards", {
         data: { name: `HEL-773 Clearance ${i}` },
@@ -120,9 +116,7 @@ test.describe("HEL-773 top-anchored mobile nav sheet — live verification", () 
     request,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await registerAndLogin(page, request, { ...AUTH, label: "reducedmotion" });
-    // HEL-1300: seeding below must not race the live post-login `/home`.
-    await isolateLivePage(page);
+    await registerAndLogin(page, request, { ...AUTH, label: "reducedmotion", isolate: true });
     const dashboardRes = await page.request.post("/api/dashboards", {
       data: { name: "HEL-773 Reduced Motion" },
       headers: { [CSRF_HEADER]: "1" },
@@ -160,9 +154,7 @@ test.describe("HEL-773 top-anchored mobile nav sheet — live verification", () 
     page,
     request,
   }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "reopen" });
-    // HEL-1300: seeding below must not race the live post-login `/home`.
-    await isolateLivePage(page);
+    await registerAndLogin(page, request, { ...AUTH, label: "reopen", isolate: true });
     const dashboardRes = await page.request.post("/api/dashboards", {
       data: { name: "HEL-773 Reopen" },
       headers: { [CSRF_HEADER]: "1" },

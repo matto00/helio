@@ -8,7 +8,7 @@ import { setTheme, type Theme } from "./support/hel2034-spacing";
 // Retry (never "No REST Connector yet", which says the list loaded and is empty); Retry reloads the list and keeps what was typed.
 // Every GET /api/connectors is failed until Retry is pressed, so an incidental earlier fetch cannot turn the test green.
 // HEL2213_SHOT=1 writes a screenshot per state under the gitignored e2e-evidence/HEL-2213.
-const AUTH = { prefix: "hel2213", displayName: "HEL-2213" } as const;
+const AUTH = { prefix: "hel2213", displayName: "HEL-2213", isolate: true } as const;
 const VIEWPORTS = [
   { name: "desktop", size: { width: 1280, height: 800 } },
   { name: "phone", size: { width: 390, height: 844 } },

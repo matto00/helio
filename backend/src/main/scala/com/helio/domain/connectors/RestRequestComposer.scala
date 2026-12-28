@@ -30,7 +30,7 @@ private[connectors] object RestRequestComposer {
       connector: Connector,
       credentialValue: String,
       sheetsBaseUrl: String = GoogleSheetsApi.BaseUrl,
-      // HEL-595: the token this credential came from, for a client-credentials Connector.
+      // HEL-595: the credential this request sends, for a client-credentials or `oauth2` Connector: it carries the refused-sign-in mark.
       signIn: Option[ResolvedCredential] = None
   ): Either[String, HttpRequest] = {
     val authShape = ConnectorAuthShape.parse(connector.config)
@@ -87,7 +87,9 @@ private[connectors] object RestRequestComposer {
       val request = resolvedBody.fold(baseRequest)(b => baseRequest.withEntity(HttpEntity(entityContentType, b.getBytes(StandardCharsets.UTF_8))))
       // HEL-504 D9: the token travels with the request (in memory only) so an upstream error text can have it removed where it is built.
       authShape.authType match {
-        case "oauth2" => RestTokenRedaction.attach(request, credentialValue)
+        case "oauth2" =>
+          val redacted = RestTokenRedaction.attach(request, credentialValue)
+          signIn.fold(redacted)(s => RestSignIn.attach(redacted, s.refused))
         case ClientCredentialsRules.AuthType =>
           val redacted = RestTokenRedaction.attach(request, credentialValue, signIn.flatMap(_.issued).fold(Vector.empty[String])(_.redact))
           signIn.fold(redacted)(s => RestSignIn.attach(redacted, s.refused))

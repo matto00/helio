@@ -1,0 +1,22 @@
+diff --git a/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala b/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
+index f9f4390aa..569f7418e 100644
+--- a/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
+@@ -167,7 +167,7 @@ private[connectors] final class ObjectStorageDriverCore(
+             }
+         }
+     }
+-    inferred.map(_.left.map(FileSourceMessages.of))
++    inferred
+   }
+ 
+   private val PreviewRows = 10
+@@ -177,7 +177,7 @@ private[connectors] final class ObjectStorageDriverCore(
+   def preview(plan: ObjectReadPlan, principal: UserId): Future[Either[String, FetchOutcome]] =
+     if (plan.objectMatch.isEmpty)
+       withFileRows(plan, principal) { (window, _, _) =>
+-        ObjectPreviewRows(window, PreviewRows).left.map(FileSourceMessages.of)
++        ObjectPreviewRows(window, PreviewRows)
+           .map(FetchOutcome(_, truncated = window.size > PreviewRows, availableRowCount = None))
+       }
+     else

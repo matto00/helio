@@ -1,0 +1,6 @@
+max heap 1484 MiB, 1 CPU; MiB = 1,048,576 bytes
+B1 one row, ~749,000 nested values: 10131 KiB, row cap 1000
+  parse only                                 median   0.688 s  max   0.787 s  peak   143.9 MiB  1 rows
+  inference                                  median   4.493 s  max   4.757 s  peak   330.1 MiB  749001 columns
+  preview                                    median   3.074 s  max   3.166 s  peak   250.1 MiB  1 rows shown
+  run read                                   median   1.552 s  max   1.735 s  peak   273.6 MiB  1 rows

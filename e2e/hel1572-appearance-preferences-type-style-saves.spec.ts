@@ -99,7 +99,7 @@ test.describe("HEL-1572 type style", () => {
     request,
     browser,
   }) => {
-    const creds = await registerAndLogin(page, request, { ...AUTH, label: "type" });
+    const creds = await registerAndLogin(page, request, { ...AUTH, label: "type", isolate: true });
     await page.goto("/settings");
     await expect(page.getByRole("heading", { name: "Appearance" })).toBeVisible();
     await page.evaluate(() => ((window as unknown as { __noReload: boolean }).__noReload = true));
@@ -147,7 +147,11 @@ test.describe("HEL-1572 type style", () => {
       request,
     }) => {
       await maybeThrottleCpu(page);
-      await registerAndLogin(page, request, { ...AUTH, label: hold ? "rapid-held" : "rapid" });
+      await registerAndLogin(page, request, {
+        ...AUTH,
+        label: hold ? "rapid-held" : "rapid",
+        isolate: true,
+      });
       await page.goto("/settings");
       await expect(page.getByRole("heading", { name: "Appearance" })).toBeVisible();
       const trace = await tracePreferencePatches(page, hold);

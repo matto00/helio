@@ -26,6 +26,7 @@ test.describe("HEL-1661 viewer run controls (live)", () => {
       prefix: "hel1661",
       label: "owner",
       displayName: "HEL-1661",
+      isolate: true,
     });
     const editor = await collaborator(browser, baseURL, "editor");
     const viewer = await collaborator(browser, baseURL, "viewer");
@@ -66,6 +67,7 @@ test.describe("HEL-1661 viewer run controls (live)", () => {
       prefix: "hel1661",
       label: "owner2",
       displayName: "HEL-1661",
+      isolate: true,
     });
     const editor = await collaborator(browser, baseURL, "editor2");
     const viewer = await collaborator(browser, baseURL, "viewer2");

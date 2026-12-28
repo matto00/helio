@@ -1,0 +1,13 @@
+diff --git a/backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala b/backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala
+index 269ff162d..278406d6a 100644
+--- a/backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala
++++ b/backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala
+@@ -120,7 +120,7 @@ object SourceReadLimits {
+   def isLimitError(err: String): Boolean = {
+     val e = withoutPagePrefix(err)
+     e == FeatureFlags.GoogleSheetsOffMessage || e == FeatureFlags.GcsSourceOffMessage || e == FeatureFlags.BigQuerySourceOffMessage || e == FeatureFlags.S3SourceOffMessage || e.contains(ObjectTooLargeMarker) || e == TooManyValuesMessage || e == SqlTls.RefusedMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage ||
+-    e == NestedNamesTooLongMessage || SchemaReadLimits.isLimitError(e) || FileSourceMessages.isMessage(e) ||MultiObjectMessages.isMessage(e) || OAuthTokenMessages.isMessage(e) || TwitchMessages.isMessage(e) || SnowflakeMessages.isLimitError(e) || e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
++    e == NestedNamesTooLongMessage || SchemaReadLimits.isLimitError(e) ||MultiObjectMessages.isMessage(e) || OAuthTokenMessages.isMessage(e) || TwitchMessages.isMessage(e) || SnowflakeMessages.isLimitError(e) || e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
+     e.startsWith(BodyTooLargePrefix) || e.startsWith(MaxRequestsPrefix) || e.startsWith(StoredBodyLimitPrefix) ||
+     e.startsWith(SqlPostgresFetchPrefix) || e.startsWith(SqlMysqlFetchPrefix) || e.startsWith(SqlBudgetPrefix) || isHeaderRowLimit(e) || e.startsWith(StoredRowCapPrefix) || e.startsWith(BigQueryTotalPrefix)
+   }

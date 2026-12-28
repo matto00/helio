@@ -39,6 +39,7 @@ test.describe("HEL-1794 viewer read-only pipeline page (live)", () => {
       prefix: "hel1794",
       label: "owner-selftest",
       displayName: "HEL-1839",
+      isolate: true,
     });
     const editor = await collaborator(browser, baseURL, "editor-selftest");
     const viewer = await collaborator(browser, baseURL, "viewer-selftest");
@@ -77,6 +78,7 @@ test.describe("HEL-1794 viewer read-only pipeline page (live)", () => {
       prefix: "hel1794",
       label: "owner-editor",
       displayName: "HEL-1794",
+      isolate: true,
     });
     const editor = await collaborator(browser, baseURL, "editor-control");
     const viewer = await collaborator(browser, baseURL, "viewer-control");

@@ -1,0 +1,21 @@
+max heap 1484 MiB, 1 CPU; MiB = 1,048,576 bytes
+S3 1,000 rows x 300 columns, text: 5135 KiB, row cap 1000
+  parse only                                 median   0.073 s  max   0.113 s  peak    41.2 MiB  1000 rows
+  inference                                  median   2.233 s  max   2.369 s  peak    56.6 MiB  300 columns
+  preview                                    median   0.397 s  max   0.422 s  peak    53.9 MiB  10 rows shown
+  run read                                   median   0.386 s  max   0.421 s  peak    63.1 MiB  1000 rows
+L1 ~15 MiB, 25,000 rows, 300,000 cells, text: 14029 KiB, row cap 25000
+  parse only                                 median   0.114 s  max   0.116 s  peak    78.9 MiB  25000 rows
+  inference                                  median   2.360 s  max   2.490 s  peak    85.1 MiB  12 columns
+  preview                                    median   0.347 s  max   0.358 s  peak    64.0 MiB  10 rows shown
+  run read                                   median   0.374 s  max   0.418 s  peak    95.0 MiB  25000 rows
+S3-dates 1,000 x 300, every cell a date: 5753 KiB, row cap 1000
+  parse only                                 median   0.060 s  max   0.095 s  peak    57.6 MiB  1000 rows
+  inference                                  median   1.242 s  max   1.451 s  peak    65.0 MiB  300 columns
+  preview                                    median   0.356 s  max   0.417 s  peak    58.2 MiB  10 rows shown
+  run read                                   median   0.367 s  max   0.404 s  peak    73.7 MiB  1000 rows
+S3-numbers 1,000 x 300, every cell a number: 3703 KiB, row cap 1000
+  parse only                                 median   0.049 s  max   0.052 s  peak    63.6 MiB  1000 rows
+  inference                                  median   0.387 s  max   0.444 s  peak    67.9 MiB  300 columns
+  preview                                    median   0.279 s  max   0.317 s  peak    58.2 MiB  10 rows shown
+  run read                                   median   0.414 s  max   0.546 s  peak    68.3 MiB  1000 rows

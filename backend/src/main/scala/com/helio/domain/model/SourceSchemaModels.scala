@@ -16,7 +16,7 @@ final case class InferredSchema(
     fields: Seq[InferredField],
     observedRowCount: Option[Long] = None,
     looksPaged: Boolean = false,
-    // HEL-583: the advisory of a multi-object read that left rows or objects out; it states no total.
+    // HEL-583, HEL-2284: the advisory of a `gcs` or `s3` read (one object, a prefix or a glob) that left rows or objects out; it states no total.
     readNotice: Option[String] = None
 )
 

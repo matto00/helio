@@ -1,0 +1,22 @@
+diff --git a/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala b/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
+index f9f4390aa..ec322cf5f 100644
+--- a/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
+@@ -159,7 +159,7 @@ private[connectors] final class ObjectStorageDriverCore(
+           case Left(err) => Future.successful(Left(err))
+           case Right(cap) =>
+             RowsUnit.run(null, SourceReadLimits.objectClaimBytes(cap + 1), rowsPool) { account =>
+-              readUnion(plan, mode, principal, account, cap).map(_.flatMap { union =>
++              readUnion(plan, mode, principal, account, math.min(cap, 100)).map(_.flatMap { union =>
+                 SchemaInferenceEngine.inferSchemaFromRows(union.rows).map(
+                   _.copy(readNotice = MultiObjectMessages.readNotice(union.rowCapCut, union.leftOut, cap, union.objectsRead, union.newest.isDefined))
+                 )
+@@ -183,7 +183,7 @@ private[connectors] final class ObjectStorageDriverCore(
+     else
+       SourceReadLimits.storedRowCap(plan.rowCap) match {
+         case Left(err)  => Future.successful(Left(err))
+-        case Right(cap) => fetchInUnit(plan, cap, principal, null).map(_.map(o => o.copy(rows = o.rows.take(PreviewRows))))
++        case Right(cap) => fetchInUnit(plan, math.min(cap, 100), principal, null).map(_.map(o => o.copy(rows = o.rows.take(PreviewRows))))
+       }
+ 
+   /** The run path's read: the rows-pool claim first, then the read. `rows` is the run's unit, or `null` for a standalone unit on the shared pool.

@@ -12,7 +12,12 @@ import { setUserTierForTest } from "./support/historySeed";
 // scripts/e2e-backend.sh lane-start). No storage endpoint is contacted: nothing is submitted, and the listed sources are seeded rows that
 // are never read.
 
-const AUTH = { prefix: "hel583", displayName: "HEL-583", domain: "example.test" } as const;
+const AUTH = {
+  prefix: "hel583",
+  displayName: "HEL-583",
+  domain: "example.test",
+  isolate: true,
+} as const;
 
 const VENDORS = [
   { tile: "Google Cloud Storage", id: "gcs", permission: "storage.objects.list" },

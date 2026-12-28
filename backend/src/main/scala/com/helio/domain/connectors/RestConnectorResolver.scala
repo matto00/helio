@@ -77,10 +77,10 @@ private[connectors] final class RestConnectorResolver(
       case Left(err) => Future.successful(Left(err))
       case Right(()) =>
         tokenSource match {
-          case None => Future.successful(Left("Google Sheets reads are not configured on this server"))
+          case None => Future.successful(Left(GoogleSheetsMessages.NotConfigured))
           case Some(source) =>
             source.accessTokenFor(connector.ownerId, GoogleSheetsApi.Provider).recover {
-              case NonFatal(_) => Left("Google Sheets is unavailable right now; try again shortly")
+              case NonFatal(_) => Left(GoogleSheetsMessages.Unavailable)
             }
         }
     }

@@ -68,7 +68,11 @@ for (const theme of ["light", "dark"] as const) {
       test.setTimeout(120_000);
       await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
       await page.setViewportSize({ width: 1280, height: 900 });
-      await registerAndLogin(page, request, { ...AUTH, label: `editor-${height}-${theme}` });
+      await registerAndLogin(page, request, {
+        ...AUTH,
+        label: `editor-${height}-${theme}`,
+        isolate: true,
+      });
       await page.setViewportSize({ width: 1280, height });
       const form = await openEditor(page, theme);
       await page
@@ -120,7 +124,7 @@ test("appearance editor: tabbing between controls and clicking the colour input 
 }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1280, height: 900 });
-  await registerAndLogin(page, request, { ...AUTH, label: "editor-focus" });
+  await registerAndLogin(page, request, { ...AUTH, label: "editor-focus", isolate: true });
   const form = await openEditor(page, "dark");
   const first = form
     .getByRole("group", { name: "Dashboard appearance presets" })
@@ -144,7 +148,11 @@ for (const theme of ["light", "dark"] as const) {
     test.setTimeout(120_000);
     await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
     await page.setViewportSize({ width: 1280, height: 900 });
-    await registerAndLogin(page, request, { ...AUTH, label: `editor-error-${theme}` });
+    await registerAndLogin(page, request, {
+      ...AUTH,
+      label: `editor-error-${theme}`,
+      isolate: true,
+    });
     await page.setViewportSize({ width: 1280, height: 320 });
     const form = await openEditor(page, theme);
     await page.route("**/api/dashboards/*", (route) =>
@@ -178,7 +186,7 @@ for (const theme of ["light", "dark"] as const) {
     test.setTimeout(120_000);
     await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
     await page.setViewportSize({ width: 1280, height: 900 });
-    await registerAndLogin(page, request, { ...AUTH, label: `editor-kbd-${theme}` });
+    await registerAndLogin(page, request, { ...AUTH, label: `editor-kbd-${theme}`, isolate: true });
     const res = await page.request.post("/api/dashboards", {
       data: { name: `HEL-1756 kbd ${theme}` },
       headers: CSRF,

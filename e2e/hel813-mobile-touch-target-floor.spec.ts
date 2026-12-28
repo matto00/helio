@@ -1,5 +1,4 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { isolateLivePage } from "./support/isolateLivePage";
 import { waitForSettingsAuditTable } from "./support/settingsReady";
 
 import {
@@ -37,7 +36,13 @@ const WIDTHS = [430, 768] as const;
 // asserts it is really on (see support/typeStyle.ts) before measuring.
 const STYLES: readonly TypeStyle[] = ["sans", "mono"];
 
-const AUTH = { prefix: "hel813", displayName: "HEL-813", domain: "example.com" } as const;
+// HEL-1300: `isolate` so no live app page races the seeding that follows each sign-in.
+const AUTH = {
+  prefix: "hel813",
+  displayName: "HEL-813",
+  domain: "example.com",
+  isolate: true,
+} as const;
 
 /** Mirrors hel773's `openSheet` — opens the mobile nav sheet and waits for
  *  the entrance animation to settle before returning, so callers measure
@@ -94,8 +99,6 @@ test.describe("HEL-813 mobile touch-target floor guard", () => {
           await page.setViewportSize({ width, height: 900 });
           await registerAndLogin(page, request, { ...AUTH, label: `nav-${width}-${style}` });
           await seedTypeStyle(page.request, style);
-          // HEL-1300: seeding below must not race the live post-login `/home`.
-          await isolateLivePage(page);
           const dashboardRes = await page.request.post("/api/dashboards", {
             data: { name: "HEL-813 Nav" },
             headers: { [CSRF_HEADER]: "1" },
@@ -258,8 +261,6 @@ test.describe("HEL-813 mobile touch-target floor guard", () => {
           await page.setViewportSize({ width, height: 900 });
           await registerAndLogin(page, request, { ...AUTH, label: `uiselect-${width}-${style}` });
           await seedTypeStyle(page.request, style);
-          // HEL-1300: seeding below must not race the live post-login `/home`.
-          await isolateLivePage(page);
           const sourceRes = await page.request.post("/api/data-sources", {
             data: {
               name: "HEL-813 Source",
@@ -298,8 +299,6 @@ test.describe("HEL-813 mobile touch-target floor guard", () => {
           await page.setViewportSize({ width, height: 900 });
           await registerAndLogin(page, request, { ...AUTH, label: `panellist-${width}-${style}` });
           await seedTypeStyle(page.request, style);
-          // HEL-1300: seeding below must not race the live post-login `/home`.
-          await isolateLivePage(page);
           const dashboardRes = await page.request.post("/api/dashboards", {
             data: { name: "HEL-813 PanelList" },
             headers: { [CSRF_HEADER]: "1" },

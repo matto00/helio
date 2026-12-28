@@ -1,0 +1,16 @@
+max heap 1484 MiB, 1 CPU; MiB = 1,048,576 bytes
+S3 text, row cap 100 (the old window): 5135 KiB, row cap 100
+  parse only                                 median   0.096 s  max   0.178 s  peak    51.3 MiB  1000 rows
+  inference                                  median   0.346 s  max   0.601 s  peak    36.0 MiB  300 columns
+  preview                                    median   0.115 s  max   0.167 s  peak    48.3 MiB  10 rows shown
+  run read                                   median   0.096 s  max   0.099 s  peak    34.6 MiB  100 rows
+S3-dates, row cap 100 (the old window): 5753 KiB, row cap 100
+  parse only                                 median   0.077 s  max   0.083 s  peak    52.2 MiB  1000 rows
+  inference                                  median   0.243 s  max   0.427 s  peak    59.8 MiB  300 columns
+  preview                                    median   0.106 s  max   0.108 s  peak    51.0 MiB  10 rows shown
+  run read                                   median   0.068 s  max   0.072 s  peak    65.0 MiB  100 rows
+S3-numbers, row cap 100 (the old window): 3703 KiB, row cap 100
+  parse only                                 median   0.065 s  max   0.070 s  peak    53.1 MiB  1000 rows
+  inference                                  median   0.104 s  max   0.106 s  peak    40.0 MiB  300 columns
+  preview                                    median   0.096 s  max   0.099 s  peak    65.9 MiB  10 rows shown
+  run read                                   median   0.074 s  max   0.111 s  peak    56.4 MiB  100 rows

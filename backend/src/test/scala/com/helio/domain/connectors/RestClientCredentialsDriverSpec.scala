@@ -126,7 +126,8 @@ class RestClientCredentialsDriverSpec extends AnyWordSpec with Matchers with Hel
       s"not repeat a $label whose token was fetched by this read" in {
         fakes.reset()
         pages(1)(_ => false)
-        read(driverWith()).left.toOption.get should include("401")
+        // Its own text, not the reconnect text an `oauth2` 401 gets (HEL-2266).
+        read(driverWith()).left.toOption.get should include("HTTP 401")
         fakes.apiRequests should have size 1
         fakes.tokenRequests should have size 1
       }
