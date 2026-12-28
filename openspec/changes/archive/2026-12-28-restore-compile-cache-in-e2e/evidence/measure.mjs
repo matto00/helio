@@ -4,10 +4,10 @@ const here = new URL("./", import.meta.url).pathname, RUN = process.argv[2];
 const BASE = "52196669117 52202642855 52239446383 52243676734 52278792844 52309336646 52315408713 52326580881 52330782610 52331027167 52331126329 52350585438 52354010874 52363287616 52368388159".split(" ");
 const ts = (l) => Date.parse(l.replace(/^\ufeff/, "").slice(0, 28).replace(/(\.\d{3})\d*Z/, "$1Z")) / 1000;
 const med = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
-const read = (run) => { const o = {}; for (const f of readdirSync(here + "logs")) { const m = new RegExp(`^${run}-1\\.(e2e.*)\\.txt$`).exec(f); if (!m) continue;
+const read = (run) => { const o = {}; for (const f of readdirSync(here + "logs")) { const m = /^(\d+)-1\.(e2e.*)\.txt$/.exec(f); if (m?.[1] !== run) continue;
   const L = readFileSync(here + "logs/" + f, "utf8").split("\n"); const at = (re) => { const l = L.find((x) => re.test(x)); return l ? ts(l) : NaN; };
   const start = at(/start-action display=Decide whether to restore/) || at(/start-action display=Start backend/), h = at(/\bbackend healthy after \d/);
-  o[m[1]] = { W: h - start, J: h - ts(L[0]), T: h - at(/start-action display=Start backend/), key: L.map((l) => /Z ci-e2e-compile-cache: restored (\S+);/.exec(l)?.[1]).find(Boolean), n: L.map((l) => /Z e2e-backend: main source files compiled: (\S+)/.exec(l)?.[1]).find(Boolean), why: L.map((l) => /Z (ci-e2e-compile-cache: restore=.*)/.exec(l)?.[1]).find(Boolean) }; } return o; };
+  o[m[2]] = { W: h - start, J: h - ts(L[0]), T: h - at(/start-action display=Start backend/), key: L.map((l) => /Z ci-e2e-compile-cache: restored (\S+);/.exec(l)?.[1]).find(Boolean), n: L.map((l) => /Z e2e-backend: main source files compiled: (\S+)/.exec(l)?.[1]).find(Boolean), why: L.map((l) => /Z (ci-e2e-compile-cache: restore=.*)/.exec(l)?.[1]).find(Boolean) }; } return o; };
 const base = BASE.map(read), now = read(RUN); let s = 0, sj = 0; const back = {};
 const lost = Object.entries(now).filter(([, x]) => !Number.isFinite(x.W)).map(([g]) => g);
 if (lost.length || !Object.keys(now).length) { console.error(`no verdict: no healthy line for ${lost.join(", ") || "any group"}`); process.exit(1); }
