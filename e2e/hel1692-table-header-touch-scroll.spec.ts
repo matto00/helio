@@ -1,7 +1,6 @@
 import { expect, test, type APIRequestContext, type CDPSession, type Page } from "@playwright/test";
 
 import { registerAndLogin } from "./support/auth";
-import { isolateLivePage } from "./support/isolateLivePage";
 import { post } from "./support/motionPrimitivesSeed";
 import { waitForPanelGrid, waitForPanelStack } from "./support/panelGridReady";
 
@@ -78,8 +77,7 @@ async function openPhone(
   rows: number,
 ) {
   await page.setViewportSize(size);
-  await registerAndLogin(page, request, { ...AUTH, label });
-  await isolateLivePage(page);
+  await registerAndLogin(page, request, { ...AUTH, label, isolate: true });
   const id = await seed(page.request, label, rows);
   await page.goto(`/dashboards/${id}`);
   await waitForPanelStack(page, 7);
@@ -316,8 +314,7 @@ test.describe("HEL-1692 desktop resize", () => {
     request,
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
-    await registerAndLogin(page, request, { ...AUTH, label: "desktop" });
-    await isolateLivePage(page);
+    await registerAndLogin(page, request, { ...AUTH, label: "desktop", isolate: true });
     const id = await seed(page.request, "desktop", 4);
     await page.goto(`/dashboards/${id}`);
     await waitForPanelGrid(page, 7);

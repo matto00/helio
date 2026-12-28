@@ -1,0 +1,153 @@
+
+Running 7 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2300p-one-1798472585673-31670@example.test
+[HEL-1300 e2e] throwaway user: hel2300p-two-1798472586010-99210@example.test
+PROOF-A asked=hel2300p-one-1798472585673-31670@example.test page answers=200 hel2300p-one-1798472585673-31670@example.test
+PROOF-A audit rows: {"signedIn":1,"registered":1}
+PROOF-A asked=hel2300p-two-1798472586010-99210@example.test page answers=200 hel2300p-two-1798472586010-99210@example.test
+PROOF-A audit rows: {"signedIn":1,"registered":1}
+  ✓  1 [dev] › e2e/zz-proofs.spec.ts:32:5 › a: two pages, two users, each page is signed in as its own (4.2s)
+[HEL-1300 e2e] throwaway user: hel2300p-1798472589940-78384@example.test
+  ✘  2 [dev] › e2e/zz-proofs.spec.ts:52:5 › b1: RED wrong password (expected to fail with the helper's message) (425ms)
+  ✘  3 [dev] › e2e/zz-proofs.spec.ts:60:5 › b1b: RED an email nobody registered (557ms)
+  ✘  4 [dev] › e2e/zz-proofs.spec.ts:86:7 › b2: RED a 200 answer with no cookie (332ms)
+  ✘  5 [dev] › e2e/zz-proofs.spec.ts:86:7 › b3: RED a cookie the page's jar does not take (342ms)
+  ✘  6 [dev] › e2e/zz-proofs.spec.ts:86:7 › b4: RED a 200 for a different user (350ms)
+[HEL-1300 e2e] throwaway user: hel2300p-attrs-1798472593794-35235@example.test
+PROOF-C form   [{"name":"helio_session","domain":"localhost","path":"/","httpOnly":true,"secure":false,"sameSite":"Lax","valuePresent":true,"lifetimeDays":30}]
+PROOF-C helper [{"name":"helio_session","domain":"localhost","path":"/","httpOnly":true,"secure":false,"sameSite":"Lax","valuePresent":true,"lifetimeDays":30}]
+  ✓  7 [dev] › e2e/zz-proofs.spec.ts:100:5 › c: the cookie has the same attributes as the form's (2.4s)
+userCleanup: removed 0 of 4 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 4 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/zz-proofs.spec.ts:52:5 › b1: RED wrong password (expected to fail with the helper's message) 
+
+    Error: signInWithCookie: POST /api/auth/login answered 401, not 200
+
+       at support/cookieSignIn.ts:39
+
+      37 |   });
+      38 |   if (response.status() !== 200) {
+    > 39 |     throw new Error(
+         |           ^
+      40 |       `signInWithCookie: POST /api/auth/login answered ${response.status()}, not 200`,
+      41 |     );
+      42 |   }
+        at signInWithCookie (/home/matt/Development/helio/.concertino/scratch/HEL-2300/probe/e2e/support/cookieSignIn.ts:39:11)
+        at /home/matt/Development/helio/.concertino/scratch/HEL-2300/probe/e2e/zz-proofs.spec.ts:57:3
+
+    Error Context: test-results/zz-proofs-b1-RED-wrong-pas-9446c--with-the-helper-s-message--dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/zz-proofs-b1-RED-wrong-pas-9446c--with-the-helper-s-message--dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/zz-proofs-b1-RED-wrong-pas-9446c--with-the-helper-s-message--dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/zz-proofs.spec.ts:60:5 › b1b: RED an email nobody registered ──────────────────────
+
+    Error: signInWithCookie: POST /api/auth/login answered 401, not 200
+
+       at support/cookieSignIn.ts:39
+
+      37 |   });
+      38 |   if (response.status() !== 200) {
+    > 39 |     throw new Error(
+         |           ^
+      40 |       `signInWithCookie: POST /api/auth/login answered ${response.status()}, not 200`,
+      41 |     );
+      42 |   }
+        at signInWithCookie (/home/matt/Development/helio/.concertino/scratch/HEL-2300/probe/e2e/support/cookieSignIn.ts:39:11)
+        at /home/matt/Development/helio/.concertino/scratch/HEL-2300/probe/e2e/zz-proofs.spec.ts:61:3
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/zz-proofs-b1b-RED-an-email-nobody-registered-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/zz-proofs-b1b-RED-an-email-nobody-registered-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [dev] › e2e/zz-proofs.spec.ts:86:7 › b2: RED a 200 answer with no cookie ──────────────────────
+
+    Error: signInWithCookie: the 200 answer set no helio_session cookie
+
+       at support/cookieSignIn.ts:51
+
+      49 |   const issued = sessionValueSetBy(response);
+      50 |   if (issued === undefined) {
+    > 51 |     throw new Error(`signInWithCookie: the 200 answer set no ${SESSION_COOKIE} cookie`);
+         |           ^
+      52 |   }
+      53 |   const jar = await page.context().cookies(response.url());
+      54 |   if (!jar.some((cookie) => cookie.name === SESSION_COOKIE && cookie.value === issued)) {
+        at signInWithCookie (/home/matt/Development/helio/.concertino/scratch/HEL-2300/probe/e2e/support/cookieSignIn.ts:51:11)
+        at /home/matt/Development/helio/.concertino/scratch/HEL-2300/probe/e2e/zz-proofs.spec.ts:92:7
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/zz-proofs-b2-RED-a-200-answer-with-no-cookie-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/zz-proofs-b2-RED-a-200-answer-with-no-cookie-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [dev] › e2e/zz-proofs.spec.ts:86:7 › b3: RED a cookie the page's jar does not take ────────────
+
+    Error: signInWithCookie: the page's cookie jar did not take the helio_session cookie
+
+       at support/cookieSignIn.ts:55
+
+      53 |   const jar = await page.context().cookies(response.url());
+      54 |   if (!jar.some((cookie) => cookie.name === SESSION_COOKIE && cookie.value === issued)) {
+    > 55 |     throw new Error(
+         |           ^
+      56 |       `signInWithCookie: the page's cookie jar did not take the ${SESSION_COOKIE} cookie`,
+      57 |     );
+      58 |   }
+        at signInWithCookie (/home/matt/Development/helio/.concertino/scratch/HEL-2300/probe/e2e/support/cookieSignIn.ts:55:11)
+        at /home/matt/Development/helio/.concertino/scratch/HEL-2300/probe/e2e/zz-proofs.spec.ts:92:7
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/zz-proofs-b3-RED-a-cookie-the-page-s-jar-does-not-take-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/zz-proofs-b3-RED-a-cookie-the-page-s-jar-does-not-take-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [dev] › e2e/zz-proofs.spec.ts:86:7 › b4: RED a 200 for a different user ───────────────────────
+
+    Error: signInWithCookie: the sign-in answered for a different user than the one asked
+
+       at support/cookieSignIn.ts:45
+
+      43 |   const body = (await response.json()) as { user?: { email?: string } };
+      44 |   if (body.user?.email?.toLowerCase() !== credentials.email.toLowerCase()) {
+    > 45 |     throw new Error(
+         |           ^
+      46 |       "signInWithCookie: the sign-in answered for a different user than the one asked",
+      47 |     );
+      48 |   }
+        at signInWithCookie (/home/matt/Development/helio/.concertino/scratch/HEL-2300/probe/e2e/support/cookieSignIn.ts:45:11)
+        at /home/matt/Development/helio/.concertino/scratch/HEL-2300/probe/e2e/zz-proofs.spec.ts:92:7
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/zz-proofs-b4-RED-a-200-for-a-different-user-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/zz-proofs-b4-RED-a-200-for-a-different-user-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    [dev] › e2e/zz-proofs.spec.ts:52:5 › b1: RED wrong password (expected to fail with the helper's message) 
+    [dev] › e2e/zz-proofs.spec.ts:60:5 › b1b: RED an email nobody registered ───────────────────────
+    [dev] › e2e/zz-proofs.spec.ts:86:7 › b2: RED a 200 answer with no cookie ───────────────────────
+    [dev] › e2e/zz-proofs.spec.ts:86:7 › b3: RED a cookie the page's jar does not take ─────────────
+    [dev] › e2e/zz-proofs.spec.ts:86:7 › b4: RED a 200 for a different user ────────────────────────
+  2 passed (11.2s)

@@ -1,0 +1,92 @@
+diff --git a/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala b/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
+index f9f4390aa..66e5b3e10 100644
+--- a/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
+@@ -1,6 +1,6 @@
+ package com.helio.domain.connectors
+ 
+-import com.helio.domain.engine.{FileSourceMessages, SchemaInferenceEngine, SourceReadLimits}
++import com.helio.domain.engine.{SchemaInferenceEngine, SourceReadLimits}
+ import com.helio.domain.model.{InferredSchema, UserId}
+ import com.helio.services.sources.formats.ParquetChildProcess
+ import com.helio.services.sources.formats.ObjectFormatLimits.Caps
+@@ -65,6 +65,7 @@ private[connectors] final class ObjectStorageDriverCore(
+ 
+   private implicit val ec: ExecutionContext = system.executionContext
+   private val log                           = LoggerFactory.getLogger(logName)
++  private val InferRows                     = 100
+   private val systemDefault: Long           = RestResponseReads.maxStrictBytes(system)
+ 
+   val timeoutMessage: String = s"$readLabel read did not finish within ${totalTimeout.toSeconds} s"
+@@ -133,26 +134,13 @@ private[connectors] final class ObjectStorageDriverCore(
+       }
+     }
+ 
+-  /** One object's rows up to the source's row cap, held in the rows pool while `use` runs over them. It gets the rows, the cap and whether the file
+-   *  holds more (one row past the cap is read, so that is known). */
+-  private def withFileRows[A](plan: ObjectReadPlan, principal: UserId)(
+-      use: (Vector[JsValue], Int, Boolean) => Either[String, A]
+-  ): Future[Either[String, A]] =
+-    SourceReadLimits.storedRowCap(plan.rowCap) match {
+-      case Left(err) => Future.successful(Left(err))
+-      case Right(cap) =>
+-        RowsUnit.run(null, SourceReadLimits.objectClaimBytes(cap + 1), rowsPool) { account =>
+-          readRows(plan, principal, account, cap + 1).map(_.flatMap(rows => use(rows.take(cap), cap, rows.size > cap)))
+-        }
+-    }
+-
+-  /** The schema inferred from the rows a run reads (the source's row cap), for one object as for a prefix or glob, saying what such a read
+-   *  leaves out. */
+-  def inferSchema(plan: ObjectReadPlan, principal: UserId): Future[Either[String, InferredSchema]] = {
+-    val inferred = plan.objectMatch match {
++  /** The schema inferred from the object's first 100 rows. A prefix or glob source infers over the rows a run reads (its row cap), not the first
++   *  100, which would usually see only the first object, and says what such a read leaves out. */
++  def inferSchema(plan: ObjectReadPlan, principal: UserId): Future[Either[String, InferredSchema]] =
++    plan.objectMatch match {
+       case None =>
+-        withFileRows(plan, principal) { (rows, cap, cut) =>
+-          SchemaInferenceEngine.inferSchemaFromRows(rows).map(_.copy(readNotice = Option.when(cut)(MultiObjectMessages.fileRowsNotice(cap))))
++        RowsUnit.run(null, SourceReadLimits.objectClaimBytes(InferRows), rowsPool) { account =>
++          readRows(plan, principal, account, InferRows).map(_.flatMap(SchemaInferenceEngine.inferSchemaFromRows))
+         }
+       case Some(mode) =>
+         SourceReadLimits.storedRowCap(plan.rowCap) match {
+@@ -167,18 +155,17 @@ private[connectors] final class ObjectStorageDriverCore(
+             }
+         }
+     }
+-    inferred.map(_.left.map(FileSourceMessages.of))
+-  }
+ 
+   private val PreviewRows = 10
+ 
+-  /** The rows a preview shows: the first 10 of the rows a run reads (the source's row cap), so the preview's columns are the run's. One object's rows
+-   *  are flattened by [[ObjectPreviewRows]] over all of them; a prefix or glob source's union is flattened already. */
++  /** The rows a preview shows: the object's first 10, flattened by [[ObjectPreviewRows]] over the rows its schema is inferred from. A prefix or glob
++   *  source reads what a run reads (its row cap) and shows the first 10 of that, so the preview's columns are the run's. */
+   def preview(plan: ObjectReadPlan, principal: UserId): Future[Either[String, FetchOutcome]] =
+     if (plan.objectMatch.isEmpty)
+-      withFileRows(plan, principal) { (window, _, _) =>
+-        ObjectPreviewRows(window, PreviewRows).left.map(FileSourceMessages.of)
+-          .map(FetchOutcome(_, truncated = window.size > PreviewRows, availableRowCount = None))
++      RowsUnit.run(null, SourceReadLimits.objectClaimBytes(InferRows), rowsPool) { account =>
++        readRows(plan, principal, account, InferRows).map(_.flatMap { window =>
++          ObjectPreviewRows(window, PreviewRows).map(FetchOutcome(_, truncated = window.size > PreviewRows, availableRowCount = None))
++        })
+       }
+     else
+       SourceReadLimits.storedRowCap(plan.rowCap) match {
+diff --git a/backend/src/main/scala/com/helio/domain/engine/SchemaInferenceEngine.scala b/backend/src/main/scala/com/helio/domain/engine/SchemaInferenceEngine.scala
+index d08106ccf..55bfa47bf 100644
+--- a/backend/src/main/scala/com/helio/domain/engine/SchemaInferenceEngine.scala
++++ b/backend/src/main/scala/com/helio/domain/engine/SchemaInferenceEngine.scala
+@@ -174,9 +174,6 @@ object SchemaInferenceEngine {
+             // (design D7), not StringType. HEL-868: it also increments nothing, so it makes the
+             // path nullable by the same arithmetic as absence does.
+             m.updated(path, prior)
+-          case _ if prior.dataType.contains(DataFieldType.StringType) =>
+-            // HEL-2284: joining string with any type is string, so the value is counted but not typed (typing text tries four date formats).
+-            m.updated(path, prior.copy(presentNonNullCount = prior.presentNonNullCount + 1))
+           case other =>
+             val (valueType, _) = inferJsonType(other)
+             val widened = prior.dataType match {

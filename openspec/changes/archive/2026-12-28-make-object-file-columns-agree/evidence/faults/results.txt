@@ -1,0 +1,107 @@
+== fault-10-not-a-limit-error
+[info] - should be refused on every path for nested names that are too long, as one object and through a prefix *** FAILED ***
+[info] - should advise what a file source's owner can do for gcs and s3, and keep the root-selector advice for REST *** FAILED ***
+[info] - should word every shared nested-name and column refusal for a file source, keeping each a limit error *** FAILED ***
+[info] - should be refused on every path for nested names that are too long, as one object and through a prefix *** FAILED ***
+[info] Tests: succeeded 81, failed 4, canceled 0, ignored 0, pending 0
+[info] *** 4 TESTS FAILED ***
+sbt exit 1
+== fault-1-union-window
+[info] - should be refused when those names are spread over rows past row 100, as one object and through a prefix *** FAILED ***
+[info] - should give every path a column that starts in row 120, through a prefix *** FAILED ***
+[info] - should give every path a column that starts in row 120, through a pattern *** FAILED ***
+[info] - should give every path a column that starts in row 120, through the newest object *** FAILED ***
+[info] - should be refused when those names are spread over rows past row 100, as one object and through a prefix *** FAILED ***
+[info] - should give every path a column that starts in row 120, through a prefix *** FAILED ***
+[info] - should give every path a column that starts in row 120, through a pattern *** FAILED ***
+[info] - should give every path a column that starts in row 120, through the newest object *** FAILED ***
+[info] Tests: succeeded 56, failed 8, canceled 0, ignored 0, pending 0
+[info] *** 8 TESTS FAILED ***
+sbt exit 1
+== fault-2-notice-at-exact-cap
+[info] - should say nothing for a file of exactly the cap *** FAILED ***
+[info] - should say nothing for a file of exactly the cap *** FAILED ***
+[info] Tests: succeeded 62, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+sbt exit 1
+== fault-3-one-row-past-cap
+[info] - should leave out a column that starts one row past the cap on every path, and say so at create and infer *** FAILED ***
+[info] - should be exactly the row cap on every path *** FAILED ***
+[info] - should leave out a column that starts one row past the cap on every path, and say so at create and infer *** FAILED ***
+[info] - should be exactly the row cap on every path *** FAILED ***
+[info] Tests: succeeded 60, failed 4, canceled 0, ignored 0, pending 0
+[info] *** 4 TESTS FAILED ***
+sbt exit 1
+== fault-4-no-notice
+[info] - should leave out a column that starts one row past the cap on every path, and say so at create and infer *** FAILED ***
+[info] - should leave out a column that starts one row past the cap on every path, and say so at create and infer *** FAILED ***
+[info] Tests: succeeded 62, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+sbt exit 1
+== fault-5-extra-request
+[info] - should each make one stat and one content request *** FAILED ***
+[info] - should each make one stat and one content request *** FAILED ***
+[info] Tests: succeeded 62, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+sbt exit 1
+== fault-6-one-file-window-100
+[info] - should be refused when those names are spread over rows past row 100, as one object and through a prefix *** FAILED ***
+[info] - should give every path a nested column that starts in row 120, as a JSON array *** FAILED ***
+[info] - should give every path a nested column that starts in row 120, as NDJSON *** FAILED ***
+[info] - should make one column of an object that is a struct over 100 rows and a map over 150 *** FAILED ***
+[info] - should make separate columns of an object that is a map over 100 rows and a struct over 150 *** FAILED ***
+[info] - should type a column by a text in row 120 after numbers *** FAILED ***
+[info] - should mark a field nullable that is missing only from row 120 *** FAILED ***
+[info] - should type a CSV column by its text in row 120, and mark a cell empty only there nullable *** FAILED ***
+[info] - should type Parquet columns by values after row 100: null then a number, whole then fractional *** FAILED ***
+[info] - should make one column of a Parquet MAP whose keys change after row 100 *** FAILED ***
+[info] - should have it in the preview and a run at once, and in the stored schema after a refresh *** FAILED ***
+[info] - should be the whole file under the default row cap *** FAILED ***
+[info] - should be exactly the row cap on every path *** FAILED ***
+[info] - should be refused when those names are spread over rows past row 100, as one object and through a prefix *** FAILED ***
+[info] - should give every path a nested column that starts in row 120, as a JSON array *** FAILED ***
+[info] - should give every path a nested column that starts in row 120, as NDJSON *** FAILED ***
+[info] - should make one column of an object that is a struct over 100 rows and a map over 150 *** FAILED ***
+[info] - should make separate columns of an object that is a map over 100 rows and a struct over 150 *** FAILED ***
+[info] - should type a column by a text in row 120 after numbers *** FAILED ***
+[info] - should mark a field nullable that is missing only from row 120 *** FAILED ***
+[info] - should type a CSV column by its text in row 120, and mark a cell empty only there nullable *** FAILED ***
+[info] - should type Parquet columns by values after row 100: null then a number, whole then fractional *** FAILED ***
+[info] - should make one column of a Parquet MAP whose keys change after row 100 *** FAILED ***
+[info] - should have it in the preview and a run at once, and in the stored schema after a refresh *** FAILED ***
+[info] - should be the whole file under the default row cap *** FAILED ***
+[info] - should be exactly the row cap on every path *** FAILED ***
+[info] Tests: succeeded 38, failed 26, canceled 0, ignored 0, pending 0
+[info] *** 26 TESTS FAILED ***
+sbt exit 1
+== fault-7-run-wording
+[info] - should be refused on every path for nine nested names of one hash code, quoting none *** FAILED ***
+[info] - should be refused when those names are spread over rows past row 100, as one object and through a prefix *** FAILED ***
+[info] - should be refused on every path for nested names that are too long, as one object and through a prefix *** FAILED ***
+[info] - should be refused on every path for nine nested names of one hash code, quoting none *** FAILED ***
+[info] - should be refused when those names are spread over rows past row 100, as one object and through a prefix *** FAILED ***
+[info] - should be refused on every path for nested names that are too long, as one object and through a prefix *** FAILED ***
+[info] Tests: succeeded 58, failed 6, canceled 0, ignored 0, pending 0
+[info] *** 6 TESTS FAILED ***
+sbt exit 1
+== fault-8-patch-set-wording
+[info] - should advise what a file source's owner can do for gcs and s3, and keep the root-selector advice for REST *** FAILED ***
+[info] Tests: succeeded 9, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+sbt exit 1
+== fault-9-infer-preview-wording
+[info] - should be refused on every path for nine nested names of one hash code, quoting none *** FAILED ***
+[info] - should be refused when those names are spread over rows past row 100, as one object and through a prefix *** FAILED ***
+[info] - should be refused on every path for nested names that are too long, as one object and through a prefix *** FAILED ***
+[info] - should be refused on every path for nine nested names of one hash code, quoting none *** FAILED ***
+[info] - should be refused when those names are spread over rows past row 100, as one object and through a prefix *** FAILED ***
+[info] - should be refused on every path for nested names that are too long, as one object and through a prefix *** FAILED ***
+[info] Tests: succeeded 58, failed 6, canceled 0, ignored 0, pending 0
+[info] *** 6 TESTS FAILED ***
+sbt exit 1
+== fault-11-skip-on-timestamp
+[info] - should give the reference's columns for each ordering of two kinds of value *** FAILED ***
+[info] - should give the reference's columns over generated rows *** FAILED ***
+[info] Tests: succeeded 0, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+sbt exit 1

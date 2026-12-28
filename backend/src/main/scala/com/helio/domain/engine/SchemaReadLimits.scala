@@ -14,8 +14,8 @@ object SchemaReadLimits {
 
   /** D3: an estimate larger than the whole rows pool; the pool's size is not quoted, so the text does not change with the deployment. */
   val TooWideMessage: String =
-    "The response's fields would take more than 352 MB to list as columns; set the root selector to a part of the response with fewer fields, " +
-      "or narrow the response"
+    "The source's fields would take more than 352 MB to list as columns; use a source with fewer fields (a REST or webhook source can set a " +
+      "root selector), or list fewer sources at once"
 
   /** D2 (driver ruling `split-held-transient`): bytes of the shared rows pool a reply's column list takes, `A x columns + B x columnNameChars + C`.
    *  Each coefficient is the task 1.2 fit (`measurements.md`, `SchemaChargeEstimateSpec`) rounded UP to whole bytes, so each charge is at least

@@ -83,7 +83,7 @@ test.describe("HEL-2271 signed webhook deliveries", () => {
   }) => {
     test.setTimeout(150_000);
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await registerAndLogin(page, request, { ...AUTH, label: "github" });
+    await registerAndLogin(page, request, { ...AUTH, label: "github", isolate: true });
     setUserTierForTest(await currentUserId(request), "owner");
     const url = await createInTheForm(page, "GitHub", "HEL-2271 pushes");
 
@@ -133,7 +133,7 @@ test.describe("HEL-2271 signed webhook deliveries", () => {
     playwright,
   }) => {
     test.setTimeout(150_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "stripe" });
+    await registerAndLogin(page, request, { ...AUTH, label: "stripe", isolate: true });
     const userId = await currentUserId(request);
     setUserTierForTest(userId, "owner");
     const url = await createInTheForm(

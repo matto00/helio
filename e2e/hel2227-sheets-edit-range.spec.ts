@@ -15,7 +15,12 @@ import {
 // from the parameters. Nothing is mocked except what the hel514 specs stub (no Google grant exists, so the re-read reports a fetchError
 // after the edit is saved); `data_sources.config` is the ground truth. Needs the googleSheets flag on for the owner tier and the lane DB
 // exported (DATABASE_URL), as hel2216-feature-flag-sheets-tile.spec.ts documents.
-const AUTH = { ...SHEETS_AUTH, prefix: "hel2227", displayName: "HEL-2227" } as const;
+const AUTH = {
+  ...SHEETS_AUTH,
+  prefix: "hel2227",
+  displayName: "HEL-2227",
+  isolate: true,
+} as const;
 
 function storedEndpoint(id: string, userId: string): string {
   expect(id).toMatch(/^[0-9a-f-]{36}$/);

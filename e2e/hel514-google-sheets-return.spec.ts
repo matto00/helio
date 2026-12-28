@@ -27,7 +27,11 @@ for (const vp of VIEWPORTS) {
       request,
     }) => {
       test.setTimeout(180_000);
-      await registerSheetsOwner(page, request, { ...AUTH, label: `trip-${vp.name}` });
+      await registerSheetsOwner(page, request, {
+        ...AUTH,
+        label: `trip-${vp.name}`,
+        isolate: true,
+      });
       await page.setViewportSize(vp.size);
       await createSheetsConnector(request);
       const grant = { on: false };
@@ -138,7 +142,7 @@ test.describe("HEL-514 Google Sheets source, ownership and API", () => {
     request,
   }) => {
     test.setTimeout(120_000);
-    await registerSheetsOwner(page, request, { ...AUTH, label: "disconnect" });
+    await registerSheetsOwner(page, request, { ...AUTH, label: "disconnect", isolate: true });
     await createSheetsConnector(request);
     const grant = { on: true };
     await stubGoogle(page, grant);

@@ -1,0 +1,41 @@
+max heap 1484 MiB, 1 CPU; MiB = 1,048,576 bytes
+S1 200 rows x 12 columns: 48 KiB, row cap 1000
+  parse only                                 median   0.005 s  max   0.013 s  peak     5.7 MiB  200 rows
+  inference                                  median   0.032 s  max   0.034 s  peak     0.0 MiB  12 columns
+  preview                                    median   0.004 s  max   0.006 s  peak     0.2 MiB  10 rows shown
+  run read                                   median   0.006 s  max   0.007 s  peak     0.5 MiB  200 rows
+S2 1,000 rows x 12 columns: 248 KiB, row cap 1000
+  parse only                                 median   0.005 s  max   0.008 s  peak     2.0 MiB  1000 rows
+  inference                                  median   0.020 s  max   0.027 s  peak     2.0 MiB  12 columns
+  preview                                    median   0.004 s  max   0.004 s  peak     0.3 MiB  10 rows shown
+  run read                                   median   0.012 s  max   0.016 s  peak     2.4 MiB  1000 rows
+S3 1,000 rows x 300 columns: 5135 KiB, row cap 1000
+  parse only                                 median   0.058 s  max   0.060 s  peak    51.8 MiB  1000 rows
+  inference                                  median   0.266 s  max   0.336 s  peak    58.0 MiB  300 columns
+  preview                                    median   0.092 s  max   0.113 s  peak    46.9 MiB  10 rows shown
+  run read                                   median   0.295 s  max   0.346 s  peak    61.7 MiB  1000 rows
+L1 ~15 MiB, 25,000 rows, 300,000 cells: 14029 KiB, row cap 1000
+  parse only                                 median   0.112 s  max   0.136 s  peak    84.9 MiB  25000 rows
+  inference                                  median   0.112 s  max   0.130 s  peak    77.4 MiB  12 columns
+  preview                                    median   0.099 s  max   0.109 s  peak    74.6 MiB  10 rows shown
+  run read                                   median   0.113 s  max   0.128 s  peak    83.4 MiB  1000 rows
+L1 ~15 MiB, 25,000 rows, 300,000 cells: 14029 KiB, row cap 25000
+  parse only                                 median   0.106 s  max   0.116 s  peak    82.3 MiB  25000 rows
+  inference                                  median   0.106 s  max   0.119 s  peak    78.2 MiB  12 columns
+  preview                                    median   0.101 s  max   0.117 s  peak    77.7 MiB  10 rows shown
+  run read                                   median   0.330 s  max   0.369 s  peak    86.6 MiB  25000 rows
+L2 25,000 rows, ~650,000 distinct nested: 8702 KiB, row cap 1000
+  parse only                                 median   0.368 s  max   0.389 s  peak   125.8 MiB  25000 rows
+  inference                                  median   0.397 s  max   0.448 s  peak   126.1 MiB  2601 columns
+  preview                                    median   0.364 s  max   0.376 s  peak   111.7 MiB  10 rows shown
+  run read                                   median   0.395 s  max   0.440 s  peak   133.6 MiB  1000 rows
+L2 25,000 rows, ~650,000 distinct nested: 8702 KiB, row cap 25000
+  parse only                                 median   0.333 s  max   0.345 s  peak   129.7 MiB  25000 rows
+  inference                                  median   0.298 s  max   0.354 s  peak   128.7 MiB  2601 columns
+  preview                                    median   0.308 s  max   0.398 s  peak   120.8 MiB  10 rows shown
+  run read                                   median   0.765 s  max   0.858 s  peak   226.0 MiB  25000 rows
+B1 one row, ~749,000 nested values: 10131 KiB, row cap 1000
+  parse only                                 median   0.571 s  max   0.596 s  peak   149.2 MiB  1 rows
+  inference                                  median   2.959 s  max   3.961 s  peak   331.4 MiB  749001 columns
+  preview                                    median   2.062 s  max   2.323 s  peak   245.5 MiB  1 rows shown
+  run read                                   median   1.803 s  max   2.062 s  peak   247.2 MiB  1 rows

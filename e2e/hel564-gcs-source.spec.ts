@@ -10,7 +10,12 @@ import { setUserTierForTest } from "./support/historySeed";
 //     with a curated message, and nothing about the key is echoed back. No Google endpoint is contacted: the key is refused before any read.
 // To run it in a lane, start the backend with scripts/e2e-backend.sh lane-start (it applies the override; start-servers.sh does not).
 
-const AUTH = { prefix: "hel564", displayName: "HEL-564", domain: "example.test" } as const;
+const AUTH = {
+  prefix: "hel564",
+  displayName: "HEL-564",
+  domain: "example.test",
+  isolate: true,
+} as const;
 
 async function openAddSource(page: Page) {
   await page.goto("/sources");

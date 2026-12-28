@@ -26,7 +26,7 @@ export async function openAt(
 ) {
   await page.setViewportSize({ width, height: 800 });
   await setTheme(page, theme);
-  await registerAndLogin(page, request, { ...AUTH, label });
+  await registerAndLogin(page, request, { ...AUTH, label, isolate: true });
   await page.goto(path);
   await expect(page.locator(".bottom-nav")).toBeVisible();
   await settleNav(page);

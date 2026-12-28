@@ -15,7 +15,7 @@ import scala.concurrent.duration.DurationInt
 
 /** Guards, not red tests (the behaviour was right before they were written): a `header_row` source over a bound answers 422 with the curated
  *  message on the routes that read it, `201` with `fetchError` on create, and the connection test is untouched. They go through the real
- *  `ApiRoutes`. Each is failable by a mutation (see the change's `mutations.md`). The six tests send six requests in all, far under the
+ *  `ApiRoutes`. Each is failable by a mutation (see the change's `mutations.md`). The tests send eight requests in all, far under the
  *  120 requests per 60 s a user may send. */
 class HeaderRowLimitRoutesSpec
     extends AnyWordSpec
@@ -93,6 +93,27 @@ class HeaderRowLimitRoutesSpec
       Post("/api/sources/test", jsonBody(s"""{"url": "${textUrlFor("test-ok")}"}""")) ~> routes() ~> check {
         status shouldBe StatusCodes.OK
         responseAs[JsValue].asJsObject.fields.get("ok") shouldBe Some(JsBoolean(true))
+      }
+    }
+  }
+
+  // HEL-2266: the shape texts of a header row are shared with Google Sheets, so a plain REST source answers them the same way.
+  "a plain REST header_row source with an empty header cell" should {
+    "answer 422 with the shape text on preview" in {
+      val route       = routesWith(successConnector(JsObject("values" -> JsArray(JsArray(JsString("name"), JsString("")), JsArray(JsString("a"), JsNumber(1))))))
+      val connectorId = Await.result(
+        connectorRepo.create(testUser.id, s"header-row-conn-${UUID.randomUUID()}", "rest_api", "http://example.com", """{"authType":"none"}""", "", "cred"),
+        15.seconds
+      ).id.value
+      val config   = s"""{"connectorId": "$connectorId", "endpoint": "/values", "method": "GET", "rootSelector": "values", "rowShape": "header_row"}"""
+      var sourceId = ""
+      Post("/api/sources", jsonBody(s"""{"name": "Blank header", "type": "rest_api", "config": $config}""")) ~> route ~> check {
+        status shouldBe StatusCodes.Created
+        sourceId = responseAs[JsValue].asJsObject.fields("source").asJsObject.fields("id").convertTo[String]
+      }
+      Get(s"/api/sources/$sourceId/preview") ~> route ~> check {
+        status shouldBe StatusCodes.UnprocessableEntity
+        responseAs[ErrorResponse].message shouldBe """Source "Blank header": The header cell 2 is empty"""
       }
     }
   }

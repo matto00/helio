@@ -5,7 +5,6 @@ import { expect, test, type Page } from "@playwright/test";
 import { registerAndLogin } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
 import { containerWidthForViewport, waitForGridWidth } from "./support/gridProcessedWidth";
-import { isolateLivePage } from "./support/isolateLivePage";
 import { deleteExact, seedBurstDashboard, type BurstSeed } from "./support/remountBurstSeed";
 import { waitForPanelGrid } from "./support/panelGridReady";
 import { resetRateWindow } from "./support/rateWindowReset";
@@ -105,9 +104,9 @@ test.describe("HEL-1392 desktop <-> phone crossing request burst", () => {
     const { email } = await registerAndLogin(page, request, {
       prefix: "hel1392",
       displayName: "HEL-1392 e2e",
+      isolate: true,
     });
     evidence.user = email;
-    await isolateLivePage(page);
     seed = await seedBurstDashboard(request);
     evidence.created = seed.created;
     console.log(`[HEL-1392 e2e] created ${JSON.stringify(seed.created)} user ${email}`);

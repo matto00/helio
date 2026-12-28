@@ -300,10 +300,14 @@ export function trackRunBaselines(page: Page) {
 }
 
 /** Seeds a workspace for a fresh user, opens the three dashboards as tabs (A active) and visits each so all
- *  three are warm, ending on A with the tab set saved. */
-export async function openThreeTabs(page: Page, request: APIRequestContext) {
+ *  three are warm, ending on A with the tab set saved. `form: true` for the sign-out tests (HEL-2300). */
+export async function openThreeTabs(
+  page: Page,
+  request: APIRequestContext,
+  { form = false }: { form?: boolean } = {},
+) {
   await page.setViewportSize(VIEWPORT);
-  await registerAndLogin(page, request, AUTH);
+  await registerAndLogin(page, request, { ...AUTH, form });
   const ws = await seedWorkspace(request);
   const baselineKnown = trackRunBaselines(page);
   await page.goto(`/dashboards/${ws.dashboards["Tabs A"]}`);

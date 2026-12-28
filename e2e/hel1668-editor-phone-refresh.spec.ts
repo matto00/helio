@@ -49,6 +49,7 @@ for (const size of [
       prefix: "hel1668",
       label: `owner-${size.width}`,
       displayName: "HEL-1668",
+      isolate: true,
     });
     const source = await post<{ id: string }>(page, "/api/data-sources", {
       name: "shared-orders",

@@ -49,7 +49,7 @@ test.describe("HEL-1733 draft Outputs: kept drafts, stale base, undo, the draft-
     page,
     request,
   }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "kept" });
+    await registerAndLogin(page, request, { ...AUTH, label: "kept", isolate: true });
     const { pipelineId } = await seed(page);
     await openFromList(page, pipelineId);
     await openDraft(page, "desktop");
@@ -106,7 +106,7 @@ test.describe("HEL-1733 draft Outputs: kept drafts, stale base, undo, the draft-
     page,
     request,
   }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "stale" });
+    await registerAndLogin(page, request, { ...AUTH, label: "stale", isolate: true });
     const { pipelineId, stepIds, outputId } = await seed(page);
     await openFromList(page, pipelineId);
     await openDraft(page, "desktop");

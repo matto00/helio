@@ -1,0 +1,14 @@
+diff --git a/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala b/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
+index f9f4390aa..2b8af11dc 100644
+--- a/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala
+@@ -142,7 +142,8 @@ private[connectors] final class ObjectStorageDriverCore(
+       case Left(err) => Future.successful(Left(err))
+       case Right(cap) =>
+         RowsUnit.run(null, SourceReadLimits.objectClaimBytes(cap + 1), rowsPool) { account =>
+-          readRows(plan, principal, account, cap + 1).map(_.flatMap(rows => use(rows.take(cap), cap, rows.size > cap)))
++          withClient(plan, principal)((client, _) => ObjectStorageRead.check(client, plan.loc))
++            .flatMap(_ => readRows(plan, principal, account, cap + 1)).map(_.flatMap(rows => use(rows.take(cap), cap, rows.size > cap)))
+         }
+     }
+ 

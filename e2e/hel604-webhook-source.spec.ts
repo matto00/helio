@@ -34,7 +34,7 @@ const tokenField = (page: Page) => page.getByRole("textbox", { name: "New ingest
 test.describe("HEL-604 incoming webhook source", () => {
   test("a free user sees no tile and cannot create one", async ({ page, request }) => {
     test.setTimeout(120_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "wh-free" });
+    await registerAndLogin(page, request, { ...AUTH, label: "wh-free", isolate: true });
     const me = (await (await request.get("/api/auth/me")).json()) as {
       features: Record<string, boolean>;
     };
@@ -61,7 +61,7 @@ test.describe("HEL-604 incoming webhook source", () => {
   }) => {
     test.setTimeout(150_000);
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await registerAndLogin(page, request, { ...AUTH, label: "wh-owner" });
+    await registerAndLogin(page, request, { ...AUTH, label: "wh-owner", isolate: true });
     setUserTierForTest(await currentUserId(request), "owner");
 
     await page.goto("/sources");

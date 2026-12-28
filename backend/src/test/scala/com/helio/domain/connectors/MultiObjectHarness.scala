@@ -19,15 +19,17 @@ import scala.util.Success
 
 /** One object of a fake bucket. `version` is the generation (GCS) or the unquoted ETag (S3) the listing reports; `extra` are more list fields
  *  (GCS `contentEncoding`, `updated`). `written` is the write time the listing reports (GCS `timeCreated`, S3 `LastModified`), `None` = no such
- *  field; the S3 listing puts it into the XML unescaped, so a test can also send the element twice. */
+ *  field; the S3 listing puts it into the XML unescaped, so a test can also send the element twice. `binary` replaces `body` for a format
+ *  that is not text. */
 final case class FakeObject(
     key: String,
     body: String,
     version: String = "",
     extra: Map[String, String] = Map.empty,
-    written: Option[String] = Some(FakeObject.DefaultWritten)
+    written: Option[String] = Some(FakeObject.DefaultWritten),
+    binary: Option[Array[Byte]] = None
 ) {
-  def bytes: Array[Byte] = body.getBytes(StandardCharsets.UTF_8)
+  def bytes: Array[Byte] = binary.getOrElse(body.getBytes(StandardCharsets.UTF_8))
 }
 
 object FakeObject {
@@ -138,7 +140,9 @@ trait GcsMultiObjectHarness extends MultiObjectHarness with GcsStub { this: Suit
           case None    => status(404)
           case Some(o) =>
             if (s.isMedia) content(o).getOrElse(
-              if (MultiObjectHarness.queryParams(s.query).get("generation").contains(o.version)) mediaBytes(o.body) else status(404))
+              if (MultiObjectHarness.queryParams(s.query).get("generation").contains(o.version))
+                HttpResponse(entity = HttpEntity(ContentTypes.`application/octet-stream`, o.bytes))
+              else status(404))
             else json(JsObject(meta(o)))
         }
       }

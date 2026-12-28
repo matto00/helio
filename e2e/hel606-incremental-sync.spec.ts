@@ -38,7 +38,7 @@ test.describe("HEL-606 incremental webhook source", () => {
     playwright,
   }) => {
     test.setTimeout(150_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "inc-flow" });
+    await registerAndLogin(page, request, { ...AUTH, label: "inc-flow", isolate: true });
     setUserTierForTest(await currentUserId(request), "owner");
 
     await page.goto("/sources");

@@ -12,6 +12,7 @@ import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.ServiceError
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.features.FeatureGate
+import com.helio.services.sources.formats.{ParquetChildProcess, ParquetTestSupport}
 import com.helio.testkit.VerifiedEmbeddedPostgres
 import com.helio.testsupport.UserSeeding
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
@@ -111,6 +112,7 @@ trait S3ObjectSourceFixture extends ObjectSourceServiceFixture with S3MultiObjec
     val reading = new S3ConnectorDriver(
       creds, _ => Future.successful(Some(true)), _ => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false)(s3System) {
       override protected def endpointBase: Option[String] = Some(stubOrigin)
+      override protected def parquetChild: ParquetChildProcess.Settings = ParquetTestSupport.settings
     }
     service = new SourceService(sources, null, s3 = reading, featureGate = gate)(fixtureEc)
     sampler = new SourceSampleService(sources, new LocalFileSystem(Paths.get("/"))(s3Ec), null, s3System, ContentSourceSupport.defaultResolveHost,
@@ -138,6 +140,7 @@ trait GcsObjectSourceFixture extends ObjectSourceServiceFixture with GcsMultiObj
     val reading = new GcsConnectorDriver(
       creds, _ => Future.successful(Some(true)), _ => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false)(gcsSystem) {
       override protected def storageBase: String = storageBaseUrl
+      override protected def parquetChild: ParquetChildProcess.Settings = ParquetTestSupport.settings
       override protected def accessToken(key: ServiceAccountKey): Future[Either[String, String]] = Future.successful(Right("test-token"))
     }
     service = new SourceService(sources, null, gcs = reading, featureGate = gate)(fixtureEc)

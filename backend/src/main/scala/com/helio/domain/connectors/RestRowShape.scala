@@ -52,9 +52,9 @@ private[connectors] object RestRowShape {
               columns <- bounded(headerCells, toBuild)
               _       <- cellLists(elements.tail)
             } yield RowsRead(elements.tail.iterator.take(toBuild.toInt).map(row => shaped(columns, row)).toVector, available)
-          case _ => Left("The sheet's first row is not a list of column names")
+          case _ => Left(GoogleSheetsMessages.HeaderNotNames)
         }
-      case _ => Left("The sheet's values are not a list of rows")
+      case _ => Left(GoogleSheetsMessages.ValuesNotRows)
     }
 
   /** The names, after every bound that can be checked from the header and the number of rows to build: column count, each name, duplicates,
@@ -73,7 +73,7 @@ private[connectors] object RestRowShape {
   private def cellLists(rows: Vector[JsValue]): Either[String, Unit] =
     rows.indexWhere(!_.isInstanceOf[JsArray]) match {
       case -1    => Right(())
-      case index => Left(s"The sheet's row ${index + 2} is not a list of cells")
+      case index => Left(GoogleSheetsMessages.rowNotCells(index + 2))
     }
 
   /** A `VectorMap` keeps the sheet's column order and hashes its keys, so a row of many columns is not built or looked up in quadratic time. */
@@ -111,11 +111,11 @@ private[connectors] object RestRowShape {
       case JsNumber(n) if plainLength(n.bigDecimal) > SourceReadLimits.MaxHeaderNameChars => tooLong
       case JsNumber(n)                                                                  => Right(n.bigDecimal.toPlainString)
       case JsBoolean(b)                                                                 => Right(b.toString)
-      case _                                                                            => Left(s"The header cell ${index + 1} is not text, a number or a boolean")
+      case _                                                                            => Left(GoogleSheetsMessages.headerCellNotText(index + 1))
     }
     text.flatMap(t =>
       if (t.length > SourceReadLimits.MaxHeaderNameChars) tooLong
-      else if (t.isEmpty) Left(s"The header cell ${index + 1} is empty")
+      else if (t.isEmpty) Left(GoogleSheetsMessages.headerCellEmpty(index + 1))
       else Right(t)
     )
   }

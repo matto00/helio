@@ -42,6 +42,7 @@ test.describe("HEL-1648 pipeline-scoped source sample (live)", () => {
       prefix: "hel1648",
       label: "owner",
       displayName: "HEL-1648",
+      isolate: true,
     });
     const source = await post<{ id: string }>(page, "/api/data-sources", {
       name: "shared-orders",

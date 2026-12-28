@@ -1,5 +1,4 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
-import { isolateLivePage } from "./support/isolateLivePage";
 import { registerAndLogin } from "./support/auth";
 import { waitForPanelStack } from "./support/panelGridReady";
 
@@ -27,7 +26,13 @@ interface Box {
   height: number;
 }
 
-const AUTH = { prefix: "hel1028", displayName: "HEL-1028", logEmail: false } as const;
+// HEL-1300: `isolate` so no live app page races the seeding that follows each sign-in.
+const AUTH = {
+  prefix: "hel1028",
+  displayName: "HEL-1028",
+  logEmail: false,
+  isolate: true,
+} as const;
 
 async function seedDashboard(request: APIRequestContext): Promise<string> {
   const dash = await request.post("/api/dashboards", {
@@ -182,8 +187,6 @@ test.describe("HEL-1028 layout undo/redo visually reverts the grid", () => {
           });
           // Registered users have no delete API; log each so residue is traceable by exact email.
           console.log(`[HEL-1028 e2e] throwaway user registered: ${email}`);
-          // HEL-1300: seeding below must not race the live post-login `/home`.
-          await isolateLivePage(page);
           const dashboardId = await seedDashboard(request);
           try {
             const layoutPatches: string[] = [];
@@ -244,8 +247,6 @@ test.describe("HEL-1028 layout undo/redo visually reverts the grid", () => {
       });
       // Registered users have no delete API; log each so residue is traceable by exact email.
       console.log(`[HEL-1028 e2e] throwaway user registered: ${email}`);
-      // HEL-1300: seeding below must not race the live post-login `/home`.
-      await isolateLivePage(page);
       const dashboardId = await seedDashboard(request);
       try {
         const layoutPatches: string[] = [];
@@ -277,8 +278,6 @@ test.describe("HEL-1028 layout undo/redo visually reverts the grid", () => {
       });
       // Registered users have no delete API; log each so residue is traceable by exact email.
       console.log(`[HEL-1028 e2e] throwaway user registered: ${email}`);
-      // HEL-1300: seeding below must not race the live post-login `/home`.
-      await isolateLivePage(page);
       const dashboardId = await seedDashboard(request);
       try {
         await openDashboard(page, dashboardId, "light");
@@ -304,8 +303,6 @@ test.describe("HEL-1028 layout undo/redo visually reverts the grid", () => {
     const { email } = await registerAndLogin(page, request, { ...AUTH, label: "xs" });
     // Registered users have no delete API; log each so residue is traceable by exact email.
     console.log(`[HEL-1028 e2e] throwaway user registered: ${email}`);
-    // HEL-1300: seeding below must not race the live post-login `/home`.
-    await isolateLivePage(page);
     const dashboardId = await seedDashboard(request);
     try {
       await page.goto(`/dashboards/${dashboardId}`);

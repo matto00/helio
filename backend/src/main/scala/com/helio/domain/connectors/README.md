@@ -107,10 +107,14 @@ present). The flag is `s3Source` (off for every tier).
 With `objectMatch: "prefix" | "glob"` a `gcs` or `s3` source reads every matching object as one row set. `ObjectStorageDriverCore` branches to
 `ObjectUnionRead` on the same owner gate, deadline, permit and rows pool; a single-object source does not go through it.
 
-**Preview columns** (HEL-2268). Every preview shows the first 10 rows, flattened. A prefix or glob source previews the union a run reads. A
-single-object source reads the first 100 rows, as schema inference does, and `ObjectPreviewRows` classifies nested objects over all of them; a column
-none of the 10 shown rows holds is null in the first. So its preview has the schema's columns and is refused by the same nested-name limits. A run
-reads up to the row cap, so past 100 rows it can have columns the schema and preview do not.
+**Preview columns** (HEL-2268, HEL-2284). Every preview shows the first 10 rows, flattened. Schema inference and the preview read the rows a run
+reads (the source's row cap): for a prefix or glob source the union, for a single-object source the file's first rows, over all of which
+`ObjectPreviewRows` classifies nested objects; a column none of the 10 shown rows holds is null in the first. So the schema, the preview and a run
+have the same columns, types and nested-name limits. Rows past the cap are read by none of them; create and `/infer` of a single-object file that
+holds more say so.
+
+**Refusals.** The shared nested-name and column-count texts advise a root selector, which a file source does not have, so every `gcs` and `s3`
+path words them through `FileSourceMessages`.
 
 - **Permission.** Listing needs `storage.objects.list` / `s3:ListBucket`, which a key that only reads objects does not have. The clients'
   `openBucket` gives an `ObjectBucketSession` (list, stat, pinned read) whose failures are typed (`ObjectFailure`), so a refused listing names the

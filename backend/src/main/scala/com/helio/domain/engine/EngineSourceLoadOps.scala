@@ -39,9 +39,9 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
 
   /** HEL-2205 D3: a connector batch to engine rows. HEL-1015 D1/D6: classify over the FULL batch once and pass that same set to every row, so this consumer
    *  agrees with `SchemaInferenceEngine`, which infers over the same batch. A batch whose nested names are over the limit fails the load as any read limit does. */
-  private[engine] def flattenedRows(sourceName: String, rows: Vector[JsValue]): Future[Vector[Row]] =
+  private[engine] def flattenedRows(sourceName: String, rows: Vector[JsValue], wording: String => String = identity): Future[Vector[Row]] =
     JsonFlattener.detectMapPaths(rows.collect { case o: JsObject => o }) match {
-      case Left(err)       => Future.failed(new SourceReadLimitException(SourceReadLimits.forSource(sourceName, err)))
+      case Left(err)       => Future.failed(new SourceReadLimitException(SourceReadLimits.forSource(sourceName, wording(err))))
       case Right(mapPaths) => Future.successful(rows.map(PipelineRowJson.jsRowToRow(_, mapPaths)))
     }
 
@@ -159,7 +159,7 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
         withRowCap(g) { cap => gcs.fetchInUnit(g.config, cap, g.ownerId, rowsHold).flatMap {
           case Left(err) => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(g.name, err), busy = SourceReadLimits.isBusyError(err)) else new IllegalArgumentException(err))
           case Right(outcome) =>
-            flattenedRows(g.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap, objectsRead = outcome.objectsRead)))
+            flattenedRows(g.name, outcome.rows, FileSourceMessages.of).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap, objectsRead = outcome.objectsRead)))
         } }
     case x: S3Source =>
       if (s3 == null)
@@ -173,7 +173,7 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
         withRowCap(x) { cap => s3.fetchInUnit(x.config, cap, x.ownerId, rowsHold).flatMap {
           case Left(err) => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(x.name, err), busy = SourceReadLimits.isBusyError(err)) else new IllegalArgumentException(err))
           case Right(outcome) =>
-            flattenedRows(x.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap, objectsRead = outcome.objectsRead)))
+            flattenedRows(x.name, outcome.rows, FileSourceMessages.of).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap, objectsRead = outcome.objectsRead)))
         } }
     case tw: TwitchSource =>
       if (twitch == null)

@@ -8,7 +8,12 @@ import { registerSheetsOwner } from "./support/hel514Sheets";
 // HEL-2216 / HEL-564 / HEL-2252 / HEL-568 / HEL-604 / HEL-2257 / HEL-542 set-up: both tests expect all 14 tiles, the flagged ones included, and their
 // flags (googleSheets, gcsSource, bigquerySource, s3Source, webhookSource, twitchSource, snowflakeSource) are on for the owner tier only on the e2e
 // backend, so the users are owners (a lane needs its lane DATABASE_URL/DB_USER exported; see hel2216-feature-flag-sheets-tile.spec.ts).
-const AUTH = { prefix: "hel2181", displayName: "HEL-2181", domain: "example.test" } as const;
+const AUTH = {
+  prefix: "hel2181",
+  displayName: "HEL-2181",
+  domain: "example.test",
+  isolate: true,
+} as const;
 
 async function openAddSource(page: Page): Promise<void> {
   await page.goto("/sources");

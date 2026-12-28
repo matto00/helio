@@ -3,7 +3,7 @@ package com.helio.services.sources
 import com.helio.api.ApiRoutes
 import com.helio.api.protocols.sources.{CreateConnectorRequest, CreateSourceRequest, CreateSourceResponse, RestApiConfigPayload}
 import com.helio.api.routes.googlesheets.StubGoogleTokenClient
-import com.helio.domain.connectors.{ConnectorResolveContext, RestApiConnectorDriver}
+import com.helio.domain.connectors.{ConnectorResolveContext, GoogleSheetsMessages, RestApiConnectorDriver}
 import com.helio.domain.model._
 import com.helio.domain.util.Clock
 import com.helio.infrastructure.persistence.DbContext
@@ -92,6 +92,7 @@ class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with BeforeAn
     val id = req.uri.path.toString.split("/").lift(3).getOrElse("")
     val response = id match {
       case "denied" => HttpResponse(StatusCodes.Unauthorized, entity = HttpEntity(ContentTypes.`application/json`, s"""{"error":"rejected ${auth.getOrElse("")}"}"""))
+      case "forbidden" => HttpResponse(StatusCodes.Forbidden, entity = HttpEntity(ContentTypes.`application/json`, s"""{"error":"rejected ${auth.getOrElse("")}"}"""))
       case "empty"  => HttpResponse(entity = HttpEntity(ContentTypes.`application/json`, """{"range":"'Tab'!A1:C3","majorDimension":"ROWS"}"""))
       case "wide"   => sheetOf(columns = 1001, rows = 1)
       case "heavy"  => sheetOf(columns = 800, rows = 1000)
@@ -223,9 +224,15 @@ class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with BeforeAn
     }
 
     "never put the token in a fetch error, even when Google echoes it" in {
-      val created = create(ownerConnector, owner, id = "denied", name = "Denied").toOption.get
+      val created = create(ownerConnector, owner, id = "forbidden", name = "Forbidden").toOption.get
       created.fetchError.get should include("[redacted]")
       created.fetchError.get should not include StubGoogleTokenClient.AccessToken1
+      created.toString should not include StubGoogleTokenClient.AccessToken1
+    }
+
+    "say to reconnect, quoting nothing, when Google answers 401" in {
+      val created = create(ownerConnector, owner, id = "denied", name = "Denied").toOption.get
+      created.fetchError shouldBe Some(GoogleSheetsMessages.Reconnect)
       created.toString should not include StubGoogleTokenClient.AccessToken1
     }
   }

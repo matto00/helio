@@ -1,5 +1,4 @@
 import { expect, test, type Page } from "@playwright/test";
-import { isolateLivePage } from "./support/isolateLivePage";
 
 import { forceFocusVisible } from "./support/forceFocusVisible";
 import { readIndicatorSnapshot } from "./support/focusPresenceProbe";
@@ -33,7 +32,13 @@ const CSRF_HEADER = "X-Helio-Requested-With";
 // rendered header row.
 const LONG_COLUMN_LABEL = "aSupercalifragilisticexpialidociousmetricvalue";
 
-const AUTH = { prefix: "hel1065", displayName: "HEL-1065", domain: "example.com" } as const;
+// HEL-1300: `isolate` so no live app page races the seeding that follows each sign-in.
+const AUTH = {
+  prefix: "hel1065",
+  displayName: "HEL-1065",
+  domain: "example.com",
+  isolate: true,
+} as const;
 
 /** Seeds source -> pipeline -> table Output -> panel-on-dashboard via the
  *  API (hel910 pattern), with 5 string columns (the first genuinely
@@ -43,8 +48,6 @@ async function seedPinnableTablePanel(
   page: Page,
   label: string,
 ): Promise<{ dashboardName: string }> {
-  // HEL-1300: seeding below must not race the live post-login `/home`.
-  await isolateLivePage(page);
   const dashboardName = `HEL-1065 ${label} Dashboard`;
   const dashRes = await page.request.post("/api/dashboards", {
     data: { name: dashboardName },

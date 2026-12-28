@@ -1,4 +1,5 @@
 import { expect, type APIRequestContext, type Page } from "@playwright/test";
+import { signInWithCookie } from "./cookieSignIn";
 import { isolateLivePage, uiLogin } from "./isolateLivePage";
 import { recordRegisteredUser } from "./userCleanup";
 
@@ -36,6 +37,9 @@ export interface RegisterAndLoginOptions extends RegisterUserOptions {
   waitForShell?: boolean;
   /** After login (and after the shell wait), idle the page on about:blank (default false). */
   isolate?: boolean;
+  /** HEL-2300: sign in through the form even where `isolate` / `waitForShell` would use the cookie (default
+   *  false). For a test whose subject is signing in or out, or that needs what the form leaves behind. */
+  form?: boolean;
 }
 
 /**
@@ -78,22 +82,28 @@ export async function currentUserId(request: APIRequestContext): Promise<string>
 }
 
 /**
- * Register -> UI login -> (`waitForShell`) open `/dashboards`, wait for "Add dashboard" -> (`isolate`) idle on
+ * Register -> sign in -> (`waitForShell`) open `/dashboards`, wait for "Add dashboard" -> (`isolate`) idle on
  * about:blank. The order is fixed: isolate-then-wait is impossible (blank page). Pass `isolate`
- * before any API seeding that must not race the live `/home` (HEL-1289 / HEL-1300).
+ * before any API seeding that must not race a live app page (HEL-1289 / HEL-1300).
+ *
+ * HEL-2300: with `isolate` or `waitForShell` (and no `form`) the sign-in is by cookie, since the test opens its
+ * own page next. With neither, the test may use the page the form leaves open (`/home`), so the form stays.
  */
 export async function registerAndLogin(
   page: Page,
   request: APIRequestContext,
   options: RegisterAndLoginOptions,
 ): Promise<Credentials> {
-  const { waitForShell = false, isolate = false, ...registerOptions } = options;
+  const { waitForShell = false, isolate = false, form = false, ...registerOptions } = options;
   const credentials = await registerUser(request, registerOptions);
-  await uiLogin(page, credentials);
+  const byCookie = !form && (isolate || waitForShell);
+  if (byCookie) await signInWithCookie(page, credentials);
+  else await uiLogin(page, credentials);
   if (waitForShell) {
     await page.goto("/dashboards");
     await expect(page.getByRole("button", { name: "Add dashboard" })).toBeVisible();
   }
-  if (isolate) await isolateLivePage(page);
+  // The cookie sign-in leaves the page on about:blank; only a loaded app page needs isolating.
+  if (isolate && (waitForShell || !byCookie)) await isolateLivePage(page);
   return credentials;
 }

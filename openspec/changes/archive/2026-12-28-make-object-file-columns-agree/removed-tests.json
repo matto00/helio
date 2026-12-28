@@ -1,0 +1,41 @@
+[
+  {
+    "removed": [
+      {
+        "file": "backend/src/test/scala/com/helio/services/sources/ObjectPreviewColumnsSpec.scala",
+        "title": "have its preview refused with the schema's text for nine nested names of one hash code, quoting none"
+      }
+    ],
+    "survivor": {
+      "file": "backend/src/test/scala/com/helio/services/sources/ObjectPreviewColumnsSpec.scala",
+      "title": "be refused on every path for nine nested names of one hash code, quoting none"
+    },
+    "fault": "The file-source wording dropped from inference and preview (evidence/faults/fault-9-infer-preview-wording.patch); red in evidence/faults/results.txt."
+  },
+  {
+    "removed": [
+      {
+        "file": "backend/src/test/scala/com/helio/services/sources/ObjectPreviewColumnsSpec.scala",
+        "title": "be refused when those names are spread over rows past the tenth"
+      }
+    ],
+    "survivor": {
+      "file": "backend/src/test/scala/com/helio/services/sources/ObjectPreviewColumnsSpec.scala",
+      "title": "be refused when those names are spread over rows past row 100, as one object and through a prefix"
+    },
+    "fault": "One file classified over its first 100 rows only (evidence/faults/fault-6-one-file-window-100.patch); red in evidence/faults/results.txt."
+  },
+  {
+    "removed": [
+      {
+        "file": "backend/src/test/scala/com/helio/services/sources/ObjectPreviewColumnsSpec.scala",
+        "title": "have its preview refused with the schema's text for nested names that are too long"
+      }
+    ],
+    "survivor": {
+      "file": "backend/src/test/scala/com/helio/services/sources/ObjectPreviewColumnsSpec.scala",
+      "title": "be refused on every path for nested names that are too long, as one object and through a prefix"
+    },
+    "fault": "The file-source wording dropped from inference and preview (evidence/faults/fault-9-infer-preview-wording.patch); red in evidence/faults/results.txt."
+  }
+]

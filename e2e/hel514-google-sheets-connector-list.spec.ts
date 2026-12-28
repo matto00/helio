@@ -23,7 +23,11 @@ for (const vp of VIEWPORTS) {
       request,
     }) => {
       test.setTimeout(120_000);
-      await registerSheetsOwner(page, request, { ...AUTH, label: `slow-${vp.name}` });
+      await registerSheetsOwner(page, request, {
+        ...AUTH,
+        label: `slow-${vp.name}`,
+        isolate: true,
+      });
       await page.setViewportSize(vp.size);
       await createSheetsConnector(request);
       await stubGoogle(page, { on: false });
@@ -61,7 +65,11 @@ for (const vp of VIEWPORTS) {
       request,
     }) => {
       test.setTimeout(120_000);
-      await registerSheetsOwner(page, request, { ...AUTH, label: `fail-${vp.name}` });
+      await registerSheetsOwner(page, request, {
+        ...AUTH,
+        label: `fail-${vp.name}`,
+        isolate: true,
+      });
       await page.setViewportSize(vp.size);
       await createSheetsConnector(request);
       await stubGoogle(page, { on: false });
@@ -115,7 +123,11 @@ for (const vp of VIEWPORTS) {
       request,
     }) => {
       test.setTimeout(120_000);
-      await registerSheetsOwner(page, request, { ...AUTH, label: `typing-${vp.name}` });
+      await registerSheetsOwner(page, request, {
+        ...AUTH,
+        label: `typing-${vp.name}`,
+        isolate: true,
+      });
       await page.setViewportSize(vp.size);
       await createSheetsConnector(request);
       await stubGoogle(page, { on: false });

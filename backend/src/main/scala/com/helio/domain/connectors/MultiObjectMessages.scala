@@ -75,6 +75,11 @@ object MultiObjectMessages {
     Exact.contains(err) || err.endsWith(TimeoutAdvice) || err.endsWith(NewestTimeoutAdvice) || err.endsWith(TypeClashSuffix) ||
       err.startsWith(CellsPrefix) || err.startsWith(NewestCellsPrefix) || Budget.pattern.matcher(err).matches()
 
+  /** HEL-2284: the advisory of a create or infer over one file that holds more rows than the row cap. */
+  def fileRowsNotice(rowCap: Int): String =
+    s"The file holds more rows than the $rowCap-row run cap. Pipeline runs over this source will read only the first $rowCap rows, " +
+      "and a column that starts later is not listed."
+
   /** D8 and task 4.2: the advisory of a create or infer whose read left something out. It states no total; the row-cap wording is used when the row
    *  cap cut the read. A newest read can only be cut by the row cap. */
   def readNotice(rowCapCut: Boolean, leftOut: Boolean, rowCap: Int, objectsRead: Int, newest: Boolean): Option[String] =

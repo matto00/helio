@@ -2,7 +2,6 @@ import { expect, type APIRequestContext, type CDPSession, type Page } from "@pla
 
 import { registerAndLogin } from "./auth";
 import { evidencePath } from "./evidencePath";
-import { isolateLivePage } from "./isolateLivePage";
 import { post, seedWorld, setMotion } from "./motionPrimitivesSeed";
 
 const AUTH = { prefix: "hel1656", displayName: "HEL-1656", domain: "example.com" } as const;
@@ -25,8 +24,7 @@ export async function openDashboard(
     (t) => window.localStorage.setItem("helio-theme", t),
     options.theme ?? "light",
   );
-  await registerAndLogin(page, request, { ...AUTH, label });
-  await isolateLivePage(page);
+  await registerAndLogin(page, request, { ...AUTH, label, isolate: true });
   if (options.motion) await setMotion(page.request, options.motion);
   const world = await seedWorld(page.request, `P${label}`);
   // A text panel (no output: a pull must not touch it) and enough long markdown that the page scrolls.

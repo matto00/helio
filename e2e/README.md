@@ -174,7 +174,7 @@ contrast/focus guards (`state-surface-contrast-guard`, `focus-presence-guard`) a
 the same reason; the per-view `[HEL-866 guard] view ...` / `[HEL-520 focus-presence guard] view ...` log lines are the
 population contract (compare them to a green main run when touching a guard).
 
-## Auth and live-page isolation helpers (HEL-1300 / HEL-1330)
+## Auth and live-page isolation helpers (HEL-1300 / HEL-1330 / HEL-2300)
 
 **The race.** After a UI login the page stays live on `/`: it fetches dashboards, auto-selects the newest one and
 runs its mount effects (layout repair, recent-visit recorder, SSE, and for a user with no dashboard the
@@ -184,24 +184,34 @@ reasons unrelated to what it asserts (HEL-1289).
 **`isolateLivePage(page)`** (`support/isolateLivePage.ts`) idles the page on `about:blank` so the spec's own next
 `page.goto(<app route>)` is the first app load that can see the seed. Call it after login and before seeding.
 Hazard: never `page.reload()`, `page.evaluate` or touch localStorage between it and the next app-origin
-`page.goto` (a blank page has no app origin). `loginThenIsolate(page, creds)` is the UI login plus the isolate in
-one call, for new specs.
+`page.goto` (a blank page has no app origin).
+
+**`signInWithCookie(page, creds)`** (`support/cookieSignIn.ts`) signs the page's context in through the real
+`POST /api/auth/login`, without opening the form, and leaves the page on `about:blank`. It throws unless the API
+answers 200 for that user and the cookie jar took the session cookie the answer set. This is the default for a test
+that opens its own page next; `loginThenIsolate(page, creds)` calls it. The form (`uiLogin`) loads `/home` and
+leaves things behind that the cookie does not: the `helio.signedIn` marker that `/` needs, a recent visit, and warm
+browser caches. **Keep the form** for tests about sign-in, sign-up, sessions or sign-out, and wherever the test uses
+the open page or those leftovers.
 
 **`support/auth.ts`** is the one shared register/login helper (it replaced ~32 local copies):
 
 - `registerUser(request, { prefix, displayName, label?, domain? })` registers over the API (asserts 201, logs the
   throwaway email as `[HEL-1300 e2e] throwaway user: <email>`, returns `{ email, password }`).
-- `registerAndLogin(page, request, { ...registerUser opts, waitForShell?, isolate? })` registers, logs in through
-  the UI form, optionally waits for the "Add dashboard" button, then optionally isolates. Declare
+- `registerAndLogin(page, request, { ...registerUser opts, waitForShell?, isolate?, form? })` registers and signs
+  in: by cookie with `isolate` or `waitForShell`, through the form with neither or with `form: true`. It then
+  optionally opens `/dashboards` and waits for the "Add dashboard" button, then optionally isolates. Declare
   `const AUTH = { prefix: "hel123", displayName: "HEL-123", isolate: true }` once per file and call
-  `registerAndLogin(page, request, { ...AUTH, label })`. Use `isolate: true` whenever the test seeds over the API
-  right after login. `uniqueEmail(prefix, label?, domain?)` builds the email.
+  `registerAndLogin(page, request, { ...AUTH, label })`. Use `isolate: true` whenever the test opens its own page
+  next. `uniqueEmail(prefix, label?, domain?)` builds the email.
 
-**Guard ordering.** The two guard specs register with `registerUser` and hand the session cookie to the page
-(they never test login, and a UI login would add an `auth.login` audit row to `/settings` and change the
-measured population). `focus-presence-guard` runs: register -> cookie -> `/` -> `isolateLivePage` -> seed ->
-`goto("/dashboards")` -> theme `evaluate` -> `goto(route)`. `state-surface-contrast-guard` seeds before its first `goto` and
-sets the theme with `addInitScript` (there is no live app page to `evaluate` on).
+**Guard ordering.** The two guard specs register with `registerUser` and never use the form; which audit rows the
+user then has is part of what `/settings` shows and the guards measure. `focus-presence-guard` hands the register
+session's cookie to the page (one row, "Registered account") and runs: register -> cookie -> `/dashboards` ->
+`isolateLivePage` -> seed -> `goto("/dashboards")` -> theme `evaluate` -> `goto(route)`.
+`state-surface-contrast-guard` seeds over `request`, signs the page in with `signInWithCookie` once, before its first
+`goto` (two rows, as after a form sign-in), and sets the theme with `addInitScript` (there is no live app page to
+`evaluate` on).
 
 ## How the e2e helpers pick their database (HEL-2049)
 

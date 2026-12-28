@@ -2,7 +2,6 @@ import { expect, test, type APIRequestContext, type Page, type Request } from "@
 
 import { registerAndLogin } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
-import { isolateLivePage } from "./support/isolateLivePage";
 import { post, seedWorld, setMotion } from "./support/motionPrimitivesSeed";
 import { LIVE_STACK_ITEMS, waitForPanelGrid } from "./support/panelGridReady";
 
@@ -120,8 +119,7 @@ async function login(
 ) {
   await page.setViewportSize({ width: ctx.width, height: ctx.height });
   await page.addInitScript((t: string) => window.localStorage.setItem("helio-theme", t), theme);
-  await registerAndLogin(page, request, { ...AUTH, label });
-  await isolateLivePage(page);
+  await registerAndLogin(page, request, { ...AUTH, label, isolate: true });
   await setMotion(page.request, "full");
 }
 

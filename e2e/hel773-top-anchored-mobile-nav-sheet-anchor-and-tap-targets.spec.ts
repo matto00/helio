@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { isolateLivePage } from "./support/isolateLivePage";
 import { registerAndLogin } from "./support/auth";
 import { CSRF_HEADER, AUTH, openSheet } from "./support/hel773-top-anchored-mobile-nav-sheet";
 
@@ -31,9 +30,7 @@ test.describe("HEL-773 top-anchored mobile nav sheet — live verification", () 
     page,
     request,
   }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "safearea" });
-    // HEL-1300: seeding below must not race the live post-login `/home`.
-    await isolateLivePage(page);
+    await registerAndLogin(page, request, { ...AUTH, label: "safearea", isolate: true });
     const dashboardRes = await page.request.post("/api/dashboards", {
       data: { name: "HEL-773 Safe Area" },
       headers: { [CSRF_HEADER]: "1" },
@@ -84,9 +81,7 @@ test.describe("HEL-773 top-anchored mobile nav sheet — live verification", () 
     page,
     request,
   }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "44px" });
-    // HEL-1300: seeding below must not race the live post-login `/home`.
-    await isolateLivePage(page);
+    await registerAndLogin(page, request, { ...AUTH, label: "44px", isolate: true });
     const dashboardRes = await page.request.post("/api/dashboards", {
       data: { name: "HEL-773 Tap Target A" },
       headers: { [CSRF_HEADER]: "1" },
@@ -186,9 +181,7 @@ test.describe("HEL-773 top-anchored mobile nav sheet — live verification", () 
     page,
     request,
   }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "iconsize" });
-    // HEL-1300: seeding below must not race the live post-login `/home`.
-    await isolateLivePage(page);
+    await registerAndLogin(page, request, { ...AUTH, label: "iconsize", isolate: true });
     const dashboardRes = await page.request.post("/api/dashboards", {
       data: { name: "HEL-773 Icon Size" },
       headers: { [CSRF_HEADER]: "1" },

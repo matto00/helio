@@ -29,7 +29,7 @@ test.describe("HEL-2034 button groups", () => {
     request,
   }) => {
     test.setTimeout(120_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "groups" });
+    await registerAndLogin(page, request, { ...AUTH, label: "groups", isolate: true });
     const sourceId = await seedDatasetSource(page);
     for (const [theme, width] of THEMES.flatMap((t) => [1280, 390].map((w) => [t, w] as const))) {
       await page.setViewportSize({ width, height: 900 });
@@ -76,7 +76,7 @@ test.describe("HEL-2034 button groups", () => {
     request,
   }) => {
     test.setTimeout(120_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "sqlrow" });
+    await registerAndLogin(page, request, { ...AUTH, label: "sqlrow", isolate: true });
     // At 390px the row wraps (SqlTab.css, max-width 430px): Create drops to a second line but must stay at the
     // trailing edge, like every other add-source footer.
     for (const [theme, width] of THEMES.flatMap((t) => [1280, 390].map((w) => [t, w] as const))) {

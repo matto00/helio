@@ -38,6 +38,7 @@ for (const role of ["viewer", "editor"] as const) {
         prefix: "hel1838",
         label: "owner",
         displayName: "HEL-1838",
+        isolate: true,
       });
       const editor = await collaborator(browser, baseURL, "editor");
       const viewer = await collaborator(browser, baseURL, "viewer");

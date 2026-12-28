@@ -1,6 +1,6 @@
 package com.helio.domain.engine
 
-import com.helio.domain.connectors.{LargeReadGate, MultiObjectMessages, OAuthTokenMessages, SnowflakeMessages, SqlTls, TwitchMessages}
+import com.helio.domain.connectors.{GoogleSheetsMessages, LargeReadGate, MultiObjectMessages, OAuthTokenMessages, SnowflakeMessages, SqlTls, TwitchMessages}
 import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model.{BigQuerySource, DataSource, GcsSource, RestApiConfig, RestSource, S3Source, SnowflakeSource, SqlSource}
 import spray.json.{JsNull, JsNumber, JsValue}
@@ -119,8 +119,8 @@ object SourceReadLimits {
    *  message is matched by its fixed prefix, with or without the `Page n: ` prefix a later page's error carries (D4d). */
   def isLimitError(err: String): Boolean = {
     val e = withoutPagePrefix(err)
-    e == FeatureFlags.GoogleSheetsOffMessage || e == FeatureFlags.GcsSourceOffMessage || e == FeatureFlags.BigQuerySourceOffMessage || e == FeatureFlags.S3SourceOffMessage || e.contains(ObjectTooLargeMarker) || e == TooManyValuesMessage || e == SqlTls.RefusedMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage ||
-    e == NestedNamesTooLongMessage || SchemaReadLimits.isLimitError(e) || MultiObjectMessages.isMessage(e) || OAuthTokenMessages.isMessage(e) || TwitchMessages.isMessage(e) || SnowflakeMessages.isLimitError(e) || e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
+    GoogleSheetsMessages.isMessage(e) || e == FeatureFlags.GcsSourceOffMessage || e == FeatureFlags.BigQuerySourceOffMessage || e == FeatureFlags.S3SourceOffMessage || e.contains(ObjectTooLargeMarker) || e == TooManyValuesMessage || e == SqlTls.RefusedMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage ||
+    e == NestedNamesTooLongMessage || SchemaReadLimits.isLimitError(e) || FileSourceMessages.isMessage(e) || MultiObjectMessages.isMessage(e) || OAuthTokenMessages.isMessage(e) || TwitchMessages.isMessage(e) || SnowflakeMessages.isLimitError(e) || e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
     e.startsWith(BodyTooLargePrefix) || e.startsWith(MaxRequestsPrefix) || e.startsWith(StoredBodyLimitPrefix) ||
     e.startsWith(SqlPostgresFetchPrefix) || e.startsWith(SqlMysqlFetchPrefix) || e.startsWith(SqlBudgetPrefix) || isHeaderRowLimit(e) || e.startsWith(StoredRowCapPrefix) || e.startsWith(BigQueryTotalPrefix)
   }
@@ -207,10 +207,10 @@ object SourceReadLimits {
   val BusyRetryAfterSeconds: Long = 10L
 
   /** True for the busy refusals (the read pools, the owner's slots), with or without a `Page n: ` prefix, for an unavailable token URL (HEL-595)
-   *  and for Twitch failing (HEL-2257): transient, not the caller's configuration, so the only ones answered 503 instead of 422. */
+   *  and for Twitch (HEL-2257) or Google Sheets (HEL-2266) failing: transient, not the caller's doing, so the only ones answered 503, not 422. */
   def isBusyError(err: String): Boolean = {
     val e = withoutPagePrefix(err)
-    e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage || OAuthTokenMessages.isUnavailable(e) || TwitchMessages.isUpstream(e)
+    e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage || OAuthTokenMessages.isUnavailable(e) || TwitchMessages.isUpstream(e) || GoogleSheetsMessages.isUpstream(e)
   }
 
   // ---- HEL-1987: the per-instance rows pool (owner ruling 2026-12-06, design D12; measurements.md) -----------------------------------

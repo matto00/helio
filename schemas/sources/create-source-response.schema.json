@@ -18,7 +18,7 @@
         "pagingNotice": { "type": "string" },
         "readNotice": {
           "type": "string",
-          "description": "HEL-583: on `POST /api/sources/infer` of a prefix or glob source whose read left rows or objects out; the create response carries that text as `rowCapNotice` instead."
+          "description": "HEL-583, HEL-2284: on `POST /api/sources/infer` of a Cloud Storage or S3 source (one object, prefix or glob) whose read left rows or objects out; the create response carries that text as `rowCapNotice` instead."
         }
       },
       "additionalProperties": false

@@ -10,7 +10,6 @@ import {
 import { evidencePath } from "./support/evidencePath";
 import { containerWidthForViewport, waitForGridWidth } from "./support/gridProcessedWidth";
 import { backdateHistory, historyRowCount } from "./support/historySeed";
-import { isolateLivePage } from "./support/isolateLivePage";
 import { registerAndLogin } from "./support/auth";
 import { showOutputs } from "./support/pipelineSpine";
 
@@ -23,7 +22,7 @@ import { showOutputs } from "./support/pipelineSpine";
 
 const CSRF = { "X-Helio-Requested-With": "1" };
 
-const AUTH = { prefix: "hel1275", displayName: "HEL-1275" } as const;
+const AUTH = { prefix: "hel1275", displayName: "HEL-1275", isolate: true } as const;
 
 async function postJson<T>(
   request: APIRequestContext,
@@ -84,9 +83,6 @@ for (const theme of ["light", "dark"] as const) {
     expect(me.status()).toBe(200);
     const userId = ((await me.json()) as { id: string }).id;
     console.log(`[HEL-1275 e2e] user id: ${userId}`);
-    // The post-login page is live on `/home`; idle it so its mount fetches cannot race the API seeding
-    // (HEL-1289).
-    await isolateLivePage(page);
 
     const created: { source?: string; pipeline?: string; dashboard?: string } = {};
     try {

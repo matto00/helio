@@ -56,7 +56,7 @@ test.describe("HEL-2034 panel header icon buttons", () => {
     request,
   }) => {
     test.setTimeout(180_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "header" });
+    await registerAndLogin(page, request, { ...AUTH, label: "header", isolate: true });
     const seeded = await seedBranchPipeline(page);
     const dashboardId = await seedOutputDashboard(page, seeded.outputId);
     for (const theme of THEMES) {

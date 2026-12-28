@@ -18,6 +18,7 @@ test.describe("HEL-1521 — lane picker disables descendants and lane-linked dep
       prefix: "hel1521",
       label: "picker",
       displayName: "HEL-1521 E2E",
+      isolate: true,
     });
     const headers = { [CSRF_HEADER]: "1" };
 

@@ -281,9 +281,9 @@ class GoogleSheetsShapeAndGuardSpec extends AnyWordSpec with Matchers {
     }
 
     "curate each token error" in {
-      token(Left(GoogleSheetsTokenError.NotConnected)) shouldBe Left("Google Sheets is not connected: connect your Google account, then try again")
-      token(Left(GoogleSheetsTokenError.ReauthorizationRequired)) shouldBe Left("Google Sheets access was revoked: connect your Google account again")
-      token(Left(GoogleSheetsTokenError.Unavailable)) shouldBe Left("Google Sheets is unavailable right now; try again shortly")
+      token(Left(GoogleSheetsTokenError.NotConnected)) shouldBe Left(GoogleSheetsMessages.NotConnected)
+      token(Left(GoogleSheetsTokenError.ReauthorizationRequired)) shouldBe Left(GoogleSheetsMessages.Reconnect)
+      token(Left(GoogleSheetsTokenError.Unavailable)) shouldBe Left(GoogleSheetsMessages.Unavailable)
     }
 
     "refuse a provider it does not serve without asking for a token" in {

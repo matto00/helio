@@ -43,8 +43,8 @@ test("a reload with a slow browser-store read shows the panels with no update-de
     prefix: "hel1575slow",
     displayName: "HEL-1575",
     logEmail: false,
+    isolate: true,
   });
-  await page.goto("about:blank");
   const ids: string[] = [];
   try {
     for (const name of ["A", "B", "C"]) {

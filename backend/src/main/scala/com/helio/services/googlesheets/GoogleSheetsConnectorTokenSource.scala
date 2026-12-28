@@ -1,6 +1,6 @@
 package com.helio.services.googlesheets
 
-import com.helio.domain.connectors.{ConnectorTokenSource, GoogleSheetsApi}
+import com.helio.domain.connectors.{ConnectorTokenSource, GoogleSheetsApi, GoogleSheetsMessages}
 import com.helio.domain.model.UserId
 import org.slf4j.LoggerFactory
 
@@ -15,7 +15,7 @@ final class GoogleSheetsConnectorTokenSource(val provider: GoogleSheetsTokenProv
   private val log = LoggerFactory.getLogger(getClass)
 
   override def accessTokenFor(owner: UserId, providerName: String): Future[Either[String, String]] =
-    if (providerName != GoogleSheetsApi.Provider) Future.successful(Left("This connector's OAuth provider is not supported"))
+    if (providerName != GoogleSheetsApi.Provider) Future.successful(Left(GoogleSheetsMessages.ProviderNotSupported))
     else
       provider
         .accessTokenFor(owner)
@@ -29,8 +29,8 @@ final class GoogleSheetsConnectorTokenSource(val provider: GoogleSheetsTokenProv
 object GoogleSheetsConnectorTokenSource {
 
   def message(error: GoogleSheetsTokenError): String = error match {
-    case GoogleSheetsTokenError.NotConnected            => "Google Sheets is not connected: connect your Google account, then try again"
-    case GoogleSheetsTokenError.ReauthorizationRequired => "Google Sheets access was revoked: connect your Google account again"
-    case GoogleSheetsTokenError.Unavailable             => "Google Sheets is unavailable right now; try again shortly"
+    case GoogleSheetsTokenError.NotConnected            => GoogleSheetsMessages.NotConnected
+    case GoogleSheetsTokenError.ReauthorizationRequired => GoogleSheetsMessages.Reconnect
+    case GoogleSheetsTokenError.Unavailable             => GoogleSheetsMessages.Unavailable
   }
 }

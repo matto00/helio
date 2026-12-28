@@ -53,7 +53,7 @@ test.describe("HEL-1579 pipeline detail step spine (live)", () => {
   }) => {
     // Register + seed + several viewport/theme reloads: about 10s locally, over 30s on a loaded CI runner.
     test.setTimeout(120_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "select" });
+    await registerAndLogin(page, request, { ...AUTH, label: "select", isolate: true });
     const { pipelineId } = await seedPipeline(page);
     await page.goto(`/pipelines/${pipelineId}`);
     await expect(page.getByRole("region", { name: "Step 1 Filter rows" })).toBeVisible();
@@ -77,7 +77,7 @@ test.describe("HEL-1579 pipeline detail step spine (live)", () => {
   }) => {
     // Register + seed + several viewport/theme reloads: about 10s locally, over 30s on a loaded CI runner.
     test.setTimeout(120_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "lanes" });
+    await registerAndLogin(page, request, { ...AUTH, label: "lanes", isolate: true });
     const { pipelineId } = await seedPipeline(page, true);
     await page.goto(`/pipelines/${pipelineId}`);
     const lane = page.getByRole("group", { name: "Lane" });
@@ -98,7 +98,7 @@ test.describe("HEL-1579 pipeline detail step spine (live)", () => {
   }) => {
     // Register + seed + several viewport/theme reloads: about 10s locally, over 30s on a loaded CI runner.
     test.setTimeout(120_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "flush" });
+    await registerAndLogin(page, request, { ...AUTH, label: "flush", isolate: true });
     const { pipelineId, stepIds } = await seedPipeline(page);
     await page.goto(`/pipelines/${pipelineId}`);
     const patches: string[] = [];

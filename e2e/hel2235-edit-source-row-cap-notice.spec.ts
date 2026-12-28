@@ -106,7 +106,7 @@ test.describe("HEL-2235 Edit settings shows the row cap notice", () => {
 
   test("Google Sheets: the notice is shown after the form closes", async ({ page, request }) => {
     test.setTimeout(120_000);
-    await registerSheetsOwner(page, request, { ...AUTH, label: "sheets" });
+    await registerSheetsOwner(page, request, { ...AUTH, label: "sheets", isolate: true });
     const connectorId = await createSheetsConnector(request);
     let sourceId: string | null = null;
     try {

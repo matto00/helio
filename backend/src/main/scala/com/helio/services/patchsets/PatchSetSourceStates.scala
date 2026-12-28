@@ -2,8 +2,8 @@ package com.helio.services.patchsets
 
 import com.helio.api.protocols.sources.DataSourceResponse
 import com.helio.domain.connectors.SchemaUnit
-import com.helio.domain.engine.SchemaReadLimits
-import com.helio.domain.model.{AuthenticatedUser, DataSource, DataSourceColumns, DataSourceId}
+import com.helio.domain.engine.{FileSourceMessages, SchemaReadLimits}
+import com.helio.domain.model.{AuthenticatedUser, DataSource, DataSourceColumns, DataSourceId, GcsSource, S3Source}
 import com.helio.infrastructure.persistence.sources.{DataSourceRepository, SchemaScope}
 import com.helio.services.{ServiceError, SourceReadRefusal}
 import com.helio.services.sources.{HeldColumns, StoredSchemaLists, StoredSchemaRef, StoredSchemaStep}
@@ -72,7 +72,7 @@ private[patchsets] object PatchSetSourceStates {
       case Left(err) => Future.successful(Left(err))
       case Right(step) =>
         charge(step, already, unit).flatMap {
-          case Left(message) => Future.successful(Left(SourceReadRefusal.connectorFailure(message)))
+          case Left(message) => Future.successful(Left(SourceReadRefusal.connectorFailure(wordingFor(source, message))))
           case Right(parsed) =>
             lists.readCharged(step).map { result =>
               val built = result.flatMap(_.get(source.id, scope).toRight(gone)).map { columns =>
@@ -84,6 +84,12 @@ private[patchsets] object PatchSetSourceStates {
             }
         }
     }
+  }
+
+  /** A `gcs` or `s3` source has no root selector, so its too-wide refusal says what its owner can do (HEL-2284). */
+  private def wordingFor(source: DataSource, message: String): String = source match {
+    case _: GcsSource | _: S3Source => FileSourceMessages.of(message)
+    case _                          => message
   }
 
   /** Nothing while the set's lists are together of ordinary size. Past that, the list and its JSON copy while both live. What is returned, to release once

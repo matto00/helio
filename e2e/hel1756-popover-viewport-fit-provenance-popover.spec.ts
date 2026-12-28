@@ -76,6 +76,7 @@ for (const theme of ["light", "dark"] as const) {
       await registerAndLogin(page, request, {
         ...AUTH,
         label: `${size.name.replaceAll(" ", "-")}-${theme}`,
+        isolate: true,
       });
       const { dashboardId } = await seedProvenanceDashboard(page, `HEL-1756 ${theme}`, 6);
       await page.setViewportSize({ width: size.width, height: size.height });
@@ -127,7 +128,7 @@ test("provenance popover: focus lands inside the panel after a keyboard open", a
 }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1280, height: 900 });
-  await registerAndLogin(page, request, { ...AUTH, label: "focus" });
+  await registerAndLogin(page, request, { ...AUTH, label: "focus", isolate: true });
   const { dashboardId } = await seedProvenanceDashboard(page, "HEL-1756 focus", 2);
   await openDashboard(page, dashboardId);
   const trigger = page.getByRole("button", { name: "Data provenance" }).first();
@@ -161,7 +162,7 @@ test("provenance popover: a cache-miss open re-fits once its content arrives (ta
 }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1280, height: 900 });
-  await registerAndLogin(page, request, { ...AUTH, label: "cache-miss" });
+  await registerAndLogin(page, request, { ...AUTH, label: "cache-miss", isolate: true });
   const { dashboardId } = await seedProvenanceDashboard(page, "HEL-1756 miss", 2);
   await openDashboard(page, dashboardId);
   // Hold the (first, uncached) provenance read so the popover opens in its small "Loading" state.
@@ -201,7 +202,7 @@ test("provenance popover: its height never exceeds the 70vh design cap", async (
 }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1280, height: 900 });
-  await registerAndLogin(page, request, { ...AUTH, label: "cap" });
+  await registerAndLogin(page, request, { ...AUTH, label: "cap", isolate: true });
   const { dashboardId } = await seedProvenanceDashboard(page, "HEL-1756 cap", 2);
   // 400px high: the popover's content (about 326px) is taller than 70% of the window (280px), and a trigger near the top
   // leaves room for the whole content below it, so only the cap keeps it at 280px.

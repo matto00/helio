@@ -13,7 +13,12 @@ import { evidencePath } from "./support/evidencePath";
 // Every created user is removed by the e2e user registry's teardown (by recorded id).
 
 const CSRF = { "X-Helio-Requested-With": "1" };
-const AUTH = { prefix: "hel1705", displayName: "HEL-1705", domain: "example.test" } as const;
+const AUTH = {
+  prefix: "hel1705",
+  displayName: "HEL-1705",
+  domain: "example.test",
+  isolate: true,
+} as const;
 const SAMPLE_URL = /\/api\/data-sources\/[^/]+\/sample(\?.*)?$/;
 const SHOTS = process.env.HEL1705_SHOTS ?? "";
 

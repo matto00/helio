@@ -53,7 +53,7 @@ test.describe("HEL-1579 pipeline detail step spine (live)", () => {
     page,
     request,
   }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "fit" });
+    await registerAndLogin(page, request, { ...AUTH, label: "fit", isolate: true });
     const { pipelineId } = await seedPipeline(page);
     await page.goto(`/pipelines/${pipelineId}`);
 
@@ -89,7 +89,7 @@ test.describe("HEL-1579 pipeline detail step spine (live)", () => {
     request,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await registerAndLogin(page, request, { ...AUTH, label: "fit1440" });
+    await registerAndLogin(page, request, { ...AUTH, label: "fit1440", isolate: true });
     const { pipelineId } = await seedPipeline(page);
     await page.goto(`/pipelines/${pipelineId}`);
     await expect(page.getByRole("region", { name: /^Rows after step/ })).toBeVisible();

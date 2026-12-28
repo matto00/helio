@@ -174,6 +174,9 @@ object SchemaInferenceEngine {
             // (design D7), not StringType. HEL-868: it also increments nothing, so it makes the
             // path nullable by the same arithmetic as absence does.
             m.updated(path, prior)
+          case _ if prior.dataType.contains(DataFieldType.StringType) =>
+            // HEL-2284: joining string with any type is string, so the value is counted but not typed (typing text tries four date formats).
+            m.updated(path, prior.copy(presentNonNullCount = prior.presentNonNullCount + 1))
           case other =>
             val (valueType, _) = inferJsonType(other)
             val widened = prior.dataType match {

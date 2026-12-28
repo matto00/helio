@@ -1,6 +1,6 @@
 package com.helio.domain.connectors
 
-import com.helio.domain.engine.{JsonFlattener, SchemaInferenceEngine, SourceReadLimits}
+import com.helio.domain.engine.{FileSourceMessages, JsonFlattener, SchemaInferenceEngine, SourceReadLimits}
 import com.helio.domain.model.DataFieldType
 import spray.json.{JsNull, JsObject, JsString, JsValue}
 
@@ -25,7 +25,7 @@ object ObjectRowUnion {
       account: RowsAccount
   ): Either[String, Vector[JsValue]] = {
     val all = objects.flatMap(_.rows).collect { case o: JsObject => o }
-    JsonFlattener.detectColumns(all).left.map(unionLimit).flatMap { counts =>
+    JsonFlattener.detectColumns(all).left.map(FileSourceMessages.of).flatMap { counts =>
       val cells  = all.size.toLong * counts.columns
       val filled = SourceReadLimits.restRowBytes(all.size.toLong, math.max(tally.values, cells), math.max(tally.keys, cells), tally.chars)
       if (cells > maxCells) Left(MultiObjectMessages.cells(maxCells))
@@ -34,10 +34,6 @@ object ObjectRowUnion {
       else reconcile(objects.map(o => o.position -> o.rows.collect { case r: JsObject => flatten(r, counts.mapPaths) }))
     }
   }
-
-  /** A union's same-hash names cannot be fixed by a root selector, so the refusal says what can be done. */
-  private def unionLimit(err: String): String =
-    if (err == SourceReadLimits.FlattenSameHashMessage) SourceReadLimits.HeaderSameHashMessage else err
 
   private[connectors] def flatten(row: JsObject, mapPaths: Set[String]): JsObject =
     JsObject(JsonFlattener.flattenJsObject(row, mapPaths).fields.map {

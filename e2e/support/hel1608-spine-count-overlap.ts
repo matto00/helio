@@ -11,6 +11,7 @@ export async function seedBigPipeline(page: Page, request: APIRequestContext): P
     displayName: "HEL-1608",
     domain: "example.test",
     label: "count",
+    isolate: true,
   });
   const post = async <T>(url: string, data: unknown): Promise<T> => {
     const res = await page.request.post(url, { data, headers: CSRF });

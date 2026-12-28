@@ -30,7 +30,11 @@ for (const viewport of VIEWPORTS) {
       request,
     }) => {
       test.setTimeout(120_000);
-      await registerAndLogin(page, request, { ...AUTH, label: `lane${viewport.width}` });
+      await registerAndLogin(page, request, {
+        ...AUTH,
+        label: `lane${viewport.width}`,
+        isolate: true,
+      });
       const seeded = await seedBranchPipeline(page);
       for (const theme of THEMES) {
         await page.goto("/sources");

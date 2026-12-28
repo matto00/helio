@@ -43,7 +43,7 @@ test.describe("HEL-1632 live Output column", () => {
     page,
     request,
   }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "server" });
+    await registerAndLogin(page, request, { ...AUTH, label: "server", isolate: true });
     const { pipelineId } = await seed(page, { serverStep: true });
     await page.route("**/draft-preview", async (route) => {
       await new Promise((r) => setTimeout(r, 1500));
@@ -70,7 +70,7 @@ test.describe("HEL-1632 live Output column", () => {
     page,
     request,
   }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "ai" });
+    await registerAndLogin(page, request, { ...AUTH, label: "ai", isolate: true });
     const { pipelineId, extraOutputId } = await seed(page, { aiStep: true });
     // The pipeline never ran (no model key), so the server has no saved rows and the column would drop the label once it
     // hears that (HEL-2272). Answer the AI Output's read with one saved row.

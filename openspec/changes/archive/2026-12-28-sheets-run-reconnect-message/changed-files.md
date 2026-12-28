@@ -1,0 +1,25 @@
+# Changed files
+
+- `backend/src/main/scala/com/helio/domain/connectors/GoogleSheetsMessages.scala` — new: every fixed Sheets read text, `isMessage`, `isUpstream`
+- `backend/src/main/scala/com/helio/services/googlesheets/GoogleSheetsConnectorTokenSource.scala` — texts from the object
+- `backend/src/main/scala/com/helio/services/googlesheets/GoogleSheetsTokenWiring.scala` — turned-off text from the object; unused `OffMessage` alias removed
+- `backend/src/main/scala/com/helio/domain/connectors/GoogleSheetsRequestGuard.scala` — texts from the object
+- `backend/src/main/scala/com/helio/domain/connectors/RestConnectorResolver.scala` — texts from the object
+- `backend/src/main/scala/com/helio/domain/connectors/RestRowShape.scala` — header-row texts from the object
+- `backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala` — `isLimitError` / `isBusyError` call the object; one comment line
+- `backend/src/main/scala/com/helio/services/SourceReadRefusal.scala` — comment: who answers 503
+- `backend/src/main/scala/com/helio/domain/connectors/RestRequestComposer.scala` — attaches the sign-in mark to an `oauth2` request
+- `backend/src/main/scala/com/helio/domain/connectors/RestSignIn.scala` — a `Left` of a refused (`401`) `oauth2` read is the reconnect text; comments
+- `backend/src/main/scala/com/helio/domain/connectors/GOOGLE-SHEETS.md` — fixed texts, statuses, the `401` rule
+- `.claude/skills/helio-api-contract/SKILL.md` — the texts and statuses
+- `backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsReadMessageSpec.scala` — new route-level spec
+- `backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala` — `buildApiRoutes` (real driver, run and schedule repos) behind `buildRoutes`
+- `backend/src/test/scala/com/helio/domain/connectors/GoogleSheetsMessagesSpec.scala` — new: texts, statuses, drift guards
+- `backend/src/test/scala/com/helio/domain/connectors/GoogleSheetsDriverReadSpec.scala` — `403` for redaction, `401` for the fixed text and request count
+- `backend/src/test/scala/com/helio/domain/connectors/GoogleSheetsShapeAndGuardSpec.scala` — new texts
+- `backend/src/test/scala/com/helio/domain/connectors/RestClientCredentialsDriverSpec.scala` — a client-credentials `401` keeps its own text
+- `backend/src/test/scala/com/helio/services/sources/GoogleSheetsSourceFlowSpec.scala` — `403` for redaction, `401` for the fixed text
+- `backend/src/test/scala/com/helio/api/routes/sources/HeaderRowLimitRoutesSpec.scala` — a plain REST `header_row` source with an empty header cell answers `422` with the shape text
+- `frontend/src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx` — fixture text
+- `helio-mcp/src/tools/googleSheetsSource.test.ts` — fixture text
+- `openspec/changes/sheets-run-reconnect-message/` — plan, red run, this list, mutation record

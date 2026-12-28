@@ -12,7 +12,7 @@ import { seedPipeline } from "./support/hel1582Phone";
 // there contains no `.bottom-nav` element. The throwaway user is recorded by registerUser and deleted by exact id in
 // the run's global teardown.
 
-const AUTH = { prefix: "hel1762", displayName: "HEL-1762" } as const;
+const AUTH = { prefix: "hel1762", displayName: "HEL-1762", isolate: true } as const;
 const SIZES = [
   { name: "phone", width: 390, height: 844 },
   { name: "phone short", width: 390, height: 400 },

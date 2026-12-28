@@ -130,7 +130,7 @@ test.describe("HEL-1575 dashboard tabs", () => {
   });
 
   test("logout clears the browser-stored warm copy", async ({ page, request }) => {
-    await openThreeTabs(page, request);
+    await openThreeTabs(page, request, { form: true });
     await expect.poll(() => warmEntryCount(page)).toBeGreaterThanOrEqual(1);
     await page.getByRole("button", { name: "User menu" }).click();
     await page.getByRole("menuitem", { name: "Sign out" }).click();
@@ -143,7 +143,7 @@ test.describe("HEL-1575 dashboard tabs", () => {
     page,
     request,
   }) => {
-    await openThreeTabs(page, request);
+    await openThreeTabs(page, request, { form: true });
     await expect.poll(() => warmEntryCount(page)).toBeGreaterThanOrEqual(1);
     await page.route("**/api/auth/logout", (route) =>
       route.fulfill({ status: 401, json: { message: "Unauthorized" } }),

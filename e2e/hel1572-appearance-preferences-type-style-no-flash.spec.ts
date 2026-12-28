@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { registerAndLogin, TEST_PASSWORD } from "./support/auth";
 import { AUTH, fontFamily, probe, setPref } from "./support/hel1572-appearance-preferences";
-import { isolateLivePage } from "./support/isolateLivePage";
 
 // HEL-1572 — Settings -> Appearance in a real browser: type style (no reload, survives a fresh browser context =
 // another device, no flash of the default face), density (grid gutter + list rows), motion (Off / Full vs OS
@@ -38,7 +37,7 @@ test.describe("HEL-1572 type style", () => {
     page,
     request,
   }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "flash" });
+    await registerAndLogin(page, request, { ...AUTH, label: "flash", isolate: true });
     await setPref(page.request, { typeStyle: "serif" });
     await page.goto("/dashboards"); // populates the cache via ThemeProvider
     await expect(page.locator("html")).toHaveAttribute("data-type-style", "serif");
@@ -112,9 +111,8 @@ test.describe("HEL-1572 type style", () => {
     page,
     request,
   }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "neg-heading" });
+    await registerAndLogin(page, request, { ...AUTH, label: "neg-heading", isolate: true });
     await setPref(page.request, { typeStyle: "serif" });
-    await isolateLivePage(page);
     await page.route("**/api/auth/me", async (route) => {
       const response = await route.fetch();
       const body = await response.json();
@@ -132,7 +130,7 @@ test.describe("HEL-1572 type style", () => {
     page,
     request,
   }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "neg-prepaint" });
+    await registerAndLogin(page, request, { ...AUTH, label: "neg-prepaint", isolate: true });
     await setPref(page.request, { typeStyle: "serif" });
     await page.goto("/dashboards");
     await expect(page.locator("html")).toHaveAttribute("data-type-style", "serif"); // cache primed

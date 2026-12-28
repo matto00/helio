@@ -1,6 +1,6 @@
 package com.helio.domain.connectors
 
-import com.helio.domain.engine.SourceReadLimits
+import com.helio.domain.engine.{FileSourceMessages, SchemaReadLimits, SourceReadLimits}
 import com.helio.services.sources.formats.ObjectFormatLimits.Caps
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -65,6 +65,17 @@ class ObjectUnionRowsSpec extends AnyWordSpec with Matchers {
       def obj(part: Seq[String]) = JsArray(JsObject(part.map(_ -> (JsNumber(1): JsValue)).toMap)).compactPrint
       union(obj(names.take(8))).isRight shouldBe true
       union(obj(names.take(8)), obj(names.drop(8))) shouldBe Left(SourceReadLimits.HeaderSameHashMessage)
+    }
+
+    "word every shared nested-name and column refusal for a file source, keeping each a limit error" in {
+      val shared = Seq(SourceReadLimits.FlattenSameHashMessage, SourceReadLimits.NestedNamesTooLongMessage, SchemaReadLimits.TooManyColumnsMessage,
+        SchemaReadLimits.TooWideMessage)
+      val worded = shared.map(FileSourceMessages.of)
+      worded shouldBe Seq(SourceReadLimits.HeaderSameHashMessage, FileSourceMessages.NamesTooLongMessage, FileSourceMessages.TooManyColumnsMessage,
+        FileSourceMessages.TooWideMessage)
+      worded.filter(_.contains("root selector")) shouldBe empty
+      worded.filterNot(SourceReadLimits.isLimitError) shouldBe empty
+      FileSourceMessages.of("Some other failure") shouldBe "Some other failure"
     }
 
     "refuse more cells than the limit, counting the filled ones" in {

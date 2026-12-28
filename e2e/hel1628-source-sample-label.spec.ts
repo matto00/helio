@@ -110,7 +110,7 @@ test.describe("HEL-1628 source sample store and label (live)", () => {
     request,
   }) => {
     test.setTimeout(120_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "counts" });
+    await registerAndLogin(page, request, { ...AUTH, label: "counts", isolate: true });
     const { pipelineId } = await seedStatic(page, 30);
     const sampleRequests = countSampleRequests(page);
 

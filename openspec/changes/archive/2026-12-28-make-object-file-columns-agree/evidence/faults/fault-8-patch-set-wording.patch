@@ -1,0 +1,13 @@
+diff --git a/backend/src/main/scala/com/helio/services/patchsets/PatchSetSourceStates.scala b/backend/src/main/scala/com/helio/services/patchsets/PatchSetSourceStates.scala
+index 0f7f1e6e6..d71c63e11 100644
+--- a/backend/src/main/scala/com/helio/services/patchsets/PatchSetSourceStates.scala
++++ b/backend/src/main/scala/com/helio/services/patchsets/PatchSetSourceStates.scala
+@@ -88,7 +88,7 @@ private[patchsets] object PatchSetSourceStates {
+ 
+   /** A `gcs` or `s3` source has no root selector, so its too-wide refusal says what its owner can do (HEL-2284). */
+   private def wordingFor(source: DataSource, message: String): String = source match {
+-    case _: GcsSource | _: S3Source => FileSourceMessages.of(message)
++    case _: GcsSource | _: S3Source => message
+     case _                          => message
+   }
+ 

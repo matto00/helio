@@ -19,11 +19,11 @@ object GoogleSheetsRequestGuard {
   def check(connector: Connector, config: RestApiConfig, sheetsBaseUrl: String): Either[String, Unit] = {
     val shape = ConnectorAuthShape.parse(connector.config)
     if (shape.authType != "oauth2") Right(())
-    else if (!shape.oauthProvider.contains(GoogleSheetsApi.Provider)) Left("This connector's OAuth provider is not supported")
-    else if (!GoogleSheetsApi.sameBaseUrl(connector.baseUrl, sheetsBaseUrl)) Left("A Google Sheets connector may only read from the Google Sheets API")
-    else if (!config.method.equalsIgnoreCase("GET")) Left("Google Sheets sources are read-only: only GET requests are allowed")
-    else if (config.body.isDefined) Left("Google Sheets sources are read-only: a request body is not allowed")
-    else if (config.pagination.isDefined) Left("Google Sheets sources do not support pagination")
+    else if (!shape.oauthProvider.contains(GoogleSheetsApi.Provider)) Left(GoogleSheetsMessages.ProviderNotSupported)
+    else if (!GoogleSheetsApi.sameBaseUrl(connector.baseUrl, sheetsBaseUrl)) Left(GoogleSheetsMessages.WrongAddress)
+    else if (!config.method.equalsIgnoreCase("GET")) Left(GoogleSheetsMessages.OnlyGet)
+    else if (config.body.isDefined) Left(GoogleSheetsMessages.NoBody)
+    else if (config.pagination.isDefined) Left(GoogleSheetsMessages.NoPagination)
     else Right(())
   }
 }

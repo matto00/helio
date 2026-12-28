@@ -8,8 +8,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 import scala.concurrent.duration._
 import scala.concurrent.{ExecutionContext, Future, Promise}
 
-/** HEL-595 D4: whether the API answered 401 to a request of a client-credentials read. It rides on the request as an in-memory attribute
- *  (pages built with `withUri` share it); the issuer marks it, and no error text is parsed. */
+/** HEL-595 D4: whether the API answered 401 to a request of a client-credentials or `oauth2` (HEL-2266) read. It rides on the request as an
+ *  in-memory attribute (pages built with `withUri` share it); the issuer marks it, and no error text is parsed. */
 private[connectors] object RestSignIn {
 
   val Key: AttributeKey[AtomicBoolean] = AttributeKey[AtomicBoolean]("helio-sign-in-refused")
@@ -26,7 +26,9 @@ private[connectors] final case class ResolvedCredential(value: String, issued: O
   override def toString: String = "ResolvedCredential(<redacted>)"
 }
 
-/** HEL-595 D4: runs one read with a resolved credential and, when the API refused a cached token, once more with a new one. */
+/** HEL-595 D4: runs one read with a resolved credential and, when the API refused a cached token, once more with a new one. HEL-2266: an
+ *  `oauth2` read is never repeated (its credential has no `issued` token); when Google answered it 401, its error is replaced by the reconnect
+ *  text, since Helio only sends a token its own clock says is valid. */
 private[connectors] final class RestSignInRepeat(source: Option[ClientCredentialsTokenSource])(implicit system: ActorSystem[_]) {
 
   private implicit val ec: ExecutionContext = system.executionContext
@@ -43,7 +45,9 @@ private[connectors] final class RestSignInRepeat(source: Option[ClientCredential
     def drop(c: ResolvedCredential): Unit = if (c.refused.get) for (s <- source; t <- c.issued) s.refused(connector, t)
     attempt(first).flatMap { result =>
       drop(first)
-      if (!first.refused.get || result.isRight || !first.issued.exists(_.fromCache) || !mayRepeat()) Future.successful(result)
+      if (first.refused.get && result.isLeft && ConnectorAuthShape.parse(connector.config).authType == "oauth2")
+        Future.successful(Left(GoogleSheetsMessages.Reconnect))
+      else if (!first.refused.get || result.isRight || !first.issued.exists(_.fromCache) || !mayRepeat()) Future.successful(result)
       else
         within(timeLeft(), resolve()).flatMap {
           case None              => Future.successful(result)

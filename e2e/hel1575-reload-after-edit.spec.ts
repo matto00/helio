@@ -9,7 +9,12 @@ import { waitForPanelGrid } from "./support/panelGridReady";
 // the write; none may restore a stale list.
 
 const CSRF = { "X-Helio-Requested-With": "1" };
-const AUTH = { prefix: "hel1575reload", displayName: "HEL-1575", logEmail: false } as const;
+const AUTH = {
+  prefix: "hel1575reload",
+  displayName: "HEL-1575",
+  logEmail: false,
+  isolate: true,
+} as const;
 
 for (const [name, delayMs] of [
   ["immediately", 0],
@@ -25,7 +30,6 @@ for (const [name, delayMs] of [
     test.setTimeout(90_000);
     await page.setViewportSize({ width: 1920, height: 1200 });
     await registerAndLogin(page, request, AUTH);
-    await page.goto("about:blank");
     const dash = await request.post("/api/dashboards", {
       data: { name: `HEL-1575 reload ${name}` },
       headers: CSRF,

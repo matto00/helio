@@ -1,6 +1,6 @@
 package com.helio.domain.connectors
 
-import com.helio.domain.engine.{SchemaInferenceEngine, SourceReadLimits}
+import com.helio.domain.engine.{FileSourceMessages, SchemaInferenceEngine, SourceReadLimits}
 import com.helio.domain.model.{InferredSchema, UserId}
 import com.helio.services.sources.formats.ParquetChildProcess
 import com.helio.services.sources.formats.ObjectFormatLimits.Caps
@@ -65,7 +65,6 @@ private[connectors] final class ObjectStorageDriverCore(
 
   private implicit val ec: ExecutionContext = system.executionContext
   private val log                           = LoggerFactory.getLogger(logName)
-  private val InferRows                     = 100
   private val systemDefault: Long           = RestResponseReads.maxStrictBytes(system)
 
   val timeoutMessage: String = s"$readLabel read did not finish within ${totalTimeout.toSeconds} s"
@@ -134,13 +133,26 @@ private[connectors] final class ObjectStorageDriverCore(
       }
     }
 
-  /** The schema inferred from the object's first 100 rows. A prefix or glob source infers over the rows a run reads (its row cap), not the first
-   *  100, which would usually see only the first object, and says what such a read leaves out. */
-  def inferSchema(plan: ObjectReadPlan, principal: UserId): Future[Either[String, InferredSchema]] =
-    plan.objectMatch match {
+  /** One object's rows up to the source's row cap, held in the rows pool while `use` runs over them. It gets the rows, the cap and whether the file
+   *  holds more (one row past the cap is read, so that is known). */
+  private def withFileRows[A](plan: ObjectReadPlan, principal: UserId)(
+      use: (Vector[JsValue], Int, Boolean) => Either[String, A]
+  ): Future[Either[String, A]] =
+    SourceReadLimits.storedRowCap(plan.rowCap) match {
+      case Left(err) => Future.successful(Left(err))
+      case Right(cap) =>
+        RowsUnit.run(null, SourceReadLimits.objectClaimBytes(cap + 1), rowsPool) { account =>
+          readRows(plan, principal, account, cap + 1).map(_.flatMap(rows => use(rows.take(cap), cap, rows.size > cap)))
+        }
+    }
+
+  /** The schema inferred from the rows a run reads (the source's row cap), for one object as for a prefix or glob, saying what such a read
+   *  leaves out. */
+  def inferSchema(plan: ObjectReadPlan, principal: UserId): Future[Either[String, InferredSchema]] = {
+    val inferred = plan.objectMatch match {
       case None =>
-        RowsUnit.run(null, SourceReadLimits.objectClaimBytes(InferRows), rowsPool) { account =>
-          readRows(plan, principal, account, InferRows).map(_.flatMap(SchemaInferenceEngine.inferSchemaFromRows))
+        withFileRows(plan, principal) { (rows, cap, cut) =>
+          SchemaInferenceEngine.inferSchemaFromRows(rows).map(_.copy(readNotice = Option.when(cut)(MultiObjectMessages.fileRowsNotice(cap))))
         }
       case Some(mode) =>
         SourceReadLimits.storedRowCap(plan.rowCap) match {
@@ -155,17 +167,18 @@ private[connectors] final class ObjectStorageDriverCore(
             }
         }
     }
+    inferred.map(_.left.map(FileSourceMessages.of))
+  }
 
   private val PreviewRows = 10
 
-  /** The rows a preview shows: the object's first 10, flattened by [[ObjectPreviewRows]] over the rows its schema is inferred from. A prefix or glob
-   *  source reads what a run reads (its row cap) and shows the first 10 of that, so the preview's columns are the run's. */
+  /** The rows a preview shows: the first 10 of the rows a run reads (the source's row cap), so the preview's columns are the run's. One object's rows
+   *  are flattened by [[ObjectPreviewRows]] over all of them; a prefix or glob source's union is flattened already. */
   def preview(plan: ObjectReadPlan, principal: UserId): Future[Either[String, FetchOutcome]] =
     if (plan.objectMatch.isEmpty)
-      RowsUnit.run(null, SourceReadLimits.objectClaimBytes(InferRows), rowsPool) { account =>
-        readRows(plan, principal, account, InferRows).map(_.flatMap { window =>
-          ObjectPreviewRows(window, PreviewRows).map(FetchOutcome(_, truncated = window.size > PreviewRows, availableRowCount = None))
-        })
+      withFileRows(plan, principal) { (window, _, _) =>
+        ObjectPreviewRows(window, PreviewRows).left.map(FileSourceMessages.of)
+          .map(FetchOutcome(_, truncated = window.size > PreviewRows, availableRowCount = None))
       }
     else
       SourceReadLimits.storedRowCap(plan.rowCap) match {

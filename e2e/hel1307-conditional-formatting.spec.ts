@@ -1,7 +1,6 @@
 import { expect, test, type APIRequestContext, type Locator, type Page } from "@playwright/test";
 
 import { evidencePath } from "./support/evidencePath";
-import { isolateLivePage } from "./support/isolateLivePage";
 import { registerAndLogin } from "./support/auth";
 
 // HEL-1307 -- conditional formatting (threshold colours) on the RUNNING app. Jest cannot measure CSS
@@ -15,7 +14,7 @@ import { registerAndLogin } from "./support/auth";
 // Cleans up by exact recorded ids.
 
 const CSRF = { "X-Helio-Requested-With": "1" };
-const AUTH = { prefix: "hel1307", displayName: "HEL-1307" } as const;
+const AUTH = { prefix: "hel1307", displayName: "HEL-1307", isolate: true } as const;
 const LONG = "a long note that must still truncate with an ellipsis ".repeat(8);
 const RULES_TABLE = [
   {
@@ -239,7 +238,6 @@ for (const theme of ["light", "dark"] as const) {
     await registerAndLogin(page, request, AUTH);
     const me = await request.get("/api/auth/me");
     console.log(`[HEL-1307 e2e] user id: ${((await me.json()) as { id: string }).id}`);
-    await isolateLivePage(page);
 
     const created: Record<string, string> = {};
     try {

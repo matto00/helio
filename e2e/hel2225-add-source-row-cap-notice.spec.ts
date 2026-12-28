@@ -135,7 +135,7 @@ test.describe("HEL-2225 Add source forms show the row cap notice", () => {
 
   test("Google Sheets: the notice is shown after the modal closes", async ({ page, request }) => {
     test.setTimeout(120_000);
-    await registerSheetsOwner(page, request, { ...AUTH, label: "sheets" });
+    await registerSheetsOwner(page, request, { ...AUTH, label: "sheets", isolate: true });
     const connectorId = await createSheetsConnector(request);
     await stubGoogle(page, { on: true });
     const created = await answerWithNotice(page);
@@ -156,7 +156,7 @@ test.describe("HEL-2225 Add source forms show the row cap notice", () => {
   test("BigQuery: the notice is shown after the modal closes", async ({ page, request }) => {
     test.setTimeout(120_000);
     // HEL-2252 set-up: the BigQuery tile is on for the owner tier only on the e2e backend (as the Sheets one, so the same helper).
-    await registerSheetsOwner(page, request, { ...AUTH, label: "bigquery" });
+    await registerSheetsOwner(page, request, { ...AUTH, label: "bigquery", isolate: true });
     await createFakedBigQuery(page);
     await expectNotice(page);
   });
@@ -170,7 +170,11 @@ test.describe("HEL-2225 Add source forms show the row cap notice", () => {
         request,
       }) => {
         test.setTimeout(120_000);
-        await registerSheetsOwner(page, request, { ...AUTH, label: `layout-${vp.name}-${theme}` });
+        await registerSheetsOwner(page, request, {
+          ...AUTH,
+          label: `layout-${vp.name}-${theme}`,
+          isolate: true,
+        });
         await page.setViewportSize(vp.size);
         await page.goto("/sources");
         await setTheme(page, theme);

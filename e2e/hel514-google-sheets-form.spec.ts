@@ -22,7 +22,11 @@ for (const vp of VIEWPORTS) {
       request,
     }) => {
       test.setTimeout(120_000);
-      await registerSheetsOwner(page, request, { ...AUTH, label: `nogrant-${vp.name}` });
+      await registerSheetsOwner(page, request, {
+        ...AUTH,
+        label: `nogrant-${vp.name}`,
+        isolate: true,
+      });
       await page.setViewportSize(vp.size);
       await createSheetsConnector(request);
       for (const theme of THEMES) {
@@ -46,7 +50,11 @@ for (const vp of VIEWPORTS) {
       request,
     }) => {
       test.setTimeout(120_000);
-      await registerSheetsOwner(page, request, { ...AUTH, label: `keys-${vp.name}` });
+      await registerSheetsOwner(page, request, {
+        ...AUTH,
+        label: `keys-${vp.name}`,
+        isolate: true,
+      });
       await page.setViewportSize(vp.size);
       await createSheetsConnector(request);
       await stubGoogle(page, { on: true });
@@ -86,7 +94,11 @@ for (const vp of VIEWPORTS) {
       request,
     }) => {
       test.setTimeout(120_000);
-      await registerSheetsOwner(page, request, { ...AUTH, label: `detached-${vp.name}` });
+      await registerSheetsOwner(page, request, {
+        ...AUTH,
+        label: `detached-${vp.name}`,
+        isolate: true,
+      });
       await page.setViewportSize(vp.size);
       await createSheetsConnector(request);
       await stubGoogle(page, { on: true });

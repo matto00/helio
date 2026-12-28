@@ -28,6 +28,7 @@ test.describe("HEL-1661 grantee verdict banner (live)", () => {
       prefix: "hel1661",
       label: "ownerb",
       displayName: "HEL-1661",
+      isolate: true,
     });
     const editor = await collaborator(browser, baseURL, "editorb");
     const viewer = await collaborator(browser, baseURL, "viewerb");
