@@ -47,7 +47,7 @@
 
 - [x] 6.1 After-timings, and the before/after table in evidence/timings.md
 - [x] 6.2 Shard headroom check; CONTRIBUTING.md and MISTAKES.md where they describe what changed
-- [ ] 6.3 Lint, format, type checks, script selftests touched, and ONE full backend suite on the final code
-  (ran: the changed specs and the users of changed support files, `evidence/green-d6.txt`; lint, format, type check,
-  scala-quality and openspec in the commit hook. OPEN: the one full backend suite, held until `main` is merged into this
-  branch, since the owner's rule allows one full suite, on the final code)
+- [x] 6.3 Lint, format, type checks, script selftests touched, and ONE full backend suite on the final code
+  (ran first: the changed specs and the users of changed support files, `evidence/green-d6.txt`. The full suite ran on
+  HEL-542's batch branch after this change and `main` were merged into it: 7 local shards, 16,617 passed, 0 failed, with
+  lint, format, type checks and the script selftests; shard headroom in `evidence/shard-headroom-batch.txt`)
