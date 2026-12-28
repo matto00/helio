@@ -19,8 +19,11 @@ import scala.concurrent.{Await, ExecutionContext, Future}
 import scala.concurrent.duration.DurationInt
 import scala.io.Source
 
+/** The shared setup of the V94 (HEL-904) migration specs. The fixture is a real `pg_dump --data-only` snapshot of the
+ *  shared dev DB at V93 (`db/fixtures/hel904-real-dump.sql`), loaded verbatim instead of hand-built rows: real data holds
+ *  shapes nobody thought to write (stranded panels, data-bound markdown). Seeded on top of it, never instead of it: two
+ *  `alert_rules` rows (the dev DB had none) and one sharing grant for the RLS checks. */
 trait V94OutputsMigrationFixture extends BeforeAndAfterAll { this: AnyWordSpec with Matchers =>
-
 
   protected implicit val ec: ExecutionContext = ExecutionContext.global
 
@@ -71,20 +74,6 @@ trait V94OutputsMigrationFixture extends BeforeAndAfterAll { this: AnyWordSpec w
   protected val manyStepsPipelineId = "6ba5075b-2291-4508-881b-a517b1f300cf"
   protected def pipelineOwner(pipelineId: String): AuthenticatedUser =
     AuthenticatedUser(UserId(await(superDb.run(sql"SELECT owner_id::text FROM pipelines WHERE id = $pipelineId".as[String].head))))
-
-  // A real data-bound `markdown` panel whose `type_id` DOES resolve to a real
-  // pipeline -- the exact shape evaluation-2.md found silently stripped of
-  // its binding (`select pnl.id, pnl.type_id, (select p.id from pipelines p
-  // where p.output_data_type_id = pnl.type_id) from panels pnl where
-  // pnl.type = 'markdown' and pnl.type_id is not null`).
-  protected val markdownBoundPanelId = "2664cda2-43d6-46b8-9113-7e5ad7fa9e35"
-
-  // A real chart panel whose fieldMapping carries slots outside chart's valid
-  // set (`xAxis`/`yAxis`/`series`/`annotation`) -- `category` and `value` are
-  // not chart slots (`select id, field_mapping from panels where type =
-  // 'chart' and (field_mapping::jsonb ? 'category' or field_mapping::jsonb ?
-  // 'value')`).
-  protected val invalidSlotChartPanelId = "0da8ed3a-2d6e-41f6-8aa5-c9a242b9fee4"
 
   // A real source with exactly ONE companion type bound to it (so the
   // 2.9(a) fold-into-inferred_schema assertion doesn't need to merge
@@ -158,19 +147,10 @@ trait V94OutputsMigrationFixture extends BeforeAndAfterAll { this: AnyWordSpec w
         .as[(String, String, Option[String], Option[String], Option[String], Option[String])]
     )).map { case (id, t, tid, agg, mid, fm) => PanelBefore(id, t, tid, agg, mid, fm) }
 
-    val totalPanelsBefore = panelsBefore.size
-
     val pipelineByOutputTypeId: Map[String, String] = await(superDb.run(
       sql"SELECT output_data_type_id, id FROM pipelines".as[(String, String)]
     )).toMap
     val pipelineOutputTypeIds: Set[String] = pipelineByOutputTypeId.keySet
-
-    val visualKinds = Set("metric", "chart", "table", "collection", "timeline")
-    def isBoundCandidate(p: PanelBefore): Boolean =
-      visualKinds.contains(p.typ) || ((p.typ == "text" || p.typ == "markdown") && p.typeId.isDefined)
-    val strandedCandidates: Vector[PanelBefore] =
-      panelsBefore.filter(p => isBoundCandidate(p) && (p.typeId.isEmpty || !pipelineOutputTypeIds.contains(p.typeId.get)))
-    val expectedStrandedCount = strandedCandidates.size
 
     // Per-pipeline "trunk-last step" as of the ORIGINAL (pre-V94) linear
     // `position` ordering -- mirrors `hel904_original_trunk_last` exactly,
@@ -184,10 +164,6 @@ trait V94OutputsMigrationFixture extends BeforeAndAfterAll { this: AnyWordSpec w
     val dataTypeRowsBefore: Vector[(String, Int, String)] = await(superDb.run(
       sql"SELECT data_type_id, row_index, data::text FROM data_type_rows".as[(String, Int, String)]
     ))
-
-    val metricsBefore: Map[String, (String, String, Option[String])] = await(superDb.run(
-      sql"SELECT id, measure_field, aggregation, format::text FROM metrics".as[(String, String, String, Option[String])]
-    )).map { case (id, mf, agg, fmt) => id -> (mf, agg, fmt) }.toMap
 
     val companionFieldsBefore: String = await(superDb.run(
       sql"""SELECT fields::text FROM data_types WHERE source_id = $singleCompanionSourceId
@@ -221,11 +197,8 @@ trait V94OutputsMigrationFixture extends BeforeAndAfterAll { this: AnyWordSpec w
     // blocks (ScalaTest instantiates the spec once; `beforeAll` runs before
     // any test body).
     this.panelsBeforeCapture = panelsBefore
-    this.totalPanelsBeforeCapture = totalPanelsBefore
-    this.expectedStrandedCountCapture = expectedStrandedCount
     this.trunkLastByPipelineCapture = trunkLastByPipeline
     this.dataTypeRowsBeforeCapture = dataTypeRowsBefore
-    this.metricsBeforeCapture = metricsBefore
     this.companionFieldsBeforeCapture = companionFieldsBefore
     this.pipelineOutputTypeIdsCapture = pipelineOutputTypeIds
     this.pipelineByOutputTypeIdCapture = pipelineByOutputTypeId
@@ -266,11 +239,8 @@ trait V94OutputsMigrationFixture extends BeforeAndAfterAll { this: AnyWordSpec w
 
   // Populated by `beforeAll`; read-only from every `it` block.
   protected var panelsBeforeCapture: Vector[_] = _
-  protected var totalPanelsBeforeCapture: Int = _
-  protected var expectedStrandedCountCapture: Int = _
   protected var trunkLastByPipelineCapture: Map[String, Option[String]] = _
   protected var dataTypeRowsBeforeCapture: Vector[(String, Int, String)] = _
-  protected var metricsBeforeCapture: Map[String, (String, String, Option[String])] = _
   protected var companionFieldsBeforeCapture: String = _
   protected var pipelineOutputTypeIdsCapture: Set[String] = _
   protected var pipelineByOutputTypeIdCapture: Map[String, String] = _

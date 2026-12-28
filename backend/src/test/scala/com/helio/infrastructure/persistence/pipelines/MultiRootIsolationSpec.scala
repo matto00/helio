@@ -6,6 +6,7 @@ import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
 import org.flywaydb.core.Flyway
+import org.postgresql.util.PSQLException
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -16,6 +17,7 @@ import spray.json.{JsObject, JsString}
 import java.util.UUID
 import scala.concurrent.duration.DurationInt
 import scala.concurrent.{Await, ExecutionContext, Future}
+import scala.util.{Failure, Try}
 
 /** HEL-913 task 5.8c: proves the R12 rebind is actually root-scoped, not merely present as a
  *  column. Every assertion here is against a GENUINELY two-root pipeline (via
@@ -117,6 +119,34 @@ class MultiRootIsolationSpec extends AnyWordSpec with Matchers with BeforeAndAft
       )
       val count = await(db.run(sql"SELECT count(*) FROM node_snapshots WHERE pipeline_id = ${pipelineId.value} AND row_index = 0".as[Int].head))
       count shouldBe 2
+    }
+  }
+
+  "The database" should {
+
+    // A parentless step, and a row keyed to no step, must name its root (V98's four CHECK constraints).
+    "refuse a parentless step, and a node_step_id-NULL output, snapshot or binary ref, that carries no root_id" in {
+      val (pipelineId, _, _) = seedTwoRootPipeline()
+      val pid = pipelineId.value
+      def refusal(insert: DBIO[Int]): (String, String) = Try(await(db.run(insert))) match {
+        case Failure(e: PSQLException) => (e.getSQLState, e.getServerErrorMessage.getConstraint)
+        case other                     => ("not refused", other.toString)
+      }
+
+      Seq(
+        refusal(sqlu"""INSERT INTO pipeline_steps (id, pipeline_id, position, op, config, created_at, updated_at, enabled, parent_step_id, root_id)
+                       VALUES ('step-rootless', $pid, 0, 'filter', '{}', now(), now(), true, NULL, NULL)"""),
+        refusal(sqlu"""INSERT INTO outputs (id, pipeline_id, node_step_id, owner_id, name, kind, root_id)
+                       VALUES ('out-rootless', $pid, NULL, ${ownerId.value}::uuid, 'o', 'table', NULL)"""),
+        refusal(sqlu"""INSERT INTO node_snapshots (pipeline_id, node_step_id, row_index, data, root_id) VALUES ($pid, NULL, 0, '{}'::jsonb, NULL)"""),
+        refusal(sqlu"""INSERT INTO binary_refs (id, row_index, field_name, storage_key, mime_type, filename, size_bytes, pipeline_id, node_step_id, root_id)
+                       VALUES ('ref-rootless', 0, 'f', 'k', 'text/plain', 'f.txt', 1, $pid, NULL, NULL)""")
+      ) shouldBe Seq(
+        ("23514", "pipeline_steps_root_id_matches_parentless"),
+        ("23514", "outputs_root_id_matches_node_step_id"),
+        ("23514", "node_snapshots_root_id_matches_node_step_id"),
+        ("23514", "binary_refs_root_id_matches_node_step_id")
+      )
     }
   }
 

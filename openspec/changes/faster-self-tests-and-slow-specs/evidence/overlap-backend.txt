@@ -1,0 +1,66 @@
+# Overlap specs, 5 runs in a row pinned to CPUs 0-3 with a second busy JVM (two allocating threads) on the same four.
+
+===== run 1
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/task/faster-self-tests/HEL-2298/backend/)
+[info] Tests: succeeded 122, failed 0, canceled 0, ignored 0, pending 0
+exit 0 end 2026-12-27T17:49:54-08:00 load: 7.86 5.56 4.04 8/1094 2889923
+com.helio.testsupport.TogetherCasesSpec time=3.895 tests=3 failures=0 errors=0
+com.helio.domain.connectors.RestReadDeadlineSpec time=15.572 tests=28 failures=0 errors=0
+com.helio.domain.connectors.SqlConnectDeadlineStallSpec time=14.539 tests=57 failures=0 errors=0
+com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec time=9.618 tests=16 failures=0 errors=0
+com.helio.services.sources.SourceRowsSampleBusySpec time=11.678 tests=2 failures=0 errors=0
+com.helio.services.pipelines.AutoRunTwoInstanceDeadlineSpec time=10.11 tests=2 failures=0 errors=0
+com.helio.api.routes.sources.WebhookIngestCapacitySpec time=20.451 tests=9 failures=0 errors=0
+com.helio.api.routes.pipelines.WideSchemaStepClaimSpec time=11.335 tests=5 failures=0 errors=0
+
+===== run 2
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/task/faster-self-tests/HEL-2298/backend/)
+[info] Tests: succeeded 122, failed 0, canceled 0, ignored 0, pending 0
+exit 0 end 2026-12-27T17:51:58-08:00 load: 6.91 6.15 4.46 5/1034 2990729
+com.helio.testsupport.TogetherCasesSpec time=3.871 tests=3 failures=0 errors=0
+com.helio.domain.connectors.RestReadDeadlineSpec time=15.566 tests=28 failures=0 errors=0
+com.helio.domain.connectors.SqlConnectDeadlineStallSpec time=14.444 tests=57 failures=0 errors=0
+com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec time=9.587 tests=16 failures=0 errors=0
+com.helio.services.sources.SourceRowsSampleBusySpec time=11.527 tests=2 failures=0 errors=0
+com.helio.services.pipelines.AutoRunTwoInstanceDeadlineSpec time=9.887 tests=2 failures=0 errors=0
+com.helio.api.routes.sources.WebhookIngestCapacitySpec time=20.428 tests=9 failures=0 errors=0
+com.helio.api.routes.pipelines.WideSchemaStepClaimSpec time=11.439 tests=5 failures=0 errors=0
+
+===== run 3
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/task/faster-self-tests/HEL-2298/backend/)
+[info] Tests: succeeded 122, failed 0, canceled 0, ignored 0, pending 0
+exit 0 end 2026-12-27T17:53:58-08:00 load: 4.88 5.70 4.51 4/1034 3083009
+com.helio.testsupport.TogetherCasesSpec time=3.867 tests=3 failures=0 errors=0
+com.helio.domain.connectors.RestReadDeadlineSpec time=15.694 tests=28 failures=0 errors=0
+com.helio.domain.connectors.SqlConnectDeadlineStallSpec time=14.42 tests=57 failures=0 errors=0
+com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec time=9.366 tests=16 failures=0 errors=0
+com.helio.services.sources.SourceRowsSampleBusySpec time=11.448 tests=2 failures=0 errors=0
+com.helio.services.pipelines.AutoRunTwoInstanceDeadlineSpec time=9.908 tests=2 failures=0 errors=0
+com.helio.api.routes.sources.WebhookIngestCapacitySpec time=19.483 tests=9 failures=0 errors=0
+com.helio.api.routes.pipelines.WideSchemaStepClaimSpec time=11.142 tests=5 failures=0 errors=0
+
+===== run 4
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/task/faster-self-tests/HEL-2298/backend/)
+[info] Tests: succeeded 122, failed 0, canceled 0, ignored 0, pending 0
+exit 0 end 2026-12-27T17:55:58-08:00 load: 5.22 5.68 4.65 22/1282 3180051
+com.helio.testsupport.TogetherCasesSpec time=3.865 tests=3 failures=0 errors=0
+com.helio.domain.connectors.RestReadDeadlineSpec time=15.701 tests=28 failures=0 errors=0
+com.helio.domain.connectors.SqlConnectDeadlineStallSpec time=14.486 tests=57 failures=0 errors=0
+com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec time=9.502 tests=16 failures=0 errors=0
+com.helio.services.sources.SourceRowsSampleBusySpec time=11.573 tests=2 failures=0 errors=0
+com.helio.services.pipelines.AutoRunTwoInstanceDeadlineSpec time=9.99 tests=2 failures=0 errors=0
+com.helio.api.routes.sources.WebhookIngestCapacitySpec time=19.453 tests=9 failures=0 errors=0
+com.helio.api.routes.pipelines.WideSchemaStepClaimSpec time=11.182 tests=5 failures=0 errors=0
+
+===== run 5
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/task/faster-self-tests/HEL-2298/backend/)
+[info] Tests: succeeded 122, failed 0, canceled 0, ignored 0, pending 0
+exit 0 end 2026-12-27T17:58:07-08:00 load: 6.93 6.62 5.17 10/1149 3246237
+com.helio.testsupport.TogetherCasesSpec time=3.884 tests=3 failures=0 errors=0
+com.helio.domain.connectors.RestReadDeadlineSpec time=15.714 tests=28 failures=0 errors=0
+com.helio.domain.connectors.SqlConnectDeadlineStallSpec time=14.516 tests=57 failures=0 errors=0
+com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec time=9.386 tests=16 failures=0 errors=0
+com.helio.services.sources.SourceRowsSampleBusySpec time=11.905 tests=2 failures=0 errors=0
+com.helio.services.pipelines.AutoRunTwoInstanceDeadlineSpec time=10.116 tests=2 failures=0 errors=0
+com.helio.api.routes.sources.WebhookIngestCapacitySpec time=19.847 tests=9 failures=0 errors=0
+com.helio.api.routes.pipelines.WideSchemaStepClaimSpec time=11.22 tests=5 failures=0 errors=0

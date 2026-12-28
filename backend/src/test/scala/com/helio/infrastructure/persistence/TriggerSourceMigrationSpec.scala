@@ -22,9 +22,8 @@ import scala.concurrent.{Await, ExecutionContext, Future}
  *
  *  Flyway is staged in two steps — migrate to V62, seed a fixture directly
  *  against that pre-V63 schema (no `trigger_source` column yet), then
- *  migrate the rest of the way (V63) — mirroring
- *  `PipelineOnlyPanelBindingMigrationSpec`'s staged-migration pattern so the
- *  migration runs against exactly the shape it targets in production. */
+ *  migrate the rest of the way (V63), so the migration runs against exactly
+ *  the shape it targets in production. */
 class TriggerSourceMigrationSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll {
 
   private implicit val ec: ExecutionContext = ExecutionContext.global

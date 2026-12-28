@@ -1,0 +1,27 @@
+# grep of the runner logs of the two D6 red runs, lines cut at 600 characters. Whole logs: .concertino/runs/HEL-2298/evidence/backend/red-d6-{a,b}.log (main checkout). Faults: fault-d6.sql.
+
+===== red-d6-a
+[info] PipelineSharingAclSpec:
+[info] - should let a viewer grantee SELECT a shared pipeline's roots but never INSERT, UPDATE or DELETE one *** FAILED ***
+[info]   (true, false, 1, 1) was not equal to (true, true, 0, 0) (PipelineSharingAclSpec.scala:309)
+[info] MultiRootIsolationSpec:
+[info] - should refuse a parentless step, and a node_step_id-NULL output, snapshot or binary ref, that carries no root_id *** FAILED ***
+[info]   List(("not refused", "Success(1)"), ("not refused", "Success(1)"), ("not refused", "Success(1)"), ("not refused", "Success(1)")) was not equal to List(("23514", "pipeline_steps_root_id_matches_parentless"), ("23514", "outputs_root_id_matches_node_step_id"), ("23514", "node_snapshots_root_id_matches_node_step_id"), ("23514", "binary_refs_root_id_matches_node_step_id")) (MultiRootIsolationSpec.scala:136)
+[info] AuthServiceSpec:
+[info] - should HEL-1852: finds an account whose stored email is mixed-case (written by a raw writer), by the normalised email *** FAILED ***
+[info]   Expected exception org.postgresql.util.PSQLException to be thrown, but no exception was thrown (AuthServiceSpec.scala:183)
+[info] PipelineRootWriteGrantsSpec:
+[info] - should admit no row to an ordinary role and stay readable by helio_privileged *** FAILED ***
+[info]   List(("hel1387_dropped_output_config_keys", List("true / true"), false), ("hel1410_migrated_output_formats", List("true / true"), false)) was not equal to List(("hel1387_dropped_output_config_keys", List("false / false"), true), ("hel1410_migrated_output_formats", List("false / false"), true)) (PipelineRootWriteGrantsSpec.scala:35)
+[info] BinaryRefsMigrationSpec:
+[info] - should require a kind, the only panel subtype discriminator *** FAILED ***
+[info]   "[YES]" was not equal to "[NO]" (BinaryRefsMigrationSpec.scala:51)
+[info] Tests: succeeded 58, failed 5, canceled 0, ignored 0, pending 0
+[info] *** 5 TESTS FAILED ***
+
+===== red-d6-b
+[info] PipelineSharingAclSpec:
+[info] - should let a viewer grantee SELECT a shared pipeline's roots but never INSERT, UPDATE or DELETE one *** FAILED ***
+[info]   (false, true, 0, 0) was not equal to (true, true, 0, 0) (PipelineSharingAclSpec.scala:309)
+[info] Tests: succeeded 17, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***

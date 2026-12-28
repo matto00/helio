@@ -1,0 +1,28 @@
+# command: node scripts/ci-sbt-selftest-needed.selftest.mjs
+# at: 2026-12-27T16:13:40-08:00  commit: ab6773942  load: 1.86 3.84 3.94
+ok   pull request without a covered file: skipped
+ok   push to main: runs
+ok   unknown event: runs
+ok   pull request changing scripts/ci-sbt.sh: runs
+ok   pull request changing scripts/ci-sbt.selftest.mjs: runs
+ok   pull request changing scripts/ci-sbt-selftest/deadline.mjs: runs
+FAIL pull request changing scripts/lib/ci-sbt-diag.sh: runs -- none of the 1 changed files is covered by the self-test
+ok   pull request changing scripts/e2e-backend.sh: runs
+ok   pull request changing scripts/ci-sbt-selftest-needed.mjs: runs
+ok   pull request changing package.json: runs
+ok   pull request changing .github/workflows/ci.yml: runs
+ok   a covered file renamed away: runs
+ok   empty list: runs
+ok   first parent not fetched (fetch-depth 1): runs
+ok   CLI writes run=false to GITHUB_OUTPUT
+ok   the scan finds scripts/ci-sbt.sh
+ok   the scan finds scripts/e2e-backend.sh
+ok   the scan finds scripts/lib/ci-sbt-diag.sh
+FAIL every script the self-test reaches is covered -- scripts/lib/ci-sbt-diag.sh
+2 check(s) failed
+# exit: 1  wall_seconds: 0.2  load_after: 1.86 3.84 3.94
+# mutation:
+--- a/scripts/ci-sbt-selftest-needed.mjs
++++ b/scripts/ci-sbt-selftest-needed.mjs
+@@ -19,1 +18,0 @@
+-  "scripts/lib/ci-sbt-diag.sh",

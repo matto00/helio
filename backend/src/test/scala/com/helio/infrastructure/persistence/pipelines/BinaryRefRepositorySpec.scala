@@ -58,7 +58,7 @@ class BinaryRefRepositorySpec extends AnyWordSpec with Matchers with BeforeAndAf
 
   /** Minimal source/data-type/pipeline fixture just deep enough to satisfy the still-live
    *  `pipelines.source_data_source_id`/`output_data_type_id` NOT NULL FKs (unrelated to this
-   *  spec's actual subject) — mirrors `V94OutputsMigrationSpec`'s own fixture pattern. */
+   *  spec's actual subject) — mirrors `V94OutputsMigrationFixture`'s pattern. */
   private def seedFixture: DBIO[Unit] = {
     def sourceAndType(sourceId: String, typeId: String) = DBIO.seq(
       sqlu"""INSERT INTO data_sources (id, name, source_type, config, owner_id, created_at, updated_at)

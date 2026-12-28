@@ -1,0 +1,14 @@
+# testcase lines of the moved checks, run 1 (green-d6.log run)
+name="RLS on pipeline_roots should let a viewer grantee SELECT a shared pipeline's roots but never INSERT, UPDATE or DELETE one" time="0.019"
+name="The database should refuse a parentless step, and a node_step_id-NULL output, snapshot or binary ref, that carries no root_id" time="0.05"
+name="the output-settings audit tables, from migrations alone, should admit no row to an ordinary role and stay readable by helio_privileged" time="0.003"
+name="the panels table should require a kind, the only panel subtype discriminator" time="0.008"
+name="AuthService.login should HEL-1852: finds an account whose stored email is mixed-case (written by a raw writer), by the normalised email" time="0.045"
+# run 2 (green-d6-run2.log)
+name="RLS on pipeline_roots should let a viewer grantee SELECT a shared pipeline's roots but never INSERT, UPDATE or DELETE one" time="0.018"
+name="The database should refuse a parentless step, and a node_step_id-NULL output, snapshot or binary ref, that carries no root_id" time="0.059"
+name="the output-settings audit tables, from migrations alone, should admit no row to an ordinary role and stay readable by helio_privileged" time="0.003"
+name="the panels table should require a kind, the only panel subtype discriminator" time="0.007"
+name="AuthService.login should HEL-1852: finds an account whose stored email is mixed-case (written by a raw writer), by the normalised email" time="0.045"
+[info] Suites: completed 5, aborted 0
+[info] Tests: succeeded 63, failed 0, canceled 0, ignored 0, pending 0

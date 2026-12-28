@@ -9,7 +9,7 @@ import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
 
 /** The corners the bounds admit, measured through everything a shaped read feeds: the shape, the map-path classification, the row flattening
- *  and the schema inference. Each prints a `CORNER` line (time after warm-up, bytes allocated, rows retained); the asserted limits are
+ *  and the schema inference. Each prints a `CORNER` line (time, bytes allocated, rows retained); the asserted limits are
  *  generous guards, the pass condition (2 s, under the rows pool) is recorded in the change's `measurements.md`. */
 class RestRowShapeCornersSpec extends AnyWordSpec with Matchers {
 
@@ -68,11 +68,11 @@ class RestRowShapeCornersSpec extends AnyWordSpec with Matchers {
   "the admitted corners" should {
     "read within a generous time and the rows pool, and print their numbers" in {
       sameHashGroups(16).groupBy(_.hashCode).values.map(_.size).toSet shouldBe Set(8)
-      run(body(corners.head)) // warm-up
       corners.foreach { corner =>
         val input = body(corner)
-        run(input)
-        val (millis, allocated, retained) = run(input)
+        // No warm-up pass: the time bound is generous. A first run that misses it (a cold JVM) is run once more and judged on that.
+        val first                         = run(input)
+        val (millis, allocated, retained) = if (first._1 < GuardMillis) first else run(input)
         println(s"CORNER ${corner.label}: $millis ms, allocated ${allocated / 1048576} MB, retained ${retained / 1048576} MB")
         withClue(corner.label)(millis should be < GuardMillis)
         withClue(corner.label)(retained should be < SourceReadLimits.SourceRowsPoolBytes)

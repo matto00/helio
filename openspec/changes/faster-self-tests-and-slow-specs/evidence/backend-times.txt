@@ -1,0 +1,191 @@
+# Per-spec JUnit times (seconds), two runs before any edit and two after; written by the run script.
+
+===== before-A1-1  wall 93 s
+start 2026-12-27T16:43:43-08:00 load: 2.07 4.05 4.30 2/1017 4089173
+com.helio.api.routes.pipelines.DraftPreviewHeapSpec time=84.434 tests=8 failures=0 errors=0
+
+===== before-A1-2  wall 93 s
+start 2026-12-27T16:45:18-08:00 load: 2.71 3.87 4.22 2/1022 4182463
+com.helio.api.routes.pipelines.DraftPreviewHeapSpec time=84.383 tests=8 failures=0 errors=0
+
+===== before-A2-1  wall 198 s
+start 2026-12-27T16:46:52-08:00 load: 2.99 3.62 4.09 2/1025 76775
+com.helio.domain.connectors.RestReadDeadlineSpec time=68.376 tests=28 failures=0 errors=0
+com.helio.domain.connectors.SqlConnectDeadlineStallSpec time=66.711 tests=57 failures=0 errors=0
+com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec time=33.196 tests=16 failures=0 errors=0
+com.helio.domain.connectors.DefaultReadHeapSpec time=11.655 tests=1 failures=0 errors=0
+com.helio.domain.connectors.BigQueryReadHeapSpec time=7.405 tests=17 failures=0 errors=0
+com.helio.services.pipelines.OutputHistoryCostMeasurementSpec time=2.473 tests=1 failures=0 errors=0
+
+===== before-A2-2  wall 198 s
+start 2026-12-27T16:50:10-08:00 load: 1.15 2.54 3.59 2/1005 220782
+com.helio.domain.connectors.RestReadDeadlineSpec time=68.38 tests=28 failures=0 errors=0
+com.helio.domain.connectors.SqlConnectDeadlineStallSpec time=66.703 tests=57 failures=0 errors=0
+com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec time=33.165 tests=16 failures=0 errors=0
+com.helio.domain.connectors.DefaultReadHeapSpec time=11.649 tests=1 failures=0 errors=0
+com.helio.domain.connectors.BigQueryReadHeapSpec time=7.222 tests=17 failures=0 errors=0
+com.helio.services.pipelines.OutputHistoryCostMeasurementSpec time=2.369 tests=1 failures=0 errors=0
+
+===== before-B-1  wall 234 s
+start 2026-12-27T16:56:21-08:00 load: 2.59 2.19 3.01 2/1025 489677
+com.helio.services.pipelines.WebhookAutoRunPileupSpec time=37.276 tests=3 failures=0 errors=0
+com.helio.api.routes.pipelines.WideSchemaStepClaimSpec time=21.389 tests=5 failures=0 errors=0
+com.helio.services.sources.SourceRowsSampleBusySpec time=20.831 tests=2 failures=0 errors=0
+com.helio.api.routes.sources.WebhookIngestCapacitySpec time=27.233 tests=9 failures=0 errors=0
+com.helio.api.routes.sources.WebhookIngestBoundsSpec time=17.318 tests=15 failures=0 errors=0
+com.helio.infrastructure.persistence.pipelines.OutputHistoryBatchedThinSpec time=23.484 tests=5 failures=0 errors=0
+com.helio.services.pipelines.AutoRunTwoInstanceDeadlineSpec time=36.305 tests=2 failures=0 errors=0
+com.helio.api.routes.pipelines.DraftPreviewLimiterAuthSpec time=7.946 tests=7 failures=0 errors=0
+com.helio.domain.connectors.RestRowShapeCornersSpec time=9.478 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.DatabaseConnectionTimeoutSpec time=10.018 tests=1 failures=0 errors=0
+
+===== before-B-2  wall 234 s
+start 2026-12-27T17:00:18-08:00 load: 1.51 2.07 2.79 2/1022 700892
+com.helio.services.pipelines.WebhookAutoRunPileupSpec time=37.185 tests=3 failures=0 errors=0
+com.helio.api.routes.pipelines.WideSchemaStepClaimSpec time=21.441 tests=5 failures=0 errors=0
+com.helio.services.sources.SourceRowsSampleBusySpec time=20.812 tests=2 failures=0 errors=0
+com.helio.api.routes.sources.WebhookIngestCapacitySpec time=27.338 tests=9 failures=0 errors=0
+com.helio.api.routes.sources.WebhookIngestBoundsSpec time=17.196 tests=15 failures=0 errors=0
+com.helio.infrastructure.persistence.pipelines.OutputHistoryBatchedThinSpec time=24.029 tests=5 failures=0 errors=0
+com.helio.services.pipelines.AutoRunTwoInstanceDeadlineSpec time=36.299 tests=2 failures=0 errors=0
+com.helio.api.routes.pipelines.DraftPreviewLimiterAuthSpec time=8.479 tests=7 failures=0 errors=0
+com.helio.domain.connectors.RestRowShapeCornersSpec time=9.485 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.DatabaseConnectionTimeoutSpec time=10.018 tests=1 failures=0 errors=0
+
+===== before-C-1  wall 88 s
+start 2026-12-27T16:53:28-08:00 load: 1.47 1.87 3.10 2/1025 341071
+com.helio.api.routes.pipelines.DraftPreviewSameHashSpec time=5.212 tests=4 failures=0 errors=0
+com.helio.api.routes.pipelines.DraftSaveSameHashSpec time=3.664 tests=4 failures=0 errors=0
+com.helio.api.routes.pipelines.ProposalSameHashRoutesSpec time=4.216 tests=9 failures=0 errors=0
+com.helio.api.routes.pipelines.StepSameHashRoutesSpec time=8.143 tests=6 failures=0 errors=0
+com.helio.api.routes.sources.SourceSameHashRequestRoutesSpec time=9.574 tests=7 failures=0 errors=0
+com.helio.domain.engine.RequestNameLimitsSpec time=0.071 tests=8 failures=0 errors=0
+com.helio.domain.engine.WideRowConsumersSameHashSpec time=22.783 tests=12 failures=0 errors=0
+com.helio.services.pipelines.RowColumnOrderSameHashSpec time=4.317 tests=2 failures=0 errors=0
+com.helio.services.pipelines.WideRowRunSameHashSpec time=10.302 tests=3 failures=0 errors=0
+
+===== before-C-2  wall 82 s
+start 2026-12-27T16:54:59-08:00 load: 2.24 2.05 3.05 2/1027 410293
+com.helio.api.routes.pipelines.DraftPreviewSameHashSpec time=4.821 tests=4 failures=0 errors=0
+com.helio.api.routes.pipelines.DraftSaveSameHashSpec time=3.561 tests=4 failures=0 errors=0
+com.helio.api.routes.pipelines.ProposalSameHashRoutesSpec time=4.129 tests=9 failures=0 errors=0
+com.helio.api.routes.pipelines.StepSameHashRoutesSpec time=8.093 tests=6 failures=0 errors=0
+com.helio.api.routes.sources.SourceSameHashRequestRoutesSpec time=8.47 tests=7 failures=0 errors=0
+com.helio.domain.engine.RequestNameLimitsSpec time=0.065 tests=8 failures=0 errors=0
+com.helio.domain.engine.WideRowConsumersSameHashSpec time=19.13 tests=12 failures=0 errors=0
+com.helio.services.pipelines.RowColumnOrderSameHashSpec time=4.339 tests=2 failures=0 errors=0
+com.helio.services.pipelines.WideRowRunSameHashSpec time=10.609 tests=3 failures=0 errors=0
+
+===== before-D-1  wall 51 s
+start 2026-12-27T17:04:12-08:00 load: 1.87 2.21 2.70 5/1023 966937
+com.helio.infrastructure.persistence.V96CanonicalizeInferredSchemaTypeMigrationSpec time=1.586 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.V114BackfillSignupEventsSpec time=4.897 tests=3 failures=0 errors=0
+com.helio.infrastructure.persistence.SoftenAppearancePresetsMigrationSpec time=0.881 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.PipelineOnlyPanelBindingMigrationSpec time=0.039 tests=5 failures=0 errors=0
+com.helio.infrastructure.persistence.V98PipelineRootsGuardSpec time=4.298 tests=5 failures=0 errors=0
+com.helio.infrastructure.persistence.V119OwnerFkGuardSpec time=0.428 tests=7 failures=0 errors=0
+com.helio.infrastructure.persistence.V119OwnerFkCleanupSpec time=0.131 tests=2 failures=0 errors=0
+com.helio.infrastructure.persistence.SqlSourcesTlsModeGrandfatherMigrationSpec time=1.452 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.V98PipelineRootsMigrationSpec time=1.196 tests=6 failures=0 errors=0
+com.helio.infrastructure.persistence.V148UsersEmailLowerUniqueMigrationSpec time=3.542 tests=4 failures=0 errors=0
+com.helio.infrastructure.persistence.V106DatasetRowsMigrationSpec time=1.61 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.DatasetRowsReaderBehaviorPreservingSpec time=1.946 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.panels.V123StripExistingGhostLayoutItemsSpec time=0.028 tests=7 failures=0 errors=0
+com.helio.infrastructure.persistence.V117DeadOutputConfigKeysMigrationSpec time=1.536 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.V118LegacyMetricFormatMigrationSpec time=1.477 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.pipelines.V94OutputsMigrationSpec time=0.198 tests=15 failures=0 errors=0
+
+===== before-D-2  wall 47 s
+start 2026-12-27T17:05:04-08:00 load: 3.35 2.64 2.83 2/1060 1018078
+com.helio.infrastructure.persistence.V96CanonicalizeInferredSchemaTypeMigrationSpec time=1.595 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.V114BackfillSignupEventsSpec time=3.491 tests=3 failures=0 errors=0
+com.helio.infrastructure.persistence.SoftenAppearancePresetsMigrationSpec time=0.778 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.PipelineOnlyPanelBindingMigrationSpec time=0.037 tests=5 failures=0 errors=0
+com.helio.infrastructure.persistence.V98PipelineRootsGuardSpec time=4.308 tests=5 failures=0 errors=0
+com.helio.infrastructure.persistence.V119OwnerFkGuardSpec time=0.42 tests=7 failures=0 errors=0
+com.helio.infrastructure.persistence.V119OwnerFkCleanupSpec time=0.123 tests=2 failures=0 errors=0
+com.helio.infrastructure.persistence.SqlSourcesTlsModeGrandfatherMigrationSpec time=1.345 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.V98PipelineRootsMigrationSpec time=1.178 tests=6 failures=0 errors=0
+com.helio.infrastructure.persistence.V148UsersEmailLowerUniqueMigrationSpec time=3.525 tests=4 failures=0 errors=0
+com.helio.infrastructure.persistence.V106DatasetRowsMigrationSpec time=1.564 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.DatasetRowsReaderBehaviorPreservingSpec time=1.938 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.panels.V123StripExistingGhostLayoutItemsSpec time=0.03 tests=7 failures=0 errors=0
+com.helio.infrastructure.persistence.V117DeadOutputConfigKeysMigrationSpec time=1.532 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.V118LegacyMetricFormatMigrationSpec time=1.475 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.pipelines.V94OutputsMigrationSpec time=0.194 tests=15 failures=0 errors=0
+
+===== after-A1-1  wall 40 s
+start 2026-12-27T17:37:49-08:00 load: 4.52 3.37 2.69 11/1034 2271849
+com.helio.api.routes.pipelines.DraftPreviewHeapSpec time=31.324 tests=8 failures=0 errors=0
+
+===== after-A1-2  wall 40 s
+start 2026-12-27T17:38:29-08:00 load: 3.91 3.35 2.71 3/1038 2273957
+com.helio.api.routes.pipelines.DraftPreviewHeapSpec time=31.569 tests=8 failures=0 errors=0
+
+===== after-A2-1  wall 56 s
+start 2026-12-27T17:39:09-08:00 load: 4.13 3.48 2.79 3/1050 2286701
+com.helio.domain.connectors.RestReadDeadlineSpec time=15.51 tests=28 failures=0 errors=0
+com.helio.domain.connectors.SqlConnectDeadlineStallSpec time=14.252 tests=57 failures=0 errors=0
+com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec time=8.817 tests=16 failures=0 errors=0
+com.helio.domain.connectors.DefaultReadHeapSpec time=2.628 tests=1 failures=0 errors=0
+com.helio.domain.connectors.BigQueryReadHeapSpec time=4.753 tests=17 failures=0 errors=0
+com.helio.services.pipelines.OutputHistoryCostMeasurementSpec time=0.983 tests=1 failures=0 errors=0
+
+===== after-A2-2  wall 56 s
+start 2026-12-27T17:40:05-08:00 load: 4.18 3.60 2.87 3/1048 2337340
+com.helio.domain.connectors.RestReadDeadlineSpec time=15.505 tests=28 failures=0 errors=0
+com.helio.domain.connectors.SqlConnectDeadlineStallSpec time=14.256 tests=57 failures=0 errors=0
+com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec time=8.894 tests=16 failures=0 errors=0
+com.helio.domain.connectors.DefaultReadHeapSpec time=2.516 tests=1 failures=0 errors=0
+com.helio.domain.connectors.BigQueryReadHeapSpec time=4.788 tests=17 failures=0 errors=0
+com.helio.services.pipelines.OutputHistoryCostMeasurementSpec time=1.043 tests=1 failures=0 errors=0
+
+===== after-B-1  wall 129 s
+start 2026-12-27T17:42:52-08:00 load: 4.70 3.87 3.08 3/1077 2516055
+com.helio.services.pipelines.WebhookAutoRunPileupSpec time=21.298 tests=3 failures=0 errors=0
+com.helio.api.routes.pipelines.WideSchemaStepClaimSpec time=11.695 tests=5 failures=0 errors=0
+com.helio.services.sources.SourceRowsSampleBusySpec time=10.861 tests=2 failures=0 errors=0
+com.helio.api.routes.sources.WebhookIngestCapacitySpec time=17.486 tests=9 failures=0 errors=0
+com.helio.api.routes.sources.WebhookIngestBoundsSpec time=7.535 tests=14 failures=0 errors=0
+com.helio.infrastructure.persistence.pipelines.OutputHistoryBatchedThinSpec time=20.244 tests=5 failures=0 errors=0
+com.helio.services.pipelines.AutoRunTwoInstanceDeadlineSpec time=9.402 tests=2 failures=0 errors=0
+com.helio.api.routes.pipelines.DraftPreviewLimiterAuthSpec time=2.237 tests=7 failures=0 errors=0
+com.helio.domain.connectors.RestRowShapeCornersSpec time=4.394 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.DatabaseConnectionTimeoutSpec time=0.012 tests=2 failures=0 errors=0
+
+===== after-B-2  wall 136 s
+start 2026-12-27T17:45:01-08:00 load: 3.71 3.73 3.13 4/1063 2650300
+com.helio.services.pipelines.WebhookAutoRunPileupSpec time=22.719 tests=3 failures=0 errors=0
+com.helio.api.routes.pipelines.WideSchemaStepClaimSpec time=11.813 tests=5 failures=0 errors=0
+com.helio.services.sources.SourceRowsSampleBusySpec time=10.959 tests=2 failures=0 errors=0
+com.helio.api.routes.sources.WebhookIngestCapacitySpec time=17.371 tests=9 failures=0 errors=0
+com.helio.api.routes.sources.WebhookIngestBoundsSpec time=8.358 tests=14 failures=0 errors=0
+com.helio.infrastructure.persistence.pipelines.OutputHistoryBatchedThinSpec time=22.026 tests=5 failures=0 errors=0
+com.helio.services.pipelines.AutoRunTwoInstanceDeadlineSpec time=9.454 tests=2 failures=0 errors=0
+com.helio.api.routes.pipelines.DraftPreviewLimiterAuthSpec time=2.275 tests=7 failures=0 errors=0
+com.helio.domain.connectors.RestRowShapeCornersSpec time=5.303 tests=1 failures=0 errors=0
+com.helio.infrastructure.persistence.DatabaseConnectionTimeoutSpec time=0.016 tests=2 failures=0 errors=0
+
+===== after-C-1  wall 54 s
+start 2026-12-27T17:41:02-08:00 load: 3.43 3.49 2.87 4/1059 2393858
+com.helio.api.routes.pipelines.DraftPreviewSameHashSpec time=3.297 tests=4 failures=0 errors=0
+com.helio.api.routes.pipelines.DraftSaveSameHashSpec time=2.526 tests=4 failures=0 errors=0
+com.helio.api.routes.pipelines.ProposalSameHashRoutesSpec time=3.057 tests=9 failures=0 errors=0
+com.helio.api.routes.pipelines.StepSameHashRoutesSpec time=3.777 tests=6 failures=0 errors=0
+com.helio.api.routes.sources.SourceSameHashRequestRoutesSpec time=5.109 tests=7 failures=0 errors=0
+com.helio.domain.engine.RequestNameLimitsSpec time=0.071 tests=8 failures=0 errors=0
+com.helio.domain.engine.WideRowConsumersSameHashSpec time=9.174 tests=12 failures=0 errors=0
+com.helio.services.pipelines.RowColumnOrderSameHashSpec time=1.516 tests=2 failures=0 errors=0
+com.helio.services.pipelines.WideRowRunSameHashSpec time=6.047 tests=3 failures=0 errors=0
+
+===== after-C-2  wall 55 s
+start 2026-12-27T17:41:57-08:00 load: 3.61 3.54 2.93 3/1052 2455121
+com.helio.api.routes.pipelines.DraftPreviewSameHashSpec time=3.156 tests=4 failures=0 errors=0
+com.helio.api.routes.pipelines.DraftSaveSameHashSpec time=2.541 tests=4 failures=0 errors=0
+com.helio.api.routes.pipelines.ProposalSameHashRoutesSpec time=3.04 tests=9 failures=0 errors=0
+com.helio.api.routes.pipelines.StepSameHashRoutesSpec time=3.742 tests=6 failures=0 errors=0
+com.helio.api.routes.sources.SourceSameHashRequestRoutesSpec time=4.854 tests=7 failures=0 errors=0
+com.helio.domain.engine.RequestNameLimitsSpec time=0.059 tests=8 failures=0 errors=0
+com.helio.domain.engine.WideRowConsumersSameHashSpec time=7.887 tests=12 failures=0 errors=0
+com.helio.services.pipelines.RowColumnOrderSameHashSpec time=1.237 tests=2 failures=0 errors=0
+com.helio.services.pipelines.WideRowRunSameHashSpec time=8.274 tests=3 failures=0 errors=0

@@ -11,7 +11,7 @@ import spray.json._
 
 import java.time.Instant
 
-/** Part of the split of `V94OutputsMigrationSpec`: see V94OutputsMigrationSpec for the shared setup and rationale. */
+/** V94's trunk order; the shared setup and its rationale are on [[V94OutputsMigrationFixture]]. */
 class V94OutputsMigrationTrunkOrderSpec extends AnyWordSpec with Matchers with V94OutputsMigrationFixture {
 
   // ── HEL-904 binding ruling (2026-08-31): trunk/tail position-0 proof ──────

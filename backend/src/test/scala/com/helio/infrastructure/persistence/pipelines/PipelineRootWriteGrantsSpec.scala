@@ -27,6 +27,18 @@ class PipelineRootWriteGrantsSpec extends AnyWordSpec with Matchers with Product
       has("data_sources", "UPDATE") shouldBe true
     }
   }
+  // The two tables that keep users' pre-migration output settings (V117, V118). The values, not a row count: empty
+  // tables would pass a count check whatever the policy said.
+  "the output-settings audit tables, from migrations alone," should {
+    "admit no row to an ordinary role and stay readable by helio_privileged" in {
+      val tables = Seq("hel1387_dropped_output_config_keys", "hel1410_migrated_output_formats")
+      tables.map { t =>
+        val policies = priv(sql"SELECT qual || ' / ' || coalesce(with_check, qual) FROM pg_policies WHERE tablename = $t".as[String])
+        (t, policies.toList, has(t, "SELECT"))
+      } shouldBe tables.map(t => (t, List("false / false"), true))
+    }
+  }
+
   // HEL-1707 item 4 -- GUARDS (green on main; each failable by a recorded mutation).
   "helio_privileged, from migrations alone (HEL-1707 guards)," should {
     "GUARD: update panels (hel1498_lock_panels, the root-remove and Output-delete FOR UPDATE, needs it)" in {

@@ -1,0 +1,40 @@
+# command: node scripts/precommit-scope.selftest.mjs
+# at: 2026-12-27T16:13:35-08:00  commit: ab6773942  load: 1.93 3.88 3.95
+ok   report files only: reports-only
+ok   a deleted report: reports-only
+ok   a report renamed inside the folder: reports-only
+ok   mixed commit: full
+ok   a document outside openspec/changes: full
+ok   renamed out of the folder: full
+ok   renamed into the folder: full
+ok   a.mjs inside the folder: full
+ok   a.ts inside the folder: full
+ok   A.scala inside the folder: full
+ok   run.sh inside the folder: full
+ok   no-extension inside the folder: full
+ok   a deleted code file: full
+ok   nothing staged (--allow-empty): full
+FAIL merge in progress: full -- answered "reports-only", wanted full
+ok   amend of a report commit: reports-only
+ok   amend of a code commit with a report: reports-only
+ok   partial commit of a report while code is staged: reports-only
+ok   partial commit of code while a report is staged: full
+ok   commit -a with an unstaged code change: full
+ok   linked worktree, report only: reports-only
+ok   linked worktree, mixed: full
+FAIL linked worktree, merge in progress: full -- answered "reports-only", wanted full
+ok   not a repository: full
+ok   no HEAD commit yet: full
+ok   an unreadable index: full
+ok   the hook on a report-only commit starts exactly the checks that read openspec/
+ok   the hook on a commit with src/app.ts starts every check, jest included
+ok   the hook on a commit with openspec/changes/x/a.mjs starts every check, jest included
+ok   the hook on a commit with scripts/a.sh starts every check, jest included
+
+precommit-scope.selftest: 28 passed, 2 failed
+# exit: 1  wall_seconds: 1.2  load_after: 1.93 3.88 3.95
+# mutation:
+--- a/scripts/precommit-scope.mjs
++++ b/scripts/precommit-scope.mjs
+@@ -28,1 +27,0 @@
+-  if (existsSync(git(["rev-parse", "--git-path", "MERGE_HEAD"]).replace(/\n$/, ""))) return "full";

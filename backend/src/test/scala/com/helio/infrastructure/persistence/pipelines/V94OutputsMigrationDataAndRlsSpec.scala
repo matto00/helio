@@ -8,7 +8,7 @@ import org.scalatest.wordspec.AnyWordSpec
 import slick.jdbc.PostgresProfile.api._
 import spray.json._
 
-/** Part of the split of `V94OutputsMigrationSpec`: see V94OutputsMigrationSpec for the shared setup and rationale. */
+/** V94's data migration and RLS; the shared setup and its rationale are on [[V94OutputsMigrationFixture]]. */
 class V94OutputsMigrationDataAndRlsSpec extends AnyWordSpec with Matchers with V94OutputsMigrationFixture {
 
   "V94 data migration step 2.9(a) (companion types -> inferred_schema)" should {

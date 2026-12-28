@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Selftest for scripts/check-ci-backend-selftest-leg.mjs: passes on the real ci.yml, and fails (naming both values)
-// on mutated copies (leg list extended, max-parallel or condition changed, step or matrix removed).
-// The numbers come from the workflow, so a change of the leg count needs no edit here.
+// Selftest for scripts/check-ci-backend-selftest-leg.mjs: passes on the real ci.yml, and fails on mutated copies (the
+// selftest step moved, removed or rewired, max-parallel changed, matrix removed).
+// The leg numbers come from the workflow, so a change of the leg count needs no edit here.
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,6 +18,16 @@ const real = readFileSync(join(root, ".github", "workflows", "ci.yml"), "utf8");
 const base = checkText(real);
 rec("real ci.yml passes", base.length === 0, base.join("; "));
 
+const swap = (from, to, text = real) => {
+  if (!text.includes(from)) throw new Error(`selftest anchor missing in ci.yml: ${from}`);
+  return text.replace(from, to);
+};
+/** One problem, matching `pattern`. */
+const one = (name, text, pattern) => {
+  const problems = checkText(text);
+  rec(name, problems.length === 1 && pattern.test(problems[0]), problems.join("; "));
+};
+
 const fromBackendJob = (pattern) => {
   const found = pattern.exec(real.split(/^ {2}backend:\s*$/m)[1] ?? "");
   if (!found) throw new Error(`selftest: the ci.yml backend job has no match for ${pattern}`);
@@ -26,65 +36,91 @@ const fromBackendJob = (pattern) => {
 const list = fromBackendJob(/^\s*shard: \[([^\]]*)\]/m);
 const ids = list.split(",").map(Number);
 const legs = ids.length;
-const last = Math.max(...ids);
 const parallel = Number(fromBackendJob(/^\s*max-parallel: (\d+)/m));
-
-const swap = (from, to) => {
-  if (!real.includes(from)) throw new Error(`selftest anchor missing in ci.yml: ${from}`);
-  return real.replace(from, to);
-};
 // The first occurrence of each anchor in the file belongs to the backend job.
 const matrix = `shard: [${list}]`;
 const maxParallel = `      max-parallel: ${parallel}\n`;
-const condition = `if: matrix.shard == ${last}\n        run: time npm run selftest:ci-sbt`;
 
-const extended = checkText(swap(matrix, `shard: [${list}, ${last + 1}]`));
-rec(
-  "leg list extended: fails for the selftest leg and for max-parallel",
-  extended.length === 2 &&
-    extended.some((p) => p.includes(`leg ${last} but`) && p.includes(`is ${last + 1}`)) &&
-    extended.some(
-      (p) => p.includes(`\`max-parallel\` is ${parallel}`) && p.includes(`${legs + 1} legs`),
-    ),
-  extended.join("; "),
+one(
+  "leg list extended: fails for max-parallel, naming both values",
+  swap(matrix, `shard: [${list}, ${Math.max(...ids) + 1}]`),
+  new RegExp(`\`max-parallel\` is ${parallel} .* ${legs + 1} legs`),
 );
-const throttled = checkText(swap(maxParallel, `      max-parallel: ${legs - 1}\n`));
-rec(
+one(
   "max-parallel differs from the leg count: fails naming both values",
-  throttled.length === 1 &&
-    throttled[0].includes(`\`max-parallel\` is ${legs - 1}`) &&
-    throttled[0].includes(`${legs} legs`),
-  throttled.join("; "),
+  swap(maxParallel, `      max-parallel: ${legs - 1}\n`),
+  new RegExp(`\`max-parallel\` is ${legs - 1} .* ${legs} legs`),
 );
 const unthrottled = checkText(swap(maxParallel, ""));
 rec("max-parallel absent: passes", unthrottled.length === 0, unthrottled.join("; "));
-const moved = checkText(
-  swap(condition, condition.replace(`matrix.shard == ${last}`, "matrix.shard == 0")),
-);
-rec(
-  "condition changed: fails naming both values",
-  moved.length === 1 && moved[0].includes("leg 0 but") && moved[0].includes(`is ${last}`),
-  moved.join("; "),
-);
-const noCond = checkText(swap(condition, "run: time npm run selftest:ci-sbt"));
-rec(
-  "condition removed: fails",
-  noCond.length === 1 && /no `if:/.test(noCond[0]),
-  noCond.join("; "),
-);
-const noStep = checkText(swap("Selftest sbt hang diagnostics (last leg)", "Renamed step"));
-rec(
-  "step missing: fails",
-  noStep.length === 1 && /no `Selftest/.test(noStep[0]),
-  noStep.join("; "),
-);
-const noMatrix = checkText(swap(matrix, "shard: ${{ fromJSON(inputs.x) }}"));
-rec(
+one(
   "matrix not a literal list: fails",
-  noMatrix.length === 1 && /no `shard/.test(noMatrix[0]),
-  noMatrix.join("; "),
+  swap(matrix, "shard: ${{ fromJSON(inputs.x) }}"),
+  /no `shard/,
+);
+
+const COND = "        if: steps.sbt-selftest.outputs.run != 'false'\n";
+one(
+  "condition that skips on a missing answer: fails",
+  swap(COND, "        if: steps.sbt-selftest.outputs.run == 'true'\n"),
+  /condition must be/,
+);
+one("condition removed: fails", swap(COND, ""), /condition must be/);
+one(
+  "condition on the event: fails",
+  swap(COND, "        if: github.event_name == 'pull_request'\n"),
+  /condition must be/,
+);
+one(
+  "step removed: fails",
+  swap(
+    `      - name: Selftest sbt hang diagnostics\n${COND}        timeout-minutes: 2\n        run: time npm run selftest:ci-sbt\n`,
+    "",
+  ),
+  /found 0/,
+);
+one(
+  "step moved to a job a reused main run skips: fails",
+  swap(
+    "      - name: Compile and test\n",
+    "      - name: Selftest sbt hang diagnostics\n        run: time npm run selftest:ci-sbt\n      - name: Compile and test\n",
+  ),
+  /found 2/,
+);
+const stepBlock = `      - name: Selftest sbt hang diagnostics\n${COND}        timeout-minutes: 2\n        run: time npm run selftest:ci-sbt\n`;
+const movedProblems = checkText(
+  swap(
+    "      - name: Compile and test\n",
+    `${stepBlock}      - name: Compile and test\n`,
+    swap(stepBlock, ""),
+  ),
+);
+rec(
+  "step only in `backend`: fails naming the job",
+  movedProblems.some((p) => p.startsWith("backend: the selftest sits in a job a reused main run")),
+  movedProblems.join("; "),
+);
+one(
+  "job given a condition: fails",
+  swap(
+    "  backend-compile:\n    runs-on: ubuntu-latest\n",
+    "  backend-compile:\n    runs-on: ubuntu-latest\n    if: github.event_name == 'pull_request'\n",
+  ),
+  /job has a condition/,
+);
+one(
+  "failure swallowed: fails",
+  swap(COND, `${COND}        continue-on-error: true\n`),
+  /must fail the job/,
+);
+one("decision step renamed: fails", swap("id: sbt-selftest\n", "id: other\n"), /must come first/);
+one(
+  "shallow checkout: fails",
+  swap("          fetch-depth: 2\n", "          fetch-depth: 1\n"),
+  /fetch-depth: 2/,
 );
 rec("no backend job: fails", checkText("jobs:\n  other:\n    steps: []\n").length === 1);
+one("unparseable: fails", "jobs: [\n", /not parseable/);
 
 if (failed) {
   process.stdout.write(`${failed} check(s) failed\n`);

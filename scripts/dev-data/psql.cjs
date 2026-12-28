@@ -46,17 +46,22 @@ function runPsql({ env, server, port, database, values }, script) {
       {
         env: childEnv(env, server, port, database, values),
         stdio: ["pipe", "pipe", "pipe"],
-        timeout: TIMEOUT_MS,
-        killSignal: "SIGKILL",
       },
     );
+    // Our own timer, not spawn's `timeout`: Node clears that one on `exit` only, and a program that can't be started
+    // never exits, so the process stayed alive for the whole limit.
+    const timer = setTimeout(() => child.kill("SIGKILL"), TIMEOUT_MS);
     let stdout = "";
     let stderr = "";
     child.stdout.on("data", (d) => (stdout += d));
     child.stderr.on("data", (d) => (stderr += d));
     child.stdin.on("error", () => {});
-    child.on("error", () => reject(new DevDataError(1, "psql could not be started")));
+    child.on("error", () => {
+      clearTimeout(timer);
+      reject(new DevDataError(1, "psql could not be started"));
+    });
     child.on("close", (status) => {
+      clearTimeout(timer);
       if (status === 0) return resolve(stdout);
       const own = OWN_ERROR.exec(stderr)?.[1];
       if (own) return reject(ownError(own));

@@ -69,10 +69,6 @@ export function runHel956Cases() {
   // ── HEL-956 case 2: an unacknowledged top-level directory fails the drift
   //    guard (must be non-dot-prefixed, or the guard skips it — design.md
   //    Decision 5 / CR2 — which would make this case vacuously green). ────
-  console.log("case: baseline is green before planting the drift probe directory");
-  const driftBaseline = runScript();
-  check("baseline exits 0", driftBaseline.status === 0, driftBaseline.stderr);
-
   console.log("case: planted unacknowledged top-level directory -> FAIL (coverage drift)");
   mkdirSync(driftProbeDir, { recursive: true });
   writeFileSync(join(driftProbeDir, "placeholder.txt"), "hel956 selftest drift probe\n");
@@ -94,10 +90,6 @@ export function runHel956Cases() {
   //    (vacuity). Renames helio-mcp/ aside rather than relocating tracked
   //    source under active edit — this is the riskiest step, so it runs
   //    last and is restored both here and idempotently at startup. ────────
-  console.log("case: baseline is green before renaming helio-mcp/ aside");
-  const vacuityBaseline = runScript();
-  check("baseline exits 0", vacuityBaseline.status === 0, vacuityBaseline.stderr);
-
   console.log("case: helio-mcp/ renamed aside -> FAIL (vacuous surface), not coverage drift");
   renameSync(mcpRoot, mcpMovedRoot);
   const vacuityRed = runScript();

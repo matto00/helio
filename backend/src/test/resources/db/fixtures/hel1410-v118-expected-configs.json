@@ -1,5 +1,5 @@
 {
-  "comment": "HEL-1410: expected post-V118 `format` (and metric `unit`) per migrated Output. Read by V118LegacyMetricFormatMigrationSpec (against the migrated DB) and by outputConfigTypes.hel1410.test.ts (against readMetricConfig/readCollectionConfig). `id` values starting with 'real-' are the dump-derived Outputs.",
+  "comment": "HEL-1410: expected post-V118 `format` (and metric `unit`) per migrated Output. Read by outputConfigTypes.hel1410.test.ts (against readMetricConfig/readCollectionConfig). `id` values starting with 'real-' are the dump-derived Outputs.",
   "entries": [
     {
       "id": "real-metric-dump",

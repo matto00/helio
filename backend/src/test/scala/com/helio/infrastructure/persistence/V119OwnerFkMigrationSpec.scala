@@ -7,9 +7,8 @@ import java.nio.file.{Files, Paths}
 import scala.jdk.CollectionConverters._
 
 /** HEL-1347: the post-V119 behaviour -- the constraints on inserts and what a user delete does -- and the parse of
- *  `docs/user-reference-inventory.md` against the migrated schema. The cleanup and guard scenarios live in
- *  [[V119OwnerFkCleanupSpec]] and [[V119OwnerFkGuardSpec]] (HEL-1433 split); the shared setup in
- *  [[V119MigrationHarness]]. This class keeps its name because `docs/user-reference-inventory.md`,
+ *  `docs/user-reference-inventory.md` against the migrated schema. The setup is in [[V119MigrationHarness]]; the
+ *  one-time cleanup and guard scenarios were removed in HEL-2298. This class keeps its name because `docs/user-reference-inventory.md`,
  *  `RlsOwnerTablesSpec` and `RestSourceConnectorMigrationSpec` cite it for exactly these scenarios.
  */
 class V119OwnerFkMigrationSpec extends AnyWordSpec with Matchers with V119MigrationHarness {

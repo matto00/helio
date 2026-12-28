@@ -1,0 +1,1220 @@
+# command: env HELIO_JEST_MAX_WORKERS=2 TMPDIR=/tmp/claude-1000/s/557565933350/scratchpad/HEL-2298 git commit -F /home/matt/Development/helio/.concertino/scratch/HEL-2298/exec/commit-msg-merge.txt
+# at: 2026-12-27T18:45:50-08:00  commit: ea60cbcfa  load: 3.12 3.06 3.51
+
+> helio@0.7.4 check:repo-integrity
+> node scripts/check-repo-integrity.mjs
+
+
+> helio@0.7.4 check:spec-structure
+> node scripts/check-spec-structure.mjs
+
+spec-structure check passed (634 canonical specs, 0 issues)
+
+> helio@0.7.4 check:openspec
+> node scripts/check-openspec-hygiene.mjs
+
+openspec/ is clean
+
+> helio@0.7.4 check:no-credential-leak
+> node scripts/check-no-credential-in-agent-surface.mjs
+
+check-no-credential-in-agent-surface: OK (23627 files scanned: 42 assistant-surface, 79 fixture, 293 mcp, 23186 delivery-evidence, 27 docs, 0 violations)
+
+> helio@0.7.4 lint
+> eslint . --max-warnings=0
+
+
+> helio@0.7.4 typecheck
+> npm --prefix frontend run typecheck
+
+
+> helio-frontend@0.0.0 typecheck
+> tsc --noEmit
+
+
+> helio@0.7.4 check:e2e-types
+> tsc --noEmit -p e2e/tsconfig.json
+
+
+> helio@0.7.4 check:helio-mcp-types
+> npm --prefix helio-mcp run typecheck
+
+
+> helio-mcp@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.typecheck.json
+
+
+> helio@0.7.4 format:check
+> prettier . --check
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> helio@0.7.4 check:schemas
+> node scripts/check-schema-drift.mjs
+
+check-schema-drift: raw recursive walk found 241 entries under /home/matt/Development/helio/.claude/worktrees/task/faster-self-tests/HEL-2298/schemas
+schemas in sync with JsonProtocols (192 checked across 90 protocol files)
+panel-type enums in sync with backend canonical sets (11 surfaces checked)
+panel-kind enum coverage: 7 schema enums/const groups detected, each checked or exempted
+AssistantProposal*.scala in sync with schemas/ (14 surfaces checked)
+
+> helio@0.7.4 check:openspec:selftest
+> node scripts/check-openspec-hygiene.selftest.mjs
+
+check-openspec-hygiene.selftest: running fixture cases against a real subprocess
+
+  PASS  2.6 FIRES - escaped: complete change committed on base branch
+  PASS  2.7 FIRES - stale (tracked): backdated author date on a branch absent from base
+  PASS  2.8 FIRES - stale (untracked): never committed, dir AND every entry backdated
+  PASS  2.9 FIRES - rebase does not reset the clock (%at vs %ct control)
+  PASS  2.10 DOES NOT FIRE - in flight: feature branch, committed now, absent from base (AC1)
+  PASS  2.11 DOES NOT FIRE - freshly written, never committed, mtime now
+  PASS  2.12 degradation A - unresolvable base ref: staleness alone (stderr notice)
+  PASS  2.12 degradation A - unresolvable base ref: fresh change still exempt
+  PASS  2.12 degradation B - non-git directory: reports unconditionally (stderr notice)
+  PASS  2.12 degradation B - non-git directory: reports the complete change
+  PASS  2.12 degradation C - predicate fails outright (dangling origin/main): unknown -> reports (stderr notice)
+  PASS  2.12 degradation C - predicate fails outright: exit 1, reported
+  PASS  2.13 rule 2 preserved - stray file in openspec/changes/
+  PASS  2.13 rule 3 preserved - leftover files-modified.md in an archived change
+  PASS  2.13 / 1.12 - missing archive/ directory does not crash
+  PASS  2.13 - no fully-checked change present emits no exempt diagnostic
+  PASS  2.13 - invalid OPENSPEC_HYGIENE_STALE_DAYS falls back to the 14d default
+  PASS  HEL-1363 gitignored-only no-tasks dir: exits 0
+  PASS  HEL-1363 gitignored-only no-tasks dir: stderr notice names the directory
+  PASS  HEL-1363 no-tasks dir with a committable file: still fails
+  PASS  HEL-1363 no-tasks dir without git: fails closed
+
+21 passed, 0 failed, 21 total (3341ms)
+
+> helio@0.7.4 check:ci-complete-needs
+> node scripts/check-ci-complete-needs.mjs
+
+check-ci-complete-needs: jobs (11): reuse, main-caches, frontend, frontend-jest, backend-compile, backend, security, e2e, e2e-prod-build, docker-image, ci-complete
+check-ci-complete-needs: ci-complete.needs (10): reuse, main-caches, frontend, frontend-jest, backend-compile, backend, security, e2e, e2e-prod-build, docker-image
+
+check-ci-complete-needs: OK -- every job is in ci-complete.needs.
+
+> helio@0.7.4 check:dependabot
+> node scripts/check-dependabot-groups.mjs
+
+check-dependabot-groups: OK — 5 declared families each resolve to a single group; every production dependency accounted for.
+
+> helio@0.7.4 check:dependabot:selftest
+> node scripts/check-dependabot-groups.selftest.mjs
+
+check-dependabot-groups.selftest: running fixture cases
+
+  PASS  (a) ungrouped family -> fails naming the family as split/ungrouped
+  PASS  (b) family split across two groups -> fails naming both groups
+  PASS  (c) dev catch-all declared before the react pattern group captures @types/react*
+  PASS  (d) declared member absent from the manifest -> fails as a stale declaration
+  PASS  (e) production package on neither the family table nor the independent allowlist -> fails naming it
+  PASS  (f) grouped, correctly ordered, fully covered -> passes
+
+6 passed, 0 failed, 6 total
+
+> helio@0.7.4 check:cloud-run-cpu
+> node scripts/check-cloud-run-cpu.mjs
+
+check-cloud-run-cpu OK
+
+> helio@0.7.4 check:cloud-run-cpu:selftest
+> node scripts/check-cloud-run-cpu.selftest.mjs
+
+PASS control: real workflow passes
+PASS control: real deploy script passes
+PASS control: real MCP deploy script passes
+PASS control: whole repo passes
+PASS workflow: flag removed
+PASS workflow: flag only in a comment does not satisfy
+PASS workflow: substring-only token rejected
+PASS workflow: positive --cpu-throttling rejected
+PASS workflow: no flags line
+PASS script: flag removed
+PASS script: flag only in a comment does not satisfy
+PASS script: positive --cpu-throttling rejected
+PASS script: no deploy invocation
+PASS mcp script: flag present is rejected
+PASS mcp script: flag absent passes
+PASS mcp script: flag only in a comment passes
+PASS mcp script: no deploy invocation
+PASS mcp script: deploy only in a comment is not a deploy
+PASS memory: real workflow carries --memory=3Gi
+PASS memory: real deploy script carries --memory=3Gi
+PASS memory: real paths agree
+PASS workflow: --memory removed
+PASS workflow: --memory only in a comment does not satisfy
+PASS workflow: a value other than 3Gi
+PASS workflow: two --memory tokens
+PASS script: --memory removed
+PASS script: a value other than 3Gi
+PASS paths: mismatched memory between the workflow and the script
+PASS heap: real memory x percentage is 1,536 MiB
+PASS heap: the percentage back at 75 with 3Gi
+PASS heap: the memory back at 2Gi with 50%
+PASS heap: no percentage in the Dockerfile
+PASS mcp file: missing fails
+PASS mcp file: present passes
+PASS backend rule unchanged: flag removed still fails alongside a passing MCP script
+check-cloud-run-cpu selftest OK
+
+> helio@0.7.4 check:scala-quality
+> node scripts/check-scala-quality.selftest.mjs && node scripts/check-scala-quality.mjs
+
+check-scala-quality selftest: 105 passed
+Scala file-size warnings:
+  backend/src/main/scala/com/helio/api/ApiRoutes.scala is 274 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/ApiRoutesCoreWiring.scala is 285 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/ApiRoutesPipelineWiring.scala is 379 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/ApiRoutesServiceWiring.scala is 335 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/ApiRoutesTree.scala is 395 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/JsonProtocols.scala is 154 lines (soft budget 80); consider splitting
+  backend/src/main/scala/com/helio/api/http/AuthDirectives.scala is 260 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/package.scala is 391 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/protocols/dashboards/DashboardProtocol.scala is 329 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/protocols/panels/PanelProtocol.scala is 378 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/protocols/patchsets/PatchSetProtocol.scala is 255 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineAnalyzeProtocol.scala is 280 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineProposalProtocol.scala is 294 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineProtocol.scala is 259 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/protocols/sources/DataSourceProtocol.scala is 253 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/protocols/sources/DataSourceResponses.scala is 364 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/protocols/sources/SourceConfigPayloads.scala is 274 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/protocols/workspace/WorkspaceContextProtocol.scala is 277 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/routes/assistant/AssistantConversationRoutes.scala is 379 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/routes/dashboards/PublicDashboardRoutes.scala is 266 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/routes/pipelines/OutputRoutes.scala is 302 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/routes/pipelines/PipelineRunNotifyBus.scala is 257 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/api/routes/sources/DataSourceRoutes.scala is 388 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/app/Main.scala is 390 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/connectors/BigQueryConnectorDriver.scala is 255 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/connectors/ReadOnlySqlLexer.scala is 277 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala is 299 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/connectors/RestPagination.scala is 362 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/connectors/RestRequestIssuer.scala is 341 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/connectors/SchemaUnit.scala is 267 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/connectors/SourceRowsPool.scala is 288 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala is 383 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/connectors/SqlEgressSocketFactories.scala is 306 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/engine/AnalyzeSchemaWarnings.scala is 308 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/engine/EngineTreeWalkOps.scala is 365 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/engine/ExpressionEvaluator.scala is 273 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/engine/ExpressionInterpreter.scala is 297 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/engine/ExpressionParser.scala is 347 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/engine/InProcessPipelineEngine.scala is 288 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/engine/JsonFlattener.scala is 339 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/engine/PipelineAnalyzeService.scala is 375 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/engine/SchemaInferenceEngine.scala is 363 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala is 398 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/model/DataSource.scala is 375 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/model/PipelineStep.scala is 346 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/panels/FormPanel.scala is 398 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/steps/AssertStep.scala is 295 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/steps/ConvertFormatStep.scala is 317 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/domain/steps/WindowStep.scala is 365 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/ai/ClaudeClient.scala is 255 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/ai/ClaudeModels.scala is 268 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/ai/ClaudeProtocol.scala is 283 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/alerts/AlertEventRepository.scala is 293 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/assistant/AssistantConversationRepository.scala is 337 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/auth/MfaRepository.scala is 271 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/dashboards/DashboardRepository.scala is 313 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/panels/PanelRepository.scala is 392 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotRepository.scala is 340 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/OutputRepository.scala is 340 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineDraftWrites.scala is 291 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineRepository.scala is 330 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunRepository.scala is 307 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepRepository.scala is 297 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepSpliceOps.scala is 258 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepTopologyOps.scala is 288 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepWriteOps.scala is 290 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/sources/ConnectorRepository.scala is 362 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceRepository.scala is 365 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceRowOps.scala is 284 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/twitch/TwitchGrantRepository.scala is 283 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/infrastructure/persistence/workspace/WorkspaceTeardownRepository.scala is 265 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/assistant/AssistantProposalOutcomeService.scala is 286 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/assistant/AssistantService.scala is 277 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/assistant/AssistantToolExecutor.scala is 395 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/auth/AuthService.scala is 366 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/auth/MfaService.scala is 348 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/dashboards/DashboardService.scala is 335 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/insights/InsightRenderService.scala is 384 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/panels/PanelService.scala is 371 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/patchsets/PatchSetApplyResolvers.scala is 281 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/patchsets/PatchSetApplyRollback.scala is 393 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/patchsets/PatchSetApplyService.scala is 351 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/patchsets/PatchSetUndoConflictCheck.scala is 317 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/patchsets/PatchSetUndoService.scala is 251 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/patchsets/RefinementEditShape.scala is 293 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/pipelines/OutputConfigValidation.scala is 258 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/pipelines/OutputService.scala is 397 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/pipelines/PipelineNodeReads.scala is 284 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/pipelines/PipelineProposalAnalyze.scala is 297 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/pipelines/PipelineRunExecutor.scala is 324 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/pipelines/PipelineRunPreview.scala is 313 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/pipelines/PipelineRunQueries.scala is 274 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/pipelines/PipelineRunService.scala is 376 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/pipelines/PipelineRunTerminalWrites.scala is 264 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/pipelines/PipelineSchedulerService.scala is 317 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/pipelines/PipelineService.scala is 388 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/pipelines/RunSucceededWritesChain.scala is 336 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/pipelines/draft/DraftDiff.scala is 390 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/pipelines/draft/DraftSaveTransaction.scala is 256 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/proposals/CombinedProposalService.scala is 289 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/proposals/DashboardAuthoringService.scala is 364 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/proposals/DashboardProposalService.scala is 270 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/proposals/ProposalPanelSupport.scala is 336 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/sources/ConnectorCompletionService.scala is 261 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/sources/ConnectorEntityService.scala is 358 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/sources/ContentSourceSupport.scala is 313 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/sources/DataSourceRefreshOps.scala is 324 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/sources/DataSourceService.scala is 342 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/sources/SourceConfigEditService.scala is 314 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/sources/SourceService.scala is 367 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/sources/WebhookIngestService.scala is 256 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/workspace/WorkspaceContextBudget.scala is 308 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala is 380 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/workspace/WorkspaceContextService.scala is 264 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/services/workspace/WorkspaceSearchService.scala is 311 lines (soft budget 250); consider splitting
+  backend/src/main/scala/com/helio/spark/SparkJobSubmitter.scala is 357 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/ApiRoutesAclAndMeSpec.scala is 318 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/ApiRoutesAppearancePatchSpec.scala is 391 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/ApiRoutesDataSourcesSpec.scala is 326 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/ApiRoutesDeleteAndRenameSpec.scala is 330 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/ApiRoutesDuplicateExportImportSpec.scala is 381 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/ApiRoutesImportRoundTripSpec.scala is 368 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/ApiRoutesLoginOwnershipSpec.scala is 370 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/ApiRoutesPanelContentAndRetiredSpec.scala is 378 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/ApiRoutesPermissionsAndPublicSpec.scala is 382 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/ApiRoutesProtectedAndRegisterSpec.scala is 359 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/ApiRoutesSpec.scala is 383 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/ApiTokenAuthSpec.scala is 360 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/ApiTokenAuthSupport.scala is 251 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/AuditMutationInstrumentationBatchAndActorSpec.scala is 372 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/AuditMutationInstrumentationRefreshSpec.scala is 340 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/AuditMutationInstrumentationSpec.scala is 380 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/AuditMutationInstrumentationSupport.scala is 295 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/OutputHistoryPayloadsAvailableSpec.scala is 266 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/http/AclDirectiveSpec.scala is 282 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/http/ExistenceNotLeakedRoutesSpec.scala is 352 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/http/ExistenceNotLeakedRows.scala is 315 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/http/MalformedBodyNoEchoSpec.scala is 269 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/protocols/assistant/AssistantProposalToolSchemasSpec.scala is 262 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/protocols/patchsets/PatchSetProtocolSpec.scala is 343 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/protocols/pipelines/PipelineStepConfigCodecSpec.scala is 323 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/protocols/sources/DataSourceProtocolSpec.scala is 263 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/ResourceTaggingSpec.scala is 282 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala is 321 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/agents/AgentMemoryRoutesSpec.scala is 278 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/alerts/AlertEventRoutesSpec.scala is 329 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/alerts/AlertRuleRoutesSpec.scala is 356 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/assistant/AssistantConversationRoutesFixture.scala is 283 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/assistant/AssistantModelSelectionRoutesSpec.scala is 361 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/assistant/AssistantProposalOutcomeSpecBase.scala is 263 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/auth/BetaAccessRoutesSpec.scala is 257 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthRoutesCallbackSpec.scala is 329 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthRoutesSpec.scala is 334 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/auth/MfaApiRoutesSpec.scala is 287 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/auth/UserPreferencesRoutesSpec.scala is 370 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/dashboards/DashboardChangesRoutesSpec.scala is 316 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/dashboards/DashboardLayoutValidationSpec.scala is 350 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/dashboards/DashboardPanelAclSpec.scala is 284 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/dashboards/DashboardPanelStatusRoutesSpec.scala is 292 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/dashboards/PublicDashboardRoutesRowsSpec.scala is 334 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/dashboards/PublicRouteOwnerIdLeakApiSpec.scala is 375 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/dashboards/PublicRouteOwnerIdLeakSpec.scala is 366 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/dashboards/ShareTokenPublicAccessSpec.scala is 271 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/folders/ResourceFolderRoutesSpec.scala is 252 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala is 292 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/hooks/HookRoutesSpec.scala is 383 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/panels/AutoLayoutRouteSpec.scala is 253 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/panels/FormPanelRoundTripSpec.scala is 394 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/panels/FormSubmitRoutesFilesAndCounterSpec.scala is 384 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/panels/FormSubmitRoutesSpec.scala is 281 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/panels/PanelCreatePlacementSpec.scala is 330 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetAllOrNothingSpec.scala is 266 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetPreviewRoutesSpec.scala is 251 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleCheckRoutesSpec.scala is 256 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleWidenedFingerprintRoutesSpec.scala is 398 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetUndoRoutesSpec.scala is 275 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetWideSourceSpec.scala is 261 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/patchsets/RefinementRoutesSpec.scala is 260 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/DraftPreviewHeapSpec.scala is 357 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/DraftPreviewStreamSpec.scala is 266 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/DraftSaveApiSpec.scala is 329 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/DraftSaveDeadlockSpec.scala is 267 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/DraftSaveRaceSpec.scala is 260 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/DraftSaveRootsApiSpec.scala is 316 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/DuplicateStepReferenceChecksSpec.scala is 271 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/InlineSourceLeakPathsRoutesSpec.scala is 251 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/OutputFilteredMetricRoutesSpec.scala is 296 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/OutputHistoryRoutesSpec.scala is 368 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/OutputRoutesCapabilitiesSpec.scala is 388 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/OutputRoutesOpsListPreviewSpec.scala is 347 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/OutputRoutesPatchAndRowsSpec.scala is 373 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/OutputRoutesRowsSortSpec.scala is 389 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/OutputRoutesSortFilterSpec.scala is 357 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/OutputRoutesSpec.scala is 377 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/OutputRoutesSupport.scala is 258 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineAclSpec.scala is 329 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineAnalyzeProposalRoutesSpec.scala is 291 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineAnalyzeProposalRoutesValidationSpec.scala is 322 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineAnalyzeRoutesSpec.scala is 315 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineAnalyzeRoutesValidatorsSpec.scala is 374 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineApplyProposalRollbackSpec.scala is 286 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineApplyProposalSpecBase.scala is 302 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineCapabilitiesRoutesSpec.scala is 349 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRootRoutesSpec.scala is 321 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRunRoutesEventsAlertsSpec.scala is 393 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRunRoutesPersistenceSpec.scala is 377 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRunRoutesSpec.scala is 394 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineScheduleRoutesSpec.scala is 389 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineStepReparentRoutesSpec.scala is 274 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineStepRootIdPlacementRoutesSpec.scala is 326 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineStepRoutesEnabledDuplicateSpec.scala is 367 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineStepRoutesJoinUnionLookupSpec.scala is 356 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineStepRoutesPositionSpec.scala is 346 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineStepRoutesReorderSpec.scala is 348 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineStepRoutesSpec.scala is 357 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineStepRoutesSupport.scala is 254 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/PipelineStepRoutesValidationSpec.scala is 380 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/StepConfigInvalidRoutesSpec.scala is 335 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/UpsertTargetWritableRoutesSpec.scala is 370 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/pipelines/WideSchemaReadCountsSpec.scala is 333 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/proposals/ApplyProposalSpecBase.scala is 363 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/proposals/ClaudeRoutesChatGateSpec.scala is 387 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/proposals/DashboardAuthoringRoutesSpec.scala is 278 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/ClientCredentialsAddressRulesSpec.scala is 279 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/ClientCredentialsConnectorRoutesSpec.scala is 339 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/ConnectorEntityRoutesSpec.scala is 352 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/ConnectorOriginRoutesSpec.scala is 358 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/CsvUploadLimitsRoutesSpec.scala is 384 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesConnectionStaticSpec.scala is 379 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesDeleteInferSpec.scala is 331 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesFixtures.scala is 328 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesImageRefreshDeleteSpec.scala is 354 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesRowEditSpec.scala is 382 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesRowsAppendSpec.scala is 321 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesRowsSchemaSpec.scala is 361 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesSchemaPatchSpec.scala is 346 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesSpec.scala is 345 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/SourceListWideSpec.scala is 312 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/SourceScopedSampleRoutesSpec.scala is 259 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/UploadRoutesSpec.scala is 301 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/WebhookIngestAuthSpec.scala is 252 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretSpec.scala is 286 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala is 304 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/connectors/DefaultReadPoolsSpec.scala is 253 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/connectors/GcsConnectorDriverSpec.scala is 277 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/connectors/GoogleSheetsShapeAndGuardSpec.scala is 294 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/connectors/RestApiConnectorDriverPaginationSpec.scala is 293 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/connectors/RestApiConnectorDriverQueryParamsSpec.scala is 252 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/connectors/RestApiConnectorDriverTemplatingSpec.scala is 376 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/connectors/RestPagingEarlyStopSpec.scala is 282 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/connectors/RestRateLimitRetrySpec.scala is 302 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala is 264 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/connectors/SqlConnectorGuardSpec.scala is 351 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/CsvBlankCellsNullStepsSpec.scala is 264 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/DatasetSchemaMigrationSpec.scala is 360 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/ExpressionBooleanEvalSpec.scala is 298 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/InProcessPipelineEngineConnectorsSpec.scala is 400 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/InProcessPipelineEngineLoadRowsSpec.scala is 279 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/InProcessPipelineEngineRowOpsSpec.scala is 331 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/InProcessPipelineEngineSpec.scala is 306 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/InProcessPipelineEngineStringOpsSpec.scala is 344 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/InProcessPipelineEngineTextCsvSpec.scala is 363 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/InProcessPipelineEngineTreeWalkSpec.scala is 292 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/InProcessPipelineEngineUnionLookupSpec.scala is 346 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/InProcessPipelineEngineUrlRefetchSpec.scala is 311 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/InProcessPipelineEngineWindowJoinSpec.scala is 326 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/MapAwareJsonFlatteningSpec.scala is 343 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/PipelineAnalyzeServiceComputeAggregateSpec.scala is 303 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/PipelineAnalyzeServiceReshapeSpec.scala is 321 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/PipelineAnalyzeServiceSpec.scala is 259 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/PipelineAnalyzeServiceTextOpsSpec.scala is 337 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/SchemaInferenceEngineSpec.scala is 269 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/engine/SchemaInferenceEngineWideningSpec.scala is 338 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/model/PanelSpec.scala is 286 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/panels/FormSubmissionSpec.scala is 317 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/steps/AggregateStepSpec.scala is 256 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/steps/AnalyzeWithAiStepSpec.scala is 265 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/steps/AssertStepSpec.scala is 345 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/steps/GenerateTextStepSpec.scala is 266 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/domain/steps/UpsertSourceConfigSpec.scala is 285 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/eval/AssistantEval.scala is 278 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/ai/HttpClaudeTransportSpec.scala is 277 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/FormAndConversationObjectDeletionsMigrationSpec.scala is 257 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/NodePayloadTrimPurgeLockOrderSpec.scala is 331 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/PipelineSharingAclSpec.scala is 393 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/RetentionLockGuardSpec.scala is 299 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/RlsOwnerTablesDatasetRowOpsSpec.scala is 293 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/RlsOwnerTablesUploadsAndAgentSpec.scala is 274 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/RlsPolicyGuardSpec.scala is 357 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/V100ZeroRootGuardNonSuperuserSpec.scala is 308 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/agents/AgentMemoryRepositorySpec.scala is 333 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/alerts/AlertRuleRepositorySpec.scala is 302 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/assistant/AssistantConversationRepositorySpec.scala is 316 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/assistant/AssistantDailyUsageRepositorySpec.scala is 272 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/audit/AuditEventRepositorySpec.scala is 368 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/audit/AuditEventsAppendOnlySpec.scala is 316 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/auth/ConnectorCredentialRepositorySpec.scala is 299 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/auth/OAuthStateRepositorySpec.scala is 292 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/OutputHistoryBatchedThinSpec.scala is 252 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/OutputHistoryRepositorySpec.scala is 351 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineAutoRunDebounceRepositorySpec.scala is 391 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineRepositorySpec.scala is 337 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunGuardRepositorySpec.scala is 263 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunRepositoryOwnershipAndAssertionsSpec.scala is 259 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunRepositorySpec.scala is 271 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepRepositoryReorderSpec.scala is 326 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/V94OutputsMigrationDataAndRlsSpec.scala is 257 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/V94OutputsMigrationFixture.scala is 262 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/V94OutputsMigrationTrunkOrderSpec.scala is 271 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/proposals/AuthoringConversationRepositorySpec.scala is 376 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/sources/ConnectorRepositorySpec.scala is 306 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/sources/CounterEventRowModelSpec.scala is 268 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/sources/DataSourceReferenceGuardDeleteSpec.scala is 296 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/sources/DataSourceReferenceGuardNonSuperuserSpec.scala is 263 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/sources/DataSourceRepositoryListRowsAndSchemaSpec.scala is 333 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/sources/DataSourceRepositoryRowsSpec.scala is 286 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/persistence/sources/DataSourceRepositorySpec.scala is 264 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/infrastructure/storage/GcsFileSystemSpec.scala is 260 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/alerts/AlertEvaluationServiceSpec.scala is 383 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/alerts/AlertEventServiceSpec.scala is 265 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/alerts/AlertRuleServiceSpec.scala is 306 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/ask/AskDataServiceSpec.scala is 397 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/assistant/AssistantConversationServiceSpec.scala is 287 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/assistant/AssistantTelemetrySpec.scala is 374 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/assistant/AssistantTlsConsentSpec.scala is 368 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/assistant/AssistantToolExecutorGateSpec.scala is 313 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/assistant/AssistantToolExecutorSpec.scala is 339 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/auth/AuthServiceSpec.scala is 367 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/auth/BetaAccessServiceSpec.scala is 251 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/auth/MfaServiceSpec.scala is 356 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/dashboards/EditorGrantCoverageSpec.scala is 255 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/panels/FormSubmitEditorRlsSpec.scala is 335 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/panels/PanelCapabilityServiceSpec.scala is 251 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/panels/PanelServiceDefaultLayoutSpec.scala is 266 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/patchsets/PatchSetApplyServiceJournalAndOutputSpec.scala is 322 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/patchsets/PatchSetApplyServicePipelineStepSpec.scala is 307 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/patchsets/PatchSetApplyServiceReferencesAndStateSpec.scala is 323 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/patchsets/PatchSetApplyServiceSpec.scala is 310 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewOutputContextSpec.scala is 362 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewServiceGuardsSpec.scala is 286 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewServiceSpec.scala is 276 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala is 347 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoBoundOutputPanelsSpec.scala is 356 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoDatasetLaterWorkSpec.scala is 355 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoInlineDatasetLaterWorkSpec.scala is 306 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoLaterAlertRulesSpec.scala is 391 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoLaterOutputsSpec.scala is 370 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/patchsets/RefinementEditShapeSpec.scala is 395 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/patchsets/RefinementServiceSpec.scala is 262 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/AutoRunGuardBurstProofSpec.scala is 286 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/AutoRunTriggerServiceSpec.scala is 380 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/DatasetWriteAutoRunDroppedFireSpec.scala is 385 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/DatasetWriteAutoRunEndToEndSpec.scala is 325 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/FireTimeRunConfigGateSpec.scala is 264 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/Hel1503EditorRunGapsSpec.scala is 377 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/Hel1516GranteeDriftPreviewSpec.scala is 378 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/Hel1661GranteeAnalyzeVerdictSpec.scala is 284 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/Hel914Ac1EndToEndSpec.scala is 279 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/LateFinisherSpecBase.scala is 293 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/LiveRunReaperSpec.scala is 259 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/OutputHistoryRetentionServiceSpec.scala is 302 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineAnalyzeSchemaWarningsSpec.scala is 282 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineCreateTransactionalLanesAndRootsSpec.scala is 319 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineCreateTransactionalSpec.scala is 355 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineCycleDetectionServiceApiSpec.scala is 379 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineCycleDetectionServiceSpec.scala is 362 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineProposalServiceValidateSpec.scala is 266 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineRunEditorPersistenceSpec.scala is 336 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceAssertionPersistenceSpec.scala is 359 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceLaneAwarePreviewSpec.scala is 379 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineRunServicePersistedTruncationSpec.scala is 344 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineRunServicePreviewOutputsSpec.scala is 342 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceSeedSupport.scala is 304 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceSourceExecutionSpec.scala is 332 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceSpec.scala is 362 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTerminalOrderingSpec.scala is 257 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTreeWalkSpec.scala is 345 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceUpsertSourceSpec.scala is 328 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/PipelineScheduleServiceSpec.scala is 348 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/ProposalRestPaginationCarryoverSpec.scala is 322 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/ProvenanceServiceSpec.scala is 263 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/RunCancelsPendingAutoRunSpec.scala is 315 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/RunPathHeapSpec.scala is 362 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/WebhookAutoRunArmSpec.scala is 276 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/pipelines/draft/DraftDiffSpec.scala is 274 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/proposals/AuthoringTelemetrySpec.scala is 349 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/proposals/DashboardAuthoringServiceConversationSpec.scala is 367 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/proposals/DashboardAuthoringServiceSpec.scala is 339 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/proposals/DashboardAuthoringServiceSupport.scala is 281 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala is 400 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala is 302 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/ConnectorCompletionServiceSpec.scala is 333 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/ContentSourceSupportSpec.scala is 345 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/CsvUrlFetchSpec.scala is 268 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/DataSourceCreateFailureCleanupSpec.scala is 287 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/DataSourceServiceCsvUrlSpec.scala is 278 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/DataSourceServiceDeniedPipelinesSpec.scala is 296 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/DataSourceServicePdfAndImageSpec.scala is 361 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/DataSourceServiceRefreshAndTextSpec.scala is 304 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/DataSourceServiceSpec.scala is 339 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/FeatureFlagSheetsReadSpec.scala is 277 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/FormAndConversationObjectDrainSpec.scala is 356 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala is 272 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/GoogleSheetsSourceFlowSpec.scala is 324 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/InlineSourceCleanupUnifiedRuleSpec.scala is 265 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/RestConnectorEgressGuardSpec.scala is 354 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/S3SourceServiceSpec.scala is 281 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/SourceServiceSpec.scala is 358 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceAgentContextSpec.scala is 274 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceApplyBudgetSpec.scala is 361 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceComputeColumnStatsSpec.scala is 254 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceComputeJoinHintsSpec.scala is 268 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceConnectorsAndBudgetSpec.scala is 271 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSchemaValiditySpec.scala is 276 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSpec.scala is 291 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSupport.scala is 278 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceSharedDashboardsSpec.scala is 375 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceTeardownServiceSpec.scala is 310 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceTeardownServiceSupport.scala is 279 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala is 286 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testkit/VerifiedEmbeddedPostgresSpec.scala is 322 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/AskApiHarness.scala is 270 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/AssistantStandingsFixture.scala is 272 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/DraftRaceFixture.scala is 362 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/DraftUndoRlsFixture.scala is 255 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/FakeMysqlServer.scala is 297 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/PartDeleteRaceSupport.scala is 282 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala is 265 lines (soft budget 250); consider splitting
+
+Scala code-quality check: clean (428 soft warning(s))
+
+> helio@0.7.4 check:test-temp-dir-hygiene
+> node scripts/check-test-temp-dir-hygiene.mjs
+
+Test temp-dir hygiene check: clean
+
+> helio@0.7.4 check:test-temp-dir-hygiene:selftest
+> node scripts/check-test-temp-dir-hygiene.selftest.mjs
+
+
+9 passed, 0 failed
+
+> helio@0.7.4 check:e2e-evidence-paths
+> node scripts/check-e2e-evidence-paths.mjs
+
+E2E evidence-path check: clean (555 e2e files scanned)
+
+> helio@0.7.4 check:e2e-evidence-paths:selftest
+> node scripts/check-e2e-evidence-paths.selftest.mjs
+
+  PASS  red: change-dir resolve path
+  PASS  red: cwd-relative string
+  PASS  red: cwd-relative template literal (multi-line call)
+  PASS  red: indirection through a variable
+  PASS  red: shorthand path
+  PASS  red: spread in screenshot options
+  PASS  red: non-literal options
+  PASS  red: openspec/changes in a non-comment string
+  PASS  red: mkdirSync under openspec/specs
+  PASS  red: writeFileSync under openspec/specs
+  PASS  red: openspec as a standalone path segment
+  PASS  green: openspec/changes only in comments
+  PASS  green: helper call over multiple lines
+  PASS  green: screenshot with no path (buffer)
+  PASS  green: reviewed escape hatch
+  PASS  green: the repository itself is clean
+
+16 passed, 0 failed, 16 total
+
+> helio@0.7.4 check:e2e-user-cleanup
+> node scripts/check-e2e-user-cleanup.mjs
+
+E2E user-cleanup check: clean (555 e2e files scanned)
+
+> helio@0.7.4 check:e2e-user-cleanup:selftest
+> node scripts/check-e2e-user-cleanup.selftest.mjs
+
+  PASS  red: unrecorded API registration
+  PASS  red: unrecorded UI signup form
+  PASS  red: recorder too far from the site
+  PASS  red: only a comment mentions the recorder
+  PASS  red: second site unrecorded while the first is recorded
+  PASS  green: API registration followed by the recorder
+  PASS  green: UI signup recorded from the awaited response
+  PASS  green: API registration recorded straight from the response
+  PASS  green: a spec with no registration
+  PASS  green: reviewed site
+  PASS  the repository's e2e tree is clean
+
+11 passed, 0 failed
+
+> helio@0.7.4 check:e2e-user-cleanup-core:selftest
+> node e2e/support/userCleanup.selftest.mjs
+
+  ok - empty input refused
+  ok - non-UUID id refused
+  ok - SQL-shaped id refused
+  ok - system user id refused
+  ok - duplicate id refused
+  ok - duplicate email refused
+  ok - quote in email refused
+  ok - backslash in email refused
+  ok - whitespace in email refused
+  ok - control char in email refused
+  ok - owner account refused
+  ok - real-domain account refused
+  ok - lookalike domain refused
+  ok - SQL carries both recorded ids
+  ok - SQL carries both recorded emails
+  ok - SQL has no UUID other than the recorded ids and the system-user exclusion
+  ok - SQL has no email literal other than the recorded ones and the owner exclusion
+  ok - SQL has no /\bLIKE\b/i predicate
+  ok - SQL has no /\bILIKE\b/i predicate
+  ok - SQL has no /\bSIMILAR\b/i predicate
+  ok - SQL has no /~/ predicate
+  ok - SQL has no /\bnow\s*\(/i predicate
+  ok - SQL has no /\binterval\b/i predicate
+  ok - SQL has no /\bcurrent_(date|timestamp)\b/i predicate
+  ok - SQL repeats the e2e-domain refusal
+  ok - SQL repeats the owner-account exclusion
+  ok - SQL repeats the system-user exclusion
+  ok - guard matches on exact id AND exact email
+  ok - SQL asserts the matched count equals the recorded count
+  ok - SQL asserts the deleted count equals the recorded count
+  ok - SQL locks the doomed rows FOR UPDATE
+  ok - SQL sets a lock_timeout
+  ok - SQL is one transaction
+  ok - user delete selects by id only
+  ok - SQL deletes the doomed users' pipelines' saved rows
+  ok - the pipelines are locked before their saved rows go, and those before the pipelines
+  ok - the pipeline lock comes after the dashboard delete (the app's panels, dashboards, pipelines order)
+  ok - every DELETE is scoped to the doomed set
+  ok - registry read returns both of this run's records
+  ok - a sibling run directory's id never reaches the SQL
+  ok - scrubSecrets removes the URL, user and password
+  ok - a forced psql failure throws
+  ok - the thrown message carries no URL, user or password
+  ok - root: home default when nothing is set
+  ok - root: .env-only HELIO_UPLOADS_ROOT is honoured
+  ok - root: process env overrides .env
+  ok - root: HELIO_UPLOADS_DIR is the fallback when ROOT is unset in both
+  ok - root: ROOT in .env beats DIR in process env (per-key merge, ROOT first)
+  ok - root: result is absolute and normalized
+  ok - folder paths: exactly assistant-conversations/<id> per validated record
+  ok - folder paths: an unvalidated id never reaches a path
+  ok - run: psql commits before any folder is removed
+  ok - run: removes exactly the built folders under the resolved root
+  ok - run: logs one numbers-only line
+  ok - run: a failed delete removes no folder
+  ok - run: a symlinked folder is skipped, not followed
+  ok - run: the .env uploads root is used when the process env has none
+  ok - run: a failing folder is counted, the other is still attempted, nothing escapes
+  ok - run: the log line carries the failed count and no path or id
+  ok - run: a root-resolution failure after the commit counts every folder as failed
+  ok - registry: a failed folder removal still removes the registry dir, then throws count-only
+  ok - registry: a second run on the cleared dir returns 0 without calling psql
+  ok - registry: a root-resolution failure counts all as failed and still clears the dir
+  ok - registry: a psql failure keeps the dir and removes nothing
+  ok - registry: a clean run clears the dir and returns the record count
+
+65 passed, 0 failed
+
+> helio@0.7.4 check:e2e-guard-boot-wait
+> node scripts/check-e2e-guard-boot-wait.mjs
+
+E2E guard boot-wait check: clean (27 guard files, 6 data-theme waits scanned)
+
+> helio@0.7.4 check:e2e-guard-boot-wait:selftest
+> node scripts/check-e2e-guard-boot-wait.selftest.mjs
+
+  PASS  red: plain goto then data-theme
+  PASS  red: helper, then plain goto, then data-theme
+  PASS  red: reload then data-theme
+  PASS  red: explicit timeout after the helper (multi-line call)
+  PASS  red: selector form after plain goto
+  PASS  green: helper then data-theme
+  PASS  green: plain goto then helper then data-theme (nearest wins)
+  PASS  green: data-theme only in a comment
+  PASS  green: reviewed marker
+  PASS  green: data-theme wait with no navigation before it
+  PASS  green: plain-goto source under a non-guard path is not scanned
+  PASS  green: the real helper file under its real path
+  PASS  real focus-presence-guard has a theme assertion and a route navigation
+  PASS  red: real focus-presence-guard with the theme navigation mutated to page.goto
+  PASS  real tree is clean
+  PASS  real tree scans a non-zero number of guard files and waits
+e2e guard boot-wait selftest: all cases passed
+
+> helio@0.7.4 check:prune-orphan-conversations:selftest
+> node scripts/prune-orphan-conversation-folders.selftest.mjs
+
+  ok - dry run lists exactly the two orphans
+  ok - dry run counts kept, skipped and deleted=0
+  ok - dry run reports how many users each database matched (counts only)
+  ok - dry run changes nothing on disk
+  ok - a user present only in the second database is not an orphan
+  ok - an unreadable database fails closed: throws and deletes nothing
+  ok - summary is counts only
+  ok - delete removes exactly the orphans
+  ok - orphans are gone; present, second-db, skipped, symlink target and other families are intact
+  ok - CLI requires --uploads-root
+  ok - CLI requires at least one --database-url
+  ok - CLI refuses a relative uploads root
+  ok - CLI with an unreachable database exits non-zero, lists no orphan, deletes nothing
+  ok - CLI never prints the connection string or password
+  ok - CLI maps DB_USER/DB_PASSWORD to PGUSER/PGPASSWORD for the psql it spawns
+  ok - CLI success output never contains the credentials or the URL
+  ok - CLI failure output redacts DB_USER, DB_PASSWORD and the URL
+  ok - CLI without DB_USER/DB_PASSWORD passes no credential through
+
+18 passed, 0 failed
+
+> helio@0.7.4 check:no-credential-leak:selftest
+> node scripts/check-no-credential-in-agent-surface.selftest.mjs
+
+case: pre-existing tree is green before any planting
+  ok - baseline exits 0
+case: planted fake bcrypt hash under backend/src/test/resources -> FAIL
+  ok - planted bcrypt hash fails the gate
+  ok - failure names the planted file and 'bcrypt hash'
+case: removing the planted bcrypt hash -> PASS
+  ok - gate passes again after removal
+case: planted real-looking email under backend/src/test/resources -> FAIL
+  ok - planted non-placeholder email fails the gate
+  ok - failure names the planted file and 'non-placeholder domain'
+case: removing the planted email -> PASS
+  ok - gate passes again after removal
+case: the repo's established dummy bcrypt value + example.invalid -> PASS
+  ok - allow-listed dummy hash + placeholder domain does not fail
+case: baseline is green before planting an mcp secret literal
+  ok - baseline exits 0
+case: planted credential-shaped literal under helio-mcp/ -> FAIL
+  ok - planted mcp secret literal fails the gate
+  ok - failure names the planted file and the credential-shaped-literal message
+case: removing the planted mcp secret literal -> PASS
+  ok - gate passes again after removal
+case: planted real-looking email under helio-mcp/ -> FAIL
+  ok - planted non-placeholder email on mcp surface fails the gate
+  ok - failure names the planted file and 'non-placeholder domain'
+case: removing the planted mcp email -> PASS
+  ok - gate passes again after removal
+case: planted unacknowledged top-level directory -> FAIL (coverage drift)
+  ok - planted top-level directory fails the gate
+  ok - failure names the directory and the COVERAGE DRIFT message
+case: removing the drift probe directory -> PASS
+  ok - gate passes again after removal
+case: helio-mcp/ renamed aside -> FAIL (vacuous surface), not coverage drift
+  ok - mcp surface matching zero files fails the gate
+  ok - failure names the mcp surface and the VACUOUS SURFACE message
+case: restoring helio-mcp/ -> PASS
+  ok - gate passes again after restoring helio-mcp/
+case: SURFACES entry with an unrecognized check name -> throws (CR1)
+  ok - unrecognized check name crashes the mutated copy
+  ok - error names the unrecognized check
+case: SURFACES entry with an empty checks array -> throws (CR1)
+  ok - empty checks array crashes the mutated copy
+  ok - error names the empty "checks" array
+case: SURFACES entry with a duplicate id -> throws (CR2)
+  ok - duplicate id crashes the mutated copy
+  ok - error names the duplicate id
+case: mutation harness with a no-op replacement -> still green
+  ok - no-op-mutated copy still passes
+case: baseline is green before planting an unreadable mcp file
+  ok - baseline exits 0
+case: planted credential-shaped literal under helio-mcp/, chmod 000 -> FAIL
+  ok - unreadable planted file fails the gate (never reported as scanned)
+  ok - failure names the unreadable file and 'cannot read file'
+case: restoring mode and removing the unreadable file -> PASS
+  ok - gate passes again after removal
+case: planted unlistable directory under the assistant surface -> FAIL
+  ok - unlistable directory fails the gate
+  ok - failure names the directory and 'cannot list directory'
+case: restoring mode and removing the locked directory -> PASS
+  ok - gate passes again after removal
+case: helio-mcp/ replaced by a directory with one unreadable file -> FAIL (access, not bare vacuity)
+  ok - surface whose only file is unreadable fails the gate
+  ok - failure names the unreadable file AND still reports VACUOUS SURFACE, access before vacuity
+case: restoring helio-mcp/ -> PASS
+  ok - gate passes again after restoring helio-mcp/
+case: baseline is green before planting a transitive banned-import chain
+  ok - baseline exits 0
+case: planted assistant-surface module transitively importing ConnectorCredentialField -> FAIL
+  ok - transitive banned import fails the gate
+  ok - failure names the importer file and the banned module and chain
+case: removing the planted import-graph chain -> PASS
+  ok - gate passes again after removal
+case: planted assistant-surface module declaring a 'credential' property -> FAIL
+  ok - planted 'credential' property fails the gate
+  ok - failure names the file, line, and 'credential'
+case: removing the planted 'credential' property module -> PASS
+  ok - gate passes again after removal
+case: planted assistant-surface module importing an unreadable module -> FAIL (incomplete walk)
+  ok - unreadable imported module fails the gate
+  ok - failure names the unreadable imported module and the import-graph walk
+case: restoring mode and removing the BFS files -> PASS
+  ok - gate passes again after removal
+case: entry comparison forced false -> non-zero exit, not a silent zero exit (CR-entry)
+  ok - forced-false entry comparison does not exit 0 silently
+  ok - diagnostic states main() never ran
+case: mutation harness with a no-op replacement (entry guard) -> still green
+  ok - no-op-mutated copy still passes
+case: baseline is green before planting a vendor-prefix secret under openspec/
+  ok - baseline exits 0
+case: planted vendor-prefix credential under openspec/ -> FAIL
+  ok - planted vendor-prefix credential under openspec/ fails the gate
+  ok - failure names the planted file and the vendor-prefixed message, never the matched value
+case: removing the planted openspec/ vendor-prefix credential -> PASS
+  ok - gate passes again after removal
+case: planted vendor-prefix credential under docs/ -> FAIL
+  ok - planted vendor-prefix credential under docs/ fails the gate
+  ok - failure names the planted file and the vendor-prefixed message, never the matched value
+case: removing the planted docs/ vendor-prefix credential -> PASS
+  ok - gate passes again after removal
+case: planted high-entropy API_KEY value under openspec/ -> FAIL
+  ok - planted high-entropy named secret fails the gate
+  ok - failure names the planted file, identifier and 'high-entropy', never the matched value
+case: removing the planted high-entropy secret -> PASS
+  ok - gate passes again after removal
+case: high-entropy value carrying the 'dummy' marker -> PASS
+  ok - hyphenated marker exempts the planted value
+case: high-entropy value carrying an underscore-separated marker -> PASS
+  ok - underscore-separated marker is normalized and exempts the planted value
+case: removing '_'->'-' normalization on a mutated copy -> the same underscore marker goes red
+  ok - removing normalization turns the underscore-marker case red
+case: removing the marker-convention plant -> PASS
+  ok - gate passes again after removal
+case: removing the delivery-evidence (openspec) SURFACES entry on a mutated copy -> plant undetected, coverage drift instead
+  ok - removing the surface entry still fails (coverage drift), but never names the plant
+case: removing 'deliverySecret' from the delivery-evidence checks array on a mutated copy -> plant undetected, gate still passes
+  ok - removing the check from the checks array silently stops detecting the plant
+case: removing 'deliverySecret' from the needsText disjunction on a mutated copy -> plant undetected, gate still passes
+  ok - removing deliverySecret from needsText silently stops detecting the plant
+case: docs surface root pointed at a nonexistent path on a mutated copy -> FAIL
+  ok - nonexistent surface root fails vacuously, naming the surface and root
+case: docs surface declares an unrecognized check name -> throws
+  ok - unrecognized check name crashes the mutated copy
+  ok - error names the unrecognized check
+case: docs and delivery-evidence surfaces declare a duplicate id -> throws
+  ok - duplicate id crashes the mutated copy
+  ok - error names the duplicate id
+case: forced skip with CI set -> hard failure naming the skip and the fatal branch
+  ok - forced skip with CI set exits non-zero
+  ok - output names the synthetic skipped case
+  ok - output carries the fatal-skip-in-CI token and names the skipped case there
+  ok - the forced run ran no case
+case: forced skip with CI cleared -> non-fatal, still names the skip
+  ok - forced skip with CI cleared exits zero
+  ok - summary still names the skipped case, and says no case ran
+  ok - the forced run ran no case
+case: e2e-evidence/ present (planted only if absent) -> real gate PASS
+  ok - real gate exits 0 with e2e-evidence/ present
+  ok - real gate does not mention e2e-evidence
+case: mutated gate without the e2e-evidence entry -> FAIL (pre-fix behavior)
+  ok - mutated gate exits 1
+  ok - mutated gate names COVERAGE DRIFT for e2e-evidence
+case: .gitignore root directory patterns match IGNORED_TOP_LEVEL
+  ok - every root-level .gitignore directory is in IGNORED_TOP_LEVEL
+  ok - every IGNORED_TOP_LEVEL name is a root-level .gitignore directory pattern
+  ok - parser reports a synthetic extra root pattern (check is not vacuous)
+
+check-no-credential-in-agent-surface.selftest: OK
+
+> helio@0.7.4 check:eslint-ts-rules
+> node scripts/check-eslint-ts-rules.mjs
+
+check-eslint-ts-rules: OK
+
+> helio@0.7.4 check:eslint-ts-rules:selftest
+> node scripts/check-eslint-ts-rules.selftest.mjs
+
+check-eslint-ts-rules selftest: OK
+
+> helio@0.7.4 check:api-url-guard
+> node scripts/check-api-url-guard.mjs
+
+check-api-url-guard: OK
+
+> helio@0.7.4 check:api-url-guard:selftest
+> node scripts/check-api-url-guard.selftest.mjs
+
+check-api-url-guard selftest: OK
+
+> helio@0.7.4 check:tokens
+> node scripts/check-tokens.mjs
+
+check-tokens: OK -- every var(--*) reference under /home/matt/Development/helio/.claude/worktrees/task/faster-self-tests/HEL-2298/frontend/src resolves.
+
+> helio@0.7.4 check:tokens:selftest
+> node scripts/check-tokens.selftest.mjs
+
+check-tokens.selftest: running fixture cases
+
+  PASS  (a) exact-set: controlled fixture's extracted definitions equal exactly ["--real"]
+  PASS  (b) decoy reference still fails, and the output names --decoy
+  PASS  (c) var() inside a comment does not trip the check, and the real token still resolves
+  PASS  (d) allowlisted token (--dashboard-background-override) passes even with a fallback
+  PASS  (e) a non-allowlisted undefined token fails, and the output names --nope
+  PASS  (f) a fallback does not exempt a reference, and the output names --typo
+  PASS  (g) a token defined outside theme.css still resolves
+  PASS  (h) CLI subprocess over a mkdtemp fixture: undefined reference fails, output names --nope
+  PASS  (i) CLI subprocess over a mkdtemp fixture: fully-resolved tree passes
+  PASS  (j) cleanup survives a forced failure partway through -- the fixture directory is gone
+
+10 passed, 0 failed, 10 total
+
+> helio@0.7.4 check:e2e-shard:selftest
+> node scripts/e2e-shard.selftest.mjs
+
+ok - LPT is deterministic and balanced
+ok - unknown file defaults to the 75th percentile of rows for discovered files; stale rows ignored
+ok - the default is the nearest-rank 75th percentile: index ceil(0.75 x n) - 1; no rows gives 0
+ok - equal weights tie-break by path then lowest leg index
+ok - exact partition passes
+ok - RED mutation: a partition that drops a file is rejected, naming it
+ok - RED mutation: a duplicated or undiscovered file is rejected, naming it
+ok - selection must equal assignment, both directions named
+ok - file arg is anchored, escaped, in /re/ form without g
+ok - out-of-range leg index: CLI refuses with usage and never reaches Playwright
+ok - signal-killed child maps to non-zero
+ok - a file split across two shard reports of one run is weighted by its SUM; median across runs
+ok - filesFromList dedupes and surfaces listing errors
+ok - weights guard: a full set of clean reports passes by default
+ok - RED: a runDir without exactly the default leg count of reports is refused, naming the runDir
+ok - --legs 4 accepts a pre-HEL-1698 four-report run and still refuses 5-of-6 (explicit --legs 6)
+ok - CLI: weights --legs 4 accepts four clean reports; without --legs the dir is refused, naming it
+ok - the default leg count is the ci.yml e2e matrix length, and max-parallel equals it
+ok - RED mutation: a matrix list that max-parallel does not follow fails, naming both
+ok - RED mutation: a missing or empty matrix list throws, naming the file
+ok - RED: missing stats, unexpected > 0 and flaky > 0 are refused, naming runDir and shard
+ok - weights --list: a test whose reported file still contains its title path stays on that file
+ok - weights --list: a test moved by a split is weighted to the single file that now has it; the old file has no row
+ok - weights --list: a reported file that still has the title path wins over another file with the same path
+ok - weights --list: a renamed test in a still-discovered file stays on the reported file
+ok - weights --list: an ambiguous move (title path in several current files, none the reported one) fails naming the test
+ok - weights --list: a result of a deleted file with no match is dropped and named on stderr
+ok - weights --list: the title path is the describe chain plus the title, ignoring the file root suite and the project
+ok - weights --list: re-attributed results are listed on stderr and the header shows the --list form
+ok - weights without --list is unchanged: results stay on the file the report names, same header, nothing on stderr
+ok - parseWeightsArgs reads --list <file> in any position and leaves it out when absent
+31 e2e-shard selftest cases passed
+
+> helio@0.7.4 test
+> node scripts/run-jest-suites.cjs
+
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 200 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 200 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-details unusable (500 500: boom); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-details unusable (500 500: boom); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-details unusable (omitted 1 of 55 pipelines); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-details unusable (omitted 1 of 55 pipelines); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (500 500: boom); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (500 500: boom); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 2 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 2 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (response has no items array); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (response has no items array); analyzing each pipeline separately
+PASS helio-mcp/src/contextRequestBudget.test.ts
+PASS helio-mcp/src/binSymlinkLaunch.test.ts
+PASS helio-mcp/src/httpApp.test.ts (7.09 s)
+PASS helio-mcp/src/userinfoStartupLine.test.ts
+PASS helio-mcp/src/context.realistic.test.ts
+PASS helio-mcp/src/oauth/refreshFlow.test.ts
+PASS helio-mcp/src/httpClient.bodyRead.test.ts
+PASS helio-mcp/src/server.descriptions.test.ts
+PASS helio-mcp/src/toolDescriptionDestinations.test.ts
+PASS helio-mcp/src/readBounds.paging.test.ts
+PASS helio-mcp/src/readBounds.context.test.ts
+PASS helio-mcp/src/tools/insightSurface.test.ts
+PASS helio-mcp/src/rateLimitedContextProcess.test.ts
+PASS helio-mcp/src/oauth/oauthFlow.test.ts
+PASS helio-mcp/src/contextAnalyzeSeam.test.ts
+PASS helio-mcp/src/pagingRelay.test.ts
+PASS helio-mcp/src/tools/insightSurface.reads.test.ts
+PASS helio-mcp/src/readBounds.size.test.ts
+PASS helio-mcp/src/tools/inferredSchemaNote.test.ts
+PASS helio-mcp/src/tools/movePanelsSeam.test.ts
+PASS helio-mcp/src/tools/datasetTools.test.ts
+PASS helio-mcp/src/server.test.ts
+PASS helio-mcp/src/tools/layoutPreconditionSeam.test.ts
+PASS helio-mcp/src/oauth/familySeam.test.ts
+PASS helio-mcp/src/contextDetailsSeam.test.ts
+helio-mcp: GET /api/pipelines/context-details unusable (response has no items array); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (response has no items array); analyzing each pipeline separately
+PASS helio-mcp/src/rateLimitContextSeam.test.ts
+PASS helio-mcp/src/tools/runCapSeam.test.ts
+PASS scripts/run-jest-suites.nested.test.js
+PASS helio-mcp/src/tools/sharedDashboards.test.ts
+PASS helio-mcp/scripts/verifyPayloads.test.ts
+PASS helio-mcp/src/httpApp.timeout.test.ts
+PASS helio-mcp/src/tools/updateDataSource.test.ts
+PASS helio-mcp/src/tools/read.connectorTypes.test.ts
+PASS helio-mcp/src/tools/placementsToolSchema.test.ts
+PASS helio-mcp/src/toolDescriptionCap.test.ts
+PASS helio-mcp/src/tools/agentDashboardBackground.test.ts
+PASS helio-mcp/src/rateLimitSeam.test.ts
+PASS helio-mcp/src/userinfoRedaction.test.ts
+PASS helio-mcp/src/pathSegment.toolSeam.test.ts
+PASS helio-mcp/src/insightExitCriterion.test.ts
+PASS helio-mcp/src/tools/read.test.ts
+PASS helio-mcp/src/tools/proposalDeprecatedFields.test.ts
+helio-mcp: GET /api/pipelines/context-details unusable (response has no items array); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (response has no items array); analyzing each pipeline separately
+PASS helio-mcp/src/server.scope.test.ts
+PASS helio-mcp/src/tools/refinementStaleConflict.test.ts
+PASS helio-mcp/src/tools/rowCapSeam.test.ts
+PASS helio-mcp/src/tools/restPaginationSeam.test.ts
+PASS helio-mcp/src/httpClient.test.ts
+PASS helio-mcp/src/tools/stepTypeDocs.test.ts
+PASS helio-mcp/src/tools/restRateLimitSeam.test.ts
+PASS helio-mcp/src/tools/sqlTls.test.ts
+PASS helio-mcp/src/tools/queryParamsOrdering.test.ts
+PASS helio-mcp/src/httpConfig.test.ts
+PASS helio-mcp/src/tools/googleSheetsSource.featureOff.test.ts
+PASS helio-mcp/src/config.test.ts
+PASS helio-mcp/src/tools/bigQuerySource.test.ts
+PASS helio-mcp/src/httpClient.originGuard.test.ts
+PASS helio-mcp/src/tools/outputsHandlers.read.test.ts
+PASS helio-mcp/src/tools/write.test.ts
+PASS helio-mcp/src/tools/chartTypes.guard.test.ts
+PASS helio-mcp/src/tools/computeExpressionDescription.test.ts
+PASS helio-mcp/src/requestUrl.test.ts
+PASS helio-mcp/src/httpClient.longRequestTimeout.test.ts
+PASS helio-mcp/src/tools/joinStepSeam.test.ts
+PASS helio-mcp/src/tools/connectorSchema.test.ts
+PASS helio-mcp/src/tools/googleSheetsSource.test.ts
+PASS helio-mcp/src/tools/dashboardCanvasSeam.test.ts
+PASS helio-mcp/src/tools/bigQuerySource.featureOff.test.ts
+PASS helio-mcp/src/requestPathGuard.test.ts
+PASS helio-mcp/src/requestLimiter.test.ts
+PASS helio-mcp/src/context.outputs.test.ts
+PASS helio-mcp/src/httpClient.timeout.test.ts
+PASS helio-mcp/src/tools/restDataSourceSchema.test.ts
+PASS scripts/run-jest-suites.test.js
+  ● Console
+
+    console.error
+      failed to run /home/matt/.hermes/node/bin/node: ENOENT
+
+      81 |     const result = spawn(cmd, args, { cwd: ROOT, env, stdio: "inherit" });
+      82 |     if (result.error) {
+    > 83 |       log(`failed to run ${cmd}: ${result.error.message}`);
+         |       ^
+      84 |       return 1;
+      85 |     }
+      86 |     if (result.status === null || result.status === undefined) return 1;
+
+      at runSuites (scripts/run-jest-suites.cjs:83:7)
+      at Object.<anonymous> (scripts/run-jest-suites.test.js:106:12)
+
+PASS helio-mcp/src/tools/movePanelsHandler.test.ts
+PASS helio-mcp/src/tools/addPipelineStepPlacement.test.ts
+PASS helio-mcp/src/tools/outputsHandlers.test.ts
+PASS helio-mcp/src/tools/formProposalSeam.test.ts
+PASS helio-mcp/src/tools/refinementSchemas.test.ts
+PASS helio-mcp/src/tools/placementsDescriptions.test.ts
+PASS helio-mcp/src/tools/outputControlsHandlers.test.ts
+PASS helio-mcp/src/helioApi.placementsAppearance.test.ts
+PASS helio-mcp/src/tools/pipelinesHandlers.test.ts
+PASS helio-mcp/src/pathSegment.test.ts
+PASS helio-mcp/src/helioApi.test.ts
+PASS helio-mcp/src/tools/scheduleTools.handlers.test.ts
+PASS helio-mcp/src/tools/patchSetTargetKinds.guard.test.ts
+PASS helio-mcp/src/tools/chartTypeDescriptions.test.ts
+PASS helio-mcp/src/context.test.ts
+PASS helio-mcp/src/context.analyzeSteps.test.ts
+PASS helio-mcp/src/tools/read.buildListConnectorsResult.test.ts
+PASS helio-mcp/src/tools/proposePipelineDescription.test.ts
+PASS helio-mcp/src/tools/placementsHandlers.test.ts
+PASS helio-mcp/src/tools/pipelinesHandlers.shape.test.ts
+PASS helio-mcp/src/tools/pipelineProposalHandlers.test.ts
+PASS helio-mcp/src/tools/updateDashboardCanvas.test.ts
+PASS helio-mcp/src/tools/scheduleTools.test.ts
+PASS helio-mcp/src/tools/durationFormatSeam.test.ts
+PASS helio-mcp/src/tools/refinementHandlers.test.ts
+PASS helio-mcp/src/oauth/seal.test.ts
+PASS helio-mcp/src/helioApi.datasets.test.ts
+PASS helio-mcp/src/tools/updateSchemas.test.ts
+PASS helio-mcp/src/tools/pipelinesHandlers.roots.test.ts
+PASS helio-mcp/src/tools/csvDataSourceSchema.test.ts
+PASS helio-mcp/src/tools/connectorHandlers.test.ts
+PASS helio-mcp/src/oauth/patCheck.test.ts
+PASS helio-mcp/src/runWarnings.test.ts
+PASS helio-mcp/scripts/isolatedDb.test.ts
+PASS scripts/lib/jest-local-caps.test.js
+PASS helio-mcp/src/httpClient.waitBudget.test.ts
+PASS scripts/jest-timing-report.test.js
+PASS helio-mcp/src/tools/spreadsheetId.test.ts
+PASS helio-mcp/src/tools/pipelineProposalValidation.test.ts
+PASS helio-mcp/src/tools/googleSheetsSource.bounds.test.ts
+PASS helio-mcp/src/oauth/familyClient.test.ts
+PASS scripts/lib/rateWindowReset.spec.ts
+PASS helio-mcp/src/responseCap.test.ts
+PASS helio-mcp/src/inferredSchemaSeam.test.ts
+PASS helio-mcp/src/directInvocation.test.ts
+PASS helio-mcp/src/tools/proposal.test.ts
+PASS helio-mcp/src/helioApi.insight.test.ts
+PASS helio-mcp/scripts/rateLimitRetry.test.ts
+PASS helio-mcp/src/tools/proposalHandlers.test.ts
+PASS helio-mcp/src/runPipelineStepCounts.test.ts
+PASS helio-mcp/src/tools/layoutHandlers.test.ts
+PASS helio-mcp/src/prodFetchGuard.test.ts
+PASS helio-mcp/src/licenseFile.test.ts
+PASS helio-mcp/src/hel865ConciseModes.test.ts
+PASS helio-mcp/src/tools/canonicalColumnTypesDriftGuard.test.ts
+PASS helio-mcp/src/helioApi.contextAnalyze.test.ts
+PASS helio-mcp/src/runPipelineTruncation.test.ts
+PASS helio-mcp/src/completionUrlSeam.test.ts
+PASS scripts/ci-load-sampler.test.js
+PASS scripts/lib/jest-timing-capture.test.js
+PASS helio-mcp/src/tools/proposalControlWarnings.test.ts
+PASS helio-mcp/src/helioApi.outputHistory.test.ts
+PASS helio-mcp/src/helioApi.createConnector.test.ts
+PASS helio-mcp/src/tools/combinedProposalHandlers.test.ts
+PASS scripts/lib/jest-timing-reporter.test.js
+PASS helio-mcp/src/readmeLinks.test.ts
+PASS helio-mcp/src/connectionFailureMessage.test.ts
+PASS helio-mcp/src/unhandledRejectionGuard.test.ts
+
+Test Suites: 141 passed, 141 total
+Tests:       1431 passed, 1431 total
+Snapshots:   0 total
+Time:        13.48 s
+Ran all test suites.
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests
+
+
+Test Suites: 1417 passed, 1417 total
+Tests:       14128 passed, 14128 total
+Snapshots:   20 passed, 20 total
+Time:        223.826 s
+Ran all test suites.
+[task/faster-self-tests/HEL-2298 31ad6d8ad] HEL-2298 Merge main (6 backend legs, 17 e2e legs) into the branch
+# exit: 0  wall_seconds: 456.1  load_after: 5.21 4.77 4.12
