@@ -289,8 +289,8 @@ class PatchSetUndoDatasetLaterWorkSpec extends PatchSetUndoDatasetLaterWorkSuppo
       val id = r.edits.head.newId.get
       var fired = false
       val hooked = new DataSourceRepository(appCtx) {
-        override def update(source: DataSource, user: AuthenticatedUser): Future[Option[DataSource]] =
-          super.update(source, user).map { result =>
+        override def rename(sourceId: DataSourceId, name: String, updatedAt: Instant, user: AuthenticatedUser): Future[Option[DataSource]] =
+          super.rename(sourceId, name, updatedAt, user).map { result =>
             if (!fired) { fired = true; append(id) }
             result
           }

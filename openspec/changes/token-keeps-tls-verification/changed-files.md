@@ -1,0 +1,112 @@
+- `backend/src/main/scala/com/helio/domain/model/SourceConfigs.scala` — D1: `SqlTlsMode.protection` and `weakens`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWriteOps.scala` — D2/D3: `update` decides on the locked row and answers `DataSourceUpdateRefusal`; new `rename`
+- `backend/src/main/scala/com/helio/services/sources/DataSourceService.scala` — D3: a rename uses `rename`
+- `backend/src/main/scala/com/helio/services/sources/SourceConfigEditService.scala` — D4: `403` when the request names `tlsMode`, else `409`
+- `backend/src/test/scala/com/helio/api/SqlTlsTokenEditSupport.scala` — full `ApiRoutes`, real token and session, seeded SQL rows, counting listener
+- `backend/src/test/scala/com/helio/api/SqlTlsTokenEditRoutesSpec.scala` — wire spec
+- `backend/src/test/scala/com/helio/api/SqlTlsTokenEditRaceSpec.scala` — row-lock race specs
+- `backend/src/test/scala/com/helio/domain/model/SqlTlsModeProtectionSpec.scala` — every pair of modes
+- `backend/src/test/scala/com/helio/infrastructure/persistence/sources/DataSourceRepositorySpec.scala` — new return type; the unknown-id case retitled to say NotFound
+- `backend/src/test/scala/com/helio/infrastructure/persistence/ResourceTagMigrationSpec.scala` — new return type
+- `backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleWidenedFingerprintRoutesSpec.scala` — new return type
+- `backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoCombinedConnectorWiringSpec.scala` — new return type
+- `backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoDatasetLaterWorkSpec.scala` — its post-rename hook moves from `update` to `rename`
+- `backend/src/test/scala/com/helio/api/http/ExistenceNotLeakedRows.scala` — the new `403` producer and why it reveals nothing
+- `openspec/changes/archive/2026-10-02-collapse-owner-only-existence-leak/forbidden-classification.md` — note K for it
+- `backend/src/test/scala/com/helio/api/routes/sources/WebhookIncrementalSwitchSpec.scala` — the late rename goes through `rename`; the whole-row `update` case kept
+- `openspec/changes/test-rules-and-checks/evidence/red-multiline-entry.txt` — red run of the multi-line list case
+- `helio-mcp/src/tools/updateDataSource.ts` — tool text: this tool cannot turn verification off
+- `helio-mcp/src/tools/sqlTls.test.ts` — asserts that text; the warning case uses an edit that is still allowed
+- `schemas/sources/patch-data-source-request.schema.json` — `tlsMode` description
+- `.claude/skills/helio-api-contract/SKILL.md` — `PATCH` and `tlsMode` entries
+
+## HEL-2305 (merged into this branch)
+
+- `.github/workflows/ci.yml` - `frontend` checkout depth 2 and the two steps
+- `.husky/pre-commit` - the two hook lines; `check:test-rules` above the report-only exit
+- `CONTRIBUTING.md` - `## Test rules` section; pre-commit list and report-only text
+- `e2e/README.md` - points to the rules
+- `package.json` - `check:test-rules` and `check:test-rules:selftest`
+- `playwright.config.ts` - comment only
+- `test-rules.json` - the numbers and labels
+- `scripts/check-precommit-ci-parity.mjs` - `check:test-rules` in `ALWAYS_RUN`
+- `scripts/check-precommit-ci-parity.selftest.mjs` - case count 31
+- `scripts/check-precommit-ci-parity-selftest/hook-shape-cases.mjs` - the case for it
+- `scripts/precommit-scope.selftest.mjs` - a report-only commit starts five checks
+- `scripts/check-test-rules.mjs` - command line and report
+- `scripts/check-test-rules.selftest.mjs` - self-test entry
+- `scripts/check-test-rules/collect.mjs` - reads changed test files
+- `scripts/check-test-rules/git.mjs` - runs git, reads blobs
+- `scripts/check-test-rules/kinds.mjs` - which files hold tests
+- `scripts/check-test-rules/loop-scan.mjs` - finds theme and size loops
+- `scripts/check-test-rules/matching.mjs` - pairs tests of base and head
+- `scripts/check-test-rules/rule-labels.mjs` - labels
+- `scripts/check-test-rules/rule-loops.mjs` - new loops need a reason
+- `scripts/check-test-rules/rule-names.mjs` - ticket-named files
+- `scripts/check-test-rules/rule-removals.mjs` - removed tests need a survivor
+- `scripts/check-test-rules/rule-suites.mjs` - shared-suite specs; an entry that left excuses one new entry
+- `scripts/check-test-rules/run.mjs` - one run
+- `scripts/check-test-rules/scala-lex.mjs` - small Scala lexer
+- `scripts/check-test-rules/scala-tests.mjs` - Scala test reader; longer bodies read to their end
+- `scripts/check-test-rules/settings.mjs` - settings and agreement with CONTRIBUTING.md
+- `scripts/check-test-rules/similar.mjs` - retitled and edited tests
+- `scripts/check-test-rules/trees.mjs` - which change is judged
+- `scripts/check-test-rules/ts-source.mjs` - syntax tree helpers
+- `scripts/check-test-rules/ts-tests.mjs` - TypeScript and JavaScript test reader
+- `scripts/check-test-rules-selftest/edited.cases.mjs` - self-test
+- `scripts/check-test-rules-selftest/fixture.mjs` - self-test
+- `scripts/check-test-rules-selftest/gaps.cases.mjs` - self-test, with the new cases
+- `scripts/check-test-rules-selftest/labels-names.cases.mjs` - self-test
+- `scripts/check-test-rules-selftest/loops.cases.mjs` - self-test
+- `scripts/check-test-rules-selftest/note.cases.mjs` - self-test of the `behaviour removed` note
+- `openspec/changes/test-rules-and-checks/evidence/red-note.txt` - red run before the note was built
+- `openspec/changes/test-rules-and-checks/evidence/fault-note-printed.txt` - planted fault
+- `openspec/changes/test-rules-and-checks/evidence/fault-note-empty.txt` - planted fault
+- `openspec/changes/test-rules-and-checks/evidence/fault-note-neither.txt` - planted fault
+- `scripts/check-test-rules-selftest/readers.cases.mjs` - self-test
+- `scripts/check-test-rules-selftest/removals.cases.mjs` - self-test
+- `scripts/check-test-rules-selftest/settings.cases.mjs` - self-test
+- `scripts/check-test-rules-selftest/sources.mjs` - self-test
+- `scripts/check-test-rules-selftest/trees.cases.mjs` - self-test
+- `openspec/changes/test-rules-and-checks/.openspec.yaml` - HEL-2305 change folder
+- `openspec/changes/test-rules-and-checks/changed-files.md` - HEL-2305 file list
+- `openspec/changes/test-rules-and-checks/design.md` - design
+- `openspec/changes/test-rules-and-checks/proposal.md` - proposal
+- `openspec/changes/test-rules-and-checks/tasks.md` - tasks, 3.5 ticked
+- `openspec/changes/test-rules-and-checks/ticket.md` - ticket
+- `openspec/changes/test-rules-and-checks/specs/test-rules-check/spec.md` - spec delta
+- `openspec/changes/test-rules-and-checks/evaluation-1.md` - review
+- `openspec/changes/test-rules-and-checks/evaluation-2.md` - review
+- `openspec/changes/test-rules-and-checks/skeptic-design-1.md` - review
+- `openspec/changes/test-rules-and-checks/skeptic-design-2.md` - review
+- `openspec/changes/test-rules-and-checks/evidence/fault-blob.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/fault-edited-closest.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/fault-edited-pairing.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/fault-label.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/fault-loop.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/fault-moved-suite.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/fault-name.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/fault-removal.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/fault-scala-wrapper.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/fault-settings.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/fault-split-list.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/fault-title-share.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/fault-trees.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/fault-unchanged-survivor.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/fault-unmerged.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/gate-isolation.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/green-selftest.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/red-edited.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/red-review.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/red-selftest.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/red-startedwith.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/red-suggestions.txt` - raw red run of the three evaluator suggestions
+- `openspec/changes/test-rules-and-checks/evidence/red-suite-split.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/replay-HEL-2288.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/replay-HEL-2298.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/replay-HEL-2299.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/replay-HEL-542.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/replay-main.sh.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/replay-main.txt` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/replay.md` - evidence
+- `openspec/changes/test-rules-and-checks/evidence/timing.txt` - evidence

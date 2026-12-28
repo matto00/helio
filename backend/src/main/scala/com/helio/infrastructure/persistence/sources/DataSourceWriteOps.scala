@@ -16,6 +16,14 @@ import java.util.UUID
 import scala.concurrent.Future
 import scala.util.{Failure, Success, Try}
 
+/** Why `DataSourceRepository.update` wrote nothing. */
+sealed trait DataSourceUpdateRefusal
+
+object DataSourceUpdateRefusal {
+  case object NotFound           extends DataSourceUpdateRefusal
+  case object TlsWeakenedByToken extends DataSourceUpdateRefusal
+}
+
 private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
 
   import DataSourceRepository._
@@ -46,8 +54,11 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
    *  The `source_type` column is immutable (discriminator is part of identity);
    *  subtype changes go through a delete-then-insert flow. The V35 RLS USING
    *  clause on `data_sources` restricts this update to rows owned by the caller,
-   *  adding a DB-layer backstop to the app-layer ACL enforced before this call. */
-  def update(source: DataSource, user: AuthenticatedUser): Future[Option[DataSource]] = {
+   *  adding a DB-layer backstop to the app-layer ACL enforced before this call.
+   *
+   *  HEL-2281: an access token may not weaken TLS on a SQL source that keeps its password. Decided here, on the locked row,
+   *  because `source` was built from an earlier read and this is the one write of a whole config. */
+  def update(source: DataSource, user: AuthenticatedUser): Future[Either[DataSourceUpdateRefusal, DataSource]] = {
     val configJson = source match {
       case c: CsvSource    => DataSourceConfigCodec.encodeCsv(c.config)
       case r: RestSource   => DataSourceConfigCodec.encodeRest(r.config)
@@ -63,16 +74,33 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
       case p: PdfSource    => DataSourceConfigCodec.encodePdf(p.config)
       case i: ImageSource  => DataSourceConfigCodec.encodeImage(i.config)
     }
-    val target = table.filter(_.id === source.id.value)
+    val row = table.filter(_.id === source.id.value)
     // HEL-606 D1: a webhook source's config is only written by the mode switch, under the source lock. Writing back the copy this caller read
-    // earlier (a rename) could put an old mode back.
-    val write = source match {
-      case _: WebhookSource => target.map(r => (r.name, r.updatedAt)).update((source.name, source.updatedAt))
-      case _                => target.map(r => (r.name, r.config, r.updatedAt)).update((source.name, configJson, source.updatedAt))
+    // earlier could put an old mode back.
+    val columns = source match {
+      case _: WebhookSource => row.map(r => (r.name, r.updatedAt)).update((source.name, source.updatedAt))
+      case _                => row.map(r => (r.name, r.config, r.updatedAt)).update((source.name, configJson, source.updatedAt))
     }
-    val action = write
-      .andThen(target.result.headOption)
-      .map(_.map(rowToDomain))
+    val write: DBIO[Either[DataSourceUpdateRefusal, DataSource]] = columns
+      .andThen(row.result.headOption)
+      .map(_.map(rowToDomain).toRight(DataSourceUpdateRefusal.NotFound))
+    val action = source match {
+      case s: SqlSource if user.tokenId.isDefined =>
+        row.map(_.config).forUpdate.result.headOption.flatMap { locked =>
+          val weakens = locked.map(DataSourceConfigCodec.decodeSql).exists { stored =>
+            stored.password.nonEmpty && SqlTlsMode.weakens(stored.tlsMode, s.config.tlsMode)
+          }
+          if (weakens) DBIO.successful(Left(DataSourceUpdateRefusal.TlsWeakenedByToken)) else write
+        }
+      case _ => write
+    }
+    ctx.withUserContext(user.id.value)(action)
+  }
+
+  /** HEL-2281: a rename writes the name and the time only, so it cannot put back a config read before another edit. */
+  def rename(id: DataSourceId, name: String, updatedAt: Instant, user: AuthenticatedUser): Future[Option[DataSource]] = {
+    val row    = table.filter(_.id === id.value)
+    val action = row.map(r => (r.name, r.updatedAt)).update((name, updatedAt)).andThen(row.result.headOption).map(_.map(rowToDomain))
     ctx.withUserContext(user.id.value)(action)
   }
 

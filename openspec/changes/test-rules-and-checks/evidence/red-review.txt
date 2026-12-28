@@ -1,0 +1,1067 @@
+TAP version 13
+# Subtest: local: the index is judged against the merge base with origin/main
+ok 1 - local: the index is judged against the merge base with origin/main
+  ---
+  duration_ms: 47.466649
+  type: 'test'
+  ...
+# Subtest: local: a commit of the lane is still part of the change
+ok 2 - local: a commit of the lane is still part of the change
+  ---
+  duration_ms: 41.301191
+  type: 'test'
+  ...
+# Subtest: local: an unstaged test file is not judged and is named in a note
+ok 3 - local: an unstaged test file is not judged and is named in a note
+  ---
+  duration_ms: 31.590381
+  type: 'test'
+  ...
+# Subtest: local: no origin/main fails and names the fix
+ok 4 - local: no origin/main fails and names the fix
+  ---
+  duration_ms: 18.884331
+  type: 'test'
+  ...
+# Subtest: local: merging main does not blame the lane for main's files
+ok 5 - local: merging main does not blame the lane for main's files
+  ---
+  duration_ms: 64.466642
+  type: 'test'
+  ...
+# Subtest: local: the lane's own file is still judged during a merge of main
+ok 6 - local: the lane's own file is still judged during a merge of main
+  ---
+  duration_ms: 70.809382
+  type: 'test'
+  ...
+# Subtest: CI pull request: the merge commit is judged against its first parent
+ok 7 - CI pull request: the merge commit is judged against its first parent
+  ---
+  duration_ms: 56.606739
+  type: 'test'
+  ...
+# Subtest: CI pull request: a HEAD that is not a merge commit fails
+ok 8 - CI pull request: a HEAD that is not a merge commit fails
+  ---
+  duration_ms: 29.89195
+  type: 'test'
+  ...
+# Subtest: CI push to main: the commit is judged against its parent
+ok 9 - CI push to main: the commit is judged against its parent
+  ---
+  duration_ms: 39.315201
+  type: 'test'
+  ...
+# Subtest: CI: a checkout too shallow to read HEAD^1 fails and names fetch-depth
+ok 10 - CI: a checkout too shallow to read HEAD^1 fails and names fetch-depth
+  ---
+  duration_ms: 37.434878
+  type: 'test'
+  ...
+# Subtest: by hand: --base and --head compare two commits
+ok 11 - by hand: --base and --head compare two commits
+  ---
+  duration_ms: 37.297471
+  type: 'test'
+  ...
+# Subtest: by hand: a ref that can't be read fails, and so does half a pair
+ok 12 - by hand: a ref that can't be read fails, and so does half a pair
+  ---
+  duration_ms: 16.534912
+  type: 'test'
+  ...
+# Subtest: an empty diff between two readable trees passes and says so
+ok 13 - an empty diff between two readable trees passes and says so
+  ---
+  duration_ms: 30.883908
+  type: 'test'
+  ...
+# Subtest: GITHUB_ACTIONS in the parent process does not change a local case
+ok 14 - GITHUB_ACTIONS in the parent process does not change a local case
+  ---
+  duration_ms: 35.584843
+  type: 'test'
+  ...
+# Subtest: linked worktree under a hook's GIT_DIR and GIT_INDEX_FILE: the CLI judges that index
+ok 15 - linked worktree under a hook's GIT_DIR and GIT_INDEX_FILE: the CLI judges that index
+  ---
+  duration_ms: 274.161348
+  type: 'test'
+  ...
+# Subtest: settings: missing settings file fails
+ok 16 - settings: missing settings file fails
+  ---
+  duration_ms: 27.604236
+  type: 'test'
+  ...
+# Subtest: settings: settings that are not JSON fails
+ok 17 - settings: settings that are not JSON fails
+  ---
+  duration_ms: 27.403079
+  type: 'test'
+  ...
+# Subtest: settings: a number that is not positive fails
+ok 18 - settings: a number that is not positive fails
+  ---
+  duration_ms: 27.3609
+  type: 'test'
+  ...
+# Subtest: settings: an empty label list fails
+ok 19 - settings: an empty label list fails
+  ---
+  duration_ms: 27.892124
+  type: 'test'
+  ...
+# Subtest: settings: no Test rules section fails
+ok 20 - settings: no Test rules section fails
+  ---
+  duration_ms: 28.618495
+  type: 'test'
+  ...
+# Subtest: settings: a number the section doesn't state fails
+ok 21 - settings: a number the section doesn't state fails
+  ---
+  duration_ms: 29.149199
+  type: 'test'
+  ...
+# Subtest: settings: a second, different number in the section fails
+ok 22 - settings: a second, different number in the section fails
+  ---
+  duration_ms: 28.504932
+  type: 'test'
+  ...
+# Subtest: settings: a label the section doesn't state fails
+ok 23 - settings: a label the section doesn't state fails
+  ---
+  duration_ms: 27.92714
+  type: 'test'
+  ...
+# Subtest: label: a new test without one fails with file, line and the choices
+ok 24 - label: a new test without one fails with file, line and the choices
+  ---
+  duration_ms: 48.652219
+  type: 'test'
+  ...
+# Subtest: label: a tag on the test passes, and so does a tag array
+ok 25 - label: a tag on the test passes, and so does a tag array
+  ---
+  duration_ms: 94.393617
+  type: 'test'
+  ...
+# Subtest: label: a tag on a surrounding describe passes
+ok 26 - label: a tag on a surrounding describe passes
+  ---
+  duration_ms: 45.231092
+  type: 'test'
+  ...
+# Subtest: label: a tag that is not listed fails
+ok 27 - label: a tag that is not listed fails
+  ---
+  duration_ms: 43.995928
+  type: 'test'
+  ...
+# Subtest: label: skip, fixme, only, template titles and extend-bound names are tests too
+ok 28 - label: skip, fixme, only, template titles and extend-bound names are tests too
+  ---
+  duration_ms: 45.789949
+  type: 'test'
+  ...
+# Subtest: label: editing the body of an unlabelled test in an old file passes
+ok 29 - label: editing the body of an unlabelled test in an old file passes
+  ---
+  duration_ms: 51.781572
+  type: 'test'
+  ...
+# Subtest: label: moving a test to another file does not make it new
+ok 30 - label: moving a test to another file does not make it new
+  ---
+  duration_ms: 51.944056
+  type: 'test'
+  ...
+# Subtest: label: a reworded title with the same body is not new
+ok 31 - label: a reworded title with the same body is not new
+  ---
+  duration_ms: 43.261672
+  type: 'test'
+  ...
+# Subtest: label: a new jest test needs none
+ok 32 - label: a new jest test needs none
+  ---
+  duration_ms: 39.296596
+  type: 'test'
+  ...
+# Subtest: name: a new browser file or folder named after a ticket fails
+ok 33 - name: a new browser file or folder named after a ticket fails
+  ---
+  duration_ms: 78.89118
+  type: 'test'
+  ...
+# Subtest: name: renaming a ticket file to another ticket name fails
+ok 34 - name: renaming a ticket file to another ticket name fails
+  ---
+  duration_ms: 44.010716
+  type: 'test'
+  ...
+# Subtest: name: a feature name passes, and jest files are not judged
+ok 35 - name: a feature name passes, and jest files are not judged
+  ---
+  duration_ms: 39.024586
+  type: 'test'
+  ...
+# Subtest: loop: a theme loop around a @layout test fails and shows the comment
+ok 36 - loop: a theme loop around a @layout test fails and shows the comment
+  ---
+  duration_ms: 42.357469
+  type: 'test'
+  ...
+# Subtest: loop: a sweep comment with a reason above or on the line passes
+ok 37 - loop: a sweep comment with a reason above or on the line passes
+  ---
+  duration_ms: 79.987855
+  type: 'test'
+  ...
+# Subtest: loop: a reason of fewer than three words fails
+ok 38 - loop: a reason of fewer than three words fails
+  ---
+  duration_ms: 38.790188
+  type: 'test'
+  ...
+# Subtest: loop: @colour may loop over themes but not over sizes
+ok 39 - loop: @colour may loop over themes but not over sizes
+  ---
+  duration_ms: 79.418578
+  type: 'test'
+  ...
+# Subtest: loop: a number list held in a const is a size loop
+ok 40 - loop: a number list held in a const is a size loop
+  ---
+  duration_ms: 40.124867
+  type: 'test'
+  ...
+# Subtest: loop: forEach and an awaiting map count, a plain map does not
+ok 41 - loop: forEach and an awaiting map count, a plain map does not
+  ---
+  duration_ms: 117.090361
+  type: 'test'
+  ...
+# Subtest: loop: one entry and `.size` are not loops over sizes
+ok 42 - loop: one entry and `.size` are not loops over sizes
+  ---
+  duration_ms: 76.300638
+  type: 'test'
+  ...
+# Subtest: loop: a new test inside an old loop fails; editing the old test does not
+ok 43 - loop: a new test inside an old loop fails; editing the old test does not
+  ---
+  duration_ms: 83.762995
+  type: 'test'
+  ...
+# Subtest: loop: a new loop around or inside an old test fails
+ok 44 - loop: a new loop around or inside an old test fails
+  ---
+  duration_ms: 83.299237
+  type: 'test'
+  ...
+# Subtest: loop: a longer list fails, a shorter one passes
+ok 45 - loop: a longer list fails, a shorter one passes
+  ---
+  duration_ms: 80.120252
+  type: 'test'
+  ...
+# Subtest: loop: a new loop in a helper fails; a moved helper does not
+ok 46 - loop: a new loop in a helper fails; a moved helper does not
+  ---
+  duration_ms: 79.267485
+  type: 'test'
+  ...
+# Subtest: removal: no survivor fails, prints the entry and both warnings
+ok 47 - removal: no survivor fails, prints the entry and both warnings
+  ---
+  duration_ms: 44.631499
+  type: 'test'
+  ...
+# Subtest: removal: an entry with a survivor and a fault passes, from either path
+ok 48 - removal: an entry with a survivor and a fault passes, from either path
+  ---
+  duration_ms: 92.966805
+  type: 'test'
+  ...
+# Subtest: removal: a survivor that does not exist fails and names the entry
+ok 49 - removal: a survivor that does not exist fails and names the entry
+  ---
+  duration_ms: 46.631515
+  type: 'test'
+  ...
+# Subtest: removal: a survivor that the change also removes fails
+ok 50 - removal: a survivor that the change also removes fails
+  ---
+  duration_ms: 43.033275
+  type: 'test'
+  ...
+# Subtest: removal: a second test with the same title in the same file can survive
+ok 51 - removal: a second test with the same title in the same file can survive
+  ---
+  duration_ms: 43.671831
+  type: 'test'
+  ...
+# Subtest: removal: any other shape of entry fails, and so does the unfilled template
+ok 52 - removal: any other shape of entry fails, and so does the unfilled template
+  ---
+  duration_ms: 123.521737
+  type: 'test'
+  ...
+# Subtest: removal: an entry for a test the change keeps is a note
+ok 53 - removal: an entry for a test the change keeps is a note
+  ---
+  duration_ms: 40.272444
+  type: 'test'
+  ...
+# Subtest: removal: a removed .spec.ts jest test fails
+ok 54 - removal: a removed .spec.ts jest test fails
+  ---
+  duration_ms: 40.192164
+  type: 'test'
+  ...
+# Subtest: removal: a test that changes kind from browser to jest is a removal
+ok 55 - removal: a test that changes kind from browser to jest is a removal
+  ---
+  duration_ms: 40.988024
+  type: 'test'
+  ...
+# Subtest: removal: moved, split and reworded tests are not removals
+ok 56 - removal: moved, split and reworded tests are not removals
+  ---
+  duration_ms: 90.084406
+  type: 'test'
+  ...
+# Subtest: removal: same title in another file with another body is paired and noted
+ok 57 - removal: same title in another file with another body is paired and noted
+  ---
+  duration_ms: 46.454534
+  type: 'test'
+  ...
+# Subtest: removal: a test file that can't be parsed fails and is named
+ok 58 - removal: a test file that can't be parsed fails and is named
+  ---
+  duration_ms: 42.336861
+  type: 'test'
+  ...
+# Subtest: removal: a changed test file with no recognised test is named in a note
+ok 59 - removal: a changed test file with no recognised test is named in a note
+  ---
+  duration_ms: 49.642485
+  type: 'test'
+  ...
+# Subtest: edited: a retitled test with an edited body pairs, and the note holds both titles
+ok 60 - edited: a retitled test with an edited body pairs, and the note holds both titles
+  ---
+  duration_ms: 52.2293
+  type: 'test'
+  ...
+# Subtest: edited: nearly every line kept pairs even under a new title
+ok 61 - edited: nearly every line kept pairs even under a new title
+  ---
+  duration_ms: 45.900866
+  type: 'test'
+  ...
+# Subtest: edited: a test replaced by a different check stays removed
+ok 62 - edited: a test replaced by a different check stays removed
+  ---
+  duration_ms: 84.731419
+  type: 'test'
+  ...
+# Subtest: edited: half the lines under an unrelated title stays removed
+ok 63 - edited: half the lines under an unrelated title stays removed
+  ---
+  duration_ms: 48.505716
+  type: 'test'
+  ...
+# Subtest: edited: of two candidates the closer one wins, not the first
+ok 64 - edited: of two candidates the closer one wins, not the first
+  ---
+  duration_ms: 54.409153
+  type: 'test'
+  ...
+# Subtest: edited: a similar test in another file does not pair
+ok 65 - edited: a similar test in another file does not pair
+  ---
+  duration_ms: 55.49153
+  type: 'test'
+  ...
+# Subtest: edited: a renamed file still pairs its retitled and edited test
+ok 66 - edited: a renamed file still pairs its retitled and edited test
+  ---
+  duration_ms: 50.938102
+  type: 'test'
+  ...
+# Subtest: edited: a body of three lines or fewer needs the lines and the title
+ok 67 - edited: a body of three lines or fewer needs the lines and the title
+  ---
+  duration_ms: 142.915413
+  type: 'test'
+  ...
+# Subtest: edited: shared closing brackets alone never pair two tests
+ok 68 - edited: shared closing brackets alone never pair two tests
+  ---
+  duration_ms: 48.155319
+  type: 'test'
+  ...
+# Subtest: edited: a Scala test retitled and edited in place pairs
+ok 69 - edited: a Scala test retitled and edited in place pairs
+  ---
+  duration_ms: 47.65433
+  type: 'test'
+  ...
+# Subtest: edited: half the lines and a half-alike title stays removed
+ok 70 - edited: half the lines and a half-alike title stays removed
+  ---
+  duration_ms: 47.131561
+  type: 'test'
+  ...
+# Subtest: scala: the same wrapper in one file does not make two tests one
+not ok 71 - scala: the same wrapper in one file does not make two tests one
+  ---
+  duration_ms: 42.575578
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:22:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:23:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: the same wrapper in another file does not make two tests one
+not ok 72 - scala: the same wrapper in another file does not make two tests one
+  ---
+  duration_ms: 51.127647
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:26:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:27:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: a body behind a qualified wrapper is read to its end
+not ok 73 - scala: a body behind a qualified wrapper is read to its end
+  ---
+  duration_ms: 47.094212
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:30:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:33:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: pairs that share neither file nor title are noted
+not ok 74 - pairs that share neither file nor title are noted
+  ---
+  duration_ms: 44.384486
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /"one".*"renamed"/. Input:
+    
+    ''
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: ''
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:43:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: label: a new e2e spec ending in .js is a browser test
+not ok 75 - label: a new e2e spec ending in .js is a browser test
+  ---
+  duration_ms: 58.072565
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:47:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:48:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: label: a new e2e spec ending in .jsx is a browser test
+not ok 76 - label: a new e2e spec ending in .jsx is a browser test
+  ---
+  duration_ms: 38.441274
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:47:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:48:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: label: a new e2e spec ending in .tsx is a browser test
+not ok 77 - label: a new e2e spec ending in .tsx is a browser test
+  ---
+  duration_ms: 38.173873
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:47:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:48:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: label: a new e2e spec ending in .mjs is a browser test
+not ok 78 - label: a new e2e spec ending in .mjs is a browser test
+  ---
+  duration_ms: 39.034805
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:47:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:48:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: label: a new e2e spec ending in .cjs is a browser test
+not ok 79 - label: a new e2e spec ending in .cjs is a browser test
+  ---
+  duration_ms: 52.724227
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:47:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:48:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: label: a new e2e spec ending in .mts is a browser test
+not ok 80 - label: a new e2e spec ending in .mts is a browser test
+  ---
+  duration_ms: 40.593425
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:47:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:48:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: label: a new e2e spec ending in .cts is a browser test
+not ok 81 - label: a new e2e spec ending in .cts is a browser test
+  ---
+  duration_ms: 38.62622
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:47:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:48:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: suite: a new spec file in which no test is read fails as label
+not ok 82 - suite: a new spec file in which no test is read fails as label
+  ---
+  duration_ms: 39.889316
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:55:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:60:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: suite: a labelled describe around the call passes, an unlisted tag does not
+not ok 83 - suite: a labelled describe around the call passes, an unlisted tag does not
+  ---
+  duration_ms: 110.685994
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:63:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:67:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: suite: a moved file does not fail
+ok 84 - suite: a moved file does not fail
+  ---
+  duration_ms: 88.691908
+  type: 'test'
+  ...
+# Subtest: suite: a split file does not fail
+ok 85 - suite: a split file does not fail
+  ---
+  duration_ms: 98.013698
+  type: 'test'
+  ...
+# Subtest: suite: a copy beside an edited original still fails
+not ok 86 - suite: a copy beside an edited original still fails
+  ---
+  duration_ms: 98.246624
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:81:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:86:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: suite: the note on a changed file says new tests are not seen either
+not ok 87 - suite: the note on a changed file says new tests are not seen either
+  ---
+  duration_ms: 72.435568
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:89:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /neither a new nor a removed test/. Input:
+    
+    "e2e/nav.spec.ts: no test recognised in this changed file, so a removal in it isn't seen"
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: "e2e/nav.spec.ts: no test recognised in this changed file, so a removal in it isn't seen"
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:91:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: loop: the message's own placeholder is not a reason
+not ok 88 - loop: the message's own placeholder is not a reason
+  ---
+  duration_ms: 67.25273
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:94:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "loop" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:96:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: a survivor in a file the change does not touch is found
+ok 89 - removal: a survivor in a file the change does not touch is found
+  ---
+  duration_ms: 75.353083
+  type: 'test'
+  ...
+# Subtest: removal: a survivor that is skipped by test.skip is refused
+not ok 90 - removal: a survivor that is skipped by test.skip is refused
+  ---
+  duration_ms: 60.020353
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:119:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:121:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: a survivor that is skipped by test.fixme is refused
+not ok 91 - removal: a survivor that is skipped by test.fixme is refused
+  ---
+  duration_ms: 68.062237
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:119:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:121:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: a survivor that is skipped by xit is refused
+not ok 92 - removal: a survivor that is skipped by xit is refused
+  ---
+  duration_ms: 66.207813
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:119:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:121:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: a survivor that is skipped by describe.skip is refused
+not ok 93 - removal: a survivor that is skipped by describe.skip is refused
+  ---
+  duration_ms: 65.616375
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:119:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:121:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: an ignored Scala survivor is refused
+not ok 94 - removal: an ignored Scala survivor is refused
+  ---
+  duration_ms: 96.040903
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:125:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:130:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: parse: an unreadable head file fails and says it is the head side
+not ok 95 - parse: an unreadable head file fails and says it is the head side
+  ---
+  duration_ms: 48.103812
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:133:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /head[\s\S]*fix the file/. Input:
+    
+    "can't parse src/a.test.ts:2: '}' expected."
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: "can't parse src/a.test.ts:2: '}' expected."
+  operator: 'match'
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:116:23)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:134:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: parse: an unreadable base file is noted and does not lock the lane out
+not ok 96 - parse: an unreadable base file is noted and does not lock the lane out
+  ---
+  duration_ms: 55.255408
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:137:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   "parse: can't parse src/a.test.ts:2: '}' expected."
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "parse: can't parse src/a.test.ts:2: '}' expected."
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:105:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:139:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: parse: deleting an unreadable base test file still asks for a survivor
+not ok 97 - parse: deleting an unreadable base test file still asks for a survivor
+  ---
+  duration_ms: 53.872328
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:143:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got [parse]'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/gaps.cases.mjs:144:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: tree: an index with unmerged files fails
+ok 98 - tree: an index with unmerged files fails
+  ---
+  duration_ms: 122.998657
+  type: 'test'
+  ...
+# Subtest: tree: a changed file whose content can't be read fails
+ok 99 - tree: a changed file whose content can't be read fails
+  ---
+  duration_ms: 57.202545
+  type: 'test'
+  ...
+# Subtest: scala: every title form is read, comments are not
+ok 100 - scala: every title form is read, comments are not
+  ---
+  duration_ms: 47.509449
+  type: 'test'
+  ...
+# Subtest: scala: a removed test fails, a moved spec does not
+ok 101 - scala: a removed test fails, a moved spec does not
+  ---
+  duration_ms: 91.596137
+  type: 'test'
+  ...
+# Subtest: scala: a deleted file with no recognised test counts as one removed test
+ok 102 - scala: a deleted file with no recognised test counts as one removed test
+  ---
+  duration_ms: 82.652806
+  type: 'test'
+  ...
+# Subtest: scala: a moved file with no recognised test is paired, not reported as deleted
+ok 103 - scala: a moved file with no recognised test is paired, not reported as deleted
+  ---
+  duration_ms: 39.05812
+  type: 'test'
+  ...
+# Subtest: scala: a source that can't be read fails and is named
+ok 104 - scala: a source that can't be read fails and is named
+  ---
+  duration_ms: 31.860899
+  type: 'test'
+  ...
+# Subtest: scala: a test turned into `"title".startedWith(group)` is still the same test
+ok 105 - scala: a test turned into `"title".startedWith(group)` is still the same test
+  ---
+  duration_ms: 80.697934
+  type: 'test'
+  ...
+1..105
+# tests 105
+# suites 0
+# pass 81
+# fail 24
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6144.952047

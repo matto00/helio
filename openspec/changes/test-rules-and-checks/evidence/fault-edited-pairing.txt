@@ -1,0 +1,712 @@
+# planted fault: edited-pairing (scripts/check-test-rules/similar.mjs)
+44c44
+<   return alike ? { lines, title } : null;
+---
+>   return null;
+TAP version 13
+# Subtest: local: the index is judged against the merge base with origin/main
+ok 1 - local: the index is judged against the merge base with origin/main
+  ---
+  duration_ms: 64.743573
+  type: 'test'
+  ...
+# Subtest: local: a commit of the lane is still part of the change
+ok 2 - local: a commit of the lane is still part of the change
+  ---
+  duration_ms: 65.132962
+  type: 'test'
+  ...
+# Subtest: local: an unstaged test file is not judged and is named in a note
+ok 3 - local: an unstaged test file is not judged and is named in a note
+  ---
+  duration_ms: 50.744521
+  type: 'test'
+  ...
+# Subtest: local: no origin/main fails and names the fix
+ok 4 - local: no origin/main fails and names the fix
+  ---
+  duration_ms: 32.477344
+  type: 'test'
+  ...
+# Subtest: local: merging main does not blame the lane for main's files
+ok 5 - local: merging main does not blame the lane for main's files
+  ---
+  duration_ms: 106.135986
+  type: 'test'
+  ...
+# Subtest: local: the lane's own file is still judged during a merge of main
+ok 6 - local: the lane's own file is still judged during a merge of main
+  ---
+  duration_ms: 110.647136
+  type: 'test'
+  ...
+# Subtest: CI pull request: the merge commit is judged against its first parent
+ok 7 - CI pull request: the merge commit is judged against its first parent
+  ---
+  duration_ms: 108.41765
+  type: 'test'
+  ...
+# Subtest: CI pull request: a HEAD that is not a merge commit fails
+ok 8 - CI pull request: a HEAD that is not a merge commit fails
+  ---
+  duration_ms: 63.802069
+  type: 'test'
+  ...
+# Subtest: CI push to main: the commit is judged against its parent
+ok 9 - CI push to main: the commit is judged against its parent
+  ---
+  duration_ms: 59.110472
+  type: 'test'
+  ...
+# Subtest: CI: a checkout too shallow to read HEAD^1 fails and names fetch-depth
+ok 10 - CI: a checkout too shallow to read HEAD^1 fails and names fetch-depth
+  ---
+  duration_ms: 60.754992
+  type: 'test'
+  ...
+# Subtest: by hand: --base and --head compare two commits
+ok 11 - by hand: --base and --head compare two commits
+  ---
+  duration_ms: 61.369022
+  type: 'test'
+  ...
+# Subtest: by hand: a ref that can't be read fails, and so does half a pair
+ok 12 - by hand: a ref that can't be read fails, and so does half a pair
+  ---
+  duration_ms: 27.826182
+  type: 'test'
+  ...
+# Subtest: an empty diff between two readable trees passes and says so
+ok 13 - an empty diff between two readable trees passes and says so
+  ---
+  duration_ms: 57.605623
+  type: 'test'
+  ...
+# Subtest: GITHUB_ACTIONS in the parent process does not change a local case
+ok 14 - GITHUB_ACTIONS in the parent process does not change a local case
+  ---
+  duration_ms: 58.590909
+  type: 'test'
+  ...
+# Subtest: linked worktree under a hook's GIT_DIR and GIT_INDEX_FILE: the CLI judges that index
+ok 15 - linked worktree under a hook's GIT_DIR and GIT_INDEX_FILE: the CLI judges that index
+  ---
+  duration_ms: 399.535029
+  type: 'test'
+  ...
+# Subtest: settings: missing settings file fails
+ok 16 - settings: missing settings file fails
+  ---
+  duration_ms: 44.208919
+  type: 'test'
+  ...
+# Subtest: settings: settings that are not JSON fails
+ok 17 - settings: settings that are not JSON fails
+  ---
+  duration_ms: 44.07108
+  type: 'test'
+  ...
+# Subtest: settings: a number that is not positive fails
+ok 18 - settings: a number that is not positive fails
+  ---
+  duration_ms: 38.519592
+  type: 'test'
+  ...
+# Subtest: settings: an empty label list fails
+ok 19 - settings: an empty label list fails
+  ---
+  duration_ms: 36.02544
+  type: 'test'
+  ...
+# Subtest: settings: no Test rules section fails
+ok 20 - settings: no Test rules section fails
+  ---
+  duration_ms: 43.07808
+  type: 'test'
+  ...
+# Subtest: settings: a number the section doesn't state fails
+ok 21 - settings: a number the section doesn't state fails
+  ---
+  duration_ms: 87.875562
+  type: 'test'
+  ...
+# Subtest: settings: a second, different number in the section fails
+ok 22 - settings: a second, different number in the section fails
+  ---
+  duration_ms: 56.067011
+  type: 'test'
+  ...
+# Subtest: settings: a label the section doesn't state fails
+ok 23 - settings: a label the section doesn't state fails
+  ---
+  duration_ms: 37.798241
+  type: 'test'
+  ...
+# Subtest: label: a new test without one fails with file, line and the choices
+ok 24 - label: a new test without one fails with file, line and the choices
+  ---
+  duration_ms: 57.178763
+  type: 'test'
+  ...
+# Subtest: label: a tag on the test passes, and so does a tag array
+ok 25 - label: a tag on the test passes, and so does a tag array
+  ---
+  duration_ms: 130.433128
+  type: 'test'
+  ...
+# Subtest: label: a tag on a surrounding describe passes
+ok 26 - label: a tag on a surrounding describe passes
+  ---
+  duration_ms: 85.50923
+  type: 'test'
+  ...
+# Subtest: label: a tag that is not listed fails
+ok 27 - label: a tag that is not listed fails
+  ---
+  duration_ms: 59.046141
+  type: 'test'
+  ...
+# Subtest: label: skip, fixme, only, template titles and extend-bound names are tests too
+ok 28 - label: skip, fixme, only, template titles and extend-bound names are tests too
+  ---
+  duration_ms: 45.489948
+  type: 'test'
+  ...
+# Subtest: label: editing the body of an unlabelled test in an old file passes
+ok 29 - label: editing the body of an unlabelled test in an old file passes
+  ---
+  duration_ms: 43.803629
+  type: 'test'
+  ...
+# Subtest: label: moving a test to another file does not make it new
+ok 30 - label: moving a test to another file does not make it new
+  ---
+  duration_ms: 55.376698
+  type: 'test'
+  ...
+# Subtest: label: a reworded title with the same body is not new
+ok 31 - label: a reworded title with the same body is not new
+  ---
+  duration_ms: 40.128857
+  type: 'test'
+  ...
+# Subtest: label: a new jest test needs none
+ok 32 - label: a new jest test needs none
+  ---
+  duration_ms: 44.354431
+  type: 'test'
+  ...
+# Subtest: name: a new browser file or folder named after a ticket fails
+ok 33 - name: a new browser file or folder named after a ticket fails
+  ---
+  duration_ms: 134.20341
+  type: 'test'
+  ...
+# Subtest: name: renaming a ticket file to another ticket name fails
+ok 34 - name: renaming a ticket file to another ticket name fails
+  ---
+  duration_ms: 68.679145
+  type: 'test'
+  ...
+# Subtest: name: a feature name passes, and jest files are not judged
+ok 35 - name: a feature name passes, and jest files are not judged
+  ---
+  duration_ms: 48.424264
+  type: 'test'
+  ...
+# Subtest: loop: a theme loop around a @layout test fails and shows the comment
+ok 36 - loop: a theme loop around a @layout test fails and shows the comment
+  ---
+  duration_ms: 55.772218
+  type: 'test'
+  ...
+# Subtest: loop: a sweep comment with a reason above or on the line passes
+ok 37 - loop: a sweep comment with a reason above or on the line passes
+  ---
+  duration_ms: 99.756847
+  type: 'test'
+  ...
+# Subtest: loop: a reason of fewer than three words fails
+ok 38 - loop: a reason of fewer than three words fails
+  ---
+  duration_ms: 58.106962
+  type: 'test'
+  ...
+# Subtest: loop: @colour may loop over themes but not over sizes
+ok 39 - loop: @colour may loop over themes but not over sizes
+  ---
+  duration_ms: 90.900578
+  type: 'test'
+  ...
+# Subtest: loop: a number list held in a const is a size loop
+ok 40 - loop: a number list held in a const is a size loop
+  ---
+  duration_ms: 41.687856
+  type: 'test'
+  ...
+# Subtest: loop: forEach and an awaiting map count, a plain map does not
+ok 41 - loop: forEach and an awaiting map count, a plain map does not
+  ---
+  duration_ms: 155.039068
+  type: 'test'
+  ...
+# Subtest: loop: one entry and `.size` are not loops over sizes
+ok 42 - loop: one entry and `.size` are not loops over sizes
+  ---
+  duration_ms: 92.261047
+  type: 'test'
+  ...
+# Subtest: loop: a new test inside an old loop fails; editing the old test does not
+ok 43 - loop: a new test inside an old loop fails; editing the old test does not
+  ---
+  duration_ms: 100.895671
+  type: 'test'
+  ...
+# Subtest: loop: a new loop around or inside an old test fails
+ok 44 - loop: a new loop around or inside an old test fails
+  ---
+  duration_ms: 102.734665
+  type: 'test'
+  ...
+# Subtest: loop: a longer list fails, a shorter one passes
+ok 45 - loop: a longer list fails, a shorter one passes
+  ---
+  duration_ms: 99.378519
+  type: 'test'
+  ...
+# Subtest: loop: a new loop in a helper fails; a moved helper does not
+ok 46 - loop: a new loop in a helper fails; a moved helper does not
+  ---
+  duration_ms: 107.977275
+  type: 'test'
+  ...
+# Subtest: removal: no survivor fails, prints the entry and both warnings
+ok 47 - removal: no survivor fails, prints the entry and both warnings
+  ---
+  duration_ms: 55.416411
+  type: 'test'
+  ...
+# Subtest: removal: an entry with a survivor and a fault passes, from either path
+ok 48 - removal: an entry with a survivor and a fault passes, from either path
+  ---
+  duration_ms: 113.639722
+  type: 'test'
+  ...
+# Subtest: removal: a survivor that does not exist fails and names the entry
+ok 49 - removal: a survivor that does not exist fails and names the entry
+  ---
+  duration_ms: 51.697356
+  type: 'test'
+  ...
+# Subtest: removal: a survivor that the change also removes fails
+ok 50 - removal: a survivor that the change also removes fails
+  ---
+  duration_ms: 53.838997
+  type: 'test'
+  ...
+# Subtest: removal: a second test with the same title in the same file can survive
+ok 51 - removal: a second test with the same title in the same file can survive
+  ---
+  duration_ms: 51.59299
+  type: 'test'
+  ...
+# Subtest: removal: any other shape of entry fails, and so does the unfilled template
+ok 52 - removal: any other shape of entry fails, and so does the unfilled template
+  ---
+  duration_ms: 148.167907
+  type: 'test'
+  ...
+# Subtest: removal: an entry for a test the change keeps is a note
+ok 53 - removal: an entry for a test the change keeps is a note
+  ---
+  duration_ms: 42.682379
+  type: 'test'
+  ...
+# Subtest: removal: a removed .spec.ts jest test fails
+ok 54 - removal: a removed .spec.ts jest test fails
+  ---
+  duration_ms: 43.932972
+  type: 'test'
+  ...
+# Subtest: removal: a test that changes kind from browser to jest is a removal
+ok 55 - removal: a test that changes kind from browser to jest is a removal
+  ---
+  duration_ms: 53.196494
+  type: 'test'
+  ...
+# Subtest: removal: moved, split and reworded tests are not removals
+ok 56 - removal: moved, split and reworded tests are not removals
+  ---
+  duration_ms: 102.861613
+  type: 'test'
+  ...
+# Subtest: removal: same title in another file with another body is paired and noted
+ok 57 - removal: same title in another file with another body is paired and noted
+  ---
+  duration_ms: 63.683457
+  type: 'test'
+  ...
+# Subtest: removal: a test file that can't be parsed fails and is named
+ok 58 - removal: a test file that can't be parsed fails and is named
+  ---
+  duration_ms: 40.44047
+  type: 'test'
+  ...
+# Subtest: removal: a changed test file with no recognised test is named in a note
+ok 59 - removal: a changed test file with no recognised test is named in a note
+  ---
+  duration_ms: 39.999434
+  type: 'test'
+  ...
+# Subtest: edited: a retitled test with an edited body pairs, and the note holds both titles
+not ok 60 - edited: a retitled test with an edited body pairs, and the note holds both titles
+  ---
+  duration_ms: 50.706149
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/edited.cases.mjs:34:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'removal: frontend/src/kinds.test.ts:1 removed test "returns all 11 source kinds" has no survivor named\n' +
+    +     'Name the test that still catches the fault. Add to openspec/changes/<name>/removed-tests.json\n' +
+    +     '(a PR without an OpenSpec change uses openspec/changes/archive/<date>-<name>/removed-tests.json):\n' +
+    +     '[{ "removed": [{ "file": "frontend/src/kinds.test.ts", "title": "returns all 11 source kinds" }],\n' +
+    +     '   "survivor": { "file": "<file>", "title": "<title>" },\n' +
+    +     '   "fault": "what was broken on purpose, and where the red run is" }]\n' +
+    +     "Tests for sign-in, permissions, row-level security, secrets, billing and data loss need the owner's yes.\n" +
+    +     "If the behaviour itself was removed or reverted, ask the owner; don't name a survivor that isn't one."
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: |-
+      removal: frontend/src/kinds.test.ts:1 removed test "returns all 11 source kinds" has no survivor named
+      Name the test that still catches the fault. Add to openspec/changes/<name>/removed-tests.json
+      (a PR without an OpenSpec change uses openspec/changes/archive/<date>-<name>/removed-tests.json):
+      [{ "removed": [{ "file": "frontend/src/kinds.test.ts", "title": "returns all 11 source kinds" }],
+         "survivor": { "file": "<file>", "title": "<title>" },
+         "fault": "what was broken on purpose, and where the red run is" }]
+      Tests for sign-in, permissions, row-level security, secrets, billing and data loss need the owner's yes.
+      If the behaviour itself was removed or reverted, ask the owner; don't name a survivor that isn't one.
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:105:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/edited.cases.mjs:36:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: edited: nearly every line kept pairs even under a new title
+not ok 61 - edited: nearly every line kept pairs even under a new title
+  ---
+  duration_ms: 60.539848
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/edited.cases.mjs:40:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'removal: frontend/src/kinds.test.ts:1 removed test "returns all 11 source kinds" has no survivor named\n' +
+    +     'Name the test that still catches the fault. Add to openspec/changes/<name>/removed-tests.json\n' +
+    +     '(a PR without an OpenSpec change uses openspec/changes/archive/<date>-<name>/removed-tests.json):\n' +
+    +     '[{ "removed": [{ "file": "frontend/src/kinds.test.ts", "title": "returns all 11 source kinds" }],\n' +
+    +     '   "survivor": { "file": "<file>", "title": "<title>" },\n' +
+    +     '   "fault": "what was broken on purpose, and where the red run is" }]\n' +
+    +     "Tests for sign-in, permissions, row-level security, secrets, billing and data loss need the owner's yes.\n" +
+    +     "If the behaviour itself was removed or reverted, ask the owner; don't name a survivor that isn't one."
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: |-
+      removal: frontend/src/kinds.test.ts:1 removed test "returns all 11 source kinds" has no survivor named
+      Name the test that still catches the fault. Add to openspec/changes/<name>/removed-tests.json
+      (a PR without an OpenSpec change uses openspec/changes/archive/<date>-<name>/removed-tests.json):
+      [{ "removed": [{ "file": "frontend/src/kinds.test.ts", "title": "returns all 11 source kinds" }],
+         "survivor": { "file": "<file>", "title": "<title>" },
+         "fault": "what was broken on purpose, and where the red run is" }]
+      Tests for sign-in, permissions, row-level security, secrets, billing and data loss need the owner's yes.
+      If the behaviour itself was removed or reverted, ask the owner; don't name a survivor that isn't one.
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:105:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/edited.cases.mjs:43:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: edited: a test replaced by a different check stays removed
+ok 62 - edited: a test replaced by a different check stays removed
+  ---
+  duration_ms: 89.78055
+  type: 'test'
+  ...
+# Subtest: edited: half the lines under an unrelated title stays removed
+ok 63 - edited: half the lines under an unrelated title stays removed
+  ---
+  duration_ms: 43.185482
+  type: 'test'
+  ...
+# Subtest: edited: of two candidates the closer one wins, not the first
+not ok 64 - edited: of two candidates the closer one wins, not the first
+  ---
+  duration_ms: 40.262417
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/edited.cases.mjs:56:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'removal: frontend/src/kinds.test.ts:1 removed test "returns all 11 source kinds" has no survivor named\n' +
+    +     'Name the test that still catches the fault. Add to openspec/changes/<name>/removed-tests.json\n' +
+    +     '(a PR without an OpenSpec change uses openspec/changes/archive/<date>-<name>/removed-tests.json):\n' +
+    +     '[{ "removed": [{ "file": "frontend/src/kinds.test.ts", "title": "returns all 11 source kinds" }],\n' +
+    +     '   "survivor": { "file": "<file>", "title": "<title>" },\n' +
+    +     '   "fault": "what was broken on purpose, and where the red run is" }]\n' +
+    +     "Tests for sign-in, permissions, row-level security, secrets, billing and data loss need the owner's yes.\n" +
+    +     "If the behaviour itself was removed or reverted, ask the owner; don't name a survivor that isn't one."
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: |-
+      removal: frontend/src/kinds.test.ts:1 removed test "returns all 11 source kinds" has no survivor named
+      Name the test that still catches the fault. Add to openspec/changes/<name>/removed-tests.json
+      (a PR without an OpenSpec change uses openspec/changes/archive/<date>-<name>/removed-tests.json):
+      [{ "removed": [{ "file": "frontend/src/kinds.test.ts", "title": "returns all 11 source kinds" }],
+         "survivor": { "file": "<file>", "title": "<title>" },
+         "fault": "what was broken on purpose, and where the red run is" }]
+      Tests for sign-in, permissions, row-level security, secrets, billing and data loss need the owner's yes.
+      If the behaviour itself was removed or reverted, ask the owner; don't name a survivor that isn't one.
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:105:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/edited.cases.mjs:60:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: edited: a similar test in another file does not pair
+ok 65 - edited: a similar test in another file does not pair
+  ---
+  duration_ms: 41.418432
+  type: 'test'
+  ...
+# Subtest: edited: a renamed file still pairs its retitled and edited test
+not ok 66 - edited: a renamed file still pairs its retitled and edited test
+  ---
+  duration_ms: 44.226722
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/edited.cases.mjs:70:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'removal: frontend/src/kinds.test.ts:1 removed test "returns all 11 source kinds" has no survivor named\n' +
+    +     'Name the test that still catches the fault. Add to openspec/changes/<name>/removed-tests.json\n' +
+    +     '(a PR without an OpenSpec change uses openspec/changes/archive/<date>-<name>/removed-tests.json):\n' +
+    +     '[{ "removed": [{ "file": "frontend/src/kinds.test.ts", "title": "returns all 11 source kinds" }],\n' +
+    +     '   "survivor": { "file": "<file>", "title": "<title>" },\n' +
+    +     '   "fault": "what was broken on purpose, and where the red run is" }]\n' +
+    +     "Tests for sign-in, permissions, row-level security, secrets, billing and data loss need the owner's yes.\n" +
+    +     "If the behaviour itself was removed or reverted, ask the owner; don't name a survivor that isn't one."
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: |-
+      removal: frontend/src/kinds.test.ts:1 removed test "returns all 11 source kinds" has no survivor named
+      Name the test that still catches the fault. Add to openspec/changes/<name>/removed-tests.json
+      (a PR without an OpenSpec change uses openspec/changes/archive/<date>-<name>/removed-tests.json):
+      [{ "removed": [{ "file": "frontend/src/kinds.test.ts", "title": "returns all 11 source kinds" }],
+         "survivor": { "file": "<file>", "title": "<title>" },
+         "fault": "what was broken on purpose, and where the red run is" }]
+      Tests for sign-in, permissions, row-level security, secrets, billing and data loss need the owner's yes.
+      If the behaviour itself was removed or reverted, ask the owner; don't name a survivor that isn't one.
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:105:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/edited.cases.mjs:73:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: edited: a body of three lines or fewer needs the lines and the title
+not ok 67 - edited: a body of three lines or fewer needs the lines and the title
+  ---
+  duration_ms: 50.752876
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/edited.cases.mjs:76:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'removal: frontend/src/kinds.test.ts:1 removed test "has all 11 source kinds" has no survivor named\n' +
+    +     'Name the test that still catches the fault. Add to openspec/changes/<name>/removed-tests.json\n' +
+    +     '(a PR without an OpenSpec change uses openspec/changes/archive/<date>-<name>/removed-tests.json):\n' +
+    +     '[{ "removed": [{ "file": "frontend/src/kinds.test.ts", "title": "has all 11 source kinds" }],\n' +
+    +     '   "survivor": { "file": "<file>", "title": "<title>" },\n' +
+    +     '   "fault": "what was broken on purpose, and where the red run is" }]\n' +
+    +     "Tests for sign-in, permissions, row-level security, secrets, billing and data loss need the owner's yes.\n" +
+    +     "If the behaviour itself was removed or reverted, ask the owner; don't name a survivor that isn't one."
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: |-
+      removal: frontend/src/kinds.test.ts:1 removed test "has all 11 source kinds" has no survivor named
+      Name the test that still catches the fault. Add to openspec/changes/<name>/removed-tests.json
+      (a PR without an OpenSpec change uses openspec/changes/archive/<date>-<name>/removed-tests.json):
+      [{ "removed": [{ "file": "frontend/src/kinds.test.ts", "title": "has all 11 source kinds" }],
+         "survivor": { "file": "<file>", "title": "<title>" },
+         "fault": "what was broken on purpose, and where the red run is" }]
+      Tests for sign-in, permissions, row-level security, secrets, billing and data loss need the owner's yes.
+      If the behaviour itself was removed or reverted, ask the owner; don't name a survivor that isn't one.
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:105:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/edited.cases.mjs:80:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: edited: shared closing brackets alone never pair two tests
+ok 68 - edited: shared closing brackets alone never pair two tests
+  ---
+  duration_ms: 59.810503
+  type: 'test'
+  ...
+# Subtest: edited: a Scala test retitled and edited in place pairs
+not ok 69 - edited: a Scala test retitled and edited in place pairs
+  ---
+  duration_ms: 52.754817
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/edited.cases.mjs:103:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'removal: backend/src/test/scala/com/x/KindsSpec.scala:4 removed test "return all 11 source kinds" has no survivor named\n' +
+    +     'Name the test that still catches the fault. Add to openspec/changes/<name>/removed-tests.json\n' +
+    +     '(a PR without an OpenSpec change uses openspec/changes/archive/<date>-<name>/removed-tests.json):\n' +
+    +     '[{ "removed": [{ "file": "backend/src/test/scala/com/x/KindsSpec.scala", "title": "return all 11 source kinds" }],\n' +
+    +     '   "survivor": { "file": "<file>", "title": "<title>" },\n' +
+    +     '   "fault": "what was broken on purpose, and where the red run is" }]\n' +
+    +     "Tests for sign-in, permissions, row-level security, secrets, billing and data loss need the owner's yes.\n" +
+    +     "If the behaviour itself was removed or reverted, ask the owner; don't name a survivor that isn't one."
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: |-
+      removal: backend/src/test/scala/com/x/KindsSpec.scala:4 removed test "return all 11 source kinds" has no survivor named
+      Name the test that still catches the fault. Add to openspec/changes/<name>/removed-tests.json
+      (a PR without an OpenSpec change uses openspec/changes/archive/<date>-<name>/removed-tests.json):
+      [{ "removed": [{ "file": "backend/src/test/scala/com/x/KindsSpec.scala", "title": "return all 11 source kinds" }],
+         "survivor": { "file": "<file>", "title": "<title>" },
+         "fault": "what was broken on purpose, and where the red run is" }]
+      Tests for sign-in, permissions, row-level security, secrets, billing and data loss need the owner's yes.
+      If the behaviour itself was removed or reverted, ask the owner; don't name a survivor that isn't one.
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:105:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/edited.cases.mjs:111:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: every title form is read, comments are not
+ok 70 - scala: every title form is read, comments are not
+  ---
+  duration_ms: 55.672582
+  type: 'test'
+  ...
+# Subtest: scala: a removed test fails, a moved spec does not
+ok 71 - scala: a removed test fails, a moved spec does not
+  ---
+  duration_ms: 99.77459
+  type: 'test'
+  ...
+# Subtest: scala: a deleted file with no recognised test counts as one removed test
+ok 72 - scala: a deleted file with no recognised test counts as one removed test
+  ---
+  duration_ms: 161.946897
+  type: 'test'
+  ...
+# Subtest: scala: a moved file with no recognised test is paired, not reported as deleted
+ok 73 - scala: a moved file with no recognised test is paired, not reported as deleted
+  ---
+  duration_ms: 60.801589
+  type: 'test'
+  ...
+# Subtest: scala: a source that can't be read fails and is named
+ok 74 - scala: a source that can't be read fails and is named
+  ---
+  duration_ms: 55.989466
+  type: 'test'
+  ...
+# Subtest: scala: a test turned into `"title".startedWith(group)` is still the same test
+ok 75 - scala: a test turned into `"title".startedWith(group)` is still the same test
+  ---
+  duration_ms: 133.311769
+  type: 'test'
+  ...
+1..75
+# tests 75
+# suites 0
+# pass 69
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5530.376283
+exit 1

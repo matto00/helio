@@ -140,3 +140,10 @@ user's id and an absent id get the same `404`, with or without a token (`Connect
 New producer `WebhookSigningSecretService.scala -> 1`: setting and removing a webhook source's signing secret refuse a
 personal access token (`This needs a signed-in session, not an access token`) before any source is looked up, so the
 answer depends only on the caller's credential type and names no resource. Legitimate, as the ingest-token service's is.
+
+## K. HEL-2281 note (2026-12-28)
+
+New producer `SourceConfigEditService.scala -> 1`: `PATCH /api/data-sources/:id` with `config` refuses a personal access
+token that would turn off TLS verification on a SQL source that keeps its password. It is reached only after the
+owner-scoped read of the source, from the write on the stored row, so only the source's owner gets the `403`; another
+user's id and an absent id get the same `404` (`SqlTlsTokenEditRoutesSpec`). Legitimate, not an oracle.

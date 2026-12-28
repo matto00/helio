@@ -3,6 +3,7 @@
 // refuse, plus the one allowed report-only block.
 
 const ALWAYS = `npm run check:repo-integrity
+npm run check:test-rules
 npm run check:spec-structure
 npm run check:openspec
 npm run check:no-credential-leak
@@ -16,6 +17,7 @@ const REST = "npm run lint\nnpm run check:schemas\nnpm test\n";
 const SCRIPTS = [
   "lint",
   "check:repo-integrity",
+  "check:test-rules",
   "check:spec-structure",
   "check:openspec",
   "check:no-credential-leak",
@@ -37,7 +39,7 @@ export function runHookShapeCases({ ciYaml, packageJsonScripts, expectPass, expe
   });
 
   expectPass(
-    "(o) the report-only exit after the four always-run checks passes",
+    "(o) the report-only exit after the five always-run checks passes",
     args(`${ALWAYS}${SKIP}${REST}`),
   );
   expectFailure(
@@ -46,6 +48,13 @@ export function runHookShapeCases({ ciYaml, packageJsonScripts, expectPass, expe
       `${ALWAYS.replace("npm run check:no-credential-leak\n", "")}${SKIP}npm run check:no-credential-leak\n`,
     ),
     /check:no-credential-leak` must always run and must stand before the report-only exit/,
+  );
+
+  // HEL-2305: check:test-rules reads removed-tests.json under openspec/changes/, so a report-only commit runs it too.
+  expectFailure(
+    "(p) check:test-rules standing after the exit fails, naming it",
+    args(`${ALWAYS.replace("npm run check:test-rules\n", "")}${SKIP}npm run check:test-rules\n`),
+    /check:test-rules` must always run and must stand before the report-only exit/,
   );
 
   const bodies = {

@@ -246,7 +246,7 @@ class PatchSetStaleWidenedFingerprintRoutesSpec
         val now    = Instant.now()
         val source = await(dataSourceRepo.insert(CsvSource(DataSourceId(UUID.randomUUID().toString), "Csv " + UUID.randomUUID(), userA.id, now, now, CsvSourceConfig("a/one.csv")), userA))
         assertRefusedAfter(edit("dataSource", source.id.value, op)) {
-          await(dataSourceRepo.update(source.asInstanceOf[CsvSource].copy(config = CsvSourceConfig("a/two.csv")), userA)) should not be empty
+          await(dataSourceRepo.update(source.asInstanceOf[CsvSource].copy(config = CsvSourceConfig("a/two.csv")), userA)).isRight shouldBe true
         }
         await(dataSourceRepo.findByIdInternal(source.id)) should not be empty
         renamedSource(source.id) shouldBe false

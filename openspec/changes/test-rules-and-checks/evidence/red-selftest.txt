@@ -1,0 +1,1511 @@
+TAP version 13
+# Subtest: local: the index is judged against the merge base with origin/main
+not ok 1 - local: the index is judged against the merge base with origin/main
+  ---
+  duration_ms: 15.68491
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:15:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:19:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: local: a commit of the lane is still part of the change
+not ok 2 - local: a commit of the lane is still part of the change
+  ---
+  duration_ms: 18.711068
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:27:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: local: an unstaged test file is not judged and is named in a note
+not ok 3 - local: an unstaged test file is not judged and is named in a note
+  ---
+  duration_ms: 12.378607
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:30:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:34:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: local: no origin/main fails and names the fix
+not ok 4 - local: no origin/main fails and names the fix
+  ---
+  duration_ms: 13.041929
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:38:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "tree" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:41:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: local: merging main does not blame the lane for main's files
+not ok 5 - local: merging main does not blame the lane for main's files
+  ---
+  duration_ms: 33.758784
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:55:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:56:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: local: the lane's own file is still judged during a merge of main
+not ok 6 - local: the lane's own file is still judged during a merge of main
+  ---
+  duration_ms: 32.350105
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:59:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:60:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: CI pull request: the merge commit is judged against its first parent
+not ok 7 - CI pull request: the merge commit is judged against its first parent
+  ---
+  duration_ms: 30.561766
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:75:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:77:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: CI pull request: a HEAD that is not a merge commit fails
+not ok 8 - CI pull request: a HEAD that is not a merge commit fails
+  ---
+  duration_ms: 18.805725
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:81:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "tree" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:84:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: CI push to main: the commit is judged against its parent
+not ok 9 - CI push to main: the commit is judged against its parent
+  ---
+  duration_ms: 17.711746
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:87:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:91:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: CI: a checkout too shallow to read HEAD^1 fails and names fetch-depth
+not ok 10 - CI: a checkout too shallow to read HEAD^1 fails and names fetch-depth
+  ---
+  duration_ms: 25.864728
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:95:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "tree" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:100:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: by hand: --base and --head compare two commits
+not ok 11 - by hand: --base and --head compare two commits
+  ---
+  duration_ms: 19.467074
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:103:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:108:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: by hand: a ref that can't be read fails, and so does half a pair
+not ok 12 - by hand: a ref that can't be read fails, and so does half a pair
+  ---
+  duration_ms: 12.136913
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:112:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "tree" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:114:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: an empty diff between two readable trees passes and says so
+not ok 13 - an empty diff between two readable trees passes and says so
+  ---
+  duration_ms: 11.360069
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:118:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:120:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: GITHUB_ACTIONS in the parent process does not change a local case
+not ok 14 - GITHUB_ACTIONS in the parent process does not change a local case
+  ---
+  duration_ms: 13.884878
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:124:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'stub' !== 'local'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'local'
+  actual: 'stub'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:130:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: linked worktree under a hook's GIT_DIR and GIT_INDEX_FILE: the CLI judges that index
+not ok 15 - linked worktree under a hook's GIT_DIR and GIT_INDEX_FILE: the CLI judges that index
+  ---
+  duration_ms: 36.84782
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:137:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/trees.cases.mjs:157:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: settings: missing settings file fails
+not ok 16 - settings: missing settings file fails
+  ---
+  duration_ms: 13.606627
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/settings.cases.mjs:31:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "settings" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/settings.cases.mjs:32:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: settings: settings that are not JSON fails
+not ok 17 - settings: settings that are not JSON fails
+  ---
+  duration_ms: 12.911485
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/settings.cases.mjs:31:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "settings" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/settings.cases.mjs:32:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: settings: a number that is not positive fails
+not ok 18 - settings: a number that is not positive fails
+  ---
+  duration_ms: 14.302069
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/settings.cases.mjs:31:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "settings" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/settings.cases.mjs:32:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: settings: an empty label list fails
+not ok 19 - settings: an empty label list fails
+  ---
+  duration_ms: 13.986679
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/settings.cases.mjs:31:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "settings" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/settings.cases.mjs:32:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: settings: no Test rules section fails
+not ok 20 - settings: no Test rules section fails
+  ---
+  duration_ms: 13.362499
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/settings.cases.mjs:31:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "settings" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/settings.cases.mjs:32:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: settings: a number the section doesn't state fails
+not ok 21 - settings: a number the section doesn't state fails
+  ---
+  duration_ms: 12.717461
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/settings.cases.mjs:31:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "settings" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/settings.cases.mjs:32:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: settings: a second, different number in the section fails
+not ok 22 - settings: a second, different number in the section fails
+  ---
+  duration_ms: 13.006603
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/settings.cases.mjs:31:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "settings" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/settings.cases.mjs:32:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: settings: a label the section doesn't state fails
+not ok 23 - settings: a label the section doesn't state fails
+  ---
+  duration_ms: 13.981249
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/settings.cases.mjs:31:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "settings" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/settings.cases.mjs:32:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: label: a new test without one fails with file, line and the choices
+not ok 24 - label: a new test without one fails with file, line and the choices
+  ---
+  duration_ms: 13.017894
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:11:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:13:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: label: a tag on the test passes, and so does a tag array
+not ok 25 - label: a tag on the test passes, and so does a tag array
+  ---
+  duration_ms: 13.787806
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:16:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:17:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: label: a tag on a surrounding describe passes
+not ok 26 - label: a tag on a surrounding describe passes
+  ---
+  duration_ms: 13.556773
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:21:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:23:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: label: a tag that is not listed fails
+not ok 27 - label: a tag that is not listed fails
+  ---
+  duration_ms: 12.90893
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:26:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "label" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:27:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: label: skip, fixme, only, template titles and extend-bound names are tests too
+not ok 28 - label: skip, fixme, only, template titles and extend-bound names are tests too
+  ---
+  duration_ms: 15.10894
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:33:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:42:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: label: editing the body of an unlabelled test in an old file passes
+not ok 29 - label: editing the body of an unlabelled test in an old file passes
+  ---
+  duration_ms: 13.70966
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:46:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: label: moving a test to another file does not make it new
+not ok 30 - label: moving a test to another file does not make it new
+  ---
+  duration_ms: 12.355103
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:49:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:50:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: label: a reworded title with the same body is not new
+not ok 31 - label: a reworded title with the same body is not new
+  ---
+  duration_ms: 13.461104
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:54:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: label: a new jest test needs none
+not ok 32 - label: a new jest test needs none
+  ---
+  duration_ms: 12.701561
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:57:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:58:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: name: a new browser file or folder named after a ticket fails
+not ok 33 - name: a new browser file or folder named after a ticket fails
+  ---
+  duration_ms: 12.885356
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:61:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "name" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:62:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: name: renaming a ticket file to another ticket name fails
+not ok 34 - name: renaming a ticket file to another ticket name fails
+  ---
+  duration_ms: 12.438569
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:66:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "name" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:67:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: name: a feature name passes, and jest files are not judged
+not ok 35 - name: a feature name passes, and jest files are not judged
+  ---
+  duration_ms: 12.727921
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:70:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/labels-names.cases.mjs:71:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: loop: a theme loop around a @layout test fails and shows the comment
+not ok 36 - loop: a theme loop around a @layout test fails and shows the comment
+  ---
+  duration_ms: 14.596501
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:12:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "loop" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:13:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: loop: a sweep comment with a reason above or on the line passes
+not ok 37 - loop: a sweep comment with a reason above or on the line passes
+  ---
+  duration_ms: 14.429849
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:16:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:17:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: loop: a reason of fewer than three words fails
+not ok 38 - loop: a reason of fewer than three words fails
+  ---
+  duration_ms: 12.392001
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "loop" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:24:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: loop: @colour may loop over themes but not over sizes
+not ok 39 - loop: @colour may loop over themes but not over sizes
+  ---
+  duration_ms: 12.54059
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:28:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: loop: a number list held in a const is a size loop
+not ok 40 - loop: a number list held in a const is a size loop
+  ---
+  duration_ms: 12.735234
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:32:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "loop" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:34:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: loop: forEach and an awaiting map count, a plain map does not
+not ok 41 - loop: forEach and an awaiting map count, a plain map does not
+  ---
+  duration_ms: 12.347769
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:37:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "loop" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:38:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: loop: one entry and `.size` are not loops over sizes
+not ok 42 - loop: one entry and `.size` are not loops over sizes
+  ---
+  duration_ms: 12.066763
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:52:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:53:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: loop: a new test inside an old loop fails; editing the old test does not
+not ok 43 - loop: a new test inside an old loop fails; editing the old test does not
+  ---
+  duration_ms: 12.584923
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:57:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "loop" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:60:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: loop: a new loop around or inside an old test fails
+not ok 44 - loop: a new loop around or inside an old test fails
+  ---
+  duration_ms: 13.73627
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:65:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "loop" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:67:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: loop: a longer list fails, a shorter one passes
+not ok 45 - loop: a longer list fails, a shorter one passes
+  ---
+  duration_ms: 13.232757
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:72:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "loop" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:76:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: loop: a new loop in a helper fails; a moved helper does not
+not ok 46 - loop: a new loop in a helper fails; a moved helper does not
+  ---
+  duration_ms: 13.440756
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:80:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "loop" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/loops.cases.mjs:83:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: no survivor fails, prints the entry and both warnings
+not ok 47 - removal: no survivor fails, prints the entry and both warnings
+  ---
+  duration_ms: 14.35001
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:16:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: an entry with a survivor and a fault passes, from either path
+not ok 48 - removal: an entry with a survivor and a fault passes, from either path
+  ---
+  duration_ms: 14.822313
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:30:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:31:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: a survivor that does not exist fails and names the entry
+not ok 49 - removal: a survivor that does not exist fails and names the entry
+  ---
+  duration_ms: 13.932327
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:38:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: a survivor that the change also removes fails
+not ok 50 - removal: a survivor that the change also removes fails
+  ---
+  duration_ms: 14.315325
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:41:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:42:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: a second test with the same title in the same file can survive
+not ok 51 - removal: a second test with the same title in the same file can survive
+  ---
+  duration_ms: 14.650232
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:51:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: any other shape of entry fails, and so does the unfilled template
+not ok 52 - removal: any other shape of entry fails, and so does the unfilled template
+  ---
+  duration_ms: 14.683955
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:54:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:55:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: an entry for a test the change keeps is a note
+not ok 53 - removal: an entry for a test the change keeps is a note
+  ---
+  duration_ms: 12.926443
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:64:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:66:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: a removed .spec.ts jest test fails
+not ok 54 - removal: a removed .spec.ts jest test fails
+  ---
+  duration_ms: 14.116863
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:70:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:72:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: a test that changes kind from browser to jest is a removal
+not ok 55 - removal: a test that changes kind from browser to jest is a removal
+  ---
+  duration_ms: 14.611329
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:75:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:78:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: moved, split and reworded tests are not removals
+not ok 56 - removal: moved, split and reworded tests are not removals
+  ---
+  duration_ms: 14.658998
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:81:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:82:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: same title in another file with another body is paired and noted
+not ok 57 - removal: same title in another file with another body is paired and noted
+  ---
+  duration_ms: 13.79492
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:93:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:96:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: a test file that can't be parsed fails and is named
+not ok 58 - removal: a test file that can't be parsed fails and is named
+  ---
+  duration_ms: 15.092249
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:100:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "parse" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:101:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: a changed test file with no recognised test is named in a note
+not ok 59 - removal: a changed test file with no recognised test is named in a note
+  ---
+  duration_ms: 15.522886
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:104:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/removals.cases.mjs:107:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: every title form is read, comments are not
+not ok 60 - scala: every title form is read, comments are not
+  ---
+  duration_ms: 13.739176
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/readers.cases.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'funsuite style',
+    -   'interpolated $x ${y("{")}',
+    -   'joined over two name lines',
+    -   'name',
+    -   'plain',
+    -   'skipped',
+    -   'tagged',
+    -   'triple "quoted" one'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'funsuite style'
+    1: 'interpolated $x ${y("{")}'
+    2: 'joined over two name lines'
+    3: 'name'
+    4: 'plain'
+    5: 'skipped'
+    6: 'tagged'
+    7: 'triple "quoted" one'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/readers.cases.mjs:30:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: a removed test fails, a moved spec does not
+not ok 61 - scala: a removed test fails, a moved spec does not
+  ---
+  duration_ms: 14.411675
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/readers.cases.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/readers.cases.mjs:47:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: a deleted file with no recognised test counts as one removed test
+not ok 62 - scala: a deleted file with no recognised test counts as one removed test
+  ---
+  duration_ms: 13.21847
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/readers.cases.mjs:55:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/readers.cases.mjs:56:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: a moved file with no recognised test is paired, not reported as deleted
+not ok 63 - scala: a moved file with no recognised test is paired, not reported as deleted
+  ---
+  duration_ms: 13.641021
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/readers.cases.mjs:66:1'
+  failureType: 'testCodeFailure'
+  error: 'a pass must have read a base commit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    assertPasses (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:109:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/readers.cases.mjs:67:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: a source that can't be read fails and is named
+not ok 64 - scala: a source that can't be read fails and is named
+  ---
+  duration_ms: 13.286106
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/readers.cases.mjs:72:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "parse" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/fixture.mjs:114:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/test-rules-and-checks/HEL-2305/scripts/check-test-rules-selftest/readers.cases.mjs:73:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..64
+# tests 64
+# suites 0
+# pass 0
+# fail 64
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1000.678955

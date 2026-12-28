@@ -191,9 +191,8 @@ class ResourceTagMigrationSpec extends AnyWordSpec with Matchers with BeforeAndA
         case other            => fail(s"expected DatasetSource, got $other")
       }
       val updated = await(dataSourceRepo.update(renamed, owner))
-      updated shouldBe defined
-      updated.get.name shouldBe "renamed after migration"
-      updated.get.tag shouldBe None
+      updated.toOption.map(_.name) shouldBe Some("renamed after migration")
+      updated.toOption.flatMap(_.tag) shouldBe None
     }
 
     "delete a pre-existing row through the repository layer" in {

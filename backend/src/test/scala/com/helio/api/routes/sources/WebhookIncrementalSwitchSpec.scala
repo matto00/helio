@@ -6,6 +6,8 @@ import com.helio.testsupport.WebhookIncrementalFixture
 import slick.jdbc.PostgresProfile.api._
 import spray.json._
 
+import java.time.Instant
+
 /** HEL-606 tasks 1.8 and 1.12: switching the mode changes no rows, prices what is stored, and nothing else can edit the config. */
 class WebhookIncrementalSwitchSpec extends WebhookIncrementalFixture {
 
@@ -100,11 +102,22 @@ class WebhookIncrementalSwitchSpec extends WebhookIncrementalFixture {
       val (id, _) = newHook()
       val repo    = new DataSourceRepository(ctx)(system.dispatcher)
       val user    = AuthenticatedUser(UserId(userA))
-      val before  = await(repo.findByIdOwned(DataSourceId(id), user)).get.asInstanceOf[WebhookSource]
+      val before  = await(repo.findByIdOwned(DataSourceId(id), user)).get
       switchMode(id, "incremental").status shouldBe 200
-      await(repo.update(before.copy(name = "late rename"), user))
+      await(repo.rename(before.id, "late rename", Instant.now(), user))
       storedConfig(id) shouldBe JsObject("syncMode" -> JsString("incremental"))
       await(repo.findByIdOwned(DataSourceId(id), user)).get.name shouldBe "late rename"
+    }
+
+    "survive a whole-row update built from a read before the switch" in {
+      val (id, _) = newHook()
+      val repo    = new DataSourceRepository(ctx)(system.dispatcher)
+      val user    = AuthenticatedUser(UserId(userA))
+      val before  = await(repo.findByIdOwned(DataSourceId(id), user)).get.asInstanceOf[WebhookSource]
+      switchMode(id, "incremental").status shouldBe 200
+      await(repo.update(before.copy(name = "late update"), user))
+      storedConfig(id) shouldBe JsObject("syncMode" -> JsString("incremental"))
+      await(repo.findByIdOwned(DataSourceId(id), user)).get.name shouldBe "late update"
     }
   }
 }

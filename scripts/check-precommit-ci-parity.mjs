@@ -67,11 +67,13 @@ export function parseHookScripts(hookText) {
 export const SKIP_CONDITION = 'if [ "$(node scripts/precommit-scope.mjs)" = "reports-only" ]; then';
 
 /**
- * The checks a report-only commit still runs. `check:openspec` and `check:no-credential-leak` read the report files;
- * `check:repo-integrity` and `check:spec-structure` do not: they look at the repository and the specs, and are cheap.
+ * The checks a report-only commit still runs. `check:test-rules`, `check:openspec` and `check:no-credential-leak` read the
+ * report files; `check:repo-integrity` and `check:spec-structure` do not: they look at the repository and the specs, and
+ * are cheap.
  */
 export const ALWAYS_RUN = [
   "check:repo-integrity",
+  "check:test-rules",
   "check:spec-structure",
   "check:openspec",
   "check:no-credential-leak",

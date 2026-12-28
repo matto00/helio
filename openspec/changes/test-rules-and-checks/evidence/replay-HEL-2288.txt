@@ -1,0 +1,11 @@
+check-test-rules: two-commits, base 19936da84d28a37415ca90b67a0a80dc6b58e832, head c110d50498f9a346300df241ef969207247c29af, 30 test file(s) compared
+Not checked here (see CONTRIBUTING.md, Test rules): whether a label, reason or survivor is true; protected subjects; the two time limits.
+
+check-test-rules: FAILED, 6 finding(s)
+
+  [label] e2e/hel2288-billed-samples-on-request.spec.ts:45 new browser test "a BigQuery pipeline is opened and edited without a read, then loaded once" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2288-billed-samples-on-request.spec.ts:96 new browser test "${theme} at ${width}: the offer fits, and one press shows the rows" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [label] e2e/hel2288-billed-samples-on-request.spec.ts:135 new browser test "a CSV pipeline sends the same requests as before (control)" has no label. Add why it needs a browser, e.g. { tag: "@flow" }, one of: @flow, @layout, @colour, @focus, @browser
+  [name] e2e/hel2288-billed-samples-on-request.spec.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [name] e2e/support/hel2288.ts: a new browser file named after a ticket. Name it by the feature it tests
+  [loop] e2e/hel2288-billed-samples-on-request.spec.ts:91 new loop over themes and sizes (const [theme, width, height] of [ ["dark", 1280, 800], ["light", 390, 844], ["dark", 390, 844], ] as const) applies to test "${theme} at ${width}: the offer fits, and one press shows the rows". Run one theme and one size, or say why on that line or above it: // sweep: <at least three words>

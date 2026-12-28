@@ -1,0 +1,1209 @@
+
+> helio@0.7.4 check:test-rules:selftest
+> node scripts/check-test-rules.selftest.mjs
+
+TAP version 13
+# Subtest: local: the index is judged against the merge base with origin/main
+ok 1 - local: the index is judged against the merge base with origin/main
+  ---
+  duration_ms: 43.968631
+  type: 'test'
+  ...
+# Subtest: local: a commit of the lane is still part of the change
+ok 2 - local: a commit of the lane is still part of the change
+  ---
+  duration_ms: 26.224627
+  type: 'test'
+  ...
+# Subtest: local: an unstaged test file is not judged and is named in a note
+ok 3 - local: an unstaged test file is not judged and is named in a note
+  ---
+  duration_ms: 16.120464
+  type: 'test'
+  ...
+# Subtest: local: no origin/main fails and names the fix
+ok 4 - local: no origin/main fails and names the fix
+  ---
+  duration_ms: 4.616691
+  type: 'test'
+  ...
+# Subtest: local: merging main does not blame the lane for main's files
+ok 5 - local: merging main does not blame the lane for main's files
+  ---
+  duration_ms: 48.719332
+  type: 'test'
+  ...
+# Subtest: local: the lane's own file is still judged during a merge of main
+ok 6 - local: the lane's own file is still judged during a merge of main
+  ---
+  duration_ms: 50.670114
+  type: 'test'
+  ...
+# Subtest: CI pull request: the merge commit is judged against its first parent
+ok 7 - CI pull request: the merge commit is judged against its first parent
+  ---
+  duration_ms: 39.428171
+  type: 'test'
+  ...
+# Subtest: CI pull request: a HEAD that is not a merge commit fails
+ok 8 - CI pull request: a HEAD that is not a merge commit fails
+  ---
+  duration_ms: 15.742978
+  type: 'test'
+  ...
+# Subtest: CI push to main: the commit is judged against its parent
+ok 9 - CI push to main: the commit is judged against its parent
+  ---
+  duration_ms: 23.324439
+  type: 'test'
+  ...
+# Subtest: CI: a checkout too shallow to read HEAD^1 fails and names fetch-depth
+ok 10 - CI: a checkout too shallow to read HEAD^1 fails and names fetch-depth
+  ---
+  duration_ms: 21.666035
+  type: 'test'
+  ...
+# Subtest: by hand: --base and --head compare two commits
+ok 11 - by hand: --base and --head compare two commits
+  ---
+  duration_ms: 22.71622
+  type: 'test'
+  ...
+# Subtest: by hand: a ref that can't be read fails, and so does half a pair
+ok 12 - by hand: a ref that can't be read fails, and so does half a pair
+  ---
+  duration_ms: 2.623942
+  type: 'test'
+  ...
+# Subtest: an empty diff between two readable trees passes and says so
+ok 13 - an empty diff between two readable trees passes and says so
+  ---
+  duration_ms: 16.599581
+  type: 'test'
+  ...
+# Subtest: GITHUB_ACTIONS in the parent process does not change a local case
+ok 14 - GITHUB_ACTIONS in the parent process does not change a local case
+  ---
+  duration_ms: 21.504141
+  type: 'test'
+  ...
+# Subtest: linked worktree under a hook's GIT_DIR and GIT_INDEX_FILE: the CLI judges that index
+ok 15 - linked worktree under a hook's GIT_DIR and GIT_INDEX_FILE: the CLI judges that index
+  ---
+  duration_ms: 240.590466
+  type: 'test'
+  ...
+# Subtest: settings: missing settings file fails
+ok 16 - settings: missing settings file fails
+  ---
+  duration_ms: 13.199727
+  type: 'test'
+  ...
+# Subtest: settings: settings that are not JSON fails
+ok 17 - settings: settings that are not JSON fails
+  ---
+  duration_ms: 11.549229
+  type: 'test'
+  ...
+# Subtest: settings: a number that is not positive fails
+ok 18 - settings: a number that is not positive fails
+  ---
+  duration_ms: 12.28767
+  type: 'test'
+  ...
+# Subtest: settings: an empty label list fails
+ok 19 - settings: an empty label list fails
+  ---
+  duration_ms: 13.006335
+  type: 'test'
+  ...
+# Subtest: settings: no Test rules section fails
+ok 20 - settings: no Test rules section fails
+  ---
+  duration_ms: 13.673684
+  type: 'test'
+  ...
+# Subtest: settings: a number the section doesn't state fails
+ok 21 - settings: a number the section doesn't state fails
+  ---
+  duration_ms: 14.479854
+  type: 'test'
+  ...
+# Subtest: settings: a second, different number in the section fails
+ok 22 - settings: a second, different number in the section fails
+  ---
+  duration_ms: 15.578129
+  type: 'test'
+  ...
+# Subtest: settings: a label the section doesn't state fails
+ok 23 - settings: a label the section doesn't state fails
+  ---
+  duration_ms: 15.163623
+  type: 'test'
+  ...
+# Subtest: label: a new test without one fails with file, line and the choices
+ok 24 - label: a new test without one fails with file, line and the choices
+  ---
+  duration_ms: 42.59531
+  type: 'test'
+  ...
+# Subtest: label: a tag on the test passes, and so does a tag array
+ok 25 - label: a tag on the test passes, and so does a tag array
+  ---
+  duration_ms: 82.771401
+  type: 'test'
+  ...
+# Subtest: label: a tag on a surrounding describe passes
+ok 26 - label: a tag on a surrounding describe passes
+  ---
+  duration_ms: 40.642384
+  type: 'test'
+  ...
+# Subtest: label: a tag that is not listed fails
+ok 27 - label: a tag that is not listed fails
+  ---
+  duration_ms: 40.680295
+  type: 'test'
+  ...
+# Subtest: label: skip, fixme, only, template titles and extend-bound names are tests too
+ok 28 - label: skip, fixme, only, template titles and extend-bound names are tests too
+  ---
+  duration_ms: 40.252024
+  type: 'test'
+  ...
+# Subtest: label: editing the body of an unlabelled test in an old file passes
+ok 29 - label: editing the body of an unlabelled test in an old file passes
+  ---
+  duration_ms: 38.551571
+  type: 'test'
+  ...
+# Subtest: label: moving a test to another file does not make it new
+ok 30 - label: moving a test to another file does not make it new
+  ---
+  duration_ms: 38.017632
+  type: 'test'
+  ...
+# Subtest: label: a reworded title with the same body is not new
+ok 31 - label: a reworded title with the same body is not new
+  ---
+  duration_ms: 38.070761
+  type: 'test'
+  ...
+# Subtest: label: a new jest test needs none
+ok 32 - label: a new jest test needs none
+  ---
+  duration_ms: 21.315398
+  type: 'test'
+  ...
+# Subtest: name: a new browser file or folder named after a ticket fails
+ok 33 - name: a new browser file or folder named after a ticket fails
+  ---
+  duration_ms: 39.650688
+  type: 'test'
+  ...
+# Subtest: name: renaming a ticket file to another ticket name fails
+ok 34 - name: renaming a ticket file to another ticket name fails
+  ---
+  duration_ms: 37.890413
+  type: 'test'
+  ...
+# Subtest: name: a feature name passes, and jest files are not judged
+ok 35 - name: a feature name passes, and jest files are not judged
+  ---
+  duration_ms: 21.087341
+  type: 'test'
+  ...
+# Subtest: loop: a theme loop around a @layout test fails and shows the comment
+ok 36 - loop: a theme loop around a @layout test fails and shows the comment
+  ---
+  duration_ms: 22.102351
+  type: 'test'
+  ...
+# Subtest: loop: a sweep comment with a reason above or on the line passes
+ok 37 - loop: a sweep comment with a reason above or on the line passes
+  ---
+  duration_ms: 41.605086
+  type: 'test'
+  ...
+# Subtest: loop: a reason of fewer than three words fails
+ok 38 - loop: a reason of fewer than three words fails
+  ---
+  duration_ms: 20.344401
+  type: 'test'
+  ...
+# Subtest: loop: @colour may loop over themes but not over sizes
+ok 39 - loop: @colour may loop over themes but not over sizes
+  ---
+  duration_ms: 39.458568
+  type: 'test'
+  ...
+# Subtest: loop: a number list held in a const is a size loop
+ok 40 - loop: a number list held in a const is a size loop
+  ---
+  duration_ms: 18.946594
+  type: 'test'
+  ...
+# Subtest: loop: forEach and an awaiting map count, a plain map does not
+ok 41 - loop: forEach and an awaiting map count, a plain map does not
+  ---
+  duration_ms: 59.518336
+  type: 'test'
+  ...
+# Subtest: loop: one entry and `.size` are not loops over sizes
+ok 42 - loop: one entry and `.size` are not loops over sizes
+  ---
+  duration_ms: 41.488438
+  type: 'test'
+  ...
+# Subtest: loop: a new test inside an old loop fails; editing the old test does not
+ok 43 - loop: a new test inside an old loop fails; editing the old test does not
+  ---
+  duration_ms: 77.634717
+  type: 'test'
+  ...
+# Subtest: loop: a new loop around or inside an old test fails
+ok 44 - loop: a new loop around or inside an old test fails
+  ---
+  duration_ms: 77.407441
+  type: 'test'
+  ...
+# Subtest: loop: a longer list fails, a shorter one passes
+ok 45 - loop: a longer list fails, a shorter one passes
+  ---
+  duration_ms: 77.808733
+  type: 'test'
+  ...
+# Subtest: loop: a new loop in a helper fails; a moved helper does not
+ok 46 - loop: a new loop in a helper fails; a moved helper does not
+  ---
+  duration_ms: 60.857633
+  type: 'test'
+  ...
+# Subtest: removal: no survivor fails, prints the entry and both warnings
+not ok 47 - removal: no survivor fails, prints the entry and both warnings
+  ---
+  duration_ms: 39.949808
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/removals.cases.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/removals.cases.mjs:16:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: an entry with a survivor and a fault passes, from either path
+ok 48 - removal: an entry with a survivor and a fault passes, from either path
+  ---
+  duration_ms: 83.501869
+  type: 'test'
+  ...
+# Subtest: removal: a survivor that does not exist fails and names the entry
+ok 49 - removal: a survivor that does not exist fails and names the entry
+  ---
+  duration_ms: 42.91575
+  type: 'test'
+  ...
+# Subtest: removal: a survivor that the change also removes fails
+ok 50 - removal: a survivor that the change also removes fails
+  ---
+  duration_ms: 42.443806
+  type: 'test'
+  ...
+# Subtest: removal: a second test with the same title in the same file can survive
+ok 51 - removal: a second test with the same title in the same file can survive
+  ---
+  duration_ms: 40.020541
+  type: 'test'
+  ...
+# Subtest: removal: any other shape of entry fails, and so does the unfilled template
+ok 52 - removal: any other shape of entry fails, and so does the unfilled template
+  ---
+  duration_ms: 117.495869
+  type: 'test'
+  ...
+# Subtest: removal: an entry for a test the change keeps is a note
+ok 53 - removal: an entry for a test the change keeps is a note
+  ---
+  duration_ms: 37.036705
+  type: 'test'
+  ...
+# Subtest: removal: a removed .spec.ts jest test fails
+not ok 54 - removal: a removed .spec.ts jest test fails
+  ---
+  duration_ms: 38.990593
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/removals.cases.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/removals.cases.mjs:71:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: a test that changes kind from browser to jest is a removal
+not ok 55 - removal: a test that changes kind from browser to jest is a removal
+  ---
+  duration_ms: 39.351197
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/removals.cases.mjs:74:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/removals.cases.mjs:77:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: removal: moved, split and reworded tests are not removals
+ok 56 - removal: moved, split and reworded tests are not removals
+  ---
+  duration_ms: 79.679043
+  type: 'test'
+  ...
+# Subtest: removal: same title in another file with another body is paired and noted
+ok 57 - removal: same title in another file with another body is paired and noted
+  ---
+  duration_ms: 39.74781
+  type: 'test'
+  ...
+# Subtest: removal: a test file that can't be parsed fails and is named
+ok 58 - removal: a test file that can't be parsed fails and is named
+  ---
+  duration_ms: 36.26463
+  type: 'test'
+  ...
+# Subtest: removal: a changed test file with no recognised test is named in a note
+ok 59 - removal: a changed test file with no recognised test is named in a note
+  ---
+  duration_ms: 38.893841
+  type: 'test'
+  ...
+# Subtest: note: a valid note passes and is printed with the test, the file and what
+ok 60 - note: a valid note passes and is printed with the test, the file and what
+  ---
+  duration_ms: 41.77263
+  type: 'test'
+  ...
+# Subtest: note: a note over several lines is printed on one
+ok 61 - note: a note over several lines is printed on one
+  ---
+  duration_ms: 41.871545
+  type: 'test'
+  ...
+# Subtest: note: a note that is empty fails
+ok 62 - note: a note that is empty fails
+  ---
+  duration_ms: 44.690311
+  type: 'test'
+  ...
+# Subtest: note: a note that is blank fails
+ok 63 - note: a note that is blank fails
+  ---
+  duration_ms: 42.944734
+  type: 'test'
+  ...
+# Subtest: note: a note that is the unfilled template fails
+ok 64 - note: a note that is the unfilled template fails
+  ---
+  duration_ms: 42.130991
+  type: 'test'
+  ...
+# Subtest: note: a note that is the placeholder fails
+ok 65 - note: a note that is the placeholder fails
+  ---
+  duration_ms: 42.431864
+  type: 'test'
+  ...
+# Subtest: note: an entry with both answers, neither, or a note that is no text fails
+not ok 66 - note: an entry with both answers, neither, or a note that is no text fails
+  ---
+  duration_ms: 43.760591
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/note.cases.mjs:44:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /removed test "two" has no survivor and no note/. Input:
+    
+    'openspec/changes/x/removed-tests.json: an entry must be exactly { "removed": [{file, title}], "survivor": {file, title}, "fault": "..." } or { "removed": [{file, title}], "behaviour removed": "<what>" }, not both'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'openspec/changes/x/removed-tests.json: an entry must be exactly { "removed": [{file, title}], "survivor": {file, title}, "fault": "..." } or { "removed": [{file, title}], "behaviour removed": "<what>" }, not both'
+  operator: 'match'
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:128:23)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/note.cases.mjs:58:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: note: a removed test with neither fails and is offered both ways
+not ok 67 - note: a removed test with neither fails and is offered both ways
+  ---
+  duration_ms: 40.472506
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/note.cases.mjs:63:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/note.cases.mjs:65:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: note: it covers only the test it names exactly
+not ok 68 - note: it covers only the test it names exactly
+  ---
+  duration_ms: 43.254734
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/note.cases.mjs:72:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/note.cases.mjs:75:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: note: a second entry for one test is judged too, as for survivors
+ok 69 - note: a second entry for one test is judged too, as for survivors
+  ---
+  duration_ms: 85.648687
+  type: 'test'
+  ...
+# Subtest: edited: a retitled test with an edited body pairs, and the note holds both titles
+ok 70 - edited: a retitled test with an edited body pairs, and the note holds both titles
+  ---
+  duration_ms: 41.847681
+  type: 'test'
+  ...
+# Subtest: edited: nearly every line kept pairs even under a new title
+ok 71 - edited: nearly every line kept pairs even under a new title
+  ---
+  duration_ms: 41.764605
+  type: 'test'
+  ...
+# Subtest: edited: a test replaced by a different check stays removed
+not ok 72 - edited: a test replaced by a different check stays removed
+  ---
+  duration_ms: 42.141159
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/edited.cases.mjs:46:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/edited.cases.mjs:47:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: edited: half the lines under an unrelated title stays removed
+not ok 73 - edited: half the lines under an unrelated title stays removed
+  ---
+  duration_ms: 41.821712
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/edited.cases.mjs:51:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/edited.cases.mjs:53:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: edited: of two candidates the closer one wins, not the first
+ok 74 - edited: of two candidates the closer one wins, not the first
+  ---
+  duration_ms: 42.893478
+  type: 'test'
+  ...
+# Subtest: edited: a similar test in another file does not pair
+not ok 75 - edited: a similar test in another file does not pair
+  ---
+  duration_ms: 42.952258
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/edited.cases.mjs:65:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/edited.cases.mjs:67:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: edited: a renamed file still pairs its retitled and edited test
+ok 76 - edited: a renamed file still pairs its retitled and edited test
+  ---
+  duration_ms: 41.036382
+  type: 'test'
+  ...
+# Subtest: edited: a body of three lines or fewer needs the lines and the title
+not ok 77 - edited: a body of three lines or fewer needs the lines and the title
+  ---
+  duration_ms: 80.591522
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/edited.cases.mjs:76:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/edited.cases.mjs:81:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: edited: shared closing brackets alone never pair two tests
+not ok 78 - edited: shared closing brackets alone never pair two tests
+  ---
+  duration_ms: 39.365294
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/edited.cases.mjs:87:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/edited.cases.mjs:100:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: edited: a Scala test retitled and edited in place pairs
+ok 79 - edited: a Scala test retitled and edited in place pairs
+  ---
+  duration_ms: 41.262305
+  type: 'test'
+  ...
+# Subtest: edited: half the lines and a half-alike title stays removed
+not ok 80 - edited: half the lines and a half-alike title stays removed
+  ---
+  duration_ms: 41.065056
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/edited.cases.mjs:114:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/edited.cases.mjs:117:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: the same wrapper in one file does not make two tests one
+not ok 81 - scala: the same wrapper in one file does not make two tests one
+  ---
+  duration_ms: 40.738084
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:22:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:23:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: the same wrapper in another file does not make two tests one
+not ok 82 - scala: the same wrapper in another file does not make two tests one
+  ---
+  duration_ms: 40.986719
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:26:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:27:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: a body behind a qualified wrapper is read to its end
+not ok 83 - scala: a body behind a qualified wrapper is read to its end
+  ---
+  duration_ms: 40.728986
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:30:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:33:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: pairs that share neither file nor title are noted
+ok 84 - pairs that share neither file nor title are noted
+  ---
+  duration_ms: 41.480584
+  type: 'test'
+  ...
+# Subtest: label: a new e2e spec ending in .js is a browser test
+ok 85 - label: a new e2e spec ending in .js is a browser test
+  ---
+  duration_ms: 20.89972
+  type: 'test'
+  ...
+# Subtest: label: a new e2e spec ending in .jsx is a browser test
+ok 86 - label: a new e2e spec ending in .jsx is a browser test
+  ---
+  duration_ms: 21.224799
+  type: 'test'
+  ...
+# Subtest: label: a new e2e spec ending in .tsx is a browser test
+ok 87 - label: a new e2e spec ending in .tsx is a browser test
+  ---
+  duration_ms: 21.587087
+  type: 'test'
+  ...
+# Subtest: label: a new e2e spec ending in .mjs is a browser test
+ok 88 - label: a new e2e spec ending in .mjs is a browser test
+  ---
+  duration_ms: 20.977676
+  type: 'test'
+  ...
+# Subtest: label: a new e2e spec ending in .cjs is a browser test
+ok 89 - label: a new e2e spec ending in .cjs is a browser test
+  ---
+  duration_ms: 21.560197
+  type: 'test'
+  ...
+# Subtest: label: a new e2e spec ending in .mts is a browser test
+ok 90 - label: a new e2e spec ending in .mts is a browser test
+  ---
+  duration_ms: 21.09194
+  type: 'test'
+  ...
+# Subtest: label: a new e2e spec ending in .cts is a browser test
+ok 91 - label: a new e2e spec ending in .cts is a browser test
+  ---
+  duration_ms: 20.475876
+  type: 'test'
+  ...
+# Subtest: suite: a new spec file in which no test is read fails as label
+ok 92 - suite: a new spec file in which no test is read fails as label
+  ---
+  duration_ms: 37.408391
+  type: 'test'
+  ...
+# Subtest: suite: a labelled describe around the call passes, an unlisted tag does not
+ok 93 - suite: a labelled describe around the call passes, an unlisted tag does not
+  ---
+  duration_ms: 41.963157
+  type: 'test'
+  ...
+# Subtest: suite: a moved file does not fail
+ok 94 - suite: a moved file does not fail
+  ---
+  duration_ms: 39.467695
+  type: 'test'
+  ...
+# Subtest: suite: a split file does not fail
+ok 95 - suite: a split file does not fail
+  ---
+  duration_ms: 40.70422
+  type: 'test'
+  ...
+# Subtest: suite: a copy beside an edited original still fails
+ok 96 - suite: a copy beside an edited original still fails
+  ---
+  duration_ms: 40.518042
+  type: 'test'
+  ...
+# Subtest: suite: the note on a changed file says new tests are not seen either
+ok 97 - suite: the note on a changed file says new tests are not seen either
+  ---
+  duration_ms: 40.338666
+  type: 'test'
+  ...
+# Subtest: loop: the message's own placeholder is not a reason
+ok 98 - loop: the message's own placeholder is not a reason
+  ---
+  duration_ms: 21.673569
+  type: 'test'
+  ...
+# Subtest: removal: a survivor in a file the change does not touch is found
+ok 99 - removal: a survivor in a file the change does not touch is found
+  ---
+  duration_ms: 47.763624
+  type: 'test'
+  ...
+# Subtest: removal: a survivor that is skipped by test.skip is refused
+ok 100 - removal: a survivor that is skipped by test.skip is refused
+  ---
+  duration_ms: 42.696118
+  type: 'test'
+  ...
+# Subtest: removal: a survivor that is skipped by test.fixme is refused
+ok 101 - removal: a survivor that is skipped by test.fixme is refused
+  ---
+  duration_ms: 42.700487
+  type: 'test'
+  ...
+# Subtest: removal: a survivor that is skipped by xit is refused
+ok 102 - removal: a survivor that is skipped by xit is refused
+  ---
+  duration_ms: 43.200924
+  type: 'test'
+  ...
+# Subtest: removal: a survivor that is skipped by describe.skip is refused
+ok 103 - removal: a survivor that is skipped by describe.skip is refused
+  ---
+  duration_ms: 43.385069
+  type: 'test'
+  ...
+# Subtest: removal: an ignored Scala survivor is refused
+ok 104 - removal: an ignored Scala survivor is refused
+  ---
+  duration_ms: 44.043911
+  type: 'test'
+  ...
+# Subtest: parse: an unreadable head file fails and says it is the head side
+ok 105 - parse: an unreadable head file fails and says it is the head side
+  ---
+  duration_ms: 17.4002
+  type: 'test'
+  ...
+# Subtest: parse: an unreadable base file is noted and does not lock the lane out
+ok 106 - parse: an unreadable base file is noted and does not lock the lane out
+  ---
+  duration_ms: 41.091535
+  type: 'test'
+  ...
+# Subtest: parse: deleting an unreadable base test file still asks for a survivor
+not ok 107 - parse: deleting an unreadable base test file still asks for a survivor
+  ---
+  duration_ms: 38.72219
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:141:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:142:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: tree: an index with unmerged files fails
+ok 108 - tree: an index with unmerged files fails
+  ---
+  duration_ms: 59.906012
+  type: 'test'
+  ...
+# Subtest: tree: a changed file whose content can't be read fails
+ok 109 - tree: a changed file whose content can't be read fails
+  ---
+  duration_ms: 19.414991
+  type: 'test'
+  ...
+# Subtest: suite: list entries moved into a new file's call are a split
+ok 110 - suite: list entries moved into a new file's call are a split
+  ---
+  duration_ms: 41.142491
+  type: 'test'
+  ...
+# Subtest: suite: a new list entry, or one that stayed behind, is new
+ok 111 - suite: a new list entry, or one that stayed behind, is new
+  ---
+  duration_ms: 123.967233
+  type: 'test'
+  ...
+# Subtest: suite: an entry that left a file excuses one new entry only
+ok 112 - suite: an entry that left a file excuses one new entry only
+  ---
+  duration_ms: 82.771803
+  type: 'test'
+  ...
+# Subtest: suite: an entry taken by an existing file excuses no new one
+ok 113 - suite: an entry taken by an existing file excuses no new one
+  ---
+  duration_ms: 42.639062
+  type: 'test'
+  ...
+# Subtest: scala: a body with a mixed-in fixture is read to its end
+not ok 114 - scala: a body with a mixed-in fixture is read to its end
+  ---
+  duration_ms: 42.117396
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:219:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:222:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: a body with a call on a wrapper's result is read to its end
+not ok 115 - scala: a body with a call on a wrapper's result is read to its end
+  ---
+  duration_ms: 40.759433
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:219:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:222:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: a body with try and finally is read to its end
+not ok 116 - scala: a body with try and finally is read to its end
+  ---
+  duration_ms: 39.713195
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:219:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:222:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: a body with finally on its own line is read to its end
+not ok 117 - scala: a body with finally on its own line is read to its end
+  ---
+  duration_ms: 42.015786
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:219:3'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:222:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: two tests on one line stay two tests
+not ok 118 - scala: two tests on one line stay two tests
+  ---
+  duration_ms: 42.431072
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:226:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/gaps.cases.mjs:228:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: every title form is read, comments are not
+not ok 119 - scala: every title form is read, comments are not
+  ---
+  duration_ms: 41.899958
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/readers.cases.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '"joined over two " + name + " lines"',
+    -   'funsuite style',
+    -   'interpolated $x ${y("{")}',
+    -   'name',
+    -   'plain',
+    -   'skipped',
+    -   'tagged',
+    -   'triple "quoted" one'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '"joined over two " + name + " lines"'
+    1: 'funsuite style'
+    2: 'interpolated $x ${y("{")}'
+    3: 'name'
+    4: 'plain'
+    5: 'skipped'
+    6: 'tagged'
+    7: 'triple "quoted" one'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/readers.cases.mjs:30:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: a removed test fails, a moved spec does not
+not ok 120 - scala: a removed test fails, a moved spec does not
+  ---
+  duration_ms: 40.171143
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/readers.cases.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/readers.cases.mjs:47:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: a deleted file with no recognised test counts as one removed test
+not ok 121 - scala: a deleted file with no recognised test counts as one removed test
+  ---
+  duration_ms: 38.664753
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/readers.cases.mjs:55:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/readers.cases.mjs:56:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scala: a moved file with no recognised test is paired, not reported as deleted
+ok 122 - scala: a moved file with no recognised test is paired, not reported as deleted
+  ---
+  duration_ms: 42.216792
+  type: 'test'
+  ...
+# Subtest: scala: a source that can't be read fails and is named
+ok 123 - scala: a source that can't be read fails and is named
+  ---
+  duration_ms: 19.594227
+  type: 'test'
+  ...
+# Subtest: scala: a test turned into `"title".startedWith(group)` is still the same test
+not ok 124 - scala: a test turned into `"title".startedWith(group)` is still the same test
+  ---
+  duration_ms: 87.645866
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/readers.cases.mjs:76:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/readers.cases.mjs:82:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..124
+# tests 124
+# suites 0
+# pass 99
+# fail 25
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5179.104039

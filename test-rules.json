@@ -1,0 +1,12 @@
+{
+  "browserSecondsPerTicket": 45,
+  "ciRunnerMinutes": 350,
+
+  "browserTestLabels": {
+    "@flow": "several pages through the real backend",
+    "@layout": "real sizes",
+    "@colour": "colour",
+    "@focus": "focus",
+    "@browser": "storage, timing or network"
+  }
+}

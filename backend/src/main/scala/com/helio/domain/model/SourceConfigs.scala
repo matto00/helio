@@ -5,11 +5,18 @@ import org.apache.pekko.http.scaladsl.model.{ContentType, ContentTypes}
 
 /** HEL-1864 D1: how a SQL source's connection is protected in transit. `Verify` (the default) requires TLS and verifies the server certificate and
  *  host; `Insecure` is the owner-only opt-out (encrypt when offered, never verify). Wire values `"verify"` / `"insecure"`. */
-sealed trait SqlTlsMode { def wire: String }
+sealed trait SqlTlsMode {
+  def wire: String
+
+  /** HEL-2281: how much the mode protects, for comparing two modes. Abstract, so a new mode has to say. */
+  def protection: Int
+}
 
 object SqlTlsMode {
-  case object Verify   extends SqlTlsMode { val wire = "verify" }
-  case object Insecure extends SqlTlsMode { val wire = "insecure" }
+  case object Verify   extends SqlTlsMode { val wire = "verify"; val protection = 1 }
+  case object Insecure extends SqlTlsMode { val wire = "insecure"; val protection = 0 }
+
+  def weakens(from: SqlTlsMode, to: SqlTlsMode): Boolean = to.protection < from.protection
 
   /** What a source with no `tlsMode` means (new sources, and a stored config lacking the key). The single place that says so. */
   val Default: SqlTlsMode = Verify

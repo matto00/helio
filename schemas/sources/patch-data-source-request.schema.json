@@ -48,7 +48,7 @@
         "tlsMode": {
           "type": ["string", "null"],
           "enum": ["verify", "insecure", null],
-          "description": "HEL-1864: SQL only. The one editable connection field: `verify` or `insecure`; null clears it back to the default `verify`. Tuning-only (no re-read). Owner only."
+          "description": "HEL-1864: SQL only. The one editable connection field: `verify` or `insecure`; null clears it back to the default `verify`. Tuning-only (no re-read). Owner only. HEL-2281: an access token cannot change it from `verify` to `insecure` on a source that keeps its password (403; do it in the app)."
         }
       },
       "additionalProperties": false

@@ -157,13 +157,18 @@ describe("update_data_source", () => {
     expect(() => buildUpdateDataSourceBody({ config: { host: "x" } })).toThrow(/not editable/);
   });
 
+  it("says turning verification off is done in the app, not through this tool", () => {
+    expect(UPDATE_DATA_SOURCE_DESCRIPTION).toContain('"verify" to "insecure" is refused (403)');
+    expect(UPDATE_DATA_SOURCE_DESCRIPTION).toContain("in the app");
+  });
+
   it("carries tlsWarning on its result when the updated source is insecure", async () => {
     const api = makeFakeApi({
       updateDataSource: async () => ({ source: sqlSource("insecure"), inferredSchema: null }),
     });
     const res = (await updateDataSourceHandler(api, {
       dataSourceId: "src-1",
-      config: { tlsMode: "insecure" },
+      config: { rowCap: 2000 },
     })) as { content: { text: string }[] };
     expect(bodyOf(res).tlsWarning).toBe(TLS_WARNING);
     const verify = makeFakeApi({
