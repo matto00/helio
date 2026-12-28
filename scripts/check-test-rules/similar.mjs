@@ -8,8 +8,8 @@ export const significantLines = (source) =>
     .filter((line) => /[A-Za-z0-9]/.test(line) && !/^(\/\/|\/\*|\*)/.test(line));
 
 /**
- * A test retitled and edited in place: nearly all lines are shared, or nearly all of the old ones are kept (the test
- * was extended), or half are shared under nearly the same title.
+ * A test retitled and edited in place: nearly all lines are shared, or nearly all of the old ones are kept and half
+ * are shared (the test was extended), or half are shared under nearly the same title.
  */
 const NEARLY_ALL_LINES = 0.85;
 const HALF_THE_LINES = 0.5;
@@ -50,8 +50,10 @@ export function editedFrom(before, after) {
   const kept = before.lines.length ? inCommon(before.lines, after.lines) / before.lines.length : 0;
   const title = share(words(before.title), words(after.title));
   const short = Math.min(before.lines.length, after.lines.length) <= SHORT;
+  // Extended: without the second limit a small removed test would vanish into any big new one that holds its lines.
+  const extended = kept >= NEARLY_ALL_LINES && lines >= HALF_THE_LINES;
   const alike =
-    (!short && (lines >= NEARLY_ALL_LINES || kept >= NEARLY_ALL_LINES)) ||
+    (!short && (lines >= NEARLY_ALL_LINES || extended)) ||
     (lines >= HALF_THE_LINES && title >= SAME_TITLE_WORDS);
   return alike ? { lines, kept, title } : null;
 }

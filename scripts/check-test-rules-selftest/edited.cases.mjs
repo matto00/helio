@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 import { assertFails, assertPasses, judge } from "./fixture.mjs";
-import { scalaSpec } from "./sources.mjs";
+import { browserTest, scalaSpec, spec } from "./sources.mjs";
 
 const FILE = "frontend/src/kinds.test.ts";
 
@@ -64,6 +64,15 @@ test("edited: a longer test that keeps few of the old lines leaves the old one r
   const short = { [FILE]: block("counts", LIST.slice(0, 3)) };
   const swallowed = block("lets one be picked", [...LIST.slice(0, 3), ...EXTRA]);
   assertFails(judge(short, { [FILE]: swallowed }), "removal", /counts/);
+});
+
+test("edited: a test inside one over three times its size stays removed, and the big one needs a label", () => {
+  const E2E = "e2e/kinds.spec.ts";
+  const file = (name, lines) => ({ [E2E]: spec(browserTest(name, lines.join("\n  "))) });
+  const many = Array.from({ length: 11 }, (_, i) => `expect(row${i}).toBeVisible();`);
+  const result = judge(file("counts", LIST), file("walks every row", [...LIST, ...many]));
+  assertFails(result, "removal", /counts/);
+  assertFails(result, "label", /walks every row/);
 });
 
 test("edited: a test replaced by a different check stays removed", () => {

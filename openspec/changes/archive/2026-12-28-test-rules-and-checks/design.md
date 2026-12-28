@@ -75,17 +75,16 @@ paired, so no entry is asked; the note is the only trace, and CONTRIBUTING.md li
 
 **D4, after evaluation 5 of HEL-2281: a test extended and retitled.** The shared-line measure divides by both
 versions, so a test that kept all 24 of its lines and gained 15 scored 0.76 and read as one removed and one new, although
-CONTRIBUTING.md said keeping 85% of its lines is enough. A pair is now also made when `kept >= 0.85`, `kept` being the
-share of the old test's lines that are still there, again only when the shorter body has more than three lines. The other
-two conditions, every number and the closest-first order (shared lines, then title) are unchanged. The note prints both
-figures: `N% of the old lines kept, M% alike`.
+CONTRIBUTING.md said keeping 85% of its lines is enough. A pair is now also made when `kept >= 0.85` and `lines >= 0.5`,
+`kept` being the share of the old test's lines that are still there, again only when the shorter body has more than three
+lines. The other two conditions, every number and the closest-first order (shared lines, then title) are unchanged. The
+note prints both figures: `N% of the old lines kept, M% alike`.
 
-_A small removed test inside a big new one._ Such a new test pairs with the removed one when it holds 85% of its lines,
-so no survivor is asked, and the new test counts as old: no label is asked for it either. Pairing is one to one, so one
-big test hides at most one removal, and a closer candidate is taken first. The note shows it (all lines kept, a low
-`alike`). That is accepted as enough: the check already can't judge whether a paired test still catches the fault, and
-reviewers read the notes. A tighter limit (ask `lines >= 0.5` too on the `kept` path, so the new body is at most about
-three times the old) is not built.
+_A small removed test inside a big new one._ With `kept` alone, any big new test that held a small removed test's lines
+paired with it, so no survivor was asked, and the new test counted as old, so no label was asked either. The
+`lines >= 0.5` limit stops that: a test that keeps every old line and is more than three times the old size stays new,
+and the old one stays removed (`red-extended-floor.txt`). Up to three times the size it still pairs, one to one; the
+note is the trace (all lines kept, a low `alike`), and reviewers read it.
 
 
 **D4, after evaluation 1.** Browser files are `e2e/**/*.ts` and, for test names, every ending Playwright runs

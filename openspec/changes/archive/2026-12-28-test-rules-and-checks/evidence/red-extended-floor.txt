@@ -1,0 +1,807 @@
+TAP version 13
+# Subtest: local: the index is judged against the merge base with origin/main
+ok 1 - local: the index is judged against the merge base with origin/main
+  ---
+  duration_ms: 50.981524
+  type: 'test'
+  ...
+# Subtest: local: a commit of the lane is still part of the change
+ok 2 - local: a commit of the lane is still part of the change
+  ---
+  duration_ms: 31.970428
+  type: 'test'
+  ...
+# Subtest: local: an unstaged test file is not judged and is named in a note
+ok 3 - local: an unstaged test file is not judged and is named in a note
+  ---
+  duration_ms: 19.635595
+  type: 'test'
+  ...
+# Subtest: local: no origin/main fails and names the fix
+ok 4 - local: no origin/main fails and names the fix
+  ---
+  duration_ms: 5.893007
+  type: 'test'
+  ...
+# Subtest: local: merging main does not blame the lane for main's files
+ok 5 - local: merging main does not blame the lane for main's files
+  ---
+  duration_ms: 54.380439
+  type: 'test'
+  ...
+# Subtest: local: the lane's own file is still judged during a merge of main
+ok 6 - local: the lane's own file is still judged during a merge of main
+  ---
+  duration_ms: 57.239394
+  type: 'test'
+  ...
+# Subtest: CI pull request: the merge commit is judged against its first parent
+ok 7 - CI pull request: the merge commit is judged against its first parent
+  ---
+  duration_ms: 46.689025
+  type: 'test'
+  ...
+# Subtest: CI pull request: a HEAD that is not a merge commit fails
+ok 8 - CI pull request: a HEAD that is not a merge commit fails
+  ---
+  duration_ms: 19.736966
+  type: 'test'
+  ...
+# Subtest: CI push to main: the commit is judged against its parent
+ok 9 - CI push to main: the commit is judged against its parent
+  ---
+  duration_ms: 26.580392
+  type: 'test'
+  ...
+# Subtest: CI: a checkout too shallow to read HEAD^1 fails and names fetch-depth
+ok 10 - CI: a checkout too shallow to read HEAD^1 fails and names fetch-depth
+  ---
+  duration_ms: 23.730845
+  type: 'test'
+  ...
+# Subtest: by hand: --base and --head compare two commits
+ok 11 - by hand: --base and --head compare two commits
+  ---
+  duration_ms: 25.344999
+  type: 'test'
+  ...
+# Subtest: by hand: a ref that can't be read fails, and so does half a pair
+ok 12 - by hand: a ref that can't be read fails, and so does half a pair
+  ---
+  duration_ms: 3.042468
+  type: 'test'
+  ...
+# Subtest: an empty diff between two readable trees passes and says so
+ok 13 - an empty diff between two readable trees passes and says so
+  ---
+  duration_ms: 17.93489
+  type: 'test'
+  ...
+# Subtest: GITHUB_ACTIONS in the parent process does not change a local case
+ok 14 - GITHUB_ACTIONS in the parent process does not change a local case
+  ---
+  duration_ms: 22.498237
+  type: 'test'
+  ...
+# Subtest: linked worktree under a hook's GIT_DIR and GIT_INDEX_FILE: the CLI judges that index
+ok 15 - linked worktree under a hook's GIT_DIR and GIT_INDEX_FILE: the CLI judges that index
+  ---
+  duration_ms: 248.806463
+  type: 'test'
+  ...
+# Subtest: settings: missing settings file fails
+ok 16 - settings: missing settings file fails
+  ---
+  duration_ms: 13.281385
+  type: 'test'
+  ...
+# Subtest: settings: settings that are not JSON fails
+ok 17 - settings: settings that are not JSON fails
+  ---
+  duration_ms: 12.876466
+  type: 'test'
+  ...
+# Subtest: settings: a number that is not positive fails
+ok 18 - settings: a number that is not positive fails
+  ---
+  duration_ms: 12.902034
+  type: 'test'
+  ...
+# Subtest: settings: an empty label list fails
+ok 19 - settings: an empty label list fails
+  ---
+  duration_ms: 13.153285
+  type: 'test'
+  ...
+# Subtest: settings: no Test rules section fails
+ok 20 - settings: no Test rules section fails
+  ---
+  duration_ms: 15.495591
+  type: 'test'
+  ...
+# Subtest: settings: a number the section doesn't state fails
+ok 21 - settings: a number the section doesn't state fails
+  ---
+  duration_ms: 14.755886
+  type: 'test'
+  ...
+# Subtest: settings: a second, different number in the section fails
+ok 22 - settings: a second, different number in the section fails
+  ---
+  duration_ms: 14.899235
+  type: 'test'
+  ...
+# Subtest: settings: a label the section doesn't state fails
+ok 23 - settings: a label the section doesn't state fails
+  ---
+  duration_ms: 14.616726
+  type: 'test'
+  ...
+# Subtest: label: a new test without one fails with file, line and the choices
+ok 24 - label: a new test without one fails with file, line and the choices
+  ---
+  duration_ms: 41.760474
+  type: 'test'
+  ...
+# Subtest: label: a tag on the test passes, and so does a tag array
+ok 25 - label: a tag on the test passes, and so does a tag array
+  ---
+  duration_ms: 82.757747
+  type: 'test'
+  ...
+# Subtest: label: a tag on a surrounding describe passes
+ok 26 - label: a tag on a surrounding describe passes
+  ---
+  duration_ms: 39.63319
+  type: 'test'
+  ...
+# Subtest: label: a tag that is not listed fails
+ok 27 - label: a tag that is not listed fails
+  ---
+  duration_ms: 39.696798
+  type: 'test'
+  ...
+# Subtest: label: skip, fixme, only, template titles and extend-bound names are tests too
+ok 28 - label: skip, fixme, only, template titles and extend-bound names are tests too
+  ---
+  duration_ms: 41.173534
+  type: 'test'
+  ...
+# Subtest: label: editing the body of an unlabelled test in an old file passes
+ok 29 - label: editing the body of an unlabelled test in an old file passes
+  ---
+  duration_ms: 39.556286
+  type: 'test'
+  ...
+# Subtest: label: moving a test to another file does not make it new
+ok 30 - label: moving a test to another file does not make it new
+  ---
+  duration_ms: 39.99661
+  type: 'test'
+  ...
+# Subtest: label: a reworded title with the same body is not new
+ok 31 - label: a reworded title with the same body is not new
+  ---
+  duration_ms: 39.047523
+  type: 'test'
+  ...
+# Subtest: label: a new jest test needs none
+ok 32 - label: a new jest test needs none
+  ---
+  duration_ms: 20.697815
+  type: 'test'
+  ...
+# Subtest: name: a new browser file or folder named after a ticket fails
+ok 33 - name: a new browser file or folder named after a ticket fails
+  ---
+  duration_ms: 43.434799
+  type: 'test'
+  ...
+# Subtest: name: renaming a ticket file to another ticket name fails
+ok 34 - name: renaming a ticket file to another ticket name fails
+  ---
+  duration_ms: 43.247609
+  type: 'test'
+  ...
+# Subtest: name: a feature name passes, and jest files are not judged
+ok 35 - name: a feature name passes, and jest files are not judged
+  ---
+  duration_ms: 21.062758
+  type: 'test'
+  ...
+# Subtest: loop: a theme loop around a @layout test fails and shows the comment
+ok 36 - loop: a theme loop around a @layout test fails and shows the comment
+  ---
+  duration_ms: 22.938071
+  type: 'test'
+  ...
+# Subtest: loop: a sweep comment with a reason above or on the line passes
+ok 37 - loop: a sweep comment with a reason above or on the line passes
+  ---
+  duration_ms: 43.818879
+  type: 'test'
+  ...
+# Subtest: loop: a reason of fewer than three words fails
+ok 38 - loop: a reason of fewer than three words fails
+  ---
+  duration_ms: 21.461004
+  type: 'test'
+  ...
+# Subtest: loop: @colour may loop over themes but not over sizes
+ok 39 - loop: @colour may loop over themes but not over sizes
+  ---
+  duration_ms: 42.572956
+  type: 'test'
+  ...
+# Subtest: loop: a number list held in a const is a size loop
+ok 40 - loop: a number list held in a const is a size loop
+  ---
+  duration_ms: 21.414758
+  type: 'test'
+  ...
+# Subtest: loop: forEach and an awaiting map count, a plain map does not
+ok 41 - loop: forEach and an awaiting map count, a plain map does not
+  ---
+  duration_ms: 65.16071
+  type: 'test'
+  ...
+# Subtest: loop: one entry and `.size` are not loops over sizes
+ok 42 - loop: one entry and `.size` are not loops over sizes
+  ---
+  duration_ms: 42.788649
+  type: 'test'
+  ...
+# Subtest: loop: a new test inside an old loop fails; editing the old test does not
+ok 43 - loop: a new test inside an old loop fails; editing the old test does not
+  ---
+  duration_ms: 87.341874
+  type: 'test'
+  ...
+# Subtest: loop: a new loop around or inside an old test fails
+ok 44 - loop: a new loop around or inside an old test fails
+  ---
+  duration_ms: 80.986249
+  type: 'test'
+  ...
+# Subtest: loop: a longer list fails, a shorter one passes
+ok 45 - loop: a longer list fails, a shorter one passes
+  ---
+  duration_ms: 82.073617
+  type: 'test'
+  ...
+# Subtest: loop: a new loop in a helper fails; a moved helper does not
+ok 46 - loop: a new loop in a helper fails; a moved helper does not
+  ---
+  duration_ms: 64.230067
+  type: 'test'
+  ...
+# Subtest: removal: no survivor fails, prints the entry and the owner's-yes warning
+ok 47 - removal: no survivor fails, prints the entry and the owner's-yes warning
+  ---
+  duration_ms: 42.600077
+  type: 'test'
+  ...
+# Subtest: removal: an entry with a survivor and a fault passes, from either path
+ok 48 - removal: an entry with a survivor and a fault passes, from either path
+  ---
+  duration_ms: 92.176619
+  type: 'test'
+  ...
+# Subtest: removal: a survivor that does not exist fails and names the entry
+ok 49 - removal: a survivor that does not exist fails and names the entry
+  ---
+  duration_ms: 51.334395
+  type: 'test'
+  ...
+# Subtest: removal: a survivor that the change also removes fails
+ok 50 - removal: a survivor that the change also removes fails
+  ---
+  duration_ms: 46.993915
+  type: 'test'
+  ...
+# Subtest: removal: a second test with the same title in the same file can survive
+ok 51 - removal: a second test with the same title in the same file can survive
+  ---
+  duration_ms: 43.735143
+  type: 'test'
+  ...
+# Subtest: removal: any other shape of entry fails, and so does the unfilled template
+ok 52 - removal: any other shape of entry fails, and so does the unfilled template
+  ---
+  duration_ms: 123.955347
+  type: 'test'
+  ...
+# Subtest: removal: an entry for a test the change keeps is a note
+ok 53 - removal: an entry for a test the change keeps is a note
+  ---
+  duration_ms: 39.426252
+  type: 'test'
+  ...
+# Subtest: removal: a removed .spec.ts jest test fails
+ok 54 - removal: a removed .spec.ts jest test fails
+  ---
+  duration_ms: 41.713175
+  type: 'test'
+  ...
+# Subtest: removal: a test that changes kind from browser to jest is a removal
+ok 55 - removal: a test that changes kind from browser to jest is a removal
+  ---
+  duration_ms: 42.24474
+  type: 'test'
+  ...
+# Subtest: removal: moved, split and reworded tests are not removals
+ok 56 - removal: moved, split and reworded tests are not removals
+  ---
+  duration_ms: 87.124337
+  type: 'test'
+  ...
+# Subtest: removal: same title in another file with another body is paired and noted
+ok 57 - removal: same title in another file with another body is paired and noted
+  ---
+  duration_ms: 42.958618
+  type: 'test'
+  ...
+# Subtest: removal: a test file that can't be parsed fails and is named
+ok 58 - removal: a test file that can't be parsed fails and is named
+  ---
+  duration_ms: 41.657961
+  type: 'test'
+  ...
+# Subtest: removal: a changed test file with no recognised test is named in a note
+ok 59 - removal: a changed test file with no recognised test is named in a note
+  ---
+  duration_ms: 39.492806
+  type: 'test'
+  ...
+# Subtest: note: a valid note passes and is printed with the test, the file and what
+ok 60 - note: a valid note passes and is printed with the test, the file and what
+  ---
+  duration_ms: 43.954403
+  type: 'test'
+  ...
+# Subtest: note: a note over several lines is printed on one
+ok 61 - note: a note over several lines is printed on one
+  ---
+  duration_ms: 43.936028
+  type: 'test'
+  ...
+# Subtest: note: a note that is empty fails
+ok 62 - note: a note that is empty fails
+  ---
+  duration_ms: 46.163891
+  type: 'test'
+  ...
+# Subtest: note: a note that is blank fails
+ok 63 - note: a note that is blank fails
+  ---
+  duration_ms: 46.413679
+  type: 'test'
+  ...
+# Subtest: note: a note that is the unfilled template fails
+ok 64 - note: a note that is the unfilled template fails
+  ---
+  duration_ms: 45.671558
+  type: 'test'
+  ...
+# Subtest: note: a note that is the placeholder fails
+ok 65 - note: a note that is the placeholder fails
+  ---
+  duration_ms: 45.113523
+  type: 'test'
+  ...
+# Subtest: note: a note that is only invisible characters fails
+ok 66 - note: a note that is only invisible characters fails
+  ---
+  duration_ms: 44.810716
+  type: 'test'
+  ...
+# Subtest: note: a survivor's fault of only invisible characters fails
+ok 67 - note: a survivor's fault of only invisible characters fails
+  ---
+  duration_ms: 45.579627
+  type: 'test'
+  ...
+# Subtest: note: an entry with both answers, neither, or a note that is no text fails
+ok 68 - note: an entry with both answers, neither, or a note that is no text fails
+  ---
+  duration_ms: 277.788523
+  type: 'test'
+  ...
+# Subtest: note: a removed test with neither fails and is offered both ways
+ok 69 - note: a removed test with neither fails and is offered both ways
+  ---
+  duration_ms: 44.862083
+  type: 'test'
+  ...
+# Subtest: note: it covers only the test it names exactly
+ok 70 - note: it covers only the test it names exactly
+  ---
+  duration_ms: 47.301622
+  type: 'test'
+  ...
+# Subtest: note: a second entry for one test is judged too, as for survivors
+ok 71 - note: a second entry for one test is judged too, as for survivors
+  ---
+  duration_ms: 96.81719
+  type: 'test'
+  ...
+# Subtest: edited: a retitled test with an edited body pairs, and the note holds both titles
+ok 72 - edited: a retitled test with an edited body pairs, and the note holds both titles
+  ---
+  duration_ms: 53.97478
+  type: 'test'
+  ...
+# Subtest: edited: nearly every line kept pairs even under a new title
+ok 73 - edited: nearly every line kept pairs even under a new title
+  ---
+  duration_ms: 46.369966
+  type: 'test'
+  ...
+# Subtest: edited: a test extended and retitled in place pairs, and the note says what was kept
+ok 74 - edited: a test extended and retitled in place pairs, and the note says what was kept
+  ---
+  duration_ms: 45.579586
+  type: 'test'
+  ...
+# Subtest: edited: a longer test that keeps few of the old lines leaves the old one removed
+ok 75 - edited: a longer test that keeps few of the old lines leaves the old one removed
+  ---
+  duration_ms: 94.615336
+  type: 'test'
+  ...
+# Subtest: edited: a test inside one over three times its size stays removed, and the big one needs a label
+not ok 76 - edited: a test inside one over three times its size stays removed, and the big one needs a label
+  ---
+  duration_ms: 47.620218
+  type: 'test'
+  location: '/home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/edited.cases.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: 'expected a "removal" failure, got []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertFails (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/fixture.mjs:126:10)
+    TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/feature/token-keeps-tls-verification/HEL-2281/scripts/check-test-rules-selftest/edited.cases.mjs:74:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: edited: a test replaced by a different check stays removed
+ok 77 - edited: a test replaced by a different check stays removed
+  ---
+  duration_ms: 91.539806
+  type: 'test'
+  ...
+# Subtest: edited: half the lines under an unrelated title stays removed
+ok 78 - edited: half the lines under an unrelated title stays removed
+  ---
+  duration_ms: 48.210003
+  type: 'test'
+  ...
+# Subtest: edited: of two candidates the closer one wins, not the first
+ok 79 - edited: of two candidates the closer one wins, not the first
+  ---
+  duration_ms: 47.840801
+  type: 'test'
+  ...
+# Subtest: edited: a similar test in another file does not pair
+ok 80 - edited: a similar test in another file does not pair
+  ---
+  duration_ms: 45.007495
+  type: 'test'
+  ...
+# Subtest: edited: a renamed file still pairs its retitled and edited test
+ok 81 - edited: a renamed file still pairs its retitled and edited test
+  ---
+  duration_ms: 44.772785
+  type: 'test'
+  ...
+# Subtest: edited: a body of three lines or fewer needs the lines and the title
+ok 82 - edited: a body of three lines or fewer needs the lines and the title
+  ---
+  duration_ms: 135.837241
+  type: 'test'
+  ...
+# Subtest: edited: shared closing brackets alone never pair two tests
+ok 83 - edited: shared closing brackets alone never pair two tests
+  ---
+  duration_ms: 46.48899
+  type: 'test'
+  ...
+# Subtest: edited: a Scala test retitled and edited in place pairs
+ok 84 - edited: a Scala test retitled and edited in place pairs
+  ---
+  duration_ms: 46.460426
+  type: 'test'
+  ...
+# Subtest: edited: half the lines and a half-alike title stays removed
+ok 85 - edited: half the lines and a half-alike title stays removed
+  ---
+  duration_ms: 46.393471
+  type: 'test'
+  ...
+# Subtest: scala: the same wrapper in one file does not make two tests one
+ok 86 - scala: the same wrapper in one file does not make two tests one
+  ---
+  duration_ms: 44.566398
+  type: 'test'
+  ...
+# Subtest: scala: the same wrapper in another file does not make two tests one
+ok 87 - scala: the same wrapper in another file does not make two tests one
+  ---
+  duration_ms: 45.732302
+  type: 'test'
+  ...
+# Subtest: scala: a body behind a qualified wrapper is read to its end
+ok 88 - scala: a body behind a qualified wrapper is read to its end
+  ---
+  duration_ms: 46.772691
+  type: 'test'
+  ...
+# Subtest: pairs that share neither file nor title are noted
+ok 89 - pairs that share neither file nor title are noted
+  ---
+  duration_ms: 46.177826
+  type: 'test'
+  ...
+# Subtest: label: a new e2e spec ending in .js is a browser test
+ok 90 - label: a new e2e spec ending in .js is a browser test
+  ---
+  duration_ms: 23.685281
+  type: 'test'
+  ...
+# Subtest: label: a new e2e spec ending in .jsx is a browser test
+ok 91 - label: a new e2e spec ending in .jsx is a browser test
+  ---
+  duration_ms: 23.969263
+  type: 'test'
+  ...
+# Subtest: label: a new e2e spec ending in .tsx is a browser test
+ok 92 - label: a new e2e spec ending in .tsx is a browser test
+  ---
+  duration_ms: 25.089811
+  type: 'test'
+  ...
+# Subtest: label: a new e2e spec ending in .mjs is a browser test
+ok 93 - label: a new e2e spec ending in .mjs is a browser test
+  ---
+  duration_ms: 24.079649
+  type: 'test'
+  ...
+# Subtest: label: a new e2e spec ending in .cjs is a browser test
+ok 94 - label: a new e2e spec ending in .cjs is a browser test
+  ---
+  duration_ms: 23.79719
+  type: 'test'
+  ...
+# Subtest: label: a new e2e spec ending in .mts is a browser test
+ok 95 - label: a new e2e spec ending in .mts is a browser test
+  ---
+  duration_ms: 23.664201
+  type: 'test'
+  ...
+# Subtest: label: a new e2e spec ending in .cts is a browser test
+ok 96 - label: a new e2e spec ending in .cts is a browser test
+  ---
+  duration_ms: 23.689448
+  type: 'test'
+  ...
+# Subtest: suite: a new spec file in which no test is read fails as label
+ok 97 - suite: a new spec file in which no test is read fails as label
+  ---
+  duration_ms: 43.18984
+  type: 'test'
+  ...
+# Subtest: suite: a labelled describe around the call passes, an unlisted tag does not
+ok 98 - suite: a labelled describe around the call passes, an unlisted tag does not
+  ---
+  duration_ms: 49.351691
+  type: 'test'
+  ...
+# Subtest: suite: a moved file does not fail
+ok 99 - suite: a moved file does not fail
+  ---
+  duration_ms: 44.714476
+  type: 'test'
+  ...
+# Subtest: suite: a split file does not fail
+ok 100 - suite: a split file does not fail
+  ---
+  duration_ms: 45.061537
+  type: 'test'
+  ...
+# Subtest: suite: a copy beside an edited original still fails
+ok 101 - suite: a copy beside an edited original still fails
+  ---
+  duration_ms: 43.329152
+  type: 'test'
+  ...
+# Subtest: suite: the note on a changed file says new tests are not seen either
+ok 102 - suite: the note on a changed file says new tests are not seen either
+  ---
+  duration_ms: 45.518952
+  type: 'test'
+  ...
+# Subtest: loop: the message's own placeholder is not a reason
+ok 103 - loop: the message's own placeholder is not a reason
+  ---
+  duration_ms: 22.742595
+  type: 'test'
+  ...
+# Subtest: removal: a survivor in a file the change does not touch is found
+ok 104 - removal: a survivor in a file the change does not touch is found
+  ---
+  duration_ms: 48.554007
+  type: 'test'
+  ...
+# Subtest: removal: a survivor that is skipped by test.skip is refused
+ok 105 - removal: a survivor that is skipped by test.skip is refused
+  ---
+  duration_ms: 44.174134
+  type: 'test'
+  ...
+# Subtest: removal: a survivor that is skipped by test.fixme is refused
+ok 106 - removal: a survivor that is skipped by test.fixme is refused
+  ---
+  duration_ms: 43.352876
+  type: 'test'
+  ...
+# Subtest: removal: a survivor that is skipped by xit is refused
+ok 107 - removal: a survivor that is skipped by xit is refused
+  ---
+  duration_ms: 42.302659
+  type: 'test'
+  ...
+# Subtest: removal: a survivor that is skipped by describe.skip is refused
+ok 108 - removal: a survivor that is skipped by describe.skip is refused
+  ---
+  duration_ms: 43.233773
+  type: 'test'
+  ...
+# Subtest: removal: an ignored Scala survivor is refused
+ok 109 - removal: an ignored Scala survivor is refused
+  ---
+  duration_ms: 44.167131
+  type: 'test'
+  ...
+# Subtest: parse: an unreadable head file fails and says it is the head side
+ok 110 - parse: an unreadable head file fails and says it is the head side
+  ---
+  duration_ms: 17.676396
+  type: 'test'
+  ...
+# Subtest: parse: an unreadable base file is noted and does not lock the lane out
+ok 111 - parse: an unreadable base file is noted and does not lock the lane out
+  ---
+  duration_ms: 40.132154
+  type: 'test'
+  ...
+# Subtest: parse: deleting an unreadable base test file still asks for a survivor
+ok 112 - parse: deleting an unreadable base test file still asks for a survivor
+  ---
+  duration_ms: 38.206717
+  type: 'test'
+  ...
+# Subtest: tree: an index with unmerged files fails
+ok 113 - tree: an index with unmerged files fails
+  ---
+  duration_ms: 57.440681
+  type: 'test'
+  ...
+# Subtest: tree: a changed file whose content can't be read fails
+ok 114 - tree: a changed file whose content can't be read fails
+  ---
+  duration_ms: 20.570837
+  type: 'test'
+  ...
+# Subtest: suite: list entries moved into a new file's call are a split
+ok 115 - suite: list entries moved into a new file's call are a split
+  ---
+  duration_ms: 43.507406
+  type: 'test'
+  ...
+# Subtest: suite: a new list entry, or one that stayed behind, is new
+ok 116 - suite: a new list entry, or one that stayed behind, is new
+  ---
+  duration_ms: 128.760557
+  type: 'test'
+  ...
+# Subtest: suite: an entry that left a file excuses one new entry only
+ok 117 - suite: an entry that left a file excuses one new entry only
+  ---
+  duration_ms: 89.1502
+  type: 'test'
+  ...
+# Subtest: suite: an entry taken by an existing file excuses no new one
+ok 118 - suite: an entry taken by an existing file excuses no new one
+  ---
+  duration_ms: 43.261996
+  type: 'test'
+  ...
+# Subtest: suite: one entry excuses one new file when the lists span lines
+ok 119 - suite: one entry excuses one new file when the lists span lines
+  ---
+  duration_ms: 88.010867
+  type: 'test'
+  ...
+# Subtest: scala: a body with a mixed-in fixture is read to its end
+ok 120 - scala: a body with a mixed-in fixture is read to its end
+  ---
+  duration_ms: 44.889785
+  type: 'test'
+  ...
+# Subtest: scala: a body with a call on a wrapper's result is read to its end
+ok 121 - scala: a body with a call on a wrapper's result is read to its end
+  ---
+  duration_ms: 43.444929
+  type: 'test'
+  ...
+# Subtest: scala: a body with try and finally is read to its end
+ok 122 - scala: a body with try and finally is read to its end
+  ---
+  duration_ms: 45.188574
+  type: 'test'
+  ...
+# Subtest: scala: a body with finally on its own line is read to its end
+ok 123 - scala: a body with finally on its own line is read to its end
+  ---
+  duration_ms: 42.394231
+  type: 'test'
+  ...
+# Subtest: scala: two tests on one line stay two tests
+ok 124 - scala: two tests on one line stay two tests
+  ---
+  duration_ms: 43.800044
+  type: 'test'
+  ...
+# Subtest: scala: every title form is read, comments are not
+ok 125 - scala: every title form is read, comments are not
+  ---
+  duration_ms: 42.69835
+  type: 'test'
+  ...
+# Subtest: scala: a removed test fails, a moved spec does not
+ok 126 - scala: a removed test fails, a moved spec does not
+  ---
+  duration_ms: 86.729316
+  type: 'test'
+  ...
+# Subtest: scala: a deleted file with no recognised test counts as one removed test
+ok 127 - scala: a deleted file with no recognised test counts as one removed test
+  ---
+  duration_ms: 85.938314
+  type: 'test'
+  ...
+# Subtest: scala: a moved file with no recognised test is paired, not reported as deleted
+ok 128 - scala: a moved file with no recognised test is paired, not reported as deleted
+  ---
+  duration_ms: 45.402134
+  type: 'test'
+  ...
+# Subtest: scala: a source that can't be read fails and is named
+ok 129 - scala: a source that can't be read fails and is named
+  ---
+  duration_ms: 19.537252
+  type: 'test'
+  ...
+# Subtest: scala: a test turned into `"title".startedWith(group)` is still the same test
+ok 130 - scala: a test turned into `"title".startedWith(group)` is still the same test
+  ---
+  duration_ms: 88.875396
+  type: 'test'
+  ...
+1..130
+# tests 130
+# suites 0
+# pass 129
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6332.11242

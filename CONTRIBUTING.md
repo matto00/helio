@@ -418,11 +418,10 @@ The numbers and labels are in `test-rules.json`, and the check fails if this sec
 
 - A test is **new** or **removed** only if it can't be paired with one on the other side, so a moved, split or reworded
   test is neither. Changing a browser test into a jest test removes the browser test.
-- A test retitled and edited in the same file is paired too, when it keeps at least 85% of its lines (an extended test),
-  when 85% of the lines of both versions are shared, or half are shared under nearly the same title (80% of the words); a
-  body of three lines or fewer always needs the title. Each such pair is printed as a note with both titles: read it and
-  check that the same fault is still caught. A small removed test whose lines all sit in a big new one is paired this
-  way too, and then the new test isn't asked for a label: the note ("100% of the old lines kept, 20% alike") shows it.
+- A test retitled and edited in the same file is paired too, when 85% of the lines of both versions are shared, or half
+  are shared and either 85% of the old lines are kept or the title is nearly the same (80% of the words; a body of three
+  lines or fewer pairs only this last way). Each such pair is printed as a note with both titles: read it and check that
+  the same fault is still caught.
 - The labels: `@flow` several pages through the real backend, `@layout` real sizes, `@colour` colour, `@focus` focus,
   `@browser` storage, timing or network.
 - Proof that doesn't become a test (rule 5) is saved with the ticket.

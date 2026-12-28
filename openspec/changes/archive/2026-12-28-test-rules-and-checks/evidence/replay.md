@@ -86,6 +86,9 @@ finding is left in 3 of the 60 (33b8fb18a, 8969f98fe, c150c80cd).
 
 ## After the `kept` condition (design D4, extended tests)
 
+`replay-extended-after.txt` is from the condition without its `lines >= 0.5` limit. The replay was run again with the
+limit: the output is byte for byte the same.
+
 The same 60 commits (head 6c2a8d73f), then cc598434d and 0ad269da6, each against its parent: the check before and after
 (`replay-extended-before.txt`, `replay-extended-after.txt`). Findings on the 60 go from 142 to 141; cc598434d is clean
 both times; 0ad269da6 goes from 3 to 1. Nothing else changed, and two pairs were added.
