@@ -19,6 +19,7 @@
 - `helio-mcp/src/tools/sqlTls.test.ts` — asserts that text; the warning case uses an edit that is still allowed
 - `schemas/sources/patch-data-source-request.schema.json` — `tlsMode` description
 - `.claude/skills/helio-api-contract/SKILL.md` — `PATCH` and `tlsMode` entries
+- `scripts/check-ci-backend-selftest-leg.selftest.mjs` — every mutation is applied inside its own job, so the earlier `fetch-depth: 2` in `frontend` can't take it
 
 ## HEL-2305 (merged into this branch)
 
