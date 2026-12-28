@@ -407,6 +407,6 @@ lazy val root = (project in file("."))
       // 33.3.1-android before this pin.
       "com.google.guava" % "guava" % "33.7.2-android",
       // HEL-1709: snappy-java 1.1.10.9 clears GHSA-gwq9-9ffj-mvrv, GHSA-q233-g92q-qxp6 (both CVSS 7.5; fixed in 1.1.10.9).
-      "org.xerial.snappy" % "snappy-java" % "1.1.10.9"
+      "org.xerial.snappy" % "snappy-java" % "1.1.10.13"
     )
   )
