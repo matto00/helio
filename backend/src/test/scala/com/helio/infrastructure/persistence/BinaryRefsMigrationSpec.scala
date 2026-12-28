@@ -14,7 +14,8 @@ import scala.concurrent.{Await, ExecutionContext, Future}
 
 /** Integration test for the V46 migration (HEL-217): the `binary_refs`
  *  table applies cleanly against a fresh test database with the expected
- *  columns and indexes. */
+ *  columns and indexes, plus a schema check on `panels.kind` (it shares this
+ *  head-schema database). */
 class BinaryRefsMigrationSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll {
 
   private implicit val ec: ExecutionContext = ExecutionContext.global
@@ -39,6 +40,16 @@ class BinaryRefsMigrationSpec extends AnyWordSpec with Matchers with BeforeAndAf
     db.close()
     embeddedPostgres.close()
     super.afterAll()
+  }
+
+  "the panels table" should {
+    "require a kind, the only panel subtype discriminator" in {
+      val isNullable = await(db.run(
+        sql"""SELECT is_nullable FROM information_schema.columns
+              WHERE table_name = 'panels' AND column_name = 'kind'""".as[String].head
+      ))
+      isNullable shouldBe "NO"
+    }
   }
 
   "V46 migration" should {

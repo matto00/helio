@@ -15,7 +15,7 @@ each file records the load). CI median: the step's duration over 13 successful `
 The sbt self-test now runs in `backend-compile`, so `backend` legs start about 45 s later on a `main` run. In 12 of the
 13 runs read, `e2e` ended after `backend`, as design D4 says; in run 52009742991 `backend` ended 2 s after `e2e`.
 
-Backend specs are in the table below; the removed classes are not in either yet (group 3).
+Backend specs are in the table below, the removed migration classes (design D6) in their own section after it.
 
 ## Backend specs (tasks 2.1 to 2.5)
 
@@ -38,18 +38,26 @@ the three noted.
 | SourceRowsSampleBusy | 20.8, 20.8 | 10.9, 11.0 | 22 -> 12 | request wait 22 s: 2 of 2 (f1b) |
 | WebhookIngestCapacity | 27.2, 27.3 | 17.5, 17.4 | 30 -> 20 | preview on its own pool: 200 not 503 (f3); read deadline 16 s: not under 15 s (f2b) |
 | WebhookIngestBounds (408 test moved) | 17.3, 17.2 | 7.5, 8.4 | 10 -> 0 | see the Capacity row (f2b) |
-| OutputHistoryBatchedThin | 23.5, 24.0 | 20.2, 22.0 | 44 -> ~25 | `deleteAbove` one lower: survivors differ from the oracle (f2b) |
+| OutputHistoryBatchedThin (edit reverted) | 23.5, 24.0 | 24.4 (the file is as before) | 44 -> ~25 | not needed: unchanged from `ab6773942`. The edit measured 20.2, 22.0, about 3 s on a data-loss test, so it was dropped; the f2b block in `red-backend.txt` and `fault-backend.diff` belongs to the dropped edit |
 | AutoRunTwoInstanceDeadline | 36.3, 36.3 | 9.4, 9.5 | 38 -> 8 | `releaseClaim` deletes nothing: 2 of 2 (f3) |
 | DraftPreviewLimiterAuth | 7.9, 8.5 | 2.2, 2.3 | 17 -> 4 | `DraftPreviewRoutes:144` limit +1: 200 not 429 (f2b). The design's `ApiRoutesCoreWiring:195` stays GREEN (f1b): the route passes its own limit |
 | RestRowShapeCorners | 9.5, 9.5 | 4.4, 5.3 | 22 -> 15 | 15 ms per row: 11955 ms on the run and its repeat (f2c); a `ListMap` (f1b) stays green under the 10 s guard |
 | DatabaseConnectionTimeout | 10.0, 10.0 | 0.01, 0.02 | n/a | `application.conf:115` deleted (f1b), `:161` deleted (f3): 30000 not 5000 |
 | TogetherCases (new, the helper's spec) | n/a | 3.8 | n/a | its probe suite holds one failing and one never-ending case; exactly those two fail |
 
-Sum of the listed specs, first run of each: 554 s before, 222 s after (helper spec included). Overlap: 5 of 5 green runs beside a second busy
+Sum of the listed specs, first run of each: 554 s before, about 226 s after (helper spec included, BatchedThin at its old form). Overlap: 5 of 5 green runs beside a second busy
 JVM (`overlap-backend.txt`). Red runs: `red-backend.txt` (f1a to f4); the faults as applied: `fault-backend.diff` (all reverted).
 
 DraftPreviewHeap peaks (MB), one run per shape against the old maxima of three (`heap-new-single-run.txt`, `heap-old-three-runs.txt`): chain
 70.8 / 71.0, comb 53.5 / 53.8, lane-held 55.9 / 55.9, select-held 74.5 / 74.6, fresh-chain 60.0 / 60.1, doubling-5 31.3 / 31.5, doubling-6
 31.4 / 31.3, the four fan-outs 2.5 / 2.5, extra-ids 41.3 / 41.2.
 
-The D6 classes, before removal (`backend-times.txt`, before-D): 25.2 s and 23.5 s over 61 tests.
+## Finished migrations (design D6, task group 3)
+
+| Item | Before (s) | After (s) | Tests before -> after | Shown to still work |
+| --- | --- | --- | --- | --- |
+| 16 migration classes | 25.2, 23.5 (`backend-times.txt`, before-D; JUnit, without `beforeAll`) | removed | 61 -> 0 | `removed-classes.md` |
+| Moved checks, added to 4 existing specs (the fifth extends a test) | n/a | 0.08, 0.09 together, no new database (`after-d6-moved-times.txt`) | 0 -> 4 new tests, 1 extended | `red-d6.txt` |
+
+Weight of the removed suites in the committed CI weights (JUnit time plus setup): 59.8 s of about 5,000 s; heaviest
+backend leg 1000 -> 988 s of weight (`shard-headroom.txt`). No regeneration is asked for: times only go down.

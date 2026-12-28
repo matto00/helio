@@ -24,7 +24,7 @@ import scala.io.Source
  *  already proves the invariant holds IN MEMORY, by construction, for every one of the 31+
  *  `SchemaField(...)` call sites -- but it never exercises real, already-persisted production
  *  data. This spec is the complement: it loads the actual scrubbed `pg_dump` fixture
- *  (`db/fixtures/hel904-real-dump.sql`, the same one `V94OutputsMigrationSpec` uses) into a
+ *  (`db/fixtures/hel904-real-dump.sql`, the same one `V94OutputsMigrationFixture` uses) into a
  *  fully-migrated Postgres, picks a real multi-step pipeline (the same `manyStepsPipelineId`
  *  that spec already documents as real), reads its REAL persisted `data_sources.inferred_schema`
  *  and REAL persisted `pipeline_steps` rows, runs them through the actual `analyzeNodes`
@@ -43,7 +43,7 @@ class SchemaFieldRealDumpInvariantSpec extends AnyWordSpec with Matchers with Be
   private var embeddedPostgres: EmbeddedPostgres = _
   private var db: JdbcBackend.Database           = _
 
-  // Same real, hand-verified pipeline `V94OutputsMigrationSpec` uses for its step-order
+  // Same real, hand-verified pipeline `V94OutputsMigrationFixture` uses for its step-order
   // assertions: a real many-step (>=3) pipeline from the actual scrubbed dev-DB dump.
   private val manyStepsPipelineId = "6ba5075b-2291-4508-881b-a517b1f300cf"
 
@@ -51,7 +51,7 @@ class SchemaFieldRealDumpInvariantSpec extends AnyWordSpec with Matchers with Be
     embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
 
     // Migrate only to pre-V94 first so the dump (captured against the pre-V94 schema) loads
-    // cleanly, exactly like V94OutputsMigrationSpec -- then migrate the rest of the way so the
+    // cleanly, exactly like V94OutputsMigrationFixture -- then migrate the rest of the way so the
     // real `analyzeNodes` production code path runs against the CURRENT (post-V94) schema
     // shape (parent_step_id tree, inferred_schema on data_sources).
     Flyway

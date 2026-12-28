@@ -22,9 +22,9 @@
 
 ## 3. Finished migrations
 
-- [ ] 3.1 Move every "live part first" row of the D6 table; each red on a temporary migration that drops it
-- [ ] 3.2 Re-read each class of the D6 removal list, then remove it with its unused support code; reword comments that name it
-- [ ] 3.3 Check every removed class against removal-approvals.md, and each moved check red before its class goes
+- [x] 3.1 Move every "live part first" row of the D6 table; each red on a temporary migration that drops it
+- [x] 3.2 Re-read each class of the D6 removal list, then remove it with its unused support code; reword comments that name it
+- [x] 3.3 Check every removed class against removal-approvals.md, and each moved check red before its class goes
 
 ### Scripts and CI
 
@@ -45,6 +45,9 @@
 
 ## 6. Proof
 
-- [ ] 6.1 After-timings, and the before/after table in evidence/timings.md
-- [ ] 6.2 Shard headroom check; CONTRIBUTING.md and MISTAKES.md where they describe what changed
+- [x] 6.1 After-timings, and the before/after table in evidence/timings.md
+- [x] 6.2 Shard headroom check; CONTRIBUTING.md and MISTAKES.md where they describe what changed
 - [ ] 6.3 Lint, format, type checks, script selftests touched, and ONE full backend suite on the final code
+  (ran: the changed specs and the users of changed support files, `evidence/green-d6.txt`; lint, format, type check,
+  scala-quality and openspec in the commit hook. OPEN: the one full backend suite, held until `main` is merged into this
+  branch, since the owner's rule allows one full suite, on the final code)

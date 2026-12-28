@@ -25,7 +25,7 @@ import scala.concurrent.ExecutionContext
  *
  *  The two RED mutations below prove the assertions can fail. Dropping the SELECT policy is NOT a
  *  "stranger sees the row" mutation: with RLS forced and no SELECT policy Postgres denies everyone
- *  (V94OutputsMigrationSpec's shape), so that one asserts the OWNER and GRANTEE go blind; the
+ *  (the V94 RLS specs' shape), so that one asserts the OWNER and GRANTEE go blind; the
  *  `USING (true)` mutation is the one that lets the stranger in. */
 class NodePayloadHistoryRlsSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll with OutputHistoryFixtures {
 

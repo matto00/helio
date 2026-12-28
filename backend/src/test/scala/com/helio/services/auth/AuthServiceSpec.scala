@@ -11,6 +11,7 @@ import com.helio.infrastructure.persistence.auth.{PreferencesPatch, UserPreferen
 import com.helio.infrastructure.persistence.telemetry.ProductEventRepository
 import com.helio.services.telemetry.{ProductEventService, ValidatedProductEvent}
 import org.flywaydb.core.Flyway
+import org.postgresql.util.PSQLException
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -179,6 +180,11 @@ class AuthServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll w
       await(db.run(sqlu"INSERT INTO users (id, email, password_hash) VALUES (gen_random_uuid(), 'Raw.Writer@Example.test', 'x')"))
       await(userRepo.findByEmail("raw.writer@example.test")).map(_.email) shouldBe Some("Raw.Writer@Example.test")
       await(userRepo.findByEmail("  RAW.WRITER@example.TEST ")).map(_.email) shouldBe Some("Raw.Writer@Example.test")
+      // The raw writer cannot add a second account that differs only by case: the database refuses it.
+      val refused = intercept[PSQLException] {
+        await(db.run(sqlu"INSERT INTO users (id, email, password_hash) VALUES (gen_random_uuid(), 'raw.writer@example.TEST', 'x')"))
+      }
+      (refused.getSQLState, refused.getServerErrorMessage.getConstraint) shouldBe (("23505", "users_email_lower_key"))
     }
 
     "an unset (empty) allowlist leaves an existing free-tier user unchanged, no error" in {

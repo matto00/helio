@@ -1,0 +1,3 @@
+before (all weighted suites): suites 1474, median 1.434 s, legs [1000, 999, 1000, 1000, 999], heaviest 1000 s; step on 2 forks: median runner 555 s, slowest seen 680 s (limit 840 s)
+after (removed classes left out): suites 1458, median 1.434 s, legs [987, 987, 988, 988, 987], heaviest 988 s; step on 2 forks: median runner 549 s, slowest seen 672 s (limit 840 s)
+rows of removed classes still in the file: 16 of 17 deleted files, 59.8 s of weight

@@ -3,18 +3,17 @@ package com.helio.infrastructure.persistence
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
 import org.flywaydb.core.Flyway
-import org.flywaydb.core.api.{FlywayException, MigrationVersion}
+import org.flywaydb.core.api.MigrationVersion
 import org.scalatest.{BeforeAndAfterAll, Suite}
 import org.scalatest.matchers.should.Matchers
 
 import java.sql.{Connection, ResultSet, SQLException}
 import java.util.concurrent.atomic.AtomicInteger
 
-/** HEL-1347 / HEL-1433: the shared harness of the V119 migration specs ([[V119OwnerFkCleanupSpec]],
- *  [[V119OwnerFkGuardSpec]], [[V119OwnerFkMigrationSpec]]), split along their scenario seams.
+/** HEL-1347 / HEL-1433: the harness of [[V119OwnerFkMigrationSpec]] (the one-time cleanup and guard scenarios of V119
+ *  were removed in HEL-2298).
  *
- *  Why this shape (see V117DeadOutputConfigKeysMigrationSpec and FlywayNonSuperuserMigrationSpec for the full
- *  story): prod's Flyway role is a table-owning NOSUPERUSER NOBYPASSRLS role whose connection never sets
+ *  Why this shape (see FlywayNonSuperuserMigrationSpec for the full story): prod's Flyway role is a table-owning NOSUPERUSER NOBYPASSRLS role whose connection never sets
  *  `app.current_user_id`, and every table V119 touches is FORCE ROW LEVEL SECURITY. A superuser run (CI's, local dev's)
  *  bypasses RLS and would show a missing bracket as green, and V119's own guard shares the migration's RLS state, so it
  *  is blind to a missing bracket on a fail-silent table. So: the migration runs as `helio_migration_test` (the prod
@@ -32,8 +31,6 @@ trait V119MigrationHarness extends BeforeAndAfterAll { this: Suite with Matchers
   protected val U1 = "00000000-0000-0000-0000-0000000000a1" // a live user
   protected val U2 = "00000000-0000-0000-0000-0000000000a2" // a second live user
   protected val Ghost = "00000000-0000-0000-0000-0000000000ff" // an owner id with no users row
-
-  protected val BracketedTables = Seq("data_sources", "image_uploads", "pipeline_roots", "pipeline_steps", "panels")
 
   private lazy val pg: EmbeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
   private val dbSeq = new AtomicInteger(0)
@@ -90,11 +87,6 @@ trait V119MigrationHarness extends BeforeAndAfterAll { this: Suite with Matchers
     try body(db, c) finally c.close()
   }
 
-  protected def forced(c: Connection): Map[String, Boolean] =
-    rows(c, s"SELECT relname, relforcerowsecurity FROM pg_class WHERE relnamespace = 'public'::regnamespace AND relname IN (${BracketedTables.map("'" + _ + "'").mkString(",")})")(
-      r => r.getString(1) -> r.getBoolean(2)).toMap
-  protected def assertForceOnEverywhere(c: Connection): Unit = forced(c) shouldBe BracketedTables.map(_ -> true).toMap
-
   // ── seeding (superuser; pre-V119 constraints) ───────────────────────────────────────────────────────────────
 
   protected def user(c: Connection, id: String): Unit = exec(c, s"INSERT INTO users (id, email) VALUES ('$id', 'u-$id@example.test')")
@@ -124,9 +116,6 @@ trait V119MigrationHarness extends BeforeAndAfterAll { this: Suite with Matchers
   protected def dashboard(c: Connection, id: String, owner: String): Unit =
     exec(c, s"""INSERT INTO dashboards (id, name, created_by, created_at, last_updated, appearance, layout, owner_id)
                |VALUES ('$id', '$id', 'test', now(), now(), '{}'::jsonb, '{}'::jsonb, '$owner')""".stripMargin)
-  protected def formPanel(c: Connection, id: String, dashboardId: String, owner: String, sourceId: String): Unit =
-    exec(c, s"""INSERT INTO panels (id, dashboard_id, title, created_by, created_at, last_updated, appearance, owner_id, kind, form_config)
-               |VALUES ('$id', '$dashboardId', '$id', 'test', now(), now(), '{}'::jsonb, '$owner', 'form', '{"dataSourceId": "$sourceId"}'::jsonb)""".stripMargin)
   protected def outputPanel(c: Connection, id: String, dashboardId: String, owner: String, outputId: String): Unit =
     exec(c, s"""INSERT INTO panels (id, dashboard_id, title, created_by, created_at, last_updated, appearance, owner_id, kind, output_id)
                |VALUES ('$id', '$dashboardId', '$id', 'test', now(), now(), '{}'::jsonb, '$owner', 'output', '$outputId')""".stripMargin)
@@ -134,20 +123,4 @@ trait V119MigrationHarness extends BeforeAndAfterAll { this: Suite with Matchers
   protected def ids(c: Connection, table: String): Set[String] = rows(c, s"SELECT id FROM $table")(_.getString(1)).toSet
   /** Users minus the system user a migration seeds (id ...0001). */
   protected def userIds(c: Connection): Set[String] = ids(c, "users") - "00000000-0000-0000-0000-000000000001"
-  protected def v119Applied(c: Connection): Boolean =
-    count(c, "SELECT count(*) FROM flyway_schema_history WHERE version = '119' AND success") == 1
-
-  /** Run V119 as the prod-shaped role and return the failure message, asserting nothing was deleted and RLS is intact. */
-  protected def expectGuardAbort(db: String, c: Connection, messagePart: String): Unit = {
-    val before = BracketedTables.map(t => t -> ids(c, t)).toMap ++ Map("dataset_rows" -> ids(c, "dataset_rows"))
-    val ex = intercept[FlywayException](flyway(db, Some("119")).migrate())
-    withClue(s"failure message: ${ex.getMessage}\n") {
-      ex.getMessage should include("HEL-1347:")
-      ex.getMessage should include(messagePart)
-    }
-    // Nothing deleted, V119 not recorded, and the rollback restored FORCE RLS on every relaxed table.
-    (BracketedTables.map(t => t -> ids(c, t)).toMap ++ Map("dataset_rows" -> ids(c, "dataset_rows"))) shouldBe before
-    v119Applied(c) shouldBe false
-    assertForceOnEverywhere(c)
-  }
 }
