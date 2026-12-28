@@ -34,9 +34,9 @@ time limit still kills a stuck psql (a stand-in `psql` that sleeps, with a short
 | SourceRowsSampleBusy (22->12) | the two waits overlap | `SourceReadLimits:223` 10->22 |
 | WebhookIngestCapacity (30->20) | the preview wait overlaps the stalled sender only | `SourceWebhookOps:39` |
 | WebhookIngestBounds 408 test (10->0) | its "under 15 s" and "next delivery 200" checks move to the Capacity test of the same request first | `WebhookIngestSettings:32` 10->16 |
-| OutputHistoryBatchedThin (44->~25) | all 216 comparisons stay; seed and reference result once per (trial, protected) and restore by copy | `HistoryThinBatching:105` |
+| OutputHistoryBatchedThin | not changed in the end: the planned edit saved about 3 s, too little for a data-loss test | n/a |
 | AutoRunTwoInstanceDeadline (38->8) | the 5 trials run side by side | `PipelineAutoRunDebounceRepository:144` |
-| DraftPreviewLimiterAuth (17->4) | limit 7, not 120, in the rate-limit case only | `ApiRoutesCoreWiring:195` +1 |
+| DraftPreviewLimiterAuth (17->4) | limit 7, not 120, in the rate-limit case only | `DraftPreviewRoutes:144` +1 (`ApiRoutesCoreWiring:195` proved to be unused by this limit) |
 | RestRowShapeCorners (22->15) | no warm-up pass; one repeat only when the time bound is missed | `RestRowShape:82` |
 
 Not edited: `WebhookAutoRunStreamSpec` (a 4 s step breaks two tests) and `ValueKeyedDifferentialSpec` (its random cases are
@@ -46,7 +46,7 @@ Cases that run together use one shared helper. Contract: same test names and cou
 starts its cases on daemon threads, at most 6 at once; each `in` waits for its own case and rethrows its failure; a case
 that never ends fails its own test; each case is timed from its own start. The helper gets a small spec: one failing and
 one never-ending case each turn exactly their own test red. The three specs run 5 times in a row with a second heavy JVM
-beside them, as on a CI leg. BatchedThin asserts the row count after each restore. AutoRunTwoInstance: one tick claims
+beside them, as on a CI leg. AutoRunTwoInstance: one tick claims
 every due pipeline, so each trial must still race its own wake against a tick; if it can't, the trials stay serial and
 go from 5 to 2 only if the exclusivity test in the same file is shown red on the fault.
 

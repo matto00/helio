@@ -21,7 +21,7 @@ Backend specs are in the table below, the removed migration classes (design D6) 
 
 JUnit seconds per spec on this machine, two runs before any edit and two after (`backend-times.txt`), forked groups serial, other lanes busy
 (each run's first line holds the load). CI seconds are the design's expectation, not measured here. Test names and counts are unchanged except
-the three noted.
+in WebhookIngestBounds (one test moved), DraftPreviewLimiterAuth (one renamed), DatabaseConnectionTimeout and TogetherCases (new).
 
 | Spec | Before (s) | After (s) | Design before -> expected (CI) | Red on the deliberate fault |
 | --- | --- | --- | --- | --- |
