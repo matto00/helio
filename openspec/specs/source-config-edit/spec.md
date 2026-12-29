@@ -1,7 +1,7 @@
 # source-config-edit Specification
 
 ## Purpose
-Lets the owner of an existing REST or SQL data source change its read settings and request fields in place (and of a webhook source, its sync mode),
+Lets the owner of an existing REST, SQL, Cloud Storage or S3 data source change its read settings and request fields in place (and of a webhook source, its sync mode),
 validated exactly like create, without deleting and recreating the source.
 
 ## Requirements
@@ -52,7 +52,7 @@ including pagination, rate-limit, row-cap and body-limit ranges, the body-on-GET
 guard. A failure SHALL be a `400` whose message names the field, SHALL write nothing, and SHALL NOT clamp any value.
 A key that exists but is fixed after create (`connectorId`, `url`, `auth`, `dialect`, `host`, `port`, `database`, `user`,
 `password`) SHALL be a `400` naming it; any other unknown key SHALL be a `400` naming it. `config` on a source type other
-than `rest_api`, `sql` or `webhook` SHALL be a `400`. On a `webhook` source the accepted `config` keys are
+than `rest_api`, `sql`, `gcs`, `s3` or `webhook` SHALL be a `400`. On a `webhook` source the accepted `config` keys are
 `syncMode`, `rowKey` (`null` removes it) and `skipRepeatedDeliveries` (see `incremental-source-sync` and `incremental-append-dedupe`): a `config` with none of them is a `400`; one with any is a
 `403 FEATURE_OFF` while `webhookSource` is off for the caller; otherwise any other key beside them, or an invalid value, is a `400`. `null` on `endpoint`, `method` or `query` SHALL be a `400` naming the field.
 For a source on a Google Sheets connector the merged `parameters` SHALL also be validated as create validates them
@@ -107,8 +107,9 @@ nothing and derives nothing.
 When a patch changes the value of `endpoint`, `method`, `queryParams`, `headers`, `body`, `bodyContentType`,
 `rootSelector` or `parameters` (REST) or `query` (SQL), the server SHALL save the edit and then re-infer the source's
 schema with the new config. On success the stored inferred schema SHALL be replaced. On a fetch failure the edit SHALL
-stay saved, the previous inferred schema SHALL be kept, and the response SHALL carry `fetchError`. An edit that changes
-only `pagination`, `rateLimit`, `rowCap`, `maxResponseBytes` or `tlsMode` SHALL NOT fetch from the source. A response to
+stay saved, the previous inferred schema SHALL be kept, and the response SHALL carry `fetchError`. An edit of a REST or SQL
+source that changes only `pagination`, `rateLimit`, `rowCap`, `maxResponseBytes` or `tlsMode` SHALL NOT fetch from the source
+(every edit of a `gcs` or `s3` source re-reads it, see below). A response to
 a PATCH with `config` SHALL have the create response shape `{source, inferredSchema?, fetchError?, rowCapNotice?}`, whose
 column list is in `inferredSchema.fields` with `source.inferredSchema` `[]` when `inferredSchema` is present, and in
 `source.inferredSchema` when it is not; a
@@ -135,7 +136,7 @@ stores differs from the stored request, even when the patch's own values equal t
 
 #### Scenario: Tuning-only edit does not fetch
 
-- **WHEN** the owner patches only `rowCap`
+- **WHEN** the owner patches only `rowCap` of a REST or SQL source
 - **THEN** no request is made to the source, the response has neither `inferredSchema` nor `fetchError`, and
   `source.inferredSchema` carries the source's current columns
 
@@ -283,3 +284,89 @@ edit saved while the rename is being applied is kept.
 - **WHEN** the owner switches a SQL source to `tlsMode: "verify"` while a rename that read the source before that is
   being applied
 - **THEN** the source has the new name and its stored `tlsMode` is `verify`
+
+### Requirement: The owner can patch a Cloud Storage or S3 source's config
+`PATCH /api/data-sources/:id` with `config` on a `gcs` or `s3` source SHALL accept `rowCap`, `objectKey`, `objectMatch`,
+`refreshMode` and `format`. An absent key SHALL keep its stored value; `null` SHALL clear any of them but `objectKey`, on
+which it is a `400`. The merged config SHALL be validated by the rules create applies to it. While the source's flag
+(`gcsSource`, `s3Source`) is off for the caller, every config edit SHALL be `403 FEATURE_OFF`; an unknown id, a stranger and
+a grantee SHALL still get the same `404`. An access token MAY make the same edits as a signed-in session.
+
+#### Scenario: Lowering the row cap
+- **WHEN** the owner of a `gcs` or `s3` source patches `config: {rowCap: 50}` and a pipeline reading it then runs
+- **THEN** the answer is `200`, the other stored settings and the key are unchanged, and the run reads 50 rows
+
+#### Scenario: From one file to a prefix
+- **WHEN** the owner patches `config: {objectKey: "exports/", objectMatch: "prefix"}` on a one-file source
+- **THEN** the answer carries the columns of every matching file, and the source lists them
+
+#### Scenario: The flag is off
+- **WHEN** a caller with `s3Source` off patches the config of their `s3` source
+- **THEN** the answer is `403 FEATURE_OFF`, nothing is written and nothing is requested from the bucket
+
+### Requirement: A stored storage key stays with its bucket
+A config edit of a `gcs` or `s3` source SHALL NOT change where its stored key is used. Naming `bucket`, `region`, `endpoint`,
+`serviceAccountKey`, `accessKeyId` or `secretAccessKey`, with any value, SHALL be a `400` that names the field and says to
+create a new source, and SHALL write nothing. No other request (a rename, a patch set, a proposal, a helio-mcp tool) SHALL be
+able to change them on a saved source. Whatever `objectKey` holds, every request of the re-read and of later reads SHALL go
+to the stored host and bucket with the stored key.
+
+#### Scenario: Another bucket is refused
+- **WHEN** the owner patches `config: {bucket: "other"}`, alone or beside `rowCap`
+- **THEN** the answer is `400` naming `bucket`, the stored config and key are unchanged, and nothing is requested
+
+#### Scenario: A path cannot leave the bucket
+- **WHEN** an access token's patch sets `objectKey` to `../other-bucket/x.csv`, `/other/x.csv` or a key holding `?`, `#` or `%2e%2e`
+- **THEN** it is refused, or every request it causes names the stored host and bucket
+
+### Requirement: An edit of a Cloud Storage or S3 source re-reads it
+An edit that changes the stored value of any editable key of a `gcs` or `s3` source, `rowCap` included, SHALL re-infer the
+schema with one inference, making no more requests than creating the source makes. On success the schema SHALL be replaced;
+on a failed read the edit SHALL stay saved, the previous columns SHALL be kept and the answer SHALL carry `fetchError`. When
+the re-read left rows or objects out, the answer SHALL carry the `rowCapNotice` create gives. An edit that changes no stored
+value SHALL request nothing.
+
+#### Scenario: Raising the cap finds a later column
+- **WHEN** a file's column starts in row 120, the source's cap is 100, and the owner patches `rowCap` to 150
+- **THEN** the schema gains that column, and preview and the next run have the same columns
+
+#### Scenario: The new path cannot be read
+- **WHEN** the owner patches `objectKey` to an object that does not exist
+- **THEN** the answer is `200` with `fetchError`, the new path is stored and the previous columns are kept
+
+#### Scenario: Nothing changed
+- **WHEN** the owner patches a source whose cap is 100 with `config: {rowCap: 100}`
+- **THEN** the answer is `200` with the stored columns and nothing is requested from the bucket
+
+### Requirement: Pipelines say what an edit broke
+After an edit of a `gcs` or `s3` source a pipeline that reads it SHALL use the new settings on its next run. Nothing of the
+pipeline SHALL be deleted by the edit. When a column a step uses is no longer in the source, the pipeline's analysis or its
+run SHALL name the step or the column.
+
+#### Scenario: A used column is gone
+- **WHEN** a pipeline step uses the column `amount` and the owner points the source at a file without it
+- **THEN** the pipeline keeps its steps, and its analysis or its next run names what is missing
+
+### Requirement: The source page edits Cloud Storage and S3 settings
+The source detail panel SHALL offer "Edit settings" to the owner of a `gcs` or `s3` source: which files to read, the path,
+prefix or pattern, all matching files or only the newest, the format and the row cap, prefilled from the stored config. The
+bucket, and for S3 the region and endpoint, and the key's identity SHALL be shown but not editable, with the reason and the
+advice to create a new source. The form SHALL say that another path reads other files of the bucket with the stored key. Only
+changed keys SHALL be sent, after the confirmation that the source is re-read and how many pipelines read it.
+
+#### Scenario: Changing only the row cap
+- **WHEN** the owner changes the row cap of an S3 source to 200, saves and confirms the re-read
+- **THEN** the PATCH body is `{config: {rowCap: 200}}`
+
+#### Scenario: From newest of a prefix to one file
+- **WHEN** the owner of a `newest` prefix source chooses "One file" and enters a path
+- **THEN** the PATCH body clears `objectMatch` and `refreshMode` and sets `objectKey`, and nothing else
+
+### Requirement: Previews from before an edit are dropped
+When a config edit made in the app is saved, whether or not the re-read succeeded, the source page SHALL drop the preview it
+shows and any preview answer still on its way, and the pipeline editor SHALL not reuse the sample of that source it kept from
+before. A refused edit and a rename SHALL drop neither.
+
+#### Scenario: The old preview goes
+- **WHEN** the source page shows a preview and the owner saves a new path
+- **THEN** the old rows are gone, and Preview reads the new file
