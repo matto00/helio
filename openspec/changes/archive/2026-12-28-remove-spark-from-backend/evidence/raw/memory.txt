@@ -1,0 +1,6 @@
+base rep1 | after start: current=634 anon=628 peak=640 | after runs: current=755 anon=748 peak=851 | run lines with http=200: 30 | parquet JSON bytes: 20891
+final rep1 | after start: current=557 anon=545 peak=557 | after runs: current=685 anon=680 peak=780 | run lines with http=200: 30 | parquet JSON bytes: 20891
+base rep2 | after start: current=637 anon=630 peak=643 | after runs: current=754 anon=748 peak=851 | run lines with http=200: 30 | parquet JSON bytes: 20891
+final rep2 | after start: current=546 anon=541 peak=553 | after runs: current=692 anon=682 peak=782 | run lines with http=200: 30 | parquet JSON bytes: 20891
+base rep3 | after start: current=639 anon=633 peak=645 | after runs: current=757 anon=751 peak=864 | run lines with http=200: 30 | parquet JSON bytes: 20891
+final rep3 | after start: current=551 anon=540 peak=552 | after runs: current=687 anon=681 peak=790 | run lines with http=200: 30 | parquet JSON bytes: 20891

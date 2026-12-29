@@ -159,6 +159,55 @@ suites. The failure is `WideRowRunSameHashSpec` "control: the same run and read 
 this ticket's earlier full runs, and alone on the same commit 210 ms, within its allowance (`final-widerow-alone`, which
 also reruns `ServerClasspathLinkageSpec`). The suite was not rerun whole.
 
+## After merging HEL-2316 (`978955f6b`)
+
+`main` (`fc4b7531a`, editing the settings of a saved Google Cloud Storage or S3 source) merged with no conflict.
+
+- Main and test compile; `ServerClasspathLinkageSpec` passes (2 of 2). The second D7 command prints nothing and the first
+  prints the same lines as before; the new code imports no Spark.
+- Image rebuilt from a clean detached worktree (644 MB, jar 186 MB), run as built on an empty database:
+  - a pipeline's Outputs list answers 200 and the server stays up;
+  - HEL-2316's path, on an `s3` and a `gcs` source with placeholder keys and the cloud hosts pointed at an unused loopback
+    address: `PATCH` of `objectKey` and of `rowCap` answer 200 with the read's error (S3: the egress guard; Cloud
+    Storage: no token), `PATCH` of `bucket` answers 400 "cannot be changed". No class-loading error in the log. A
+    successful re-read needs a live provider; `ObjectSourceConfigEditRoutesSpec` covers it with fakes.
+
+### Full suite
+
+`merged2-full-suite` on `978955f6b` (`gate-run.sh`): 16,871 succeeded, **1 failed**, 27 canceled, 1,590 suites. The
+failure is in HEL-2316's new spec, `S3ObjectSourceConfigEditSpec` "should be what creating the edited source reads, for
+one file, a prefix and newest": the two object reads of a prefix were recorded as `p/b.csv, p/a.csv` for the edit and the
+other way round for the create. `ObjectUnionRead.groups` starts the reads of a group together (`Future.sequence` over
+`session.read`) and the fake records keys in the order the requests arrive, while the spec compares the lists with order.
+That race is in code and tests this change does not touch. Alone on the same commit the spec passes, 10 of 10
+(`merged2-s3edit-alone`). The suite was not rerun whole, and nothing was changed.
+
+### Peak memory, for the first deploy
+
+Method: one runtime image (the final one); for the base run its jar is mounted over the final one and given the base
+image's flags. `docker run --cpus 1 -m 3g`, Cloud Storage uploads against a fake GCS and metadata server, an empty lane
+database per run. Memory is the container's cgroup, read inside it: `memory.current`, `anon` from `memory.stat`, and
+`memory.peak` (both include page cache; `anon` does not). "After start" is 30 s after healthy. "After runs" is three
+passes of the same ten source-type runs (four of them uploads to and reads from the fake GCS), then one Parquet child
+(`ParquetChildMain`, the server's child flags, 2,000 rows) started in the container. Three readings per jar, alternating;
+all 30 runs answered 200 in every reading. MiB, middle of three (range):
+
+| | base jar (Spark) | final jar |
+| --- | --- | --- |
+| after start: anon | 630 (628-633) | 541 (540-545) |
+| after start: current | 637 (634-639) | 551 (546-557) |
+| peak up to 30 s after healthy | 643 (640-645) | 553 (552-557) |
+| after runs: anon | 748 (748-751) | 681 (680-682) |
+| peak over the runs | 851 (851-864) | 782 (780-790) |
+
+So about 70 MiB less at the peak and 90 MiB less after start, far inside 3 GiB. This is minutes of light load on this
+desktop's CPU limited to one core, not Cloud Run, and it says nothing about the hours after a deploy: without Spark's
+30-minute forced collection the resting level may creep higher than these figures.
+
+Earlier readings, other methods: HEL-2303 (host RSS of the jar, local uploads, 1 CPU, middle of 9 and of 4) measured
+657 against 610 MB after start and 749 against 707 MB after 40 runs; the final review measured 699 MiB after its runs on
+the final image (`docker stats`).
+
 ## For the PR: watch on the first deploy
 
 Plain-text multi-line records in the log; `ClassNotFoundException` / `NoClassDefFoundError`; start-up time; the first

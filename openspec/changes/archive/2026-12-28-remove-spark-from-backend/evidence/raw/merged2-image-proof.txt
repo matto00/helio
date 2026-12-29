@@ -1,0 +1,11 @@
+register -> 201 "ok"
+GET pipeline outputs -> 200 {"items":1}
+s3 create -> 201 {"fetchError":"The S3 endpoint is not allowed"}
+s3 edit objectKey -> 200 {"fetchError":"The S3 endpoint is not allowed"}
+s3 edit rowCap -> 200 {"fetchError":"The S3 endpoint is not allowed"}
+s3 edit bucket -> 400 {"message":"bucket cannot be changed after the source is created; create a new source"}
+gcs create -> 201 {"fetchError":"Cloud Storage authentication failed: Google refused the service-account key"}
+gcs edit objectKey -> 200 {"fetchError":"Cloud Storage authentication failed: Google refused the service-account key"}
+gcs edit rowCap -> 200 {"fetchError":"Cloud Storage authentication failed: Google refused the service-account key"}
+gcs edit bucket -> 400 {"message":"bucket cannot be changed after the source is created; create a new source"}
+health after -> 200 "ok"
