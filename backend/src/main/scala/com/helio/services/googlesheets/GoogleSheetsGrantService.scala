@@ -45,7 +45,8 @@ class GoogleSheetsGrantService(
             "response_type"         -> "code",
             "scope"                 -> GoogleSheetsScopes.Readonly,
             "access_type"           -> "offline",
-            "prompt"                -> "consent",
+            // The user chooses the account every time: a reconnect is how they swap to one that can open a sheet.
+            "prompt"                -> "select_account consent",
             "state"                 -> issued.state,
             "code_challenge"        -> issued.codeChallenge,
             "code_challenge_method" -> "S256"

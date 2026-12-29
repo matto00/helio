@@ -1,0 +1,3817 @@
+FAIL src/features/sources/googleSheets/googleSheetsReturnLanding.test.tsx
+  ● the Google Sheets return landing from a source's page › goes back to the source's page after connected and says so
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      /sources/3f2b8c1a-9d4e-4a7b-8c6f-1e2d3a4b5c6d
+    Received:
+      /home
+
+    Ignored nodes: comments, script, style
+    [36m<html[39m
+      [33mdata-canvas[39m=[32m"plain"[39m
+      [33mdata-density[39m=[32m"comfortable"[39m
+      [33mdata-theme[39m=[32m"dark"[39m
+      [33mdata-type-style[39m=[32m"sans"[39m
+      [33mstyle[39m=[32m"color-scheme: dark; --app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;"[39m
+    [36m>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<p[39m
+            [33mdata-testid[39m=[32m"at"[39m
+          [36m>[39m
+            [0m/home[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      38 |     );
+      39 |     await waitFor(() =>
+    > 40 |       expect(screen.getByTestId("at")).toHaveTextContent(`/sources/${SOURCE_ID}`),
+         |                                        ^
+      41 |     );
+      42 |     expect(store.getState().toasts.items.map((t: { message: string }) => t.message)).toEqual([
+      43 |       message,
+
+      at src/features/sources/googleSheets/googleSheetsReturnLanding.test.tsx:40:40
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● the Google Sheets return landing from a source's page › goes back to the source's page after access_denied and says so
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      /sources/3f2b8c1a-9d4e-4a7b-8c6f-1e2d3a4b5c6d
+    Received:
+      /home
+
+    Ignored nodes: comments, script, style
+    [36m<html[39m
+      [33mdata-canvas[39m=[32m"plain"[39m
+      [33mdata-density[39m=[32m"comfortable"[39m
+      [33mdata-theme[39m=[32m"dark"[39m
+      [33mdata-type-style[39m=[32m"sans"[39m
+      [33mstyle[39m=[32m"color-scheme: dark; --app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;"[39m
+    [36m>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<p[39m
+            [33mdata-testid[39m=[32m"at"[39m
+          [36m>[39m
+            [0m/home[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      38 |     );
+      39 |     await waitFor(() =>
+    > 40 |       expect(screen.getByTestId("at")).toHaveTextContent(`/sources/${SOURCE_ID}`),
+         |                                        ^
+      41 |     );
+      42 |     expect(store.getState().toasts.items.map((t: { message: string }) => t.message)).toEqual([
+      43 |       message,
+
+      at src/features/sources/googleSheets/googleSheetsReturnLanding.test.tsx:40:40
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+FAIL src/features/settings/ui/ConnectedAccountsSection.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module './ConnectedAccountsSection' from 'src/features/settings/ui/ConnectedAccountsSection.test.tsx'
+
+    However, Jest was able to find:
+    	'./ConnectedAccountsSection.test.tsx'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['ts', 'tsx', 'js', 'jsx', 'json'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+       7 | import * as sheetsService from "../../sources/googleSheets/googleSheetsGrantService";
+       8 | import * as twitchService from "../../sources/twitch/twitchGrantService";
+    >  9 | import { ConnectedAccountsSection } from "./ConnectedAccountsSection";
+         | ^
+      10 |
+      11 | jest.mock("../../sources/googleSheets/googleSheetsGrantService", () => ({
+      12 |   ...jest.requireActual("../../sources/googleSheets/googleSheetsGrantService"),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:863:11)
+      at Object.<anonymous> (src/features/settings/ui/ConnectedAccountsSection.test.tsx:9:1)
+
+FAIL src/features/settings/ui/SettingsPage.test.tsx
+  ● Console
+
+    console.error
+      An update to TwitchAccountSection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      54 |
+      55 |   const apply = useCallback((grant: S) => {
+    > 56 |     setDetails(grant);
+         |     ^
+      57 |     setStatus(grant.connected ? "connected" : "disconnected");
+      58 |   }, []);
+      59 |
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/sources/oauthGrant/useOAuthGrant.ts:56:5
+      at src/features/sources/oauthGrant/useOAuthGrant.ts:73:25
+
+    console.error
+      An update to TwitchAccountSection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      55 |   const apply = useCallback((grant: S) => {
+      56 |     setDetails(grant);
+    > 57 |     setStatus(grant.connected ? "connected" : "disconnected");
+         |     ^
+      58 |   }, []);
+      59 |
+      60 |   const refresh = useCallback(async () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/sources/oauthGrant/useOAuthGrant.ts:57:5
+      at src/features/sources/oauthGrant/useOAuthGrant.ts:73:25
+
+    console.error
+      An update to MfaEnrollModal inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to MfaSecuritySection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to MfaEnrollModal inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to MfaSecuritySection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to AuditHistorySection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to MfaEnrollModal inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to MfaSecuritySection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to AuditHistorySection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to SettingsPage inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to TwitchAccountSection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      54 |
+      55 |   const apply = useCallback((grant: S) => {
+    > 56 |     setDetails(grant);
+         |     ^
+      57 |     setStatus(grant.connected ? "connected" : "disconnected");
+      58 |   }, []);
+      59 |
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/sources/oauthGrant/useOAuthGrant.ts:56:5
+      at src/features/sources/oauthGrant/useOAuthGrant.ts:73:25
+
+    console.error
+      An update to TwitchAccountSection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      55 |   const apply = useCallback((grant: S) => {
+      56 |     setDetails(grant);
+    > 57 |     setStatus(grant.connected ? "connected" : "disconnected");
+         |     ^
+      58 |   }, []);
+      59 |
+      60 |   const refresh = useCallback(async () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/sources/oauthGrant/useOAuthGrant.ts:57:5
+      at src/features/sources/oauthGrant/useOAuthGrant.ts:73:25
+
+    console.error
+      An update to MfaEnrollModal inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to MfaSecuritySection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to MfaEnrollModal inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to MfaSecuritySection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to AuditHistorySection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to MfaEnrollModal inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to MfaSecuritySection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to AuditHistorySection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to SettingsPage inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to TwitchAccountSection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      54 |
+      55 |   const apply = useCallback((grant: S) => {
+    > 56 |     setDetails(grant);
+         |     ^
+      57 |     setStatus(grant.connected ? "connected" : "disconnected");
+      58 |   }, []);
+      59 |
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/sources/oauthGrant/useOAuthGrant.ts:56:5
+      at src/features/sources/oauthGrant/useOAuthGrant.ts:73:25
+
+    console.error
+      An update to TwitchAccountSection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      55 |   const apply = useCallback((grant: S) => {
+      56 |     setDetails(grant);
+    > 57 |     setStatus(grant.connected ? "connected" : "disconnected");
+         |     ^
+      58 |   }, []);
+      59 |
+      60 |   const refresh = useCallback(async () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/sources/oauthGrant/useOAuthGrant.ts:57:5
+      at src/features/sources/oauthGrant/useOAuthGrant.ts:73:25
+
+    console.error
+      An update to MfaEnrollModal inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to MfaSecuritySection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to MfaEnrollModal inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to MfaSecuritySection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to AuditHistorySection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to MfaEnrollModal inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to MfaSecuritySection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to AuditHistorySection inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to SettingsPage inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  ● SettingsPage › offers Disconnect for a Google Sheets grant
+
+    Unable to find role="region" and name "Connected accounts"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"page-shell settings-page"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"page-header"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"page-header__titles"[39m
+            [36m>[39m
+              [36m<h1[39m
+                [33mclass[39m=[32m"page-title"[39m
+              [36m>[39m
+                [0mSettings[0m
+              [36m</h1>[39m
+            [36m</div>[39m
+          [36m</header>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"settings-page__sections"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33maria-labelledby[39m=[32m"appearance-heading"[39m
+              [33mclass[39m=[32m"settings-section appearance"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"settings-section__intro"[39m
+              [36m>[39m
+                [36m<h2[39m
+                  [33mclass[39m=[32m"settings-section__heading"[39m
+                  [33mid[39m=[32m"appearance-heading"[39m
+                [36m>[39m
+                  [0mAppearance[0m
+                [36m</h2>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"settings-section__description"[39m
+                [36m>[39m
+                  [0mMake Helio yours. Changes apply instantly and follow you across devices.[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"settings-row"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"eyebrow settings-row__label appearance__label"[39m
+                [36m>[39m
+                  [0mAccent[0m
+                [36m</span>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"settings-row__control"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33maria-label[39m=[32m"Accent color presets"[39m
+                    [33mclass[39m=[32m"accent-picker"[39m
+                    [33mrole[39m=[32m"group"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Orange"[39m
+                      [33maria-pressed[39m=[32m"false"[39m
+                      [33mclass[39m=[32m"accent-picker__swatch"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"accent-picker__dot"[39m
+                        [33mstyle[39m=[32m"background-color: rgb(249, 115, 22);"[39m
+                      [36m/>[39m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Red"[39m
+                      [33maria-pressed[39m=[32m"false"[39m
+                      [33mclass[39m=[32m"accent-picker__swatch"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"accent-picker__dot"[39m
+                        [33mstyle[39m=[32m"background-color: rgb(239, 68, 68);"[39m
+                      [36m/>[39m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Pink"[39m
+                      [33maria-pressed[39m=[32m"false"[39m
+                      [33mclass[39m=[32m"accent-picker__swatch"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"accent-picker__dot"[39m
+                        [33mstyle[39m=[32m"background-color: rgb(236, 72, 153);"[39m
+                      [36m/>[39m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Purple"[39m
+                      [33maria-pressed[39m=[32m"false"[39m
+                      [33mclass[39m=[32m"accent-picker__swatch"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"accent-picker__dot"[39m
+                        [33mstyle[39m=[32m"background-color: rgb(168, 85, 247);"[39m
+                      [36m/>[39m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Blue"[39m
+                      [33maria-pressed[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"accent-picker__swatch accent-picker__swatch--selected"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"accent-picker__dot"[39m
+                        [33mstyle[39m=[32m"background-color: rgb(59, 130, 246);"[39m
+                      [36m/>[39m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Cyan"[39m
+                      [33maria-pressed[39m=[32m"false"[39m
+                      [33mclass[39m=[32m"accent-picker__swatch"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"accent-picker__dot"[39m
+                        [33mstyle[39m=[32m"background-color: rgb(6, 182, 212);"[39m
+                      [36m/>[39m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Green"[39m
+                      [33maria-pressed[39m=[32m"false"[39m
+                      [33mclass[39m=[32m"accent-picker__swatch"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"accent-picker__dot"[39m
+                        [33mstyle[39m=[32m"background-color: rgb(34, 197, 94);"[39m
+                      [36m/>[39m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Yellow"[39m
+                      [33maria-pressed[39m=[32m"false"[39m
+                      [33mclass[39m=[32m"accent-picker__swatch"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"accent-picker__dot"[39m
+                        [33mstyle[39m=[32m"background-color: rgb(234, 179, 8);"[39m
+                      [36m/>[39m
+                    [36m</button>[39m
+                  [36m</div>[39...
+
+      280 |     renderWithStore(<SettingsPage />);
+      281 |
+    > 282 |     const section = await screen.findByRole("region", { name: "Connected accounts" });
+          |                                  ^
+      283 |     expect(within(section).getByText("Google Sheets is connected.")).toBeInTheDocument();
+      284 |     expect(within(section).getByRole("button", { name: "Disconnect" })).toBeInTheDocument();
+      285 |   });
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/settings/ui/SettingsPage.test.tsx:282:34)
+
+FAIL src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx (15.58 s)
+  ● the Google Sheets source page's connection notice › says nothing while connected and no read on the page failed
+
+    expect(jest.fn()).toHaveBeenCalled()
+
+    Expected number of calls: >= 1
+    Received number of calls:    0
+
+    Ignored nodes: comments, script, style
+    [36m<html[39m
+      [33mdata-canvas[39m=[32m"plain"[39m
+      [33mdata-density[39m=[32m"comfortable"[39m
+      [33mdata-theme[39m=[32m"dark"[39m
+      [33mdata-type-style[39m=[32m"sans"[39m
+      [33mstyle[39m=[32m"color-scheme: dark; --app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;"[39m
+    [36m>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"source-detail-panel__name"[39m
+                  [33mtitle[39m=[32m"Budget"[39m
+                [36m>[39m
+                  [0mBudget[0m
+                [36m</h3>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Rename Budget"[39m
+                  [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m15 5 4 4"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"source-detail-panel__type"[39m
+                [36m>[39m
+                  [0mREST API[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit settings[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mPreview[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Inferred schema"[39m
+              [33mclass[39m=[32m"source-detail-panel__schema"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"schema-field-viewer"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"source-detail-panel__schema-table-wrapper"[39m
+                [36m>[39m
+                  [36m<table[39m
+                    [33mclass[39m=[32m"source-detail-panel__schema-table"[39m
+                  [36m>[39m
+                    [36m<thead>[39m
+                      [36m<tr>[39m
+                        [36m<th>[39m
+                          [0mField[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mType[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mNullable[0m
+                        [36m</th>[39m
+                      [36m</tr>[39m
+                    [36m</thead>[39m
+                    [36m<tbody>[39m
+                      [36m<tr>[39m
+                        [36m<td[39m
+                          [33mclass[39m=[32m"source-detail-panel__schema-field-name"[39m
+                        [36m>[39m
+                          [0mqty[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0minteger[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0myes[0m
+                        [36m</td>[39m
+                      [36m</tr>[39m
+                    [36m</tbody>[39m
+                  [36m</table>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Preview"[39m
+              [33mclass[39m=[32m"source-detail-panel__preview"[39m
+            [36m>[39m
+              [36m<h4[39m
+                [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</h4>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+              [36m>[39m
+                [0mClick [0m
+                [36m<strong>[39m
+                  [0mPreview[0m
+                [36m</strong>[39m
+                [0m to load a sample of this source.[0m
+              [36m</p>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      112 | // Waits for the status answer to be applied, so that "nothing is shown" is read after it, not before.
+      113 | const settled = async () => {
+    > 114 |   await waitFor(() => expect(grant.getGoogleSheetsGrantStatus).toHaveBeenCalled());
+          |                                                                ^
+      115 |   await act(async () => {
+      116 |     await Promise.allSettled(grant.getGoogleSheetsGrantStatus.mock.results.map((r) => r.value));
+      117 |   });
+
+      at src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:114:64
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● the Google Sheets source page's connection notice › says nothing while the Connector list or the status is loading, or the list failed
+
+    expect(jest.fn()).toHaveBeenCalled()
+
+    Expected number of calls: >= 1
+    Received number of calls:    0
+
+    Ignored nodes: comments, script, style
+    [36m<html[39m
+      [33mdata-canvas[39m=[32m"plain"[39m
+      [33mdata-density[39m=[32m"comfortable"[39m
+      [33mdata-theme[39m=[32m"dark"[39m
+      [33mdata-type-style[39m=[32m"sans"[39m
+      [33mstyle[39m=[32m"color-scheme: dark; --app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;"[39m
+    [36m>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div />[39m
+        [36m<div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"source-detail-panel__name"[39m
+                  [33mtitle[39m=[32m"Budget"[39m
+                [36m>[39m
+                  [0mBudget[0m
+                [36m</h3>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Rename Budget"[39m
+                  [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m15 5 4 4"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"source-detail-panel__type"[39m
+                [36m>[39m
+                  [0mREST API[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit settings[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mPreview[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Inferred schema"[39m
+              [33mclass[39m=[32m"source-detail-panel__schema"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"schema-field-viewer"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"source-detail-panel__schema-table-wrapper"[39m
+                [36m>[39m
+                  [36m<table[39m
+                    [33mclass[39m=[32m"source-detail-panel__schema-table"[39m
+                  [36m>[39m
+                    [36m<thead>[39m
+                      [36m<tr>[39m
+                        [36m<th>[39m
+                          [0mField[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mType[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mNullable[0m
+                        [36m</th>[39m
+                      [36m</tr>[39m
+                    [36m</thead>[39m
+                    [36m<tbody>[39m
+                      [36m<tr>[39m
+                        [36m<td[39m
+                          [33mclass[39m=[32m"source-detail-panel__schema-field-name"[39m
+                        [36m>[39m
+                          [0mqty[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0minteger[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0myes[0m
+                        [36m</td>[39m
+                      [36m</tr>[39m
+                    [36m</tbody>[39m
+                  [36m</table>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Preview"[39m
+              [33mclass[39m=[32m"source-detail-panel__preview"[39m
+            [36m>[39m
+              [36m<h4[39m
+                [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</h4>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+              [36m>[39m
+                [0mClick [0m
+                [36m<strong>[39m
+                  [0mPreview[0m
+                [36m</strong>[39m
+                [0m to load a sample of this source.[0m
+              [36m</p>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      177 |     grant.getGoogleSheetsGrantStatus.mockReturnValue(new Promise(() => {}));
+      178 |     renderPage();
+    > 179 |     await waitFor(() => expect(grant.getGoogleSheetsGrantStatus).toHaveBeenCalled());
+          |                                                                  ^
+      180 |     noNotice();
+      181 |   });
+      182 |
+
+      at src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:179:66
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● the Google Sheets source page's connection notice › offers Connect without a grant and saves the way back
+
+    Unable to find an element with the text: Google Sheets is not connected, so this source can't be read. Connect Google Sheets to read it again.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"source-detail-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel__header"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"source-detail-panel__name"[39m
+                [33mtitle[39m=[32m"Budget"[39m
+              [36m>[39m
+                [0mBudget[0m
+              [36m</h3>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Rename Budget"[39m
+                [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m15 5 4 4"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type"[39m
+              [36m>[39m
+                [0mREST API[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mEdit settings[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Inferred schema"[39m
+            [33mclass[39m=[32m"source-detail-panel__schema"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"schema-field-viewer"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__schema-table-wrapper"[39m
+              [36m>[39m
+                [36m<table[39m
+                  [33mclass[39m=[32m"source-detail-panel__schema-table"[39m
+                [36m>[39m
+                  [36m<thead>[39m
+                    [36m<tr>[39m
+                      [36m<th>[39m
+                        [0mField[0m
+                      [36m</th>[39m
+                      [36m<th>[39m
+                        [0mType[0m
+                      [36m</th>[39m
+                      [36m<th>[39m
+                        [0mNullable[0m
+                      [36m</th>[39m
+                    [36m</tr>[39m
+                  [36m</thead>[39m
+                  [36m<tbody>[39m
+                    [36m<tr>[39m
+                      [36m<td[39m
+                        [33mclass[39m=[32m"source-detail-panel__schema-field-name"[39m
+                      [36m>[39m
+                        [0mqty[0m
+                      [36m</td>[39m
+                      [36m<td>[39m
+                        [0minteger[0m
+                      [36m</td>[39m
+                      [36m<td>[39m
+                        [0myes[0m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                  [36m</tbody>[39m
+                [36m</table>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Preview"[39m
+            [33mclass[39m=[32m"source-detail-panel__preview"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mPreview[0m
+            [36m</h4>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+            [36m>[39m
+              [0mClick [0m
+              [36m<strong>[39m
+                [0mPreview[0m
+              [36m</strong>[39m
+              [0m to load a sample of this source.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      185 |     grant.startGoogleSheetsGrant.mockResolvedValue("https://accounts.google.com/o?x=1");
+      186 |     renderPage();
+    > 187 |     expect(await screen.findByText(NOT_CONNECTED)).toBeInTheDocument();
+          |                         ^
+      188 |     fireEvent.click(screen.getByRole("button", { name: "Connect Google Sheets" }));
+      189 |     await waitFor(() => expect(redirectToGoogle).toHaveBeenCalled());
+      190 |     expect(takeReturnRecord("user-1")).toMatchObject({
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:187:25)
+
+  ● the Google Sheets source page's connection notice › offers Reconnect after a preview answered 422, until a preview works
+
+    expect(jest.fn()).toHaveBeenCalled()
+
+    Expected number of calls: >= 1
+    Received number of calls:    0
+
+    Ignored nodes: comments, script, style
+    [36m<html[39m
+      [33mdata-canvas[39m=[32m"plain"[39m
+      [33mdata-density[39m=[32m"comfortable"[39m
+      [33mdata-theme[39m=[32m"dark"[39m
+      [33mdata-type-style[39m=[32m"sans"[39m
+      [33mstyle[39m=[32m"color-scheme: dark; --app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;"[39m
+    [36m>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"source-detail-panel__name"[39m
+                  [33mtitle[39m=[32m"Budget"[39m
+                [36m>[39m
+                  [0mBudget[0m
+                [36m</h3>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Rename Budget"[39m
+                  [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m15 5 4 4"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"source-detail-panel__type"[39m
+                [36m>[39m
+                  [0mREST API[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit settings[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mPreview[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Inferred schema"[39m
+              [33mclass[39m=[32m"source-detail-panel__schema"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"schema-field-viewer"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"source-detail-panel__schema-table-wrapper"[39m
+                [36m>[39m
+                  [36m<table[39m
+                    [33mclass[39m=[32m"source-detail-panel__schema-table"[39m
+                  [36m>[39m
+                    [36m<thead>[39m
+                      [36m<tr>[39m
+                        [36m<th>[39m
+                          [0mField[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mType[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mNullable[0m
+                        [36m</th>[39m
+                      [36m</tr>[39m
+                    [36m</thead>[39m
+                    [36m<tbody>[39m
+                      [36m<tr>[39m
+                        [36m<td[39m
+                          [33mclass[39m=[32m"source-detail-panel__schema-field-name"[39m
+                        [36m>[39m
+                          [0mqty[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0minteger[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0myes[0m
+                        [36m</td>[39m
+                      [36m</tr>[39m
+                    [36m</tbody>[39m
+                  [36m</table>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Preview"[39m
+              [33mclass[39m=[32m"source-detail-panel__preview"[39m
+            [36m>[39m
+              [36m<h4[39m
+                [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</h4>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+              [36m>[39m
+                [0mClick [0m
+                [36m<strong>[39m
+                  [0mPreview[0m
+                [36m</strong>[39m
+                [0m to load a sample of this source.[0m
+              [36m</p>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      112 | // Waits for the status answer to be applied, so that "nothing is shown" is read after it, not before.
+      113 | const settled = async () => {
+    > 114 |   await waitFor(() => expect(grant.getGoogleSheetsGrantStatus).toHaveBeenCalled());
+          |                                                                ^
+      115 |   await act(async () => {
+      116 |     await Promise.allSettled(grant.getGoogleSheetsGrantStatus.mock.results.map((r) => r.value));
+      117 |   });
+
+      at src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:114:64
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● the Google Sheets source page's connection notice › offers Reconnect after a refresh answered 422
+
+    expect(jest.fn()).toHaveBeenCalled()
+
+    Expected number of calls: >= 1
+    Received number of calls:    0
+
+    Ignored nodes: comments, script, style
+    [36m<html[39m
+      [33mdata-canvas[39m=[32m"plain"[39m
+      [33mdata-density[39m=[32m"comfortable"[39m
+      [33mdata-theme[39m=[32m"dark"[39m
+      [33mdata-type-style[39m=[32m"sans"[39m
+      [33mstyle[39m=[32m"color-scheme: dark; --app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;"[39m
+    [36m>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"source-detail-panel__name"[39m
+                  [33mtitle[39m=[32m"Budget"[39m
+                [36m>[39m
+                  [0mBudget[0m
+                [36m</h3>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Rename Budget"[39m
+                  [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m15 5 4 4"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"source-detail-panel__type"[39m
+                [36m>[39m
+                  [0mREST API[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit settings[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mPreview[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Schema not available"[39m
+              [33mclass[39m=[32m"source-detail-panel__empty-schema"[39m
+            [36m>[39m
+              [36m<h4[39m
+                [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+              [36m>[39m
+                [0mSchema not available[0m
+              [36m</h4>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"source-detail-panel__empty-schema-text"[39m
+              [36m>[39m
+                [0mThe inferred schema for this source is missing. Refresh the source to re-infer it.[0m
+              [36m</p>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__empty-schema-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mRefresh source[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"source-detail-panel__delete-btn"[39m
+                  [33mtitle[39m=[32m"Delete this source so you can re-upload it."[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mDelete and re-upload[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Preview"[39m
+              [33mclass[39m=[32m"source-detail-panel__preview"[39m
+            [36m>[39m
+              [36m<h4[39m
+                [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</h4>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+              [36m>[39m
+                [0mClick [0m
+                [36m<strong>[39m
+                  [0mPreview[0m
+                [36m</strong>[39m
+                [0m to load a sample of this source.[0m
+              [36m</p>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      112 | // Waits for the status answer to be applied, so that "nothing is shown" is read after it, not before.
+      113 | const settled = async () => {
+    > 114 |   await waitFor(() => expect(grant.getGoogleSheetsGrantStatus).toHaveBeenCalled());
+          |                                                                ^
+      115 |   await act(async () => {
+      116 |     await Promise.allSettled(grant.getGoogleSheetsGrantStatus.mock.results.map((r) => r.value));
+      117 |   });
+
+      at src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:114:64
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● the Google Sheets source page's connection notice › offers Connect when the failed read finds the grant gone
+
+    expect(jest.fn()).toHaveBeenCalled()
+
+    Expected number of calls: >= 1
+    Received number of calls:    0
+
+    Ignored nodes: comments, script, style
+    [36m<html[39m
+      [33mdata-canvas[39m=[32m"plain"[39m
+      [33mdata-density[39m=[32m"comfortable"[39m
+      [33mdata-theme[39m=[32m"dark"[39m
+      [33mdata-type-style[39m=[32m"sans"[39m
+      [33mstyle[39m=[32m"color-scheme: dark; --app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;"[39m
+    [36m>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"source-detail-panel__name"[39m
+                  [33mtitle[39m=[32m"Budget"[39m
+                [36m>[39m
+                  [0mBudget[0m
+                [36m</h3>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Rename Budget"[39m
+                  [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m15 5 4 4"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"source-detail-panel__type"[39m
+                [36m>[39m
+                  [0mREST API[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit settings[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mPreview[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Inferred schema"[39m
+              [33mclass[39m=[32m"source-detail-panel__schema"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"schema-field-viewer"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"source-detail-panel__schema-table-wrapper"[39m
+                [36m>[39m
+                  [36m<table[39m
+                    [33mclass[39m=[32m"source-detail-panel__schema-table"[39m
+                  [36m>[39m
+                    [36m<thead>[39m
+                      [36m<tr>[39m
+                        [36m<th>[39m
+                          [0mField[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mType[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mNullable[0m
+                        [36m</th>[39m
+                      [36m</tr>[39m
+                    [36m</thead>[39m
+                    [36m<tbody>[39m
+                      [36m<tr>[39m
+                        [36m<td[39m
+                          [33mclass[39m=[32m"source-detail-panel__schema-field-name"[39m
+                        [36m>[39m
+                          [0mqty[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0minteger[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0myes[0m
+                        [36m</td>[39m
+                      [36m</tr>[39m
+                    [36m</tbody>[39m
+                  [36m</table>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Preview"[39m
+              [33mclass[39m=[32m"source-detail-panel__preview"[39m
+            [36m>[39m
+              [36m<h4[39m
+                [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</h4>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+              [36m>[39m
+                [0mClick [0m
+                [36m<strong>[39m
+                  [0mPreview[0m
+                [36m</strong>[39m
+                [0m to load a sample of this source.[0m
+              [36m</p>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      112 | // Waits for the status answer to be applied, so that "nothing is shown" is read after it, not before.
+      113 | const settled = async () => {
+    > 114 |   await waitFor(() => expect(grant.getGoogleSheetsGrantStatus).toHaveBeenCalled());
+          |                                                                ^
+      115 |   await act(async () => {
+      116 |     await Promise.allSettled(grant.getGoogleSheetsGrantStatus.mock.results.map((r) => r.value));
+      117 |   });
+
+      at src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:114:64
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● the Google Sheets source page's connection notice › offers no Reconnect after a read that failed with 503
+
+    expect(jest.fn()).toHaveBeenCalled()
+
+    Expected number of calls: >= 1
+    Received number of calls:    0
+
+    Ignored nodes: comments, script, style
+    [36m<html[39m
+      [33mdata-canvas[39m=[32m"plain"[39m
+      [33mdata-density[39m=[32m"comfortable"[39m
+      [33mdata-theme[39m=[32m"dark"[39m
+      [33mdata-type-style[39m=[32m"sans"[39m
+      [33mstyle[39m=[32m"color-scheme: dark; --app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;"[39m
+    [36m>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"source-detail-panel__name"[39m
+                  [33mtitle[39m=[32m"Budget"[39m
+                [36m>[39m
+                  [0mBudget[0m
+                [36m</h3>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Rename Budget"[39m
+                  [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m15 5 4 4"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"source-detail-panel__type"[39m
+                [36m>[39m
+                  [0mREST API[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit settings[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mPreview[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Inferred schema"[39m
+              [33mclass[39m=[32m"source-detail-panel__schema"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"schema-field-viewer"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"source-detail-panel__schema-table-wrapper"[39m
+                [36m>[39m
+                  [36m<table[39m
+                    [33mclass[39m=[32m"source-detail-panel__schema-table"[39m
+                  [36m>[39m
+                    [36m<thead>[39m
+                      [36m<tr>[39m
+                        [36m<th>[39m
+                          [0mField[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mType[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mNullable[0m
+                        [36m</th>[39m
+                      [36m</tr>[39m
+                    [36m</thead>[39m
+                    [36m<tbody>[39m
+                      [36m<tr>[39m
+                        [36m<td[39m
+                          [33mclass[39m=[32m"source-detail-panel__schema-field-name"[39m
+                        [36m>[39m
+                          [0mqty[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0minteger[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0myes[0m
+                        [36m</td>[39m
+                      [36m</tr>[39m
+                    [36m</tbody>[39m
+                  [36m</table>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Preview"[39m
+              [33mclass[39m=[32m"source-detail-panel__preview"[39m
+            [36m>[39m
+              [36m<h4[39m
+                [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</h4>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+              [36m>[39m
+                [0mClick [0m
+                [36m<strong>[39m
+                  [0mPreview[0m
+                [36m</strong>[39m
+                [0m to load a sample of this source.[0m
+              [36m</p>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      112 | // Waits for the status answer to be applied, so that "nothing is shown" is read after it, not before.
+      113 | const settled = async () => {
+    > 114 |   await waitFor(() => expect(grant.getGoogleSheetsGrantStatus).toHaveBeenCalled());
+          |                                                                ^
+      115 |   await act(async () => {
+      116 |     await Promise.allSettled(grant.getGoogleSheetsGrantStatus.mock.results.map((r) => r.value));
+      117 |   });
+
+      at src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:114:64
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● the Google Sheets source page's connection notice › offers no Reconnect after a read that failed with 429
+
+    expect(jest.fn()).toHaveBeenCalled()
+
+    Expected number of calls: >= 1
+    Received number of calls:    0
+
+    Ignored nodes: comments, script, style
+    [36m<html[39m
+      [33mdata-canvas[39m=[32m"plain"[39m
+      [33mdata-density[39m=[32m"comfortable"[39m
+      [33mdata-theme[39m=[32m"dark"[39m
+      [33mdata-type-style[39m=[32m"sans"[39m
+      [33mstyle[39m=[32m"color-scheme: dark; --app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;"[39m
+    [36m>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"source-detail-panel__name"[39m
+                  [33mtitle[39m=[32m"Budget"[39m
+                [36m>[39m
+                  [0mBudget[0m
+                [36m</h3>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Rename Budget"[39m
+                  [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m15 5 4 4"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"source-detail-panel__type"[39m
+                [36m>[39m
+                  [0mREST API[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit settings[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mPreview[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Inferred schema"[39m
+              [33mclass[39m=[32m"source-detail-panel__schema"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"schema-field-viewer"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"source-detail-panel__schema-table-wrapper"[39m
+                [36m>[39m
+                  [36m<table[39m
+                    [33mclass[39m=[32m"source-detail-panel__schema-table"[39m
+                  [36m>[39m
+                    [36m<thead>[39m
+                      [36m<tr>[39m
+                        [36m<th>[39m
+                          [0mField[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mType[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mNullable[0m
+                        [36m</th>[39m
+                      [36m</tr>[39m
+                    [36m</thead>[39m
+                    [36m<tbody>[39m
+                      [36m<tr>[39m
+                        [36m<td[39m
+                          [33mclass[39m=[32m"source-detail-panel__schema-field-name"[39m
+                        [36m>[39m
+                          [0mqty[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0minteger[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0myes[0m
+                        [36m</td>[39m
+                      [36m</tr>[39m
+                    [36m</tbody>[39m
+                  [36m</table>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Preview"[39m
+              [33mclass[39m=[32m"source-detail-panel__preview"[39m
+            [36m>[39m
+              [36m<h4[39m
+                [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</h4>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+              [36m>[39m
+                [0mClick [0m
+                [36m<strong>[39m
+                  [0mPreview[0m
+                [36m</strong>[39m
+                [0m to load a sample of this source.[0m
+              [36m</p>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      112 | // Waits for the status answer to be applied, so that "nothing is shown" is read after it, not before.
+      113 | const settled = async () => {
+    > 114 |   await waitFor(() => expect(grant.getGoogleSheetsGrantStatus).toHaveBeenCalled());
+          |                                                                ^
+      115 |   await act(async () => {
+      116 |     await Promise.allSettled(grant.getGoogleSheetsGrantStatus.mock.results.map((r) => r.value));
+      117 |   });
+
+      at src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:114:64
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● the Google Sheets source page's connection notice › offers no Reconnect after a read that failed with 502
+
+    expect(jest.fn()).toHaveBeenCalled()
+
+    Expected number of calls: >= 1
+    Received number of calls:    0
+
+    Ignored nodes: comments, script, style
+    [36m<html[39m
+      [33mdata-canvas[39m=[32m"plain"[39m
+      [33mdata-density[39m=[32m"comfortable"[39m
+      [33mdata-theme[39m=[32m"dark"[39m
+      [33mdata-type-style[39m=[32m"sans"[39m
+      [33mstyle[39m=[32m"color-scheme: dark; --app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;"[39m
+    [36m>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"source-detail-panel__name"[39m
+                  [33mtitle[39m=[32m"Budget"[39m
+                [36m>[39m
+                  [0mBudget[0m
+                [36m</h3>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Rename Budget"[39m
+                  [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m15 5 4 4"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"source-detail-panel__type"[39m
+                [36m>[39m
+                  [0mREST API[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit settings[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mPreview[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Inferred schema"[39m
+              [33mclass[39m=[32m"source-detail-panel__schema"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"schema-field-viewer"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"source-detail-panel__schema-table-wrapper"[39m
+                [36m>[39m
+                  [36m<table[39m
+                    [33mclass[39m=[32m"source-detail-panel__schema-table"[39m
+                  [36m>[39m
+                    [36m<thead>[39m
+                      [36m<tr>[39m
+                        [36m<th>[39m
+                          [0mField[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mType[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mNullable[0m
+                        [36m</th>[39m
+                      [36m</tr>[39m
+                    [36m</thead>[39m
+                    [36m<tbody>[39m
+                      [36m<tr>[39m
+                        [36m<td[39m
+                          [33mclass[39m=[32m"source-detail-panel__schema-field-name"[39m
+                        [36m>[39m
+                          [0mqty[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0minteger[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0myes[0m
+                        [36m</td>[39m
+                      [36m</tr>[39m
+                    [36m</tbody>[39m
+                  [36m</table>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Preview"[39m
+              [33mclass[39m=[32m"source-detail-panel__preview"[39m
+            [36m>[39m
+              [36m<h4[39m
+                [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</h4>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+              [36m>[39m
+                [0mClick [0m
+                [36m<strong>[39m
+                  [0mPreview[0m
+                [36m</strong>[39m
+                [0m to load a sample of this source.[0m
+              [36m</p>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      112 | // Waits for the status answer to be applied, so that "nothing is shown" is read after it, not before.
+      113 | const settled = async () => {
+    > 114 |   await waitFor(() => expect(grant.getGoogleSheetsGrantStatus).toHaveBeenCalled());
+          |                                                                ^
+      115 |   await act(async () => {
+      116 |     await Promise.allSettled(grant.getGoogleSheetsGrantStatus.mock.results.map((r) => r.value));
+      117 |   });
+
+      at src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:114:64
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● the Google Sheets source page's connection notice › offers no Reconnect after a read that failed with undefined
+
+    expect(jest.fn()).toHaveBeenCalled()
+
+    Expected number of calls: >= 1
+    Received number of calls:    0
+
+    Ignored nodes: comments, script, style
+    [36m<html[39m
+      [33mdata-canvas[39m=[32m"plain"[39m
+      [33mdata-density[39m=[32m"comfortable"[39m
+      [33mdata-theme[39m=[32m"dark"[39m
+      [33mdata-type-style[39m=[32m"sans"[39m
+      [33mstyle[39m=[32m"color-scheme: dark; --app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;"[39m
+    [36m>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"source-detail-panel__name"[39m
+                  [33mtitle[39m=[32m"Budget"[39m
+                [36m>[39m
+                  [0mBudget[0m
+                [36m</h3>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Rename Budget"[39m
+                  [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m15 5 4 4"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"source-detail-panel__type"[39m
+                [36m>[39m
+                  [0mREST API[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit settings[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mPreview[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Inferred schema"[39m
+              [33mclass[39m=[32m"source-detail-panel__schema"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"schema-field-viewer"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"source-detail-panel__schema-table-wrapper"[39m
+                [36m>[39m
+                  [36m<table[39m
+                    [33mclass[39m=[32m"source-detail-panel__schema-table"[39m
+                  [36m>[39m
+                    [36m<thead>[39m
+                      [36m<tr>[39m
+                        [36m<th>[39m
+                          [0mField[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mType[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mNullable[0m
+                        [36m</th>[39m
+                      [36m</tr>[39m
+                    [36m</thead>[39m
+                    [36m<tbody>[39m
+                      [36m<tr>[39m
+                        [36m<td[39m
+                          [33mclass[39m=[32m"source-detail-panel__schema-field-name"[39m
+                        [36m>[39m
+                          [0mqty[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0minteger[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0myes[0m
+                        [36m</td>[39m
+                      [36m</tr>[39m
+                    [36m</tbody>[39m
+                  [36m</table>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Preview"[39m
+              [33mclass[39m=[32m"source-detail-panel__preview"[39m
+            [36m>[39m
+              [36m<h4[39m
+                [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</h4>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+              [36m>[39m
+                [0mClick [0m
+                [36m<strong>[39m
+                  [0mPreview[0m
+                [36m</strong>[39m
+                [0m to load a sample of this source.[0m
+              [36m</p>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      112 | // Waits for the status answer to be applied, so that "nothing is shown" is read after it, not before.
+      113 | const settled = async () => {
+    > 114 |   await waitFor(() => expect(grant.getGoogleSheetsGrantStatus).toHaveBeenCalled());
+          |                                                                ^
+      115 |   await act(async () => {
+      116 |     await Promise.allSettled(grant.getGoogleSheetsGrantStatus.mock.results.map((r) => r.value));
+      117 |   });
+
+      at src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:114:64
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● the Google Sheets source page's connection notice › takes Reconnect away when saved settings clear the preview
+
+    expect(jest.fn()).toHaveBeenCalled()
+
+    Expected number of calls: >= 1
+    Received number of calls:    0
+
+    Ignored nodes: comments, script, style
+    [36m<html[39m
+      [33mdata-canvas[39m=[32m"plain"[39m
+      [33mdata-density[39m=[32m"comfortable"[39m
+      [33mdata-theme[39m=[32m"dark"[39m
+      [33mdata-type-style[39m=[32m"sans"[39m
+      [33mstyle[39m=[32m"color-scheme: dark; --app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;"[39m
+    [36m>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"source-detail-panel__name"[39m
+                  [33mtitle[39m=[32m"Budget"[39m
+                [36m>[39m
+                  [0mBudget[0m
+                [36m</h3>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Rename Budget"[39m
+                  [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m15 5 4 4"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"source-detail-panel__type"[39m
+                [36m>[39m
+                  [0mREST API[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit settings[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mPreview[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Inferred schema"[39m
+              [33mclass[39m=[32m"source-detail-panel__schema"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"schema-field-viewer"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"source-detail-panel__schema-table-wrapper"[39m
+                [36m>[39m
+                  [36m<table[39m
+                    [33mclass[39m=[32m"source-detail-panel__schema-table"[39m
+                  [36m>[39m
+                    [36m<thead>[39m
+                      [36m<tr>[39m
+                        [36m<th>[39m
+                          [0mField[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mType[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mNullable[0m
+                        [36m</th>[39m
+                      [36m</tr>[39m
+                    [36m</thead>[39m
+                    [36m<tbody>[39m
+                      [36m<tr>[39m
+                        [36m<td[39m
+                          [33mclass[39m=[32m"source-detail-panel__schema-field-name"[39m
+                        [36m>[39m
+                          [0mqty[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0minteger[0m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [0myes[0m
+                        [36m</td>[39m
+                      [36m</tr>[39m
+                    [36m</tbody>[39m
+                  [36m</table>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Preview"[39m
+              [33mclass[39m=[32m"source-detail-panel__preview"[39m
+            [36m>[39m
+              [36m<h4[39m
+                [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</h4>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+              [36m>[39m
+                [0mClick [0m
+                [36m<strong>[39m
+                  [0mPreview[0m
+                [36m</strong>[39m
+                [0m to load a sample of this source.[0m
+              [36m</p>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      112 | // Waits for the status answer to be applied, so that "nothing is shown" is read after it, not before.
+      113 | const settled = async () => {
+    > 114 |   await waitFor(() => expect(grant.getGoogleSheetsGrantStatus).toHaveBeenCalled());
+          |                                                                ^
+      115 |   await act(async () => {
+      116 |     await Promise.allSettled(grant.getGoogleSheetsGrantStatus.mock.results.map((r) => r.value));
+      117 |   });
+
+      at src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:114:64
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● the Google Sheets source page's connection notice › offers Retry when the status could not be read
+
+    Unable to find an element with the text: Could not check your Google Sheets connection.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"source-detail-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel__header"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"source-detail-panel__name"[39m
+                [33mtitle[39m=[32m"Budget"[39m
+              [36m>[39m
+                [0mBudget[0m
+              [36m</h3>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Rename Budget"[39m
+                [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m15 5 4 4"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type"[39m
+              [36m>[39m
+                [0mREST API[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mEdit settings[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Inferred schema"[39m
+            [33mclass[39m=[32m"source-detail-panel__schema"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"schema-field-viewer"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__schema-table-wrapper"[39m
+              [36m>[39m
+                [36m<table[39m
+                  [33mclass[39m=[32m"source-detail-panel__schema-table"[39m
+                [36m>[39m
+                  [36m<thead>[39m
+                    [36m<tr>[39m
+                      [36m<th>[39m
+                        [0mField[0m
+                      [36m</th>[39m
+                      [36m<th>[39m
+                        [0mType[0m
+                      [36m</th>[39m
+                      [36m<th>[39m
+                        [0mNullable[0m
+                      [36m</th>[39m
+                    [36m</tr>[39m
+                  [36m</thead>[39m
+                  [36m<tbody>[39m
+                    [36m<tr>[39m
+                      [36m<td[39m
+                        [33mclass[39m=[32m"source-detail-panel__schema-field-name"[39m
+                      [36m>[39m
+                        [0mqty[0m
+                      [36m</td>[39m
+                      [36m<td>[39m
+                        [0minteger[0m
+                      [36m</td>[39m
+                      [36m<td>[39m
+                        [0myes[0m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                  [36m</tbody>[39m
+                [36m</table>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Preview"[39m
+            [33mclass[39m=[32m"source-detail-panel__preview"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mPreview[0m
+            [36m</h4>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+            [36m>[39m
+              [0mClick [0m
+              [36m<strong>[39m
+                [0mPreview[0m
+              [36m</strong>[39m
+              [0m to load a sample of this source.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      260 |     renderPage();
+      261 |     expect(
+    > 262 |       await screen.findByText("Could not check your Google Sheets connection."),
+          |                    ^
+      263 |     ).toBeInTheDocument();
+      264 |     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+      265 |     expect(await screen.findByText(NOT_CONNECTED)).toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:262:20)
+
+  ● the Google Sheets source page's connection notice › says Google Sheets is not available yet when start answers 503
+
+    Unable to find role="button" and name "Connect Google Sheets"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"source-detail-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel__header"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"source-detail-panel__name"[39m
+                [33mtitle[39m=[32m"Budget"[39m
+              [36m>[39m
+                [0mBudget[0m
+              [36m</h3>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Rename Budget"[39m
+                [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m15 5 4 4"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type"[39m
+              [36m>[39m
+                [0mREST API[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mEdit settings[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Inferred schema"[39m
+            [33mclass[39m=[32m"source-detail-panel__schema"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"schema-field-viewer"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__schema-table-wrapper"[39m
+              [36m>[39m
+                [36m<table[39m
+                  [33mclass[39m=[32m"source-detail-panel__schema-table"[39m
+                [36m>[39m
+                  [36m<thead>[39m
+                    [36m<tr>[39m
+                      [36m<th>[39m
+                        [0mField[0m
+                      [36m</th>[39m
+                      [36m<th>[39m
+                        [0mType[0m
+                      [36m</th>[39m
+                      [36m<th>[39m
+                        [0mNullable[0m
+                      [36m</th>[39m
+                    [36m</tr>[39m
+                  [36m</thead>[39m
+                  [36m<tbody>[39m
+                    [36m<tr>[39m
+                      [36m<td[39m
+                        [33mclass[39m=[32m"source-detail-panel__schema-field-name"[39m
+                      [36m>[39m
+                        [0mqty[0m
+                      [36m</td>[39m
+                      [36m<td>[39m
+                        [0minteger[0m
+                      [36m</td>[39m
+                      [36m<td>[39m
+                        [0myes[0m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                  [36m</tbody>[39m
+                [36m</table>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Preview"[39m
+            [33mclass[39m=[32m"source-detail-panel__preview"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mPreview[0m
+            [36m</h4>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+            [36m>[39m
+              [0mClick [0m
+              [36m<strong>[39m
+                [0mPreview[0m
+              [36m</strong>[39m
+              [0m to load a sample of this source.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      272 |     );
+      273 |     renderPage();
+    > 274 |     fireEvent.click(await screen.findByRole("button", { name: "Connect Google Sheets" }));
+          |                                  ^
+      275 |     expect(await screen.findByText("Google Sheets is not available yet.")).toBeInTheDocument();
+      276 |     noGrantButtons();
+      277 |   });
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:274:34)
+
+  ● the Google Sheets source page's connection notice › offers no Connect or Reconnect while off, with no grant
+
+    Unable to find an element with the text: Google Sheets is turned off for your account, so this source can't be read. The source and its saved data are kept.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"source-detail-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel__header"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"source-detail-panel__name"[39m
+                [33mtitle[39m=[32m"Budget"[39m
+              [36m>[39m
+                [0mBudget[0m
+              [36m</h3>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Rename Budget"[39m
+                [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m15 5 4 4"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type"[39m
+              [36m>[39m
+                [0mREST API[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mEdit settings[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Inferred schema"[39m
+            [33mclass[39m=[32m"source-detail-panel__schema"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"schema-field-viewer"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__schema-table-wrapper"[39m
+              [36m>[39m
+                [36m<table[39m
+                  [33mclass[39m=[32m"source-detail-panel__schema-table"[39m
+                [36m>[39m
+                  [36m<thead>[39m
+                    [36m<tr>[39m
+                      [36m<th>[39m
+                        [0mField[0m
+                      [36m</th>[39m
+                      [36m<th>[39m
+                        [0mType[0m
+                      [36m</th>[39m
+                      [36m<th>[39m
+                        [0mNullable[0m
+                      [36m</th>[39m
+                    [36m</tr>[39m
+                  [36m</thead>[39m
+                  [36m<tbody>[39m
+                    [36m<tr>[39m
+                      [36m<td[39m
+                        [33mclass[39m=[32m"source-detail-panel__schema-field-name"[39m
+                      [36m>[39m
+                        [0mqty[0m
+                      [36m</td>[39m
+                      [36m<td>[39m
+                        [0minteger[0m
+                      [36m</td>[39m
+                      [36m<td>[39m
+                        [0myes[0m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                  [36m</tbody>[39m
+                [36m</table>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Preview"[39m
+            [33mclass[39m=[32m"source-detail-panel__preview"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mPreview[0m
+            [36m</h4>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+            [36m>[39m
+              [0mClick [0m
+              [36m<strong>[39m
+                [0mPreview[0m
+              [36m</strong>[39m
+              [0m to load a sample of this source.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      284 |     jest.mocked(fetchRestPreview).mockRejectedValue(refused(422));
+      285 |     renderPage({});
+    > 286 |     expect(await screen.findByText(OFF_TEXT)).toBeInTheDocument();
+          |                         ^
+      287 |     await settled();
+      288 |     await pressPreview();
+      289 |     await settled();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:286:25
+
+  ● the Google Sheets source page's connection notice › offers no Connect or Reconnect while off, with a grant
+
+    Unable to find an element with the text: Google Sheets is turned off for your account, so this source can't be read. The source and its saved data are kept.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"source-detail-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel__header"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"source-detail-panel__name"[39m
+                [33mtitle[39m=[32m"Budget"[39m
+              [36m>[39m
+                [0mBudget[0m
+              [36m</h3>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Rename Budget"[39m
+                [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m15 5 4 4"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type"[39m
+              [36m>[39m
+                [0mREST API[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mEdit settings[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Inferred schema"[39m
+            [33mclass[39m=[32m"source-detail-panel__schema"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"schema-field-viewer"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__schema-table-wrapper"[39m
+              [36m>[39m
+                [36m<table[39m
+                  [33mclass[39m=[32m"source-detail-panel__schema-table"[39m
+                [36m>[39m
+                  [36m<thead>[39m
+                    [36m<tr>[39m
+                      [36m<th>[39m
+                        [0mField[0m
+                      [36m</th>[39m
+                      [36m<th>[39m
+                        [0mType[0m
+                      [36m</th>[39m
+                      [36m<th>[39m
+                        [0mNullable[0m
+                      [36m</th>[39m
+                    [36m</tr>[39m
+                  [36m</thead>[39m
+                  [36m<tbody>[39m
+                    [36m<tr>[39m
+                      [36m<td[39m
+                        [33mclass[39m=[32m"source-detail-panel__schema-field-name"[39m
+                      [36m>[39m
+                        [0mqty[0m
+                      [36m</td>[39m
+                      [36m<td>[39m
+                        [0minteger[0m
+                      [36m</td>[39m
+                      [36m<td>[39m
+                        [0myes[0m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                  [36m</tbody>[39m
+                [36m</table>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Preview"[39m
+            [33mclass[39m=[32m"source-detail-panel__preview"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mPreview[0m
+            [36m</h4>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+            [36m>[39m
+              [0mClick [0m
+              [36m<strong>[39m
+                [0mPreview[0m
+              [36m</strong>[39m
+              [0m to load a sample of this source.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      284 |     jest.mocked(fetchRestPreview).mockRejectedValue(refused(422));
+      285 |     renderPage({});
+    > 286 |     expect(await screen.findByText(OFF_TEXT)).toBeInTheDocument();
+          |                         ^
+      287 |     await settled();
+      288 |     await pressPreview();
+      289 |     await settled();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:286:25
+
+Test Suites: 4 failed, 4 total
+Tests:       18 failed, 12 passed, 30 total
+Snapshots:   0 total
+Time:        16.123 s, estimated 18 s
+Ran all test suites matching GoogleSheetsConnectionNotice|ConnectedAccountsSection|googleSheets/googleSheetsReturnLanding|SettingsPage.test.

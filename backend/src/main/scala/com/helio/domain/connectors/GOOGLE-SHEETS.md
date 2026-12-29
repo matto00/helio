@@ -44,10 +44,19 @@ because Google's product icons need an approval form). Its tile opens `GoogleShe
    HEL-2266: every fixed text a Sheets read can end with is written in `GoogleSheetsMessages` (matched whole by
    `SourceReadLimits.isLimitError`, so a run, a dry run and a step preview show it as written; `GoogleSheetsMessagesSpec`
    fails for a sentence written in the producer files it scans, not anywhere: add a new producer file to its list). A direct read answers `503` with `Retry-After` for "unavailable right now" and `422`
-   for the rest; the header-row shape texts are the same for a plain REST source with `rowShape` `header_row`. A `401` from
-   Google (access revoked while the stored token still looks valid) reads as the reconnect text, after one request: the mark
-   of `RestSignIn` on the request, never the reply's text. `403`, `404`, `429`, `5xx` and a duplicate column name quote Google
-   or the sheet, so they stay out of a run's error. Until the stored token expires the grant status can still say connected.
+   for the rest; the header-row shape texts are the same for a plain REST source with `rowShape` `header_row`, the repeated-header
+   one included (it names cell positions, never the name). Google's `401`, `403`, `404` and `400` to a read or connection test end in
+   the reconnect, no-access, not-found and tab-or-range texts (HEL-2313), after one request: `RestSignInRepeat` reads the status the
+   mark of `RestSignIn` kept on the request, never the reply's text. `429` and `5xx` quote Google, so they stay out of a run's error.
+   With the reply gone, the server log keeps the causes apart: one `WARN` per refused read
+   (`Google Sheets refused a read: connector=<id> status=<status>`) or refused header row
+   (`A header row was refused: <text>`), and a connection test of an `oauth2` Connector logs no excerpt of the reply.
+   After a `401` the grant is checked (HEL-2293, `ConnectorTokenSource.refused`): if it still holds the refused access token it
+   is refreshed, so a revoked grant is removed and soon stops reading as connected. The read does NOT wait: it runs inside its
+   large-read permit, slot and rows claim, so a wait would hold up other sources. One check runs at a time per user on a server,
+   so a burst of refused reads sends Google one request.
+   The source's page offers Reconnect when a failed read's text holds "reconnect Google Sheets": only `Reconnect` and `NoAccess`
+   may hold those words (`GoogleSheetsMessagesSpec`).
 
 Background on the token, kept from before:
 

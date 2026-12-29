@@ -1,5 +1,6 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 
+import { fetchConnectors } from "../../connectors/services/connectorEntityService";
 import {
   fetchCsvPreview as fetchCsvPreviewRequest,
   refreshSource as refreshSourceRequest,
@@ -16,6 +17,9 @@ jest.mock("../services/dataSourceService", () => ({
   refreshSource: jest.fn(),
   deleteSource: jest.fn(),
   updateSource: jest.fn(),
+}));
+jest.mock("../../connectors/services/connectorEntityService", () => ({
+  fetchConnectors: jest.fn().mockResolvedValue([]),
 }));
 
 const refreshSourceMock = jest.mocked(refreshSourceRequest);
@@ -94,7 +98,33 @@ const s3Source: DataSource = {
   inferredSchema: [],
 };
 
+const restSource = {
+  ...csvSourceNoSchema,
+  id: "src-5",
+  name: "Orders API",
+  type: "rest_api",
+  config: { connectorId: "conn-1", endpoint: "/orders", method: "GET" },
+} as unknown as DataSource;
+
 describe("SourceDetailPanel", () => {
+  // The panel's keyed siblings must not share a key: React then keeps copies of the form that no click closes.
+  it("shows one Edit settings form for a REST source, and none once it is closed", async () => {
+    renderWithStore(<SourceDetailPanel source={restSource} />);
+    // The Connector list the page asks for has answered, so every part of the page has rendered again.
+    await act(async () => {
+      await Promise.allSettled(jest.mocked(fetchConnectors).mock.results.map((r) => r.value));
+    });
+    const toggle = () => fireEvent.click(screen.getByRole("button", { name: "Edit settings" }));
+    const forms = () => screen.queryAllByRole("region", { name: "Edit settings" });
+
+    toggle();
+    expect(forms()).toHaveLength(1);
+    toggle();
+    expect(forms()).toHaveLength(0);
+    toggle();
+    expect(forms()).toHaveLength(1);
+  });
+
   it("renders a redacted s3 source with its location and region, and no key material", () => {
     const { container } = renderWithStore(<SourceDetailPanel source={s3Source} />);
     expect(screen.getByText("Amazon S3")).toBeInTheDocument();

@@ -1,15 +1,10 @@
-// HEL-2283: what a Twitch source's page says about the grant it reads through, and the Reconnect or Connect that starts from here. Only the
-// source's owner sees this page. There is no Disconnect here: it is in Settings.
+// HEL-2283: what a Twitch source's page says about the grant it reads through, on the shared `GrantConnectionNotice`.
 
-import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
-
-import "./TwitchConnectionNotice.css";
-import { useAppSelector } from "../../../hooks/reduxHooks";
-import { InlineError } from "../../../shared/chrome/InlineError";
-import { useFeature } from "../../featureFlags/useFeature";
-import { onSourceReadFailed } from "../hooks/sourceReadFailures";
-import { useOAuthGrant, type OAuthGrant } from "../oauthGrant/useOAuthGrant";
+import {
+  GrantConnectionNotice,
+  type GrantProblem,
+  type GrantNoticeProvider,
+} from "../oauthGrant/GrantConnectionNotice";
 import type { DataSource } from "../types/dataSource";
 import { TWITCH_GRANT_API } from "./twitchGrantApi";
 import type { TwitchGrantStatus } from "./twitchGrantService";
@@ -19,16 +14,11 @@ interface TwitchConnectionNoticeProps {
   source: Extract<DataSource, { type: "twitch" }>;
 }
 
-interface Problem {
-  text: string;
-  action: "Connect Twitch" | "Reconnect Twitch";
-}
-
 /** Null while the grant is usable for a source of `channel`. The account is compared by id: a login can be renamed on Twitch. */
 function problemFor(
   grant: TwitchGrantStatus,
   source: TwitchConnectionNoticeProps["source"],
-): Problem | null {
+): GrantProblem | null {
   const { channel, broadcasterId } = source.config;
   const login = grant.login ?? "another account";
   // An answer without the id (an older backend) never claims a wrong account.
@@ -54,94 +44,20 @@ function problemFor(
   };
 }
 
-function OffText({ grant }: { grant: OAuthGrant<TwitchGrantStatus> }) {
-  // A grant row exists when it is usable or needs a reconnect; a failed status read says nothing more.
-  const row =
-    grant.status !== "error" && (grant.details?.connected || grant.details?.reconnectNeeded)
-      ? grant.details
-      : null;
-  return (
-    <>
-      <p className="twitch-connection__text">
-        Twitch is turned off for your account, so this source can&apos;t be read. The source and its
-        saved data are kept.
-      </p>
-      {row && (
-        <p className="twitch-connection__text">
-          {row.reconnectNeeded
-            ? `Helio still has your Twitch account ${row.login} on record.`
-            : `Your Twitch account ${row.login} is still connected.`}{" "}
-          You can disconnect it in <Link to="/settings#connected-accounts">Settings</Link>.
-        </p>
-      )}
-    </>
-  );
+/** A grant row exists when it is usable or needs a reconnect. */
+function stillConnected(grant: TwitchGrantStatus): string | null {
+  if (grant.reconnectNeeded) return `Helio still has your Twitch account ${grant.login} on record.`;
+  return grant.connected ? `Your Twitch account ${grant.login} is still connected.` : null;
 }
 
 export function TwitchConnectionNotice({ source }: TwitchConnectionNoticeProps) {
-  const twitchOn = useFeature("twitchSource");
-  const userId = useAppSelector((state) => state.auth.currentUser?.id ?? null);
-  const grant = useOAuthGrant(TWITCH_GRANT_API);
-  const { refresh, status, unavailable, busy, message } = grant;
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => onSourceReadFailed(source.id, () => void refresh()), [source.id, refresh]);
-
-  // Retry and a 503 from Connect remove the button that had focus, which would otherwise fall to the page.
-  const pressed = useRef(false);
-  useEffect(() => {
-    if (!pressed.current || busy) return;
-    if (document.activeElement === null || document.activeElement === document.body) {
-      pressed.current = false;
-      ref.current?.focus();
-    }
-  }, [status, unavailable, busy]);
-
-  function connect() {
-    pressed.current = true;
-    void grant.connect(() => {
-      // The record names its user; without a signed-in user there is nothing safe to keep.
-      if (userId === null) return;
-      saveTwitchSourcePageRecord(userId, { id: source.id, name: source.name });
-    });
-  }
-
-  const problem = grant.details ? problemFor(grant.details, source) : null;
-
-  return (
-    <div ref={ref} tabIndex={-1} className="twitch-connection" aria-live="polite">
-      {!twitchOn ? (
-        <OffText grant={grant} />
-      ) : unavailable ? (
-        <p className="twitch-connection__text">Twitch is not available yet.</p>
-      ) : status === "error" ? (
-        <>
-          <p className="twitch-connection__text">Could not check your Twitch connection.</p>
-          <button
-            type="button"
-            className="source-detail-panel__preview-btn tap-expand-44"
-            onClick={() => {
-              pressed.current = true;
-              void refresh();
-            }}
-          >
-            Retry
-          </button>
-        </>
-      ) : problem ? (
-        <>
-          <p className="twitch-connection__text">{problem.text}</p>
-          <button
-            type="button"
-            className="source-detail-panel__preview-btn tap-expand-44"
-            disabled={busy}
-            onClick={connect}
-          >
-            {problem.action}
-          </button>
-        </>
-      ) : null}
-      <InlineError error={message} variant="banner" />
-    </div>
-  );
+  const provider: GrantNoticeProvider<TwitchGrantStatus> = {
+    api: TWITCH_GRANT_API,
+    flag: "twitchSource",
+    product: "Twitch",
+    problemFor: (grant) => problemFor(grant, source),
+    stillConnected,
+    saveReturn: saveTwitchSourcePageRecord,
+  };
+  return <GrantConnectionNotice source={source} provider={provider} />;
 }

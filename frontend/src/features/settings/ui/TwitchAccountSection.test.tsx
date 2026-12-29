@@ -1,12 +1,17 @@
-// HEL-2283: Settings > Connected accounts. Shown only with a grant or a failed status read; disconnect says its effect first and confirms.
+// HEL-2283: the Twitch row of Settings > Connected accounts. Shown only with a grant or a failed status read; disconnect says its effect first
+// and confirms. No Google Sheets grant here, so the section is Twitch's alone.
 
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { AxiosError, AxiosHeaders } from "axios";
 
 import { renderWithStore } from "../../../test/renderWithStore";
 import * as grantService from "../../sources/twitch/twitchGrantService";
-import { TwitchAccountSection } from "./TwitchAccountSection";
+import { ConnectedAccountsSection } from "./ConnectedAccountsSection";
 
+jest.mock("../../sources/googleSheets/googleSheetsGrantService", () => ({
+  ...jest.requireActual("../../sources/googleSheets/googleSheetsGrantService"),
+  getGoogleSheetsGrantStatus: jest.fn(() => Promise.resolve({ connected: false })),
+}));
 jest.mock("../../sources/twitch/twitchGrantService", () => ({
   ...jest.requireActual("../../sources/twitch/twitchGrantService"),
   getTwitchGrantStatus: jest.fn(),
@@ -22,7 +27,7 @@ const OFF =
   "Twitch is turned off for your account, so you can't connect again until it is back on.";
 
 function renderSection(features: Record<string, boolean> = { twitchSource: true }) {
-  return renderWithStore(<TwitchAccountSection settledFlags={[]} />, {
+  return renderWithStore(<ConnectedAccountsSection settledFlags={[]} />, {
     auth: {
       status: "authenticated",
       currentUser: {

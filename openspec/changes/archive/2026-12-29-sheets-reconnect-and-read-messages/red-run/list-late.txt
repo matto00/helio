@@ -1,0 +1,227 @@
+FAIL src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx
+  the Google Sheets source page's connection notice
+    ✓ says nothing while connected and no read on the page failed (63 ms)
+    ✓ asks nothing for a source on another provider's Connector (13 ms)
+    ✓ asks nothing for a source on no Connector (9 ms)
+    ✓ says nothing while the Connector list or the status is loading, or the list failed (18 ms)
+    ✓ offers Connect without a grant and saves the way back (20 ms)
+    ✓ offers Reconnect after a preview says the account can't open the sheet, until a preview works (50 ms)
+    ✓ offers Reconnect after a preview says access was revoked, until a preview works (39 ms)
+    ✓ offers Reconnect after a refresh says to reconnect (17 ms)
+    ✓ offers Connect when the failed read finds the grant gone (27 ms)
+    ✓ offers no Reconnect after a wrong tab (25 ms)
+    ✓ offers no Reconnect after a deleted sheet (25 ms)
+    ✓ offers no Reconnect after a repeated header (24 ms)
+    ✓ offers no Reconnect after an outage (21 ms)
+    ✓ offers no Reconnect after no answer (24 ms)
+    ✓ takes Reconnect away when saved settings clear the preview (47 ms)
+    ✓ offers Retry when the status could not be read (12 ms)
+    ✓ says Google Sheets is not available yet when start answers 503 (20 ms)
+    ✓ offers no Connect or Reconnect while off, with no grant (25 ms)
+    ✓ offers no Connect or Reconnect while off, with a grant (28 ms)
+    while the Connector list has not arrived
+      ✕ keeps a failed preview, so Reconnect appears once it does (1028 ms)
+      ✓ forgets the failure once a preview works (39 ms)
+      ✓ forgets the failure once saved settings clear the preview (60 ms)
+
+  ● the Google Sheets source page's connection notice › while the Connector list has not arrived › keeps a failed preview, so Reconnect appears once it does
+
+    Unable to find role="button" and name "Reconnect Google Sheets"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"source-detail-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel__header"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"source-detail-panel__name"[39m
+                [33mtitle[39m=[32m"Budget"[39m
+              [36m>[39m
+                [0mBudget[0m
+              [36m</h3>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Rename Budget"[39m
+                [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m15 5 4 4"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type"[39m
+              [36m>[39m
+                [0mREST API[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mEdit settings[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[39m
+            [33mclass[39m=[32m"grant-connection"[39m
+            [33mtabindex[39m=[32m"-1"[39m
+          [36m/>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Inferred schema"[39m
+            [33mclass[39m=[32m"source-detail-panel__schema"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"schema-field-viewer"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__schema-table-wrapper"[39m
+              [36m>[39m
+                [36m<table[39m
+                  [33mclass[39m=[32m"source-detail-panel__schema-table"[39m
+                [36m>[39m
+                  [36m<thead>[39m
+                    [36m<tr>[39m
+                      [36m<th>[39m
+                        [0mField[0m
+                      [36m</th>[39m
+                      [36m<th>[39m
+                        [0mType[0m
+                      [36m</th>[39m
+                      [36m<th>[39m
+                        [0mNullable[0m
+                      [36m</th>[39m
+                    [36m</tr>[39m
+                  [36m</thead>[39m
+                  [36m<tbody>[39m
+                    [36m<tr>[39m
+                      [36m<td[39m
+                        [33mclass[39m=[32m"source-detail-panel__schema-field-name"[39m
+                      [36m>[39m
+                        [0mqty[0m
+                      [36m</td>[39m
+                      [36m<td>[39m
+                        [0minteger[0m
+                      [36m</td>[39m
+                      [36m<td>[39m
+                        [0myes[0m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                  [36m</tbody>[39m
+                [36m</table>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Preview"[39m
+            [33mclass[39m=[32m"source-detail-panel__preview"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mPreview[0m
+            [36m</h4>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline-error inline-error--banner"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert inline-error__icon"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 9v4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 17h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-error__message"[39m
+              [36m>[39m
+                [0mSource "Budget": The Google account of the source's owner can't open this sheet. The source's owner can share the sheet with that account, or preview the source under Sources and reconnect Google Sheets with an account that can open it[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-error__retry"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRetry[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+            [36m>[39m
+              [0mClick [0m
+              [36m<strong>[39m
+                [0mPreview[0m
+              [36m</strong>[39m
+              [0m to load a sample of this source.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      244 |       await arrive();
+      245 |       expect(
+    > 246 |         await screen.findByRole("button", { name: "Reconnect Google Sheets" }),
+          |                      ^
+      247 |       ).toBeInTheDocument();
+      248 |     });
+      249 |
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:246:22)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 21 passed, 22 total
+Snapshots:   0 total
+Time:        2.427 s
+Ran all test suites matching GoogleSheetsConnectionNotice.

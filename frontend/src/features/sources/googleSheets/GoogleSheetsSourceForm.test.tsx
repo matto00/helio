@@ -171,7 +171,7 @@ describe("GoogleSheetsSourceForm grant state", () => {
 
 describe("GoogleSheetsSourceForm read failure after create", () => {
   const FETCH_ERROR =
-    "Google Sheets is not connected. The source's owner can connect Google Sheets in Add source, under Google Sheets";
+    "Google Sheets is not connected. The source's owner can connect Google Sheets on the source's page, under Sources";
 
   beforeEach(() => {
     createMock.mockResolvedValue({ source: SOURCE, fetchError: FETCH_ERROR } as never);

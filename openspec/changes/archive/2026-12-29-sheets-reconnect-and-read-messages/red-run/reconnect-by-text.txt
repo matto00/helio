@@ -1,0 +1,78 @@
+FAIL src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx
+  the Google Sheets source page's connection notice
+    ✓ says nothing while connected and no read on the page failed (73 ms)
+    ✓ asks nothing for a source on another provider's Connector (15 ms)
+    ✓ asks nothing for a source on no Connector (13 ms)
+    ✓ says nothing while the Connector list or the status is loading, or the list failed (23 ms)
+    ✓ offers Connect without a grant and saves the way back (29 ms)
+    ✓ offers Reconnect after a preview says the account can't open the sheet, until a preview works (55 ms)
+    ✓ offers Reconnect after a preview says access was revoked, until a preview works (55 ms)
+    ✓ offers Reconnect after a refresh says to reconnect (20 ms)
+    ✓ offers Connect when the failed read finds the grant gone (33 ms)
+    ✕ offers no Reconnect after a wrong tab (37 ms)
+    ✕ offers no Reconnect after a deleted sheet (36 ms)
+    ✕ offers no Reconnect after a repeated header (26 ms)
+    ✓ offers no Reconnect after an outage (25 ms)
+    ✓ offers no Reconnect after no answer (24 ms)
+    ✓ takes Reconnect away when saved settings clear the preview (55 ms)
+    ✓ offers Retry when the status could not be read (14 ms)
+    ✓ says Google Sheets is not available yet when start answers 503 (17 ms)
+    ✓ offers no Connect or Reconnect while off, with no grant (28 ms)
+    ✓ offers no Connect or Reconnect while off, with a grant (32 ms)
+
+  ● the Google Sheets source page's connection notice › offers no Reconnect after a wrong tab
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <button class="source-detail-panel__preview-btn tap-expand-44" type="button">Reconnect Google Sheets</button> instead
+
+      100 | const noGrantButtons = () => {
+      101 |   expect(button("Connect Google Sheets")).not.toBeInTheDocument();
+    > 102 |   expect(button("Reconnect Google Sheets")).not.toBeInTheDocument();
+          |                                                 ^
+      103 |   expect(button("Disconnect")).not.toBeInTheDocument();
+      104 | };
+      105 | const noNotice = () => {
+
+      at noGrantButtons (src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:102:49)
+      at src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:264:5
+
+  ● the Google Sheets source page's connection notice › offers no Reconnect after a deleted sheet
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <button class="source-detail-panel__preview-btn tap-expand-44" type="button">Reconnect Google Sheets</button> instead
+
+      100 | const noGrantButtons = () => {
+      101 |   expect(button("Connect Google Sheets")).not.toBeInTheDocument();
+    > 102 |   expect(button("Reconnect Google Sheets")).not.toBeInTheDocument();
+          |                                                 ^
+      103 |   expect(button("Disconnect")).not.toBeInTheDocument();
+      104 | };
+      105 | const noNotice = () => {
+
+      at noGrantButtons (src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:102:49)
+      at src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:264:5
+
+  ● the Google Sheets source page's connection notice › offers no Reconnect after a repeated header
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <button class="source-detail-panel__preview-btn tap-expand-44" type="button">Reconnect Google Sheets</button> instead
+
+      100 | const noGrantButtons = () => {
+      101 |   expect(button("Connect Google Sheets")).not.toBeInTheDocument();
+    > 102 |   expect(button("Reconnect Google Sheets")).not.toBeInTheDocument();
+          |                                                 ^
+      103 |   expect(button("Disconnect")).not.toBeInTheDocument();
+      104 | };
+      105 | const noNotice = () => {
+
+      at noGrantButtons (src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:102:49)
+      at src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx:264:5
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 16 passed, 19 total
+Snapshots:   0 total
+Time:        1.575 s
+Ran all test suites matching GoogleSheetsConnectionNotice.

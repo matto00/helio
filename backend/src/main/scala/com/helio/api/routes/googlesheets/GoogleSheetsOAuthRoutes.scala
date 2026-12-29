@@ -23,7 +23,7 @@ import scala.concurrent.ExecutionContextExecutor
  *  - `GET /api/google-sheets/oauth/callback`: mounted in the PUBLIC part of the tree on that exact path ([[callback]]),
  *    because Google sends the browser back to it and `authenticate` would answer a stale cookie with a JSON `401`.
  *
- *  No response type carries a token: start answers the consent URL, status answers `connected`, scopes and timestamps, and
+ *  No response type carries a token: start answers the consent URL, status answers `connected` (and, with the flag on, scopes and timestamps), and
  *  the callback answers a redirect carrying only a fixed status code. */
 final class GoogleSheetsOAuthRoutes(service: GoogleSheetsGrantService, appOrigin: Option[AppOrigin], featureGate: FeatureGate)(implicit system: ActorSystem[_])
     extends Directives
@@ -41,7 +41,7 @@ final class GoogleSheetsOAuthRoutes(service: GoogleSheetsGrantService, appOrigin
       else complete(StatusCodes.Forbidden, AuthErrorResponse(AuthRefusal.GoogleSheetsOff.message, AuthRefusal.GoogleSheetsOff.code))
     }
 
-  // Disconnect is NOT behind the flag: a user can always remove a Google grant (D4).
+  // Only start (and the callback) are behind the flag. A user can always see that a Google grant exists and remove it.
   def routes(user: AuthenticatedUser): Route =
     concat(startRoute(user), statusRoute(user), disconnectRoute(user))
 
@@ -62,12 +62,13 @@ final class GoogleSheetsOAuthRoutes(service: GoogleSheetsGrantService, appOrigin
       }
     }
 
+  /** HEL-2293: answered with the flag off too, so the app can offer Disconnect; the answer is then the yes or no only. It reads the caller's
+   *  own row and calls nobody. */
   private def statusRoute(user: AuthenticatedUser): Route =
     path("google-sheets" / "oauth") {
       get {
-        whenSheetsOn(user)(onSuccess(service.status(user.id)) {
-          case None => complete(StatusCodes.OK, GoogleSheetsGrantStatusResponse(connected = false, None, None, None))
-          case Some(grant) =>
+        onSuccess(featureGate.isOn(FeatureFlags.GoogleSheets, user.id).zip(service.status(user.id))) {
+          case (true, Some(grant)) =>
             complete(
               StatusCodes.OK,
               GoogleSheetsGrantStatusResponse(
@@ -77,7 +78,8 @@ final class GoogleSheetsOAuthRoutes(service: GoogleSheetsGrantService, appOrigin
                 updatedAt = Some(grant.updatedAt.toString)
               )
             )
-        })
+          case (_, grant) => complete(StatusCodes.OK, GoogleSheetsGrantStatusResponse(connected = grant.isDefined, None, None, None))
+        }
       }
     }
 

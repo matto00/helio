@@ -15,14 +15,14 @@ The Google Sheets flag (`googleSheets`) SHALL be off for every tier in the confi
 
 ### Requirement: Sheets routes refused while off
 While `googleSheets` is off for the acting user, the backend SHALL answer `403` with
-`{message, code: "FEATURE_OFF"}` to: starting the Google Sheets grant, reading the grant status, creating or updating a
+`{message, code: "FEATURE_OFF"}` to: starting the Google Sheets grant, creating or updating a
 connector whose config uses the `google_sheets` brand or OAuth provider, creating a source on such a connector, editing
 the config of a source on such a connector through `PATCH /api/data-sources/:id`, and inferring a schema, testing a
 connection or analyzing a pipeline proposal with a client-supplied config on such a connector. A refused request SHALL
 write nothing, SHALL NOT derive a request and SHALL NOT call Google. The grant callback SHALL consume no state and, when
 the app address is set, redirect to the app with `googleSheets=unavailable` (with no app address it answers
-`503 GOOGLE_SHEETS_UNAVAILABLE`, as today). Disconnecting the grant, renaming a Sheets source, and deleting a Sheets
-connector or source SHALL keep working.
+`503 GOOGLE_SHEETS_UNAVAILABLE`, as today). Reading the caller's own grant status, disconnecting the grant, renaming a
+Sheets source, and deleting a Sheets connector or source SHALL keep working.
 
 #### Scenario: Start refused
 - **WHEN** a signed-in user with the flag off calls `POST /api/google-sheets/oauth/start`
@@ -41,8 +41,8 @@ connector or source SHALL keep working.
 - **THEN** the response is `403` with code `FEATURE_OFF` and no request reaches Google
 
 #### Scenario: Disconnect still works
-- **WHEN** a user with the flag off and a stored grant calls `DELETE /api/google-sheets/oauth`
-- **THEN** the response is `204` and the grant is removed
+- **WHEN** a user with the flag off and a stored grant calls `GET` and then `DELETE /api/google-sheets/oauth`
+- **THEN** the status is `200` with `connected: true`, the delete is `204` and the grant is removed
 
 ### Requirement: Sheets reads refused by the owner's tier, data kept
 Every read of a Google Sheets connector (source creation, preview, manual refresh, scheduled run, a grantee's refresh of

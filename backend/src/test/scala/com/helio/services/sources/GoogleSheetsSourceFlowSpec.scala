@@ -29,6 +29,7 @@ import org.apache.pekko.http.scaladsl.Http
 import org.apache.pekko.http.scaladsl.model._
 import org.flywaydb.core.Flyway
 import org.scalatest.BeforeAndAfterAll
+import org.scalatest.concurrent.Eventually
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import slick.jdbc.{JdbcBackend, PostgresProfile}
@@ -46,7 +47,9 @@ import scala.jdk.CollectionConverters._
 
 /** HEL-504 5.6 / 5.7 / 5.8: a Sheets source created and run for real (embedded Postgres, the real driver, the real HEL-492 token provider with a
  *  stub Google token client) against a local stub that plays the Sheets API. No Google account, token or network is involved. */
-class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll {
+class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with Eventually with BeforeAndAfterAll {
+
+  implicit override val patienceConfig: PatienceConfig = PatienceConfig(timeout = 10.seconds, interval = 20.millis)
 
   private implicit val typedSystem: ActorSystem[Nothing] = ActorSystem(Behaviors.empty, "google-sheets-source-flow-spec")
   private implicit val ec: ExecutionContext              = typedSystem.executionContext
@@ -92,7 +95,7 @@ class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with BeforeAn
     val id = req.uri.path.toString.split("/").lift(3).getOrElse("")
     val response = id match {
       case "denied" => HttpResponse(StatusCodes.Unauthorized, entity = HttpEntity(ContentTypes.`application/json`, s"""{"error":"rejected ${auth.getOrElse("")}"}"""))
-      case "forbidden" => HttpResponse(StatusCodes.Forbidden, entity = HttpEntity(ContentTypes.`application/json`, s"""{"error":"rejected ${auth.getOrElse("")}"}"""))
+      case "broken" => HttpResponse(StatusCodes.InternalServerError,entity = HttpEntity(ContentTypes.`application/json`, s"""{"error":"rejected ${auth.getOrElse("")}"}"""))
       case "empty"  => HttpResponse(entity = HttpEntity(ContentTypes.`application/json`, """{"range":"'Tab'!A1:C3","majorDimension":"ROWS"}"""))
       case "wide"   => sheetOf(columns = 1001, rows = 1)
       case "heavy"  => sheetOf(columns = 800, rows = 1000)
@@ -224,7 +227,8 @@ class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with BeforeAn
     }
 
     "never put the token in a fetch error, even when Google echoes it" in {
-      val created = create(ownerConnector, owner, id = "forbidden", name = "Forbidden").toOption.get
+      // HEL-2313: a `403` is answered with a fixed text, so the redaction proof uses a status that still quotes the reply.
+      val created = create(ownerConnector, owner, id = "broken", name = "Broken").toOption.get
       created.fetchError.get should include("[redacted]")
       created.fetchError.get should not include StubGoogleTokenClient.AccessToken1
       created.toString should not include StubGoogleTokenClient.AccessToken1
@@ -234,6 +238,9 @@ class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with BeforeAn
       val created = create(ownerConnector, owner, id = "denied", name = "Denied").toOption.get
       created.fetchError shouldBe Some(GoogleSheetsMessages.Reconnect)
       created.toString should not include StubGoogleTokenClient.AccessToken1
+      // HEL-2293: the refused token is refreshed at once, though the read does not wait for it. The shared grant is put back afterwards.
+      eventually(await(wiring.provider.accessTokenFor(owner.id)) shouldBe Right(StubGoogleTokenClient.AccessToken2))
+      await(grants.storeGrant(owner.id, StubGoogleTokenClient.RefreshToken1, StubGoogleTokenClient.AccessToken1, clock.now().plusSeconds(3600), GoogleSheetsScopes.Readonly))
     }
   }
 

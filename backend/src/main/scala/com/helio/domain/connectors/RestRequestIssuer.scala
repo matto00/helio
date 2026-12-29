@@ -277,7 +277,9 @@ private[connectors] final class RestRequestIssuer(
       request: HttpRequest,
       limit: Long = defaultLimit,
       connectorId: Option[String] = None,
-      deadline: FiniteDuration = ConnectionTestFailure.TestDeadline
+      deadline: FiniteDuration = ConnectionTestFailure.TestDeadline,
+      // HEL-2293: false keeps the excerpt of the reply out of the log line (Google's `400` repeats the tab's name there).
+      logExcerpt: Boolean = true
   ): Future[Either[String, Unit]] = {
     val result = Promise[Either[String, Unit]]()
     def timedOut(): Unit =
@@ -289,7 +291,7 @@ private[connectors] final class RestRequestIssuer(
         case Left(err) => Future.successful(Left(err))
         case Right(address) =>
           val left = (deadline - (System.nanoTime() - started).nanos).max(1.millis)
-          runTest(request, address, left, limit, connectorId)
+          runTest(request, address, left, limit, connectorId, logExcerpt)
       }
       .onComplete { outcome =>
         timer.cancel()
@@ -301,7 +303,7 @@ private[connectors] final class RestRequestIssuer(
     result.future
   }
 
-  private def runTest(request: HttpRequest, address: InetAddress, timeout: FiniteDuration, limit: Long, connectorId: Option[String]): Future[Either[String, Unit]] =
+  private def runTest(request: HttpRequest, address: InetAddress, timeout: FiniteDuration, limit: Long, connectorId: Option[String], logExcerpt: Boolean): Future[Either[String, Unit]] =
     PinnedExchange[Either[String, Unit]](request, address, timeout) { response =>
       val code = response.status.intValue()
       RestSignIn.mark(request, code)
@@ -311,7 +313,8 @@ private[connectors] final class RestRequestIssuer(
           val body        = prefix.utf8String
           val contentType = response.entity.contentType.mediaType.toString
           val location    = response.headers.find(_.lowercaseName == "location").map(_.value)
-          logFailure(request, connectorId, code.toString, contentKind(response.entity.contentType), ConnectionTestFailure.excerpt(body, prefix.length >= RemoteErrorText.MaxBodyBytes, request))
+          val excerpt     = if (logExcerpt) ConnectionTestFailure.excerpt(body, prefix.length >= RemoteErrorText.MaxBodyBytes, request) else ""
+          logFailure(request, connectorId, code.toString, contentKind(response.entity.contentType), excerpt)
           Left(ConnectionTestFailure.forStatus(code, contentType, body, location, request))
         }
     }.answer.recover {

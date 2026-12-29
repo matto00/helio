@@ -170,7 +170,9 @@ class GoogleSheetsShapeAndGuardSpec extends AnyWordSpec with Matchers {
     }
 
     "fail with a message naming the problem for a duplicate, blank or null header cell and for an array or object cell" in {
-      shaped("""[["id","id"],[1,2]]""").left.toOption.get should include("duplicate column 'id'")
+      shaped("""[["id","id"],[1,2]]""") shouldBe Left("The header cells 1 and 2 have the same name. Each column needs its own name")
+      // A name used three times reports its first two places.
+      shaped("""[["a","qty","b","qty","qty"],[1,2,3,4,5]]""") shouldBe Left("The header cells 2 and 4 have the same name. Each column needs its own name")
       shaped("""[["id",""],[1,2]]""").isLeft shouldBe true
       shaped("""[["id","  "],[1,2]]""").isLeft shouldBe true
       shaped("""[["id",null],[1,2]]""").isLeft shouldBe true

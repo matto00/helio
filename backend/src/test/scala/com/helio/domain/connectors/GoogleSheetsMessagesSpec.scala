@@ -14,11 +14,15 @@ import scala.collection.mutable
  *  of [[GoogleSheetsMessages]] read by reflection, and every sentence literal in the files that produce a Sheets read's errors. */
 class GoogleSheetsMessagesSpec extends AnyWordSpec with Matchers {
 
-  private val Where = "in Add source, under Google Sheets"
+  private val Where = "on the source's page, under Sources"
 
   private val refused = Seq(
     s"Google Sheets access was revoked or expired. The source's owner can reconnect Google Sheets $Where",
     s"Google Sheets is not connected. The source's owner can connect Google Sheets $Where",
+    "The Google account of the source's owner can't open this sheet. The source's owner can share the sheet with that account, or preview the source under Sources and reconnect Google Sheets with an account that can open it",
+    "Google Sheets can't find this sheet; it may have been deleted. The source's owner can restore it in Google Drive, or choose another sheet in the source's settings, under Sources",
+    "Google Sheets can't read this tab and range. The source's owner can check both in the source's settings, under Sources. An Excel file has to be saved as a Google Sheet first",
+    "The header cells 1 and 3 have the same name. Each column needs its own name",
     FeatureFlags.GoogleSheetsOffMessage,
     "This connector's OAuth provider is not supported",
     "Google Sheets reads are not configured on this server",
@@ -45,16 +49,15 @@ class GoogleSheetsMessagesSpec extends AnyWordSpec with Matchers {
     "domain/connectors/RestRowShape.scala"
   )
 
-  /** Every sentence those files may still write: the resolver's plain Connector and client-credentials texts, the text that quotes the sheet,
-   *  and log lines. */
+  /** Every sentence those files may still write: the resolver's plain Connector and client-credentials texts, and log lines. */
   private val Exempt = Set(
     "Connector not found",
     "Connector ${c.name} is a '${c.kind}' Connector; a REST source requires a '${DataSourceKind.RestApi}' Connector",
     "Connector ${c.name} is pending completion; a human must supply its credential before it can be used",
     "OAuth client credentials reads are not configured on this server",
     "Connector credential not found",
-    "The header row has a duplicate column '${echoed(duplicate)}'",
-    "Google Sheets connector token lookup failed ({})"
+    "Google Sheets connector token lookup failed ({})",
+    "A header row was refused: {}"
   )
 
   /** The string literals of Scala source, comments left out. A `//` inside a string is text, not a comment. */
@@ -111,28 +114,40 @@ class GoogleSheetsMessagesSpec extends AnyWordSpec with Matchers {
         s"HTTP 500: ${GoogleSheetsMessages.Reconnect}",
         GoogleSheetsMessages.NotConnected + " and more",
         "The header cell x is empty",
+        "The header cells salary and salary have the same name. Each column needs its own name",
         "The sheet's row 2 is not a list of cells: secret"
       ).foreach(text => withClue(text)(SourceReadLimits.isLimitError(text) shouldBe false))
     }
   }
 
+  /** Every text the object declares, by reflection, with the name it is declared under. */
+  private def declaredTexts: Seq[(String, String)] = {
+    val module  = GoogleSheetsMessages.getClass
+    val strings = classOf[String]
+    val fields = module.getDeclaredFields.toSeq.filter(_.getType == strings).map { f =>
+      f.setAccessible(true)
+      f.getName -> f.get(GoogleSheetsMessages).asInstanceOf[String]
+    }
+    val methods = module.getDeclaredMethods.toSeq.filter(m => m.getReturnType == strings).map { m =>
+      m.setAccessible(true)
+      val args: Seq[AnyRef] = m.getParameterTypes.toSeq.map {
+        case t if t == classOf[Int] => Int.box(7)
+        case t                      => fail(s"a text builder this spec cannot call: ${m.getName}($t)")
+      }
+      m.getName -> m.invoke(GoogleSheetsMessages, args: _*).asInstanceOf[String]
+    }
+    (fields ++ methods).filterNot { case (name, _) => PartsOfAMessage(name.split('$').last) }
+  }
+
   "GoogleSheetsMessages" should {
+    // The source's page looks for these words to decide whether to offer Reconnect (`GoogleSheetsConnectionNotice`).
+    "say to reconnect Google Sheets in exactly the two texts that reconnecting can cure" in {
+      declaredTexts.map(_._2).filter(_.contains("reconnect Google Sheets")).toSet shouldBe
+        Set(GoogleSheetsMessages.Reconnect, GoogleSheetsMessages.NoAccess)
+    }
+
     "recognise every text it declares" in {
-      val module  = GoogleSheetsMessages.getClass
-      val strings = classOf[String]
-      val fields = module.getDeclaredFields.toSeq.filter(_.getType == strings).map { f =>
-        f.setAccessible(true)
-        f.getName -> f.get(GoogleSheetsMessages).asInstanceOf[String]
-      }
-      val methods = module.getDeclaredMethods.toSeq.filter(m => m.getReturnType == strings).map { m =>
-        m.setAccessible(true)
-        val args: Seq[AnyRef] = m.getParameterTypes.toSeq.map {
-          case t if t == classOf[Int] => Int.box(7)
-          case t                      => fail(s"a text builder this spec cannot call: ${m.getName}($t)")
-        }
-        m.getName -> m.invoke(GoogleSheetsMessages, args: _*).asInstanceOf[String]
-      }
-      val texts = (fields ++ methods).filterNot { case (name, _) => PartsOfAMessage(name.split('$').last) }
+      val texts = declaredTexts
       texts.map(_._2).distinct.size shouldBe refused.size + 1
       texts.foreach { case (name, text) => withClue(s"$name = $text: ")(GoogleSheetsMessages.isMessage(text) shouldBe true) }
     }

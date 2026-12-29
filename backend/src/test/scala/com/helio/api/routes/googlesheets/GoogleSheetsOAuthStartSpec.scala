@@ -25,7 +25,8 @@ class GoogleSheetsOAuthStartSpec extends AnyWordSpec with Matchers with GoogleSh
       val q = startFlow()
       q("scope") shouldBe "https://www.googleapis.com/auth/spreadsheets.readonly"
       q("access_type") shouldBe "offline"
-      q("prompt") shouldBe "consent"
+      // HEL-2293 D3a: the user chooses the account every time.
+      q("prompt") shouldBe "select_account consent"
       q("response_type") shouldBe "code"
       q("code_challenge_method") shouldBe "S256"
       q("client_id") shouldBe "test-client"
