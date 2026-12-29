@@ -2,6 +2,7 @@ import { writeFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { registerAndLogin } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
+import { cells } from "./support/nightly";
 import { deleteExact } from "./support/remountBurstSeed";
 import { waitForWebFonts } from "./support/webFonts";
 import {
@@ -148,191 +149,195 @@ async function openDashboard(page: Page, id: string, width: number) {
 
 const VIEWPORTS = [1504, 1900];
 // One theme: geometry only (themeSizeParity.css.test.ts keeps themes size-free).
-for (const theme of ["light"] as const) {
+// sweep: the other theme runs nightly
+for (const theme of cells(["light"], ["dark"])) {
   for (const width of VIEWPORTS) {
-    test(`HEL-1444 canvas floors, containment, title, y-axis @${width}px (${theme})`, async ({
-      page,
-      request,
-    }) => {
-      test.setTimeout(300_000);
-      await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
-      const { email } = await registerAndLogin(page, request, {
-        prefix: "hel1444",
-        label: `${theme}-${width}`,
-        displayName: "HEL-1444",
-        isolate: true,
-      });
-      const list = variants();
-      const ids = await seed(request, list);
-      console.log(`[HEL-1444 e2e] user ${email} created ${JSON.stringify(ids)}`);
-      const all: Record<string, unknown> = {};
-      try {
-        await openDashboard(page, ids.dashboard, width);
-        for (const v of list) {
-          const card = page.locator(".react-grid-item", { hasText: titleOf(v) });
-          await card.scrollIntoViewIfNeeded();
-          await page.mouse.move(0, 0);
-          await page.waitForTimeout(200);
-          // The bar and header heights are font-metric dependent (the stacked bar is 57px with the web fonts, 58px in the
-          // fallback faces): measure only once the swap has landed (HEL-1613).
-          await waitForWebFonts(card);
-          const m = await measure(card);
-          const y = isOne(v) && v.h === 4 ? await yAxisProbe(card) : null;
-          all[v.tag] = { m, y };
-          const tag = `${theme}-${width}-${v.tag}`;
-          await card.screenshot({ path: evidencePath("HEL-1444", `card-${tag}.png`) });
-          const where = `${v.tag} @${width} ${theme}`;
-          const { content, canvas, footer, top, bar, annotation, footnotes } = m;
-          expect(content && canvas && footer && top, `${where}: regions present`).toBeTruthy();
+    test(
+      `HEL-1444 canvas floors, containment, title, y-axis @${width}px (${theme})`,
+      {
+        tag: "@nightly",
+      },
+      async ({ page, request }) => {
+        test.setTimeout(300_000);
+        await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
+        const { email } = await registerAndLogin(page, request, {
+          prefix: "hel1444",
+          label: `${theme}-${width}`,
+          displayName: "HEL-1444",
+          isolate: true,
+        });
+        const list = variants();
+        const ids = await seed(request, list);
+        console.log(`[HEL-1444 e2e] user ${email} created ${JSON.stringify(ids)}`);
+        const all: Record<string, unknown> = {};
+        try {
+          await openDashboard(page, ids.dashboard, width);
+          for (const v of list) {
+            const card = page.locator(".react-grid-item", { hasText: titleOf(v) });
+            await card.scrollIntoViewIfNeeded();
+            await page.mouse.move(0, 0);
+            await page.waitForTimeout(200);
+            // The bar and header heights are font-metric dependent (the stacked bar is 57px with the web fonts, 58px in the
+            // fallback faces): measure only once the swap has landed (HEL-1613).
+            await waitForWebFonts(card);
+            const m = await measure(card);
+            const y = isOne(v) && v.h === 4 ? await yAxisProbe(card) : null;
+            all[v.tag] = { m, y };
+            const tag = `${theme}-${width}-${v.tag}`;
+            await card.screenshot({ path: evidencePath("HEL-1444", `card-${tag}.png`) });
+            const where = `${v.tag} @${width} ${theme}`;
+            const { content, canvas, footer, top, bar, annotation, footnotes } = m;
+            expect(content && canvas && footer && top, `${where}: regions present`).toBeTruthy();
 
-          // Containment: nothing overlaps the header, the control bar or the footer.
-          expect
-            .soft(canvas!.top, `${where}: canvas inside content`)
-            .toBeGreaterThanOrEqual(content!.top - TOL);
-          for (const [n, r] of [
-            ["canvas", canvas!],
-            ...(annotation ? ([["annotation", annotation]] as const) : []),
-            ...footnotes.map((f, i) => [`note${i}`, f] as const),
-          ] as const) {
+            // Containment: nothing overlaps the header, the control bar or the footer.
             expect
-              .soft(r.bottom, `${where}: ${n} ends inside content`)
-              .toBeLessThanOrEqual(content!.bottom + TOL);
-          }
-          expect
-            .soft(content!.top, `${where}: content below header`)
-            .toBeGreaterThanOrEqual(top!.bottom - TOL);
-          if (bar) {
+              .soft(canvas!.top, `${where}: canvas inside content`)
+              .toBeGreaterThanOrEqual(content!.top - TOL);
+            for (const [n, r] of [
+              ["canvas", canvas!],
+              ...(annotation ? ([["annotation", annotation]] as const) : []),
+              ...footnotes.map((f, i) => [`note${i}`, f] as const),
+            ] as const) {
+              expect
+                .soft(r.bottom, `${where}: ${n} ends inside content`)
+                .toBeLessThanOrEqual(content!.bottom + TOL);
+            }
             expect
-              .soft(content!.top, `${where}: content below bar`)
-              .toBeGreaterThanOrEqual(bar.bottom - TOL);
-          }
-          expect
-            .soft(content!.bottom, `${where}: content above footer`)
-            .toBeLessThanOrEqual(footer!.top + TOL);
-          expect
-            .soft(m.footerOverrunPx, `${where}: footer within card content box`)
-            .toBeLessThanOrEqual(TOL);
+              .soft(content!.top, `${where}: content below header`)
+              .toBeGreaterThanOrEqual(top!.bottom - TOL);
+            if (bar) {
+              expect
+                .soft(content!.top, `${where}: content below bar`)
+                .toBeGreaterThanOrEqual(bar.bottom - TOL);
+            }
+            expect
+              .soft(content!.bottom, `${where}: content above footer`)
+              .toBeLessThanOrEqual(footer!.top + TOL);
+            expect
+              .soft(m.footerOverrunPx, `${where}: footer within card content box`)
+              .toBeLessThanOrEqual(TOL);
 
-          // Title tooltip + accessible name (item 2).
-          expect.soft(m.titleAttr, `${where}: title tooltip`).toBe(titleOf(v));
-          await expect
-            .soft(
-              card.getByRole("heading", { name: titleOf(v), exact: true }),
-              `${where}: accessible name`,
-            )
-            .toHaveCount(1);
-
-          if (v.h === 5) {
-            // Taller cards are unchanged: annotation visible, two-line clamp, label above input.
-            expect.soft(annotation!.height, `${where}: annotation visible`).toBeGreaterThan(8);
-            expect.soft(annotation!.lines, `${where}: two-line clamp kept`).toBe(2);
-            expect
-              .soft(m.label!.bottom, `${where}: label above input`)
-              .toBeLessThanOrEqual(m.input!.top + TOL);
-            continue;
-          }
-
-          if (v.ctl === "two" || v.ctl === "range") {
-            const base = MAIN_BAR_HEIGHT[v.ctl][v.w];
-            console.log(`[HEL-1444 bar ${where}] ${bar!.height}px (main ${base})`);
-            expect
-              .soft(bar!.height, `${where}: bar no taller than main`)
-              .toBeLessThanOrEqual(base + TOL);
-            expect
-              .soft(m.label!.bottom, `${where}: label above input`)
-              .toBeLessThanOrEqual(m.input!.top + TOL);
-            continue;
-          }
-
-          // Footnotes: one line each; the annotation yields (sr-only) only at w=2 with a bar.
-          const hidesAnnotation = v.w === 2 && isOne(v);
-          for (const [i, f] of footnotes.entries()) {
-            expect.soft(f.height, `${where}: note${i} visible`).toBeGreaterThan(8);
-            expect.soft(f.lines, `${where}: note${i} one line`).toBe(1);
-          }
-          if (hidesAnnotation) {
-            expect
-              .soft(annotation!.height, `${where}: annotation visually hidden`)
-              .toBeLessThanOrEqual(2);
+            // Title tooltip + accessible name (item 2).
+            expect.soft(m.titleAttr, `${where}: title tooltip`).toBe(titleOf(v));
             await expect
               .soft(
-                card.getByText(ANNOTATION, { exact: true }),
-                `${where}: annotation kept for assistive tech`,
+                card.getByRole("heading", { name: titleOf(v), exact: true }),
+                `${where}: accessible name`,
               )
               .toHaveCount(1);
-          } else {
-            expect.soft(annotation!.height, `${where}: annotation visible`).toBeGreaterThan(8);
-            expect.soft(annotation!.lines, `${where}: annotation one line`).toBe(1);
+
+            if (v.h === 5) {
+              // Taller cards are unchanged: annotation visible, two-line clamp, label above input.
+              expect.soft(annotation!.height, `${where}: annotation visible`).toBeGreaterThan(8);
+              expect.soft(annotation!.lines, `${where}: two-line clamp kept`).toBe(2);
+              expect
+                .soft(m.label!.bottom, `${where}: label above input`)
+                .toBeLessThanOrEqual(m.input!.top + TOL);
+              continue;
+            }
+
+            if (v.ctl === "two" || v.ctl === "range") {
+              const base = MAIN_BAR_HEIGHT[v.ctl][v.w];
+              console.log(`[HEL-1444 bar ${where}] ${bar!.height}px (main ${base})`);
+              expect
+                .soft(bar!.height, `${where}: bar no taller than main`)
+                .toBeLessThanOrEqual(base + TOL);
+              expect
+                .soft(m.label!.bottom, `${where}: label above input`)
+                .toBeLessThanOrEqual(m.input!.top + TOL);
+              continue;
+            }
+
+            // Footnotes: one line each; the annotation yields (sr-only) only at w=2 with a bar.
+            const hidesAnnotation = v.w === 2 && isOne(v);
+            for (const [i, f] of footnotes.entries()) {
+              expect.soft(f.height, `${where}: note${i} visible`).toBeGreaterThan(8);
+              expect.soft(f.lines, `${where}: note${i} one line`).toBe(1);
+            }
+            if (hidesAnnotation) {
+              expect
+                .soft(annotation!.height, `${where}: annotation visually hidden`)
+                .toBeLessThanOrEqual(2);
+              await expect
+                .soft(
+                  card.getByText(ANNOTATION, { exact: true }),
+                  `${where}: annotation kept for assistive tech`,
+                )
+                .toHaveCount(1);
+            } else {
+              expect.soft(annotation!.height, `${where}: annotation visible`).toBeGreaterThan(8);
+              expect.soft(annotation!.lines, `${where}: annotation one line`).toBe(1);
+            }
+
+            const floors = isOne(v) ? FLOOR.ctl : FLOOR.plain;
+            const floor = v.kind === "hist" ? floors.three : floors.two;
+            expect.soft(canvas!.height, `${where}: canvas height`).toBeGreaterThanOrEqual(floor);
+
+            if (isOne(v)) {
+              // The label sits beside its input on one row, inside the bar.
+              const { label, input } = m;
+              const mid = (label!.top + label!.bottom) / 2;
+              expect
+                .soft(mid, `${where}: label on the input's row`)
+                .toBeGreaterThanOrEqual(input!.top - TOL);
+              expect
+                .soft(mid, `${where}: label on the input's row`)
+                .toBeLessThanOrEqual(input!.bottom + TOL);
+              expect.soft(m.labelClipped, `${where}: label text is not truncated`).toBe(false);
+              expect
+                .soft(label!.right, `${where}: label left of input`)
+                .toBeLessThanOrEqual(input!.left + TOL);
+              expect
+                .soft(input!.right, `${where}: input inside bar`)
+                .toBeLessThanOrEqual(bar!.right + TOL);
+            }
           }
 
-          const floors = isOne(v) ? FLOOR.ctl : FLOOR.plain;
-          const floor = v.kind === "hist" ? floors.three : floors.two;
-          expect.soft(canvas!.height, `${where}: canvas height`).toBeGreaterThanOrEqual(floor);
-
-          if (isOne(v)) {
-            // The label sits beside its input on one row, inside the bar.
-            const { label, input } = m;
-            const mid = (label!.top + label!.bottom) / 2;
+          // Value axis (C2): the labels ECharts draws never overprint; at least one is drawn, and when two fit
+          // (a plot area of at least one label pitch) the axis minimum and maximum are both labelled.
+          for (const v of list.filter((x) => isOne(x) && x.h === 4)) {
+            const probe = (all[v.tag] as { y: YAxisProbe }).y;
+            const where = `${v.tag} @${width} ${theme}`;
+            expect(probe, `${where}: y axis readable`).not.toBeNull();
+            const drawn = probe!.drawn;
             expect
-              .soft(mid, `${where}: label on the input's row`)
-              .toBeGreaterThanOrEqual(input!.top - TOL);
-            expect
-              .soft(mid, `${where}: label on the input's row`)
-              .toBeLessThanOrEqual(input!.bottom + TOL);
-            expect.soft(m.labelClipped, `${where}: label text is not truncated`).toBe(false);
-            expect
-              .soft(label!.right, `${where}: label left of input`)
-              .toBeLessThanOrEqual(input!.left + TOL);
-            expect
-              .soft(input!.right, `${where}: input inside bar`)
-              .toBeLessThanOrEqual(bar!.right + TOL);
+              .soft(drawn.length, `${where}: at least one y label drawn`)
+              .toBeGreaterThanOrEqual(1);
+            // zrender's text rect is only ~6px tall for 10px text (the glyph ink), so comparing rects hides
+            // labels whose line boxes overlap (HEL-1444 cycle 2: "60/30/0" drawn 7.5px apart passed). Drawn
+            // labels must be at least one font line box (1.2 x the font size) apart, top to top.
+            const lineBox = Math.ceil(probe!.fontSize * 1.2);
+            for (let i = 1; i < drawn.length; i++) {
+              expect
+                .soft(
+                  drawn[i].top - drawn[i - 1].top,
+                  `${where}: y labels ${JSON.stringify(drawn)} closer than a ${lineBox}px line box`,
+                )
+                .toBeGreaterThanOrEqual(lineBox - 0.01);
+            }
+            // Two labels fit when the plot area is at least one label pitch (12px for the 10px font).
+            if (probe!.ticks.length >= 2 && probe!.plotHeight >= 12) {
+              const texts = drawn.map((d) => d.text);
+              expect.soft(texts, `${where}: axis min labelled`).toContain(String(probe!.ticks[0]));
+              expect
+                .soft(texts, `${where}: axis max labelled`)
+                .toContain(String(probe!.ticks[probe!.ticks.length - 1]));
+            }
+          }
+          writeFileSync(
+            evidencePath("HEL-1444", `measure-${theme}-${width}.json`),
+            JSON.stringify(all, null, 2),
+          );
+        } finally {
+          await deleteExact(request, `/api/dashboards/${ids.dashboard}`);
+          await deleteExact(request, `/api/pipelines/${ids.pipeline}`);
+          await deleteExact(request, `/api/data-sources/${ids.source}`);
+          if (ids.extra) {
+            await deleteExact(request, `/api/pipelines/${ids.extra.pipeline}`);
+            await deleteExact(request, `/api/data-sources/${ids.extra.source}`);
           }
         }
-
-        // Value axis (C2): the labels ECharts draws never overprint; at least one is drawn, and when two fit
-        // (a plot area of at least one label pitch) the axis minimum and maximum are both labelled.
-        for (const v of list.filter((x) => isOne(x) && x.h === 4)) {
-          const probe = (all[v.tag] as { y: YAxisProbe }).y;
-          const where = `${v.tag} @${width} ${theme}`;
-          expect(probe, `${where}: y axis readable`).not.toBeNull();
-          const drawn = probe!.drawn;
-          expect
-            .soft(drawn.length, `${where}: at least one y label drawn`)
-            .toBeGreaterThanOrEqual(1);
-          // zrender's text rect is only ~6px tall for 10px text (the glyph ink), so comparing rects hides
-          // labels whose line boxes overlap (HEL-1444 cycle 2: "60/30/0" drawn 7.5px apart passed). Drawn
-          // labels must be at least one font line box (1.2 x the font size) apart, top to top.
-          const lineBox = Math.ceil(probe!.fontSize * 1.2);
-          for (let i = 1; i < drawn.length; i++) {
-            expect
-              .soft(
-                drawn[i].top - drawn[i - 1].top,
-                `${where}: y labels ${JSON.stringify(drawn)} closer than a ${lineBox}px line box`,
-              )
-              .toBeGreaterThanOrEqual(lineBox - 0.01);
-          }
-          // Two labels fit when the plot area is at least one label pitch (12px for the 10px font).
-          if (probe!.ticks.length >= 2 && probe!.plotHeight >= 12) {
-            const texts = drawn.map((d) => d.text);
-            expect.soft(texts, `${where}: axis min labelled`).toContain(String(probe!.ticks[0]));
-            expect
-              .soft(texts, `${where}: axis max labelled`)
-              .toContain(String(probe!.ticks[probe!.ticks.length - 1]));
-          }
-        }
-        writeFileSync(
-          evidencePath("HEL-1444", `measure-${theme}-${width}.json`),
-          JSON.stringify(all, null, 2),
-        );
-      } finally {
-        await deleteExact(request, `/api/dashboards/${ids.dashboard}`);
-        await deleteExact(request, `/api/pipelines/${ids.pipeline}`);
-        await deleteExact(request, `/api/data-sources/${ids.source}`);
-        if (ids.extra) {
-          await deleteExact(request, `/api/pipelines/${ids.extra.pipeline}`);
-          await deleteExact(request, `/api/data-sources/${ids.extra.source}`);
-        }
-      }
-    });
+      },
+    );
   }
 }

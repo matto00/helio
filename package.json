@@ -39,6 +39,7 @@
     "selftest:ci-e2e-compile-cache": "bash scripts/ci-e2e-compile-cache.selftest.sh",
     "selftest:cache-janitor": "node scripts/cache-janitor.selftest.mjs",
     "selftest:ci-main-reuse": "node scripts/ci-main-reuse.selftest.mjs",
+    "selftest:nightly": "node scripts/nightly.selftest.mjs",
     "selftest:ci-prune-sbt-cas": "node scripts/ci-prune-sbt-cas.selftest.mjs",
     "check:dependabot-auto-merge:selftest": "node scripts/check-dependabot-auto-merge.selftest.mjs",
     "check:repo-integrity": "node scripts/check-repo-integrity.mjs",

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { registerAndLogin } from "./support/auth";
+import { cells } from "./support/nightly";
 import { setPref } from "./support/hel1572-appearance-preferences";
 import { file, post, seedFolder, seedPipeline, seedSource } from "./support/resourceFolders";
 
@@ -115,9 +116,10 @@ async function measureRows(page: Page, path: PageKind): Promise<Measured> {
 
 for (const width of WIDTHS) {
   for (const density of DENSITIES) {
+    const desktop = width === 1280;
     // sweep: the header rule differs between desktop and the phone touch gate
-    for (const theme of [width === 1280 ? "light" : "dark"] as const) {
-      test.describe(`${width} px, ${density}, ${theme}`, () => {
+    for (const theme of cells([desktop ? "light" : "dark"], [desktop ? "dark" : "light"])) {
+      test.describe(`${width} px, ${density}, ${theme}`, { tag: "@nightly" }, () => {
         test.use({ viewport: { width, height: 900 } });
 
         test("folder header rows share one height and item rows keep theirs", async ({
@@ -197,8 +199,9 @@ for (const width of WIDTHS) {
   }
 }
 
-for (const theme of ["dark"] as const) {
-  test.describe(`phone sheet Unfiled alignment, ${theme}`, () => {
+// sweep: the other theme runs nightly
+for (const theme of cells(["dark"], ["light"])) {
+  test.describe(`phone sheet Unfiled alignment, ${theme}`, { tag: "@nightly" }, () => {
     test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
     test("the Unfiled title lines up with the folder row and its chevron", async ({

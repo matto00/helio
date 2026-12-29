@@ -1,13 +1,16 @@
-# HEL-1667: weekly slow lane for the e2e sweeps that PR CI skips behind HELIO_E2E_SLOW=1 (the 390/768 MAXIMAL phone
-# sweeps, HEL-1582 owner ruling, and the 768 every-step-kind C8 sweep, HEL-2299). Deliberately NOT a job in ci.yml: that would put it in ci-complete's needs and on every
-# PR. Setup steps are the shared .github/actions/e2e-setup composite action, the same one ci.yml's `e2e` job uses; the
-# postgres service and env block below mirror that job's (a composite action cannot hold them). Triggers: weekly cron,
-# manual dispatch, and a PR that edits this file or that action (proves the workflow before merge).
+# HEL-1667, HEL-2306: the nightly browser checks: the sweeps and the second-theme and extra-size copies that pull
+# requests do not run (tests tagged `@nightly`, gated on HELIO_E2E_SLOW=1). Deliberately NOT a job in ci.yml: that
+# would put it in ci-complete's needs and on every PR. A red night opens a Linear ticket; `nightly-result` of a commit
+# is what scripts/release/cut-release.sh asks for. Setup steps are the shared .github/actions/e2e-setup composite
+# action, the same one ci.yml's `e2e` job uses; the postgres service and env block below mirror that job's (a composite
+# action cannot hold them). Triggers: two nightly crons (the second is a spare for a dropped first one), manual
+# dispatch, and a PR that edits this file or that action (proves the workflow before merge).
 name: e2e-slow
 
 on:
   schedule:
-    - cron: "17 10 * * 1"
+    - cron: "37 3 * * *"
+    - cron: "37 7 * * *"
   workflow_dispatch:
   pull_request:
     paths:
@@ -18,17 +21,37 @@ on:
 permissions:
   contents: read
 
-# A weekly run and a manual run must never cancel each other.
+# Nightly and manual runs must never cancel each other.
 concurrency:
   group: e2e-slow-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  e2e-slow:
+  # A scheduled run of a commit that another nightly run has tested (or is testing) does nothing.
+  decide:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/nightly/decide.mjs
+
+  sweep:
+    needs: decide
+    # A failed or odd `decide` runs the tests: only the word "false" skips them.
+    if: "!cancelled() && needs.decide.outputs.run != 'false'"
     # HEL-1709: pinned off ubuntu-latest (now 26.04): Playwright 1.55.1 has no 26.04 browser/deps support, so `playwright install`
     # fails there. Revisit when Playwright is bumped to a release that supports 26.04.
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     services:
       postgres:
         image: mirror.gcr.io/library/postgres:16
@@ -63,12 +86,12 @@ jobs:
         with:
           fetch-depth: 2
       - uses: ./.github/actions/e2e-setup
-      # Whole files: the gated MAXIMAL tests plus their cheap ungated siblings. CI=true (set by Actions) makes
-      # playwright.config.ts write test-results/results.json for the guard below.
-      - name: Run slow-gated sweeps (HELIO_E2E_SLOW=1)
+      # CI=true (set by Actions) makes playwright.config.ts write test-results/results.json for the guard below and
+      # name failed tests in an annotation.
+      - name: Run the nightly tests (HELIO_E2E_SLOW=1)
         env:
           HELIO_E2E_SLOW: "1"
-        run: npx playwright test e2e/hel1582-sweep-390.spec.ts e2e/hel1582-sweep-768.spec.ts
+        run: npx playwright test --grep @nightly --shard=${{ matrix.shard }}/${{ strategy.job-total }}
       # A renamed or broken gate must not produce a green run that exercised nothing.
       - name: Guard - fail if any selected test was skipped or none ran
         if: always()
@@ -77,7 +100,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-json-e2e-slow
+          name: playwright-json-e2e-slow-${{ matrix.shard }}
           path: test-results/results.json
           if-no-files-found: ignore
           retention-days: 14
@@ -85,9 +108,75 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report-e2e-slow
+          name: playwright-report-e2e-slow-${{ matrix.shard }}
           path: |
             test-results/
             /tmp/backend.log
             /tmp/frontend.log
           retention-days: 7
+
+  # THIS job's conclusion is the nightly result of the commit (scripts/nightly/results.mjs reads it by name). Red
+  # unless every leg succeeded; skipped on a skipped night, so no result can be read from that.
+  nightly-result:
+    needs: [decide, sweep]
+    if: "!cancelled() && needs.decide.outputs.run != 'false'"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Red unless every leg passed
+        env:
+          SWEEP: ${{ needs.sweep.result }}
+        run: test "$SWEEP" = success
+
+  # Reads GitHub only, holds no key. On a pull request it only prints.
+  gather:
+    needs: nightly-result
+    if: "!cancelled()"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: The red night to report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/nightly/gather.mjs red
+      - name: Tests that failed and then passed
+        if: "!cancelled()"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/nightly/gather.mjs flaky
+      - name: Hand the two files to the ticket job
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: nightly-findings
+          path: nightly-out/
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 14
+
+  # The only job with the Linear key. It runs on main from the schedule or a manual start, checks out scripts/nightly
+  # only and runs no test code. Test names and commit titles reach it in files.
+  tickets:
+    needs: [nightly-result, gather]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts/nightly
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: nightly-findings
+          path: nightly-out
+      - name: Open or update the Linear tickets
+        env:
+          LINEAR_CI_API_KEY: ${{ secrets.LINEAR_CI_API_KEY }}
+          NIGHTLY_RESULT: ${{ needs.nightly-result.result }}
+        run: node scripts/nightly/tickets.mjs

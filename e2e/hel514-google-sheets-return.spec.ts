@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { registerUser } from "./support/auth";
+import { cells } from "./support/nightly";
 import {
   AUTH,
   registerSheetsOwner,
@@ -22,85 +23,97 @@ import {
 // The round trip reads no colour: one theme per size.
 for (const vp of VIEWPORTS) {
   test.describe(`HEL-514 Google Sheets source, ${vp.name}`, () => {
-    test("round trip: values return after Google, a failed read offers Reconnect, a good read closes", async ({
-      page,
-      request,
-    }) => {
-      test.setTimeout(180_000);
-      await registerSheetsOwner(page, request, {
-        ...AUTH,
-        label: `trip-${vp.name}`,
-        isolate: true,
-      });
-      await page.setViewportSize(vp.size);
-      await createSheetsConnector(request);
-      const grant = { on: false };
-      await stubGoogle(page, grant);
-      let creates = 0;
-      page.on("request", (req) => {
-        if (req.method() === "POST" && new URL(req.url()).pathname === "/api/sources") creates += 1;
-      });
-
-      // sweep: desktop and phone use different modal layouts
-      for (const theme of [vp.name === "desktop" ? "light" : "dark"] as const) {
-        grant.on = false;
-        creates = 0;
-        const name = `Orders ${vp.name} ${theme}`;
-        await openSheetsForm(page, theme);
-        await fillSheetsForm(page, name);
-
-        // Back from Google (the landing wait is armed before the click, HEL-2233): the Add source modal is open again with what
-        // they typed, and the grant now reads connected.
-        await connectAndReturn(page);
-        await expect(page.getByLabel("Spreadsheet")).toHaveValue(SHEET_URL);
-        await expect(page.getByLabel("Tab")).toHaveValue("Sheet1");
-        await expect(page.getByLabel("Range")).toHaveValue("A1:D10");
-        await expect(page.locator("#source-name-brand")).toHaveValue(name);
-        await expect(page.getByText("Google Sheets is connected.")).toBeVisible();
-        await shot(page, `${vp.name}-${theme}-returned`);
-        expect(await horizontalOverflow(page), `${theme} returned overflow`).toBeLessThanOrEqual(0);
-
-        // Real backend, no real grant: the source is created and the read fails with the server's own text.
-        const created = page.waitForResponse(
-          (r) => r.request().method() === "POST" && new URL(r.url()).pathname === "/api/sources",
-        );
-        await page.getByRole("button", { name: "Create source" }).click();
-        const body = (await (await created).json()) as { fetchError?: string };
-        expect(body.fetchError, "the real backend reports the unread sheet").toBeTruthy();
-        await expect(page.getByText("Created, but the sheet could not be read yet:")).toBeVisible();
-        await expect(page.getByText(body.fetchError as string)).toBeVisible();
-        await expect(page.getByRole("button", { name: "Reconnect Google Sheets" })).toBeVisible();
-        await expect(page.getByRole("button", { name: "Create source" })).toHaveCount(0);
-        expect(creates, "Create is never offered a second time").toBe(1);
-        await shot(page, `${vp.name}-${theme}-unread`);
-        expect(await horizontalOverflow(page), `${theme} unread overflow`).toBeLessThanOrEqual(0);
-        await page
-          .getByRole("dialog")
-          .getByRole("button", { name: "Close", exact: true })
-          .last()
-          .click();
-        await expect(page.getByRole("dialog")).toHaveCount(0);
-
-        // A good read (the create answer is the real one with the read failure removed): the toast, and the modal closes.
-        await page.route("**/api/sources", async (route) => {
-          if (route.request().method() !== "POST") return route.fallback();
-          const real = await route.fetch();
-          const json = (await real.json()) as { fetchError?: string };
-          delete json.fetchError;
-          return route.fulfill({ response: real, json });
+    test(
+      "round trip: values return after Google, a failed read offers Reconnect, a good read closes",
+      {
+        tag: "@nightly",
+      },
+      async ({ page, request }) => {
+        test.setTimeout(180_000);
+        await registerSheetsOwner(page, request, {
+          ...AUTH,
+          label: `trip-${vp.name}`,
+          isolate: true,
         });
-        await openSheetsForm(page, theme);
-        await fillSheetsForm(page, `${name} ok`);
-        await expect(page.getByText("Google Sheets is connected.")).toBeVisible();
-        await page.getByRole("button", { name: "Create source" }).click();
-        await expect(
-          page.getByLabel("Notifications").getByText(`Data source "${name} ok" created.`),
-        ).toBeVisible();
-        await expect(page.getByRole("dialog")).toHaveCount(0);
-        await shot(page, `${vp.name}-${theme}-created`);
-        await page.unroute("**/api/sources");
-      }
-    });
+        await page.setViewportSize(vp.size);
+        await createSheetsConnector(request);
+        const grant = { on: false };
+        await stubGoogle(page, grant);
+        let creates = 0;
+        page.on("request", (req) => {
+          if (req.method() === "POST" && new URL(req.url()).pathname === "/api/sources")
+            creates += 1;
+        });
+
+        const desktop = vp.name === "desktop";
+        // sweep: desktop and phone use different modal layouts
+        for (const theme of cells<"light" | "dark">(
+          [desktop ? "light" : "dark"],
+          [desktop ? "dark" : "light"],
+        )) {
+          grant.on = false;
+          creates = 0;
+          const name = `Orders ${vp.name} ${theme}`;
+          await openSheetsForm(page, theme);
+          await fillSheetsForm(page, name);
+
+          // Back from Google (the landing wait is armed before the click, HEL-2233): the Add source modal is open again with what
+          // they typed, and the grant now reads connected.
+          await connectAndReturn(page);
+          await expect(page.getByLabel("Spreadsheet")).toHaveValue(SHEET_URL);
+          await expect(page.getByLabel("Tab")).toHaveValue("Sheet1");
+          await expect(page.getByLabel("Range")).toHaveValue("A1:D10");
+          await expect(page.locator("#source-name-brand")).toHaveValue(name);
+          await expect(page.getByText("Google Sheets is connected.")).toBeVisible();
+          await shot(page, `${vp.name}-${theme}-returned`);
+          expect(await horizontalOverflow(page), `${theme} returned overflow`).toBeLessThanOrEqual(
+            0,
+          );
+
+          // Real backend, no real grant: the source is created and the read fails with the server's own text.
+          const created = page.waitForResponse(
+            (r) => r.request().method() === "POST" && new URL(r.url()).pathname === "/api/sources",
+          );
+          await page.getByRole("button", { name: "Create source" }).click();
+          const body = (await (await created).json()) as { fetchError?: string };
+          expect(body.fetchError, "the real backend reports the unread sheet").toBeTruthy();
+          await expect(
+            page.getByText("Created, but the sheet could not be read yet:"),
+          ).toBeVisible();
+          await expect(page.getByText(body.fetchError as string)).toBeVisible();
+          await expect(page.getByRole("button", { name: "Reconnect Google Sheets" })).toBeVisible();
+          await expect(page.getByRole("button", { name: "Create source" })).toHaveCount(0);
+          expect(creates, "Create is never offered a second time").toBe(1);
+          await shot(page, `${vp.name}-${theme}-unread`);
+          expect(await horizontalOverflow(page), `${theme} unread overflow`).toBeLessThanOrEqual(0);
+          await page
+            .getByRole("dialog")
+            .getByRole("button", { name: "Close", exact: true })
+            .last()
+            .click();
+          await expect(page.getByRole("dialog")).toHaveCount(0);
+
+          // A good read (the create answer is the real one with the read failure removed): the toast, and the modal closes.
+          await page.route("**/api/sources", async (route) => {
+            if (route.request().method() !== "POST") return route.fallback();
+            const real = await route.fetch();
+            const json = (await real.json()) as { fetchError?: string };
+            delete json.fetchError;
+            return route.fulfill({ response: real, json });
+          });
+          await openSheetsForm(page, theme);
+          await fillSheetsForm(page, `${name} ok`);
+          await expect(page.getByText("Google Sheets is connected.")).toBeVisible();
+          await page.getByRole("button", { name: "Create source" }).click();
+          await expect(
+            page.getByLabel("Notifications").getByText(`Data source "${name} ok" created.`),
+          ).toBeVisible();
+          await expect(page.getByRole("dialog")).toHaveCount(0);
+          await shot(page, `${vp.name}-${theme}-created`);
+          await page.unroute("**/api/sources");
+        }
+      },
+    );
   });
 }
 

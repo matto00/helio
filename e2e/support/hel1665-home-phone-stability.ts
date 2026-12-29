@@ -89,70 +89,76 @@ export function lastSettled(samples: Sample[]): Sample {
 // The viewport x order matrix of the original spec, registered once per part (C18); PR CI runs it in one theme.
 export function describeHomeLoadMatrix(theme: "light" | "dark", order: Order) {
   // sweep: the sentence wraps and shell breakpoints are width limits
-  for (const viewport of VIEWPORTS) {
+  // 431 came in with HEL-2299 and never had a dark copy.
+  for (const viewport of VIEWPORTS.filter((v) => theme === "light" || v.width !== 431)) {
     const name = `${viewport.width}x${viewport.height} ${theme} ${order}`;
-    test(`Home load (${name}): the timeline and the shelf do not move`, async ({
-      page,
-      request,
-    }) => {
-      await setup(page, theme, viewport);
-      const label = `${viewport.width}${theme}${order === "summary-first" ? "s" : "d"}`;
-      await seedHome(page, request, label);
-      const { samples, shifts, start } = await loadHome(page, order);
-      const allFrames = samples.filter((s) => s.runsTop !== null);
-      const frames = samples.slice(start);
-      const settled = lastSettled(frames);
-      const lineHeight = await page.evaluate(() =>
-        parseFloat(getComputedStyle(document.querySelector(".home-opening__sentence")!).lineHeight),
-      );
-      const sentenceLines = Math.round(settled.sentenceH! / lineHeight);
-      const result = {
-        viewport,
-        theme,
-        order,
-        frames: frames.length,
-        framesBeforeLoadSeries: start,
-        fontSwapSpread: spread(samples.slice(0, start).map((s) => s.runsTop)),
-        fontsAtFirstFrame: allFrames[0].fonts,
-        fontsAtLastFrame: settled.fonts,
-        settledSentenceLines: sentenceLines,
-        runsTopSpread: spread(frames.map((s) => s.runsTop)),
-        contentTopSpread: spread(frames.map((s) => s.contentTop)),
-        shelfTopSpread: spread(frames.map((s) => s.shelfTop)),
-        shelfHeadHeightSpread: spread(frames.map((s) => s.shelfHeadH)),
-        shelfCardHeightSpread: spread(frames.map((s) => s.shelfCardH)),
-        runsHeadHeightSpread: spread(frames.map((s) => s.runsHeadH)),
-        openingHeightSpread: spread(frames.map((s) => s.openingH)),
-        runsTopSettled: settled.runsTop,
-        layoutShifts: shifts,
-      };
-      console.log(`HEL1665-SHIFT ${JSON.stringify(result)}`);
-      writeFileSync(
-        evidencePath(
-          "HEL-1665",
-          `shift-${viewport.width}x${viewport.height}-${theme}-${order}.json`,
-        ),
-        JSON.stringify(result, null, 2),
-      );
-      await page.screenshot({
-        path: evidencePath(
-          "HEL-1665",
-          `home-${viewport.width}x${viewport.height}-${theme}-${order}.png`,
-        ),
-      });
-      // Precondition: the settled sentence is the default one, with the default line count for this width.
-      expect(sentenceLines).toBe(viewport.sentenceLines);
-      expect(settled.link, "the settled shelf shows its All N link").toBe(true);
-      expect(settled.legend, "the settled runs card shows its legend").toBe(true);
-      // The cold-load web-font swap (`fontSwapSpread`): the metric-matched fallback faces (HEL-1678) keep it within
-      // 4px at every width here (measured 0 on CI-like noble + Liberation and on a DejaVu-only noble; base was 8-24).
-      // Already-cached fonts give 0, so this only fails on a real wide swap.
-      // Red proof: base in a DejaVu-class fallback environment (8 at 375-540, 22-26 at 620+); on a Liberation-only host
-      // base measures 3-4, so this assertion cannot go red there.
-      expect(result.fontSwapSpread, "cold-load font swap").toBeLessThanOrEqual(4);
-      expect(result.runsTopSpread, "runs card top").toBeLessThanOrEqual(TOLERANCE);
-      expect(result.contentTopSpread, "runs card content start").toBeLessThanOrEqual(TOLERANCE);
-      expect(result.shelfTopSpread, "shelf top").toBeLessThanOrEqual(TOLERANCE);
-    });
+    // Only the dark matrix is nightly; the light one runs on pull requests.
+    const tag = theme === "dark" ? ["@nightly"] : [];
+    test(
+      `Home load (${name}): the timeline and the shelf do not move`,
+      { tag },
+      async ({ page, request }) => {
+        await setup(page, theme, viewport);
+        const label = `${viewport.width}${theme}${order === "summary-first" ? "s" : "d"}`;
+        await seedHome(page, request, label);
+        const { samples, shifts, start } = await loadHome(page, order);
+        const allFrames = samples.filter((s) => s.runsTop !== null);
+        const frames = samples.slice(start);
+        const settled = lastSettled(frames);
+        const lineHeight = await page.evaluate(() =>
+          parseFloat(
+            getComputedStyle(document.querySelector(".home-opening__sentence")!).lineHeight,
+          ),
+        );
+        const sentenceLines = Math.round(settled.sentenceH! / lineHeight);
+        const result = {
+          viewport,
+          theme,
+          order,
+          frames: frames.length,
+          framesBeforeLoadSeries: start,
+          fontSwapSpread: spread(samples.slice(0, start).map((s) => s.runsTop)),
+          fontsAtFirstFrame: allFrames[0].fonts,
+          fontsAtLastFrame: settled.fonts,
+          settledSentenceLines: sentenceLines,
+          runsTopSpread: spread(frames.map((s) => s.runsTop)),
+          contentTopSpread: spread(frames.map((s) => s.contentTop)),
+          shelfTopSpread: spread(frames.map((s) => s.shelfTop)),
+          shelfHeadHeightSpread: spread(frames.map((s) => s.shelfHeadH)),
+          shelfCardHeightSpread: spread(frames.map((s) => s.shelfCardH)),
+          runsHeadHeightSpread: spread(frames.map((s) => s.runsHeadH)),
+          openingHeightSpread: spread(frames.map((s) => s.openingH)),
+          runsTopSettled: settled.runsTop,
+          layoutShifts: shifts,
+        };
+        console.log(`HEL1665-SHIFT ${JSON.stringify(result)}`);
+        writeFileSync(
+          evidencePath(
+            "HEL-1665",
+            `shift-${viewport.width}x${viewport.height}-${theme}-${order}.json`,
+          ),
+          JSON.stringify(result, null, 2),
+        );
+        await page.screenshot({
+          path: evidencePath(
+            "HEL-1665",
+            `home-${viewport.width}x${viewport.height}-${theme}-${order}.png`,
+          ),
+        });
+        // Precondition: the settled sentence is the default one, with the default line count for this width.
+        expect(sentenceLines).toBe(viewport.sentenceLines);
+        expect(settled.link, "the settled shelf shows its All N link").toBe(true);
+        expect(settled.legend, "the settled runs card shows its legend").toBe(true);
+        // The cold-load web-font swap (`fontSwapSpread`): the metric-matched fallback faces (HEL-1678) keep it within
+        // 4px at every width here (measured 0 on CI-like noble + Liberation and on a DejaVu-only noble; base was 8-24).
+        // Already-cached fonts give 0, so this only fails on a real wide swap.
+        // Red proof: base in a DejaVu-class fallback environment (8 at 375-540, 22-26 at 620+); on a Liberation-only host
+        // base measures 3-4, so this assertion cannot go red there.
+        expect(result.fontSwapSpread, "cold-load font swap").toBeLessThanOrEqual(4);
+        expect(result.runsTopSpread, "runs card top").toBeLessThanOrEqual(TOLERANCE);
+        expect(result.contentTopSpread, "runs card content start").toBeLessThanOrEqual(TOLERANCE);
+        expect(result.shelfTopSpread, "shelf top").toBeLessThanOrEqual(TOLERANCE);
+      },
+    );
   }
 }

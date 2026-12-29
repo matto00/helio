@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { registerAndLogin } from "./support/auth";
+import { cells } from "./support/nightly";
 import { file, post, seedFolder, seedPipeline, seedSource } from "./support/resourceFolders";
 
 // HEL-2078 review: the overview tables must not change outside the phone width except for the folder header, and no page
@@ -13,7 +14,7 @@ test.describe.configure({ mode: "parallel", timeout: 90_000 });
 
 const AUTH = { prefix: "hel2078w", displayName: "HEL-2078 widths" } as const;
 // Geometry only: one theme.
-const THEMES = ["light"] as const;
+const THEMES = cells(["light"], ["dark"]);
 const WIDTHS = [390, 700, 768, 1100, 1280] as const;
 
 /** How far the sources table scrolls sideways at each width, as measured on base before this change. */
@@ -33,9 +34,10 @@ async function pageOverflow(page: Page) {
   });
 }
 
+// sweep: the other theme runs nightly
 for (const theme of THEMES) {
   for (const width of WIDTHS) {
-    test.describe(`overview pages at ${width} px, ${theme}`, () => {
+    test.describe(`overview pages at ${width} px, ${theme}`, { tag: "@nightly" }, () => {
       test.use({ viewport: { width, height: 900 } });
 
       test("no page scrolls sideways, and the folder menu stays inside its scroller", async ({

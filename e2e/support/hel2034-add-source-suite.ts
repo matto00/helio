@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { registerAndLogin } from "./auth";
 import { AUTH, box, log, near, setTheme, shot, type Theme } from "./hel2034-spacing";
 import { registerSheetsOwner } from "./hel514Sheets";
+import { cells } from "./nightly";
 
 // HEL-2034 examples 4 and 6 and the folded-in HEL-2050: the add-source modal stacks fields with one vertical rhythm
 // for every source type. FIELD_GAP is the form's `--space-4` (16px); LABEL_GAP the label-to-own-field `--space-2`
@@ -183,66 +184,77 @@ async function measureSqlTab(page: Page, viewport: Viewport, theme: Theme): Prom
 }
 
 export function defineAddSourceSpacingSuite(viewport: Viewport): void {
-  test.describe(`HEL-2034 add-source modal spacing, ${viewport.name} ${viewport.width}px`, () => {
-    test.use({ viewport: { width: viewport.width, height: viewport.height } });
-    // One theme per size: boxes only, no colour.
-    const themes = [viewport.name === "desktop" ? "light" : "dark"] as const;
+  test.describe(
+    `HEL-2034 add-source modal spacing, ${viewport.name} ${viewport.width}px`,
+    { tag: "@nightly" },
+    () => {
+      test.use({ viewport: { width: viewport.width, height: viewport.height } });
+      // One theme per size: boxes only, no colour.
+      const desktop = viewport.name === "desktop";
+      const themes = cells<Theme>([desktop ? "light" : "dark"], [desktop ? "dark" : "light"]);
 
-    test("every source type: name, type toggle and the form below use one gap", async ({
-      page,
-      request,
-    }) => {
-      test.setTimeout(180_000);
-      // HEL-2252 set-up: TYPES includes Google BigQuery, on for the owner tier only on the e2e backend.
-      await registerSheetsOwner(page, request, {
-        ...AUTH,
-        label: `rhythm${viewport.width}`,
-        isolate: true,
-      });
-      for (const theme of themes) {
-        // One modal per theme; each type is chosen from the chips, as a user does.
-        await openModal(page, theme);
-        for (const type of TYPES) {
-          await selectType(page, type);
-          await measureRhythm(page, viewport, theme, type);
-          if (theme === "light" || type === "Manual" || type === "Text/Markdown")
-            await shot(page, `4-modal-${viewport.name}-${type.replace(/\W/g, "")}-${theme}`);
+      test("every source type: name, type toggle and the form below use one gap", async ({
+        page,
+        request,
+      }) => {
+        test.setTimeout(180_000);
+        // HEL-2252 set-up: TYPES includes Google BigQuery, on for the owner tier only on the e2e backend.
+        await registerSheetsOwner(page, request, {
+          ...AUTH,
+          label: `rhythm${viewport.width}`,
+          isolate: true,
+        });
+        // sweep: the other theme runs nightly
+        for (const theme of themes) {
+          // One modal per theme; each type is chosen from the chips, as a user does.
+          await openModal(page, theme);
+          for (const type of TYPES) {
+            await selectType(page, type);
+            await measureRhythm(page, viewport, theme, type);
+            if (theme === "light" || type === "Manual" || type === "Text/Markdown")
+              await shot(page, `4-modal-${viewport.name}-${type.replace(/\W/g, "")}-${theme}`);
+          }
+          await page.keyboard.press("Escape");
         }
-        await page.keyboard.press("Escape");
-      }
-    });
-
-    test("dataset: hint clears the chips, action column is centred, action row reaches the edges", async ({
-      page,
-      request,
-    }) => {
-      test.setTimeout(120_000);
-      await registerAndLogin(page, request, {
-        ...AUTH,
-        label: `dataset${viewport.width}`,
-        isolate: true,
       });
-      for (const theme of themes) {
-        await openModalOfType(page, theme, "Manual");
-        await measureDatasetForm(page, viewport, theme);
-        await shot(page, `4-modal-dataset-fields-${viewport.name}-${theme}`);
-        await page.keyboard.press("Escape");
-      }
-    });
 
-    test("SQL tab: no 0px pair, role note attached to the TLS group", async ({ page, request }) => {
-      test.setTimeout(120_000);
-      await registerAndLogin(page, request, {
-        ...AUTH,
-        label: `sql${viewport.width}`,
-        isolate: true,
+      test("dataset: hint clears the chips, action column is centred, action row reaches the edges", async ({
+        page,
+        request,
+      }) => {
+        test.setTimeout(120_000);
+        await registerAndLogin(page, request, {
+          ...AUTH,
+          label: `dataset${viewport.width}`,
+          isolate: true,
+        });
+        // sweep: the other theme runs nightly
+        for (const theme of themes) {
+          await openModalOfType(page, theme, "Manual");
+          await measureDatasetForm(page, viewport, theme);
+          await shot(page, `4-modal-dataset-fields-${viewport.name}-${theme}`);
+          await page.keyboard.press("Escape");
+        }
       });
-      for (const theme of themes) {
-        await openModalOfType(page, theme, "SQL Database");
-        await measureSqlTab(page, viewport, theme);
-        await shot(page, `5-modal-sql-${viewport.name}-${theme}`);
-        await page.keyboard.press("Escape");
-      }
-    });
-  });
+
+      test("SQL tab: no 0px pair, role note attached to the TLS group", async ({
+        page,
+        request,
+      }) => {
+        test.setTimeout(120_000);
+        await registerAndLogin(page, request, {
+          ...AUTH,
+          label: `sql${viewport.width}`,
+          isolate: true,
+        });
+        // sweep: the other theme runs nightly
+        for (const theme of themes) {
+          await openModalOfType(page, theme, "SQL Database");
+          await measureSqlTab(page, viewport, theme);
+          await shot(page, `5-modal-sql-${viewport.name}-${theme}`);
+          await page.keyboard.press("Escape");
+        }
+      });
+    },
+  );
 }

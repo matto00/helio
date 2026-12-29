@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { registerAndLogin } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
+import { cells } from "./support/nightly";
 import { file, post, seedFolder, seedPipeline, seedSource, CSRF } from "./support/resourceFolders";
 import { bisectHitExtent } from "./support/touchTargetProbe";
 
@@ -17,7 +18,7 @@ test.describe.configure({ mode: "parallel", timeout: 60_000 });
 const AUTH = { prefix: "hel2078p", displayName: "HEL-2078 pinned" } as const;
 const TAG = process.env.HEL2078_EVIDENCE_TAG ?? "after";
 // Geometry and hit areas only: one theme.
-const THEMES = ["light"] as const;
+const THEMES = cells(["light"], ["dark"]);
 
 type Page3 = "sources" | "pipelines" | "connectors";
 const PAGES: readonly { path: Page3; folder: string }[] = [
@@ -100,9 +101,10 @@ async function box(locator: Locator) {
   return b!;
 }
 
+// sweep: the other theme runs nightly
 for (const theme of THEMES) {
   for (const { path, folder } of PAGES) {
-    test.describe(`${path} overview at 390 px, ${theme}`, () => {
+    test.describe(`${path} overview at 390 px, ${theme}`, { tag: "@nightly" }, () => {
       test.use({
         viewport: { width: 390, height: 844 },
         isMobile: true,
@@ -235,54 +237,59 @@ for (const theme of THEMES) {
 }
 
 // Coarse-pointer tablets still get the desktop side lists: their folder header controls meet the floor too.
+// sweep: the other theme runs nightly
 for (const theme of THEMES) {
-  test.describe(`side lists at 1024 px with a coarse pointer, ${theme}`, () => {
-    test.use({ viewport: { width: 1024, height: 800 }, hasTouch: true });
+  test.describe(
+    `side lists at 1024 px with a coarse pointer, ${theme}`,
+    { tag: "@nightly" },
+    () => {
+      test.use({ viewport: { width: 1024, height: 800 }, hasTouch: true });
 
-    test("dashboards and pipelines side-list folder controls reach 44 px", async ({
-      page,
-      request,
-    }) => {
-      await setTheme(page, theme);
-      await registerAndLogin(page, request, { ...AUTH, label: `side-${theme}`, isolate: true });
-      const dash = await post<{ id: string }>(page.request, "/api/dashboards", {
-        name: "Board one",
-      });
-      const dashFolder = await post<{ id: string }>(page.request, "/api/dashboard-folders", {
-        name: "Boards",
-      });
-      const filed = await page.request.put(`/api/dashboards/${dash.id}/folder`, {
-        data: { folderId: dashFolder.id },
-        headers: CSRF,
-      });
-      expect(filed.status()).toBe(204);
-      const source = await seedSource(page.request, "Side source");
-      const pipeline = await seedPipeline(page.request, "Side pipeline", source);
-      const pipelineFolder = await seedFolder(page.request, "pipeline", "Side folder");
-      await file(page.request, "pipelines", pipeline, pipelineFolder);
-
-      for (const [url, name] of [
-        ["/dashboards", "Boards"],
-        [`/pipelines/${pipeline}`, "Side folder"],
-      ] as const) {
-        await page.goto(url);
-        const group = page.locator("aside.context-list").getByRole("region", {
-          name: `Folder ${name}`,
+      test("dashboards and pipelines side-list folder controls reach 44 px", async ({
+        page,
+        request,
+      }) => {
+        await setTheme(page, theme);
+        await registerAndLogin(page, request, { ...AUTH, label: `side-${theme}`, isolate: true });
+        const dash = await post<{ id: string }>(page.request, "/api/dashboards", {
+          name: "Board one",
         });
-        const trigger = group.getByRole("button", { name: `${name} folder actions` });
-        await expect(trigger).toBeVisible();
-        const toggle = group.locator(".dashboard-list__folder-toggle");
-        for (const [label, control] of [
-          ["toggle", toggle],
-          ["trigger", trigger],
+        const dashFolder = await post<{ id: string }>(page.request, "/api/dashboard-folders", {
+          name: "Boards",
+        });
+        const filed = await page.request.put(`/api/dashboards/${dash.id}/folder`, {
+          data: { folderId: dashFolder.id },
+          headers: CSRF,
+        });
+        expect(filed.status()).toBe(204);
+        const source = await seedSource(page.request, "Side source");
+        const pipeline = await seedPipeline(page.request, "Side pipeline", source);
+        const pipelineFolder = await seedFolder(page.request, "pipeline", "Side folder");
+        await file(page.request, "pipelines", pipeline, pipelineFolder);
+
+        for (const [url, name] of [
+          ["/dashboards", "Boards"],
+          [`/pipelines/${pipeline}`, "Side folder"],
         ] as const) {
-          const h = await bisectHitExtent(page, control, "y");
-          const w = await bisectHitExtent(page, control, "x");
-          console.log(`M|${theme}|1024|${url.split("/")[1]}|touch-${label}|w=${w}|h=${h}`);
-          expect(h).toBeGreaterThanOrEqual(44 - 0.25);
-          expect(w).toBeGreaterThanOrEqual(44 - 0.25);
+          await page.goto(url);
+          const group = page.locator("aside.context-list").getByRole("region", {
+            name: `Folder ${name}`,
+          });
+          const trigger = group.getByRole("button", { name: `${name} folder actions` });
+          await expect(trigger).toBeVisible();
+          const toggle = group.locator(".dashboard-list__folder-toggle");
+          for (const [label, control] of [
+            ["toggle", toggle],
+            ["trigger", trigger],
+          ] as const) {
+            const h = await bisectHitExtent(page, control, "y");
+            const w = await bisectHitExtent(page, control, "x");
+            console.log(`M|${theme}|1024|${url.split("/")[1]}|touch-${label}|w=${w}|h=${h}`);
+            expect(h).toBeGreaterThanOrEqual(44 - 0.25);
+            expect(w).toBeGreaterThanOrEqual(44 - 0.25);
+          }
         }
-      }
-    });
-  });
+      });
+    },
+  );
 }

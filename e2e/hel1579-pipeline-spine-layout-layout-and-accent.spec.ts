@@ -8,6 +8,7 @@ import {
 } from "./support/apiRequestCounter";
 import { registerAndLogin } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
+import { cells } from "./support/nightly";
 import { waitForWebFonts } from "./support/webFonts";
 import { AUTH, CSRF, seedPipeline } from "./support/hel1579-pipeline-spine-layout";
 
@@ -147,89 +148,94 @@ test.describe("HEL-1579 pipeline detail step spine (live)", () => {
 
   // One test (one fresh user) per theme: both themes on one user took 8 loads and exceeded the per-user budget (HEL-1620).
   // One theme for the header's geometry; the accent audit above reads colours and keeps both.
-  for (const theme of ["light"] as const) {
-    test(`820/900/1100px [${theme}]: the header keeps one row and the page does not scroll (screenshots)`, async ({
-      page,
-      request,
-    }) => {
-      // Register + seed + several viewport/theme reloads: about 10s locally, over 30s on a loaded CI runner.
-      test.setTimeout(120_000);
-      await registerAndLogin(page, request, { ...AUTH, label: `narrow-${theme}` });
-      const { pipelineId } = await seedPipeline(page);
-      // A PAUSED schedule: its state must stay visible at every width (never dropped from the header).
-      const put = await page.request.put(`/api/pipelines/${pipelineId}/schedule`, {
-        data: { kind: "interval", expression: "15m", timezone: "UTC", enabled: false },
-        headers: CSRF,
-      });
-      expect(put.status()).toBeLessThan(300);
-      for (const width of [820, 900, 1100, 1280]) {
-        await page.setViewportSize({ width, height: 900 });
-        await page.evaluate((t) => window.localStorage.setItem("helio-theme", t), theme);
-        await page.goto(`/pipelines/${pipelineId}`);
-        await expect(page.getByRole("region", { name: /^Rows after step/ })).toBeVisible();
-        // Narrow desktop stays usable: each filter control is wide enough to show its value, and the page name
-        // (which the command bar no longer shows) keeps at least about 8 characters.
-        const row = page.locator(".pipeline-detail-page__filter-condition-row");
-        await expect(row).toBeVisible();
-        const fieldBox = (await row.locator("> *").nth(0).boundingBox())!;
-        const valueBox = (await row.locator("input").last().boundingBox())!;
-        expect(fieldBox.width).toBeGreaterThanOrEqual(120);
-        expect(valueBox.width).toBeGreaterThanOrEqual(120);
-        const nameText = await page.locator(".spine-header__name").evaluate((el) => ({
-          visible: el.clientWidth,
-          full: el.scrollWidth,
-          text: el.textContent ?? "",
-        }));
-        expect(
-          nameText.visible,
-          `name "${nameText.text}" must stay readable`,
-        ).toBeGreaterThanOrEqual(Math.min(nameText.full, 110));
-        const chip = page.getByRole("button", { name: "Edit schedule" });
-        await expect(chip).toBeVisible();
-        await expect(chip).toContainText("Paused");
-        await expect(chip).toHaveAttribute("title", /paused/);
-        const chipBox = (await chip.boundingBox())!;
-        expect(chipBox.x + chipBox.width, "schedule chip inside the viewport").toBeLessThanOrEqual(
-          width,
-        );
-        // No header item may overlap the next (the pipeline name once ran under the status chip at 820px).
-        await waitForWebFonts(page.locator(".spine-header"));
-        const boxes = await page.evaluate(() =>
-          Array.from(
-            document.querySelectorAll<HTMLElement>(
-              ".spine-header__name, .spine-header__run-status, .spine-header__chip, .spine-header .ui-status-chip, .spine-header__meta, .spine-header__btn, .spine-header .popover__trigger",
-            ),
-          )
-            .filter((el) => el.getClientRects().length > 0 && el.offsetWidth > 0)
-            .map((el) => ({
-              cls: el.className.toString().split(" ")[0],
-              ...el.getBoundingClientRect().toJSON(),
-            }))
-            .sort((a, b) => a.x - b.x),
-        );
-        for (let i = 1; i < boxes.length; i++) {
-          const prev = boxes[i - 1];
-          expect(
-            prev.right,
-            `${width}px ${theme}: "${prev.cls}" (right ${prev.right}) overlaps "${boxes[i].cls}" (left ${boxes[i].x})`,
-          ).toBeLessThanOrEqual(boxes[i].x + 0.5);
-        }
-        const header = page.locator(".spine-header");
-        const box = (await header.boundingBox())!;
-        // One row: the controls never wrap below the name (a wrapped header would be taller than one control row).
-        expect(box.height).toBeLessThan(60);
-        const metrics = await page.evaluate(() => ({
-          sh: document.documentElement.scrollHeight,
-          ih: window.innerHeight,
-          sw: document.documentElement.scrollWidth,
-          iw: window.innerWidth,
-        }));
-        expect(metrics.sh).toBeLessThanOrEqual(metrics.ih);
-        expect(metrics.sw).toBeLessThanOrEqual(metrics.iw);
-        await page.screenshot({
-          path: evidencePath("HEL-1579", `spine-${width}x900-${theme}.png`),
+  // sweep: the other theme runs nightly
+  for (const theme of cells(["light"], ["dark"])) {
+    test(
+      `820/900/1100px [${theme}]: the header keeps one row and the page does not scroll (screenshots)`,
+      {
+        tag: "@nightly",
+      },
+      async ({ page, request }) => {
+        // Register + seed + several viewport/theme reloads: about 10s locally, over 30s on a loaded CI runner.
+        test.setTimeout(120_000);
+        await registerAndLogin(page, request, { ...AUTH, label: `narrow-${theme}` });
+        const { pipelineId } = await seedPipeline(page);
+        // A PAUSED schedule: its state must stay visible at every width (never dropped from the header).
+        const put = await page.request.put(`/api/pipelines/${pipelineId}/schedule`, {
+          data: { kind: "interval", expression: "15m", timezone: "UTC", enabled: false },
+          headers: CSRF,
         });
-      }
-    });
+        expect(put.status()).toBeLessThan(300);
+        for (const width of [820, 900, 1100, 1280]) {
+          await page.setViewportSize({ width, height: 900 });
+          await page.evaluate((t) => window.localStorage.setItem("helio-theme", t), theme);
+          await page.goto(`/pipelines/${pipelineId}`);
+          await expect(page.getByRole("region", { name: /^Rows after step/ })).toBeVisible();
+          // Narrow desktop stays usable: each filter control is wide enough to show its value, and the page name
+          // (which the command bar no longer shows) keeps at least about 8 characters.
+          const row = page.locator(".pipeline-detail-page__filter-condition-row");
+          await expect(row).toBeVisible();
+          const fieldBox = (await row.locator("> *").nth(0).boundingBox())!;
+          const valueBox = (await row.locator("input").last().boundingBox())!;
+          expect(fieldBox.width).toBeGreaterThanOrEqual(120);
+          expect(valueBox.width).toBeGreaterThanOrEqual(120);
+          const nameText = await page.locator(".spine-header__name").evaluate((el) => ({
+            visible: el.clientWidth,
+            full: el.scrollWidth,
+            text: el.textContent ?? "",
+          }));
+          expect(
+            nameText.visible,
+            `name "${nameText.text}" must stay readable`,
+          ).toBeGreaterThanOrEqual(Math.min(nameText.full, 110));
+          const chip = page.getByRole("button", { name: "Edit schedule" });
+          await expect(chip).toBeVisible();
+          await expect(chip).toContainText("Paused");
+          await expect(chip).toHaveAttribute("title", /paused/);
+          const chipBox = (await chip.boundingBox())!;
+          expect(
+            chipBox.x + chipBox.width,
+            "schedule chip inside the viewport",
+          ).toBeLessThanOrEqual(width);
+          // No header item may overlap the next (the pipeline name once ran under the status chip at 820px).
+          await waitForWebFonts(page.locator(".spine-header"));
+          const boxes = await page.evaluate(() =>
+            Array.from(
+              document.querySelectorAll<HTMLElement>(
+                ".spine-header__name, .spine-header__run-status, .spine-header__chip, .spine-header .ui-status-chip, .spine-header__meta, .spine-header__btn, .spine-header .popover__trigger",
+              ),
+            )
+              .filter((el) => el.getClientRects().length > 0 && el.offsetWidth > 0)
+              .map((el) => ({
+                cls: el.className.toString().split(" ")[0],
+                ...el.getBoundingClientRect().toJSON(),
+              }))
+              .sort((a, b) => a.x - b.x),
+          );
+          for (let i = 1; i < boxes.length; i++) {
+            const prev = boxes[i - 1];
+            expect(
+              prev.right,
+              `${width}px ${theme}: "${prev.cls}" (right ${prev.right}) overlaps "${boxes[i].cls}" (left ${boxes[i].x})`,
+            ).toBeLessThanOrEqual(boxes[i].x + 0.5);
+          }
+          const header = page.locator(".spine-header");
+          const box = (await header.boundingBox())!;
+          // One row: the controls never wrap below the name (a wrapped header would be taller than one control row).
+          expect(box.height).toBeLessThan(60);
+          const metrics = await page.evaluate(() => ({
+            sh: document.documentElement.scrollHeight,
+            ih: window.innerHeight,
+            sw: document.documentElement.scrollWidth,
+            iw: window.innerWidth,
+          }));
+          expect(metrics.sh).toBeLessThanOrEqual(metrics.ih);
+          expect(metrics.sw).toBeLessThanOrEqual(metrics.iw);
+          await page.screenshot({
+            path: evidencePath("HEL-1579", `spine-${width}x900-${theme}.png`),
+          });
+        }
+      },
+    );
   }
 });

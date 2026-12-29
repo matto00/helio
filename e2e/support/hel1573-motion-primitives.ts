@@ -13,6 +13,7 @@ import {
 } from "./motionRecorder";
 import { seedWorld, setMotion, setTheme } from "./motionPrimitivesSeed";
 import { waitForPanelGrid } from "./panelGridReady";
+import { cells } from "./nightly";
 
 // HEL-1573 -- the shared motion primitives in a REAL browser (jsdom reads every token as 0 and cannot prove motion
 // timing): staggered entrance (dashboard list), layout slide (dashboard list FLIP), crossfade (panel body), indicator
@@ -281,13 +282,17 @@ export async function runMode(
  *  with its own modes so the test body lives once. */
 export function registerMotionModes(modes: readonly Mode[]) {
   for (const mode of modes) {
-    for (const theme of ["light"] as const) {
-      test(`HEL-1573 primitives under Motion = ${mode}, ${theme} theme`, async ({
-        page,
-        request,
-      }, testInfo) => {
-        await runMode(mode, theme, { page, request }, testInfo);
-      });
+    // sweep: the other theme runs nightly
+    for (const theme of cells(["light"], ["dark"])) {
+      test(
+        `HEL-1573 primitives under Motion = ${mode}, ${theme} theme`,
+        {
+          tag: "@nightly",
+        },
+        async ({ page, request }, testInfo) => {
+          await runMode(mode, theme, { page, request }, testInfo);
+        },
+      );
     }
   }
 }

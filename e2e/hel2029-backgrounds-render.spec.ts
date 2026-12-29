@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { CONTRACT_RATIO } from "../frontend/src/theme/contrastFloor";
 import { evidencePath } from "./support/evidencePath";
+import { NIGHTLY } from "./support/nightly";
 import {
   BODY_TEXT,
   MAX_DELTA,
@@ -94,51 +95,56 @@ const CASES: Case[] = [
 for (const c of CASES) {
   for (const theme of ["light", "dark"] as const) {
     for (const width of [1280, 390]) {
-      // At 390 px one case per theme stays: a scrimmed flat preset in light, an unscrimmed texture in dark (HEL-2299).
+      // At 390 px one case per theme stays on pull requests (HEL-2299): a scrimmed flat preset in light, an
+      // unscrimmed texture in dark. The nightly run holds the others.
       const phoneCase = theme === "light" ? "flat-twilight" : "texture-grain";
-      if (width === 390 && c.name !== phoneCase) continue;
-      test(`${c.name} ${theme} ${width}px: canvas, scrim only when strong, readable pixels`, async ({
-        page,
-        request,
-      }) => {
-        await loginFor(page, request, `${c.name}-${theme}-${width}`);
-        const board = await seedBoard(request, c.appearance, `${c.name}-${theme}-${width}`);
-        await openBoard(page, theme, width, board.dashboardId);
+      if ((width !== 390 || c.name === phoneCase) === NIGHTLY) continue;
+      test(
+        `${c.name} ${theme} ${width}px: canvas, scrim only when strong, readable pixels`,
+        {
+          tag: "@nightly",
+        },
+        async ({ page, request }) => {
+          await loginFor(page, request, `${c.name}-${theme}-${width}`);
+          const board = await seedBoard(request, c.appearance, `${c.name}-${theme}-${width}`);
+          await openBoard(page, theme, width, board.dashboardId);
 
-        const shell = page.locator(".app-shell");
-        await expect(shell).toHaveAttribute("data-dashboard-canvas", c.canvas);
-        const strong = c.strong[theme];
-        if (strong) await expect(shell).toHaveAttribute("data-dashboard-scrim", "");
-        else await expect(shell).not.toHaveAttribute("data-dashboard-scrim", /.*/);
+          const shell = page.locator(".app-shell");
+          await expect(shell).toHaveAttribute("data-dashboard-canvas", c.canvas);
+          const strong = c.strong[theme];
+          if (strong) await expect(shell).toHaveAttribute("data-dashboard-scrim", "");
+          else await expect(shell).not.toHaveAttribute("data-dashboard-scrim", /.*/);
 
-        const card = page.locator(".panel-grid-card").first();
-        const image = await card.evaluate((el) => getComputedStyle(el).backgroundImage);
-        if (strong) expect(image, "scrim layer on the card").not.toBe("none");
-        else expect(image, "no scrim layer on the card").toBe("none");
+          const card = page.locator(".panel-grid-card").first();
+          const image = await card.evaluate((el) => getComputedStyle(el).backgroundImage);
+          if (strong) expect(image, "scrim layer on the card").not.toBe("none");
+          else expect(image, "no scrim layer on the card").toBe("none");
 
-        const patch = await cardPatch(page, card);
-        if (c.flatGrid !== undefined) {
-          const backdrop = mix(GRID_BASE[theme], hexToRgb(c.flatGrid), 0.62);
-          const expected = strong ? mix(backdrop, THEME_BASE[theme], 0.82) : backdrop;
+          const patch = await cardPatch(page, card);
+          if (c.flatGrid !== undefined) {
+            const backdrop = mix(GRID_BASE[theme], hexToRgb(c.flatGrid), 0.62);
+            const expected = strong ? mix(backdrop, THEME_BASE[theme], 0.82) : backdrop;
+            expect(
+              MAX_DELTA(patch, expected),
+              `pixel ${patch} vs modelled ${expected}`,
+            ).toBeLessThanOrEqual(3);
+          }
+          const ink = await card.evaluate((el) => {
+            const body = el.querySelector(".markdown-panel, .panel-content") ?? el;
+            return getComputedStyle(body).color;
+          });
+          const textRgb = parseCssColor(ink);
           expect(
-            MAX_DELTA(patch, expected),
-            `pixel ${patch} vs modelled ${expected}`,
-          ).toBeLessThanOrEqual(3);
-        }
-        const ink = await card.evaluate((el) => {
-          const body = el.querySelector(".markdown-panel, .panel-content") ?? el;
-          return getComputedStyle(body).color;
-        });
-        const textRgb = parseCssColor(ink);
-        expect(contrast(textRgb, patch), `body text ${textRgb} on ${patch}`).toBeGreaterThanOrEqual(
-          CONTRACT_RATIO,
-        );
-        expect(contrast(BODY_TEXT[theme], patch)).toBeGreaterThanOrEqual(CONTRACT_RATIO);
+            contrast(textRgb, patch),
+            `body text ${textRgb} on ${patch}`,
+          ).toBeGreaterThanOrEqual(CONTRACT_RATIO);
+          expect(contrast(BODY_TEXT[theme], patch)).toBeGreaterThanOrEqual(CONTRACT_RATIO);
 
-        await page.screenshot({
-          path: evidencePath("HEL-2029", `render-${c.name}-${theme}-${width}.png`),
-        });
-      });
+          await page.screenshot({
+            path: evidencePath("HEL-2029", `render-${c.name}-${theme}-${width}.png`),
+          });
+        },
+      );
     }
   }
 }

@@ -319,16 +319,14 @@ environment exactly like `support/historySeed.ts`, see the section above; nothin
   automatically - a concurrently running run in the same worktree owns its own. Residue from before this
   change is not covered; it goes through the exact-id dev-DB residue procedure.
 
-## Slow lane (HEL-1667)
+## Slow lane (HEL-1667, HEL-2306)
 
-The MAXIMAL phone sweeps at 390 and 768 px (`hel1582-sweep-390.spec.ts`, `hel1582-sweep-768.spec.ts`) and the 768 px
-every-step-kind C8 sweep are skipped in PR CI unless `HELIO_E2E_SLOW=1` is set (HEL-1582 and HEL-2299 owner rulings).
-The 375 px MAXIMAL sweep runs on pull requests in light only; `HELIO_E2E_SLOW=1` adds its dark pass, which no workflow
-runs. The workflow
-`.github/workflows/e2e-slow.yml` runs both files with `HELIO_E2E_SLOW=1` weekly (Monday 10:17 UTC) and on demand
-(`gh workflow run e2e-slow.yml --ref <ref>`); it also runs on a PR that edits that workflow file. It fails if any
-selected test was skipped or none ran, so a broken gate cannot go green. Locally: `HELIO_E2E_SLOW=1 npx playwright test
-e2e/hel1582-sweep-390.spec.ts e2e/hel1582-sweep-768.spec.ts`.
+Pull requests run one theme and one size where they can. The other copies, and the slow phone sweeps, run nightly in
+`.github/workflows/e2e-slow.yml`: every test tagged `@nightly`, with `HELIO_E2E_SLOW=1`. In a loop,
+`cells(usual, wide)` or `cellsWhere(all, onPr)` (`support/nightly.ts`) picks the cells; tag the test or `describe`
+`@nightly`, and never tag one that would skip itself. The run fails if a selected test was skipped or none ran.
+Locally: `HELIO_E2E_SLOW=1 npx playwright test --grep @nightly`. Schedule, tickets and the release check:
+[`docs/nightly-browser-checks.md`](../docs/nightly-browser-checks.md).
 
 ## Device-plan runner: Android Chrome emulation (HEL-450)
 

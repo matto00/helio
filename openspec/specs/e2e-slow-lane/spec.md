@@ -6,23 +6,6 @@ is caught after merge instead of only by a developer's local pre-merge run.
 
 ## Requirements
 
-### Requirement: Slow-gated e2e sweeps run on a weekly schedule
-A CI workflow SHALL run the e2e spec files that contain `HELIO_E2E_SLOW`-gated tests (`hel1582-sweep-390` and
-`hel1582-sweep-768`) with `HELIO_E2E_SLOW=1` against a real backend, database and dev server, on a weekly schedule on
-the default branch, and SHALL also be runnable on demand. It SHALL NOT run on every pull request or push.
-
-#### Scenario: Weekly run
-- **WHEN** the weekly schedule fires
-- **THEN** the workflow runs the two sweep spec files on the default branch with `HELIO_E2E_SLOW=1`
-
-#### Scenario: Manual run
-- **WHEN** a maintainer dispatches the workflow manually
-- **THEN** it runs the same sweeps on the chosen ref
-
-#### Scenario: Ordinary pull requests do not run it
-- **WHEN** a pull request changes neither the slow-lane workflow file nor anything it is filtered on
-- **THEN** the slow lane does not run
-
 ### Requirement: The slow lane fails when the gated tests did not run
 The slow lane SHALL fail if any test in its selection was skipped or if it ran zero tests, so that a broken or renamed
 `HELIO_E2E_SLOW` gate cannot produce a green run that exercised nothing.
@@ -34,3 +17,38 @@ The slow lane SHALL fail if any test in its selection was skipped or if it ran z
 #### Scenario: All gated tests ran and passed
 - **WHEN** every selected test ran and passed
 - **THEN** the job succeeds
+
+### Requirement: Wide browser checks run every night
+A CI workflow SHALL run, on a nightly schedule on the default branch, the `HELIO_E2E_SLOW`-gated phone sweeps and the
+second-theme and extra-size copies that pull requests do not run, against a real backend, database and dev server. It SHALL
+be startable by hand. It SHALL NOT run on an ordinary pull request or on a push, and it SHALL NOT cancel another run. The
+tests a pull request runs SHALL NOT change because of it.
+
+#### Scenario: Nightly run
+- **WHEN** the nightly schedule fires and `main` has a commit without a nightly result
+- **THEN** the workflow runs the sweeps and the wide copies on that commit
+
+#### Scenario: Manual run
+- **WHEN** a maintainer starts the workflow by hand on `main`
+- **THEN** it runs the same tests on the newest commit, even if that commit already has a result
+
+#### Scenario: Ordinary pull requests do not run it
+- **WHEN** a pull request changes none of the files the workflow is filtered on
+- **THEN** the workflow does not run, and the pull request's browser jobs run no wide copy
+
+### Requirement: A night without a change is skipped and never counts as green
+A scheduled run SHALL run no browser test when the current commit already has a nightly result or another nightly run that is still going,
+whatever the time between the two. A skipped night SHALL NOT produce a result for any commit. When the earlier results cannot
+be read, the tests SHALL run.
+
+#### Scenario: Main has not changed
+- **WHEN** the schedule fires and the current commit already has a green or red nightly result
+- **THEN** no browser test runs, the log says why, and the commit keeps the result it had
+
+#### Scenario: A new commit after a green night
+- **WHEN** `main` moved after a green night and no run has tested the new commit
+- **THEN** the new commit has no green nightly result
+
+#### Scenario: Earlier results unreadable
+- **WHEN** the records of earlier runs cannot be read
+- **THEN** the tests run

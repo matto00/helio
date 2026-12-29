@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Self-test for scripts/check-e2e-slow-results.mjs (HEL-1698): the weekly e2e-slow lane's guard that a green run
+// Self-test for scripts/check-e2e-slow-results.mjs (HEL-1698): the nightly e2e-slow run's guard that a green run
 // exercised something. Each RED case asserts on what the failure names; the GREEN case proves the guard can pass.
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
