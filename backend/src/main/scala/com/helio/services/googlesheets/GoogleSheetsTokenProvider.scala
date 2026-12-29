@@ -6,7 +6,8 @@ import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import com.helio.infrastructure.persistence.googlesheets.{GoogleSheetsGrant, GoogleSheetsGrantRepository}
 import org.slf4j.LoggerFactory
 
-import scala.concurrent.{ExecutionContext, Future}
+import java.util.concurrent.ConcurrentHashMap
+import scala.concurrent.{ExecutionContext, Future, Promise}
 import scala.util.{Failure, Success}
 import scala.util.control.NonFatal
 
@@ -44,6 +45,37 @@ class GoogleSheetsTokenProvider(
     }.recover { case NonFatal(e) =>
       log.warn("Google Sheets access token lookup failed ({})", e.getClass.getName)
       Left(GoogleSheetsTokenError.Unavailable)
+    }
+
+  /** The check of a refused token in flight for each user of this server. */
+  private val checks = new ConcurrentHashMap[UserId, Future[Unit]]()
+
+  /** HEL-2293: Google answered `401` to `accessToken`. If the grant still holds exactly that token, it is refreshed now rather than in up to an
+   *  hour: `invalid_grant` removes the grant as on any refresh, so a revoked one stops reading as connected. A token that has been replaced
+   *  (a reconnect, another refresh) leaves the grant alone. One check runs at a time per user: a call made while one runs joins it and starts
+   *  nothing, so a burst of refused reads sends Google one request. */
+  def refused(userId: UserId, accessToken: String): Future[Unit] = {
+    val check = Promise[Unit]()
+    Option(checks.putIfAbsent(userId, check.future)).getOrElse {
+      // `delegate`, so a throw ends the check too: whatever happens, the next refused read can start another.
+      Future.delegate(refreshIfStillStored(userId, accessToken))
+        .recover { case NonFatal(e) => log.warn("Google Sheets refused token check failed ({})", e.getClass.getName) }
+        .onComplete { outcome =>
+          checks.remove(userId, check.future)
+          check.complete(outcome)
+        }
+      check.future
+    }
+  }
+
+  private def refreshIfStillStored(userId: UserId, accessToken: String): Future[Unit] =
+    grants.find(userId).flatMap {
+      case Some(grant) =>
+        grant.accessCredentialId.fold(Future.successful(Option.empty[String]))(credentials.decryptForUse(_, userId)).flatMap {
+          case Some(`accessToken`) => refresh(userId, grant).map(_ => ())
+          case _                   => Future.unit
+        }
+      case None => Future.unit
     }
 
   private def storedIfFresh(userId: UserId, grant: GoogleSheetsGrant): Future[Option[String]] = {

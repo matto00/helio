@@ -301,10 +301,11 @@
   font-size: var(--text-xs);
 }
 
-/* HEL-2010: the panel slot owns the gap between the open settings form and the warning that follows it. The TLS warning
-   carries no outer margin of its own (it is also used inside flex/gap layouts). */
+/* HEL-2010: the panel slot owns the gap between the open settings form and the warning or connection notice that follows
+   it. The TLS warning carries no outer margin of its own (it is also used inside flex/gap layouts). */
 .source-detail-panel > .edit-source-settings + .sql-tls-warning,
-.source-detail-panel > .edit-source-settings + .source-detail-panel__paging-warning {
+.source-detail-panel > .edit-source-settings + .source-detail-panel__paging-warning,
+.source-detail-panel > .edit-source-settings + .grant-connection:not(:empty) {
   margin-top: var(--space-3);
 }
 

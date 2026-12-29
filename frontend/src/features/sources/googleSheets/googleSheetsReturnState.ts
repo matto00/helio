@@ -38,10 +38,13 @@ function parseValues(value: unknown): SheetsFormValues | null {
   return { name, connectorId, spreadsheet, tab, range };
 }
 
-const record = returnRecordFor(RETURN_KEY, "googleSheetsReturn", parseValues);
+const record = returnRecordFor(RETURN_KEY, "googleSheetsReturn", parseValues, {
+  sourcePage: true,
+});
 
 export const saveValuesRecord = record.saveValues;
 export const saveCreatedSourceRecord = record.saveCreatedSource;
+export const saveSheetsSourcePageRecord = record.saveSourcePage;
 export const takeReturnRecord = record.take;
 
 const FAILURE_MESSAGES: Record<string, string> = {
@@ -62,11 +65,13 @@ const GENERIC_FAILURE = "Could not connect Google Sheets. Try again.";
 export function returnNotice(status: string, saved: SavedReturn | null): ReturnNotice {
   if (status === "connected") {
     const message =
-      saved?.kind === "createdSource"
-        ? `Google Sheets connected. Refresh ${saved.createdSource.name} to read it.`
-        : saved?.kind === "values"
-          ? "Google Sheets connected. Your form is back as you left it."
-          : "Google Sheets connected. Open Add source to pick up where you left off.";
+      saved?.kind === "sourcePage"
+        ? `Google Sheets connected. Preview ${saved.sourcePage.name} to check it.`
+        : saved?.kind === "createdSource"
+          ? `Google Sheets connected. Refresh ${saved.createdSource.name} to read it.`
+          : saved?.kind === "values"
+            ? "Google Sheets connected. Your form is back as you left it."
+            : "Google Sheets connected. Open Add source to pick up where you left off.";
     return { tone: "success", message };
   }
   return { tone: "error", message: FAILURE_MESSAGES[status] ?? GENERIC_FAILURE };

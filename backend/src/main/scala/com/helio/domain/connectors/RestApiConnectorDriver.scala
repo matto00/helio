@@ -87,7 +87,7 @@ class RestApiConnectorDriver(
 
   private[connectors] def actorSystem: ActorSystem[_] = system
   private[connectors] def scheduler                   = system.classicSystem.scheduler
-  private[connectors] val signInRepeat                = new RestSignInRepeat(clientCredentials, authorizationCode)
+  private[connectors] val signInRepeat                = new RestSignInRepeat(clientCredentials, authorizationCode, tokenSource)
 
   /** HEL-595: drops what this instance's reads hold for a Connector whose secret was replaced or removed. */
   def forgetSignIn(connectorId: ConnectorId): Unit = clientCredentials.foreach(_.forget(connectorId))

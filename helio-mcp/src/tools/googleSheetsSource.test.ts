@@ -200,7 +200,7 @@ describe("create_google_sheets_data_source: input and result", () => {
 
   it("with a fetchError and no grant (status route: connected false) adds the web-app grant note and keeps the envelope", async () => {
     const FETCH_ERROR =
-      "Google Sheets is not connected. The source's owner can connect Google Sheets in Add source, under Google Sheets";
+      "Google Sheets is not connected. The source's owner can connect Google Sheets on the source's page, under Sources";
     const { api, calls } = harness([
       on("GET", "/api/connectors", () =>
         reply(200, { items: [sheetsConnector("c-1", "2026-12-01")] }),

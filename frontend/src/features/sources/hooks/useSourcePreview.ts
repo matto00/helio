@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import {
   classifyRequestError,
@@ -11,7 +11,7 @@ import {
 } from "../services/dataSourceService";
 import type { DataSource } from "../types/dataSource";
 import { labelForKind } from "../utils/labelForKind";
-import { reportSourceReadFailed } from "./sourceReadFailures";
+import { reportSourceReadCleared, reportSourceReadFailed } from "./sourceReadFailures";
 
 /** One source's preview. HEL-587: the rows and the file they came from are one value, tagged with the source they are
  *  of, so they are cleared together and an answer for a source that is no longer shown is dropped. */
@@ -50,9 +50,11 @@ export function useSourcePreview(source: DataSource) {
   // Adjusted during render, not in an effect, so another source's rows are never painted, even for one frame.
   if (state.sourceId !== source.id) setState(idle(source.id));
   const shown = state.sourceId === source.id ? state : idle(source.id);
+  const drops = useRef(0);
 
   async function load() {
     const sourceId = source.id;
+    const since = drops.current;
     const { token } = shown;
     const settle = (next: Partial<PreviewState>) =>
       setState((prev) => (prev.token === token ? { ...prev, ...next } : prev));
@@ -87,10 +89,13 @@ export function useSourcePreview(source: DataSource) {
           newestObject: undefined,
           isLoading: false,
         });
+        return;
       }
+      reportSourceReadCleared(sourceId);
     } catch (err) {
-      reportSourceReadFailed(sourceId);
       const classified = classifyRequestError(err, "Failed to fetch preview.");
+      // A read asked before the settings changed says nothing about them, so its text is left out.
+      reportSourceReadFailed(sourceId, drops.current === since ? classified.message : undefined);
       settle({
         error: classified.message,
         errorKind: classified.kind,
@@ -104,6 +109,8 @@ export function useSourcePreview(source: DataSource) {
   /** Back to the empty state, ignoring any answer still on its way: the source's settings changed. No read is made. */
   function drop() {
     const sourceId = source.id;
+    drops.current += 1;
+    reportSourceReadCleared(sourceId);
     setState((prev) => (prev.sourceId === sourceId ? idle(sourceId) : prev));
   }
 

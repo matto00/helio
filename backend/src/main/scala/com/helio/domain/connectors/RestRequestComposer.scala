@@ -89,10 +89,10 @@ private[connectors] object RestRequestComposer {
       authShape.authType match {
         case "oauth2" =>
           val redacted = RestTokenRedaction.attach(request, credentialValue)
-          signIn.fold(redacted)(s => RestSignIn.attach(redacted, s.refused))
+          signIn.fold(redacted)(RestSignIn.attach(redacted, _))
         case ClientCredentialsRules.AuthType | AuthorizationCodeRules.AuthType =>
           val redacted = RestTokenRedaction.attach(request, credentialValue, signIn.flatMap(_.issued).fold(Vector.empty[String])(_.redact))
-          signIn.fold(redacted)(s => RestSignIn.attach(redacted, s.refused))
+          signIn.fold(redacted)(RestSignIn.attach(redacted, _))
         case _ => request
       }
     }

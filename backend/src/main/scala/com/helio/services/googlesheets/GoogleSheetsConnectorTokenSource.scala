@@ -24,6 +24,9 @@ final class GoogleSheetsConnectorTokenSource(val provider: GoogleSheetsTokenProv
           log.warn("Google Sheets connector token lookup failed ({})", e.getClass.getName)
           Left(GoogleSheetsConnectorTokenSource.message(GoogleSheetsTokenError.Unavailable))
         }
+
+  override def refused(owner: UserId, providerName: String, token: String): Future[Unit] =
+    if (providerName != GoogleSheetsApi.Provider) Future.unit else provider.refused(owner, token)
 }
 
 object GoogleSheetsConnectorTokenSource {

@@ -3,41 +3,59 @@ package com.helio.domain.connectors
 import com.helio.domain.model.Connector
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.{AttributeKey, HttpRequest}
+import org.slf4j.LoggerFactory
 
-import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.{AtomicBoolean, AtomicInteger}
 import scala.concurrent.duration._
 import scala.concurrent.{ExecutionContext, Future, Promise}
 
-/** HEL-595 D4: whether the API answered 401 to a request of a read signed with an issued token or an `oauth2` (HEL-2266) one. It rides on
- *  the request as an in-memory attribute (pages built with `withUri` share it); the issuer marks it, and no error text is parsed. */
+/** HEL-595 D4: whether the API answered 401 to a request of a read signed with an issued token or an `oauth2` (HEL-2266) one, and (HEL-2293)
+ *  the last status it answered. Both ride on the request as in-memory attributes (pages built with `withUri` share them); the issuer marks
+ *  them from the status alone, and no error text is parsed. */
 private[connectors] object RestSignIn {
 
-  val Key: AttributeKey[AtomicBoolean] = AttributeKey[AtomicBoolean]("helio-sign-in-refused")
+  val Key: AttributeKey[AtomicBoolean]       = AttributeKey[AtomicBoolean]("helio-sign-in-refused")
+  val StatusKey: AttributeKey[AtomicInteger] = AttributeKey[AtomicInteger]("helio-sign-in-status")
 
-  def attach(request: HttpRequest, refused: AtomicBoolean): HttpRequest = request.addAttribute(Key, refused)
+  def attach(request: HttpRequest, credential: ResolvedCredential): HttpRequest =
+    request.addAttribute(Key, credential.refused).addAttribute(StatusKey, credential.lastStatus)
 
-  def mark(request: HttpRequest, status: Int): Unit =
+  def mark(request: HttpRequest, status: Int): Unit = {
+    request.attribute(StatusKey).foreach(_.set(status))
     if (status == 401) request.attribute(Key).foreach(_.set(true))
+  }
 }
 
 /** The credential one read sends: a stored value, or a token (`issued`), with the mark its requests carry. `ownersSignIn` says the token is
  *  the Connector owner's sign-in (HEL-2275), not a client-credentials one. */
 private[connectors] final case class ResolvedCredential(value: String, issued: Option[IssuedToken] = None, ownersSignIn: Boolean = false) {
-  val refused: AtomicBoolean = new AtomicBoolean(false)
+  val refused: AtomicBoolean    = new AtomicBoolean(false)
+  val lastStatus: AtomicInteger = new AtomicInteger(0)
   override def toString: String = "ResolvedCredential(<redacted>)"
 }
 
 /** HEL-595 D4: runs one read with a resolved credential and, when the API refused its token and another one can help, once more. HEL-2266:
- *  an `oauth2` read is never repeated (its credential has no `issued` token); when Google answered it 401, its error is replaced by the
- *  reconnect text, since Helio only sends a token its own clock says is valid. */
+ *  an `oauth2` read is never repeated (its credential has no `issued` token). When it fails and Google's last answer was a refusal, its error
+ *  is replaced by the fixed text of that status (HEL-2313), so Google's reply reaches nobody; a `401` reads as revoked access, since Helio
+ *  only sends a token its own clock says is valid, and a check of the grant is then started (HEL-2293). */
 private[connectors] final class RestSignInRepeat(
     clientCredentials: Option[ClientCredentialsTokenSource],
-    authorizationCode: Option[AuthorizationCodeTokenSource]
+    authorizationCode: Option[AuthorizationCodeTokenSource],
+    tokenSource: Option[ConnectorTokenSource]
 )(implicit system: ActorSystem[_]) {
 
   private implicit val ec: ExecutionContext = system.executionContext
 
+  private val log = LoggerFactory.getLogger(classOf[RestApiConnectorDriver])
+
   private val NotRefused = SignInRefusal(repeat = false, None)
+
+  private val SheetsRefusals: Map[Int, String] = Map(
+    400 -> GoogleSheetsMessages.WrongRange,
+    401 -> GoogleSheetsMessages.Reconnect,
+    403 -> GoogleSheetsMessages.NoAccess,
+    404 -> GoogleSheetsMessages.NotFound
+  )
 
   /** `mayRepeat` says the read can still be repeated (no page completed, time left). `timeLeft`, when the read has a deadline, bounds the wait
    *  for the new token. The refusal is reported before it is decided, so an owner's sign-in records it even when nothing can be repeated. */
@@ -70,8 +88,7 @@ private[connectors] final class RestSignInRepeat(
   private def reported[A](connector: Connector, c: ResolvedCredential, repeated: Boolean, result: Either[String, A]): Future[SignInRefusal] =
     c.issued match {
       // HEL-2266: a Google Sheets (`oauth2`) credential has no issued token.
-      case None if c.refused.get && result.isLeft && ConnectorAuthShape.parse(connector.config).authType == "oauth2" =>
-        Future.successful(SignInRefusal(repeat = false, Some(GoogleSheetsMessages.Reconnect)))
+      case None if result.isLeft && ConnectorAuthShape.parse(connector.config).authType == "oauth2" => sheetsRefusal(connector, c)
       case None => Future.successful(NotRefused)
       case Some(token) if c.ownersSignIn =>
         authorizationCode.fold(Future.successful(NotRefused)) { source =>
@@ -85,6 +102,23 @@ private[connectors] final class RestSignInRepeat(
         Future.successful(SignInRefusal(repeat = token.fromCache && !repeated, None))
       case Some(_) => Future.successful(NotRefused)
     }
+
+  private def sheetsRefusal(connector: Connector, c: ResolvedCredential): Future[SignInRefusal] = {
+    val status = c.lastStatus.get
+    SheetsRefusals.get(status).fold(Future.successful(NotRefused)) { message =>
+      log.warn("Google Sheets refused a read: connector={} status={}", connector.id.value, status.toString)
+      if (status == 401) checkGrant(connector, c.value)
+      Future.successful(SignInRefusal(repeat = false, Some(message)))
+    }
+  }
+
+  /** Starts the check and leaves it: the read runs inside its permit, slot and rows claim, so a wait here would hold up other sources. */
+  private def checkGrant(connector: Connector, token: String): Unit = {
+    Future
+      .delegate(tokenSource.fold(Future.unit)(_.refused(connector.ownerId, GoogleSheetsApi.Provider, token)))
+      .failed
+      .foreach(e => log.warn("Google Sheets connector token check failed ({})", e.getClass.getName))
+  }
 
   private def within[A](limit: Option[FiniteDuration], future: Future[A]): Future[Option[A]] = limit match {
     case None => future.map(Some(_))

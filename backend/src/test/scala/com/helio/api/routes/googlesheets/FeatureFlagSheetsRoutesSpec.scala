@@ -1,8 +1,10 @@
 package com.helio.api.routes.googlesheets
 
 import com.helio.domain.features.FeatureFlagResolver
+import com.helio.domain.model.UserId
 import com.helio.infrastructure.crypto.TokenHashing
 import com.helio.services.auth.ApiTokenService
+import com.helio.services.googlesheets.GoogleSheetsScopes
 import com.helio.testsupport.FeatureFlagTestSupport
 import org.apache.pekko.http.scaladsl.model.headers.Location
 import org.apache.pekko.http.scaladsl.model.{HttpRequest, StatusCodes}
@@ -87,14 +89,40 @@ class FeatureFlagSheetsRoutesSpec extends AnyWordSpec with Matchers with GoogleS
   }
 
   "the grant routes" should {
-    "refuse start and status with 403 FEATURE_OFF when off for the caller, before anything is stored" in {
+    "refuse start with 403 FEATURE_OFF when off for the caller, before anything is stored" in {
       cleanDb()
       expectFeatureOff(Post("/api/google-sheets/oauth/start"), offRoutes, sessionA)
       expectFeatureOff(Post("/api/google-sheets/oauth/start"), offRoutes, sessionB)
-      expectFeatureOff(Get("/api/google-sheets/oauth"), offRoutes, sessionA)
       expectFeatureOff(Post("/api/google-sheets/oauth/start"), ownerOnlyRoutes, sessionA)
-      expectFeatureOff(Get("/api/google-sheets/oauth"), ownerOnlyRoutes, sessionA)
       statesCount() shouldBe 0
+    }
+
+    // HEL-2293 D6: while off the status says only whether the caller's OWN account is connected, so the app can offer Disconnect.
+    "answer the status while off with the yes or no and nothing else, for the caller's own grant only" in {
+      cleanDb()
+      await(grantRepo.storeGrant(
+        UserId(userIdA), StubGoogleTokenClient.RefreshToken1, StubGoogleTokenClient.AccessToken1,
+        clock.now().plusSeconds(3600), GoogleSheetsScopes.Readonly
+      ))
+      def statusBody(req: HttpRequest, routes: Route): JsObject = req ~> routes ~> check {
+        status shouldBe StatusCodes.OK
+        responseAs[String].parseJson.asJsObject
+      }
+      Seq(offRoutes, ownerOnlyRoutes).foreach { routes =>
+        statusBody(authed(Get("/api/google-sheets/oauth"), sessionA), routes) shouldBe JsObject("connected" -> JsBoolean(true))
+      }
+      statusBody(authed(Get("/api/google-sheets/oauth"), sessionB), offRoutes) shouldBe JsObject("connected" -> JsBoolean(false))
+
+      val raw = ApiTokenService.generateRawToken()
+      val sha = TokenHashing.sha256Hex(raw)
+      await(ctx.withSystemContext(
+        sqlu"""INSERT INTO api_tokens (id, user_id, token_hash, name, expires_at)
+               VALUES (gen_random_uuid(), $userIdA::uuid, $sha, 'status-pat', now() + interval '30 days')"""
+      ))
+      statusBody(Get("/api/google-sheets/oauth").addHeader(bearer(raw)), offRoutes) shouldBe JsObject("connected" -> JsBoolean(true))
+      Get("/api/google-sheets/oauth") ~> offRoutes ~> check { status shouldBe StatusCodes.Unauthorized }
+      stub.exchangeCalls.size shouldBe 0
+      stub.refreshCalls.size shouldBe 0
     }
 
     "run the flag check before the session-only check: a personal access token gets FEATURE_OFF when off, SESSION_REQUIRED when on" in {

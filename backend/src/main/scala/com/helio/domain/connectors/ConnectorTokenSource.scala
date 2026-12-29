@@ -8,4 +8,8 @@ import scala.concurrent.Future
  *  message that reaches the user as the read's error. An implementation lives outside the domain (`services/googlesheets`). */
 trait ConnectorTokenSource {
   def accessTokenFor(owner: UserId, provider: String): Future[Either[String, String]]
+
+  /** HEL-2293: the API answered `401` to `token`, which this source handed out. An implementation may check the grant behind it, at most one
+   *  check per owner at a time. The read does not wait: its answer is already decided. */
+  def refused(owner: UserId, provider: String, token: String): Future[Unit] = Future.unit
 }

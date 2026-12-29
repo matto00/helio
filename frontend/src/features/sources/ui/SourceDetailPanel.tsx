@@ -5,6 +5,7 @@ import "./SourceDetailPanel.css";
 import { useAppDispatch } from "../../../hooks/reduxHooks";
 import { updateSource } from "../state/sourcesSlice";
 import type { DataSource } from "../types/dataSource";
+import { GoogleSheetsConnectionNotice } from "../googleSheets/GoogleSheetsConnectionNotice";
 import { TwitchConnectionNotice } from "../twitch/TwitchConnectionNotice";
 import { SourceLocationLine } from "./SourceLocationLine";
 import { WebhookDeliverySection } from "./webhook/WebhookDeliverySection";
@@ -234,7 +235,13 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
         />
       ) : null}
 
-      {source.type === "twitch" && <TwitchConnectionNotice key={source.id} source={source} />}
+      {/* Keyed apart from the Edit settings form above: siblings sharing a key are duplicated by React. */}
+      {source.type === "twitch" && (
+        <TwitchConnectionNotice key={`grant-${source.id}`} source={source} />
+      )}
+      {source.type === "rest_api" && (
+        <GoogleSheetsConnectionNotice key={`grant-${source.id}`} source={source} />
+      )}
       {source.inferredSchema.length > 0 ? (
         <section className="source-detail-panel__schema" aria-label="Inferred schema">
           {/* HEL-1022: a REST source's schema can carry ~200 dotted-path

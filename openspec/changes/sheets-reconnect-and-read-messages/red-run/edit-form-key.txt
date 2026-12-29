@@ -1,0 +1,87 @@
+  console.error
+    Encountered two children with the same key, `src-5`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+      115 |       await Promise.allSettled(jest.mocked(fetchConnectors).mock.results.map((r) => r.value));
+      116 |     });
+    > 117 |     const toggle = () => fireEvent.click(screen.getByRole("button", { name: "Edit settings" }));
+          |                                    ^
+      118 |     const forms = () => screen.queryAllByRole("region", { name: "Edit settings" });
+      119 |
+      120 |     toggle();
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:6967:23
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnOnInvalidKey (node_modules/react-dom/cjs/react-dom-client.development.js:6966:13)
+      at reconcileChildrenArray (node_modules/react-dom/cjs/react-dom-client.development.js:7066:29)
+      at reconcileChildFibersImpl (node_modules/react-dom/cjs/react-dom-client.development.js:7357:20)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:7456:33
+      at reconcileChildren (node_modules/react-dom/cjs/react-dom-client.development.js:10097:13)
+      at beginWork (node_modules/react-dom/cjs/react-dom-client.development.js:12468:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:19176:22)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:19004:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:18985:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18015:11)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20680:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+      at processRootScheduleInMicrotask (node_modules/react-dom/cjs/react-dom-client.development.js:20561:9)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20690:11
+      at flushActQueue (node_modules/react/cjs/react.development.js:664:34)
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:960:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:106:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at toggle (src/features/sources/ui/SourceDetailPanel.test.tsx:117:36)
+      at Object.<anonymous> (src/features/sources/ui/SourceDetailPanel.test.tsx:120:5)
+
+FAIL src/features/sources/ui/SourceDetailPanel.test.tsx
+  SourceDetailPanel
+    ✕ shows one Edit settings form for a REST source, and none once it is closed (122 ms)
+    ✓ renders a redacted s3 source with its location and region, and no key material (7 ms)
+    ✓ shows an s3 source's custom endpoint (6 ms)
+    ✓ renders a redacted gcs source with its location and the key's email, and no key material (7 ms)
+    ✓ renders the schema table when the source has an inferred schema (6 ms)
+    ✓ renders its preview DataGrid at condensed density (preview variant default) (23 ms)
+    ✓ renders the empty-schema affordance when the source has no inferred schema (11 ms)
+    ✓ calls refreshSource and re-fetches sources when Refresh source is clicked (8 ms)
+    ✓ shows the backend's actionable error message when refresh fails with an axios 400 (11 ms)
+    ✓ falls back to a generic message when the error is not an axios error (11 ms)
+    ✓ F-179: the truncated source name carries a title attribute with the full name (5 ms)
+    preview skeleton (HEL-528)
+      ✓ shows a shape-matched preview skeleton on the initial load, not the 'Click Preview' hint (14 ms)
+      ✓ keeps the resolved DataGrid rendered during a Reload — does not replace it with the skeleton (21 ms)
+    delete confirmation (F-012)
+      ✓ requires confirmation before deleting — no single-click delete (11 ms)
+      ✓ Cancel backs out without deleting (12 ms)
+    inline rename (F-070)
+      ✓ commits a rename via updateSource on Enter (12 ms)
+      ✓ Escape cancels without saving (10 ms)
+    preview error/unsupported split (D5a)
+      ✓ selecting an unsupported-preview source (sql) and clicking Preview renders the capability message with no Retry action (10 ms)
+      ✓ a real fetch failure on a preview-capable source (csv) renders previewError with a working Retry (28 ms)
+
+  ● SourceDetailPanel › shows one Edit settings form for a REST source, and none once it is closed
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [<section aria-label="Edit settings" class="edit-source-settings"><h4 class="eyebrow edit-source-settings__title">Edit settings</h4><div class="edit-source-settings__readonly"><span class="edit-source-settings__readonly-label">Connector</span><span class="edit-source-settings__readonly-value">conn-1</span><span class="edit-source-settings__readonly-hint">Fixed when the source is created.</span></div><div class="ui-form-field"><label class="ui-form-field__label" for="edit-source-endpoint">Endpoint path</label><input aria-label="Endpoint path" class="ui-input" id="edit-source-endpoint" placeholder="/v1/accounts" type="text" value="/orders" /></div><div class="ui-form-field"><label class="ui-form-field__label" for="_r_0_">Method</label><div class="ui-select"><button aria-controls="_r_3_-listbox" aria-expanded="false" aria-haspopup="listbox" aria-label="Method" class="ui-select__trigger" id="_r_0_" role="combobox" type="button"><span class="ui-select__trigger-label">GET</span><svg aria-hidden="true" class="lucide lucide-chevron-down ui-select__chevron" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6" /></svg></button></div></div><div class="key-value-list-field"><span class="key-value-list-field__label">Query params</span><button aria-label="Add row" class="key-value-list-field__add" type="button"><svg aria-hidden="true" class="lucide lucide-plus" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14" /><path d="M12 5v14" /></svg> Add row</button></div><div class="key-value-list-field"><span class="key-value-list-field__label">Headers</span><button aria-label="Add row" class="key-value-list-field__add" type="button"><svg aria-hidden="true" class="lucide lucide-plus" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14" /><path d="M12 5v14" /></svg> Add row</button></div><div class="ui-form-field"><label class="ui-form-field__label" for="edit-source-json-path">JSON path<span class="ui-form-field__optional"> (optional)</span></label><input aria-label="JSON path" class="ui-input" id="edit-source-json-path" placeholder="e.g. data.items" type="text" value="" /></div><fieldset class="rest-pagination-field"><legend class="eyebrow rest-pagination-field__legend">Pagination</legend><div class="ui-form-field"><label class="ui-form-field__label" for="_r_7_-style">Style</label><div class="ui-select"><button aria-controls="_r_9_-listbox" aria-expanded="false" aria-haspopup="listbox" aria-label="Pagination style" class="ui-select__trigger" id="_r_7_-style" role="combobox" type="button"><span class="ui-select__trigger-label">None</span><svg aria-hidden="true" class="lucide lucide-chevron-down ui-select__chevron" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6" /></svg></button></div></div></fieldset><fieldset class="rest-read-limits"><legend class="eyebrow rest-read-limits__legend">Read limits</legend><div class="ui-form-field"><label class="ui-form-field__label" for="_r_b_">Row cap<span class="ui-form-field__optional"> (optional)</span></label><input aria-describedby="_r_b_-hint" aria-label="Row cap" class="ui-input" id="_r_b_" inputmode="numeric" placeholder="1000" type="text" value="" /><p class="ui-form-field__hint" id="_r_b_-hint">Most rows a run reads from this source (1 to 25000). Leave empty for the default.</p></div><div class="ui-form-field"><label class="ui-form-field__label" for="_r_d_">Max response bytes<span class="ui-form-field__optional"> (optional)</span></label><input aria-describedby="_r_d_-hint" aria-label="Max response bytes" class="ui-input" id="_r_d_" inputmode="numeric" placeholder="8388608" type="text" value="" /><p class="ui-form-field__hint" id="_r_d_-hint">Largest single response body accepted (1 to 16777216). Leave empty for the server default.</p></div><div class="rest-read-limits__rate"><span class="rest-read-limits__rate-title">Rate limit handling</span><div class="ui-form-field"><label class="ui-form-field__label" for="_r_f_">Max retries<span class="ui-form-field__optional"> (optional)</span></label><input aria-label="Max retries" class="ui-input" id="_r_f_" inputmode="numeric" placeholder="3" type="text" value="" /></div><div class="ui-form-field"><label class="ui-form-field__label" for="_r_h_">Max wait seconds<span class="ui-form-field__optional"> (optional)</span></label><input aria-label="Max wait seconds" class="ui-input" id="_r_h_" inputmode="numeric" placeholder="60" type="text" value="" /></div><div class="ui-form-field"><label class="ui-form-field__label" for="_r_j_">Min interval (ms)<span class="ui-form-field__optional"> (optional)</span></label><input aria-label="Min interval (ms)" class="ui-input" id="_r_j_" inputmode="numeric" placeholder="0" type="text" value="" /></div><div class="ui-form-field"><label class="ui-form-field__label" for="_r_a_">Retry on 503<span class="ui-form-field__optional"> (optional)</span></label><div class="ui-select"><button aria-controls="_r_m_-listbox" aria-expanded="false" aria-haspopup="listbox" aria-label="Retry on 503" class="ui-select__trigger" id="_r_a_" role="combobox" type="button"><span class="ui-select__trigger-label">Default (off)</span><svg aria-hidden="true" class="lucide lucide-chevron-down ui-select__chevron" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6" /></svg></button></div></div></div></fieldset><div class="edit-source-settings__actions"><button class="edit-source-settings__save" type="button">Save settings</button><button class="edit-source-settings__cancel" type="button">Cancel</button></div></section>]
+
+      121 |     expect(forms()).toHaveLength(1);
+      122 |     toggle();
+    > 123 |     expect(forms()).toHaveLength(0);
+          |                     ^
+      124 |     toggle();
+      125 |     expect(forms()).toHaveLength(1);
+      126 |   });
+
+      at Object.<anonymous> (src/features/sources/ui/SourceDetailPanel.test.tsx:123:21)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 18 passed, 19 total
+Snapshots:   0 total
+Time:        1.216 s
+Ran all test suites matching ui/SourceDetailPanel.test.tsx.

@@ -52,7 +52,9 @@ group, Connect works for that group. If a step below is missing, Connect sends t
    `https://api.helioapp.dev/api/google-sheets/oauth/callback`.
 2. On the OAuth consent screen, add the scope `https://www.googleapis.com/auth/spreadsheets.readonly` (Google treats it as sensitive) and
    complete Google's verification for it.
-3. Make sure the Google Sheets API is enabled in the same Google Cloud project.
+3. Make sure the Google Sheets API is enabled in the same Google Cloud project. The symptom when it is not: every read says the owner's
+   Google account can't open the sheet (Google answers `403` for this too), and the server log has
+   `Google Sheets refused a read: connector=<id> status=403` for every Connector.
 4. Make sure the backend service has the Google client id and secret and `HELIO_APP_URL` (without `HELIO_APP_URL` the tile shows but
    Connect says "not available yet").
 5. Only then change `onFor` or set `HELIO_FEATURE_FLAGS`.
@@ -63,12 +65,13 @@ These steps come from the HEL-514 change's archived notes (`openspec/changes/arc
 
 ## What "off" means for Google Sheets
 
-The Add source tile is left out of `GET /api/connector-brands`; the grant start and status routes, a Sheets connector create (or a
+The Add source tile is left out of `GET /api/connector-brands`; the grant start route, a Sheets connector create (or a
 config/base-URL edit of one) and a Sheets source create answer `403 {"code": "FEATURE_OFF"}`; every read of an existing Sheets source (preview,
 refresh, a scheduled or pipeline run) fails with "Google Sheets is turned off for this account. The source and its data are kept." and never
 reaches Google. The decision for a read is the CONNECTOR OWNER's tier, so a shared dashboard reads exactly as its owner is allowed to. Always
-allowed while off: disconnecting the grant (`DELETE /api/google-sheets/oauth`), deleting connectors and sources, name-only connector edits and
-reading stored rows. MCP gets the same refusal (the backend's `403` is relayed as the tool error).
+allowed while off: asking whether one's own account is connected (`GET /api/google-sheets/oauth`, which answers `{"connected": ...}` and
+nothing else) and disconnecting it (`DELETE`, offered in Settings > Connected accounts), deleting connectors and sources, name-only connector
+edits and reading stored rows. MCP gets the same refusal (the backend's `403` is relayed as the tool error).
 
 ## Add a flag
 

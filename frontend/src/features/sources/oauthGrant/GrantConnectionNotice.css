@@ -1,5 +1,5 @@
 /* Empty while the grant is usable: it then takes no room, and stays mounted so that what appears later is announced. */
-.twitch-connection:not(:empty) {
+.grant-connection:not(:empty) {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -10,7 +10,7 @@
   background: var(--app-warning-surface);
 }
 
-.twitch-connection__text {
+.grant-connection__text {
   margin: 0;
   font-size: var(--text-xs);
   color: var(--app-text);

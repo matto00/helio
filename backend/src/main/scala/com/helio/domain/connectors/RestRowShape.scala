@@ -2,6 +2,7 @@ package com.helio.domain.connectors
 
 import com.helio.domain.engine.SourceReadLimits
 import com.helio.domain.model.RowShape
+import org.slf4j.LoggerFactory
 import spray.json._
 
 import java.math.BigDecimal
@@ -20,13 +21,13 @@ import scala.collection.immutable.VectorMap
  *  only the first `maxRows` rows are built; the reply's row count is still reported. */
 private[connectors] object RestRowShape {
 
-  /** Longest part of a column name an error repeats back. */
-  private val EchoedNameChars = 100
+  private val log = LoggerFactory.getLogger(classOf[RestApiConnectorDriver])
 
+  /** A refusal is logged: its text is fixed (positions only), and it is what the server keeps of a reply it could not shape. */
   def rows(target: JsValue, shape: RowShape, maxRows: Int): Either[String, RowsRead] =
-    shape match {
+    (shape match {
       case RowShape.HeaderRow => headerRow(target, maxRows)
-    }
+    }).left.map { refusal => log.warn("A header row was refused: {}", refusal); refusal }
 
   /** The length of `n.toPlainString`, worked out from its precision and scale: a number such as `1E+1500000000` is a few bytes of JSON and
    *  billions of characters written out, so it is measured before it is ever expanded. */
@@ -97,12 +98,13 @@ private[connectors] object RestRowShape {
       }
       .flatMap { all =>
         all.diff(all.distinct).headOption match {
-          case Some(duplicate) => Left(s"The header row has a duplicate column '${echoed(duplicate)}'")
-          case None            => Right(all)
+          case Some(duplicate) =>
+            // The first two places of the first name that repeats, counted as in the other header texts.
+            val first = all.indexOf(duplicate)
+            Left(GoogleSheetsMessages.headerCellsRepeat(first + 1, all.indexOf(duplicate, first + 1) + 1))
+          case None => Right(all)
         }
       }
-
-  private def echoed(name: String): String = if (name.length > EchoedNameChars) name.take(EchoedNameChars) + "..." else name
 
   private def name(cell: JsValue, index: Int): Either[String, String] = {
     val tooLong = Left(SourceReadLimits.headerNameMessage(index + 1))

@@ -22,6 +22,7 @@ import * as apiTokenService from "../services/apiTokenService";
 // HEL-488: `AuditHistorySection` (mounted unconditionally by `SettingsPage`)
 // dispatches `fetchAuditEvents` on mount, same reason as the mocks above.
 import * as auditEventService from "../../audit/services/auditEventService";
+import * as sheetsGrantService from "../../sources/googleSheets/googleSheetsGrantService";
 import * as twitchGrantService from "../../sources/twitch/twitchGrantService";
 import { renderWithStore } from "../../../test/renderWithStore";
 import type { AgentPreferences } from "../types/preferences";
@@ -49,12 +50,17 @@ jest.mock("../../audit/services/auditEventService", () => ({
   fetchAuditEvents: jest.fn(),
 }));
 
-// HEL-2283: Connected accounts reads the Twitch grant on mount; without a grant it shows nothing.
+// HEL-2283/2293: Connected accounts reads each provider's grant on mount; without any grant it shows nothing.
 jest.mock("../../sources/twitch/twitchGrantService", () => ({
   ...jest.requireActual("../../sources/twitch/twitchGrantService"),
   getTwitchGrantStatus: jest.fn(),
 }));
+jest.mock("../../sources/googleSheets/googleSheetsGrantService", () => ({
+  ...jest.requireActual("../../sources/googleSheets/googleSheetsGrantService"),
+  getGoogleSheetsGrantStatus: jest.fn(),
+}));
 
+const getSheetsGrantStatusMock = jest.mocked(sheetsGrantService.getGoogleSheetsGrantStatus);
 const getTwitchGrantStatusMock = jest.mocked(twitchGrantService.getTwitchGrantStatus);
 const getPreferencesMock = jest.mocked(settingsService.getPreferences);
 const listAgentMemoryMock = jest.mocked(settingsService.listAgentMemory);
@@ -84,6 +90,8 @@ beforeEach(() => {
   fetchAuditEventsMock.mockResolvedValue({ items: [], total: 0, offset: 0, limit: 200 });
   getTwitchGrantStatusMock.mockReset();
   getTwitchGrantStatusMock.mockResolvedValue({ connected: false, reconnectNeeded: false });
+  getSheetsGrantStatusMock.mockReset();
+  getSheetsGrantStatusMock.mockResolvedValue({ connected: false });
 });
 
 describe("SettingsPage", () => {
@@ -263,5 +271,16 @@ describe("SettingsPage", () => {
     const order = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
     expect(order[order.indexOf("Personal access tokens") + 1]).toBe("Connected accounts");
     expect(section).toHaveAttribute("id", "connected-accounts");
+  });
+
+  it("offers Disconnect for a Google Sheets grant", async () => {
+    getPreferencesMock.mockResolvedValue(testPreferences);
+    listAgentMemoryMock.mockResolvedValue([]);
+    getSheetsGrantStatusMock.mockResolvedValue({ connected: true });
+    renderWithStore(<SettingsPage />);
+
+    const section = await screen.findByRole("region", { name: "Connected accounts" });
+    expect(within(section).getByText("Google Sheets is connected.")).toBeInTheDocument();
+    expect(within(section).getByRole("button", { name: "Disconnect" })).toBeInTheDocument();
   });
 });

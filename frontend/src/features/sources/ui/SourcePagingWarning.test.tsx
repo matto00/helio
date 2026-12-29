@@ -15,6 +15,10 @@ jest.mock("../services/dataSourceService", () => ({
   deleteSource: jest.fn(),
   updateSource: jest.fn(),
 }));
+// HEL-2293: a REST source's page reads the Connector list, to know whether it is a Google Sheets one.
+jest.mock("../../connectors/services/connectorEntityService", () => ({
+  fetchConnectors: jest.fn().mockResolvedValue([]),
+}));
 
 // HEL-1901: the source list body the REAL backend writes (`PagingSeamSpec` asserts these files byte for byte).
 const items = (name: string): DataSource[] =>

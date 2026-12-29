@@ -73,11 +73,12 @@ private[connectors] trait RestSignedReads { self: RestApiConnectorDriver =>
     resolver.resolveConnector(config.connectorId, resolveContext).flatMap {
       case Left(err) => Future.successful(Left(err))
       case Right(connector) =>
-        val signsIn  = SignInRules.isSignInType(ConnectorAuthShape.parse(connector.config).authType)
+        val authType = ConnectorAuthShape.parse(connector.config).authType
+        val signsIn  = SignInRules.isSignInType(authType)
         val deadline = connectionTestDeadline.fromNow
         def left     = if (signsIn) deadline.timeLeft else connectionTestDeadline
         def test(request: HttpRequest): Future[Either[String, Unit]] =
-          if (!signsIn) issuer.issueTest(request, limit, Some(config.connectorId), connectionTestDeadline)
+          if (!signsIn) issuer.issueTest(request, limit, Some(config.connectorId), connectionTestDeadline, logExcerpt = authType != "oauth2")
           else if (left <= Duration.Zero) Future.successful(Left(ConnectionTestFailure.timeoutMessage(connectionTestDeadline)))
           // The outer timer answers first, with the test's own limit in its message.
           else issuer.issueTest(request, limit, Some(config.connectorId), left + 250.millis)

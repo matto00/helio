@@ -29,6 +29,13 @@ final class GatedGoogleSheetsTokenSource private[googlesheets] (inner: GoogleShe
         // The tier could not be read: fail closed with the existing curated "unavailable" text, never the lookup's own error.
         case None => Future.successful(Left(GoogleSheetsConnectorTokenSource.message(GoogleSheetsTokenError.Unavailable)))
       }(ExecutionContext.parasitic)
+
+  /** HEL-2293: the check of a refused token refreshes it, so it sits behind the same gate as a read. */
+  override def refused(owner: UserId, providerName: String, token: String): Future[Unit] =
+    gate.decide(FeatureFlags.GoogleSheets, owner).flatMap {
+      case Some(true) => inner.refused(owner, providerName, token)
+      case _          => Future.unit
+    }(ExecutionContext.parasitic)
 }
 
 /** HEL-504 D6: the ONE Google Sheets token provider of a process, and the adapter the REST driver reads tokens through. `Main` builds this
