@@ -24,6 +24,7 @@ describe("buildListConnectorsResult (HEL-886 design.md Decision 5)", () => {
         kind: "rest_api",
         host: "https://api.sleeper.app",
         pending: false,
+        needsSignIn: false,
       },
     ];
 

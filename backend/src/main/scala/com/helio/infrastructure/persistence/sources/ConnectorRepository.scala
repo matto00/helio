@@ -28,8 +28,13 @@ class ConnectorRepository(ctx: DbContext, credentialRepo: ConnectorCredentialRep
 
   private val addressWrites = new ConnectorAddressWrites(ctx, credentialRepo)
 
-  /** HEL-595: the checked writes to a client-credentials Connector. */
+  /** HEL-595: the checked writes to a Connector that signs in at a token URL. */
   val signInWrites = new ConnectorSignInWrites(ctx, credentialRepo)
+
+  /** HEL-2275: the states and grants of authorization-code Connectors. */
+  val oauthGrants = new ConnectorOAuthRepository(ctx, credentialRepo)
+
+  private val signInRemoval = new ConnectorOAuthRemoval(credentialRepo)
 
   private def rowToDomain(row: ConnectorRow): Connector = toDomain(row)
 
@@ -269,6 +274,8 @@ class ConnectorRepository(ctx: DbContext, credentialRepo: ConnectorCredentialRep
                 case None => DBIO.successful(Right(false))
                 case Some(locked) =>
                   for {
+                    // HEL-2275: before the cascade takes the grant row, and with it the only pointers to the token rows.
+                    _       <- signInRemoval.all(connectorUuid)
                     deleted <- owned.delete
                     _       <- locked.credentialId match {
                                  case Some(credUuid) if deleted > 0 => credentialRepo.deleteAction(ConnectorCredentialId(credUuid.toString))

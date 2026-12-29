@@ -1,4 +1,4 @@
-// HEL-595: the one way to change where a client-credentials connector's secret goes. Base URL, sign-in settings and the secret, typed
+// HEL-595, HEL-2275: the one way to change where a sign-in connector's secret goes. Base URL, sign-in settings and the secret, typed
 // again, travel in one `PUT /api/connectors/:id/credential`, which applies them together.
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -8,11 +8,17 @@ import { useToast } from "../../toasts/hooks/useToast";
 import { FormField, Modal, TextField } from "../../../shared/ui/index";
 import "../../../shared/chrome/InlineError.css";
 import {
+  AUTHORIZATION_CODE,
+  authorizationCodeFieldsOf,
+  buildAuthorizationCode,
+  isAuthorizationCodeComplete,
+  type AuthorizationCodeFields,
+} from "../authorizationCode";
+import {
   buildClientCredentials,
   clientCredentialsFieldsOf,
   CLIENT_CREDENTIALS,
   isClientCredentialsComplete,
-  type ClientCredentialsFields,
 } from "../clientCredentials";
 import { originOf } from "../connectorOrigin";
 import { fetchConnectors, rotateConnectorCredential } from "../state/connectorsSlice";
@@ -26,25 +32,38 @@ import "./CreateConnectorModal.css";
 
 interface Stored {
   baseUrl: string;
-  settings: ClientCredentialsFields;
+  /** `authorizationUrl` is empty for a client-credentials connector, which has none. */
+  settings: AuthorizationCodeFields;
 }
 
 const storedOf = (connector: Connector): Stored => ({
   baseUrl: connector.baseUrl,
-  settings: clientCredentialsFieldsOf(connector),
+  settings:
+    connector.config.authType === AUTHORIZATION_CODE
+      ? authorizationCodeFieldsOf(connector)
+      : { authorizationUrl: "", ...clientCredentialsFieldsOf(connector) },
 });
+
+/** The settings block of the form's own type. */
+const typedSettings = (value: ConnectorCredentialFieldValue): AuthorizationCodeFields =>
+  value.authType === AUTHORIZATION_CODE
+    ? value.authorizationCode
+    : { authorizationUrl: "", ...value.clientCredentials };
 
 /** Each field judged on its own: one still as last shown takes the stored value, an edited one stays. */
 function untouchedReplaced(
-  typed: ClientCredentialsFields,
-  shown: ClientCredentialsFields,
-  now: ClientCredentialsFields,
-): ClientCredentialsFields {
+  typed: AuthorizationCodeFields,
+  shown: AuthorizationCodeFields,
+  now: AuthorizationCodeFields,
+): AuthorizationCodeFields {
+  const pick = <K extends keyof AuthorizationCodeFields>(key: K) =>
+    typed[key] === shown[key] ? now[key] : typed[key];
   return {
-    tokenUrl: typed.tokenUrl === shown.tokenUrl ? now.tokenUrl : typed.tokenUrl,
-    clientId: typed.clientId === shown.clientId ? now.clientId : typed.clientId,
-    scope: typed.scope === shown.scope ? now.scope : typed.scope,
-    clientAuth: typed.clientAuth === shown.clientAuth ? now.clientAuth : typed.clientAuth,
+    authorizationUrl: pick("authorizationUrl"),
+    tokenUrl: pick("tokenUrl"),
+    clientId: pick("clientId"),
+    scope: pick("scope"),
+    clientAuth: pick("clientAuth"),
   };
 }
 
@@ -59,6 +78,11 @@ function changeMessage(shown: Stored, now: Stored): string | null {
   if (now.settings.tokenUrl !== shown.settings.tokenUrl) {
     addresses.push(
       `token URL changed to ${placeOf(shown.settings.tokenUrl, now.settings.tokenUrl)}`,
+    );
+  }
+  if (now.settings.authorizationUrl !== shown.settings.authorizationUrl) {
+    addresses.push(
+      `authorization URL changed to ${placeOf(shown.settings.authorizationUrl, now.settings.authorizationUrl)}`,
     );
   }
   if (now.baseUrl !== shown.baseUrl) {
@@ -94,15 +118,17 @@ export function ChangeSignInModal({
 }: ChangeSignInModalProps) {
   const dispatch = useAppDispatch();
   const { push: pushToast } = useToast();
+  const signsInAtProvider = connector.config.authType === AUTHORIZATION_CODE;
 
   const [baseUrl, setBaseUrl] = useState(initialBaseUrl);
   const [value, setValue] = useState<ConnectorCredentialFieldValue>(() => ({
     ...emptyConnectorCredentialFieldValue(),
-    authType: CLIENT_CREDENTIALS,
-    clientCredentials: clientCredentialsFieldsOf(connector),
+    ...(signsInAtProvider
+      ? { authType: AUTHORIZATION_CODE, authorizationCode: authorizationCodeFieldsOf(connector) }
+      : { authType: CLIENT_CREDENTIALS, clientCredentials: clientCredentialsFieldsOf(connector) }),
   }));
   // HEL-595: the stored values this dialog last showed: those it was opened on, or last read. The secret is sent as being for these
-  // two addresses.
+  // addresses.
   const [shown, setShown] = useState(() => storedOf(connector));
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -119,21 +145,24 @@ export function ChangeSignInModal({
     if (!fetchConnectors.fulfilled.match(result)) return null;
     const fresh = result.payload.find((c) => c.id === connector.id);
     // A connector that no longer signs in this way has nothing to fill the form with: the server's message stands.
-    if (fresh === undefined || fresh.config.authType !== CLIENT_CREDENTIALS) return null;
+    if (fresh === undefined || fresh.config.authType !== connector.config.authType) return null;
     const now = storedOf(fresh);
     setBaseUrl((typed) => (typed === shown.baseUrl ? now.baseUrl : typed));
-    setValue((typed) => ({
-      ...typed,
-      clientCredentials: untouchedReplaced(typed.clientCredentials, shown.settings, now.settings),
-    }));
+    setValue((typed) => {
+      const merged = untouchedReplaced(typedSettings(typed), shown.settings, now.settings);
+      const { authorizationUrl: _url, ...client } = merged;
+      return signsInAtProvider
+        ? { ...typed, authorizationCode: merged }
+        : { ...typed, clientCredentials: client };
+    });
     setShown(now);
     return changeMessage(shown, now);
   }
 
-  const incomplete =
-    baseUrl.trim() === "" ||
-    value.credential.trim() === "" ||
-    !isClientCredentialsComplete(value.clientCredentials);
+  const complete = signsInAtProvider
+    ? isAuthorizationCodeComplete(value.authorizationCode)
+    : isClientCredentialsComplete(value.clientCredentials);
+  const incomplete = baseUrl.trim() === "" || value.credential.trim() === "" || !complete;
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -148,7 +177,9 @@ export function ChangeSignInModal({
           credential: value.credential,
           baseUrl: baseUrl.trim(),
           expectedBaseUrl: shown.baseUrl,
-          clientCredentials: buildClientCredentials(value.clientCredentials),
+          ...(signsInAtProvider
+            ? { authorizationCode: buildAuthorizationCode(value.authorizationCode) }
+            : { clientCredentials: buildClientCredentials(value.clientCredentials) }),
           expectedTokenUrl: shown.settings.tokenUrl,
         },
       }),
@@ -168,10 +199,17 @@ export function ChangeSignInModal({
     setIsSubmitting(false);
   }
 
+  const description =
+    "Enter the client secret again: Helio only sends a stored secret to the addresses it was given for.";
+
   return (
     <Modal
       title={`Change sign-in settings for ${connector.name}`}
-      description="Enter the client secret again: Helio only sends a stored secret to the addresses it was given for."
+      description={
+        signsInAtProvider
+          ? `${description} Saving another address, client ID or scope ends the sign-in.`
+          : description
+      }
       open
       onClose={onClose}
       footer={

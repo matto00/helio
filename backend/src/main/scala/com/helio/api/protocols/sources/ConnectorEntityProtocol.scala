@@ -2,6 +2,7 @@ package com.helio.api.protocols.sources
 
 import org.apache.pekko.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
 import com.helio.domain.model._
+import com.helio.services.oauth.ConnectorSignInStatus
 import spray.json._
 
 //
@@ -26,7 +27,9 @@ final case class ConnectorMeta(
     // owner-visible completion signal -- surfaced on the owner-facing connectors list (task 6.3).
     pending: Boolean,
     completedAt: Option[String],
-    completedBy: Option[String]
+    completedBy: Option[String],
+    // HEL-2275 D10: present for an `oauth2_authorization_code` Connector only. No token, state or secret is in it.
+    signIn: Option[ConnectorSignInStatus] = None
 )
 
 final case class ConnectorsResponse(items: Vector[ConnectorMeta])
@@ -47,17 +50,20 @@ final case class ConnectorSummary(
     // HEL-955 design.md D4a/D6: an agent must not mistake a pending Connector for a usable one.
     // No field describing the auth shape a human is mid-configuring, and never the completion
     // token -- see D6.
-    pending: Boolean
+    pending: Boolean,
+    // HEL-2275 D10: true only while the Connector's owner has to sign in at a provider before it can be read.
+    needsSignIn: Boolean = false
 )
 
 object ConnectorSummary {
-  def fromDomain(connector: Connector): ConnectorSummary =
+  def fromDomain(connector: Connector, signIn: Option[ConnectorSignInStatus] = None): ConnectorSummary =
     ConnectorSummary(
       id      = connector.id.value,
       name    = connector.name,
       kind    = connector.kind,
       host    = connector.baseUrl,
-      pending = connector.isPending
+      pending = connector.isPending,
+      needsSignIn = signIn.exists(_.needsSignIn)
     )
 }
 
@@ -96,7 +102,9 @@ final case class RotateConnectorCredentialRequest(
     // HEL-595: only for an `oauth2_client_credentials` Connector, whose secret is also for a token URL: the new sign-in settings
     // (kept raw until validated) and the stored token URL the caller saw. A request names at least one of the two.
     clientCredentials: Option[JsValue] = None,
-    expectedTokenUrl: Option[String] = None
+    expectedTokenUrl: Option[String] = None,
+    // HEL-2275: the same as `clientCredentials` for an `oauth2_authorization_code` Connector.
+    authorizationCode: Option[JsValue] = None
 ) {
   override def toString: String = "RotateConnectorCredentialRequest(<redacted>)"
 }
@@ -143,15 +151,26 @@ final case class CompletionLookupRequest(token: String) {
  *  (free-form, potentially credential-shaped, HEL-828's own concern) and the server-owned
  *  `implicit` flag, neither of which the completion page needs to render its form. HEL-595 D7: for `oauth2_client_credentials`
  *  `destination` is the token URL's origin, `apiDestination` the base URL's (where the access token goes), and `clientId` says as whom
- *  the secret is sent; the last two are set only for it. */
+ *  the secret is sent; the last two are set only for it. HEL-2275: `oauth2_authorization_code` answers those three the same way, with
+ *  `authorizationDestination` (the origin the person signs in at) and `redirectAddress` (to register with the provider). */
 final case class PendingConnectorAuthShapeResponse(
     authType: String,
     apiKeyName: Option[String],
     apiKeyPlacement: Option[String],
     destination: Option[String] = None,
     clientId: Option[String] = None,
-    apiDestination: Option[String] = None
+    apiDestination: Option[String] = None,
+    authorizationDestination: Option[String] = None,
+    redirectAddress: Option[String] = None
 )
+
+/** HEL-2275 D2: the address a provider sends a signed-in browser back to. */
+final case class RedirectAddressResponse(redirectAddress: String)
+
+/** HEL-2275 D4: where the browser goes to sign in. It carries the state. */
+final case class SignInStartResponse(authorizationUrl: String) {
+  override def toString: String = "SignInStartResponse(<redacted>)"
+}
 
 /** HEL-955 task 5.1: `create_connector`'s credentialed-host request body -- the intended auth
  *  shape (design.md D9: "the auth shape is part of the [re-mint match] key"), never a
@@ -164,26 +183,31 @@ final case class CreatePendingConnectorRequest(
     authType: String,
     apiKeyName: Option[String] = None,
     apiKeyPlacement: Option[String] = None,
-    clientCredentials: Option[JsValue] = None
+    clientCredentials: Option[JsValue] = None,
+    authorizationCode: Option[JsValue] = None
 )
 
 object CreatePendingConnectorRequest {
-  val Fields: Set[String] = Set("name", "kind", "baseUrl", "authType", "apiKeyName", "apiKeyPlacement", "clientCredentials")
+  val Fields: Set[String] =
+    Set("name", "kind", "baseUrl", "authType", "apiKeyName", "apiKeyPlacement", "clientCredentials", "authorizationCode")
 }
 
 trait ConnectorEntityProtocol extends SprayJsonSupport with DefaultJsonProtocol {
-  implicit val connectorMetaFormat: RootJsonFormat[ConnectorMeta]         = jsonFormat12(ConnectorMeta.apply)
+  implicit val connectorSignInStatusFormat: RootJsonFormat[ConnectorSignInStatus] = jsonFormat3(ConnectorSignInStatus.apply)
+  implicit val redirectAddressResponseFormat: RootJsonFormat[RedirectAddressResponse] = jsonFormat1(RedirectAddressResponse.apply)
+  implicit val signInStartResponseFormat: RootJsonFormat[SignInStartResponse]         = jsonFormat1(SignInStartResponse.apply)
+  implicit val connectorMetaFormat: RootJsonFormat[ConnectorMeta]         = jsonFormat13(ConnectorMeta.apply)
   implicit val connectorsResponseFormat: RootJsonFormat[ConnectorsResponse] = jsonFormat1(ConnectorsResponse.apply)
-  implicit val connectorSummaryFormat: RootJsonFormat[ConnectorSummary]     = jsonFormat5(ConnectorSummary.apply)
+  implicit val connectorSummaryFormat: RootJsonFormat[ConnectorSummary]     = jsonFormat6(ConnectorSummary.apply)
   implicit val createConnectorRequestFormat: RootJsonFormat[CreateConnectorRequest] = jsonFormat5(CreateConnectorRequest.apply)
   implicit val updateConnectorRequestFormat: RootJsonFormat[UpdateConnectorRequest] = jsonFormat3(UpdateConnectorRequest.apply)
   implicit val rotateConnectorCredentialRequestFormat: RootJsonFormat[RotateConnectorCredentialRequest] =
-    jsonFormat5(RotateConnectorCredentialRequest.apply)
+    jsonFormat6(RotateConnectorCredentialRequest.apply)
   implicit val completionTokenResponseFormat: RootJsonFormat[CompletionTokenResponse] = jsonFormat3(CompletionTokenResponse.apply)
   implicit val completionRequestFormat: RootJsonFormat[CompletionRequest]             = jsonFormat2(CompletionRequest.apply)
   implicit val completionLookupRequestFormat: RootJsonFormat[CompletionLookupRequest] = jsonFormat1(CompletionLookupRequest.apply)
   implicit val createPendingConnectorRequestFormat: RootJsonFormat[CreatePendingConnectorRequest] =
-    jsonFormat7(CreatePendingConnectorRequest.apply)
+    jsonFormat8(CreatePendingConnectorRequest.apply)
   implicit val pendingConnectorAuthShapeResponseFormat: RootJsonFormat[PendingConnectorAuthShapeResponse] =
-    jsonFormat6(PendingConnectorAuthShapeResponse.apply)
+    jsonFormat8(PendingConnectorAuthShapeResponse.apply)
 }

@@ -2,15 +2,17 @@
 // No connection-test action here (design.md Decision 3b): a saved Connector
 // is required before a test can run.
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { useAppDispatch } from "../../../hooks/reduxHooks";
 import { useToast } from "../../toasts/hooks/useToast";
 import { FormField, Modal, TextField } from "../../../shared/ui/index";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { createConnector } from "../state/connectorsSlice";
+import { AUTHORIZATION_CODE } from "../authorizationCode";
 import { isGenericBrand } from "../brandOfConnector";
 import type { ConnectorBrand } from "../connectorBrands";
+import { useRedirectAddress } from "../hooks/useRedirectAddress";
 import type { KeyValueEntry } from "../../sources/hooks/useRestSourceForm";
 import { buildConnectorConfig, credentialOf, credentialProblem } from "../connectorConfig";
 import { hasHeaderError, normalizeHeaders } from "../connectorHeaders";
@@ -32,9 +34,16 @@ interface CreateConnectorModalProps {
    *  `connectorsSlice`. Optional and backwards-compatible: `ConnectorsPage`'s
    *  existing usage passes nothing and is unaffected. */
   onCreated?: (connector: Connector) => void;
+  /** HEL-2275: the caller opens the new connector's sign-in itself, so the toast does not send the person anywhere. */
+  signsInHere?: boolean;
 }
 
-export function CreateConnectorModal({ brand, onClose, onCreated }: CreateConnectorModalProps) {
+export function CreateConnectorModal({
+  brand,
+  onClose,
+  onCreated,
+  signsInHere,
+}: CreateConnectorModalProps) {
   const dispatch = useAppDispatch();
   const { push: pushToast } = useToast();
 
@@ -51,6 +60,11 @@ export function CreateConnectorModal({ brand, onClose, onCreated }: CreateConnec
   const [headerEntries, setHeaderEntries] = useState<KeyValueEntry[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // The message ends a form that may have scrolled; taking focus brings it into view.
+  const errorRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (error) errorRef.current?.focus();
+  }, [error]);
 
   // HEL-1717: an api_key header-placed connector's own header name is not reusable as an extra header.
   const reservedName =
@@ -58,6 +72,10 @@ export function CreateConnectorModal({ brand, onClose, onCreated }: CreateConnec
       ? credentialValue.apiKeyName
       : undefined;
   const headersInvalid = hasHeaderError(headerEntries, reservedName);
+  // HEL-2275: a sign-in connector cannot be created on a server that has no redirect address to give.
+  const signsInAtProvider = credentialValue.authType === AUTHORIZATION_CODE;
+  const redirect = useRedirectAddress(signsInAtProvider);
+  const addressMissing = signsInAtProvider && redirect.status !== "ready";
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -72,7 +90,7 @@ export function CreateConnectorModal({ brand, onClose, onCreated }: CreateConnec
     // selected). Stop it here so this modal's submit never leaks to an
     // ancestor form regardless of where it's mounted.
     e.stopPropagation();
-    if (name.trim() === "" || baseUrl.trim() === "" || headersInvalid) return;
+    if (name.trim() === "" || baseUrl.trim() === "" || headersInvalid || addressMissing) return;
     const problem = credentialProblem(credentialValue);
     if (problem) {
       setError(problem);
@@ -97,7 +115,11 @@ export function CreateConnectorModal({ brand, onClose, onCreated }: CreateConnec
     setIsSubmitting(false);
 
     if (createConnector.fulfilled.match(result)) {
-      pushToast({ variant: "success", message: `Connector "${result.payload.name}" created.` });
+      const next = signsInAtProvider && !signsInHere ? " Sign in on the Connectors page." : "";
+      pushToast({
+        variant: "success",
+        message: `Connector "${result.payload.name}" created.${next}`,
+      });
       onCreated?.(result.payload);
       onClose();
     } else {
@@ -124,7 +146,13 @@ export function CreateConnectorModal({ brand, onClose, onCreated }: CreateConnec
             type="submit"
             form="create-connector-form"
             className="connectors-page__btn connectors-page__btn--primary"
-            disabled={isSubmitting || name.trim() === "" || baseUrl.trim() === "" || headersInvalid}
+            disabled={
+              isSubmitting ||
+              name.trim() === "" ||
+              baseUrl.trim() === "" ||
+              headersInvalid ||
+              addressMissing
+            }
           >
             {isSubmitting ? "Creating…" : "Create connector"}
           </button>
@@ -164,6 +192,7 @@ export function CreateConnectorModal({ brand, onClose, onCreated }: CreateConnec
               mode="create"
               idPrefix="create-connector"
               authTypes={brand.authTypes}
+              redirect={redirect}
             />
             <ConnectorAdvancedSection
               entries={headerEntries}
@@ -175,7 +204,11 @@ export function CreateConnectorModal({ brand, onClose, onCreated }: CreateConnec
             />
           </>
         )}
-        <InlineError error={error} />
+        {error && (
+          <div ref={errorRef} tabIndex={-1}>
+            <InlineError error={error} />
+          </div>
+        )}
       </form>
     </Modal>
   );

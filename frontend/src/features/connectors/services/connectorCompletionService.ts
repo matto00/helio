@@ -32,6 +32,10 @@ export interface PendingConnectorAuthShape {
   clientId?: string;
   /** HEL-595: for `oauth2_client_credentials`, the base URL's origin: where the access token got with the secret goes. */
   apiDestination?: string;
+  /** HEL-2275: for `oauth2_authorization_code`, the authorization URL's origin: where the person signs in. */
+  authorizationDestination?: string;
+  /** HEL-2275: for `oauth2_authorization_code`, the address to register with the provider. */
+  redirectAddress?: string;
 }
 
 /** `POST /api/connectors/completion/lookup` with `{token}` in the body -- HEL-955 evaluation-1.md CR4: the pending

@@ -61,6 +61,7 @@ object EmptyClusterList {
     persistence("V176WebhookRowKeysNonSuperuserSpec") -> Entry(OtherRoleOrDatabase),
     persistence("V172IncrementalSyncNonSuperuserSpec") -> Entry(OtherRoleOrDatabase),
     persistence("V173SigningSecretsNonSuperuserSpec") -> Entry(OtherRoleOrDatabase),
+    persistence("V177ConnectorSignInNonSuperuserSpec") -> Entry(OtherRoleOrDatabase),
     persistence("auth/EmailLinkTokensRlsSpec") -> Entry(OtherRoleOrDatabase),
     persistence("auth/LoginAttemptsGrantsSpec") -> Entry(OtherRoleOrDatabase),
     persistence("auth/PasswordResetGrantsSpec") -> Entry(OtherRoleOrDatabase),

@@ -11,7 +11,7 @@ class ConnectorBrandRegistrySpec extends AnyWordSpec with Matchers {
 
     "hold the 13 kind brands in picker order with their auth types" in {
       ConnectorBrandRegistry.all.filter(b => b.id == b.kind).map(b => (b.id, b.authTypes.map(_.wire))) shouldBe Vector(
-        "rest_api" -> Vector("none", "bearer", "api_key", "oauth2_client_credentials"),
+        "rest_api" -> Vector("none", "bearer", "api_key", "oauth2_client_credentials", "oauth2_authorization_code"),
         "csv"      -> Vector("none"),
         "dataset"  -> Vector("none"),
         "sql"      -> Vector("basic"),

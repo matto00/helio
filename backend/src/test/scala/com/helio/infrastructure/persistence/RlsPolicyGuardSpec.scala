@@ -131,6 +131,9 @@ class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     // V171 — twitch_grants + twitch_grant_states, direct owner (HEL-2257)
     "twitch_grants" -> None,
     "twitch_grant_states" -> None,
+    // V177 — a Connector's sign-in states and grant, direct owner (HEL-2275)
+    "connector_oauth_states" -> None,
+    "connector_oauth_grants" -> None,
     // V80 — assistant_conversations, direct owner (HEL-663)
     "assistant_conversations" -> None,
     // V81 — agent_preferences, direct owner (user_id is itself the PK) (HEL-472 / 420-A)

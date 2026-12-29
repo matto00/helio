@@ -17,8 +17,11 @@ import { useAppDispatch } from "../../../hooks/reduxHooks";
 import { FormField, TextField } from "../../../shared/ui/index";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { createConnector } from "../state/connectorsSlice";
+import { useToast } from "../../toasts/hooks/useToast";
+import { AUTHORIZATION_CODE } from "../authorizationCode";
 import { isGenericBrand } from "../brandOfConnector";
 import type { ConnectorBrand } from "../connectorBrands";
+import { useRedirectAddress } from "../hooks/useRedirectAddress";
 import { buildConnectorConfig, credentialOf, credentialProblem } from "../connectorConfig";
 import type { UnresolvedConnectorRef } from "../../proposals/utils/unresolvedConnectorRefs";
 import {
@@ -64,12 +67,18 @@ export function InlineConnectorSetup({ brand, reference, onResolved }: InlineCon
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const { push: pushToast } = useToast();
+  // HEL-2275: as in the create modal.
+  const signsInAtProvider = credentialValue.authType === AUTHORIZATION_CODE;
+  const redirect = useRedirectAddress(signsInAtProvider);
+  const addressMissing = signsInAtProvider && redirect.status !== "ready";
+
   const sectionLabel = `Set up connector: ${draft?.name ?? reference.danglingConnectorId ?? "unresolved"}`;
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     e.stopPropagation();
-    if (name.trim() === "" || baseUrl.trim() === "") return;
+    if (name.trim() === "" || baseUrl.trim() === "" || addressMissing) return;
     const problem = credentialProblem(credentialValue);
     if (problem) {
       setError(problem);
@@ -97,6 +106,12 @@ export function InlineConnectorSetup({ brand, reference, onResolved }: InlineCon
     setIsSubmitting(false);
 
     if (createConnector.fulfilled.match(result)) {
+      if (signsInAtProvider) {
+        pushToast({
+          variant: "success",
+          message: `Connector "${result.payload.name}" created. Sign in on the Connectors page.`,
+        });
+      }
       onResolved(result.payload.id, reference.key);
     } else {
       setError(result.payload ?? "Failed to create connector.");
@@ -155,13 +170,14 @@ export function InlineConnectorSetup({ brand, reference, onResolved }: InlineCon
             idPrefix={`inline-connector-setup-${reference.key}`}
             disabled={isSubmitting}
             authTypes={brand.authTypes}
+            redirect={redirect}
           />
         )}
         <InlineError error={error} />
         <button
           type="submit"
           className="inline-connector-setup__btn inline-connector-setup__btn--primary"
-          disabled={isSubmitting || name.trim() === "" || baseUrl.trim() === ""}
+          disabled={isSubmitting || name.trim() === "" || baseUrl.trim() === "" || addressMissing}
         >
           {isSubmitting ? "Creating…" : "Create connector"}
         </button>

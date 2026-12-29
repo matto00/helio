@@ -12,7 +12,8 @@ class ConnectorAuthTypeSpec extends AnyWordSpec with Matchers {
     // HEL-542: plus key_pair (Snowflake).
     "declare every auth value as implemented" in {
       ConnectorAuthType.all.map(_.wire) shouldBe
-        Vector("none", "bearer", "api_key", "basic", "oauth2", "service_account", "access_key", "oauth2_client_credentials", "key_pair")
+        Vector("none", "bearer", "api_key", "basic", "oauth2", "service_account", "access_key", "oauth2_client_credentials", "key_pair",
+          "oauth2_authorization_code")
       ConnectorAuthType.all.foreach(_.implemented shouldBe true)
     }
   }

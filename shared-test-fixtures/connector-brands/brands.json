@@ -4,7 +4,13 @@
     "displayName": "REST API",
     "kind": "rest_api",
     "transport": "http",
-    "authTypes": ["none", "bearer", "api_key", "oauth2_client_credentials"],
+    "authTypes": [
+      "none",
+      "bearer",
+      "api_key",
+      "oauth2_client_credentials",
+      "oauth2_authorization_code"
+    ],
     "icon": { "type": "generic", "key": "globe" }
   },
   {

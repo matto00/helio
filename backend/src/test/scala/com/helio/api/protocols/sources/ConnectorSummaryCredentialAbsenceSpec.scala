@@ -35,11 +35,12 @@ class ConnectorSummaryCredentialAbsenceSpec extends AnyWordSpec with Matchers wi
   private val fakeCredentialMarker = "test-fake-connector-credential-do-not-use"
 
   "ConnectorSummary's wire formatter" should {
-    "pin the exact {id, name, kind, host, pending} field set — no sixth field, ever silently added" in {
+    // HEL-2275 D10: `needsSignIn` is the sixth, a boolean computed from the sign-in state.
+    "pin the exact {id, name, kind, host, pending, needsSignIn} field set — no seventh field, ever silently added" in {
       val summary = ConnectorSummary(id = "conn-1", name = "Stripe", kind = "rest_api", host = "https://api.stripe.com", pending = false)
       val json    = summary.toJson.asJsObject
 
-      json.fields.keySet shouldBe Set("id", "name", "kind", "host", "pending")
+      json.fields.keySet shouldBe Set("id", "name", "kind", "host", "pending", "needsSignIn")
     }
   }
 

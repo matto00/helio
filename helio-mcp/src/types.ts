@@ -61,6 +61,8 @@ export interface ConnectorSummary {
   // bound yet) for a usable one. No field describing the auth shape a human is
   // mid-configuring, and never the completion token.
   pending: boolean;
+  /** HEL-2275: true only while the Connector's owner has to sign in at a provider before it can be read. */
+  needsSignIn: boolean;
 }
 
 /** HEL-955 task 5.1: `POST /api/connectors/pending`'s response -- a credentialed-host
@@ -78,6 +80,11 @@ export interface ClientCredentialsInput {
   clientId: string;
   scope?: string;
   clientAuth?: "basic" | "body";
+}
+
+/** HEL-2275: the public settings of an `oauth2_authorization_code` Connector. No secret is among them. */
+export interface AuthorizationCodeInput extends ClientCredentialsInput {
+  authorizationUrl: string;
 }
 
 /** HEL-886 design.md Decision 1: `POST /api/connectors`' response, mapped into the same

@@ -279,6 +279,23 @@ export function seeder(cluster, db) {
         refresh_credential_id: token_row("twitch:refresh"),
         access_credential_id: token_row("twitch:access"),
       });
+      // HEL-2275: a connector's open sign-in and its grant, with two token rows of its own.
+      add("connector_oauth_states", {
+        state: id(),
+        user_id: user,
+        connector_id: connector,
+        bound_to: "b",
+        code_verifier: "v",
+        expires_at: now,
+      });
+      add("connector_oauth_grants", {
+        connector_id: connector,
+        user_id: user,
+        bound_to: "b",
+        generation: id(),
+        refresh_credential_id: token_row("connector-oauth:refresh"),
+        access_credential_id: token_row("connector-oauth:access"),
+      });
     },
   };
 }

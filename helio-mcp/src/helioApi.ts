@@ -20,6 +20,7 @@
  */
 
 import type {
+  AuthorizationCodeInput,
   ClientCredentialsInput,
   ConnectorMetadataResponse,
   ConnectorSummary,
@@ -64,7 +65,14 @@ export class HelioApi extends HelioApiGoogleSheets {
   listConnectorInstances(): Promise<ConnectorSummary[]> {
     return this.http
       .get<{
-        items: Array<{ id: string; name: string; kind: string; baseUrl: string; pending: boolean }>;
+        items: Array<{
+          id: string;
+          name: string;
+          kind: string;
+          baseUrl: string;
+          pending: boolean;
+          signIn?: { state: string };
+        }>;
       }>("/api/connectors")
       .then((res) =>
         res.items.map((c) => ({
@@ -73,6 +81,7 @@ export class HelioApi extends HelioApiGoogleSheets {
           kind: c.kind,
           host: c.baseUrl,
           pending: c.pending,
+          needsSignIn: c.signIn?.state === "needs_sign_in",
         })),
       );
   }
@@ -118,6 +127,7 @@ export class HelioApi extends HelioApiGoogleSheets {
     apiKeyName?: string;
     apiKeyPlacement?: string;
     clientCredentials?: ClientCredentialsInput;
+    authorizationCode?: AuthorizationCodeInput;
   }): Promise<CreatePendingConnectorResult> {
     return this.http
       .post<{ connectorId: string; token: string; expiresAt: string }>("/api/connectors/pending", {
@@ -128,6 +138,7 @@ export class HelioApi extends HelioApiGoogleSheets {
         apiKeyName: input.apiKeyName,
         apiKeyPlacement: input.apiKeyPlacement,
         clientCredentials: input.clientCredentials,
+        authorizationCode: input.authorizationCode,
       })
       .then((r) => ({
         connectorId: r.connectorId,

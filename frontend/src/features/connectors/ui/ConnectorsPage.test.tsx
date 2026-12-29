@@ -5,6 +5,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { Provider } from "react-redux";
+import { MemoryRouter } from "react-router-dom";
 
 import { resourceFoldersReducer } from "../../folders/state/resourceFoldersSlice";
 import { toastsReducer } from "../../toasts/state/toastsSlice";
@@ -75,7 +76,9 @@ function renderPage(items: Connector[] = []) {
   fetchConnectorsMock.mockResolvedValue(items);
   return render(
     <Provider store={store}>
-      <ConnectorsPage />
+      <MemoryRouter>
+        <ConnectorsPage />
+      </MemoryRouter>
     </Provider>,
   );
 }

@@ -216,7 +216,9 @@ final class ApiRoutes(
     // HEL-2215 D3: where the REST-inference routes get their request-scoped schema unit; production uses the shared rows pool, a spec injects a small one.
     schemaUnits: SchemaUnits = SchemaUnits.production,
     // HEL-604: `None` reads `WEBHOOK_INGEST_RATE_LIMIT_PER_MINUTE` once; a spec passes its own pools, limit and after-delivery hook.
-    webhookIngest: Option[WebhookIngestSettings] = None
+    webhookIngest: Option[WebhookIngestSettings] = None,
+    // HEL-2275: reads `HELIO_API_URL` once; a spec passes its own origins and a loopback token client.
+    connectorSignIn: ConnectorSignInSettings = ConnectorSignInSettings()
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -245,7 +247,7 @@ final class ApiRoutes(
     pipelineStepRepo, pipelineRunRepo, apiTokenRepo, imageUploadRepo, googleClientId, googleClientSecret,
     googleRedirectUri, corsAllowedOrigins, cookieConfig, dataSourceUrlResolveHost, dataSourceUrlIsBlocked,
     alertRuleRepo, alertEventRepo, pipelineScheduleRepo, dbContext, agentPreferencesRepo, agentMemoryRepo,
-    claudeConfigProvider, googleSheets, log
+    claudeConfigProvider, googleSheets, connectorSignIn, log
   )
 
   // The six public members of the former class body, forwarded to the same instances.

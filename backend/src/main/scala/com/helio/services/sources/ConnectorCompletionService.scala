@@ -1,11 +1,12 @@
 package com.helio.services.sources
 
-import com.helio.domain.connectors.{ClientCredentialsRules, ConnectorAuthShape, SecretDestination}
+import com.helio.domain.connectors.{AuthorizationCodeRules, AuthorizationCodeSettings, ClientCredentialsSettings, ConnectorAuthShape, SecretDestination, SignInRules}
 import com.helio.domain.model._
 import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.infrastructure.crypto.TokenHashing
 import com.helio.infrastructure.persistence.sources.{ConnectorCompletionTokenRepository, ConnectorRepository}
 import com.helio.services.ServiceError
+import com.helio.services.auth.AuthRefusal
 
 import spray.json._
 
@@ -32,7 +33,9 @@ final class ConnectorCompletionService(
     clock:         Clock = SystemClock,
     // HEL-595: the egress guard of a pending client-credentials Connector's URLs, the same seam `ConnectorEntityService` uses.
     resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
-    isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
+    isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
+    // HEL-2275: whether this server has the public addresses an authorization-code sign-in needs.
+    signInAvailable: Boolean = false
 )(implicit ec: ExecutionContext) {
 
   import ConnectorCompletionService._
@@ -54,26 +57,32 @@ final class ConnectorCompletionService(
       rawConfig: Option[JsObject] = None
   ): Future[Either[ServiceError, MintedToken]] =
     withSignInSettings(kind.trim, baseUrl.trim, authShape, rawConfig) match {
-      case Left(message) => Future.successful(Left(ServiceError.BadRequest(message)))
+      case Left(refusal) => Future.successful(Left(refusal))
       case Right(shape)  => createOrRemint(name, kind, baseUrl, shape, user)
     }
 
-  /** HEL-595 D7: a client-credentials shape is validated by the same rules and egress check as a create; its block is normalised so a re-mint
-   *  matches it. No secret is taken here. */
+  /** HEL-595 D7 and HEL-2275 D9: a sign-in shape is validated by the same rules and egress check as a create; its block is normalised so a
+   *  re-mint matches it. No secret is taken here. */
   private def withSignInSettings(
       kind: String,
       baseUrl: String,
       authShape: ConnectorAuthShape,
       rawConfig: Option[JsObject]
-  ): Either[String, ConnectorAuthShape] = {
+  ): Either[ServiceError, ConnectorAuthShape] = {
     val config = rawConfig.getOrElse(authShape.toJson.asJsObject)
-    if (!ClientCredentialsRules.concerns(config)) Right(authShape)
+    if (!SignInRules.concerns(config)) Right(authShape)
+    else if (AuthorizationCodeRules.isAuthorizationCode(config) && !signInAvailable)
+      Left(ServiceError.AuthRefused(AuthRefusal.SignInUnavailable))
     else
-      for {
-        valid <- ClientCredentialsRules.validate(kind, baseUrl, config)
+      (for {
+        valid <- SignInRules.validate(kind, baseUrl, config)
         _     <- egress(baseUrl)
         _     <- egress(valid.settings.tokenUrl)
-      } yield authShape.copy(clientCredentials = Some(valid.settings))
+      } yield valid.settings match {
+        case settings: ClientCredentialsSettings => authShape.copy(clientCredentials = Some(settings))
+        case settings: AuthorizationCodeSettings => authShape.copy(authorizationCode = Some(settings))
+        case _                                   => authShape
+      }).left.map(ServiceError.BadRequest(_))
   }
 
   /** As at create (HEL-879): an unresolvable host is accepted at write time; the read's own guard is authoritative. */
@@ -181,8 +190,8 @@ final class ConnectorCompletionService(
       val shape = ConnectorAuthShape.parse(c.config)
       val base  = SecretDestination.printableOrigin(c.baseUrl)
       // HEL-595: here a client secret typed on the page goes to the token URL, and the access token it gets there to the base URL.
-      if (shape.authType == ClientCredentialsRules.AuthType)
-        (shape, shape.clientCredentials.flatMap(s => SecretDestination.printableOrigin(s.tokenUrl)), base)
+      if (SignInRules.isSignInType(shape.authType))
+        (shape, shape.signInSettings.flatMap(s => SecretDestination.printableOrigin(s.tokenUrl)), base)
       else (shape, base, None)
     })
 

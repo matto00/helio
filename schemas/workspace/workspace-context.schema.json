@@ -113,6 +113,14 @@
         "host": {
           "type": "string",
           "description": "The Connector's base host/origin (baseUrl). Never the credential."
+        },
+        "pending": {
+          "type": "boolean",
+          "description": "HEL-955: the Connector has no credential bound yet."
+        },
+        "needsSignIn": {
+          "type": "boolean",
+          "description": "HEL-2275: true only while the Connector's owner has to sign in at a provider before it can be read."
         }
       },
       "additionalProperties": false

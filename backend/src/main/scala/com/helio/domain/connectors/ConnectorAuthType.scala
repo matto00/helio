@@ -28,8 +28,12 @@ object ConnectorAuthType {
    *  [[OAuth2]] with a grant field, because `oauth2` means "no stored secret" wherever it is checked. */
   case object OAuth2ClientCredentials extends ConnectorAuthType("oauth2_client_credentials", true)
 
+  /** HEL-2275: a person signs in at the provider and grants access; the Connector's stored credential is the client secret. A type of its own
+   *  for the reason [[OAuth2ClientCredentials]] is. */
+  case object OAuth2AuthorizationCode extends ConnectorAuthType("oauth2_authorization_code", true)
+
   /** HEL-542: an RSA private key, stored encrypted as one `connector_credentials` row; only the `snowflake` kind uses it. */
   case object KeyPair extends ConnectorAuthType("key_pair", true)
 
-  val all: Vector[ConnectorAuthType] = Vector(NoAuth, Bearer, ApiKey, Basic, OAuth2, ServiceAccount, AccessKey, OAuth2ClientCredentials, KeyPair)
+  val all: Vector[ConnectorAuthType] = Vector(NoAuth, Bearer, ApiKey, Basic, OAuth2, ServiceAccount, AccessKey, OAuth2ClientCredentials, KeyPair, OAuth2AuthorizationCode)
 }

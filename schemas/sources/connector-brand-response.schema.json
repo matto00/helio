@@ -32,6 +32,7 @@
           "service_account",
           "access_key",
           "oauth2_client_credentials",
+          "oauth2_authorization_code",
           "key_pair"
         ]
       }

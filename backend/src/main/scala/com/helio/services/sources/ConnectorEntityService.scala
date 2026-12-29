@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{CreateConnectorRequest, UpdateConnectorRequest}
-import com.helio.domain.connectors.{ClientCredentialsRules, ConnectorAuthShape, ConnectorBrand, ConnectorBrandRegistry, ConnectorHeaders, GoogleSheetsApi}
+import com.helio.domain.connectors.{AuthorizationCodeRules, ClientCredentialsRules, ConnectorAuthShape, ConnectorBrand, ConnectorBrandRegistry, ConnectorHeaders, GoogleSheetsApi, SignInRules}
 import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model._
 import com.helio.services.auth.AuthRefusal
@@ -43,10 +43,12 @@ final class ConnectorEntityService(
     // HEL-595: the URL schemes a client-credentials Connector may use; `https` only, except in a spec with a loopback fake.
     oauthSchemes: Set[String] = ClientCredentialsRules.HttpsOnly,
     // HEL-595: drops this instance's cached token and secret for a Connector once a write that replaces or removes its secret commits.
-    forgetSignIn: ConnectorId => Unit = _ => ()
+    forgetSignIn: ConnectorId => Unit = _ => (),
+    // HEL-2275: whether this server has the public addresses an authorization-code sign-in needs.
+    signInAvailable: Boolean = false
 )(implicit ec: ExecutionContext) {
 
-  private val signIn = new ClientCredentialsConnectorOps(connectorRepo, brands, oauthSchemes, checkCreateTimeEgress)
+  private val signIn = new SignInConnectorOps(connectorRepo, brands, oauthSchemes, checkCreateTimeEgress, signInAvailable)
 
   private val PendingRotationMessage = "This Connector is pending completion; use the completion link to bind its credential, not rotation"
 
@@ -92,7 +94,7 @@ final class ConnectorEntityService(
     val oauthRules = GoogleSheetsConnectorRules.validate(kind, baseUrl, configJObj, cred.nonEmpty, sheetsBaseUrl)
     // HEL-595 D1: judged on the whole config, so an unknown key (a pasted secret) is refused, not stored.
     lazy val signInConfig =
-      if (ClientCredentialsRules.concerns(configJObj)) signIn.checkCreate(kind, baseUrl, configJObj, cred) else Right(configJObj)
+      if (SignInRules.concerns(configJObj)) signIn.checkCreate(kind, baseUrl, configJObj, cred) else Right(configJObj)
 
     if (name.isEmpty)
       Future.successful(Left(ServiceError.BadRequest("name is required")))
@@ -106,7 +108,7 @@ final class ConnectorEntityService(
     else if (oauthRules.isLeft)
       Future.successful(Left(ServiceError.BadRequest(oauthRules.left.getOrElse(""))))
     else if (signInConfig.isLeft)
-      Future.successful(Left(ServiceError.BadRequest(signInConfig.left.getOrElse(""))))
+      Future.successful(Left(signInConfig.swap.getOrElse(ServiceError.BadRequest(""))))
     else
       // HEL-879 design.md Decision 4: egress-validate baseUrl AFTER the
       // non-empty check, BEFORE anything is persisted -- a refusal here
@@ -161,7 +163,7 @@ final class ConnectorEntityService(
       case Some(existing) if signIn.handlesPatch(existing, req) =>
         signIn.patch(existing, req, user).flatMap { written =>
           // Changed to `none`: the secret went with it.
-          if (written.exists(c => !ClientCredentialsConnectorOps.isStored(c))) forgetSignIn(id)
+          if (written.exists(c => !SignInConnectorOps.isStored(c))) forgetSignIn(id)
           withDependents(written)
         }
       case Some(existing) =>
@@ -229,7 +231,7 @@ final class ConnectorEntityService(
       )
   }
 
-  private val TokenCannotMove = ClientCredentialsConnectorOps.TokenCannotMove
+  private val TokenCannotMove = SignInConnectorOps.TokenCannotMove
 
   /** Credential rotation (HEL-824 design.md Decision 1) -- stays thin, matching every other
    *  method in this class: validates the new value is non-empty, delegates straight to
@@ -246,7 +248,9 @@ final class ConnectorEntityService(
       expectedBaseUrl: Option[String] = None,
       // HEL-595 D5: for a client-credentials Connector only: the new sign-in settings, and the stored token URL the caller saw.
       newClientCredentials: Option[JsValue] = None,
-      expectedTokenUrl: Option[String] = None
+      expectedTokenUrl: Option[String] = None,
+      // HEL-2275: the same for an authorization-code Connector's settings.
+      newAuthorizationCode: Option[JsValue] = None
   ): Future[Either[ServiceError, (Connector, Int)]] =
     if (newCredentialPlaintext.trim.isEmpty)
       Future.successful(Left(ServiceError.BadRequest("credential is required")))
@@ -257,17 +261,18 @@ final class ConnectorEntityService(
         case Some(c) if Try(StoredJson.parse(c.config).asJsObject).toOption.exists(GoogleSheetsConnectorRules.isOAuth2) =>
           Future.successful(Left(ServiceError.BadRequest("This connector has no credential to rotate: its token comes from the owner's Google grant")))
         // HEL-595: this type has its own checked write; no Connector of it reaches the rotation below.
-        case Some(c) if ClientCredentialsConnectorOps.isStored(c) =>
+        case Some(c) if SignInConnectorOps.isStored(c) =>
           if (c.isPending) Future.successful(Left(ServiceError.BadRequest(PendingRotationMessage)))
           else
-            signIn.rotate(c, newCredentialPlaintext, newBaseUrl, expectedBaseUrl, newClientCredentials, expectedTokenUrl, user)
+            signIn.rotate(c, newCredentialPlaintext, newBaseUrl, expectedBaseUrl, newClientCredentials, newAuthorizationCode, expectedTokenUrl, user)
               .flatMap { written =>
                 if (written.isRight) forgetSignIn(id)
                 withDependents(written)
               }
-        case Some(_) if newClientCredentials.isDefined || expectedTokenUrl.isDefined =>
+        case Some(_) if newClientCredentials.isDefined || newAuthorizationCode.isDefined || expectedTokenUrl.isDefined =>
           Future.successful(Left(ServiceError.BadRequest(
-            s"clientCredentials and expectedTokenUrl are accepted only for a '${ClientCredentialsRules.AuthType}' connector")))
+            if (newAuthorizationCode.isDefined) s"authorizationCode is accepted only for a '${AuthorizationCodeRules.AuthType}' connector"
+            else s"clientCredentials and expectedTokenUrl are accepted only for a '${ClientCredentialsRules.AuthType}' connector")))
         // HEL-2274: a credential is only bound when the request says which address it is for. A pending Connector goes on to its own
         // refusal below.
         case Some(existing) if !existing.isPending && newBaseUrl.isEmpty && expectedBaseUrl.isEmpty =>

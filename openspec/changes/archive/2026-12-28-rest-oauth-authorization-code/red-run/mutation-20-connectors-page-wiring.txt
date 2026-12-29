@@ -1,0 +1,706 @@
+FAIL src/features/connectors/ui/ConnectorsPage.signIn.test.tsx
+  ● the Connectors page and sign-in connectors › says how the sign-in went when the provider sends the browser back
+
+    Unable to find an element with the text: Signed in. The connector can be read now.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"page-shell connectors-page"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"connectors-page__empty"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"No connectors yet"[39m
+              [33mclass[39m=[32m"ui-empty-state ui-empty-state--main"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ui-empty-state__icon-wrap"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-empty-state__icon"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-link-horizontal lucide-link-2"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M9 17H7A5 5 0 0 1 7 7h2"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M15 7h2a5 5 0 1 1 0 10h-2"[39m
+                    [36m/>[39m
+                    [36m<line[39m
+                      [33mx1[39m=[32m"8"[39m
+                      [33mx2[39m=[32m"16"[39m
+                      [33my1[39m=[32m"12"[39m
+                      [33my2[39m=[32m"12"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-empty-state__title"[39m
+              [36m>[39m
+                [0mNo connectors yet[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-empty-state__description"[39m
+              [36m>[39m
+                [0mAdd a connector to save a credentialed host that data sources can reuse.[0m
+              [36m</p>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-empty-state__actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"ui-empty-state__cta"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mAdd connector[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      102 |   it("says how the sign-in went when the provider sends the browser back", async () => {
+      103 |     open([], "/connectors?signIn=signed_in");
+    > 104 |     expect(await screen.findByText(SIGN_IN_TEXT.signed_in.message)).toBeInTheDocument();
+          |                         ^
+      105 |   });
+      106 |
+      107 |   it("marks the connector that needs a sign-in, and no other", async () => {
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/connectors/ui/ConnectorsPage.signIn.test.tsx:104:25)
+
+  ● the Connectors page and sign-in connectors › marks the connector that needs a sign-in, and no other
+
+    TestingLibraryElementError: Unable to find an element with the text: Sign in needed. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<tr[39m
+      [33mclass[39m=[32m"connectors-page__row"[39m
+    [36m>[39m
+      [36m<td[39m
+        [33mclass[39m=[32m"connectors-page__td"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"connectors-page__name-cell"[39m
+        [36m>[39m
+          [0mWaiting account[0m
+        [36m</div>[39m
+      [36m</td>[39m
+      [36m<td[39m
+        [33mclass[39m=[32m"connectors-page__td"[39m
+      [36m>[39m
+        [0mrest_api[0m
+      [36m</td>[39m
+      [36m<td[39m
+        [33mclass[39m=[32m"connectors-page__td connectors-page__td--mono"[39m
+      [36m>[39m
+        [0mhttps://api.vendor.example/v2[0m
+      [36m</td>[39m
+      [36m<td[39m
+        [33mclass[39m=[32m"connectors-page__td"[39m
+      [36m>[39m
+        [0mOAuth sign-in[0m
+      [36m</td>[39m
+      [36m<td[39m
+        [33mclass[39m=[32m"connectors-page__td"[39m
+      [36m>[39m
+        [0m0[0m
+        [0m source[0m
+        [0ms[0m
+      [36m</td>[39m
+      [36m<td[39m
+        [33mclass[39m=[32m"connectors-page__td"[39m
+      [36m>[39m
+        [0m0 years ago[0m
+      [36m</td>[39m
+      [36m<td[39m
+        [33mclass[39m=[32m"connectors-page__td connectors-page__td--actions"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"connectors-page__row-actions"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"test-connection-affordance"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"test-connection-affordance__row"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--secondary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mTest connection[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"popover actions-menu"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-haspopup[39m=[32m"menu"[39m
+              [33maria-label[39m=[32m"Waiting account actions"[39m
+              [33mclass[39m=[32m"popover__trigger actions-menu__trigger"[39m
+              [33mdata-move-opener[39m=[32m"c1"[39m
+              [33mtitle[39m=[32m"Waiting account actions"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"actions-menu__dots"[39m
+              [36m>[39m
+                [36m<span />[39m
+                [36m<span />[39m
+                [36m<span />[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</td>[39m
+    [36m</tr>[39m
+
+      112 |     const waiting = (await screen.findByText("Waiting account")).closest("tr")!;
+      113 |     const ready = screen.getByText("Ready account").closest("tr")!;
+    > 114 |     expect(within(waiting).getByText("Sign in needed")).toBeInTheDocument();
+          |                            ^
+      115 |     expect(within(ready).queryByText("Sign in needed")).not.toBeInTheDocument();
+      116 |   });
+      117 |
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/connectors/ui/ConnectorsPage.signIn.test.tsx:114:28)
+
+  ● the Connectors page and sign-in connectors › opens a new sign-in connector's edit dialog, on its sign-in section
+
+    Unable to find role="dialog" and name "Edit Vendor account"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"page-shell connectors-page"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"connectors-page__scroll"[39m
+          [36m>[39m
+            [36m<table[39m
+              [33mclass[39m=[32m"connectors-page__table"[39m
+            [36m>[39m
+              [36m<thead>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33maria-sort[39m=[32m"none"[39m
+                    [33mclass[39m=[32m"eyebrow connectors-page__th"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33mclass[39m=[32m"sortable-th__btn"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"sortable-th__label"[39m
+                      [36m>[39m
+                        [0mName[0m
+                      [36m</span>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"lucide lucide-arrow-up-down sortable-th__glyph sortable-th__glyph--neutral"[39m
+                        [33mfill[39m=[32m"none"[39m
+                        [33mheight[39m=[32m"14"[39m
+                        [33mstroke[39m=[32m"currentColor"[39m
+                        [33mstroke-linecap[39m=[32m"round"[39m
+                        [33mstroke-linejoin[39m=[32m"round"[39m
+                        [33mstroke-width[39m=[32m"2"[39m
+                        [33mviewBox[39m=[32m"0 0 24 24"[39m
+                        [33mwidth[39m=[32m"14"[39m
+                        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                      [36m>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"m21 16-4 4-4-4"[39m
+                        [36m/>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M17 20V4"[39m
+                        [36m/>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"m3 8 4-4 4 4"[39m
+                        [36m/>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M7 4v16"[39m
+                        [36m/>[39m
+                      [36m</svg>[39m
+                    [36m</button>[39m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33maria-sort[39m=[32m"none"[39m
+                    [33mclass[39m=[32m"eyebrow connectors-page__th"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33mclass[39m=[32m"sortable-th__btn"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"sortable-th__label"[39m
+                      [36m>[39m
+                        [0mKind[0m
+                      [36m</span>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"lucide lucide-arrow-up-down sortable-th__glyph sortable-th__glyph--neutral"[39m
+                        [33mfill[39m=[32m"none"[39m
+                        [33mheight[39m=[32m"14"[39m
+                        [33mstroke[39m=[32m"currentColor"[39m
+                        [33mstroke-linecap[39m=[32m"round"[39m
+                        [33mstroke-linejoin[39m=[32m"round"[39m
+                        [33mstroke-width[39m=[32m"2"[39m
+                        [33mviewBox[39m=[32m"0 0 24 24"[39m
+                        [33mwidth[39m=[32m"14"[39m
+                        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                      [36m>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"m21 16-4 4-4-4"[39m
+                        [36m/>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M17 20V4"[39m
+                        [36m/>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"m3 8 4-4 4 4"[39m
+                        [36m/>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M7 4v16"[39m
+                        [36m/>[39m
+                      [36m</svg>[39m
+                    [36m</button>[39m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33maria-sort[39m=[32m"none"[39m
+                    [33mclass[39m=[32m"eyebrow connectors-page__th"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33mclass[39m=[32m"sortable-th__btn"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"sortable-th__label"[39m
+                      [36m>[39m
+                        [0mBase URL[0m
+                      [36m</span>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"lucide lucide-arrow-up-down sortable-th__glyph sortable-th__glyph--neutral"[39m
+                        [33mfill[39m=[32m"none"[39m
+                        [33mheight[39m=[32m"14"[39m
+                        [33mstroke[39m=[32m"currentColor"[39m
+                        [33mstroke-linecap[39m=[32m"round"[39m
+                        [33mstroke-linejoin[39m=[32m"round"[39m
+                        [33mstroke-width[39m=[32m"2"[39m
+                        [33mviewBox[39m=[32m"0 0 24 24"[39m
+                        [33mwidth[39m=[32m"14"[39m
+                        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                      [36m>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"m21 16-4 4-4-4"[39m
+                        [36m/>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M17 20V4"[39m
+                        [36m/>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"m3 8 4-4 4 4"[39m
+                        [36m/>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M7 4v16"[39m
+                        [36m/>[39m
+                      [36m</svg>[39m
+                    [36m</button>[39m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33maria-sort[39m=[32m"none"[39m
+                    [33mclass[39m=[32m"eyebrow connectors-page__th"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33mclass[39m=[32m"sortable-th__btn"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"sortable-th__label"[39m
+                      [36m>[39m
+                        [0mCredential[0m
+                      [36m</span>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"lucide lucide-arrow-up-down sortable-th__glyph sortable-th__glyph--neutral"[39m
+                        [33mfill[39m=[32m"none"[39m
+                        [33mheight[39m=[32m"14"[39m
+                        [33mstroke[39m=[32m"currentColor"[39m
+                        [33mstroke-linecap[39m=[32m"round"[39m
+                        [33mstroke-linejoin[39m=[32m"round"[39m
+                        [33mstroke-width[39m=[32m"2"[39m
+                        [33mviewBox[39m=[32m"0 0 24 24"[39m
+                        [33mwidth[39m=[32m"14"[39m
+                        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                      [36m>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"m21 16-4 4-4-4"[39m
+                        [36m/>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M17 20V4"[39m
+                        [36m/>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"m3 8 4-4 4 4"[39m
+                        [36m/>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M7 4v16"[39m
+                        [36m/>[39m
+                      [36m</svg>[39m
+                    [36m</button>[39m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33maria-sort[39m=[32m"none"[39m
+                    [33mclass[39m=[32m"eyebrow connectors-page__th"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33mclass[39m=[32m"sortable-th__btn"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"sortable-th__label"[39m
+                      [36m>[39m
+                        [0mDependents[0m
+                      [36m</span>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"lucide lucide-arrow-up-down sortable-th__glyph sortable-th__glyph--neutral"[39m
+                        [33mfill[39m=[32m"none"[39m
+                        [33mheight[39m=[32m"14"[39m
+                        [33mstroke[39m=[32m"currentColor"[39m
+                        [33mstroke-linecap[39m=[32m"round"[39m
+                        [33mstroke-linejoin[39m=[32m"round"[39m
+                        [33mstroke-width[39m=[32m"2"[39m
+                        [33mviewBox[39m=[32m"0 0 24 24"[39m
+                        [33mwidth[39m=[32m"14"[39m
+                        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                      [36m>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"m21 16-4 4-4-4"[39m
+                        [36m/>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M17 20V4"[39m
+                        [36m/>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"m3 8 4-4 4 4"[39m
+                        [36m/>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M7 4v16"[39m
+                        [36m/>[39m
+                      [36m</svg>[39m
+                    [36m</button>[39m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33maria-sort[39m=[32m"descending"[39m
+                    [33mclass[39m=[32m"eyebrow connectors-page__th"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33mclass[39m=[32m"sortable-th__btn"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"sortable-th__label"[39m
+                      [36m>[39m
+                        [0mUpdated[0m
+                      [36m</span>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"lucide lucide-chevron-down sortable-th__glyph"[39m
+                        [33mfill[39m=[32m"none"[39m
+                        [33mheight[39m=[32m"14"[39m
+                        [33mstroke[39m=[32m"currentColor"[39m
+                        [33mstroke-linecap[39m=[32m"round"[39m
+                        [33mstroke-linejoin[39m=[32m"round"[39m
+                        [33mstroke-width[39m=[32m"2"[39m
+                        [33mviewBox[39m=[32m"0 0 24 24"[39m
+                        [33mwidth[39m=[32m"14"[39m
+                        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                      [36m>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                        [36m/>[39m
+                      [36m</svg>[39m
+                    [36m</button>[39m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"eyebrow connectors-page__th connectors-page__th--actions"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"sr-only"[39m
+                    [36m>[39m
+                      [0mActions[0m
+                    [36m</span>[39m
+                  [36m</th>[39m
+                [36m</tr>[39m
+              [36m</thead>[39m
+              [36m<tbody>[39m
+                [36m<tr[39m
+                  [33mclass[39m=[32m"connectors-page__row"[39m
+                [36m>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"connectors-page__td"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"connectors-page__name-cell"[39m
+                    [36m>[39m
+                      [0mVendor account[0m
+                    [36m</div>[39m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"connectors-page__td"[39m
+                  [36m>[39m
+                    [0mrest_api[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"connectors-page__td connectors-page__td--mono"[39m
+                  [36m>[39m
+                    [0mhttps://api.vendor.example/v2[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"connectors-page__td"[39m
+                  [36m>[39m
+                    [0mOAuth sign-in[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"connectors-page__td"[39m
+                  [36m>[39m
+                    [0m0[0m
+                    [0m source[0m
+                    [0ms[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"connectors-page__td"[39m
+                  [36m>[39m
+                    [0m0 years ago[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"connectors-page__td connectors-page__td--actions"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"connectors-page__row-actions"[39m
+                    [36m>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"test-connection-affordance"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"test-connection-affordance__row"[39m
+                        [36m>[39m
+                          [36m<button[39m
+                            [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--secondary"[39m
+                            [33mtype[39m=[32m"button"[39m
+                          [36m>[39m
+                            [0mTest connection[0m
+                          [36m</button>[39m
+                        [36m</div>[39m
+                      [36m</div>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"popover actions-menu"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-expanded[39m=[32m"false"[39m
+                          [33maria-haspopup[39m=[32m"menu"[39m
+                          [33maria-label[39m=[32m"Vendor account actions"[39m
+                          [33mclass[39m=[32m"popover__trigger actions-menu__trigger"[39m
+                          [33mdata-move-opener[39m=[32m"c9"[39m
+                          [33mtitle[39m=[32m"Vendor account actions"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"actions-menu__dots"[39m
+                          [36m>[39m
+                            [36m<span />[39m
+                            [36m<span />[39m
+                            [36m<span />[39m
+                          [36m</span>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                  [36m</td>[39m
+                [36m</tr>[39m
+                [36m<tr[39m
+                  [33mclass[39m=[32m"connectors-page__row"[39m
+                [36m>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"connectors-page__td"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"connectors-page__name-cell"[39m
+                    [36m>[39m
+                      [0mReady account[0m
+                    [36m</div>[39m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"connectors-page__td"[39m
+                  [36m>[39m
+                    [0mrest_api[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"connectors-page__td connectors-page__td--mono"[39m
+                  [36m>[39m
+                    [0mhttps://api.vendor.example/v2[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"connectors-page__td"[39m
+                  [36m>[39m
+                    [0mOAuth sign-in[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"connectors-page__td"[39m
+                  [36m>[39m
+                    [0m0[0m
+                    [0m source[0m
+                    [0ms[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"connectors-page__td"[39m
+                  [36m>[39m
+                    [0m0 years ago[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"connectors-page__td connectors-page__td--actions"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"connectors-page__row-actions"[39m
+                    [36m>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"test-connection-affordance"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"test-connection-affordance__row"[39m
+                        [36m>[39m
+                          [36m<button[39m
+                            [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--secondary"[39m
+                            [33mtype[39m=[32m"button"[39m
+                          [36m>[39m
+                            [0mTest connection[0m
+                          [36m</button>[39m
+                        [36m</div>[39m
+                      [36m</div>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"popover actions-menu"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-expanded[39m=[32m"false"[39m
+                          [33maria-haspopup[39m=[32m"menu"[39m
+                          [33maria-label[39m=[32m"Ready account actions"[39m
+                          [33mclass[39m=[32m"popover__trigger actions-menu__trigger"[39m
+                          [33mdata-move-opener[39m=[32m"c2"[39m
+                          [33mtitle[39m=[32m"Ready account actions"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"actions-menu__dots"[39m
+                          [36m>[39m
+                            [36m<span />[39m
+                            [36m<span />[39m
+                            [36m<span />[39m
+                          [36m</span>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                  [36m</td>[39m
+                [36m</tr>[39m
+              [36m</tbody>[39m
+            [36m</table>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"connectors-page__toolbar"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--primary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAdd connector[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"folder-create-control"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"folder-create-control__btn folder-create-control__btn--md"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-folder-plus"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 10v6"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M9 13h6"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [0mNew folder[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<p>[39m
+          [0mConnector "Vendor account" created.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      137 |     fireEvent.click(form.getByRole("button", { name: "Create connector" }));
+      138 |
+    > 139 |     const edit = await screen.findByRole("dialog", { name: `Edit ${request.name}` });
+          |                               ^
+      140 |     expect(within(edit).getByRole("group", { name: "Sign-in" })).toBeInTheDocument();
+      141 |     expect(await within(edit).findByRole("button", { name: "Sign in" })).toBeInTheDocument();
+      142 |     expect(screen.queryByText(/Sign in on the Connectors page/)).not.toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/connectors/ui/ConnectorsPage.signIn.test.tsx:139:31)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 3 total
+Snapshots:   0 total
+Time:        2.955 s
+Ran all test suites matching src/features/connectors/ui/ConnectorsPage.signIn.test.

@@ -257,9 +257,9 @@ object ExistenceNotLeakedRows {
     // owner-scoped read, so only the Connector's own owner gets it; another user's id and an absent id are the same 404. Legitimate.
     // Pinned by `ConnectorOriginRoutesSpec` ("answer another user's Connector exactly as an absent one").
     "ConnectorEntityService.scala"   -> 2,
-    // HEL-595: `ClientCredentialsConnectorOps.MovedByToken`, the same 403 for a client-credentials Connector (base URL or token URL, by
-    // `PATCH` or rotation). Reached only after an owner-scoped read of the Connector, so another user's id and an absent id are the same 404.
-    "ClientCredentialsConnectorOps.scala" -> 1,
+    // HEL-595 and HEL-2275: `SignInConnectorOps.MovedByToken`, the same 403 for a Connector that signs in at a token URL (any of its
+    // addresses, by `PATCH` or rotation). Reached only after an owner-scoped read, so another user's id and an absent id are the same 404.
+    "SignInConnectorOps.scala" -> 1,
     // HEL-2281: `SourceConfigEditService` answers a PAT's turning off TLS verification on a SQL source that keeps its password with
     // 403. Reached only after the owner-scoped read of the source, so only its own owner gets it; another user's id and an absent id
     // are the same 404. Legitimate. Pinned by `SqlTlsTokenEditRoutesSpec` (a stranger's edit is 404).

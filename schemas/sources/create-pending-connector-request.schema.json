@@ -34,6 +34,19 @@
       },
       "required": ["tokenUrl", "clientId"],
       "additionalProperties": false
+    },
+    "authorizationCode": {
+      "type": "object",
+      "description": "HEL-2275: the sign-in settings, required when authType = \"oauth2_authorization_code\" and refused otherwise. Never the client secret: any other key here or beside it is a 400 for this authType. Both URLs are absolute https without user-info or fragment; the authorization URL may have a query but may not set response_type, client_id, redirect_uri, scope, state, code_challenge, code_challenge_method, response_mode, request or request_uri. A server without HELIO_API_URL or HELIO_APP_URL answers 503 SIGN_IN_UNAVAILABLE.",
+      "properties": {
+        "authorizationUrl": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "tokenUrl": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "clientId": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "scope": { "type": "string", "maxLength": 2048 },
+        "clientAuth": { "type": "string", "enum": ["basic", "body"] }
+      },
+      "required": ["authorizationUrl", "tokenUrl", "clientId"],
+      "additionalProperties": false
     }
   },
   "required": ["name", "kind", "baseUrl", "authType"],

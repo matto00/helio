@@ -1,6 +1,6 @@
 package com.helio.services.oauth
 
-import com.helio.domain.connectors.{ClientCredentialsRules, ClientCredentialsSettings, OAuthTokenMessages, RestResponseReads}
+import com.helio.domain.connectors.{ClientCredentialsRules, ClientCredentialsSettings, OAuthTokenMessages, RestResponseReads, SignInSettings}
 import com.helio.services.sources.PinnedExchange
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model._
@@ -23,7 +23,7 @@ final case class FetchedToken(accessToken: String, lifetime: FiniteDuration) {
   override def toString: String = s"FetchedToken(<redacted>,$lifetime)"
 }
 
-/** HEL-595 D2: the one client-credentials token request. It goes through [[PinnedExchange]] (egress guard, pinned address, one deadline,
+/** HEL-595 D2 and HEL-2275 D5: the token requests (client credentials, code exchange, refresh). Each goes through [[PinnedExchange]] (egress guard, pinned address, one deadline,
  *  redirects never followed), and the caller is answered within `timeout` whatever the exchange does. Every `Left` is a fixed
  *  [[OAuthTokenMessages]] text: nothing of the reply is returned or logged, since a token endpoint can echo the secret. */
 final class OAuthTokenClient(
@@ -40,29 +40,56 @@ final class OAuthTokenClient(
   private implicit val ec: ExecutionContext = system.executionContext
   private implicit val mat: Materializer    = Materializer(system)
 
-  def fetch(connectorId: String, settings: ClientCredentialsSettings, secret: String): Future[Either[String, FetchedToken]] = {
+  def fetch(connectorId: String, settings: ClientCredentialsSettings, secret: String): Future[Either[String, FetchedToken]] =
+    call(connectorId, settings, secret, Vector("grant_type" -> "client_credentials") ++ settings.scope.map("scope" -> _), identity[String]) {
+      (code, body) =>
+        if (code < 300) body.flatMap(token).toRight(OAuthTokenMessages.Unusable) else Left(refusal(code, body))
+    }
+
+  /** HEL-2275 D5: the code a consent sent back, for its tokens. */
+  def exchange(connectorId: String, settings: SignInSettings, secret: String, code: String, verifier: String,
+      redirectUri: String): Future[Either[SignInTokenFailure, SignInTokens]] =
+    call(connectorId, settings, secret,
+      Vector("grant_type" -> "authorization_code", "code" -> code, "redirect_uri" -> redirectUri, "code_verifier" -> verifier),
+      SignInTokenFailure.Failed(_): SignInTokenFailure)(SignInTokenReplies.read)
+
+  /** HEL-2275 D5: new tokens for a refresh token. */
+  def refresh(connectorId: String, settings: SignInSettings, secret: String, refreshToken: String): Future[Either[SignInTokenFailure, SignInTokens]] =
+    call(connectorId, settings, secret, Vector("grant_type" -> "refresh_token", "refresh_token" -> refreshToken),
+      SignInTokenFailure.Failed(_): SignInTokenFailure)(SignInTokenReplies.read)
+
+  /** One token request with its whole deadline. `failed` wraps a fixed message for a call that got no readable answer; `read` judges a
+   *  reply below 500 (not 429). */
+  private def call[F, A](connectorId: String, settings: SignInSettings, secret: String, grant: Seq[(String, String)], failed: String => F)(
+      read: (Int, Option[String]) => Either[F, A]
+  ): Future[Either[F, A]] = {
     val host   = Try(new URI(settings.tokenUrl).getHost).toOption.flatMap(Option(_)).getOrElse("-")
-    val result = Promise[Either[String, FetchedToken]]()
-    def failed(message: String, cause: String): Either[String, FetchedToken] = {
-      log.warn(s"OAuth token request failed: connector=$connectorId host=$host $cause")
-      Left(message)
-    }
+    val result = Promise[Either[F, A]]()
+    def logged(cause: String): Unit = log.warn(s"OAuth token request failed: connector=$connectorId host=$host $cause")
     val timer = system.classicSystem.scheduler.scheduleOnce(timeout) {
-      if (!result.isCompleted && result.trySuccess(Left(OAuthTokenMessages.Unavailable)))
-        log.warn(s"OAuth token request failed: connector=$connectorId host=$host deadline")
+      if (!result.isCompleted && result.trySuccess(Left(failed(OAuthTokenMessages.Unavailable)))) logged("deadline")
     }
-    send(settings, secret)
+    send(settings, secret, grant)
       .map {
-        case Right(token)          => Right(token)
-        case Left((message, why))  => if (result.isCompleted) Left(message) else failed(message, why)
+        case Right((code, body)) =>
+          val judged = read(code, body)
+          if (judged.isLeft && !result.isCompleted) logged(s"status=$code")
+          judged
+        case Left((message, why)) =>
+          if (!result.isCompleted) logged(why)
+          Left(failed(message))
       }
-      .recover { case e => if (result.isCompleted) Left(OAuthTokenMessages.Unavailable) else failed(OAuthTokenMessages.Unavailable, s"exception=${e.getClass.getName}") }
+      .recover { case e =>
+        if (!result.isCompleted) logged(s"exception=${e.getClass.getName}")
+        Left(failed(OAuthTokenMessages.Unavailable))
+      }
       .foreach { outcome => timer.cancel(); result.trySuccess(outcome); () }
     result.future
   }
 
-  /** `Left` is the message and what to log of the cause (a status or an exception class, never reply text). */
-  private def send(settings: ClientCredentialsSettings, secret: String): Future[Either[(String, String), FetchedToken]] = {
+  /** `Right` is the reply's status and body (`None`: too large). `Left` is the message and what to log of the cause (a status or an
+   *  exception class, never reply text). */
+  private def send(settings: SignInSettings, secret: String, grant: Seq[(String, String)]): Future[Either[(String, String), (Int, Option[String])]] = {
     val url = settings.tokenUrl
     if (!Try(new URI(url).getScheme.toLowerCase).toOption.exists(allowedSchemes))
       Future.successful(Left(OAuthTokenMessages.EgressRefused -> "scheme"))
@@ -80,13 +107,12 @@ final class OAuthTokenClient(
           Future.successful(Left(if (refused.get) OAuthTokenMessages.EgressRefused -> "egress" else OAuthTokenMessages.Unavailable -> "no address"))
         case Right(address) =>
           val left = (timeout - (System.nanoTime() - started).nanos).max(1.millis)
-          PinnedExchange(request(settings, secret), address, left)(read(_, left)).answer
+          PinnedExchange(request(settings, secret, grant), address, left)(receive(_, left)).answer
       }
     }
   }
 
-  private def request(settings: ClientCredentialsSettings, secret: String): HttpRequest = {
-    val grant  = Vector("grant_type" -> "client_credentials") ++ settings.scope.map("scope" -> _)
+  private def request(settings: SignInSettings, secret: String, grant: Seq[(String, String)]): HttpRequest = {
     val inBody = settings.clientAuth == ClientCredentialsSettings.Body
     val fields = if (inBody) grant ++ Vector("client_id" -> settings.clientId, "client_secret" -> secret) else grant
     val auth   = if (inBody) Nil else List(Authorization(BasicHttpCredentials(basicToken(settings.clientId, secret))))
@@ -98,20 +124,16 @@ final class OAuthTokenClient(
     )
   }
 
-  private def read(response: HttpResponse, within: FiniteDuration): Future[Either[(String, String), FetchedToken]] = {
+  private def receive(response: HttpResponse, within: FiniteDuration): Future[Either[(String, String), (Int, Option[String])]] = {
     val code = response.status.intValue()
-    val why  = s"status=$code"
     if (code == 429 || code >= 500 || code < 200) {
       response.entity.dataBytes.runWith(Sink.cancelled)
-      Future.successful(Left(OAuthTokenMessages.Unavailable -> why))
+      Future.successful(Left(OAuthTokenMessages.Unavailable -> s"status=$code"))
     } else
       response.entity.toStrict(within, MaxReplyBytes)
         .map(e => Option(e.data.utf8String))
         .recover { case e if RestResponseReads.isBodyTooLarge(e) => None }
-        .map {
-          case body if code < 300 => body.flatMap(token).toRight(OAuthTokenMessages.Unusable -> why)
-          case body               => Left(refusal(code, body) -> why)
-        }
+        .map(body => Right(code -> body))
   }
 }
 
