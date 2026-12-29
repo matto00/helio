@@ -238,11 +238,25 @@ function ignoreCases() {
     block(`      - dependency-name: "axios"\n        versions: [">=2"]\n`),
     /ignore rule "axios" of the npm block uses versions/,
   );
-  expectPass(
-    "(dd) an old versions rule and a level rule",
-    block(
-      `      - dependency-name: "typescript"\n        versions: [">=7"]\n      - dependency-name: "axios"\n        ${major}\n`,
+  expectPass("(dd) a level rule", block(`      - dependency-name: "axios"\n        ${major}\n`));
+  expectFailure(
+    "(nn) a typescript rule with versions",
+    block(`      - dependency-name: "typescript"\n        versions: [">=7"]\n`),
+    /ignore rule "typescript" of the npm block uses versions/,
+  );
+  expectFailure(
+    "(oo) versions beside update-types",
+    block(`      - dependency-name: "eslint"\n        versions: [">=10"]\n        ${major}\n`),
+    /ignore rule "eslint" of the npm block uses versions/,
+  );
+  expectFailure(
+    "(pp) an allow list",
+    args(
+      file(
+        npmBlock(GOOD, 'directory: "/frontend"', `    allow:\n      - dependency-name: "axios"\n`),
+      ),
     ),
+    /the npm block sets allow/,
   );
 }
 
@@ -333,8 +347,8 @@ directoryCases();
 otherEcosystemCases();
 const total = results.passed + results.failed;
 console.log(`\n${results.passed} passed, ${results.failed} failed, ${total} total`);
-if (total !== 39) {
-  console.error(`check-dependabot-groups.selftest: expected 39 cases, ran ${total} — failing.`);
+if (total !== 42) {
+  console.error(`check-dependabot-groups.selftest: expected 42 cases, ran ${total} — failing.`);
   process.exit(1);
 }
 if (results.failed > 0) process.exit(1);

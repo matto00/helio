@@ -1,0 +1,40 @@
+typescript, installed 5.9.3, 4 newer stable versions
+  old: versions >=7
+    version updates hidden:  7.0.2 .. 7.1.2 (2)
+    security updates hidden: 7.0.2 .. 7.1.2 (2)
+  new: update-types major
+    version updates hidden:  6.0.2 .. 7.1.2 (4)
+    security updates hidden: none
+  held by old only: none; held by new only: 6.0.2 .. 6.0.3 (2)
+eslint, installed 9.39.3, 27 newer stable versions
+  old: versions >=10
+    version updates hidden:  10.0.0 .. 10.17.0 (25)
+    security updates hidden: 10.0.0 .. 10.17.0 (25)
+  new: update-types major
+    version updates hidden:  10.0.0 .. 10.17.0 (25)
+    security updates hidden: none
+  held by old only: none; held by new only: none
+@eslint/js, installed 9.39.5, 2 newer stable versions
+  old: versions >=10
+    version updates hidden:  10.0.0 .. 10.0.1 (2)
+    security updates hidden: 10.0.0 .. 10.0.1 (2)
+  new: update-types major
+    version updates hidden:  10.0.0 .. 10.0.1 (2)
+    security updates hidden: none
+  held by old only: none; held by new only: none
+js-yaml, installed 4.3.3, 16 newer stable versions
+  old: versions >=5
+    version updates hidden:  5.0.0 .. 5.6.2 (16)
+    security updates hidden: 5.0.0 .. 5.6.2 (16)
+  new: update-types major
+    version updates hidden:  5.0.0 .. 5.6.2 (16)
+    security updates hidden: none
+  held by old only: none; held by new only: none
+react-grid-layout, installed 2.2.4, 4 newer stable versions
+  old: versions >=2.3.0
+    version updates hidden:  2.3.0 .. 3.1.0 (4)
+    security updates hidden: 2.3.0 .. 3.1.0 (4)
+  new: update-types minor+major
+    version updates hidden:  2.3.0 .. 3.1.0 (4)
+    security updates hidden: none
+  held by old only: none; held by new only: none

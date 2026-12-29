@@ -118,15 +118,21 @@ problem.
 | `@playwright/test`                                                                                                                             | minor, major | 1.66.1 failed every e2e leg              |
 | `eslint-plugin-react-hooks`                                                                                                                    | minor, major | 7.1.1 reports 48 lint errors             |
 | `prettier`                                                                                                                                     | minor, major | 3.9 and 3.10 format 39 files differently |
-| `audit-ci`, `parse5`, `typescript`                                                                                                             | major        | failed CI                                |
+| `react-grid-layout`                                                                                                                            | minor, major | 2.3.0 broke drag and resize (HEL-1728)   |
+| `typescript`, `eslint`, `@eslint/js`, `js-yaml`                                                                                                | major        | broke grouped PRs (HEL-1726)             |
+| `audit-ci`, `parse5`                                                                                                                           | major        | failed CI                                |
 | `com.networknt:json-schema-validator`                                                                                                          | major        | does not compile                         |
 | `@types/node`                                                                                                                                  | major        | follows the Node major we run (22)       |
 | `@testing-library/jest-dom`, `@vitejs/plugin-react`, `vite-plugin-pwa`                                                                         | major        | never tried alone                        |
 | `@vite-pwa/assets-generator`                                                                                                                   | major        | needs `vite-plugin-pwa` 2 first          |
 | `com.eatthepath:java-otp`, `com.google.protobuf:protobuf-java`, `com.mysql:mysql-connector-j`, `net.logstash.logback:logstash-logback-encoder` | major        | never tried alone                        |
 
-The older rules (HEL-1725, HEL-1728 and the Scala, Pekko and Flyway
-majors) are explained in `.github/dependabot.yml`.
+The Scala, Pekko and Flyway majors are held too, and `.github/dependabot.yml`
+says why.
+
+A security update for a held version still arrives, as a PR of its own, and
+follows the auto-merge policy below: a `react-grid-layout` fix in a new minor
+would merge on green CI, although CI catches the drag fault only partly.
 
 **Take a held major:** remove its rule. Dependabot then opens a PR for that major
 (for a family package, in the family's PR). While that major is on offer, the
