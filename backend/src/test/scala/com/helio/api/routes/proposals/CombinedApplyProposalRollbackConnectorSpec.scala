@@ -11,7 +11,7 @@ import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.{HelioRouteTest, VerifiedEmbeddedPostgres}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
@@ -75,7 +75,7 @@ class CombinedApplyProposalRollbackConnectorSpec extends AnyWordSpec with Matche
       new DashboardRepository(ctx)(routeEc), new PanelRepository(ctx)(routeEc), dataSourceRepo, new ResourcePermissionRepository(ctx)(routeEc),
       stubFileSystem, new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP")))),
       new UserRepository(db)(routeEc), stubSessionRepo, new UserPreferenceRepository(db)(routeEc), pipelineRepo, new PipelineStepRepository(ctx)(routeEc),
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(routeEc),
+      new PipelineRunCache(),
       pipelineRunRepo = new PipelineRunRepository(ctx)(routeEc),
       dbContext = ctx
     ).routes)

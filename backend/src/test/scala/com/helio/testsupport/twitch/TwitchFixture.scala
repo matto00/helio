@@ -17,7 +17,7 @@ import com.helio.infrastructure.persistence.twitch.TwitchGrantRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.twitch.{TwitchHttp, TwitchSettings, TwitchTokenClient, TwitchTokenProvider}
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.{HelioRouteTest, VerifiedEmbeddedPostgres}
 import com.helio.testsupport.RlsTestRoleGrants
 import com.zaxxer.hikari.{HikariConfig, HikariDataSource}
@@ -123,7 +123,6 @@ trait TwitchFixture extends HelioRouteTest with BeforeAndAfterAll with BeforeAnd
       new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP in tests")))),
       new UserRepository(superDb)(testEc), sessionRepo, new UserPreferenceRepository(superDb)(testEc),
       pipelineRepo, new PipelineStepRepository(ctx)(testEc), new PipelineRunCache(),
-      new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(testEc),
       pipelineRunRepo = new PipelineRunRepository(ctx)(testEc),
       apiTokenRepo = new ApiTokenRepository(ctx)(testEc),
       auditEventRepo = new AuditEventRepository(ctx)(testEc),

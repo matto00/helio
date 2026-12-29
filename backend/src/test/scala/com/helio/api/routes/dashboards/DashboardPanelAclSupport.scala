@@ -19,7 +19,7 @@ import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.auth.{ResourcePermissionRepository, UserPreferenceRepository, UserRepository, UserSessionRepository}
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
 import org.flywaydb.core.Flyway
@@ -181,7 +181,6 @@ trait DashboardPanelAclSupport extends HelioRouteTest with BeforeAndAfterAll { t
       userRepo, stubSessionRepo, userPrefRepo,
       mkPipelineRepo, mkPipelineStepRepo,
       new PipelineRunCache(),
-      new SparkJobSubmitter("local", dataSourceRepo, mkPipelineRepo)(routeEc),
       dbContext = ctx
     )
 

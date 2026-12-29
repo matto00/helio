@@ -13,13 +13,12 @@ import scala.concurrent.{ExecutionContext, Future}
  *  `PipelineRunService` to poll, which is a behavioral change this refactor explicitly rules out.
  *
  *  `assertionSink`/`truncationSink` are in-process-engine-specific output parameters
- *  (HEL-509/HEL-861). An implementation with no equivalent concept (e.g. `SparkJobSubmitter`,
- *  which supports neither `assert` steps nor truncation tracking) MUST leave them untouched --
+ *  (HEL-509/HEL-861). An implementation with no equivalent concept MUST leave them untouched --
  *  never populate or clear them -- silently ignoring both. */
 trait PipelineExecutionBackend {
   /** HEL-1100 (design.md Decision 3): whether this backend actually applies an `upsertsource`
    *  step's deferred write -- `false` by default so every backend with no write-back
-   *  implementation (`SparkJobSubmitter`) fails closed without needing its own override.
+   *  implementation fails closed without needing its own override.
    *  `PipelineRunExecutor.runPipeline` consults this BEFORE `execute`/`executeRun`, at submit
    *  time, rejecting a run whose enabled steps include `upsertsource` when this is `false` --
    *  the backend is a deployment choice, not a pipeline property, so step CREATION is
@@ -45,7 +44,7 @@ trait PipelineExecutionBackend {
       retain: Set[NodeKey],
       // HEL-905 (design.md Decision 6): invoked once per node completed by a tree-walk
       // implementation, defaulted to a no-op so every existing call site (and every
-      // implementation with no per-node concept, e.g. SparkJobSubmitter) keeps compiling
+      // implementation with no per-node concept) keeps compiling
       // and is never required to call it. HEL-913 R15: keyed by NodeKey -- a root reports its
       // own root id, never `null`/`None` standing in for "the" root.
       onNodeProgress: (NodeKey, Long) => Unit = (_, _) => (),
@@ -53,13 +52,13 @@ trait PipelineExecutionBackend {
       // convention, DEFAULTED (unlike those two) because every pre-existing call site (previews,
       // dry-run inline arms) has no reason to read it back -- only `PipelineRunExecutor.executeRun`'s
       // real-run path constructs one explicitly and reads `.writes` after the Future completes. An
-      // implementation with no equivalent concept (`SparkJobSubmitter`) leaves it untouched, exactly
+      // implementation with no equivalent concept leaves it untouched, exactly
       // like the sinks above.
       writeBackSink: WriteBackSink = new WriteBackSink,
       // HEL-1108 (design.md D2): the pipeline OWNER's user id (never the triggering caller's,
       // per HEL-1100 D5), threaded per-execution -- the engine is constructed once so ownership
       // cannot be a constructor field. Defaulted so every pre-existing call site (previews, dry
-      // runs, SparkJobSubmitter which has no AI-step concept) keeps compiling; C11 requires every
+      // runs) keeps compiling; C11 requires every
       // call site to actually pass it, this default only protects compilation.
       ownerUserId: Option[String] = None
   )(implicit ec: ExecutionContext): Future[PipelineExecutionOutcome]
@@ -78,8 +77,8 @@ final case class PipelineExecutionOutcome(
     primaryStats: SourceReadStats,
     // HEL-905 (design.md Decision 1): NEW, additive -- every evaluated node's frame, keyed by
     // step id string (`None` = pipeline root, mirrors `outputs.node_step_id`'s NULL = root
-    // convention). Defaults to empty so every existing construction site (SparkJobSubmitter,
-    // test fixtures) keeps compiling unmodified.
+    // convention). Defaults to empty so every existing construction site (test fixtures)
+    // keeps compiling unmodified.
     // HEL-913 R4/R15: keyed by [[NodeKey]] -- supersedes the `Option[String]`/`None`-means-root
     // encoding above (kept for historical context; no longer accurate).
     nodeOutcomes: Map[NodeKey, NodeOutcome] = Map.empty

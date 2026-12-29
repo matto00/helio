@@ -16,7 +16,7 @@ import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, Pipel
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.services.auth.InFlightJobs
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.{HelioRouteTest, RecordingEmailSender, VerifiedEmbeddedPostgres}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
@@ -84,7 +84,7 @@ trait EmailVerificationRoutesSupport extends HelioRouteTest with BeforeAndAfterA
       new DashboardRepository(ctx), new PanelRepository(ctx), dataSourceRepo, new ResourcePermissionRepository(ctx), fs,
       new RestApiConnectorDriver(Some(_ => Future.successful(Left("no real HTTP in tests")))), userRepo,
       new SlickUserSessionRepository(db), new UserPreferenceRepository(db), pipelineRepo, new PipelineStepRepository(ctx),
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo),
+      new PipelineRunCache(),
       apiTokenRepo = new ApiTokenRepository(ctx)(typedSystem.executionContext),
       mfaRepo = new MfaRepository(db), auditEventRepo = auditRepo(ctx), dbContext = ctx,
       emailProvider = Some(provider), emailSendDeadlineMillis = deadlineMillis,

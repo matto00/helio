@@ -15,7 +15,7 @@ import com.helio.infrastructure.persistence.sharing.ShareTokenRepository
 import com.helio.infrastructure.persistence.sources.ImageUploadRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.services.ratelimit.RateLimitConfig
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
 import com.helio.testsupport.{OutputInsightApiHarness, OwnerIdGuard}
 import org.apache.pekko.actor.typed.ActorSystem
@@ -87,7 +87,7 @@ class PublicRouteOwnerIdLeakApiSpec
     routes = new ApiRoutes(
       dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, inMemoryFs, new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP")))),
       users, sessions, new UserPreferenceRepository(db), pipelineRepo, stepRepo,
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo),
+      new PipelineRunCache(),
       imageUploadRepo = new ImageUploadRepository(ctx),
       mfaRepo = new MfaRepository(db),
       rateLimitConfig = RateLimitConfig(requestsPerWindow = 100000, windowSeconds = 60),

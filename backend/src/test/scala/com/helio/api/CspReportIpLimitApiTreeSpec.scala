@@ -7,7 +7,7 @@ import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.ratelimit.RateLimitConfig
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testsupport.JsonLogCapture
 import org.apache.pekko.http.scaladsl.model._
 import org.apache.pekko.http.scaladsl.model.headers.RawHeader
@@ -43,7 +43,6 @@ class CspReportIpLimitApiTreeSpec extends AnyWordSpec with Matchers with JsonPro
       new UserRepository(appDb)(ec), stubSessionRepo, new UserPreferenceRepository(appDb)(ec),
       pipelineRepo, new PipelineStepRepository(ctx)(ec),
       new PipelineRunCache(),
-      new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(ec),
       mfaRepo = new MfaRepository(appDb)(ec),
       apiTokenRepo = apiTokenRepo,
       dbContext = ctx,

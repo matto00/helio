@@ -8,7 +8,7 @@ import com.helio.domain.model.{AuthenticatedUser, UserId}
 import com.helio.infrastructure.ai.{ClaudeApiContentBlock, ClaudeApiRequest, ClaudeApiResponse, ClaudeApiUsage, ClaudeConfig, ClaudeStreamEvent, ClaudeTransport}
 import com.helio.infrastructure.persistence.auth.{UserPreferenceRepository, UserRepository, UserSessionRepository}
 import com.helio.infrastructure.storage.LocalFileSystem
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
 import com.helio.testsupport.AskApiHarness
 import org.apache.pekko.NotUsed
@@ -61,7 +61,7 @@ class RefinementWiredHostGateSpec extends AnyWordSpec with Matchers with HelioRo
       dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, new LocalFileSystem(Paths.get("/")),
       new RestApiConnectorDriver(resolveHost = fx.resolveHost, isBlocked = fx.isBlocked),
       new UserRepository(db)(harnessEc), sessions, new UserPreferenceRepository(db)(harnessEc), pipelineRepo, stepRepo,
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(harnessEc),
+      new PipelineRunCache(),
       dbContext = ctx,
       dataSourceUrlResolveHost = fx.resolveHost,
       dataSourceUrlIsBlocked = fx.isBlocked,

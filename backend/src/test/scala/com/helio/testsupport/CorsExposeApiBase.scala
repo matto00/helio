@@ -18,7 +18,7 @@ import com.helio.services.auth.LoginThrottleConfig
 import com.helio.services.pipelines.PipelineRunGuardConfig
 import com.helio.services.ratelimit.RateLimitConfig
 import com.helio.services.telemetry.ProductTelemetryConfig
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.{HelioRouteTest, VerifiedEmbeddedPostgres}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
@@ -112,7 +112,7 @@ abstract class CorsExposeApiBase
       new DashboardRepository(ctx), new PanelRepository(ctx), dataSourceRepo, new ResourcePermissionRepository(ctx), stubFileSystem,
       restDriver,
       new UserRepository(db), sessionRepo, new UserPreferenceRepository(db), pipelineRepo, new PipelineStepRepository(ctx),
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo),
+      new PipelineRunCache(),
       pipelineRunRepo = runRepo,
       auditEventRepo = auditRepo,
       rateLimitConfig = rateLimitConfig,

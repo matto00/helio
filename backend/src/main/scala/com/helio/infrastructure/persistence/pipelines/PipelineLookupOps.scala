@@ -29,7 +29,6 @@ private[pipelines] trait PipelineLookupOps { self: PipelineRepository =>
 
   /** ACL-bypassing read by id. Reserved for documented privileged callers:
     * - `ResourceTypeRegistry` resolver (the directive does the comparison)
-    * - `SparkJobSubmitter` (already-authorized background execution path)
     * - `PipelineRunExecutor.runPipeline`'s empty-roots branch (HEL-1503): a read-only existence check keyed by the id
     *   `PipelineRunService.submit` has just authorized, telling a pipeline deleted mid-submit (404) from a genuinely
     *   root-less one (422)

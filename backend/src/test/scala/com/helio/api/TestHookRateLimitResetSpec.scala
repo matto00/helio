@@ -9,7 +9,7 @@ import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, Pipel
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.ratelimit.RateLimitConfig
 import com.helio.services.telemetry.ProductTelemetryConfig
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
 import org.apache.pekko.http.scaladsl.model.{HttpMethods, HttpRequest, StatusCode, StatusCodes}
 import org.apache.pekko.http.scaladsl.server.Route
@@ -40,7 +40,6 @@ class TestHookRateLimitResetSpec extends AnyWordSpec with Matchers with JsonProt
       new UserRepository(appDb)(ec), stubSessionRepo, new UserPreferenceRepository(appDb)(ec),
       pipelineRepo, new PipelineStepRepository(ctx)(ec),
       new PipelineRunCache(),
-      new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(ec),
       apiTokenRepo = apiTokenRepo,
       dbContext = ctx,
       rateLimitConfig = RateLimitConfig(requestsPerWindow = limit, windowSeconds = 60),

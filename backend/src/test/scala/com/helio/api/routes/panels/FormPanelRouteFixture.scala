@@ -12,7 +12,7 @@ import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.{HelioRouteTest, VerifiedEmbeddedPostgres}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
@@ -110,7 +110,7 @@ trait FormPanelRouteFixture extends BeforeAndAfterAll { self: AnyWordSpec with M
       stubFileSystem, new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP")))),
       new UserRepository(db)(routeEc), stubSessionRepo, new UserPreferenceRepository(db)(routeEc),
       new PipelineRepository(ctx, dataSourceRepo)(routeEc), new PipelineStepRepository(ctx)(routeEc),
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, new PipelineRepository(ctx, dataSourceRepo)(routeEc))(routeEc),
+      new PipelineRunCache(),
       auditEventRepo = new AuditEventRepository(ctx)(routeEc),
       dbContext = ctx
     ).routes

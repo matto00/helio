@@ -1,0 +1,58 @@
+[
+  {
+    "removed": [
+      { "file": "backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala", "title": "load a static DataSource into a DataFrame" },
+      { "file": "backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala", "title": "throw for unsupported rest_api source type" },
+      { "file": "backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala", "title": "produce a PipelineExecutionOutcome matching the source data and documented approximations" },
+      { "file": "backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala", "title": "rename a column" },
+      { "file": "backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala", "title": "filter rows by typed conditions" },
+      { "file": "backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala", "title": "add a computed column" },
+      { "file": "backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala", "title": "group and aggregate with sum" },
+      { "file": "backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala", "title": "support avg, min, max functions" },
+      { "file": "backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala", "title": "throw for unknown aggFunction" },
+      { "file": "backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala", "title": "cast a column to a new data type" },
+      { "file": "backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala", "title": "throw IllegalArgumentException with a descriptive message" },
+      { "file": "backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala", "title": "return one map per row with all field names" }
+    ],
+    "behaviour removed": "SparkJobSubmitter's DataFrame path (load, steps, collect, execute). No pipeline ran on it; it is deleted."
+  },
+  {
+    "removed": [
+      { "file": "backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala", "title": "does not truncate a fractional value when the declared column type is derived from SchemaInferenceEngine.fromJson (HEL-858 AC3)" }
+    ],
+    "behaviour removed": "the Spark conversion of a declared column type. The inference half stays in SchemaInferenceEngineWideningSpec, red with integer+float widened to integer (evidence/build-red.txt F)."
+  },
+  {
+    "removed": [
+      { "file": "backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala", "title": "keep the left column, surface the right as right_<name>, and keep the key once" },
+      { "file": "backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala", "title": "name the renamed columns exactly as JoinColumnNaming does for the in-process engine" }
+    ],
+    "behaviour removed": "the Spark join. The naming rule stays in JoinColumnNamingSpec and JoinColumnCollisionSpec, red with a changed prefix (evidence/build-red.txt F)."
+  },
+  {
+    "removed": [
+      { "file": "backend/src/test/scala/com/helio/spark/SparkJobSubmitterSubmitSpec.scala", "title": "call updateLastRun with 'succeeded' and persist a succeeded run record" },
+      { "file": "backend/src/test/scala/com/helio/spark/SparkJobSubmitterSubmitSpec.scala", "title": "call updateLastRun with 'failed' and persist a generic errorLog (no raw exception text)" }
+    ],
+    "behaviour removed": "SparkJobSubmitter.submit, which had no caller in the route tree."
+  },
+  {
+    "removed": [
+      { "file": "backend/src/test/scala/com/helio/spark/Lz4CodecSpec.scala", "title": "round-trip bytes through the lz4-java on the classpath" }
+    ],
+    "behaviour removed": "Spark's LZ4CompressionCodec. lz4-java's remaining user, Parquet's LZ4 codec, is read by ParquetRowsSpec ('map every value type from a lz4 file'), red without lz4-java (evidence/build-red.txt A)."
+  },
+  {
+    "removed": [
+      { "file": "backend/src/test/scala/com/helio/spark/TransitiveJarLinkageSpec.scala", "title": "round-trip LZ4 and SNAPPY payloads through the aircompressor jar on the classpath" }
+    ],
+    "behaviour removed": "ORC's codecs (ORC shipped only with Spark). The link that remains, Parquet's LZ4_RAW codec over aircompressor, is the new round-trip case in the same file."
+  },
+  {
+    "removed": [
+      { "file": "backend/src/test/scala/com/helio/spark/TransitiveJarLinkageSpec.scala", "title": "build a ZooKeeper handle, start and close with no LinkageError" },
+      { "file": "backend/src/test/scala/com/helio/spark/TransitiveJarLinkageSpec.scala", "title": "run on org.apache.zookeeper >= 3.8.6 (GHSA-7286-pgfv-vxvh, GHSA-r978-9m6m-6gm6 fixes)" }
+    ],
+    "behaviour removed": "ZooKeeper and Curator, which shipped only with Spark."
+  }
+]

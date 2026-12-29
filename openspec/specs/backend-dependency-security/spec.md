@@ -1,7 +1,7 @@
 # backend-dependency-security Specification
 
 ## Purpose
-Keeps the backend's transitive lz4-java, aircompressor and ZooKeeper dependencies on versions with no known OSV advisory, and keeps the osv-scanner suppression list equal to what an unsuppressed scan reports.
+Keeps the backend's lz4-java and aircompressor dependencies on versions with no known OSV advisory, and keeps the osv-scanner suppression list equal to what an unsuppressed scan reports.
 
 ## Requirements
 

@@ -17,7 +17,7 @@ import com.helio.api.routes.assistant.AssistantConversationRoutes
 import scala.concurrent.duration.FiniteDuration
 import com.helio.services.ask.{AskAccess, AskDataService, AskReads}
 import com.helio.services.assistant.AssistantModelPolicy
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import org.apache.pekko.NotUsed
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.HttpRequest
@@ -171,7 +171,7 @@ trait AskApiHarness extends OutputInsightApiHarness {
       dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, askFileSystem,
       new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP")))),
       new UserRepository(db)(harnessEc), sessions, new UserPreferenceRepository(db)(harnessEc), pipelineRepo, stepRepo,
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(harnessEc),
+      new PipelineRunCache(),
       dbContext = ctx,
       claudeConfigProvider   = () => if (configured) Right(ClaudeConfig("sk-ant-test-unused", model, 1.0, 4096, 100000)) else Left("no key"),
       claudeTransportFactory = Some(_ => switch),

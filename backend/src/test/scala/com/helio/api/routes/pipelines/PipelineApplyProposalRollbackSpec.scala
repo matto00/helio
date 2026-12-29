@@ -34,7 +34,7 @@ class PipelineApplyProposalRollbackSpec extends PipelineApplyProposalSpecBase {
 
     // HEL-758: renamed from "...report a blocked run for a healthy inline
     // rest_api source (execution-unsupported kind)" — rest_api now executes
-    // for real (SparkUnsupportedKinds is empty), so a healthy inline source
+    // for real (UnsupportedKinds is empty), so a healthy inline source
     // reaches the ordinary submit/rollback path and produces a completed run.
     "create the pipeline and complete a real run for a healthy inline rest_api source" in {
       val beforeSources   = dataSourceCount()

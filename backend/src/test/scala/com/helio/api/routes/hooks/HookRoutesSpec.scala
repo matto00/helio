@@ -19,7 +19,7 @@ import com.helio.infrastructure.crypto.TokenHashing
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.infrastructure.persistence.panels.PanelRepository
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
 import org.flywaydb.core.Flyway
@@ -111,7 +111,6 @@ class HookRoutesSpec
       userRepo, stubSessionRepo, userPreferenceRepo,
       pipelineRepo, pipelineStepRepo,
       new PipelineRunCache(),
-      new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(typedSystem.executionContext),
       pipelineRunRepo = pipelineRunRepo,
       apiTokenRepo = apiTokenRepo,
       dbContext = ctx

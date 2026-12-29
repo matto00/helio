@@ -5,7 +5,7 @@ import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.domain.model.{AuthenticatedUser, UserId}
 import com.helio.infrastructure.persistence.auth.{UserPreferenceRepository, UserRepository, UserSessionRepository}
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
 import com.helio.testsupport.{CreateEnvelopeAssertions, JsonSchemaValidation, OutputHistoryApiHarness}
 import org.apache.pekko.actor.typed.ActorSystem
@@ -64,7 +64,7 @@ class SourceConfigEditRoutesSpec extends AnyWordSpec with Matchers with HelioRou
     tokens = Seq(ownerId, editorId, strangerId).map(id => s"tok-$id" -> id).toMap
     api = new ApiRoutes(
       dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, stubFs, driver, new UserRepository(db)(harnessEc), stubSessions,
-      new UserPreferenceRepository(db)(harnessEc), pipelineRepo, stepRepo, new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(harnessEc),
+      new UserPreferenceRepository(db)(harnessEc), pipelineRepo, stepRepo, new PipelineRunCache(),
       dbContext = ctx
     ).routes
   }

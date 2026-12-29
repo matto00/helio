@@ -125,7 +125,7 @@ problem.
 | `@vite-pwa/assets-generator`                                                                                                                   | major        | needs `vite-plugin-pwa` 2 first          |
 | `com.eatthepath:java-otp`, `com.google.protobuf:protobuf-java`, `com.mysql:mysql-connector-j`, `net.logstash.logback:logstash-logback-encoder` | major        | never tried alone                        |
 
-The older rules (HEL-1725, HEL-1728 and the Scala, Pekko, Spark and Flyway
+The older rules (HEL-1725, HEL-1728 and the Scala, Pekko and Flyway
 majors) are explained in `.github/dependabot.yml`.
 
 **Take a held major:** remove its rule. Dependabot then opens a PR for that major
@@ -144,8 +144,8 @@ The config can only be proven by GitHub. After the first weekly run, check:
   and repeats updates.
 - `actions/upload-artifact` 7 arrives as a PR of its own. It is ready; merging a
   major is a person's decision, and it costs CI runs while it waits.
-- The `sbt-minor-patch` PR is expected to be red at first (jackson, netty and grpc
-  against Spark).
+- The `sbt-minor-patch` PR may be red at first: it moves libraries `build.sbt`
+  holds at one version (the Jackson family, gRPC).
 
 ## Measuring it
 
@@ -343,9 +343,9 @@ the normal PR flow:
      `helio-mcp/`) that pins the package to a patched version, and apply it as
      in step 3.
    - `sbt`: check `build.sbt` — if not a direct `libraryDependencies` entry,
-     it's pulled in by another library (often Spark). A version bump may not
-     be possible without bumping the parent library (see the existing
-     `backend/osv-scanner.toml` suppressions for examples where it isn't).
+     it's pulled in by another library. A version bump may not be possible
+     without bumping the parent library; `backend/osv-scanner.toml` says how to
+     record a suppression (it carries none today).
 3. **Update the lock file after any `overrides`/version change.** An override
    does not change an entry that is already in the lock file, and `npm install`
    alone can leave it as it was. First delete the entries the override covers

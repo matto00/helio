@@ -1,8 +1,8 @@
 # HEL-459: osv-scanner configuration for the backend CVE gate (CI passes --config=osv-scanner.toml).
 #
-# HEL-1893: this file carries NO suppressions. The three advisories that were suppressed here (aircompressor
-# GHSA-vx9q-rhv9-3jvg, zookeeper GHSA-7286-pgfv-vxvh and GHSA-r978-9m6m-6gm6) are fixed by the
-# dependencyOverrides in build.sbt (aircompressor 2.0.3, zookeeper and zookeeper-jute 3.8.6). Verified with
+# HEL-1893: this file carries NO suppressions. The three advisories that were suppressed here are gone:
+# aircompressor GHSA-vx9q-rhv9-3jvg is fixed by the dependencyOverride in build.sbt (2.0.3), and ZooKeeper
+# (GHSA-7286-pgfv-vxvh, GHSA-r978-9m6m-6gm6) no longer ships (HEL-2309). Verified with
 # osv-scanner v2.5.1 on 2026-11-26: an unsuppressed scan (empty config) of the SBOM reports zero advisories.
 # The suppression list must stay equal to what an unsuppressed scan reports (here: nothing).
 #

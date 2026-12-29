@@ -63,8 +63,8 @@ object RenameStep {
    *  one of them. */
   val RenamesShape: String = "from-field-name to to-field-name"
 
-  /** Pure transformation logic — extracted so non-engine callers (tests,
-   *  spark submitter) can exercise it without spinning up an
+  /** Pure transformation logic — extracted so non-engine callers (tests)
+   *  can exercise it without spinning up an
    *  [[PipelineExecutionContext]]. */
   def apply(rows: Seq[PipelineRowJson.Row], cfg: RenameConfig): Seq[PipelineRowJson.Row] = {
     val renames = cfg.renames

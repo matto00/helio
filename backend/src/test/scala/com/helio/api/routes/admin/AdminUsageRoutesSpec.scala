@@ -14,7 +14,7 @@ import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.persistence.telemetry.ProductEventRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.services.telemetry.{ProductEventRollupService, ProductTelemetryConfig}
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
 import com.helio.testsupport.JsonSchemaValidation
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
@@ -85,7 +85,7 @@ class AdminUsageRoutesSpec extends AnyWordSpec with Matchers with HelioRouteTest
       new DashboardRepository(ctx)(e), new PanelRepository(ctx)(e), dataSource, new ResourcePermissionRepository(ctx)(e), stubFileSystem,
       new RestApiConnectorDriver(Some(_ => Future.successful(Left("no http")))),
       new UserRepository(db)(e), sessionRepo, new UserPreferenceRepository(db)(e), new PipelineRepository(ctx, dataSource)(e), new PipelineStepRepository(ctx)(e),
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSource, new PipelineRepository(ctx, dataSource)(e))(e),
+      new PipelineRunCache(),
       dbContext = ctx,
       productTelemetryConfig = ProductTelemetryConfig(rateLimitPerWindow = 1000, retentionDays = 90)
     ).routes

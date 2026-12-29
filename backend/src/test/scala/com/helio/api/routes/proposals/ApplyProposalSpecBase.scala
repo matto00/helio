@@ -17,7 +17,7 @@ import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.auth.{ResourcePermissionRepository, UserPreferenceRepository, UserRepository, UserSessionRepository}
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
 import com.zaxxer.hikari.{HikariConfig, HikariDataSource}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
@@ -162,7 +162,7 @@ abstract class ApplyProposalSpecBase
       dashboardRepo, panelRepo, dataSourceRepo, permissionRepo,
       stubFileSystem, new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP")))),
       userRepo, stubSessionRepo, userPrefRepo, pipelineRepo, pipelineStepRepo,
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(routeEc),
+      new PipelineRunCache(),
       // HEL-549: wires a real MetricRepository so apply-proposal specs can
       // exercise the metricId validation path (nullable-optional default
       // otherwise, mirroring ApiRoutes's own convention).

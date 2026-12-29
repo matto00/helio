@@ -45,7 +45,7 @@ import scala.concurrent.{ExecutionContext, Future}
  *  it's reported as a durably-persisted `blocked` run instead (see
  *  `createPipeline`, `handleInlineCreated`). Separately, a resolved source
  *  whose kind the execution engine can't run at all
- *  (`PipelineRunService.SparkUnsupportedKinds` — currently empty, since
+ *  (`PipelineRunService.UnsupportedKinds` — currently empty, since
  *  HEL-758 made `rest_api`/`sql` both execution-supported) gets the same
  *  blocked-run-without-rollback treatment; that guard stays wired as a
  *  forward-looking extension point for a future genuinely-unrunnable kind. */

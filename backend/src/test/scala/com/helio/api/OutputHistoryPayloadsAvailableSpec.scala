@@ -8,7 +8,7 @@ import com.helio.domain.model.{AuthenticatedUser, UserId}
 import com.helio.infrastructure.persistence.auth.{UserPreferenceRepository, UserRepository, UserSessionRepository}
 import com.helio.infrastructure.persistence.pipelines.NodePayloadHistoryRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
 import com.helio.testsupport.NodePayloadFixtures
 import org.apache.pekko.actor.typed.ActorSystem
@@ -63,7 +63,7 @@ class OutputHistoryPayloadsAvailableSpec extends AnyWordSpec with Matchers with 
     new ApiRoutes(
       dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, stubFs, new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP")))),
       new UserRepository(db)(harnessEc), stubSessions, new UserPreferenceRepository(db)(harnessEc), pipelineRepo, stepRepo,
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(harnessEc),
+      new PipelineRunCache(),
       dbContext = ctx,
       payloadHistoryConfig = config
     ).routes

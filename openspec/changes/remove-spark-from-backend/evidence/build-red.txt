@@ -1,0 +1,93 @@
+Red runs on this change, one deliberate fault each (testOnly; FAILED lines and totals cut from the runner output).
+
+== A: lz4-java removed from build.sbt
+[info] - should map every value type from a lz4 file *** FAILED ***
+[info] - should run on at.yawk.lz4 lz4-java >= 1.11.4 (GHSA-mcr4-qmvw-px4g fix) *** FAILED ***
+[info] Tests: succeeded 20, failed 2, canceled 0, ignored 0, pending 0
+
+== B: aircompressor override removed (resolves 0.21) and lz4-java lowered to 1.10.1
+[info] - should run on io.airlift aircompressor >= 2.0.3 (GHSA-vx9q-rhv9-3jvg fix) *** FAILED ***
+[info] - should run on at.yawk.lz4 lz4-java >= 1.11.4 (GHSA-mcr4-qmvw-px4g fix) *** FAILED ***
+[info] Tests: succeeded 1, failed 2, canceled 0, ignored 0, pending 0
+
+[info]   resolved aircompressor jar: /home/matt/.cache/coursier/v1/https/repo1.maven.org/maven2/io/airlift/aircompressor/0.21/aircompressor-0.21.jar false was not equal to true (TransitiveJarLinkageSpec.scala:31)
+[info]   resolved lz4-java jar: /home/matt/.cache/coursier/v1/https/repo1.maven.org/maven2/at/yawk/lz4/lz4-java/1.10.1/lz4-java-1.10.1.jar false was not equal to true (TransitiveJarLinkageSpec.scala:31)
+
+== C: hadoop-client-runtime removed
+[info] - should map every value type from a none file *** FAILED ***
+[info] - should map every value type from a snappy file *** FAILED ***
+[info] - should map every value type from a gzip file *** FAILED ***
+[info] - should map every value type from a zstd file *** FAILED ***
+[info] - should map every value type from a lz4 file *** FAILED ***
+[info] - should map every value type from a lz4_raw file *** FAILED ***
+[info] - should read version 1 and version 2 data pages into the same rows, with boolean and nested optional columns *** FAILED ***
+[info] - should read delta-encoded columns *** FAILED ***
+[info] - should refuse a brotli file as an unsupported feature *** FAILED ***
+[info] - should refuse an encrypted file, with an encrypted footer or with a plaintext footer, as an unsupported feature *** FAILED ***
+[info] - should refuse more rows than the row cap, from the footer, with the limits message *** FAILED ***
+[info] - should refuse more cells (rows x columns) than the cell cap *** FAILED ***
+[info] - should refuse a file whose output holds more JSON values than the value budget *** FAILED ***
+[info] - should refuse a file whose child output passes the output cap, and stop the child *** FAILED ***
+[info] Tests: succeeded 5, failed 14, canceled 0, ignored 0, pending 0
+
+== D: no --add-opens for tests
+[info] - should WARN once for a claude-haiku-5 model with a non-default CLAUDE_TEMPERATURE, and not for 1.0 *** FAILED ***
+[info] - should return Right(config) with apiKey set from a non-blank ANTHROPIC_API_KEY *** FAILED ***
+[info] - should return Left naming ANTHROPIC_API_KEY when the variable is unset *** FAILED ***
+[info] - should return Left naming ANTHROPIC_API_KEY when the variable is blank *** FAILED ***
+[info] - should default model to claude-opus-4-8 when CLAUDE_MODEL is unset *** FAILED ***
+[info] - should override model when CLAUDE_MODEL is set *** FAILED ***
+[info] - should default temperature to 1.0 when CLAUDE_TEMPERATURE is unset *** FAILED ***
+[info] - should override temperature when CLAUDE_TEMPERATURE is set *** FAILED ***
+[info] - should default maxOutputTokens=4096 and maxInputTokens=100000 when unset *** FAILED ***
+[info] - should override maxOutputTokens and maxInputTokens independently when set *** FAILED ***
+[info] - should default webSearchMaxUses to 3 when CLAUDE_WEB_SEARCH_MAX_USES is unset *** FAILED ***
+[info] - should override webSearchMaxUses when CLAUDE_WEB_SEARCH_MAX_USES is set *** FAILED ***
+[info] - should be refused by the real key-load path with no stored key, an undecryptable key or a malformed key, and the stub sees no request at all *** FAILED ***
+[info] - should sign every request with the stored key's id, never the environment's or the credentials file's *** FAILED ***
+[info] - should never ask the metadata endpoints for credentials *** FAILED ***
+[info] - should be observable here: Application Default Credentials from the ambient env reach the stub (positive control) *** FAILED ***
+[info] - should be refused by the real key-load path with no stored key, an undecryptable key or a malformed key, and the stub sees no request at all *** FAILED ***
+[info] - should exchange the token with the stored key's identity, never the ambient one *** FAILED ***
+[info] - should throw IllegalStateException when HELIO_UPLOADS_BUCKET is not set *** FAILED ***
+[info] - should throw IllegalStateException when HELIO_UPLOADS_BUCKET is empty *** FAILED ***
+[info] - should use HELIO_UPLOADS_ROOT when set to an absolute path *** FAILED ***
+[info] - should resolve a relative HELIO_UPLOADS_ROOT to an absolute path *** FAILED ***
+[info] - should default to ~/.helio/uploads when neither env var is set *** FAILED ***
+[info] - should create the directory tree when the path does not yet exist *** FAILED ***
+[info] - should honour the backward-compat HELIO_UPLOADS_DIR alias *** FAILED ***
+[info] Tests: succeeded 46, failed 25, canceled 0, ignored 0, pending 0
+
+All 25 are 'does not "opens java.util"'. With java.util alone the same five specs pass (42 of 42); java.lang is kept as the ticket asks.
+
+== E: zstd-jni hold removed. No spec goes red; the SBOM shows the older native library:
+      "name": "zstd-jni",
+      "version": "1.5.0-1",
+      "purl": "pkg:maven/com.github.luben/zstd-jni@1.5.0-1",
+      "bom-ref": "pkg:maven/com.github.luben/zstd-jni@1.5.0-1"
+
+== F: D6 survivors: integer+float widens to integer, and the join prefix changed to rhs_
+[info] - should infer an identical schema regardless of row order (reversed and shuffled) *** FAILED ***
+[info] - should widen types across sampled values per the JSON lattice *** FAILED ***
+[info] - should pin the WR-only fixture's full field-by-field schema (name, type, nullable) *** FAILED ***
+[info] - should keep the left value under the original name and surface the right value as right_<name> *** FAILED ***
+[info] - should rename every colliding column, deterministically *** FAILED ***
+[info] - should never overwrite a pre-existing right_<name> column on the left *** FAILED ***
+[info] - should never land a rename on a real right-side column named right_<name> *** FAILED ***
+[info] - should left join: a matched row carries both values; an unmatched row keeps the left value *** FAILED ***
+[info] - should keep the left value and surface the right value as right_<name> *** FAILED ***
+[info] - should project the left column unchanged and the right column as right_<name> *** FAILED ***
+[info] - should project the renamed right column when the secondary source's schema is supplied *** FAILED ***
+[info] - should left join with no match: right-only columns are absent from the unmatched row but still listed by analyze *** FAILED ***
+[info] - should ragged left rows: the rename mapping is stable across rows (a column present in only some rows) *** FAILED ***
+[info] - should DOCUMENTED DIVERGENCE: a column declared in the analyze schema but absent from every left row is not renamed at runtime *** FAILED ***
+[info] - should prefix a single colliding right column *** FAILED ***
+[info] - should prefix several colliding columns *** FAILED ***
+[info] - should skip a name already taken on the left: right_x on the left -> right_x_2 *** FAILED ***
+[info] - should never land on a real right-side column: right_x on the right is kept, x -> right_x_2 *** FAILED ***
+[info] - should count up past several taken suffixes *** FAILED ***
+[info] - should resolve renames that would clash with each other in ascending name order, independent of input order *** FAILED ***
+[info] - should pin the spec scenario: left and right both {a, a_2, right_a} resolve in sorted-name order *** FAILED ***
+[info] - should resolveWithKey(None) drops nothing: a colliding key-named right column is renamed (HEL-1250) *** FAILED ***
+[info] Tests: succeeded 44, failed 22, canceled 0, ignored 0, pending 0
+

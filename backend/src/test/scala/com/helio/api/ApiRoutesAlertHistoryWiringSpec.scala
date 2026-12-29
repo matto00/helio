@@ -9,7 +9,7 @@ import com.helio.infrastructure.persistence.auth.{UserPreferenceRepository, User
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.pipelines.{OutputHistoryPoint, OutputHistoryRepository}
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
 import com.helio.testsupport.{DatasetRowsTestSupport, OutputHistoryApiHarness}
 import org.apache.pekko.actor.typed.ActorSystem
@@ -117,7 +117,7 @@ class ApiRoutesAlertHistoryWiringSpec extends AnyWordSpec with Matchers with Hel
     api = new ApiRoutes(
       dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, stubFs, new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP")))),
       new UserRepository(db)(harnessEc), stubSessions, new UserPreferenceRepository(db)(harnessEc), pipelineRepo, stepRepo,
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(harnessEc),
+      new PipelineRunCache(),
       dbContext = ctx, alertRuleRepo = ruleRepo, alertEventRepo = eventRepo, outputHistoryRepo = rawHistory
     ).routes
   }

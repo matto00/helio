@@ -24,7 +24,7 @@ import com.helio.infrastructure.persistence.sources.ConnectorRepository
 import com.helio.api.protocols.workspace.{TeardownRequest, TeardownResponse}
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testsupport.PdfFixtures
 import spray.json._
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
@@ -240,7 +240,6 @@ class AuditMutationInstrumentationSpec
       val raw = new ApiRoutes(
         dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, stubFileSystem, stubConnector,
         userRepo, stubSessionRepo, userPreferenceRepo, pipelineRepo, pipelineStepRepo, new PipelineRunCache(),
-        new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(typedSystem.executionContext),
         auditEventRepo = failingAuditRepo,
         dbContext = dbContext
       ).routes

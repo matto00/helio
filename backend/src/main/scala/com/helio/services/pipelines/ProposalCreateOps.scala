@@ -55,7 +55,7 @@ private[pipelines] trait ProposalCreateOps { this: PipelineProposalService =>
       }
 
   /** Everything downstream of a successfully-created pipeline (+ steps +
-   *  Outputs): the spark-unsupported/schema-fetch-failure blocked-run
+   *  Outputs): the unsupported-kind/schema-fetch-failure blocked-run
    *  branch, and the real `submit` branch. */
   private def finishPipeline(
       pipelineId: PipelineId,
@@ -68,12 +68,12 @@ private[pipelines] trait ProposalCreateOps { this: PipelineProposalService =>
     val newSources = resolved.collect { case r if r.responseForClient.isDefined => r.responseForClient.get }
     // design.md D2 (of HEL-755) + HEL-758 fix, extended to every root (task 6b.3):
     // TWO independent reasons never reach `submit` — (a) ANY resolved root's kind the run
-    // engine can't execute AT ALL regardless of connectivity (`SparkUnsupportedKinds`,
+    // engine can't execute AT ALL regardless of connectivity (`UnsupportedKinds`,
     // currently empty), or (b) ANY root's inline schema-fetch already failed at creation
     // time. Skip `submit` entirely and never roll back; the pipeline, sources, and Outputs
     // are kept, and the response reports a durably-persisted blocked run instead, naming
     // EVERY failing root (task 6b.3), not only the first.
-    val unsupported = resolved.zipWithIndex.filter { case (r, _) => PipelineRunService.SparkUnsupportedKinds.contains(r.kind) }
+    val unsupported = resolved.zipWithIndex.filter { case (r, _) => PipelineRunService.UnsupportedKinds.contains(r.kind) }
     val fetchFailed = resolved.zipWithIndex.filter { case (r, _) => r.fetchError.isDefined }
     if (unsupported.nonEmpty || fetchFailed.nonEmpty) {
       val fetchReasons = fetchFailed.map { case (r, idx) =>

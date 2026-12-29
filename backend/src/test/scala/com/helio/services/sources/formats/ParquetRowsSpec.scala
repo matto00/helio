@@ -44,7 +44,8 @@ class ParquetRowsSpec extends AnyWordSpec with Matchers {
 
   "Parquet rows" should {
 
-    for (codec <- Seq("none", "snappy", "gzip", "zstd")) {
+    // lz4 (Hadoop's codec, needs lz4-java) and lz4_raw (aircompressor) are rewrites of types_none, see hel578/README.md (HEL-2309)
+    for (codec <- Seq("none", "snappy", "gzip", "zstd", "lz4", "lz4_raw")) {
       s"map every value type from a $codec file" in {
         parse(s"types_$codec.parquet") shouldBe Right(expectedTypes)
       }

@@ -12,7 +12,7 @@ import org.apache.pekko.http.scaladsl.model.headers.Cookie
 import com.helio.domain.model.{User, UserId}
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.domain.panels.ChartTypes
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.api.protocols.auth.RedeemInviteCodeRequest
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.panels.PanelRepository
@@ -108,7 +108,6 @@ class ApiRoutesAclAndMeSpec
         dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, stubFileSystem,
         stubConnector(Left("no real HTTP in tests")), failingUserRepo, realSessionRepo, userPreferenceRepo,
         pipelineRepo, pipelineStepRepo, new PipelineRunCache(),
-        new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(typedSystem.executionContext),
         dbContext = ctx
       ).routes
 

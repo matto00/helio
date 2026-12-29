@@ -43,7 +43,7 @@ private[pipelines] trait PipelineRunInsertOps { self: PipelineRunRepository =>
       case true  => insertRunInternal(runId, pipelineId, startedAt, triggerSource, triggeredByTokenId, triggeredByUserId)
     }
 
-  /** ACL-bypassing insertRun for the privileged Spark driver path.
+  /** ACL-bypassing insertRun, for a caller that has already authorized the run.
     * `triggeredByTokenId` is the domain-facing `ApiTokenId.value` string;
     * converted to the column's `UUID` type here (mirrors every other
     * String-domain-id-over-UUID-column conversion in this repository, e.g.

@@ -32,7 +32,7 @@ final case class RunEntry(
  * Thread-safe in-memory store for pipeline run state, keyed by runId.
  *
  * Uses a [[scala.collection.concurrent.TrieMap]] so that concurrent reads
- * from HTTP handlers and writes from background Spark futures never block each
+ * from HTTP handlers and writes from background run futures never block each
  * other.
  */
 class PipelineRunCache {

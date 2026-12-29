@@ -14,7 +14,7 @@ import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, Pipel
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.services.auth.{LoginThrottle, LoginThrottleConfig}
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.{HelioRouteTest, VerifiedEmbeddedPostgres}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
@@ -68,7 +68,7 @@ trait LoginLockoutRoutesSupport extends HelioRouteTest with BeforeAndAfterAll { 
       new DashboardRepository(ctx), new PanelRepository(ctx), dataSourceRepo, new ResourcePermissionRepository(ctx), fs,
       new RestApiConnectorDriver(Some(_ => Future.successful(Left("no real HTTP in tests")))), userRepo,
       new SlickUserSessionRepository(db), new UserPreferenceRepository(db), pipelineRepo, new PipelineStepRepository(ctx),
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo),
+      new PipelineRunCache(),
       mfaRepo = new MfaRepository(db), auditEventRepo = new AuditEventRepository(ctx), dbContext = ctx,
       loginThrottleConfig = cfg, loginThrottleClock = testClock, featureFlags = flags
     ).routes

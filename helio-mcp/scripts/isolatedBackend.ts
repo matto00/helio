@@ -14,28 +14,6 @@ import { promisify } from "node:util";
 
 const execFileAsync = promisify(execFile);
 
-/**
- * The EFFECTIVE `Compile / run / javaOptions`: the project-level list (backend/build.sbt:107-121) that
- * `Compile / run / javaOptions ++=` builds on, plus that addendum (:224-235), de-duplicated. Matches the
- * Dockerfile ENTRYPOINT's flags (Spark local on Java 21).
- */
-export const JAVA_OPTIONS = [
-  "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
-  "--add-opens=java.base/java.lang=ALL-UNNAMED",
-  "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
-  "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
-  "--add-opens=java.base/java.io=ALL-UNNAMED",
-  "--add-opens=java.base/java.net=ALL-UNNAMED",
-  "--add-opens=java.base/java.nio=ALL-UNNAMED",
-  "--add-opens=java.base/java.util=ALL-UNNAMED",
-  "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED",
-  "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
-  "--add-opens=java.base/jdk.internal.ref=ALL-UNNAMED",
-  "--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED",
-  "--add-opens=java.nio.channels.spi/sun.nio.ch=ALL-UNNAMED",
-  "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED",
-];
-
 export const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
 /** Asks the OS for a free ephemeral port (never the lane range); closes it again before returning. */
@@ -85,7 +63,7 @@ export interface LaunchSpec {
 
 export function launchBackend(spec: LaunchSpec): Backend {
   const fd = openSync(spec.logPath, "a");
-  const child = spawn("nice", ["-n", "19", "java", ...JAVA_OPTIONS, "-jar", spec.jar], {
+  const child = spawn("nice", ["-n", "19", "java", "-jar", spec.jar], {
     env: { ...spec.env, PORT: String(spec.port) },
     stdio: ["ignore", fd, fd],
     detached: true,

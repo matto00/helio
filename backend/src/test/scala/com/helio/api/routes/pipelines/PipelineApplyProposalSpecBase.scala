@@ -21,7 +21,7 @@ import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.auth.{ResourcePermissionRepository, UserPreferenceRepository, UserRepository, UserSessionRepository}
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
 import com.zaxxer.hikari.{HikariConfig, HikariDataSource}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
@@ -187,7 +187,7 @@ abstract class PipelineApplyProposalSpecBase
       dashboardRepo, panelRepo, dataSourceRepo, permissionRepo,
       stubFileSystem, restDriver(connectorRepo, credentialRepo),
       userRepo, stubSessionRepo, userPrefRepo, pipelineRepo, pipelineStepRepo,
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(routeEc),
+      new PipelineRunCache(),
       pipelineRunRepo = pipelineRunRepo,
       // HEL-822: SourceService.createRest's bare-url dual-support path needs a real
       // ConnectorRepository (constructed by ApiRoutes when dbContext is present) to

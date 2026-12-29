@@ -241,7 +241,7 @@ private[sources] trait DataSourceRowOps { self: DataSourceRepository =>
    *  SINGLE statement (a LEFT JOIN, not two sequential queries) so a concurrent `refreshStatic`
    *  (delete-then-reinsert) can never hand back a schema/rows pair straddling two different
    *  points in time. Privileged (system context): matches `readRawConfig`'s existing pool choice
-   *  for all three call sites (engine, Spark, preview) -- ACL is enforced earlier, by
+   *  for both call sites (engine, preview) -- ACL is enforced earlier, by
    *  `findByIdOwned`'s ownership check or the pipeline ACL at submission, not by this read.
    *  Returns `None` only when no `data_sources` row with this id exists at all -- a source with
    *  zero rows still returns `Some` with an empty `rows` array. */

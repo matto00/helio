@@ -25,10 +25,10 @@ private[pipelines] trait PipelineRunLifecycleOps { self: PipelineRunRepository =
       user: AuthenticatedUser,
       // HEL-873 (design.md Decision 2a): every terminal write is required to pass a real value --
       // no default -- so a forgotten call site fails to compile rather than silently writing NULL
-      // to a terminal row (the exact SparkJobSubmitter hazard task 2.8 calls out).
+      // to a terminal row.
       truncatedReadsJson: Option[String],
       // HEL-1579: the run's per-step row counts (compact JSON, step id -> count), written in the same statement as
-      // `rowCount`. Defaults to `None` = "not recorded": every failure/blocked/reaped/Spark path writes NULL here.
+      // `rowCount`. Defaults to `None` = "not recorded": every failure/blocked/reaped path writes NULL here.
       stepRowCountsJson: Option[String] = None
   ): Future[Boolean] = {
     val ownerUuid = UUID.fromString(user.id.value)
@@ -42,10 +42,9 @@ private[pipelines] trait PipelineRunLifecycleOps { self: PipelineRunRepository =
     }
   }
 
-  /** ACL-bypassing terminal update for the privileged Spark driver path.
-    * `truncatedReadsJson` has NO default (see `updateRunTerminal`'s doc) --
-    * `SparkJobSubmitter`'s two call sites pass `PipelineRunService.EmptyTruncationJson`
-    * explicitly (task 2.8, evaluation-2.md item 2). HEL-1511 (design.md D4): conditional on `completed_at IS NULL`,
+  /** ACL-bypassing terminal update, for a caller that has already authorized the run.
+    * `truncatedReadsJson` has NO default (see `updateRunTerminal`'s doc).
+    * HEL-1511 (design.md D4): conditional on `completed_at IS NULL`,
     * so the first terminal write wins; returns `true` only when this call finalized the row. */
   def updateRunTerminalInternal(
       runId: PipelineRunId,

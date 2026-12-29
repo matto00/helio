@@ -76,7 +76,7 @@ object FilterStep {
   val SupportedCombinators: Vector[String] = Vector("AND", "OR")
 
   /** HEL-1766 D1: the operators `evalCondition` evaluates, owned here and read by every other surface (write-time
-   *  validation, the analyze warning, `AssistantStepSchemas`, `SingleRowShape`, the Spark path, helio-mcp's seam
+   *  validation, the analyze warning, `AssistantStepSchemas`, `SingleRowShape`, helio-mcp's seam
    *  fixture). `evalCondition` short-circuits to `false` for anything outside it, so this set and the match below
    *  cannot drift (`FilterConfigWriteProblemSpec` evaluates every member). There is deliberately no `neq` alias. */
   val SupportedOperators: Vector[String] =

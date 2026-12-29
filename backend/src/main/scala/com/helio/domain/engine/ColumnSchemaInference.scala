@@ -188,8 +188,7 @@ private[engine] object ColumnSchemaInference {
 
   /** Result type of an `aggregate`-op function. `AggregateStep.apply` computes min/max over
    *  `PipelineRowJson.toDouble`, so it always yields a Double (or null) whatever the field's
-   *  declared type; reporting the declared type would be a lie. `groupby` keeps `aggResultType`
-   *  because its Spark path preserves the column type. */
+   *  declared type; reporting the declared type would be a lie. `groupby` keeps `aggResultType`. */
   private def aggregateResultType(fn: String, field: String, inputSchema: Vector[SchemaField]): String =
     fn match {
       case "min" | "max" => "float"
