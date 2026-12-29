@@ -111,7 +111,7 @@ an open group pull request blocks every name it matches for all other groups. Th
 
 #### Scenario: Two sbt groups that overlap are rejected
 
-- **WHEN** an sbt group for `org.apache.*` stands beside one for `org.apache.spark:*` without excluding it
+- **WHEN** an sbt group for `org.apache.*` stands beside one for `org.apache.pekko:*` without excluding it
 - **THEN** the check exits non-zero and names the pattern and both groups
 
 #### Scenario: A family member also matched by a bundle is rejected

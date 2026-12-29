@@ -7,7 +7,7 @@ TBD - created by archiving change restrict-joinstep-right-source. Update Purpose
 
 ### Requirement: Existing join steps evaluate regardless of right-source accessibility
 The runtime pipeline evaluation engine SHALL continue to use the privileged (unscoped) data source
-lookup when resolving the right-side source during `JoinStep.evaluate` and Spark batch execution.
+lookup when resolving the right-side source during `JoinStep.evaluate`.
 This ensures that steps that were valid at authoring time continue to function; if the right source
 has been deleted, the engine raises a clear "DataSource not found" error rather than silently
 returning empty results.

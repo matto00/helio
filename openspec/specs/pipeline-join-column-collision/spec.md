@@ -55,13 +55,6 @@ When a join's secondary input is a data source whose inferred schema is availabl
 - **WHEN** a join's right data source declares a column that collides with a left column
 - **THEN** analyze projects the prefixed column
 
-### Requirement: Spark joins use the same naming
-The Spark execution path SHALL rename colliding right columns with the same rule before joining.
-
-#### Scenario: Spark collision
-- **WHEN** a Spark-executed join has a colliding non-key column
-- **THEN** the output contains the left column and the prefixed right column, not two ambiguous same-named columns
-
 ### Requirement: Declared-but-absent left columns
 A column declared in the analyze schema but absent from every left row SHALL NOT be renamed at runtime (nothing is overwritten); analyze MAY still rename it.
 

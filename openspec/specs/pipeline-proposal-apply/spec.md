@@ -146,7 +146,7 @@ up, because a divergence between them is invisible until it orphans a resource.
 Resource counts (sources, pipelines, pipeline roots, pipeline steps, data types) SHALL be unchanged
 from immediately before the call. This rollback rule does NOT apply when the run is never attempted
 because a resolved source's kind is not supported by the execution engine at all
-(`PipelineRunService.SparkUnsupportedKinds` — currently empty, since `rest_api` and `sql` are both
+(`PipelineRunService.UnsupportedKinds` — currently empty, since `rest_api` and `sql` are both
 execution-supported) — that case is not a run failure; it is reported as a blocked run on a retained
 pipeline (see "Source-fetch failure is a structured, rolled-back error" above), regardless of whether
 schema inference succeeded. A `rest_api` or `sql` source now reaches the ordinary `submit`/rollback
