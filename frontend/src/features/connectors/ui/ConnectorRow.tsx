@@ -28,6 +28,8 @@ export function authTypeLabel(connector: Connector): string {
       return "API key";
     case "oauth2_client_credentials":
       return "OAuth client credentials";
+    case "oauth2_authorization_code":
+      return "OAuth sign-in";
     case "oauth2":
       return connector.config.oauthProvider === "google_sheets" ? "Google Sheets" : "OAuth";
     default:
@@ -91,6 +93,9 @@ export function ConnectorRow({
               <StatusChip intent="warning" dashed>
                 Pending completion
               </StatusChip>
+            )}
+            {connector.signIn?.state === "needs_sign_in" && !connector.pending && (
+              <StatusChip intent="warning">Sign in needed</StatusChip>
             )}
             {isImplicit && (
               <StatusChip intent="neutral" dashed>

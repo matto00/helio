@@ -14,7 +14,11 @@
       "required": ["receivedAt", "rowCount"],
       "properties": {
         "receivedAt": { "type": "string" },
-        "rowCount": { "type": "integer", "minimum": 0 }
+        "rowCount": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The rows kept of the newest stored delivery. With a row key (HEL-609) it can be fewer than the rows received."
+        }
       },
       "additionalProperties": false
     },
@@ -29,6 +33,27 @@
       "additionalProperties": false
     },
     "lastLimitedAt": { "type": "string" },
+    "dedupe": {
+      "type": "object",
+      "description": "HEL-609: sent while the source has a row key or skips repeated deliveries, and afterwards while a delivery that added nothing is on record (lastUnchangedAt). leftOutRows, replacedRows and rowsWithoutKey count rows received since the key's columns were last set; rowsWithoutKey starts at the number of rows stored then without a value in them. repeatedDeliveries and deliveriesWithoutId count since the skip setting was turned on, and repeatsKnownSince (present only while it is on) is that time.",
+      "required": [
+        "leftOutRows",
+        "replacedRows",
+        "rowsWithoutKey",
+        "repeatedDeliveries",
+        "deliveriesWithoutId"
+      ],
+      "properties": {
+        "leftOutRows": { "type": "integer", "minimum": 0 },
+        "replacedRows": { "type": "integer", "minimum": 0 },
+        "rowsWithoutKey": { "type": "integer", "minimum": 0 },
+        "repeatedDeliveries": { "type": "integer", "minimum": 0 },
+        "deliveriesWithoutId": { "type": "integer", "minimum": 0 },
+        "repeatsKnownSince": { "type": "string" },
+        "lastUnchangedAt": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
     "stored": {
       "type": "object",
       "description": "HEL-606: what the source holds now. droppedRows counts the older rows dropped by the cap since the last replacing delivery.",

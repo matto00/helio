@@ -17,6 +17,14 @@ export interface OAuthGrantWording {
   invitation: string;
   /** The button while not connected, when it is not "Connect <product>". */
   connectLabel?: string;
+  /** HEL-2275: the Reconnect button, when it is not "Reconnect <product>". */
+  reconnectLabel?: string;
+  /** HEL-2275: keep `connectedText` beside Reconnect, for a text that is true either way. */
+  keepConnectedText?: boolean;
+  /** HEL-2275: the text when the flow is not configured, when it is not "<product> is not available yet." */
+  unavailableText?: string;
+  /** HEL-2275: keep Disconnect beside that text while connected, for a grant that outlives the setting. */
+  disconnectWhenUnavailable?: boolean;
 }
 
 interface OAuthGrantPanelProps {
@@ -53,14 +61,33 @@ export function OAuthGrantPanel({
     if (unavailable && !before.unavailable) {
       panelRef.current?.focus();
     } else if (before.status === "connected" && status === "disconnected") {
-      panelRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+      // HEL-2275: with signing in not set up there is no button left, so the panel takes it.
+      (panelRef.current?.querySelector<HTMLButtonElement>("button") ?? panelRef.current)?.focus();
     }
   }, [status, unavailable]);
+
+  const disconnectButton = (
+    <button
+      type="button"
+      className={SECONDARY}
+      disabled={busy}
+      onClick={() => void grant.disconnect()}
+    >
+      Disconnect
+    </button>
+  );
 
   return (
     <div ref={panelRef} tabIndex={-1} className={classBase} aria-live="polite">
       {unavailable ? (
-        <p className={textClass}>{wording.product} is not available yet.</p>
+        <>
+          <p className={textClass}>
+            {wording.unavailableText ?? `${wording.product} is not available yet.`}
+          </p>
+          {wording.disconnectWhenUnavailable && status === "connected" && (
+            <div className={`${classBase}__actions`}>{disconnectButton}</div>
+          )}
+        </>
       ) : status === "loading" ? (
         <p className={textClass}>Checking your {wording.account} connection…</p>
       ) : status === "error" ? (
@@ -74,21 +101,16 @@ export function OAuthGrantPanel({
         <>
           {/* With Reconnect shown a read just failed: the server's own text above says why, and a revoked grant may still read
               connected, so this panel makes no claim of its own. */}
-          {!showReconnect && <p className={textClass}>{wording.connectedText}</p>}
+          {(!showReconnect || wording.keepConnectedText) && (
+            <p className={textClass}>{wording.connectedText}</p>
+          )}
           <div className={`${classBase}__actions`}>
             {showReconnect && (
               <button type="button" className={SECONDARY} disabled={busy} onClick={onConnect}>
-                Reconnect {wording.product}
+                {wording.reconnectLabel ?? `Reconnect ${wording.product}`}
               </button>
             )}
-            <button
-              type="button"
-              className={SECONDARY}
-              disabled={busy}
-              onClick={() => void grant.disconnect()}
-            >
-              Disconnect
-            </button>
+            {disconnectButton}
           </div>
         </>
       ) : (

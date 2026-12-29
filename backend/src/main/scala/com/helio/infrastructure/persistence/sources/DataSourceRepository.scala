@@ -36,6 +36,7 @@ class DataSourceRepository(
     with DataSourceRowOps
     with DataSourceSchemaOps
     with DataSourceWebhookOps
+    with DataSourceRowAppendOps
     with DataSourceWebhookStoreOps
     with DataSourceWebhookModeOps
     with DataSourceWebhookSigningOps {

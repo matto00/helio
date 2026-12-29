@@ -30,7 +30,7 @@ private[connectors] object RestRequestComposer {
       connector: Connector,
       credentialValue: String,
       sheetsBaseUrl: String = GoogleSheetsApi.BaseUrl,
-      // HEL-595: the credential this request sends, for a client-credentials or `oauth2` Connector: it carries the refused-sign-in mark.
+      // HEL-595: the credential this request sends, for a Connector that signs in at a token URL or an `oauth2` one: it carries the refused-sign-in mark.
       signIn: Option[ResolvedCredential] = None
   ): Either[String, HttpRequest] = {
     val authShape = ConnectorAuthShape.parse(connector.config)
@@ -90,7 +90,7 @@ private[connectors] object RestRequestComposer {
         case "oauth2" =>
           val redacted = RestTokenRedaction.attach(request, credentialValue)
           signIn.fold(redacted)(s => RestSignIn.attach(redacted, s.refused))
-        case ClientCredentialsRules.AuthType =>
+        case ClientCredentialsRules.AuthType | AuthorizationCodeRules.AuthType =>
           val redacted = RestTokenRedaction.attach(request, credentialValue, signIn.flatMap(_.issued).fold(Vector.empty[String])(_.redact))
           signIn.fold(redacted)(s => RestSignIn.attach(redacted, s.refused))
         case _ => request
@@ -156,7 +156,7 @@ private[connectors] object RestRequestComposer {
     authShape.authType match {
       // HEL-504: an `oauth2` credential is the owner's access token from the token source; sent exactly like a bearer one. HEL-595: so is a
       // client-credentials access token.
-      case "bearer" | "oauth2" | ClientCredentialsRules.AuthType => List(Authorization(OAuth2BearerToken(credentialValue)))
+      case "bearer" | "oauth2" | ClientCredentialsRules.AuthType | AuthorizationCodeRules.AuthType => List(Authorization(OAuth2BearerToken(credentialValue)))
       case "api_key" if authShape.apiKeyPlacement.contains("header") =>
         List(RawHeader(authShape.apiKeyName.getOrElse(""), credentialValue))
       case _ => Nil

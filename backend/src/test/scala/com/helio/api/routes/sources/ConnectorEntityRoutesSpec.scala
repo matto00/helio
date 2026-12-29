@@ -114,7 +114,8 @@ class ConnectorEntityRoutesSpec
         // Structural + textual proof: the whole response body never contains
         // the plaintext credential.
         meta.productElementNames.toSet shouldBe
-          Set("id", "ownerId", "name", "kind", "baseUrl", "config", "createdAt", "updatedAt", "dependentCount", "pending", "completedAt", "completedBy")
+          Set("id", "ownerId", "name", "kind", "baseUrl", "config", "createdAt", "updatedAt", "dependentCount", "pending", "completedAt", "completedBy",
+            "signIn")
         responseAs[String] should not include "sk_super_secret_key"
       }
     }

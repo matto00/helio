@@ -3,7 +3,7 @@ package com.helio.api.routes.sources
 import com.helio.api.http.ClientIpRateLimiter
 import com.helio.api.{ErrorResponse, JsonProtocols}
 import com.helio.services.ratelimit.IpLimitPolicy
-import com.helio.services.sources.{WebhookIngestService, WebhookIngestSettings, WebhookPayloadReader, WebhookRefusal, WebhookSignedIngestService}
+import com.helio.services.sources.{SentDeliveryId, WebhookIngestService, WebhookIngestSettings, WebhookPayloadReader, WebhookRefusal, WebhookSignedIngestService}
 import com.helio.services.sources.signing.{FlatBuffer, UnverifiedBodyPool, WebhookSignatureScheme, WebhookSignatureSchemes}
 import org.apache.pekko.http.scaladsl.model._
 import org.apache.pekko.http.scaladsl.model.headers.`Retry-After`
@@ -69,7 +69,8 @@ final class WebhookIngestRoutes(
     service.admit(sourceId, header(request, "authorization")).flatMap {
       case Left(refusal) => Future.successful(Left(refusal))
       case Right(admitted) =>
-        service.deliver(admitted, acceptable(request), request.entity.contentLengthOption, () => readReserved(request.entity))
+        service.deliver(admitted, acceptable(request), request.entity.contentLengthOption, () => readReserved(request.entity),
+          SentDeliveryId.Header(headerLines(request, SentDeliveryId.TokenHeader)))
     }
 
   private def handleSigned(sourceId: String, request: HttpRequest, scheme: WebhookSignatureScheme, value: String)(implicit
@@ -81,8 +82,11 @@ final class WebhookIngestRoutes(
       case Right(presented) =>
         val read = (buffer: FlatBuffer, pool: UnverifiedBodyPool) =>
           WebhookBodyReader.read(request.entity, buffer, pool.readDeadline, WebhookRefusal.SignedReadTimeout)
-        signed.deliver(sourceId, scheme, presented, clientIpLimiter.addressKey(request), scheme.isSetupCheck(header(request, _)), read)
+        val sent = scheme.idHeader.fold[SentDeliveryId](SentDeliveryId.Body)(name => SentDeliveryId.Header(headerLines(request, name)))
+        signed.deliver(sourceId, scheme, presented, clientIpLimiter.addressKey(request), scheme.isSetupCheck(header(request, _)), read, sent)
     }
+
+  private def headerLines(request: HttpRequest, name: String): Seq[String] = request.headers.filter(_.lowercaseName == name).map(_.value)
 
   private def acceptable(request: HttpRequest): Boolean = {
     val media = request.entity.contentType.mediaType

@@ -95,6 +95,25 @@ export const createConnectorInputSchema = {
       },
     )
     .optional(),
+  // HEL-2275 D9: the public settings of an `oauth2_authorization_code` Connector, strict for the same reason.
+  authorizationCode: z
+    .strictObject(
+      {
+        authorizationUrl: z.string().min(1),
+        tokenUrl: z.string().min(1),
+        clientId: z.string().min(1),
+        scope: z.string().optional(),
+        clientAuth: z.enum(["basic", "body"]).optional(),
+      },
+      {
+        error: (issue) =>
+          issue.code === "unrecognized_keys"
+            ? "authorizationCode accepts only authorizationUrl, tokenUrl, clientId, scope and " +
+              "clientAuth; never a secret — a human types the client secret on the completion page."
+            : undefined,
+      },
+    )
+    .optional(),
   // Explicit, always-rejecting fields (Decision 3, shared mechanism with
   // create_rest_data_source) — loud, not silent, naming the /connectors out-of-band path.
   auth: rejectCredentialField("auth", CREDENTIAL_REJECT_OPTS),

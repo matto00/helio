@@ -168,6 +168,13 @@ final class PageHold(reads: ReadReservations, pools: DefaultReadPools, who: Stri
     if (s) pools.slots.release(who)
   }
 
+  /** HEL-609 D6: adds to a held parse reservation without waiting; `false` when the pool has no room. [[releaseAll]] gives it back. */
+  def tryAdd(weight: Long): Boolean = lock.synchronized {
+    val granted = pools.parse.tryGrow(weight)
+    if (granted) parse += weight
+    granted
+  }
+
   /** The page parsed: its parse reservation passes to the read until its rows are extracted. */
   def parsed(): Unit = {
     val w = lock.synchronized { val p = parse; parse = 0L; p }

@@ -5733,7 +5733,7 @@
   "truncation": {
     "applied": true,
     "budgetBytes": 50000000,
-    "estimatedSizeBytes": 128753,
+    "estimatedSizeBytes": 128781,
     "structuralFloorExceedsBudget": false,
     "paginationTruncatedResources": [],
     "omittedDetailKinds": ["pipelineStepOutputColumns", "dataSourceInferredSchema"],
@@ -5764,7 +5764,8 @@
       "name": "C",
       "kind": "rest",
       "host": "https://x.test",
-      "pending": false
+      "pending": false,
+      "needsSignIn": false
     }
   ]
 }

@@ -1,0 +1,389 @@
+FAIL src/features/connectors/ui/AuthorizationCodeConnector.test.tsx
+  ● completing a sign-in connector › offers no field when authorizationDestination is missing
+
+    Unable to find an element with the text: This completion link cannot be used. Ask for a new one.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"auth-page"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"auth-card"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"auth-card__brand"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"orbit-mark"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"18"[39m
+                [33mviewBox[39m=[32m"0 0 14 14"[39m
+                [33mwidth[39m=[32m"18"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"7"[39m
+                  [33mcy[39m=[32m"7"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mopacity[39m=[32m"0.9"[39m
+                  [33mr[39m=[32m"5.5"[39m
+                  [33mstroke[39m=[32m"var(--app-accent)"[39m
+                  [33mstroke-width[39m=[32m"1.25"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M 7 1.5 A 5.5 5.5 0 0 1 12.5 7"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mstroke[39m=[32m"var(--app-accent)"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"1.75"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"7"[39m
+                  [33mcy[39m=[32m"7"[39m
+                  [33mfill[39m=[32m"var(--app-accent)"[39m
+                  [33mr[39m=[32m"1.5"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"auth-card__brand-name"[39m
+              [36m>[39m
+                [0mHelio[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"auth-card__title"[39m
+            [36m>[39m
+              [0mComplete Connector setup[0m
+            [36m</h1>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"auth-card__subtitle"[39m
+            [36m>[39m
+              [0mA [0m
+              [0mclient secret[0m
+              [0m is needed to finish setting up this Connector.[0m
+            [36m</p>[39m
+            [36m<form[39m
+              [33mnovalidate[39m=[32m""[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"connector-completion__rows"[39m
+              [36m>[39m
+                [36m<dl>[39m
+                  [36m<dt[39m
+                    [33mclass[39m=[32m"eyebrow"[39m
+                    [33mid[39m=[32m"completion-destination-secret-label"[39m
+                  [36m>[39m
+                    [0mClient secret goes to[0m
+                  [36m</dt>[39m
+                  [36m<dd[39m
+                    [33mid[39m=[32m"completion-destination-secret"[39m
+                  [36m>[39m
+                    [36m<bdi>[39m
+                      [0mhttps://login.vendor.example[0m
+                    [36m</bdi>[39m
+                  [36m</dd>[39m
+                  [36m<dt[39m
+                    [33mclass[39m=[32m"eyebrow"[39m
+                    [33mid[39m=[32m"completion-destination-token-label"[39m
+                  [36m>[39m
+                    [0mAccess token goes to[0m
+                  [36m</dt>[39m
+                  [36m<dd[39m
+                    [33mid[39m=[32m"completion-destination-token"[39m
+                  [36m>[39m
+                    [36m<bdi>[39m
+                      [0mhttps://api.vendor.example[0m
+                    [36m</bdi>[39m
+                  [36m</dd>[39m
+                  [36m<dt[39m
+                    [33mclass[39m=[32m"eyebrow"[39m
+                  [36m>[39m
+                    [0mRedirect address to register[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [36m<bdi>[39m
+                      [0mhttps://api.helio.test/api/connectors/oauth/callback[0m
+                    [36m</bdi>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"redirect-address__copy"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        [33maria-label[39m=[32m"Copy the redirect address"[39m
+                        [33mclass[39m=[32m"redirect-address__button tap-expand-44"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [36m<svg[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"lucide lucide-copy"[39m
+                          [33mfill[39m=[32m"none"[39m
+                          [33mheight[39m=[32m"14"[39m
+                          [33mstroke[39m=[32m"currentColor"[39m
+                          [33mstroke-linecap[39m=[32m"round"[39m
+                          [33mstroke-linejoin[39m=[32m"round"[39m
+                          [33mstroke-width[39m=[32m"2"[39m
+                          [33mviewBox[39m=[32m"0 0 24 24"[39m
+                          [33mwidth[39m=[32m"14"[39m
+                          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                        [36m>[39m
+                          [36m<rect[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mrx[39m=[32m"2"[39m
+                            [33mry[39m=[32m"2"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mx[39m=[32m"8"[39m
+                            [33my[39m=[32m"8"[39m
+                          [36m/>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"[39m
+                          [36m/>[39m
+                        [36m</svg>[39m
+                        [0mCopy[0m
+                      [36m</button>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"redirect-address__status"[39m
+                        [33mrole[39m=[32m"status"[39m
+                      [36m/>[39m
+                    [36m</div>[39m
+                  [36m</dd>[39m
+                  [36m<dt[39m
+                    [33mclass[39m=[32m"eyebrow"[39m
+                  [36m>[39m
+                    [0mClient ID[0m
+                  [36m</dt>[39m
+                  [36m<dd[39m
+                    [33mclass[39m=[32m"connector-completion__client-id"[39m
+                  [36m>[39m
+                    [36m<bdi[39m
+                      [33mclass[39m=[32m"connector-completion__clamped"[39m
+                      [33mid[39m=[32m"completion-destination-client-id"[39m
+                    [36m>[39m
+                      [0mbilling-reader[0m
+                    [36m</bdi>[39m
+                  [36m</dd>[39m
+                [36m</dl>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"auth-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"eyebrow"[39m
+                  [33mfor[39m=[32m"completion-credential"[39m
+                [36m>[39m
+                  [0mClient secret[0m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33maria-describedby[39m=[32m"completion-destination-authorization-label completion-destination-authorization completion-destination-secret-label completion-destination-secret completion-destination-token-label completion-destination-token"[39m
+                  [33mautocomplete[39m=[32m"off"[39m
+                  [33mclass[39m=[32m"ui-input ui-input--mono"[39m
+                  [33mid[39m=[32m"completion-credential"[39m
+                  [33mrequired[39m=[32m""[39m
+                  [33mtype[39m=[32m"password"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"auth-submit"[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mSubmit client secret[0m
+              [36m</button>[39m
+            [36m</form>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      214 |       open();
+      215 |       expect(
+    > 216 |         await screen.findByText("This completion link cannot be used. Ask for a new one."),
+          |                      ^
+      217 |       ).toBeInTheDocument();
+      218 |       expect(screen.queryByLabelText("Client secret")).not.toBeInTheDocument();
+      219 |     },
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at src/features/connectors/ui/AuthorizationCodeConnector.test.tsx:216:22
+
+  ● completing a sign-in connector › offers no field when redirectAddress is missing
+
+    Unable to find an element with the text: This completion link cannot be used. Ask for a new one.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"auth-page"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"auth-card"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"auth-card__brand"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"orbit-mark"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"18"[39m
+                [33mviewBox[39m=[32m"0 0 14 14"[39m
+                [33mwidth[39m=[32m"18"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"7"[39m
+                  [33mcy[39m=[32m"7"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mopacity[39m=[32m"0.9"[39m
+                  [33mr[39m=[32m"5.5"[39m
+                  [33mstroke[39m=[32m"var(--app-accent)"[39m
+                  [33mstroke-width[39m=[32m"1.25"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M 7 1.5 A 5.5 5.5 0 0 1 12.5 7"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mstroke[39m=[32m"var(--app-accent)"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"1.75"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"7"[39m
+                  [33mcy[39m=[32m"7"[39m
+                  [33mfill[39m=[32m"var(--app-accent)"[39m
+                  [33mr[39m=[32m"1.5"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"auth-card__brand-name"[39m
+              [36m>[39m
+                [0mHelio[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"auth-card__title"[39m
+            [36m>[39m
+              [0mComplete Connector setup[0m
+            [36m</h1>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"auth-card__subtitle"[39m
+            [36m>[39m
+              [0mA [0m
+              [0mclient secret[0m
+              [0m is needed to finish setting up this Connector.[0m
+            [36m</p>[39m
+            [36m<form[39m
+              [33mnovalidate[39m=[32m""[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"connector-completion__rows"[39m
+              [36m>[39m
+                [36m<dl>[39m
+                  [36m<dt[39m
+                    [33mclass[39m=[32m"eyebrow"[39m
+                    [33mid[39m=[32m"completion-destination-authorization-label"[39m
+                  [36m>[39m
+                    [0mYou sign in at[0m
+                  [36m</dt>[39m
+                  [36m<dd[39m
+                    [33mid[39m=[32m"completion-destination-authorization"[39m
+                  [36m>[39m
+                    [36m<bdi>[39m
+                      [0mhttps://auth.vendor.example[0m
+                    [36m</bdi>[39m
+                  [36m</dd>[39m
+                  [36m<dt[39m
+                    [33mclass[39m=[32m"eyebrow"[39m
+                    [33mid[39m=[32m"completion-destination-secret-label"[39m
+                  [36m>[39m
+                    [0mClient secret goes to[0m
+                  [36m</dt>[39m
+                  [36m<dd[39m
+                    [33mid[39m=[32m"completion-destination-secret"[39m
+                  [36m>[39m
+                    [36m<bdi>[39m
+                      [0mhttps://login.vendor.example[0m
+                    [36m</bdi>[39m
+                  [36m</dd>[39m
+                  [36m<dt[39m
+                    [33mclass[39m=[32m"eyebrow"[39m
+                    [33mid[39m=[32m"completion-destination-token-label"[39m
+                  [36m>[39m
+                    [0mAccess token goes to[0m
+                  [36m</dt>[39m
+                  [36m<dd[39m
+                    [33mid[39m=[32m"completion-destination-token"[39m
+                  [36m>[39m
+                    [36m<bdi>[39m
+                      [0mhttps://api.vendor.example[0m
+                    [36m</bdi>[39m
+                  [36m</dd>[39m
+                  [36m<dt[39m
+                    [33mclass[39m=[32m"eyebrow"[39m
+                  [36m>[39m
+                    [0mClient ID[0m
+                  [36m</dt>[39m
+                  [36m<dd[39m
+                    [33mclass[39m=[32m"connector-completion__client-id"[39m
+                  [36m>[39m
+                    [36m<bdi[39m
+                      [33mclass[39m=[32m"connector-completion__clamped"[39m
+                      [33mid[39m=[32m"completion-destination-client-id"[39m
+                    [36m>[39m
+                      [0mbilling-reader[0m
+                    [36m</bdi>[39m
+                  [36m</dd>[39m
+                [36m</dl>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"auth-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"eyebrow"[39m
+                  [33mfor[39m=[32m"completion-credential"[39m
+                [36m>[39m
+                  [0mClient secret[0m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33maria-describedby[39m=[32m"completion-destination-authorization-label completion-destination-authorization completion-destination-secret-label completion-destination-secret completion-destination-token-label completion-destination-token"[39m
+                  [33mautocomplete[39m=[32m"off"[39m
+                  [33mclass[39m=[32m"ui-input ui-input--mono"[39m
+                  [33mid[39m=[32m"completion-credential"[39m
+                  [33mrequired[39m=[32m""[39m
+                  [33mtype[39m=[32m"password"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"auth-submit"[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mSubmit client secret[0m
+              [36m</button>[39m
+            [36m</form>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      214 |       open();
+      215 |       expect(
+    > 216 |         await screen.findByText("This completion link cannot be used. Ask for a new one."),
+          |                      ^
+      217 |       ).toBeInTheDocument();
+      218 |       expect(screen.queryByLabelText("Client secret")).not.toBeInTheDocument();
+      219 |     },
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at src/features/connectors/ui/AuthorizationCodeConnector.test.tsx:216:22
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 11 passed, 13 total
+Snapshots:   0 total
+Time:        3.17 s
+Ran all test suites matching src/features/connectors/ui/AuthorizationCodeConnector.

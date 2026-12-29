@@ -2,6 +2,7 @@ package com.helio.domain.connectors
 
 import com.helio.domain.model.{Connector, ConnectorId}
 
+import java.util.UUID
 import scala.concurrent.Future
 import scala.concurrent.duration._
 
@@ -28,6 +29,13 @@ object ClientCredentialsTokenSource {
 
 /** A token as one read got it. `fromCache` is false when this read fetched it or joined a fetch in progress. `redact` is what an error text
  *  of the API must not show: the token, and the client secret in the forms it travels in. */
-final case class IssuedToken(value: String, fromCache: Boolean, redact: Vector[String] = Vector.empty) {
+final case class IssuedToken(
+    value: String,
+    fromCache: Boolean,
+    redact: Vector[String] = Vector.empty,
+    // HEL-2275: for a sign-in token, which stored token this is, and whether the API had refused it when it was read.
+    generation: Option[UUID] = None,
+    wasRefused: Boolean = false
+) {
   override def toString: String = s"IssuedToken(<redacted>,fromCache=$fromCache)"
 }

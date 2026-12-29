@@ -28,6 +28,7 @@ import { clearDeleteConflict, deleteConnector, fetchConnectors } from "../state/
 import type { Connector } from "../types/connector";
 import { ConnectorRow, authTypeLabel } from "./ConnectorRow";
 import { CreateConnectorModal } from "./CreateConnectorModal";
+import { useSignInReturn } from "../hooks/useSignInReturn";
 import { genericBrandOf } from "../brandOfConnector";
 import { FALLBACK_CONNECTOR_BRANDS } from "../connectorBrands";
 import { EditConnectorModal } from "./EditConnectorModal";
@@ -90,6 +91,7 @@ export function ConnectorsPage() {
     direction: "desc",
   });
 
+  useSignInReturn();
   const [createOpen, setCreateOpen] = useState(false);
   const [editingConnector, setEditingConnector] = useState<Connector | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -250,6 +252,13 @@ export function ConnectorsPage() {
         <CreateConnectorModal
           brand={genericBrandOf(FALLBACK_CONNECTOR_BRANDS, "rest_api")}
           onClose={() => setCreateOpen(false)}
+          signsInHere
+          // HEL-2275: a new sign-in connector goes straight to its sign-in.
+          onCreated={(created) => {
+            if (created.config.authType === "oauth2_authorization_code") {
+              setEditingConnector(created);
+            }
+          }}
         />
       )}
       {editingConnector && (

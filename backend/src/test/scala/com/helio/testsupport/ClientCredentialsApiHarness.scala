@@ -1,6 +1,6 @@
 package com.helio.testsupport
 
-import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.domain.connectors.{AuthorizationCodeTokenSource, RestApiConnectorDriver}
 import com.helio.domain.model.{DataSourceKind, UserId}
 import com.helio.infrastructure.persistence.audit.AuditEventRepository
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
@@ -38,11 +38,15 @@ abstract class ClientCredentialsApiHarness extends CorsExposeApiBase {
     new ClientCredentialsTokens(client.fetch)(typedSystem.executionContext)
   }
 
+  /** HEL-2275: where the driver reads an authorization-code Connector's token; only its spec has one. */
+  protected def signInSource: Option[AuthorizationCodeTokenSource] = None
+
   private lazy val driver: RestApiConnectorDriver =
     new RestApiConnectorDriver(
       connectorRepoOpt = Some(connectors), credentialRepoOpt = Some(credentials),
       resolveHost = FakeOAuthServers.Loopback, isBlocked = FakeOAuthServers.Unblocked,
-      clientCredentials = Some(signInTokens)
+      clientCredentials = Some(signInTokens),
+      authorizationCode = signInSource
     )
   override protected def restDriver: RestApiConnectorDriver = driver
 

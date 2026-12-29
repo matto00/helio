@@ -1,0 +1,23 @@
+MEASURE filled one-row payloads: 10000 payloads, 10000 rows, 1.27 MiB text
+MEASURE unkeyed, new row (one-row payloads)          n=100 lock median      9.6 ms p95     17.1 ms | WAL/100      0.4 MiB | table+TOAST/100      0.0 MiB | after: 10000 payloads, 10000 rows, 1.27 MiB text
+MEASURE set a key, 10,000 one-row payloads: 740, 506, 649 ms
+MEASURE keyed, no duplicate (one-row payloads)       n=100 lock median     23.8 ms p95     47.3 ms | WAL/100      0.7 MiB | table+TOAST/100      0.0 MiB | after: 10000 payloads, 10000 rows, 1.27 MiB text
+MEASURE BAR one-row payloads, replace one row        n=100 lock median     19.8 ms p95     36.0 ms | WAL/100      0.6 MiB | table+TOAST/100      0.0 MiB | after: 10000 payloads, 10000 rows, 1.27 MiB text
+MEASURE heap during the write: live peak 1.7 MiB over 4 samples (write 475 ms while sampled)
+MEASURE parse estimate of this body: 0.0 MiB
+MEASURE today: unkeyed append of 10,000 rows         n= 20 lock median     12.8 ms p95     27.5 ms | WAL/100     28.2 MiB | table+TOAST/100     26.1 MiB | after: 1 payloads, 10000 rows, 1.26 MiB text
+MEASURE filled one 2 MiB payload: 1 payloads, 10000 rows, 1.26 MiB text
+MEASURE BAR ordinary: 2 MiB, replace one row         n=100 lock median     24.9 ms p95     48.0 ms | WAL/100     44.9 MiB | table+TOAST/100     41.6 MiB | after: 101 payloads, 10000 rows, 1.26 MiB text
+MEASURE heap during the write: live peak 9.0 MiB over 4 samples (write 503 ms while sampled)
+MEASURE parse estimate of this body: 0.0 MiB
+MEASURE set a key, 2 MiB payload store: 160, 127, 137 ms
+MEASURE 10,000 rows replace 10,000 stored            n= 10 lock median     16.0 ms p95     47.3 ms | WAL/100     50.1 MiB | table+TOAST/100     41.7 MiB | after: 1 payloads, 10000 rows, 1.26 MiB text
+MEASURE filled 8 x 2 MiB: 2 payloads, 2500 rows, 3.59 MiB text
+MEASURE BAR worst: 8 x 2 MiB, one key each           n=100 lock median    104.5 ms p95    118.2 ms | WAL/100    115.9 MiB | table+TOAST/100    107.8 MiB | after: 102 payloads, 3100 rows, 4.45 MiB text
+MEASURE heap during the write: live peak 8.5 MiB over 8 samples (write 883 ms while sampled)
+MEASURE parse estimate of this body: 0.3 MiB
+MEASURE set a key, 8 x 2 MiB: 217, 163, 184 ms
+MEASURE BAR 5,000 pairs (checkpoint before each: true) n=  5 lock median    198.3 ms max    288.8 ms | WAL/100    701.0 MiB | table+TOAST/100     19.7 MiB
+MEASURE BAR 5,000 pairs (checkpoint before each: false) n=  5 lock median    106.3 ms max    154.3 ms | WAL/100    320.7 MiB | table+TOAST/100     19.7 MiB
+MEASURE heap during the write: live peak 28.6 MiB over 14 samples (write 1557 ms while sampled)
+MEASURE parse estimate of this body: 14.1 MiB

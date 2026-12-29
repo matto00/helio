@@ -131,6 +131,9 @@ class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     // V171 — twitch_grants + twitch_grant_states, direct owner (HEL-2257)
     "twitch_grants" -> None,
     "twitch_grant_states" -> None,
+    // V177 — a Connector's sign-in states and grant, direct owner (HEL-2275)
+    "connector_oauth_states" -> None,
+    "connector_oauth_grants" -> None,
     // V80 — assistant_conversations, direct owner (HEL-663)
     "assistant_conversations" -> None,
     // V81 — agent_preferences, direct owner (user_id is itself the PK) (HEL-472 / 420-A)
@@ -176,6 +179,7 @@ class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     // V172 — a source's flattening shape and dropped count, indirect owner via data_source_id (HEL-606)
     "source_row_state" -> None,
     "webhook_signing_secrets" -> None, // V173, a signing-secret link, owner via data_source_id (HEL-2271)
+    "source_delivery_ids" -> None, // V176, hashes of remembered delivery ids, owner via data_source_id (HEL-609)
     // V109 — pipeline_run_rate_window, direct owner (user_id is part of the composite PK),
     // V88 (assistant_daily_usage) pattern (HEL-505)
     "pipeline_run_rate_window" -> None,

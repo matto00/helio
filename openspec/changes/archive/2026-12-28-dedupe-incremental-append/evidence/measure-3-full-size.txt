@@ -1,0 +1,15 @@
+MEASURE today: unkeyed append of 2 MiB typical       n= 20 lock median     37.5 ms p95    105.0 ms | WAL/100     41.6 MiB | table+TOAST/100     39.5 MiB | after: 1 payloads, 10000 rows, 1.91 MiB text
+MEASURE filled one full payload: 1 payloads, 10000 rows, 1.91 MiB text
+MEASURE BAR ordinary: full 2 MiB typical, one row    n=100 lock median     44.4 ms p95     83.2 ms | WAL/100     58.7 MiB | table+TOAST/100     54.9 MiB | after: 101 payloads, 10000 rows, 1.91 MiB text
+MEASURE heap during the write: live peak 0.1 MiB over 7 samples (write 659 ms while sampled)
+MEASURE parse estimate of this body: 0.0 MiB
+MEASURE filled 8 x 2 MiB (words): 8 payloads, 10000 rows, 15.53 MiB text
+MEASURE BAR worst: 8 x 2 MiB, one key each (words)   n=100 lock median    342.7 ms p95    371.7 ms | WAL/100    301.6 MiB | table+TOAST/100    282.6 MiB | after: 108 payloads, 10000 rows, 15.53 MiB text
+MEASURE heap during the write: live peak 17.5 MiB over 30 samples (write 3683 ms while sampled)
+MEASURE parse estimate of this body: 0.1 MiB
+MEASURE set a key, 8 x 2 MiB (words): 787, 335, 244 ms
+MEASURE filled 8 x 2 MiB (random): 8 payloads, 10000 rows, 15.53 MiB text
+MEASURE BAR worst: 8 x 2 MiB, one key each (random)  n=100 lock median    145.1 ms p95    177.0 ms | WAL/100   1719.8 MiB | table+TOAST/100   1564.2 MiB | after: 108 payloads, 10000 rows, 15.53 MiB text
+MEASURE heap during the write: live peak 25.2 MiB over 24 samples (write 2488 ms while sampled)
+MEASURE parse estimate of this body: 0.1 MiB
+MEASURE set a key, 8 x 2 MiB (random): 165, 172, 152 ms

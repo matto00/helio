@@ -112,6 +112,12 @@ off gets the endpoint's one `401`, the same as a wrong token or signature. Readi
 password reset revokes the account's ingest tokens and signing secrets whatever the flag says, so its sources then answer `401` until they are
 created again. Turning it on for production is the owner's call: `webhookSource=owner` first.
 
+The flag also gates a change of the row key and of "Skip repeated deliveries" (HEL-609).
+
+**Settle this before the flag goes on: database writes from a source whose row key keeps the newest row** (`keep: last`; `first`
+rewrites nothing). Replacing a row rewrites the stored delivery that held it, so one small delivery can cause about 17 MiB of database writes (write-ahead log). A source takes up to 30 deliveries a
+minute, so that is about 500 MiB a minute for one source (measured, HEL-609 `measurements.md`).
+
 ## Google BigQuery (`bigquerySource`, HEL-2252)
 
 `bigquerySource` gates the BigQuery tile, create/infer/test, a config edit and every read of a `bigquery` source (preview, refresh, sample,

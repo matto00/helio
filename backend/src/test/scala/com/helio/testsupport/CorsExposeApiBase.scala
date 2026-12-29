@@ -1,6 +1,6 @@
 package com.helio.testsupport
 
-import com.helio.api.{ApiRoutes, JsonProtocols}
+import com.helio.api.{ApiRoutes, ConnectorSignInSettings, JsonProtocols}
 import com.helio.api.http.{AuthDirectives, SessionCookies}
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.domain.model.{AuthenticatedUser, UserId}
@@ -8,7 +8,7 @@ import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.audit.AuditEventRepository
 import com.helio.infrastructure.persistence.pipelines.PipelineRunRepository
-import com.helio.infrastructure.persistence.auth.{ResourcePermissionRepository, UserPreferenceRepository, UserRepository, UserSessionRepository}
+import com.helio.infrastructure.persistence.auth.{ApiTokenRepository, ResourcePermissionRepository, UserPreferenceRepository, UserRepository, UserSessionRepository}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineStepRepository}
@@ -96,6 +96,13 @@ abstract class CorsExposeApiBase
   /** Null (not wired) unless a spec needs run history or the audit trail. */
   protected def runRepo: PipelineRunRepository   = null
   protected def auditRepo: AuditEventRepository = null
+  /** Null unless a spec sends an access token. */
+  protected def tokenRepo: ApiTokenRepository = null
+  /** HEL-2275: the public origins and token client of a sign-in; a spec that signs in gives its own. */
+  protected def signInSettings: ConnectorSignInSettings = ConnectorSignInSettings()
+
+  /** The assembly behind the route tree [[newRoutes]] last answered, for a spec that drives a service directly. */
+  protected var assembled: ApiRoutes = _
 
   /** A new assembled route tree; every parameter is an existing `ApiRoutes` constructor argument. */
   protected def newRoutes(
@@ -104,24 +111,28 @@ abstract class CorsExposeApiBase
       guardConfig: PipelineRunGuardConfig = PipelineRunGuardConfig.fromEnv(),
       telemetryConfig: ProductTelemetryConfig = ProductTelemetryConfig.fromEnv(),
       loginConfig: LoginThrottleConfig = LoginThrottleConfig.Defaults,
-      loginClock: Clock = SystemClock
+      loginClock: Clock = SystemClock,
+      signIn: ConnectorSignInSettings = signInSettings
   ): Route = {
     val dataSourceRepo = new DataSourceRepository(ctx)
     val pipelineRepo   = new PipelineRepository(ctx, dataSourceRepo)
-    new ApiRoutes(
+    assembled = new ApiRoutes(
       new DashboardRepository(ctx), new PanelRepository(ctx), dataSourceRepo, new ResourcePermissionRepository(ctx), stubFileSystem,
       restDriver,
       new UserRepository(db), sessionRepo, new UserPreferenceRepository(db), pipelineRepo, new PipelineStepRepository(ctx),
       new PipelineRunCache(),
       pipelineRunRepo = runRepo,
       auditEventRepo = auditRepo,
+      apiTokenRepo = tokenRepo,
       rateLimitConfig = rateLimitConfig,
       pipelineRunGuardConfig = guardConfig,
       productTelemetryConfig = telemetryConfig,
       loginThrottleConfig = loginConfig,
       loginThrottleClock = loginClock,
-      dbContext = ctx
-    ).routes
+      dbContext = ctx,
+      connectorSignIn = signIn
+    )
+    assembled.routes
   }
 
   /** A request as `user`: session cookie, the CSRF header and an allowed `Origin`, as a cross-site browser sends it. */

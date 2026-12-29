@@ -19,7 +19,27 @@
           "const": "incremental",
           "description": "HEL-606: present only when deliveries add their rows to the stored ones; absent means each delivery replaces them."
         },
-        "service": { "enum": ["github", "stripe"] }
+        "service": { "enum": ["github", "stripe"] },
+        "rowKey": {
+          "type": "object",
+          "description": "HEL-609: present only with syncMode incremental. The columns, as flattened, that say which rows are the same; keep last replaces the stored rows with an arriving key, keep first leaves the arriving row out.",
+          "required": ["columns", "keep"],
+          "properties": {
+            "columns": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 10,
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1, "maxLength": 1000 }
+            },
+            "keep": { "enum": ["first", "last"] }
+          },
+          "additionalProperties": false
+        },
+        "skipRepeatedDeliveries": {
+          "const": true,
+          "description": "HEL-609: present only when on. A delivery whose sender id was already received changes nothing."
+        }
       },
       "additionalProperties": false
     },

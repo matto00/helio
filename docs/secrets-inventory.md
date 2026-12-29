@@ -120,6 +120,15 @@ should be added here as a new entry rather than documented only in `CLAUDE.md`'s
 - **Rotation**: issue a new secret in the Twitch developer console, add it as a new secret version and redeploy. A refresh refused because
   of the client secret keeps every user's grant.
 
+## REST Connector sign-ins (stored by Helio, not a deploy secret)
+
+- **What they are**: for a Connector of `oauth2_authorization_code` (HEL-2275), the user's own client secret (the Connector's credential)
+  and, once its owner signs in, the provider's access and refresh tokens.
+- **Where they live**: envelope-encrypted `connector_credentials` rows under `CONNECTOR_MASTER_KEY`; the tokens are named
+  `connector-oauth:access` and `connector-oauth:refresh`, and `connector_oauth_grants` (V177) points at them. No response returns one.
+- **Removal**: disconnect, a change of the addresses, a change to `none`, deleting the Connector and deleting the user remove them. Helio
+  does not revoke at the provider.
+
 ## Webhook ingest tokens (stored by Helio, not a deploy secret)
 
 - **What it is**: the credential an outside system sends to `POST /api/ingest/webhook/:sourceId` (HEL-604), prefix `helio_whk_`, 32 random
@@ -132,6 +141,9 @@ should be added here as a new entry rather than documented only in `CLAUDE.md`'s
   gives it to the sender; the stored rows are kept.
 - **Senders that sign instead**: a source created for GitHub or Stripe takes a signing secret (below) and no token. Other
   signing services, and senders that can do neither, are not supported.
+- **Not secrets, but kept as hashes too** (HEL-609): the values of a row key (`webhook_payloads.row_keys`) and the delivery ids a
+  sender gives (`source_delivery_ids`) are stored only as SHA-256 hashes that differ between sources, under the owner's RLS, and are
+  in no log or answer.
 
 ## Webhook signing secrets (stored by Helio, not a deploy secret)
 

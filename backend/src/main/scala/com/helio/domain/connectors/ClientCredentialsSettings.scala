@@ -4,7 +4,11 @@ import spray.json._
 
 /** HEL-595 D1: the sign-in settings of an `oauth2_client_credentials` Connector, stored as `config.clientCredentials`. The client secret is
  *  never here: it is the Connector's encrypted credential. */
-final case class ClientCredentialsSettings(tokenUrl: String, clientId: String, scope: Option[String], clientAuth: String) {
+final case class ClientCredentialsSettings(tokenUrl: String, clientId: String, scope: Option[String], clientAuth: String) extends SignInSettings {
+
+  def authType: String          = ClientCredentialsRules.AuthType
+  def configKey: String         = "clientCredentials"
+  def addresses: Vector[String] = Vector(tokenUrl)
 
   def toJson: JsObject = JsObject(
     Map[String, JsValue]("tokenUrl" -> JsString(tokenUrl), "clientId" -> JsString(clientId), "clientAuth" -> JsString(clientAuth)) ++

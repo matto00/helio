@@ -34,6 +34,9 @@ trait WebhookSignatureScheme {
   /** Parses the header and checks what can be checked without the secret or the source (freshness). */
   def present(value: String, now: Instant): Option[PresentedSignature]
 
+  /** HEL-609: the header, lower case, that carries the id of a delivery; absent when the id is in the body. */
+  def idHeader: Option[String] = None
+
   /** A verified request that only checks the set-up and stores nothing. `header` reads a header by its lower-case name. */
   def isSetupCheck(header: String => Option[String]): Boolean = false
 
@@ -65,6 +68,8 @@ object WebhookSignatureScheme {
 object GitHubSignatureScheme extends WebhookSignatureScheme {
   val id     = "github"
   val header = "x-hub-signature-256"
+  /** Not signed, so it recognises the sender's own redelivery only, never a replay under a new id. */
+  override val idHeader: Option[String] = Some("x-github-delivery")
   val secretPolicy: SecretPolicy = SecretPolicy.Created
 
   private val Prefix = "sha256="

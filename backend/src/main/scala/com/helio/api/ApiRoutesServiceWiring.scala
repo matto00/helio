@@ -74,6 +74,7 @@ private[api] final class ApiRoutesServiceWiring(
     agentMemoryRepo: AgentMemoryRepository,
     claudeConfigProvider: () => Either[String, ClaudeConfig],
     googleSheets: GoogleSheetsSettings,
+    connectorSignInSettings: ConnectorSignInSettings,
     log: Logger
 )(implicit system: ActorSystem[_]) {
 
@@ -163,6 +164,9 @@ private[api] final class ApiRoutesServiceWiring(
   // HEL-366: /api/workspace/teardown (WorkspaceRoutes takes it as an Option; passed `Some`).
   private[api] val workspaceTeardownService: WorkspaceTeardownService =
     new WorkspaceTeardownService(new WorkspaceTeardownRepository(dbContext), fileSystem, auditService)
+  // HEL-2275: signing a Connector's owner in at a provider; its redirect address decides whether the type can be created.
+  private[api] val connectorSignIn: ConnectorSignInWiring =
+    new ConnectorSignInWiring(connectorSignInSettings, core.emailProvider.appOrigin, connectorRepo)
   // HEL-821: /api/connectors routes. `EncryptedSecretBackend`/`EnvMasterKeyProvider` are consumed as-is (HEL-536) --
   // no new encryption mechanism here (design.md).
   // HEL-822 design.md Decision 5 (revised, round-4 CR2): wires the real `dependentCount`
@@ -182,7 +186,9 @@ private[api] final class ApiRoutesServiceWiring(
       // HEL-2216 D4: a Sheets connector create/update is refused while the flag is off for the caller.
       featureGate = core.featureGate,
       // HEL-595: the same driver whose token cache this instance's reads use.
-      forgetSignIn = pipelines.connector.forgetSignIn
+      forgetSignIn = pipelines.connector.forgetSignIn,
+      oauthSchemes = connectorSignIn.schemes,
+      signInAvailable = connectorSignIn.redirectAddress.isDefined
     )
   // HEL-955: completion routes.
   // Expiry read once from env (design.md D9: min(configured, 24h)) -- fromEnv-once convention.
@@ -194,7 +200,8 @@ private[api] final class ApiRoutesServiceWiring(
       connectorCompletionTokenRepo,
       defaultExpiry = ConnectorCompletionService.clampExpiry(sys.env.get("CONNECTOR_COMPLETION_EXPIRY_MINUTES")),
       resolveHost = dataSourceUrlResolveHost,
-      isBlocked = dataSourceUrlIsBlocked
+      isBlocked = dataSourceUrlIsBlocked,
+      signInAvailable = connectorSignIn.redirectAddress.isDefined
     )
   // HEL-371: unconditional (not Option-guarded, unlike workspaceTeardownServiceOpt
   // above) — every dependency (dashboardService/dataSourceService/dataTypeService/
@@ -221,7 +228,8 @@ private[api] final class ApiRoutesServiceWiring(
     // HEL-914 (performance fix): `pipelineStepRepo` is unconditionally constructed above (used by
     // `pipelineService`/`pipelineRunService` etc. already) — always `Some` in production, exactly
     // like `pipelineService` itself two lines up.
-    Some(pipelineStepRepo)
+    Some(pipelineStepRepo),
+    connectorSignIns = connectorSignIn.service.statuses(_, _)
   )
   // HEL-397: the authoring routes' persistence collaborator.
   private val authoringConversationRepo = new AuthoringConversationRepository(dbContext)

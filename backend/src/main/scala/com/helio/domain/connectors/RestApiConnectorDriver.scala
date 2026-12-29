@@ -69,7 +69,9 @@ class RestApiConnectorDriver(
     // The deadline of one request (lookup, connect, headers and body); a test shortens it.
     private[connectors] val requestTimeout: FiniteDuration = PinnedExchange.RequestTimeout,
     // HEL-595: where an `oauth2_client_credentials` Connector gets its access token; `None` fails such a read with a curated message.
-    clientCredentials: Option[ClientCredentialsTokenSource] = None
+    clientCredentials: Option[ClientCredentialsTokenSource] = None,
+    // HEL-2275: the same for an `oauth2_authorization_code` Connector's sign-in.
+    authorizationCode: Option[AuthorizationCodeTokenSource] = None
 )(implicit system: ActorSystem[_])
     extends ConnectorDriver[RestApiConfig]
     with RestEphemeralReads
@@ -85,7 +87,7 @@ class RestApiConnectorDriver(
 
   private[connectors] def actorSystem: ActorSystem[_] = system
   private[connectors] def scheduler                   = system.classicSystem.scheduler
-  private[connectors] val signInRepeat                = new RestSignInRepeat(clientCredentials)
+  private[connectors] val signInRepeat                = new RestSignInRepeat(clientCredentials, authorizationCode)
 
   /** HEL-595: drops what this instance's reads hold for a Connector whose secret was replaced or removed. */
   def forgetSignIn(connectorId: ConnectorId): Unit = clientCredentials.foreach(_.forget(connectorId))
@@ -129,7 +131,7 @@ class RestApiConnectorDriver(
 
   private def limitOf(config: RestApiConfig): Either[String, Long] = SourceReadLimits.bodyLimit(config, issuer.defaultLimit)
 
-  private[connectors] val resolver = new RestConnectorResolver(connectorRepoOpt, credentialRepoOpt, tokenSource, sheetsBaseUrl, clientCredentials)
+  private[connectors] val resolver = new RestConnectorResolver(connectorRepoOpt, credentialRepoOpt, tokenSource, sheetsBaseUrl, clientCredentials, authorizationCode)
 
   /** Joins `baseUrl` and `endpoint` without naive string concatenation (see [[RestRequestComposer.joinUrl]]); public here
    *  because `RestSourceConnectorMigration` round-trips its URL split through this same join. */

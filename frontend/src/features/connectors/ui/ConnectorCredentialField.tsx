@@ -6,12 +6,21 @@
 
 import { FormField, Select, TextField } from "../../../shared/ui/index";
 import {
+  AUTHORIZATION_CODE,
+  emptyAuthorizationCodeFields,
+  SIGN_IN_NOT_SET_UP,
+  type AuthorizationCodeFields,
+} from "../authorizationCode";
+import {
   CLIENT_CREDENTIALS,
   emptyClientCredentialsFields,
   type ClientCredentialsFields,
 } from "../clientCredentials";
+import type { RedirectAddress } from "../hooks/useRedirectAddress";
 import type { ApiKeyPlacement, ConnectorAuthType } from "../types/connector";
+import { AuthorizationCodeInputs } from "./AuthorizationCodeInputs";
 import { ClientCredentialsInputs } from "./ClientCredentialsInputs";
+import { RedirectAddressField } from "./RedirectAddressField";
 import "./ConnectorCredentialField.css";
 
 const AUTH_TYPE_OPTIONS = [
@@ -19,6 +28,7 @@ const AUTH_TYPE_OPTIONS = [
   { value: "bearer", label: "Bearer token" },
   { value: "api_key", label: "API key" },
   { value: CLIENT_CREDENTIALS, label: "OAuth 2.0 client credentials" },
+  { value: AUTHORIZATION_CODE, label: "OAuth 2.0 sign-in" },
 ];
 
 const PLACEMENT_OPTIONS = [
@@ -33,6 +43,8 @@ export interface ConnectorCredentialFieldValue {
   apiKeyPlacement: ApiKeyPlacement;
   /** HEL-595: used only for `oauth2_client_credentials`; `credential` is then the client secret. */
   clientCredentials: ClientCredentialsFields;
+  /** HEL-2275: the same for `oauth2_authorization_code`. */
+  authorizationCode: AuthorizationCodeFields;
 }
 
 export function emptyConnectorCredentialFieldValue(): ConnectorCredentialFieldValue {
@@ -42,6 +54,7 @@ export function emptyConnectorCredentialFieldValue(): ConnectorCredentialFieldVa
     apiKeyName: "",
     apiKeyPlacement: "header",
     clientCredentials: emptyClientCredentialsFields(),
+    authorizationCode: emptyAuthorizationCodeFields(),
   };
 }
 
@@ -58,6 +71,26 @@ interface ConnectorCredentialFieldProps {
   disabled?: boolean;
   /** HEL-514: the auth types a brand offers; absent offers all three. */
   authTypes?: readonly string[];
+  /** HEL-2275: the address to register with the provider, from the create forms. */
+  redirect?: RedirectAddress;
+}
+
+/** Shown instead of the sign-in fields until the server has answered its redirect address. */
+function RedirectAddressPending({ redirect }: { redirect: RedirectAddress }) {
+  if (redirect.status === "unavailable") {
+    return <p className="connector-credential-field__note">{SIGN_IN_NOT_SET_UP}</p>;
+  }
+  if (redirect.status === "error") {
+    return (
+      <>
+        <p className="connector-credential-field__note">Could not read the redirect address.</p>
+        <button type="button" className="connectors-page__btn" onClick={redirect.retry}>
+          Retry
+        </button>
+      </>
+    );
+  }
+  return <p className="connector-credential-field__note">Checking the redirect address…</p>;
 }
 
 /** Renders the connector-kind-agnostic auth-type selector + credential input.
@@ -71,6 +104,7 @@ export function ConnectorCredentialField({
   idPrefix,
   disabled,
   authTypes,
+  redirect,
 }: ConnectorCredentialFieldProps) {
   const authTypeOptions = authTypes
     ? AUTH_TYPE_OPTIONS.filter((o) => authTypes.includes(o.value))
@@ -79,7 +113,11 @@ export function ConnectorCredentialField({
   // strings per mode instead of `.toLowerCase()`-ing an acronym label
   // ("API key value" -> "api key value" reads as a typo, not a lowered
   // sentence).
-  const clientCredentials = value.authType === CLIENT_CREDENTIALS;
+  const signsInAtProvider = value.authType === AUTHORIZATION_CODE;
+  const clientCredentials = value.authType === CLIENT_CREDENTIALS || signsInAtProvider;
+  // HEL-2275: a new sign-in connector is offered only once the server has said where the provider sends people back to.
+  const awaitingAddress =
+    signsInAtProvider && mode === "create" && redirect?.status !== "ready" ? redirect : undefined;
   const credentialLabel = clientCredentials
     ? "Client secret"
     : value.authType === "api_key"
@@ -91,7 +129,7 @@ export function ConnectorCredentialField({
     : value.authType === "api_key"
       ? "New API key value"
       : "New bearer token value";
-  const credentialRequired = value.authType !== "none";
+  const credentialRequired = value.authType !== "none" && awaitingAddress === undefined;
 
   // Rotation replaces the credential value only (design.md Decision 1) — the
   // auth type/placement were already set at creation and can't be changed
@@ -146,7 +184,21 @@ export function ConnectorCredentialField({
         </>
       )}
 
-      {clientCredentials && (
+      {awaitingAddress && <RedirectAddressPending redirect={awaitingAddress} />}
+      {signsInAtProvider && !awaitingAddress && (
+        <>
+          {redirect?.status === "ready" && (
+            <RedirectAddressField address={redirect.address} idPrefix={idPrefix} />
+          )}
+          <AuthorizationCodeInputs
+            value={value.authorizationCode}
+            onChange={(next) => onChange({ ...value, authorizationCode: next })}
+            idPrefix={idPrefix}
+            disabled={disabled}
+          />
+        </>
+      )}
+      {value.authType === CLIENT_CREDENTIALS && (
         <ClientCredentialsInputs
           value={value.clientCredentials}
           onChange={(next) => onChange({ ...value, clientCredentials: next })}

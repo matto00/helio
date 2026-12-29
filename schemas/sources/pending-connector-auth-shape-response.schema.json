@@ -11,11 +11,19 @@
     "destination": { "type": "string" },
     "clientId": {
       "type": "string",
-      "description": "HEL-595: present only when authType = \"oauth2_client_credentials\": the client id the secret belongs to. `destination` is then the token URL's origin."
+      "description": "HEL-595: present only when authType = \"oauth2_client_credentials\" or (HEL-2275) \"oauth2_authorization_code\": the client id the secret belongs to. `destination` is then the token URL's origin."
     },
     "apiDestination": {
       "type": "string",
-      "description": "HEL-595: present only when authType = \"oauth2_client_credentials\": the base URL's origin (scheme, host, port), where the access token got with the secret is sent."
+      "description": "HEL-595: present only when authType = \"oauth2_client_credentials\" or (HEL-2275) \"oauth2_authorization_code\": the base URL's origin (scheme, host, port), where the access token got with the secret is sent."
+    },
+    "authorizationDestination": {
+      "type": "string",
+      "description": "HEL-2275: present only when authType = \"oauth2_authorization_code\": the authorization URL's origin, where the person signs in."
+    },
+    "redirectAddress": {
+      "type": "string",
+      "description": "HEL-2275: present only when authType = \"oauth2_authorization_code\" on a server that is set up for sign-in: the address to register with the provider."
     }
   },
   "required": ["authType"],

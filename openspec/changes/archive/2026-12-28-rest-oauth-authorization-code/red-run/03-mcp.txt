@@ -1,0 +1,107 @@
+FAIL helio-mcp/src/tools/connectorSignIn.test.ts
+  create_connector for a sign-in Connector
+    ✕ has no place for a secret in the block (4 ms)
+    ✕ sends the public parts only and says the owner still has to sign in (3 ms)
+    ✕ refuses the block with any other authType before any call
+  list_connectors
+    ✕ derives needsSignIn from the Connector's sign-in state (1 ms)
+
+  ● create_connector for a sign-in Connector › has no place for a secret in the block
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      33 | describe("create_connector for a sign-in Connector", () => {
+      34 |   it("has no place for a secret in the block", () => {
+    > 35 |     expect(createConnectorSchema.safeParse(input).success).toBe(true);
+         |                                                            ^
+      36 |     const withSecret = { ...input, authorizationCode: { ...block, clientSecret: "fake" } };
+      37 |     expect(createConnectorSchema.safeParse(withSecret).success).toBe(false);
+      38 |   });
+
+      at Object.<anonymous> (helio-mcp/src/tools/connectorSignIn.test.ts:35:60)
+
+  ● create_connector for a sign-in Connector › sends the public parts only and says the owner still has to sign in
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 3
+
+      Array [
+        Object {
+    +     "apiKeyName": undefined,
+    +     "apiKeyPlacement": undefined,
+          "authType": "oauth2_authorization_code",
+    -     "authorizationCode": Object {
+    -       "authorizationUrl": "https://auth.vendor.example/authorize",
+    -       "clientId": "billing-reader",
+    -       "tokenUrl": "https://login.vendor.example/token",
+    -     },
+          "baseUrl": "https://api.vendor.example",
+    +     "clientCredentials": undefined,
+          "kind": "rest_api",
+          "name": "vendor",
+        },
+      ]
+
+      41 |     const { api: client, sent } = api({ connectorId: "c1", token: "t", expiresAt: "later" });
+      42 |     const result = await createConnectorHandler(client, input);
+    > 43 |     expect(sent).toEqual([{ ...input, kind: "rest_api" }]);
+         |                  ^
+      44 |     expect(JSON.stringify(result.content)).toContain("still has to sign in");
+      45 |   });
+      46 |
+
+      at Object.<anonymous> (helio-mcp/src/tools/connectorSignIn.test.ts:43:18)
+
+  ● create_connector for a sign-in Connector › refuses the block with any other authType before any call
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      48 |     const { api: client, sent } = api({});
+      49 |     const result = await createConnectorHandler(client, { ...input, authType: "bearer" });
+    > 50 |     expect(result.isError).toBe(true);
+         |                            ^
+      51 |     expect(sent).toEqual([]);
+      52 |   });
+      53 | });
+
+      at Object.<anonymous> (helio-mcp/src/tools/connectorSignIn.test.ts:50:28)
+
+  ● list_connectors › derives needsSignIn from the Connector's sign-in state
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 3
+
+      Array [
+    -   true,
+    -   false,
+    -   false,
+    +   undefined,
+    +   undefined,
+    +   undefined,
+      ]
+
+      64 |     });
+      65 |     const listed = await client.listConnectorInstances();
+    > 66 |     expect(listed.map((c) => c.needsSignIn)).toEqual([true, false, false]);
+         |                                              ^
+      67 |     expect(Object.keys(listed[0]).sort()).toEqual(
+      68 |       ["host", "id", "kind", "name", "needsSignIn", "pending"].sort(),
+      69 |     );
+
+      at Object.<anonymous> (helio-mcp/src/tools/connectorSignIn.test.ts:66:46)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 4 total
+Snapshots:   0 total
+Time:        0.557 s
+Ran all test suites matching helio-mcp/src/tools/connectorSignIn.

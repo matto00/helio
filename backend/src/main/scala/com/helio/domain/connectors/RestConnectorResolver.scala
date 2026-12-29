@@ -13,7 +13,8 @@ private[connectors] final class RestConnectorResolver(
     credentialRepoOpt: Option[ConnectorCredentialRepository],
     tokenSource: Option[ConnectorTokenSource] = None,
     sheetsBaseUrl: String = GoogleSheetsApi.BaseUrl,
-    clientCredentials: Option[ClientCredentialsTokenSource] = None
+    clientCredentials: Option[ClientCredentialsTokenSource] = None,
+    authorizationCode: Option[AuthorizationCodeTokenSource] = None
 )(implicit ec: ExecutionContext) {
 
   /** Resolves `config.connectorId` per `resolveContext` (design.md Decision 11): `Owned`
@@ -55,8 +56,20 @@ private[connectors] final class RestConnectorResolver(
     val shape = ConnectorAuthShape.parse(connector.config)
     if (shape.authType == "oauth2") oauthToken(connector, config).map(_.map(ResolvedCredential(_)))
     else if (shape.authType == ClientCredentialsRules.AuthType) clientCredentialsToken(connector, shape)
+    else if (shape.authType == AuthorizationCodeRules.AuthType) ownersToken(connector, shape)
     else storedCredentialFor(connector).map(_.map(ResolvedCredential(_)))
   }
+
+  /** HEL-2275 D6: the access token of the Connector OWNER's sign-in, whoever runs the read. */
+  private def ownersToken(connector: Connector, shape: ConnectorAuthShape): Future[Either[String, ResolvedCredential]] =
+    (shape.authorizationCode, authorizationCode) match {
+      case (None, _)    => Future.successful(Left(OAuthTokenMessages.Incomplete))
+      case (_, None)    => Future.successful(Left(OAuthTokenMessages.SignInNotConfigured))
+      case (Some(settings), Some(source)) =>
+        source.token(connector, settings, () => storedCredentialFor(connector))
+          .map(_.map(issued => ResolvedCredential(issued.value, Some(issued), ownersSignIn = true)))
+          .recover { case NonFatal(_) => Left(OAuthTokenMessages.Unavailable) }
+    }
 
   /** HEL-595 D4: the access token of the Connector's current settings and credential. The secret is decrypted only if one has to be fetched. */
   private def clientCredentialsToken(connector: Connector, shape: ConnectorAuthShape): Future[Either[String, ResolvedCredential]] =

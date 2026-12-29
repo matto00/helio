@@ -96,8 +96,10 @@ final case class SnowflakeSourceConfig(
 
 /** HEL-604: a source that receives rows. `rootSelector` picks the value of a delivered body that holds them; nothing is fetched.
  *  HEL-606: `syncMode` is [[WebhookSyncMode]]'s stored form (absent = each delivery replaces the rows).
- *  `service` (HEL-2271), fixed at create, names the signing service whose signature deliveries carry instead of an ingest token. */
-final case class WebhookSourceConfig(rootSelector: Option[String] = None, syncMode: Option[String] = None, service: Option[String] = None) {
+ *  `service` (HEL-2271), fixed at create, names the signing service whose signature deliveries carry instead of an ingest token.
+ *  `rowKey` and `skipRepeatedDeliveries` (HEL-609) exist only in `incremental` mode. */
+final case class WebhookSourceConfig(rootSelector: Option[String] = None, syncMode: Option[String] = None, service: Option[String] = None,
+                                     rowKey: Option[RowKey] = None, skipRepeatedDeliveries: Boolean = false) {
   def incremental: Boolean = syncMode.contains(WebhookSyncMode.Incremental)
 }
 

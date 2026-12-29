@@ -51,7 +51,7 @@ class V172IncrementalSyncNonSuperuserSpec extends AnyWordSpec with Matchers with
 
   private def snapshot(): String = app { c =>
     exec(c, "SET ROLE helio_privileged")
-    scalar(c, s"SELECT (to_jsonb(p) - 'skipped_rows' - 'heap_bytes')::text FROM webhook_payloads p WHERE data_source_id = '$earlier'")
+    scalar(c, s"SELECT (to_jsonb(p) - 'skipped_rows' - 'heap_bytes' - 'row_keys')::text FROM webhook_payloads p WHERE data_source_id = '$earlier'")
   }
 
   private def withConn[T](c: Connection)(body: Connection => T): T = try body(c) finally c.close()

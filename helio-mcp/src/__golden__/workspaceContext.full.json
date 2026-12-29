@@ -5778,7 +5778,7 @@
   "truncation": {
     "applied": false,
     "budgetBytes": 50000000,
-    "estimatedSizeBytes": 134477,
+    "estimatedSizeBytes": 134505,
     "structuralFloorExceedsBudget": false,
     "paginationTruncatedResources": [],
     "omittedDetailKinds": [],
@@ -5809,7 +5809,8 @@
       "name": "C",
       "kind": "rest",
       "host": "https://x.test",
-      "pending": false
+      "pending": false,
+      "needsSignIn": false
     }
   ]
 }

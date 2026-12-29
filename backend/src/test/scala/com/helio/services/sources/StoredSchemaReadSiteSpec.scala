@@ -50,7 +50,8 @@ class StoredSchemaReadSiteSpec extends AnyWordSpec with Matchers {
     // HEL-606: a webhook source's list is bounded where it is stored: one delivery's (1,000 columns, names inside a 2 MiB body) in `replace`
     // mode, `ColumnMerge`'s 1,000 columns and 640,000 name characters in `incremental` mode.
     "infrastructure/persistence/sources/DataSourceWebhookModeOps.scala"  -> (1 -> "a webhook list, bounded by ingest, read to check a mode switch"),
-    "infrastructure/persistence/sources/DataSourceWebhookStoreOps.scala" -> (2 -> "a webhook list, bounded by ingest: merged, then written"),
+    // HEL-609: the append (merge, then write) moved here from the webhook store.
+    "infrastructure/persistence/sources/DataSourceRowAppendOps.scala"    -> (2 -> "a webhook list, bounded by ingest: merged, then written"),
     "infrastructure/persistence/sources/DataSourceWriteOps.scala"    -> (3 -> Writes),
     "infrastructure/persistence/sources/StoredSchemaTypeWarnings.scala" -> (1 -> Sql),
     "services/patchsets/PatchSetApplyForward.scala"                  -> (1 -> Written),
@@ -62,7 +63,8 @@ class StoredSchemaReadSiteSpec extends AnyWordSpec with Matchers {
     "services/pipelines/PipelineStepOwnership.scala"                 -> (1 -> s"$Held: the resolver the caller passes in attached it"),
     "services/pipelines/ProposalResolveOps.scala"                    -> (2 -> Written),
     "services/sources/CreateSourceEnvelope.scala"                    -> (2 -> s"$Held: the previous list, or the one just saved"),
-    "services/sources/SourceConfigEditService.scala"                 -> (4 -> s"$Held: the previous list, a webhook source's included")
+    "services/sources/SourceConfigEditService.scala"                 -> (3 -> s"$Held: the previous list"),
+    "services/sources/WebhookConfigEdit.scala"                       -> (2 -> s"$Held: a webhook source's list, claimed before the edit is saved")
   )
 
   private def mainRoot(): File = {

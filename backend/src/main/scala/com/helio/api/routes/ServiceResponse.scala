@@ -118,6 +118,7 @@ object ServiceResponse extends JsonProtocols {
     case AuthRefusalKind.Unverified => StatusCodes.Forbidden
     case AuthRefusalKind.Conflict   => StatusCodes.Conflict
     case AuthRefusalKind.FeatureOff => StatusCodes.Forbidden
+    case AuthRefusalKind.NotSetUp   => StatusCodes.ServiceUnavailable
   }
 
   /** Wire `code` of a [[ServiceError.PatchSetAlreadyApplied]] body (HEL-1522). */

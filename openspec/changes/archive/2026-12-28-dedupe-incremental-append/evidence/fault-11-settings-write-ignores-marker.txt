@@ -1,0 +1,25 @@
+== fault f11-settings-write-ignores-marker
+diff --git a/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookModeOps.scala b/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookModeOps.scala
+index 309b2e77a..06184b567 100644
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookModeOps.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookModeOps.scala
+@@ -122,7 +122,7 @@ private[sources] trait DataSourceWebhookModeOps { self: DataSourceRepository =>
+     } yield ()
+     ctx.withUserContext(user.id.value)(
+       lockSource(id).andThen(markerOf(id)).flatMap { now =>
+-        if (now.contains(expected)) write.map(_ => true) else DBIO.successful(false)
++        if (now.isDefined) write.map(_ => true) else DBIO.successful(false)
+       }.transactionally
+     )
+   }
+exit 1
+[info] - should leave one row (first)
+[info] - should leave one row (last)
+[info] - should be the key the delivery is stored under
+[info] - should see the rows before the replacement, whole
+[info] - should refuse the delivery and leave nothing when it is deleted
+[info] - should be stored as a replacing one when it is switched to replace
+[info] - should be refused with 503 and Retry-After after three tries, changing nothing *** FAILED ***
+[info]   200 was not equal to 503 (WebhookDedupeRaceSpec.scala:135)
+[info] - should wait for the source and never deadlock
+[info] Tests: succeeded 7, failed 1, canceled 0, ignored 0, pending 0

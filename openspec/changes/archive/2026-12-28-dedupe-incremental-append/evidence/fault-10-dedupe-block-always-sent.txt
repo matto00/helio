@@ -1,0 +1,33 @@
+== fault f10-dedupe-block-always-sent
+diff --git a/backend/src/main/scala/com/helio/services/sources/WebhookIngestTokenService.scala b/backend/src/main/scala/com/helio/services/sources/WebhookIngestTokenService.scala
+index a042bc20b..7a01d939f 100644
+--- a/backend/src/main/scala/com/helio/services/sources/WebhookIngestTokenService.scala
++++ b/backend/src/main/scala/com/helio/services/sources/WebhookIngestTokenService.scala
+@@ -86,7 +86,7 @@ final class WebhookIngestTokenService(
+         val rows = WebhookStoredRowsResponse(stored.rowCount, stored.byteCount, stored.droppedRows, stored.lastDroppedAt.map(_.toString))
+         // HEL-609 D11: sent while a setting is on, and afterwards while a delivery that added nothing is on record.
+         val counts = stored.dedupe
+-        val dedupe = Option.when(source.config.rowKey.isDefined || source.config.skipRepeatedDeliveries || counts.lastUnchangedAt.isDefined)(
++        val dedupe = Option.when(true)(
+           WebhookDedupeResponse(counts.leftOutRows, counts.replacedRows, counts.rowsWithoutKey, counts.repeatedDeliveries,
+             counts.deliveriesWithoutId, counts.repeatsKnownSince.map(_.toString), counts.lastUnchangedAt.map(_.toString)))
+         if (source.config.service.isEmpty)
+exit 1
+[info] - should replace the stored row, in the place of the newest
+[info] - should keep only the last of one delivery's rows with one key, and rewrite a partly dropped delivery
+[info] - should stay at the row limit without dropping another row
+[info] - should replace everything stored
+[info] - should leave out a row whose key is stored or came earlier
+[info] - should change nothing for a delivery it holds, even one that would break the column limit
+[info] - should add only the new rows, and nothing when sent again (first)
+[info] - should add only the new rows, and nothing when sent again (last)
+[info] - should be stored, the former counted
+[info] - should take a dotted column from a nested object
+[info] - should add every row and send no dedupe block *** FAILED ***
+[info] - should answer a repeat as accepted, change nothing and count it
+[info] - should store and count a delivery with no usable id
+[info] - should remember only accepted deliveries with rows
+[info] - should keep the newest 10,000 ids
+[info] - should forget the ids when turned off, and start from none when turned on
+[info] - should store a delivery sent twice twice *** FAILED ***
+[info] Tests: succeeded 15, failed 2, canceled 0, ignored 0, pending 0

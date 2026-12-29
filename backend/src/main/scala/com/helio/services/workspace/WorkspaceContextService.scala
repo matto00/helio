@@ -8,10 +8,11 @@ import com.helio.services.sources.DataSourceService
 import com.helio.api.protocols.agents.{AgentMemoryEntryResponse, AgentPreferencesResponse}
 import com.helio.api.protocols.sources.ConnectorSummary
 import com.helio.api.protocols.workspace.{WorkspaceContextAgentSection, WorkspaceContextCounts, WorkspaceContextResponse}
-import com.helio.domain.model.{AgentMemoryEntry, AuthenticatedUser, DataSourceId, Page, PipelineId, PipelineRootId, PipelineStep, PipelineStepId}
+import com.helio.domain.model.{AgentMemoryEntry, AuthenticatedUser, Connector, DataSourceId, Page, PipelineId, PipelineRootId, PipelineStep, PipelineStepId}
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.pipelines.{NodeSnapshotRepository, OutputRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.sources.ConnectorRepository
+import com.helio.services.oauth.ConnectorSignInStatus
 
 import java.time.Instant
 import scala.concurrent.{ExecutionContext, Future}
@@ -79,7 +80,10 @@ final class WorkspaceContextService(
     // fixture predating this fix) degrades `laneTree` to `[]`.
     private[workspace] val pipelineStepRepoOpt: Option[PipelineStepRepository] = None,
     // HEL-2239 D4: where the batched pipeline read gets its schema unit (production: the shared rows pool); a spec injects its own.
-    private[workspace] val schemaUnits: SchemaUnits = SchemaUnits.production
+    private[workspace] val schemaUnits: SchemaUnits = SchemaUnits.production,
+    // HEL-2275: the sign-in status of the listed Connectors that have one.
+    connectorSignIns: (AuthenticatedUser, Seq[Connector]) => Future[Map[String, ConnectorSignInStatus]] =
+      (_, _) => Future.successful(Map.empty[String, ConnectorSignInStatus])
 )(implicit private[workspace] val ec: ExecutionContext)
     extends WorkspaceContextComputations with WorkspaceContextPipelineOps with WorkspaceContextEntryOps {
 
@@ -241,7 +245,8 @@ final class WorkspaceContextService(
    *  mirroring `buildAgentContext`'s own not-wired degrade. */
   private def buildConnectors(user: AuthenticatedUser): Future[Vector[ConnectorSummary]] =
     connectorRepoOpt match {
-      case Some(repo) => repo.findAll(user).map(_.map(ConnectorSummary.fromDomain))
+      case Some(repo) => repo.findAll(user).flatMap(found =>
+          connectorSignIns(user, found).map(statuses => found.map(c => ConnectorSummary.fromDomain(c, statuses.get(c.id.value)))))
       case None       => Future.successful(Vector.empty)
     }
 

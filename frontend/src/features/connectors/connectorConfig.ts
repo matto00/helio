@@ -1,5 +1,10 @@
 // HEL-595: the one place the create modal and the in-chat setup build a new connector's `config` and decide what it takes as a credential.
 
+import {
+  AUTHORIZATION_CODE,
+  buildAuthorizationCode,
+  isAuthorizationCodeComplete,
+} from "./authorizationCode";
 import { isGenericBrand } from "./brandOfConnector";
 import {
   buildClientCredentials,
@@ -26,6 +31,9 @@ export function buildConnectorConfig(
     ...(value.authType === CLIENT_CREDENTIALS
       ? { clientCredentials: buildClientCredentials(value.clientCredentials) }
       : {}),
+    ...(value.authType === AUTHORIZATION_CODE
+      ? { authorizationCode: buildAuthorizationCode(value.authorizationCode) }
+      : {}),
     ...(Object.keys(defaultHeaders).length > 0 ? { defaultHeaders } : {}),
   };
 }
@@ -42,6 +50,11 @@ export function credentialOf(value: ConnectorCredentialFieldValue): string {
 
 /** The message to show instead of submitting, or `null` when the credential part is complete. */
 export function credentialProblem(value: ConnectorCredentialFieldValue): string | null {
+  if (value.authType === AUTHORIZATION_CODE) {
+    return isAuthorizationCodeComplete(value.authorizationCode) && value.credential.trim() !== ""
+      ? null
+      : "An authorization URL, token URL, client ID and client secret are required.";
+  }
   if (value.authType === CLIENT_CREDENTIALS) {
     return isClientCredentialsComplete(value.clientCredentials) && value.credential.trim() !== ""
       ? null

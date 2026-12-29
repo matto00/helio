@@ -88,7 +88,11 @@ export function registerWriteTools(server: McpServer, api: HelioApi): void {
         "and `apiKeyPlacement` (header|query). `oauth2_client_credentials` (the API signs in with " +
         "OAuth 2.0 client credentials): also pass `clientCredentials` {tokenUrl, clientId, scope?, " +
         "clientAuth?: basic|body}, with `https` for both tokenUrl and baseUrl; the human types the " +
-        "client secret. `kind` defaults to `rest_api`.",
+        "client secret. `oauth2_authorization_code` (a person signs in at a provider): also pass " +
+        "`authorizationCode` {authorizationUrl, tokenUrl, clientId, scope?, clientAuth?}, all " +
+        "`https`; after the human types the client secret, the Connector's owner still has to sign " +
+        "in on the Connectors page, and `list_connectors` shows `needsSignIn` until then. " +
+        "`kind` defaults to `rest_api`.",
       inputSchema: createConnectorSchema,
     },
     (input) => createConnectorHandler(api, input),
