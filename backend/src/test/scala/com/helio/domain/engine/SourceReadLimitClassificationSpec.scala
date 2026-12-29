@@ -1,6 +1,6 @@
 package com.helio.domain.engine
 
-import com.helio.domain.connectors.LargeReadGate
+import com.helio.domain.connectors.{LargeReadGate, SnowflakeMessages}
 import com.helio.domain.model.RestApiConfig
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -42,6 +42,16 @@ class SourceReadLimitClassificationSpec extends AnyWordSpec with Matchers {
     "classify a stored out-of-range maxResponseBytes" in {
       SourceReadLimits.bodyLimit(RestApiConfig(connectorId = "c", endpoint = "/e", maxResponseBytes = Some(99999999999L)), 8388608L)
         .left.toOption.exists(SourceReadLimits.isLimitError) shouldBe true
+    }
+
+    "still classify the BigQuery, Snowflake and query-source texts that say a saved source can't be changed" in {
+      for (m <- Seq(SourceReadLimits.BigQueryTotalMessage, SourceReadLimits.BigQueryPageMessage, SnowflakeMessages.TotalMessage,
+          SnowflakeMessages.ValueMessage, SnowflakeMessages.ReplyMessage, SnowflakeMessages.IncompleteMessage, FileSourceMessages.QueryNamesTooLongMessage)) {
+        m should include regex "(?i)saved .*can't be changed|new source whose query"
+        SourceReadLimits.isLimitError(m) shouldBe true
+      }
+      FileSourceMessages.ofQuery(SourceReadLimits.NestedNamesTooLongMessage) shouldBe FileSourceMessages.QueryNamesTooLongMessage
+      FileSourceMessages.ofQuery(SourceReadLimits.FlattenSameHashMessage) shouldBe SourceReadLimits.HeaderSameHashMessage
     }
 
     "not classify the generic failures" in {

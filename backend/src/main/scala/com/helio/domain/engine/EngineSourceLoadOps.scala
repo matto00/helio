@@ -143,7 +143,7 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
         withRowCap(b){ cap => bigQuery.fetchInUnit(b.config, cap, b.ownerId, rowsHold).flatMap {
           case Left(err) => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(b.name, err), busy = SourceReadLimits.isBusyError(err)) else new IllegalArgumentException(err))
           case Right(outcome) =>
-            flattenedRows(b.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))
+            flattenedRows(b.name, outcome.rows, FileSourceMessages.ofQuery).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))
         } }
     case g: GcsSource =>
       if (gcs == null)
@@ -201,7 +201,7 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
         withRowCap(s) { cap => snowflake.fetchInUnit(s.config, cap, s.ownerId, rowsHold).flatMap {
           case Left(err) => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(s.name, err), busy = SourceReadLimits.isBusyError(err)) else new IllegalArgumentException(err))
           case Right(outcome) =>
-            flattenedRows(s.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))
+            flattenedRows(s.name, outcome.rows, FileSourceMessages.ofQuery).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))
         } }
     case other =>
       Future.failed(

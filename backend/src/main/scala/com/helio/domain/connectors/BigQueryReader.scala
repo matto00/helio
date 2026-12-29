@@ -194,8 +194,8 @@ private[connectors] final class BigQueryReader(
         case "TABLE" => Right(o)
         // The type is text from the response: only a known name is repeated, anything else is described without being echoed.
         case known @ ("VIEW" | "EXTERNAL" | "MATERIALIZED_VIEW" | "SNAPSHOT") =>
-          Left(s"BigQuery table mode reads base tables only (this is a $known); use query mode")
-        case _ => Left("BigQuery table mode reads base tables only (this is not a base table); use query mode")
+          Left(s"BigQuery table mode reads base tables only (this is a $known); ${BigQueryReader.UseQueryMode}")
+        case _ => Left(s"BigQuery table mode reads base tables only (this is not a base table); ${BigQueryReader.UseQueryMode}")
       }
     })
 
@@ -216,4 +216,8 @@ private[connectors] final class BigQueryReader(
             }
         }
     }
+}
+
+private[connectors] object BigQueryReader {
+  val UseQueryMode: String = "create a new source that uses query mode (a saved source can't be changed)"
 }

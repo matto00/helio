@@ -38,8 +38,7 @@ private[sources] trait SourceGcsOps { self: SourceService =>
   /** The pre-store checks: the config shape (bucket, object path, format, row cap) then the key. */
   private[services] def validateGcsCreate(payload: GcsSourceConfigPayload): Either[ServiceError, (GcsSourceConfig, ServiceAccountKey, String)] =
     (for {
-      draft <- GcsSourceConfigPayload.draftConfig(payload)
-      _     <- GcsConnectorDriver.validateConfig(draft)
+      draft <- SourceConfigValidation.gcs(payload)
       raw   <- payload.serviceAccountKey.filter(_.trim.nonEmpty).toRight("serviceAccountKey is required")
       key   <- ServiceAccountKey.parse(raw)
     } yield (draft.copy(clientEmail = key.clientEmail), key, raw)).left.map(ServiceError.BadRequest(_))

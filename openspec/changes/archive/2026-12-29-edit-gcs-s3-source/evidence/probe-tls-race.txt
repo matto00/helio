@@ -1,0 +1,220 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/edit-gcs-s3-source/HEL-2316/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/edit-gcs-s3-source/HEL-2316/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/edit-gcs-s3-source/HEL-2316/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SqlTlsPostgresSpec:
+[info] verify against a self-signed server
+00:27:02,851 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+00:27:02,852 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6fbe02b9 - No custom configurators were discovered as a service.
+00:27:02,852 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6fbe02b9 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+00:27:02,852 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6fbe02b9 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+00:27:02,854 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+00:27:02,856 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/edit-gcs-s3-source/HEL-2316/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+00:27:02,899 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+00:27:02,900 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@47319430 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+00:27:02,900 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+00:27:02,906 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+00:27:02,907 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@47319430 - value "plain" substituted for "${LOG_APPENDER}"
+00:27:02,908 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+00:27:02,908 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+00:27:02,908 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+00:27:02,913 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+00:27:02,931 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+00:27:02,931 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+00:27:02,931 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+00:27:02,931 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@47319430 - value "INFO" substituted for "${LOG_LEVEL}"
+00:27:02,931 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+00:27:02,932 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@47319430 - value "plain" substituted for "${LOG_APPENDER}"
+00:27:02,932 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+00:27:02,932 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@79081a1a - End of configuration.
+00:27:02,932 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4c4cf5b6 - Registering current configuration as safe fallback point
+00:27:02,934 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6fbe02b9 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 80 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should be refused with SqlTlsRefusedException and send no StartupMessage
+00:27:03.232 WARN  [scala-execution-context-global-42] c.h.d.connectors.SqlConnectorDriver$ - SQL execution refused: the server did not pass TLS verification
+[info] - should surface the exact curated message through execute
+[info] verify against a server with no TLS
+[info] - should be refused with SqlTlsRefusedException and send no StartupMessage
+[info] verify against a trusted certificate for another host
+Dec 29, 2026 12:27:04 AM org.postgresql.ssl.PGjdbcHostnameVerifier verify
+SEVERE: Server name validation failed: certificate for host localhost dNSName entries subjectAltName, but none of them match. Assuming server name validation failed
+[info] - should be refused with SqlTlsRefusedException (host mismatch) *** FAILED ***
+[info]   false was not equal to true (SqlTlsPostgresSpec.scala:62)
+[info] verify against a trusted certificate for localhost (positive control)
+[info] - should get past TLS: the StartupMessage arrives and the failure is not a TLS refusal
+[info] insecure
+[info] - should complete the TLS handshake with a self-signed server
+00:27:05.164 ERROR [scala-execution-context-global-43] c.h.d.connectors.SqlConnectorDriver$ - SQL execution failed
+org.postgresql.util.PSQLException: SSL error: Unsupported or unrecognized SSL message
+	at org.postgresql.ssl.MakeSSL.convert(MakeSSL.java:53)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.enableSSL(ConnectionFactoryImpl.java:713)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:282)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:191)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$default$7$1(SqlConnectorDriver.scala:159)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$5(SqlConnectorDriver.scala:170)
+	at com.helio.domain.connectors.SqlConnectDeadline$.run(SqlConnectDeadline.scala:81)
+	at com.helio.domain.connectors.SqlConnectorDriver$.driverConnect$1(SqlConnectorDriver.scala:170)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$9(SqlConnectorDriver.scala:173)
+	at com.helio.domain.connectors.EgressConnectGuard$.withPredicate(SqlEgressSocketFactories.scala:145)
+	at com.helio.domain.connectors.EgressConnectGuard$.withTarget(SqlEgressSocketFactories.scala:153)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$8(SqlConnectorDriver.scala:173)
+	at com.helio.domain.connectors.SqlDriverCall$.apply(SqlDriverCall.scala:18)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$7(SqlConnectorDriver.scala:173)
+	at com.helio.domain.connectors.ConnectSockets.closingOnFailure(SqlEgressSocketFactories.scala:87)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$6(SqlConnectorDriver.scala:173)
+	at com.helio.domain.connectors.SqlConnectDeadline.expiring(SqlConnectDeadline.scala:32)
+	at com.helio.domain.connectors.SqlConnectorDriver$.connect(SqlConnectorDriver.scala:172)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$executeRaw$1(SqlConnectorDriver.scala:222)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$readOn$1(SqlConnectorDriver.scala:229)
+	at com.helio.domain.connectors.SqlClaimedRead$.$anonfun$claimedRead$4(SqlClaimedRead.scala:43)
+	at com.helio.domain.connectors.SqlDriverCall$.apply(SqlDriverCall.scala:18)
+	at com.helio.domain.connectors.SqlDriverCall$.$anonfun$attempt$1(SqlDriverCall.scala:21)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.domain.connectors.SqlDriverCall$.attempt(SqlDriverCall.scala:21)
+	at com.helio.domain.connectors.SqlClaimedRead$.$anonfun$claimedRead$3(SqlClaimedRead.scala:43)
+	at scala.concurrent.impl.ExecutionContextImpl$DefaultThreadFactory$$anon$1$$anon$2.block(ExecutionContextImpl.scala:60)
+	at java.base/java.util.concurrent.ForkJoinPool.compensatedBlock(ForkJoinPool.java:3740)
+	at java.base/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3723)
+	at scala.concurrent.impl.ExecutionContextImpl$DefaultThreadFactory$$anon$1.blockOn(ExecutionContextImpl.scala:71)
+	at scala.concurrent.package$.blocking(package.scala:124)
+	at com.helio.domain.connectors.SqlClaimedRead$.$anonfun$claimedRead$2(SqlClaimedRead.scala:44)
+	at scala.concurrent.Future$.$anonfun$apply$1(Future.scala:687)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:467)
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.exec(ForkJoinTask.java:1423)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+Caused by: javax.net.ssl.SSLException: Unsupported or unrecognized SSL message
+	at java.base/sun.security.ssl.SSLSocketInputRecord.handleUnknownRecord(SSLSocketInputRecord.java:462)
+	at java.base/sun.security.ssl.SSLSocketInputRecord.decode(SSLSocketInputRecord.java:175)
+	at java.base/sun.security.ssl.SSLTransport.decode(SSLTransport.java:111)
+	at java.base/sun.security.ssl.SSLSocketImpl.decode(SSLSocketImpl.java:1505)
+	at java.base/sun.security.ssl.SSLSocketImpl.readHandshakeRecord(SSLSocketImpl.java:1420)
+	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:455)
+	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:426)
+	at org.postgresql.ssl.MakeSSL.convert(MakeSSL.java:51)
+	... 45 common frames omitted
+	Suppressed: java.net.SocketException: Broken pipe
+		at java.base/sun.nio.ch.SocketDispatcher.write0(Native Method)
+		at java.base/sun.nio.ch.SocketDispatcher.write(SocketDispatcher.java:65)
+		at java.base/sun.nio.ch.NioSocketImpl.tryWrite(NioSocketImpl.java:394)
+		at java.base/sun.nio.ch.NioSocketImpl.implWrite(NioSocketImpl.java:410)
+		at java.base/sun.nio.ch.NioSocketImpl.write(NioSocketImpl.java:440)
+		at java.base/sun.nio.ch.NioSocketImpl$2.write(NioSocketImpl.java:819)
+		at java.base/java.net.Socket$SocketOutputStream.write(Socket.java:1195)
+		at java.base/sun.security.ssl.SSLSocketOutputRecord.encodeAlert(SSLSocketOutputRecord.java:81)
+		at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:419)
+		at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:326)
+		at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:321)
+		at java.base/sun.security.ssl.SSLTransport.decode(SSLTransport.java:145)
+		... 50 common frames omitted
+[info] - should keep today's generic message when the TLS handshake breaks
+00:27:05.176 INFO  [pool-1-thread-1-ScalaTest-running-SqlTlsPostgresSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+00:27:05.187 INFO  [pool-1-thread-1-ScalaTest-running-SqlTlsPostgresSpec] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+00:27:05.188 INFO  [pool-1-thread-1-ScalaTest-running-SqlTlsPostgresSpec] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+00:27:05.218 INFO  [pool-1-thread-1-ScalaTest-running-SqlTlsPostgresSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+00:27:05.225 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+00:27:05.225 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+00:27:05.225 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:27:05.225 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+00:27:05.225 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+00:27:05.225 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:27:05.225 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+00:27:05.225 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:27:05.225 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg2541740820449815718 ... ok
+00:27:05.225 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+00:27:05.225 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+00:27:05.233 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+00:27:05.244 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+00:27:05.251 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+00:27:05.252 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+00:27:05.320 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+00:27:05.570 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+00:27:05.576 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+00:27:05.576 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:27:05.576 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+00:27:05.576 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:27:05.576 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg2541740820449815718 -l logfile start
+00:27:05.577 INFO  [initdb:pid(4055083)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:27:05.577 INFO  [pool-1-thread-1-ScalaTest-running-SqlTlsPostgresSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 810ae1a2-397e-48ff-a600-ba98f5125f9d initdb completed in 00:00:00.358
+00:27:05.581 INFO  [pool-1-thread-1-ScalaTest-running-SqlTlsPostgresSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 810ae1a2-397e-48ff-a600-ba98f5125f9d postmaster started as Process[pid=4055154, exitValue="not exited"] on port 46467.  Waiting up to PT10S for server startup to finish.
+00:27:05.603 INFO  [postgres:pid(4055154)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-29 00:27:05.603 PST [4055158] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+00:27:05.604 INFO  [postgres:pid(4055154)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-29 00:27:05.604 PST [4055158] LOG:  listening on IPv6 address "::1", port 46467
+00:27:05.604 INFO  [postgres:pid(4055154)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-29 00:27:05.604 PST [4055158] LOG:  listening on IPv4 address "127.0.0.1", port 46467
+00:27:05.604 INFO  [postgres:pid(4055154)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-29 00:27:05.604 PST [4055158] LOG:  listening on Unix socket "/tmp/.s.PGSQL.46467"
+00:27:05.604 INFO  [postgres:pid(4055154)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-29 00:27:05.604 PST [4055170] LOG:  database system was shut down at 2026-12-29 00:27:05 PST
+00:27:05.606 INFO  [postgres:pid(4055154)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-29 00:27:05.606 PST [4055158] LOG:  database system is ready to accept connections
+00:27:05.687 INFO  [postgres:pid(4055154)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+00:27:05.687 INFO  [postgres:pid(4055154)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+00:27:05.719 INFO  [pool-1-thread-1-ScalaTest-running-SqlTlsPostgresSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 810ae1a2-397e-48ff-a600-ba98f5125f9d postmaster startup finished in 00:00:00.140
+00:27:05.728 INFO  [postgres:pid(4055154)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-29 00:27:05.727 PST [4055158] LOG:  received fast shutdown request
+00:27:05.728 INFO  [postgres:pid(4055154)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-29 00:27:05.727 PST [4055158] LOG:  aborting any active transactions
+00:27:05.827 INFO  [pg_ctl:pid(4055192)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+00:27:05.828 INFO  [pg_ctl:pid(4055192)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+00:27:05.828 INFO  [pool-1-thread-1-ScalaTest-running-SqlTlsPostgresSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 810ae1a2-397e-48ff-a600-ba98f5125f9d shut down postmaster in 00:00:00.102
+[info] - should connect to a server that offers no TLS (embedded Postgres)
+00:27:05.876 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+00:27:05.876 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+00:27:05.876 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:27:05.876 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+00:27:05.876 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+00:27:05.876 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:27:05.876 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+00:27:05.876 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:27:05.876 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg225121501539868980 ... ok
+00:27:05.876 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+00:27:05.876 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+00:27:05.883 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+00:27:05.895 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+00:27:05.903 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+00:27:05.904 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+00:27:05.979 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+00:27:06.207 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+00:27:06.212 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+00:27:06.212 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:27:06.212 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+00:27:06.212 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:27:06.212 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg225121501539868980 -l logfile start
+00:27:06.212 INFO  [initdb:pid(4055228)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:27:06.213 INFO  [pool-1-thread-1-ScalaTest-running-SqlTlsPostgresSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 1a0f1c04-58bc-4471-a135-47f253a9ed06 initdb completed in 00:00:00.343
+00:27:06.215 INFO  [pool-1-thread-1-ScalaTest-running-SqlTlsPostgresSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 1a0f1c04-58bc-4471-a135-47f253a9ed06 postmaster started as Process[pid=4055355, exitValue="not exited"] on port 44789.  Waiting up to PT10S for server startup to finish.
+00:27:06.232 INFO  [postgres:pid(4055355)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-29 00:27:06.232 PST [4055359] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+00:27:06.232 INFO  [postgres:pid(4055355)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-29 00:27:06.232 PST [4055359] LOG:  listening on IPv6 address "::1", port 44789
+00:27:06.232 INFO  [postgres:pid(4055355)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-29 00:27:06.232 PST [4055359] LOG:  listening on IPv4 address "127.0.0.1", port 44789
+00:27:06.232 INFO  [postgres:pid(4055355)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-29 00:27:06.232 PST [4055359] LOG:  listening on Unix socket "/tmp/.s.PGSQL.44789"
+00:27:06.233 INFO  [postgres:pid(4055355)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-29 00:27:06.233 PST [4055364] LOG:  database system was shut down at 2026-12-29 00:27:06 PST
+00:27:06.235 INFO  [postgres:pid(4055355)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-29 00:27:06.235 PST [4055359] LOG:  database system is ready to accept connections
+00:27:06.318 INFO  [postgres:pid(4055355)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+00:27:06.319 INFO  [postgres:pid(4055355)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+00:27:06.321 INFO  [pool-1-thread-1-ScalaTest-running-SqlTlsPostgresSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 1a0f1c04-58bc-4471-a135-47f253a9ed06 postmaster startup finished in 00:00:00.107
+00:27:06.327 INFO  [postgres:pid(4055355)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-29 00:27:06.327 PST [4055359] LOG:  received fast shutdown request
+00:27:06.327 INFO  [postgres:pid(4055355)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-29 00:27:06.327 PST [4055359] LOG:  aborting any active transactions
+00:27:06.329 INFO  [postgres:pid(4055355)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-29 00:27:06.329 PST [4055359] LOG:  background worker "logical replication launcher" (PID 4055370) exited with exit code 1
+00:27:06.427 INFO  [pg_ctl:pid(4055413)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+00:27:06.428 INFO  [pg_ctl:pid(4055413)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+00:27:06.428 INFO  [pool-1-thread-1-ScalaTest-running-SqlTlsPostgresSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 1a0f1c04-58bc-4471-a135-47f253a9ed06 shut down postmaster in 00:00:00.103
+[info] - should be the mode that connects where verify is refused (embedded Postgres, no TLS)
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 4 seconds, 892 milliseconds.
+[info] Total number of tests run: 9
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 8, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.SqlTlsPostgresSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 7 s, cache 93%, 27 disk cache hits, 2 onsite tasks

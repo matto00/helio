@@ -4,7 +4,7 @@
 
 import { useAppSelector } from "../../../hooks/reduxHooks";
 import type { Connector } from "../../connectors/types/connector";
-import type { RestSource, SqlSource } from "../types/dataSource";
+import type { EditableSource } from "./editSourceSettings";
 
 export type RestSourceKind = "loading" | "sheets" | "rest";
 
@@ -17,7 +17,7 @@ export function isSheetsConnector(connector: Connector): boolean {
 /** `loading` while the connector list is idle or loading (the form shows no request controls and Save waits); `rest` when the list
  *  failed (today's REST controls; the server's 400 then names a derived field) or the source's connector is not a Sheets one. A SQL
  *  source is `rest` here and never waits: it has no connector. */
-export function useRestSourceKind(source: RestSource | SqlSource): RestSourceKind {
+export function useRestSourceKind(source: EditableSource): RestSourceKind {
   const connectors = useAppSelector((s) => s.connectors.items);
   const status = useAppSelector((s) => s.connectors.status);
   if (source.type !== "rest_api") return "rest";
