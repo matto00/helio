@@ -123,6 +123,42 @@ row replaced, one repeated delivery left out, two rows read by the run. No class
 
 The process probe (D3) was not repeated: the merge changes no library.
 
+## After CI: scala-reflect (`7e2432ff4`)
+
+CI e2e leg 3's backend shut itself down listing Outputs: `scala-reflect` had shipped only through Spark, and no spec could
+see it (`libraries.md`). Everything above that says 136 libraries or gives sizes was measured before this fix.
+
+| | before (`187364658`) | final (`7e2432ff4`) |
+| --- | --- | --- |
+| image, unpacked | 923 MB | 644 MB |
+| image, gzipped | 376 MB | 241 MB |
+| backend jar | 329 MB | 186 MB |
+| shipped libraries | 252 | 137 |
+| osv-scanner findings | 0 | 0 |
+
+- **Red and green on the packaged jar:** the same requests, `GET /api/pipelines/:id/outputs` last: the server process
+  exits (`scala-reflect-repro-red.txt`), and answers 200 on the rebuilt jar (`raw/repro-green.txt`).
+- **Specs run against the packaged jar** (`raw/jar-specs.txt`): the jar first on the class path, the compiled specs, and
+  only the test libraries that are not in the jar. 754 suites (every `com.helio.api` spec, and the connector, webhook,
+  OAuth, SQL, Parquet, email, storage and Claude specs outside it): 7,493 passed, 0 failed, 9 canceled. They use loopback
+  fakes, so BigQuery, Snowflake, S3, GCS, Google Sheets, REST with both OAuth grants, PostgreSQL and MySQL sources, plain
+  and signed webhooks, the Parquet child, Resend and the Claude transport run with the jar's libraries.
+- **Google storage uploads on the built image** (`raw/source-runs-gcs-uploads.txt`, `raw/fake-gcs-requests.txt`): CSV,
+  text, PDF and image uploaded to and read from a fake GCS with a fake metadata server, through the real client.
+- **CI e2e leg 3** (`raw/e2e-leg3.txt`): its 21 spec files against the packaged jar, started by
+  `scripts/e2e-backend.sh lane-start` (its `SBT_CMD` pointing at the jar), Vite dev server pinned to the lane's ports:
+  95 passed; no class-loading error in the backend log.
+
+Not run anywhere against the jar: the `services`, `domain` and `infrastructure` specs outside the families above (they
+run in the full suite on the test class path), and anything that needs a live provider: real Google, Amazon, Snowflake,
+Twitch, Resend or Anthropic endpoints, and the Cloud SQL connector.
+
+**Full suite** on `7e2432ff4` (`final-full-suite`, `gate-run.sh`): 16,840 succeeded, **1 failed**, 27 canceled, 1,583
+suites. The failure is `WideRowRunSameHashSpec` "control: the same run and read over ordinary values", a CPU-time budget:
+710 ms against a 720 ms hashed-map baseline, on a machine with a load average near 7. The same case measured 150-270 ms in
+this ticket's earlier full runs, and alone on the same commit 210 ms, within its allowance (`final-widerow-alone`, which
+also reruns `ServerClasspathLinkageSpec`). The suite was not rerun whole.
+
 ## For the PR: watch on the first deploy
 
 Plain-text multi-line records in the log; `ClassNotFoundException` / `NoClassDefFoundError`; start-up time; the first

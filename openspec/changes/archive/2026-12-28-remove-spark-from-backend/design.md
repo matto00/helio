@@ -6,7 +6,9 @@ A green compile proves little: the risk is what Spark brought or did without any
 
 ## Decisions
 
-**D1. Libraries.** Expected shipped set: 252 to about 136 (the trial's 134 plus `jul-to-slf4j` and `lz4-java`).
+**D1. Libraries.** Shipped set: 252 to 137 (the trial's 134 plus `jul-to-slf4j`, `lz4-java` and `scala-reflect`).
+
+- Added after CI found the server shutting down on an Outputs list: `org.scala-lang:scala-reflect`, which Slick needs at run time (the byte code verifier loads its types with `slick.lifted.ShapedValue`) and which only Spark shipped. `evidence/libraries.md` says why the first analysis missed it; `ServerClasspathLinkageSpec` guards it.
 
 - Added as direct dependencies, at the versions shipped today: `hadoop-client-api` and `hadoop-client-runtime` 3.3.4 (parquet-hadoop needs both at run time and does not declare them), `at.yawk.lz4:lz4-java` 1.11.4 (Hadoop's `Lz4Codec` loads it to read Parquet's `LZ4` codec; the design review found that without it a file that reads today is refused as "not a valid Parquet file", with every existing test green), `jul-to-slf4j` 2.0.7 (D2).
 - `zstd-jni` is held at 1.5.5-4 in `dependencyOverrides`. Parquet alone resolves 1.5.0-1, an older native library than the one shipped today.

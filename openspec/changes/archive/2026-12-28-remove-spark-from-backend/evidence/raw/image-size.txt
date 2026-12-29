@@ -13,3 +13,7 @@ inspect.Size=636668151
 ls=637MB
 save.gzip.bytes=237519909
 jar.bytes=182340630
+final (7e2432ff4):
+inspect.Size=644170947
+save.gzip.bytes=241087554
+jar.bytes=186176825

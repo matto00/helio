@@ -5,7 +5,7 @@ The backend starts a Spark session at every boot and never runs a job on it (HEL
 ## What Changes
 
 - Delete `SparkJobSubmitter`, its boot start in `Main`, the `ApiRoutes` constructor argument, its three specs and their helper, `docs/spark-setup.md`, `infra/docker-compose.spark.yml`, the `spark {}` block in `application.conf`, the `SPARK_*` settings and the Spark rule in `dependabot.yml`.
-- `build.sbt`: drop `spark-core` and `spark-sql`, and 22 version pins it no longer needs (the `at.yawk.lz4` pin becomes a direct dependency). Declare what only Spark brought and something still uses: `hadoop-client-api` and `hadoop-client-runtime` 3.3.4 and `lz4-java` 1.11.4 (Parquet), `jul-to-slf4j` 2.0.7 (logging). Hold `zstd-jni` at 1.5.5-4.
+- `build.sbt`: drop `spark-core` and `spark-sql`, and 22 version pins it no longer needs (the `at.yawk.lz4` pin becomes a direct dependency). Declare what only Spark brought and something still uses: `hadoop-client-api` and `hadoop-client-runtime` 3.3.4 and `lz4-java` 1.11.4 (Parquet), `jul-to-slf4j` 2.0.7 (logging), `scala-reflect` (Slick, at run time). Hold `zstd-jni` at 1.5.5-4.
 - Install the `java.util.logging` bridge ourselves at boot. Spark did it as a side effect; without it, records from libraries that log that way would leave the structured log.
 - Drop the `--add-opens` flags from the server (Dockerfile, `sbt run`, the isolated backend script). Tests keep the two they need.
 - `TransitiveJarLinkageSpec`: keep the aircompressor half, driven through Parquet's own codec; drop the ZooKeeper half. Add `LZ4` and `LZ4_RAW` Parquet fixtures: today nothing tests them.

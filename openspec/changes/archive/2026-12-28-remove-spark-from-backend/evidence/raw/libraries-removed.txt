@@ -109,7 +109,6 @@ org.scala-lang.modules:scala-collection-compat_2.13 <- spark-core_2.13, spark-sq
 org.scala-lang.modules:scala-parallel-collections_2.13 <- spark-core_2.13, spark-sql_2.13
 org.scala-lang.modules:scala-parser-combinators_2.13 <- spark-sql_2.13
 org.scala-lang.modules:scala-xml_2.13 <- spark-core_2.13, spark-sql_2.13
-org.scala-lang:scala-reflect <- spark-core_2.13, spark-sql_2.13
 org.slf4j:jcl-over-slf4j <- spark-core_2.13, spark-sql_2.13
 org.threeten:threeten-extra <- spark-sql_2.13
 org.tukaani:xz <- spark-core_2.13, spark-sql_2.13

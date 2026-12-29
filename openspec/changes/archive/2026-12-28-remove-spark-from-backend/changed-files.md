@@ -43,7 +43,8 @@ Backend main
 Backend tests and fixtures
 
 - `backend/src/test/scala/com/helio/logging/JulBridgeSpec.scala` — new spec for the bridge
-- `backend/src/test/scala/com/helio/app/ServerClasspathLinkageSpec.scala` — new: links our classes and the Scala libraries on the server's class path
+- `backend/src/test/scala/com/helio/app/ServerClasspathLinkageSpec.scala` — new: nothing shipped mentions a test-only class; our classes and the Scala libraries link on the server's class path
+- `backend/src/test/scala/com/helio/app/ClassFileNames.scala` — new: reads class names from class files and config resources for that spec
 - `backend/src/test/scala/com/helio/spark/TransitiveJarLinkageSpec.scala` — aircompressor through Parquet, lz4-java floor; ORC and ZooKeeper cases removed
 - `backend/src/test/scala/com/helio/spark/Lz4CodecSpec.scala` — deleted
 - `backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala` — deleted
@@ -116,6 +117,15 @@ Docs, settings, schemas, specs
 - `docs/dependency-management.md` — Spark mentions reworded
 - `helio-mcp/src/helioApi/types.ts` — comment
 - `schemas/pipelines/pipeline-summary.schema.json` — description wording
+- `openspec/specs/dataset-row-write-api/spec.md` — delta applied at archive
+- `openspec/specs/dependabot-update-grouping/spec.md` — delta applied at archive
+- `openspec/specs/mcp-run-pipeline-step-counts/spec.md` — delta applied at archive
+- `openspec/specs/pipeline-join-column-collision/spec.md` — delta applied at archive
+- `openspec/specs/pipeline-joinstep-right-source-acl/spec.md` — delta applied at archive
+- `openspec/specs/pipeline-proposal-apply/spec.md` — delta applied at archive
+- `openspec/specs/pipeline-run-step-row-counts-persistence/spec.md` — delta applied at archive
+- `openspec/specs/rls-privileged-bypass/spec.md` — delta applied at archive
+- `openspec/specs/structured-json-logging/spec.md` — delta applied at archive
 - `openspec/specs/backend-dependency-security/spec.md` — Purpose line
 - `openspec/specs/spark-query-benchmark/spec.md` — deleted
 - `openspec/specs/spark-query-pushdown/spec.md` — deleted

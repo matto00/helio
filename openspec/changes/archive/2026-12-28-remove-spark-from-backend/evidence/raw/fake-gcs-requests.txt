@@ -1,0 +1,13 @@
+      1 GCS GET /download/storage/v1/b/fake-bucket/o/csv%2F<id>.csv media auth=true -> 200
+      1 GCS GET /download/storage/v1/b/fake-bucket/o/image%2F<id>.png media auth=true -> 200
+      1 GCS GET /download/storage/v1/b/fake-bucket/o/pdf%2F<id>.pdf media auth=true -> 200
+      1 GCS GET /download/storage/v1/b/fake-bucket/o/text%2F<id>.md media auth=true -> 200
+      2 GCS GET /storage/v1/b/fake-bucket/o/csv%2F<id>.csv  auth=true -> 200
+      2 GCS GET /storage/v1/b/fake-bucket/o/image%2F<id>.png  auth=true -> 200
+      2 GCS GET /storage/v1/b/fake-bucket/o/pdf%2F<id>.pdf  auth=true -> 200
+      2 GCS GET /storage/v1/b/fake-bucket/o/text%2F<id>.md  auth=true -> 200
+      4 GCS POST /upload/storage/v1/b/fake-bucket/o multipart auth=true -> 200
+      1 META GET /computeMetadata/v1/instance/service-accounts/default/token flavor=Google
+      1 META GET /computeMetadata/v1/project/project-id flavor=Google
+      1 META GET /computeMetadata/v1/universe/universe_domain flavor=Google
+      1 META GET / flavor=Google

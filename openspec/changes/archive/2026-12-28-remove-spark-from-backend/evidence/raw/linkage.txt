@@ -1,0 +1,45 @@
+jdeps lost references of b596d5c6a, mapped to artifacts: <surviving library> -> <missing library> <count>
+parboiled_2.13 -> scala-reflect 3452
+slick_2.13 -> scala-reflect 232
+pekko-parsing_2.13 -> scala-reflect 167
+hadoop-client-api -> log4j-1.2-api 46
+HikariCP -> metrics-core 14
+commons-logging -> log4j-api 12
+HikariCP -> javassist 11
+grpc-netty-shaded -> log4j-api 8
+grpc-netty-shaded -> compress-lzf 8
+hadoop-client-runtime -> jakarta.inject 7
+grpc-netty-shaded -> annotations 6
+grpc-netty-shaded -> log4j-1.2-api 4
+logback-core -> xz 3
+flyway-core -> log4j-api 3
+commons-logging -> log4j-1.2-api 3
+hadoop-client-runtime -> jersey-server 2
+commons-logging -> jakarta.servlet-api 2
+flyway-core -> commons-text 1
+
+Classes of the final jar that cannot link and linked on the base jar (LinkCheck: every class loaded and verified, none run):
+ch.qos.logback.core.rolling.helper.XZCompressionStrategy  NoClassDefFoundError:org.tukaani.xz.FilterOptions
+com.zaxxer.hikari.metrics.dropwizard.CodaHaleMetricsTracker  NoClassDefFoundError:com.codahale.metrics.Metric
+com.zaxxer.hikari.metrics.dropwizard.CodahaleMetricsTrackerFactory  NoClassDefFoundError:com.codahale.metrics.MetricRegistry
+com.zaxxer.hikari.util.JavassistProxyFactory  NoClassDefFoundError:javassist.NotFoundException
+io.grpc.netty.shaded.io.netty.handler.codec.compression.LzfDecoder  NoClassDefFoundError:com.ning.compress.lzf.ChunkDecoder
+io.grpc.netty.shaded.io.netty.handler.codec.compression.LzfEncoder  NoClassDefFoundError:com.ning.compress.lzf.ChunkEncoder
+io.grpc.netty.shaded.io.netty.util.internal.logging.Log4J2Logger  NoClassDefFoundError:org.apache.logging.log4j.spi.ExtendedLoggerWrapper
+io.grpc.netty.shaded.io.netty.util.internal.logging.Log4JLogger  NoClassDefFoundError:org.apache.log4j.Priority
+org.apache.commons.logging.impl.Log4JLogger  NoClassDefFoundError:org.apache.log4j.Priority
+org.apache.commons.logging.impl.Log4jApiLogFactory  NoClassDefFoundError:org.apache.logging.log4j.spi.LoggerAdapter
+org.apache.commons.logging.impl.Log4jApiLogFactory$Log4j2Log  NoClassDefFoundError:org.apache.logging.log4j.spi.ExtendedLogger
+org.apache.commons.logging.impl.Log4jApiLogFactory$LogAdapter  NoClassDefFoundError:org.apache.logging.log4j.spi.AbstractLoggerAdapter
+org.apache.commons.logging.impl.ServletContextCleaner  NoClassDefFoundError:javax.servlet.ServletContextListener
+org.apache.hadoop.http.HttpRequestLogAppender  NoClassDefFoundError:org.apache.log4j.AppenderSkeleton
+org.apache.hadoop.log.EventCounter  NoClassDefFoundError:org.apache.log4j.AppenderSkeleton
+org.apache.hadoop.log.Log4Json  NoClassDefFoundError:org.apache.log4j.Layout
+org.apache.hadoop.log.metrics.EventCounter  NoClassDefFoundError:org.apache.log4j.AppenderSkeleton
+org.apache.hadoop.mapred.TaskLogAppender  NoClassDefFoundError:org.apache.log4j.FileAppender
+org.apache.hadoop.yarn.ContainerLogAppender  NoClassDefFoundError:org.apache.log4j.FileAppender
+org.apache.hadoop.yarn.ContainerRollingLogAppender  NoClassDefFoundError:org.apache.log4j.RollingFileAppender
+org.apache.hadoop.yarn.util.AdHocLogDumper  NoClassDefFoundError:org.apache.log4j.Layout
+org.apache.hadoop.yarn.util.Log4jWarningErrorMetricsAppender  NoClassDefFoundError:org.apache.log4j.AppenderSkeleton
+org.apache.hadoop.yarn.util.Log4jWarningErrorMetricsAppender$ErrorAndWarningsCleanup  NoClassDefFoundError:org.apache.log4j.AppenderSkeleton
+org.flywaydb.core.internal.logging.log4j2.Log4j2Log  NoClassDefFoundError:org.apache.logging.log4j.Logger

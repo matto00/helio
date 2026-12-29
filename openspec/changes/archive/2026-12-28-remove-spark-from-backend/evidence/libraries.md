@@ -1,56 +1,101 @@
 # Libraries, before and after
 
-Before = SBOM of the base `187364658`, after = SBOM of `b33dbbdbf` (`sbt generateSbom`, compile classpath). After the
-merge of `main` (`43f1d4a9e`, HEL-609 and HEL-2275) the SBOM of `b596d5c6a` is the same 136 lines.
+Before = SBOM of the base `187364658`; after = SBOM of `7e2432ff4` (`sbt generateSbom`, compile classpath), which includes
+the merge of `main` (`43f1d4a9e`) and the `scala-reflect` fix.
+
+## Why the first analysis missed scala-reflect
+
+The first version of this file listed `parboiled2, pekko, slick -> scala-reflect` as "macro implementation classes
+(compile time only)". That was wrong, and the server shipped without a jar it needs: it shut down with
+`NoClassDefFoundError: scala/reflect/api/Trees$TreeApi` the first time it listed a pipeline's Outputs
+(`scala-reflect-repro-red.txt`; CI e2e leg 3 found it).
+
+- **The judgement.** `jdeps` reported the references. I grouped them by package name, saw macro code, and concluded nothing
+  runs it, without reading the byte code or loading the classes. The JVM does not need the code to run: when it loads a
+  class its verifier checks the whole class, and `slick.lifted.ShapedValue`, which every query with `getOrElse` loads,
+  holds macro methods whose types are in `scala-reflect`.
+- **The suite could not see it.** A test dependency also brings `scala-reflect`, so every spec ran with it.
+- **The runs did not reach it.** The packaged-jar runs never listed Outputs.
 
 ## Totals
 
-- 252 shipped before, 136 after.
-- **Added: none. Changed version: none.** (`comm` of the two `group:name version` lists.)
-- Removed: 116. All 116 are reached only through `spark-core` / `spark-sql` in the base's compile dependency tree
-  (`raw/libraries-removed.txt`: 96 through both, 20 through `spark-sql` alone). None was reachable from another declared
-  dependency. 12 of them are `org.apache.spark` itself.
+- 252 shipped before, 137 after.
+- **Added: none. Changed version: none.**
+- Removed: 115, all reached only through `spark-core` / `spark-sql` in the base's compile dependency tree
+  (`raw/libraries-removed.txt`). 12 of them are `org.apache.spark` itself.
 - Kept, now declared directly because only Spark brought them: `hadoop-client-api` 3.3.4, `hadoop-client-runtime` 3.3.4,
-  `at.yawk.lz4:lz4-java` 1.11.4, `jul-to-slf4j` 2.0.7.
+  `at.yawk.lz4:lz4-java` 1.11.4, `jul-to-slf4j` 2.0.7, `org.scala-lang:scala-reflect` 2.13.15.
 - Held: `zstd-jni` 1.5.5-4 (parquet-hadoop alone resolves 1.5.0-1; `build-red.txt` E).
 
-## Removed libraries that something else refers to
+## Every reference from a kept library to a missing one
 
-The tree shows who *declares* a library. To find code that *refers* to one without declaring it, `jdeps -verbose:class`
-was run over the after jar and filtered to classes the base jar had and the after jar lacks
-(`raw/jdeps-lost-references.txt`). Every remaining reference is an optional or compile-time path:
+`jdeps` on the jar, filtered to classes the base jar had and this one lacks, gave 3,981 references before `scala-reflect`
+was declared (`raw/linkage.txt`). All of them, by surviving and missing library, none left out:
 
-| From | To (now absent) | Why it does not matter |
+| Surviving -> missing | Refs | Can server code reach it? How known, and what would happen |
 | --- | --- | --- |
-| parboiled2, pekko, slick | `scala-reflect` | macro implementation classes (compile time only) |
-| flyway-core `ConfigUtils` | `commons-text` `FuzzyScore` | "did you mean" suggestions for unknown configuration keys; an unknown key still gives Flyway's own `Unknown configuration property` error on the after jar (`raw/flyway-unknown.txt`) |
-| flyway-core, commons-logging, grpc's shaded netty | `log4j` / `log4j2` | alternative logging adapters; SLF4J is chosen (probe) |
-| hadoop-client-api | `log4j` 1.x | daemon log appenders and helpers (`HttpRequestLog`, `TaskLog`, `StringUtils`' daemon start-up message); every Parquet codec reads without it (`raw/parquet-samples.md`, after image) |
-| hadoop-client-api | `javax.inject`, `jersey.repackaged` | Jersey CDI support, server side |
-| HikariCP | `codahale.metrics`, `javassist` | metrics are not configured; javassist is Hikari's build-time proxy generator |
-| grpc's shaded netty | `compress-lzf`, `jetbrains annotations` | optional codec; annotations |
-| logback | `tukaani.xz` | XZ compression of rolled files; the backend logs to the console only |
-| commons-logging | `javax.servlet` | servlet-container cleanup listener |
+| parboiled -> scala-reflect | 3452 | **Yes, fixed.** Verification of its classes loads the types; `ServerClasspathLinkageSpec` red without the jar |
+| slick -> scala-reflect | 232 | **Yes, the crash.** `AnyOptionExtensionMethods.getOrElse` -> `ShapedValue`; fixed |
+| pekko-parsing -> scala-reflect | 167 | **Yes by the same mechanism, fixed** |
+| hadoop-client-api -> log4j 1.2 | 46 | No. Daemon classes (`HttpRequestLog`, `LogLevel`, `TaskLog`, YARN appenders, `EventCounter`, `Log4Json`): no static reference chain from `com.helio`, callers are Hadoop's own web server and tasks. `StringUtils` is on the Parquet path: it links, and its log4j use is a shutdown hook registered by `startupShutdownMessage`, which nothing outside `StringUtils` calls. Would be `NoClassDefFoundError` in a Hadoop daemon |
+| commons-logging -> log4j-api, log4j 1.2, servlet | 12, 3, 2 | No. Adapters loaded by name by `LogFactory`, which picks SLF4J (probe); the servlet cleaner only in a servlet container |
+| HikariCP -> metrics-core | 14 | No. `HikariPool.setMetricRegistry(null)` runs at boot; every instruction naming codahale is behind its `ifnull` test (byte code). Only `HikariDataSource` and `HikariPool` call the setters; Slick sets no registry |
+| HikariCP -> javassist | 11 | No. `JavassistProxyFactory` is Hikari's build-time generator; nothing references it |
+| grpc-netty-shaded -> log4j-api, log4j 1.2 | 8, 4 | Referenced, not taken: `InternalLoggerFactory` (reachable from the Google storage client) tries SLF4J first and takes log4j only when SLF4J is a no-op. The server has Logback |
+| grpc-netty-shaded -> compress-lzf | 8 | No. LZF handlers nothing references |
+| grpc-netty-shaded -> jetbrains annotations | 6 | Annotations; the JVM ignores a missing annotation class |
+| hadoop-client-runtime -> javax.inject, jersey | 7, 2 | No. Shaded Jersey CDI support and paranamer; no static reference chain from `com.helio` |
+| logback-core -> xz | 3 | No. Only for a rolled file named `*.xz`, asked by name first, falling back to GZ; `logback.xml` rolls no file |
+| flyway-core -> log4j-api | 3 | No. `LogFactory` picks SLF4J before it looks for log4j2 (byte code) |
+| flyway-core -> commons-text | 1 | No. `ConfigUtils.getPossibleFlywayConfigurations` has no caller in the jar; an unknown key still gives Flyway's own error (`raw/flyway-unknown.txt`) |
 
-`jdeps` cannot see a class loaded by name. That is covered by the service-file comparison below, the probe, and the runs
-in `proof.md`.
+Our own classes: **no** reference from `com.helio` to anything missing.
 
-Service files (`raw/services-diff.txt`): those that left belong to Spark, Jersey/HK2, Jetty, log4j, ORC and
-`jcl-over-slf4j` (the Commons Logging factory, see the probe), plus `javax.annotation.processing.Processor` (compile
-time), and `java.time.chrono.Chronology` (threeten-extra's extra calendars; main never asks for a chronology).
+**Loading, not just references.** Every class of the final jar was loaded and verified, none run, and the failures compared
+with the base jar: 24 classes fail that did not before, all in the rows above (logback XZ, Hikari codahale and javassist,
+netty LZF and log4j adapters, commons-logging adapters, Hadoop log4j appenders, Flyway's log4j2 logger). Without
+`scala-reflect` there were 123, including `slick.lifted.ShapedValue` (`raw/linkage.txt`).
 
-Three differences in the assembled jar that are not a library change:
+**Loaded by name.** Every string constant, service file and config resource of the jar was searched for names of missing
+classes. Besides the rows above: Jackson's and Parquet's shaded Jackson's deny list of `commons-collections` gadget classes
+(string comparison); `ScalaRunTime` comparing superclass names with `scala.xml`; gRPC comparing class names with netty's
+`DomainSocketAddress`; Cloud SQL's GraalVM native-image feature; logback's `CallerData` package name. None loads a class.
 
-- `META-INF/services/com.fasterxml.jackson.databind.Module` no longer lists `DefaultScalaModule` (jackson-module-scala was
-  Spark's). The log encoder loads modules from that file. No log call passes structured arguments, and both
-  `ObjectMapper`s in main are tree-model only.
-- `META-INF/services/reactor.blockhound.integration.BlockHoundIntegration` no longer lists
-  `io.netty.util.internal.Hidden$NettyBlockHoundIntegration` (netty was Spark's); grpc's shaded netty entry stays. It is
-  a hook for the BlockHound test tool, which the backend does not use.
-- `javax/annotation/Resource$AuthenticationType.class` now comes from `javax.annotation-api` 1.3.2 instead of
-  `jakarta.annotation-api` 1.3.5 (two jars carried the same class; assembly takes the first). Same enum.
+## Test classpath against the server's
 
-`application.conf` in the jar differs by the removed `spark {}` block only.
+`raw/test-only-libraries.txt` lists all 36 libraries on the test classpath and not in the jar. **No library is on both
+at two versions.**
+
+| Test-only | Who needs it at run time |
+| --- | --- |
+| scalatest (15 artifacts), scalactic, mockito-core, byte-buddy, byte-buddy-agent, objenesis, pekko-testkit, pekko-http-testkit, json-schema-validator, itu, snakeyaml, embedded-postgres (and 4 binaries), commons-compress, commons-io, commons-lang3 | nobody: no server class, service file or config names any of their classes |
+| xz | nobody: logback's XZ rolling, above |
+| jackson-dataformat-yaml | nobody: two logstash decorators for a YAML log format that `logback.xml` does not configure |
+| scala-xml | nobody: a class-name comparison in `ScalaRunTime`, and the reflection compiler's `getModuleIfDefined`, which answers no-symbol when it is absent |
+
+## The guard
+
+`ServerClasspathLinkageSpec` (two cases, about 10 s, runs with the backend suite):
+
+1. reads every class and configuration file the server ships and fails on a mention of a class only the test classpath
+   has. Six reviewed cases, each with its reason; a new one fails, and so does a reviewed line nothing mentions any more;
+2. loads and verifies every class of the backend, Slick, Pekko, parboiled, spray-json and scala-bcrypt on the server's
+   classpath alone.
+
+Both are red without `scala-reflect` (`linkage-red.txt`). It cannot see a class name built at run time, or a library that
+neither classpath has and that only a method call reaches.
+
+## Jar differences that are not a library change
+
+- Service files (`raw/services-diff.txt`): those that left belong to Spark, Jersey/HK2, Jetty, log4j, ORC and
+  `jcl-over-slf4j` (the Commons Logging factory, see the probe), plus `javax.annotation.processing.Processor` (compile
+  time) and `java.time.chrono.Chronology` (threeten-extra's extra calendars; main never asks for a chronology).
+- `...databind.Module` no longer lists `DefaultScalaModule` (jackson-module-scala was Spark's). The log encoder loads
+  modules from that file. No log call passes structured arguments, and both `ObjectMapper`s in main are tree-model only.
+- `...BlockHoundIntegration` no longer lists netty's entry (netty was Spark's); grpc's shaded one stays. A test-tool hook.
+- `javax/annotation/Resource$AuthenticationType.class` comes from `javax.annotation-api` 1.3.2 instead of
+  `jakarta.annotation-api` 1.3.5 (two jars carried it; assembly takes the first). Same enum.
+- `application.conf` differs by the removed `spark {}` block only.
 
 ## The 33 pins
 
@@ -83,4 +128,4 @@ hold: `zstd-jni`. `dependencyOverrides` now has 11 lines.
 ## Advisory scan
 
 `raw/osv.txt`: osv-scanner 2.5.1 (the version CI pins) with `backend/osv-scanner.toml`, which suppresses nothing:
-0 findings over 252 packages before and over 136 after.
+0 findings over 252 packages before and over 137 after.
