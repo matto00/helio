@@ -1,0 +1,11 @@
+ServerClasspathLinkageSpec without the scala-reflect dependency (testOnly; runner lines, the failure list cut at 900 characters):
+[info] - should link every class of the backend and of the Scala libraries it builds on *** FAILED ***
+[info]   ArraySeq("slick.lifted.ShapedValue$$anonfun$1: java.lang.NoClassDefFoundError: scala/reflect/macros/blackbox/Context", "slick.lifted.ShapedValue$$typecreator1$1: java.lang.NoClassDefFoundError: scala/reflect/api/TypeCreator", "slick.lifted.ShapedValue$: java.lang.NoClassDefFoundError: scala/reflect/api/Trees$TreeApi", "slick.lifted.TableQueryMacroImpl$$treecreator1$1: java.lang.NoClassDefFoundError: scala/reflect/api/TreeCreator", "slick.lifted.TableQueryMacroImpl$$typecreator1$1: java.lang.NoClassDefFoundError: scala/reflect/api/TypeCreator", "slick.lifted.TableQueryMacroImpl$$typecreator2$1: java.lang.NoClassDefFoundError: scala/reflect/api/TypeCreator", "slick.lifted.TableQueryMacroImpl$$typecreator4$1: java.lang.NoClassDefFoundError: scala/reflect/api/TypeCreator", "slick.lifted.TableQueryMacroImpl$: java.lang.NoClassDefFoundError: scala/reflect/api/TypeCreator", "org.apache
+--
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+
+With it:
+[info] - should link every class of the backend and of the Scala libraries it builds on
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0

@@ -129,6 +129,13 @@ lazy val root = (project in file("."))
       "--add-opens=java.base/java.lang=ALL-UNNAMED",
       "--add-opens=java.base/java.util=ALL-UNNAMED"
     ) ++ Def.uncached(LocalJvmHeap.options(sys.env)),
+    // HEL-2309: the class path the SERVER gets, for ServerClasspathLinkageSpec. The test class path is larger, and a
+    // library a test dependency brings hides that the server lacks it.
+    Test / javaOptions += Def.uncached {
+      val converter = fileConverter.value
+      val entries   = (Compile / dependencyClasspath).value.map(entry => converter.toPath(entry.data).toString)
+      s"-Dhelio.serverClasspath=${entries.mkString(java.io.File.pathSeparator)}"
+    },
     // HEL-924: bound concurrent embedded-postgres instances during `sbt test`.
     //
     // Root cause (probe-confirmed via ~110 repeated `testOnly` runs against every
@@ -236,6 +243,11 @@ lazy val root = (project in file("."))
       "org.codehaus.janino" % "janino" % "3.1.12",
       "com.typesafe.slick" %% "slick" % "3.5.2",
       "com.typesafe.slick" %% "slick-hikaricp" % "3.5.2",
+      // HEL-2309: needed at RUN time and declared by nothing else. Slick keeps macro code in classes the server loads
+      // (`slick.lifted.ShapedValue`), so the byte code verifier loads `scala.reflect` types; without this jar the server
+      // died on a query using `getOrElse`. Spark used to bring it, and a test dependency still does, so no spec that runs
+      // on the test class path can miss it (ServerClasspathLinkageSpec reads the server's).
+      "org.scala-lang" % "scala-reflect" % scalaVersion.value,
       // HEL-452: 42.7.13 clears GHSA-98qh-xjc8-98pq, GHSA-hq9p-pm7w-8p54, GHSA-j92g-9f8w-j867.
       "org.postgresql" % "postgresql" % "42.7.13",
       "org.flywaydb" % "flyway-core" % "10.20.1",

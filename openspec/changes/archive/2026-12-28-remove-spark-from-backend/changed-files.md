@@ -43,6 +43,7 @@ Backend main
 Backend tests and fixtures
 
 - `backend/src/test/scala/com/helio/logging/JulBridgeSpec.scala` — new spec for the bridge
+- `backend/src/test/scala/com/helio/app/ServerClasspathLinkageSpec.scala` — new: links our classes and the Scala libraries on the server's class path
 - `backend/src/test/scala/com/helio/spark/TransitiveJarLinkageSpec.scala` — aircompressor through Parquet, lz4-java floor; ORC and ZooKeeper cases removed
 - `backend/src/test/scala/com/helio/spark/Lz4CodecSpec.scala` — deleted
 - `backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala` — deleted

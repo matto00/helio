@@ -15,11 +15,15 @@
 ## ADDED Requirements
 
 ### Requirement: The backend ships no Spark, and declares what its Parquet reader needs
-The backend's compile classpath SHALL contain no `org.apache.spark` artifact. The build SHALL declare directly every library the Parquet reader needs at run time that `parquet-hadoop` does not bring itself (`hadoop-client-api`, `hadoop-client-runtime` and `at.yawk.lz4:lz4-java`), because a missing one compiles and fails only when a file is read.
+The backend's compile classpath SHALL contain no `org.apache.spark` artifact. The build SHALL declare directly every library the Parquet reader needs at run time that `parquet-hadoop` does not bring itself (`hadoop-client-api`, `hadoop-client-runtime` and `at.yawk.lz4:lz4-java`), because a missing one compiles and fails only when a file is read. It SHALL likewise declare `org.scala-lang:scala-reflect`, which Slick needs at run time: without it the server's queries fail while every test on the larger test classpath passes.
 
 #### Scenario: SBOM has no Spark
 - **WHEN** `sbt generateSbom` is run in `backend/`
-- **THEN** `target/sbom.cdx.json` has no component in group `org.apache.spark`, and has `lz4-java`, and `hadoop-client-api` and `hadoop-client-runtime` at one matching version
+- **THEN** `target/sbom.cdx.json` has no component in group `org.apache.spark`, and has `lz4-java` and `scala-reflect`, and `hadoop-client-api` and `hadoop-client-runtime` at one matching version
+
+#### Scenario: The server's classpath links without the test dependencies
+- **WHEN** every class of the backend, Slick, Pekko and parboiled is linked on the compile classpath alone
+- **THEN** none fails with a missing class
 
 #### Scenario: The built image reads Parquet
 - **WHEN** the backend image is built and its Parquet read check is given a snappy, a zstd and an LZ4 file
