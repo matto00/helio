@@ -1,0 +1,10 @@
+before:
+inspect.Size=923193725
+ls=923MB
+save.gzip.bytes=375615561
+jar.bytes=328600958
+after:
+inspect.Size=635558436
+ls=636MB
+save.gzip.bytes=236996098
+jar.bytes=181777850

@@ -1,0 +1,40 @@
+META-INF/services entries (name, CRC): '<' before only or before version, '>' after version
+4c4
+< META-INF/services/com.fasterxml.jackson.databind.Module 8bccaa66
+---
+> META-INF/services/com.fasterxml.jackson.databind.Module 2b1f0d55
+12,15d11
+< META-INF/services/java.time.chrono.Chronology aa09b2f3
+< META-INF/services/javax.annotation.processing.Processor 157bff32
+< META-INF/services/javax.servlet.ServletContainerInitializer adeb8ec3
+< META-INF/services/javax.ws.rs.ext.RuntimeDelegate 17f28198
+19d14
+< META-INF/services/org.apache.commons.logging.LogFactory c7078a3a
+43,54d37
+< META-INF/services/org.apache.logging.log4j.core.util.ContextDataProvider ad4211d8
+< META-INF/services/org.apache.logging.log4j.message.ThreadDumpMessage$ThreadInfoFactory fd263330
+< META-INF/services/org.apache.logging.log4j.spi.Provider e10c87fa
+< META-INF/services/org.apache.logging.log4j.util.PropertySource d6875aac
+< META-INF/services/org.apache.orc.DataMask$Provider 5e2d760f
+< META-INF/services/org.apache.orc.impl.KeyProvider$Factory 1b5711d6
+< META-INF/services/org.apache.spark.deploy.history.EventFilterBuilder 9d6ff314
+< META-INF/services/org.apache.spark.security.HadoopDelegationTokenProvider 1551b359
+< META-INF/services/org.apache.spark.sql.jdbc.JdbcConnectionProvider ba3e22ce
+< META-INF/services/org.apache.spark.sql.sources.DataSourceRegister ec0db9f4
+< META-INF/services/org.apache.spark.status.AppHistoryServerPlugin a86faa5d
+< META-INF/services/org.apache.spark.status.protobuf.ProtobufSerDe ae020078
+56d38
+< META-INF/services/org.eclipse.jetty.http.HttpFieldPreEncoder 7c8b34e6
+58,65d39
+< META-INF/services/org.glassfish.hk2.extension.ServiceLocatorGenerator 8fb87549
+< META-INF/services/org.glassfish.jersey.innate.inject.spi.ExternalRegistrables fec662e5
+< META-INF/services/org.glassfish.jersey.internal.inject.InjectionManagerFactory 228ef157
+< META-INF/services/org.glassfish.jersey.internal.spi.AutoDiscoverable 95d46352
+< META-INF/services/org.glassfish.jersey.internal.spi.ForcedAutoDiscoverable 4f7c3aa7
+< META-INF/services/org.glassfish.jersey.model.internal.spi.ParameterServiceProvider 1bcaac41
+< META-INF/services/org.glassfish.jersey.servlet.spi.AsyncContextDelegateProvider 624ca212
+< META-INF/services/org.glassfish.jersey.servlet.spi.FilterUrlMappingsProvider da6c71c9
+68c42
+< META-INF/services/reactor.blockhound.integration.BlockHoundIntegration e96ac257
+---
+> META-INF/services/reactor.blockhound.integration.BlockHoundIntegration 1f567105

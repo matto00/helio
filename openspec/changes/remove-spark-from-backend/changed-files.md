@@ -1,0 +1,106 @@
+- `backend/build.sbt` — drop Spark and 23 pins; declare hadoop-client-api/-runtime, lz4-java, jul-to-slf4j; hold zstd-jni; drop server flags
+- `.claude/skills/helio-env-vars/SKILL.md` — Spark wording, flags or rules removed
+- `.github/dependabot.yml` — Spark wording, flags or rules removed
+- `Dockerfile` — Spark wording, flags or rules removed
+- `backend/.env.example` — Spark wording, flags or rules removed
+- `backend/osv-scanner.toml` — Spark wording, flags or rules removed
+- `backend/project/test-suite-weights.tsv` — Spark wording, flags or rules removed
+- `backend/src/main/resources/application.conf` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/api/ApiRoutes.scala` — drop the unused Spark argument
+- `backend/src/main/scala/com/helio/app/Main.scala` — install the bridge; no Spark session
+- `backend/src/main/scala/com/helio/domain/engine/ColumnSchemaInference.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/domain/engine/PipelineExecutionBackend.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/domain/model/DataSource.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/domain/steps/FilterStep.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/domain/steps/JoinColumnNaming.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/domain/steps/RenameStep.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineLastRunOps.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineLookupOps.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunInsertOps.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunLifecycleOps.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunRepository.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceReadOps.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceRepository.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceRowOps.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/logging/JulBridge.scala` — java.util.logging bridge and its spec
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineProposalService.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineRunExecutor.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineRunService.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineRunTerminalWrites.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/services/pipelines/ProposalCreateOps.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/spark/PipelineRunCache.scala` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/spark/README.md` — comments, rename to UnsupportedKinds, settings block removed
+- `backend/src/main/scala/com/helio/spark/SparkJobSubmitter.scala` — deleted with Spark
+- `backend/src/test/resources/hel578/README.md` — one constructor argument less, or a comment
+- `backend/src/test/resources/hel578/RecodeParquet.java` — LZ4 / LZ4_RAW fixtures and their rewriter
+- `backend/src/test/resources/hel578/types_lz4.parquet` — LZ4 / LZ4_RAW fixtures and their rewriter
+- `backend/src/test/resources/hel578/types_lz4_raw.parquet` — LZ4 / LZ4_RAW fixtures and their rewriter
+- `backend/src/test/scala/com/helio/api/ApiRoutesAclAndMeSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/ApiRoutesAlertHistoryWiringSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/ApiRoutesCorsErrorHandlingSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/ApiRoutesCorsExposeSourceBusySpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/ApiRoutesPipelineRunGuardSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/ApiRoutesSupport.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/ApiTokenAuthSupport.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/AuditMutationInstrumentationSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/AuditMutationInstrumentationSupport.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/ClientIpApiTreeSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/CspReportIpLimitApiTreeSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/InlineSourceLeakApiRoutesWiringSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/NodePayloadWiringSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/OutputHistoryPayloadsAvailableSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/SourceConfigEditRoutesSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/SqlTlsTokenEditSupport.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/TestHookRateLimitResetSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/http/ExistenceNotLeakedRoutesSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/http/MalformedBodyNoEchoSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/admin/AdminUsageRoutesSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/assistant/AssistantProposalOutcomeSpecBase.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/auth/EmailVerificationRoutesSupport.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/auth/LoginLockoutRoutesSupport.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/auth/MfaApiRoutesSupport.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/dashboards/DashboardPanelAclSupport.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/dashboards/PublicRouteOwnerIdLeakApiSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/firstrun/FirstRunRoutesFixture.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/firstrun/FirstRunRoutesSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/hooks/HookRoutesSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/mcp/McpRefreshFamilyRoutesSupport.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/panels/FormPanelRouteFixture.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/panels/FormSubmitRoutesSupport.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineApplyProposalRollbackSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineApplyProposalSpecBase.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/proposals/ApplyProposalSpecBase.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/proposals/CombinedApplyProposalRollbackConnectorSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/proposals/CombinedApplyProposalSpecBase.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/sources/DataSourceDeleteAutoConnectorRoutesSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesFixtures.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/sources/UploadRoutesSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/api/routes/telemetry/ProductEventRoutesSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/logging/JulBridgeSpec.scala` — java.util.logging bridge and its spec
+- `backend/src/test/scala/com/helio/services/patchsets/RefinementWiredHostGateSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/services/sources/GoogleSheetsSourceFlowSpec.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/services/sources/formats/ParquetRowsSpec.scala` — LZ4 and LZ4_RAW cases
+- `backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSupport.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/spark/Lz4CodecSpec.scala` — deleted with Spark
+- `backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala` — deleted with Spark
+- `backend/src/test/scala/com/helio/spark/SparkJobSubmitterSubmitSpec.scala` — deleted with Spark
+- `backend/src/test/scala/com/helio/spark/SparkStaticDatasetSupport.scala` — deleted with Spark
+- `backend/src/test/scala/com/helio/spark/TransitiveJarLinkageSpec.scala` — aircompressor via Parquet LZ4_RAW; lz4-java floor
+- `backend/src/test/scala/com/helio/testsupport/AskApiHarness.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/testsupport/CorsExposeApiBase.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/testsupport/OutputInsightApiHarness.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/testsupport/TwoUserRlsApiFixture.scala` — one constructor argument less, or a comment
+- `backend/src/test/scala/com/helio/testsupport/twitch/TwitchFixture.scala` — one constructor argument less, or a comment
+- `docs/README.md` — Spark wording, flags or rules removed
+- `docs/compute-expression-grammar.md` — Spark wording, flags or rules removed
+- `docs/dependency-management.md` — Spark wording, flags or rules removed
+- `docs/spark-setup.md` — deleted with Spark
+- `helio-mcp/scripts/isolatedBackend.ts` — Spark wording, flags or rules removed
+- `helio-mcp/src/helioApi/types.ts` — Spark wording, flags or rules removed
+- `infra/docker-compose.spark.yml` — deleted with Spark
+- `openspec/specs/backend-dependency-security/spec.md` — Spark wording, flags or rules removed
+- `openspec/specs/spark-query-benchmark/spec.md` — deleted with Spark
+- `openspec/specs/spark-query-pushdown/spec.md` — deleted with Spark
+- `schemas/pipelines/pipeline-summary.schema.json` — Spark wording, flags or rules removed
+- `scripts/check-dependabot-groups.selftest.mjs` — Spark wording, flags or rules removed

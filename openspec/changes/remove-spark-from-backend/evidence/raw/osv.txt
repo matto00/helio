@@ -1,0 +1,5 @@
+before: findings=0
+Scanned osv/sbom-before.cdx.json file and found 252 packages
+after: findings=0
+Scanned osv/sbom-after.cdx.json file and found 136 packages
+osv-scanner 2.5.1, --config=backend/osv-scanner.toml (no suppressions)

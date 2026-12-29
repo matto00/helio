@@ -1,0 +1,19 @@
+healthy = true
+jul.root.handlers = org.slf4j.bridge.SLF4JBridgeHandler
+jul.root.level = INFO
+commonsLogging.factory = org.apache.commons.logging.impl.Slf4jLogFactory
+commonsLogging.log = org.apache.commons.logging.impl.Slf4jLogFactory$Slf4jLocationAwareLog
+systemPropertyNames = [file.encoding, file.separator, java.class.path, java.class.version, java.home, java.io.tmpdir, java.library.path, java.runtime.name, java.runtime.version, java.specification.name, java.specification.vendor, java.specification.version, java.vendor, java.vendor.url, java.vendor.url.bug, java.version, java.version.date, java.vm.compressedOopsMode, java.vm.info, java.vm.name, java.vm.specification.name, java.vm.specification.vendor, java.vm.specification.version, java.vm.vendor, java.vm.version, jdk.debug, line.separator, native.encoding, os.arch, os.name, os.version, path.separator, polyglot.engine.WarnInterpreterOnly, stderr.encoding, stdout.encoding, sun.arch.data.model, sun.boot.library.path, sun.cpu.endian, sun.io.unicode.encoding, sun.java.command, sun.java.launcher, sun.jnu.encoding, sun.management.compiler, user.country, user.dir, user.home, user.language, user.name, user.timezone]
+urlHandler.hdfs = java.net.MalformedURLException: unknown protocol: hdfs
+defaultUncaughtExceptionHandler = none
+securityProviders = [010:JdkLDAP, 01:SUN, 02:SunRsaSign, 03:SunEC, 04:SunJSSE, 05:SunJCE, 06:SunJGSS, 07:SunSASL, 08:XMLDSig, 09:SunPCSC, 11:JdkSASL, 12:SunPKCS11]
+xml.DocumentBuilderFactory = com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderFactoryImpl
+xml.SAXParserFactory = com.sun.org.apache.xerces.internal.jaxp.SAXParserFactoryImpl
+xml.TransformerFactory = com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl
+xml.XMLInputFactory = org.apache.hadoop.shaded.com.ctc.wstx.stax.WstxInputFactory
+xml.XMLOutputFactory = org.apache.hadoop.shaded.com.ctc.wstx.stax.WstxOutputFactory
+xml.XPathFactory = com.sun.org.apache.xpath.internal.jaxp.XPathFactoryImpl
+xml.SchemaFactory = com.sun.org.apache.xerces.internal.jaxp.validation.XMLSchemaFactory
+threadNames = [Common-Cleaner, Finalizer, ForkJoinPool.commonPool-worker-N, HttpClient-N-SelectorManager, HttpClient-N-Worker-N, Notification Thread, PostgreSQL-JDBC-Cleaner, Reference Handler, Signal Dispatcher, helio-main, helio-pekko.actor.default-dispatcher-N, helio-pekko.actor.internal-dispatcher-N, helio-pekko.io.pinned-dispatcher-N, helio-scheduler-N, helio.db connection adder, helio.db housekeeper, helio.db.privileged connection adder, helio.db.privileged housekeeper, helio.db.privileged-N, main, mysql-cj-abandoned-connection-cleanup, pipeline-run-notify-listener]
+{"@timestamp":"2026-12-28T17:42:42.525032046-08:00","@version":"1","message":"HEL2309-PROBE-WARNING through java.util.logging","logger_name":"hel2309.probe","thread_name":"main","severity":"WARN","level_value":30000}
+{"@timestamp":"2026-12-28T17:42:42.525032046-08:00","@version":"1","message":"HEL2309-PROBE-WARNING through java.util.logging","logger_name":"hel2309.probe","thread_name":"main","severity":"WARN","level_value":30000}

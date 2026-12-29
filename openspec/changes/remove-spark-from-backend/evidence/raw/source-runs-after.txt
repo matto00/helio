@@ -1,0 +1,12 @@
+RESULT dataset+join: http=200 rowCount=3 rows=[{"status":"ok","n":1,"label":"Good"},{"status":"late","n":2,"label":"Slow"},{"status":"ok","n":3,"label":"Good"}]
+RESULT dataset+compute: http=200 rowCount=3 rows=[{"status":"ok","n":1,"double":2},{"status":"late","n":2,"double":4},{"status":"ok","n":3,"double":6}]
+RESULT dataset+aggregate: http=200 rowCount=2 rows=[{"status":"late","c":1},{"status":"ok","c":2}]
+RESULT dataset+upsertsource: http=200 rowCount=3 rows=[{"status":"ok","n":1},{"status":"late","n":2},{"status":"ok","n":3}]
+RESULT csv: http=200 rowCount=3 rows=[{"status":"ok","n":"1","when":"2026-01-02"},{"status":"late","n":"2.5","when":"2026-01-03"},{"status":null,"n":"3","when":null}]
+RESULT text: http=200 rowCount=1 rows=[{"content":"# Title\n\nFirst line.\nSecond line.\n","filename":"<id>.md","sizeBytes":34}]
+RESULT pdf: http=200 rowCount=1 rows=[{"sizeBytes":592,"characterCount":17,"pageCount":1,"filename":"<id>.pdf","content":"HEL-2309 pdf line","pageNumber":1}]
+RESULT image: http=200 rowCount=1 rows=[{"sizeBytes":70,"height":1,"mimeType":"image/png","filename":"<id>.png","content":{"storageKey":"image/<id>.png","mimeType":"image/png","filename":"<id>.png","sizeBytes":70},"width":1}]
+RESULT webhook-delivery: http=200 body={"receivedAt":"<time>","rowCount":2}
+RESULT webhook: http=200 rowCount=2 rows=[{"a":1,"b":"x"},{"a":2,"b":"y"}]
+RESULT rest_api-on-loopback: http=400 "connectorId is required — a bare url is no longer accepted on POST /api/sources. Create a Connector first (POST /api/connectors), then pass its id as connectorId."
+RESULT sql-on-loopback: http=400 "Egress refused: Host '127.0.0.1' resolves to a disallowed address"

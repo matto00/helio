@@ -1,0 +1,116 @@
+com.clearspring.analytics:stream <- spark-core_2.13, spark-sql_2.13
+com.esotericsoftware:kryo-shaded <- spark-core_2.13, spark-sql_2.13
+com.esotericsoftware:minlog <- spark-core_2.13, spark-sql_2.13
+com.fasterxml.jackson.module:jackson-module-scala_2.13 <- spark-core_2.13, spark-sql_2.13
+com.google.crypto.tink:tink <- spark-core_2.13, spark-sql_2.13
+com.google.flatbuffers:flatbuffers-java <- spark-sql_2.13
+com.ning:compress-lzf <- spark-core_2.13, spark-sql_2.13
+com.thoughtworks.paranamer:paranamer <- spark-core_2.13, spark-sql_2.13
+com.twitter:chill-java <- spark-core_2.13, spark-sql_2.13
+com.twitter:chill_2.13 <- spark-core_2.13, spark-sql_2.13
+com.univocity:univocity-parsers <- spark-sql_2.13
+commons-collections:commons-collections <- spark-core_2.13, spark-sql_2.13
+commons-io:commons-io <- spark-core_2.13, spark-sql_2.13
+io.dropwizard.metrics:metrics-core <- spark-core_2.13, spark-sql_2.13
+io.dropwizard.metrics:metrics-graphite <- spark-core_2.13, spark-sql_2.13
+io.dropwizard.metrics:metrics-jmx <- spark-core_2.13, spark-sql_2.13
+io.dropwizard.metrics:metrics-json <- spark-core_2.13, spark-sql_2.13
+io.dropwizard.metrics:metrics-jvm <- spark-core_2.13, spark-sql_2.13
+io.netty:netty-all <- spark-core_2.13, spark-sql_2.13
+io.netty:netty-buffer <- spark-core_2.13, spark-sql_2.13
+io.netty:netty-codec <- spark-core_2.13, spark-sql_2.13
+io.netty:netty-codec-http <- spark-core_2.13, spark-sql_2.13
+io.netty:netty-codec-http2 <- spark-core_2.13, spark-sql_2.13
+io.netty:netty-codec-socks <- spark-core_2.13, spark-sql_2.13
+io.netty:netty-common <- spark-core_2.13, spark-sql_2.13
+io.netty:netty-handler <- spark-core_2.13, spark-sql_2.13
+io.netty:netty-handler-proxy <- spark-core_2.13, spark-sql_2.13
+io.netty:netty-resolver <- spark-core_2.13, spark-sql_2.13
+io.netty:netty-transport <- spark-core_2.13, spark-sql_2.13
+io.netty:netty-transport-classes-epoll <- spark-core_2.13, spark-sql_2.13
+io.netty:netty-transport-classes-kqueue <- spark-core_2.13, spark-sql_2.13
+io.netty:netty-transport-native-epoll <- spark-core_2.13, spark-sql_2.13
+io.netty:netty-transport-native-kqueue <- spark-core_2.13, spark-sql_2.13
+io.netty:netty-transport-native-unix-common <- spark-core_2.13, spark-sql_2.13
+jakarta.annotation:jakarta.annotation-api <- spark-core_2.13, spark-sql_2.13
+jakarta.servlet:jakarta.servlet-api <- spark-core_2.13, spark-sql_2.13
+jakarta.validation:jakarta.validation-api <- spark-core_2.13, spark-sql_2.13
+jakarta.ws.rs:jakarta.ws.rs-api <- spark-core_2.13, spark-sql_2.13
+javax.activation:activation <- spark-core_2.13, spark-sql_2.13
+joda-time:joda-time <- spark-core_2.13, spark-sql_2.13
+net.razorvine:pickle <- spark-core_2.13, spark-sql_2.13
+net.sf.py4j:py4j <- spark-core_2.13, spark-sql_2.13
+org.antlr:antlr4-runtime <- spark-sql_2.13
+org.apache.arrow:arrow-format <- spark-sql_2.13
+org.apache.arrow:arrow-memory-core <- spark-sql_2.13
+org.apache.arrow:arrow-memory-netty <- spark-sql_2.13
+org.apache.arrow:arrow-vector <- spark-sql_2.13
+org.apache.avro:avro <- spark-core_2.13, spark-sql_2.13
+org.apache.avro:avro-ipc <- spark-core_2.13, spark-sql_2.13
+org.apache.avro:avro-mapred <- spark-core_2.13, spark-sql_2.13
+org.apache.commons:commons-collections4 <- spark-core_2.13, spark-sql_2.13
+org.apache.commons:commons-compress <- spark-core_2.13, spark-sql_2.13
+org.apache.commons:commons-crypto <- spark-core_2.13, spark-sql_2.13
+org.apache.commons:commons-lang3 <- spark-core_2.13, spark-sql_2.13
+org.apache.commons:commons-math3 <- spark-core_2.13, spark-sql_2.13
+org.apache.commons:commons-text <- spark-core_2.13, spark-sql_2.13
+org.apache.curator:curator-client <- spark-core_2.13, spark-sql_2.13
+org.apache.curator:curator-framework <- spark-core_2.13, spark-sql_2.13
+org.apache.curator:curator-recipes <- spark-core_2.13, spark-sql_2.13
+org.apache.datasketches:datasketches-java <- spark-sql_2.13
+org.apache.datasketches:datasketches-memory <- spark-sql_2.13
+org.apache.hive:hive-storage-api <- spark-sql_2.13
+org.apache.ivy:ivy <- spark-core_2.13, spark-sql_2.13
+org.apache.logging.log4j:log4j-1.2-api <- spark-core_2.13, spark-sql_2.13
+org.apache.logging.log4j:log4j-api <- spark-core_2.13, spark-sql_2.13
+org.apache.logging.log4j:log4j-core <- spark-core_2.13, spark-sql_2.13
+org.apache.orc:orc-core <- spark-sql_2.13
+org.apache.orc:orc-mapreduce <- spark-sql_2.13
+org.apache.orc:orc-shims <- spark-sql_2.13
+org.apache.spark:spark-catalyst_2.13 <- spark-sql_2.13
+org.apache.spark:spark-common-utils_2.13 <- spark-core_2.13, spark-sql_2.13
+org.apache.spark:spark-core_2.13 <- spark-core_2.13, spark-sql_2.13
+org.apache.spark:spark-kvstore_2.13 <- spark-core_2.13, spark-sql_2.13
+org.apache.spark:spark-launcher_2.13 <- spark-core_2.13, spark-sql_2.13
+org.apache.spark:spark-network-common_2.13 <- spark-core_2.13, spark-sql_2.13
+org.apache.spark:spark-network-shuffle_2.13 <- spark-core_2.13, spark-sql_2.13
+org.apache.spark:spark-sketch_2.13 <- spark-sql_2.13
+org.apache.spark:spark-sql-api_2.13 <- spark-sql_2.13
+org.apache.spark:spark-sql_2.13 <- spark-sql_2.13
+org.apache.spark:spark-tags_2.13 <- spark-core_2.13, spark-sql_2.13
+org.apache.spark:spark-unsafe_2.13 <- spark-core_2.13, spark-sql_2.13
+org.apache.xbean:xbean-asm9-shaded <- spark-core_2.13, spark-sql_2.13
+org.apache.zookeeper:zookeeper <- spark-core_2.13, spark-sql_2.13
+org.apache.zookeeper:zookeeper-jute <- spark-core_2.13, spark-sql_2.13
+org.fusesource.leveldbjni:leveldbjni-all <- spark-core_2.13, spark-sql_2.13
+org.glassfish.hk2.external:aopalliance-repackaged <- spark-core_2.13, spark-sql_2.13
+org.glassfish.hk2.external:jakarta.inject <- spark-core_2.13, spark-sql_2.13
+org.glassfish.hk2:hk2-api <- spark-core_2.13, spark-sql_2.13
+org.glassfish.hk2:hk2-locator <- spark-core_2.13, spark-sql_2.13
+org.glassfish.hk2:hk2-utils <- spark-core_2.13, spark-sql_2.13
+org.glassfish.hk2:osgi-resource-locator <- spark-core_2.13, spark-sql_2.13
+org.glassfish.jersey.containers:jersey-container-servlet <- spark-core_2.13, spark-sql_2.13
+org.glassfish.jersey.containers:jersey-container-servlet-core <- spark-core_2.13, spark-sql_2.13
+org.glassfish.jersey.core:jersey-client <- spark-core_2.13, spark-sql_2.13
+org.glassfish.jersey.core:jersey-common <- spark-core_2.13, spark-sql_2.13
+org.glassfish.jersey.core:jersey-server <- spark-core_2.13, spark-sql_2.13
+org.glassfish.jersey.inject:jersey-hk2 <- spark-core_2.13, spark-sql_2.13
+org.javassist:javassist <- spark-core_2.13, spark-sql_2.13
+org.jetbrains:annotations <- spark-sql_2.13
+org.json4s:json4s-ast_2.13 <- spark-core_2.13, spark-sql_2.13
+org.json4s:json4s-core_2.13 <- spark-core_2.13, spark-sql_2.13
+org.json4s:json4s-jackson_2.13 <- spark-core_2.13, spark-sql_2.13
+org.json4s:json4s-scalap_2.13 <- spark-core_2.13, spark-sql_2.13
+org.objenesis:objenesis <- spark-core_2.13, spark-sql_2.13
+org.roaringbitmap:RoaringBitmap <- spark-core_2.13, spark-sql_2.13
+org.roaringbitmap:shims <- spark-core_2.13, spark-sql_2.13
+org.rocksdb:rocksdbjni <- spark-core_2.13, spark-sql_2.13
+org.scala-lang.modules:scala-collection-compat_2.13 <- spark-core_2.13, spark-sql_2.13
+org.scala-lang.modules:scala-parallel-collections_2.13 <- spark-core_2.13, spark-sql_2.13
+org.scala-lang.modules:scala-parser-combinators_2.13 <- spark-sql_2.13
+org.scala-lang.modules:scala-xml_2.13 <- spark-core_2.13, spark-sql_2.13
+org.scala-lang:scala-reflect <- spark-core_2.13, spark-sql_2.13
+org.slf4j:jcl-over-slf4j <- spark-core_2.13, spark-sql_2.13
+org.threeten:threeten-extra <- spark-sql_2.13
+org.tukaani:xz <- spark-core_2.13, spark-sql_2.13
+oro:oro <- spark-core_2.13, spark-sql_2.13
