@@ -8,3 +8,8 @@ inspect.Size=635558436
 ls=636MB
 save.gzip.bytes=236996098
 jar.bytes=181777850
+merged (b596d5c6a):
+inspect.Size=636668151
+ls=637MB
+save.gzip.bytes=237519909
+jar.bytes=182340630

@@ -49,8 +49,8 @@ both jars, whose whole decoded JSON is compared byte for byte. None, snappy, gzi
 pages, delta, 2,000 rows and 500-row LZ4 files read the same; brotli and the encrypted file are refused with the same
 exit code and message.
 
-CI's image job reads `types_snappy` and `types_zstd` only. `LZ4`, which needs `lz4-java`, is guarded by `ParquetRowsSpec`
-and `TransitiveJarLinkageSpec`.
+CI's image job reads `types_snappy`, `types_zstd` and, since the last commit of this change, `types_lz4`, the codec that
+needs `lz4-java`. It is also guarded by `ParquetRowsSpec` and `TransitiveJarLinkageSpec`.
 
 ## Source types on the packaged jar (`raw/source-runs-*.txt`)
 
@@ -80,6 +80,48 @@ Once, on `b33dbbdbf`, in 6 shards through `gate-run.sh` (`backend-shard-0` to `-
 The two D7 commands print: this change's comment in `build.sbt`; V106 and V135; `com/helio/spark/README.md`; the local
 `spark` value in `OutputHistoryRoutesSpec`; and, until the deltas are applied at archive, the live specs under
 `openspec/specs/` that this change modifies. The second command prints nothing outside `openspec/specs/`.
+
+## After merging main (HEL-609 with V176, HEL-2275 with V177)
+
+The sections above were measured on `b33dbbdbf`. `main` (`43f1d4a9e`) was then merged once (`c88c3fc44`, no conflict),
+and `b596d5c6a` added the CI read. The following was repeated on `b596d5c6a`.
+
+**Does the merged code use anything Spark brought?**
+
+- `sbt Test/compile` passes: main compiles against the compile classpath, which has none of the removed libraries.
+- `jdeps` over the new jar, same filter as in `libraries.md`: 3,981 lost references before and after the merge, none new,
+  none from `com.helio`.
+- The lines the merge added under `backend/src` import nothing from a removed library, load no class by name and name no
+  removed package in a string. The one import of a removed package anywhere, `scala.reflect.runtime` in
+  `PatchSetPreviewOutputContextSpec`, was on the base already and is test code (a test dependency brings it).
+- `SparkJobSubmitter`, `SparkStaticDataset` and `Lz4CodecSpec`: only in the live spec `rls-privileged-bypass`, which this
+  change's delta rewrites at archive. The first D7 command prints the same lines as before.
+
+**Image and jar** (image built from a clean detached worktree; lane database dropped and recreated first)
+
+| | before (`187364658`) | merged (`b596d5c6a`) |
+| --- | --- | --- |
+| image, unpacked | 923 MB | 637 MB |
+| image, gzipped | 376 MB | 238 MB |
+| backend jar | 329 MB | 182 MB |
+| shipped libraries | 252 | 136 |
+| osv-scanner findings | 0 | 0 |
+
+The image, run as built (its entrypoint, no added flag, host network, placeholder settings), was healthy 3.0 s after
+`docker run` on an empty database, having applied the migrations up to V177.
+
+**Parquet** (`raw/parquet-merged.txt`): the CI step's own command on this image reads `types_snappy`, `types_zstd` and
+`types_lz4` with `rows=3`; none and `LZ4_RAW` read too and brotli is refused. The merged jar's child decodes none,
+snappy, zstd, LZ4, `LZ4_RAW` and brotli byte for byte as the base jar did.
+
+**Source types** (`raw/source-runs-merged.txt`): the same runs against the image give the same results, plus HEL-609's
+path on an incremental webhook source with a row key and repeated-delivery skipping: three deliveries answered 200, one
+row replaced, one repeated delivery left out, two rows read by the run. No class-loading error in the server log.
+
+**Full suite** on `b596d5c6a`, 6 shards through `gate-run.sh` (`merged-shard-0` to `-5`): 16,839 succeeded, 0 failed,
+27 canceled, 1,582 suites.
+
+The process probe (D3) was not repeated: the merge changes no library.
 
 ## For the PR: watch on the first deploy
 

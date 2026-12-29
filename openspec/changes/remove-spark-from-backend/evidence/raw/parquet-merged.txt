@@ -1,0 +1,15 @@
+# the ci.yml 'Read Parquet in the built image' command, on helio-hel2309:after built from b596d5c6a
+types_snappy: rows=3
+types_zstd: rows=3
+types_lz4: rows=3
+# further codecs, same command
+types_none: rows=3
+types_lz4_raw: rows=3
+types_brotli: error=The Parquet object uses a Parquet feature that is not supported (for example a codec such as brotli, or encryption)
+# merged jar ParquetChildMain against the base jar's decoded output
+types_none: exit 0, identical
+types_snappy: exit 0, identical
+types_zstd: exit 0, identical
+types_lz4: exit 0, identical
+types_lz4_raw: exit 0, identical
+types_brotli: exit 12, identical

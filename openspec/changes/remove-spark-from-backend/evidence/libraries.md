@@ -1,6 +1,7 @@
 # Libraries, before and after
 
-Before = SBOM of the base `187364658`, after = SBOM of `b33dbbdbf` (`sbt generateSbom`, compile classpath).
+Before = SBOM of the base `187364658`, after = SBOM of `b33dbbdbf` (`sbt generateSbom`, compile classpath). After the
+merge of `main` (`43f1d4a9e`, HEL-609 and HEL-2275) the SBOM of `b596d5c6a` is the same 136 lines.
 
 ## Totals
 
@@ -38,11 +39,14 @@ Service files (`raw/services-diff.txt`): those that left belong to Spark, Jersey
 `jcl-over-slf4j` (the Commons Logging factory, see the probe), plus `javax.annotation.processing.Processor` (compile
 time), and `java.time.chrono.Chronology` (threeten-extra's extra calendars; main never asks for a chronology).
 
-Two differences in the merged jar that are not a library change:
+Three differences in the assembled jar that are not a library change:
 
 - `META-INF/services/com.fasterxml.jackson.databind.Module` no longer lists `DefaultScalaModule` (jackson-module-scala was
   Spark's). The log encoder loads modules from that file. No log call passes structured arguments, and both
   `ObjectMapper`s in main are tree-model only.
+- `META-INF/services/reactor.blockhound.integration.BlockHoundIntegration` no longer lists
+  `io.netty.util.internal.Hidden$NettyBlockHoundIntegration` (netty was Spark's); grpc's shaded netty entry stays. It is
+  a hook for the BlockHound test tool, which the backend does not use.
 - `javax/annotation/Resource$AuthenticationType.class` now comes from `javax.annotation-api` 1.3.2 instead of
   `jakarta.annotation-api` 1.3.5 (two jars carried the same class; assembly takes the first). Same enum.
 
