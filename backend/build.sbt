@@ -129,12 +129,16 @@ lazy val root = (project in file("."))
       "--add-opens=java.base/java.lang=ALL-UNNAMED",
       "--add-opens=java.base/java.util=ALL-UNNAMED"
     ) ++ Def.uncached(LocalJvmHeap.options(sys.env)),
-    // HEL-2309: the class path the SERVER gets, for ServerClasspathLinkageSpec. The test class path is larger, and a
-    // library a test dependency brings hides that the server lacks it.
-    Test / javaOptions += Def.uncached {
+    // HEL-2309: the class path the SERVER gets and the test one, for ServerClasspathLinkageSpec. The test class path is
+    // larger, and a library a test dependency brings hides that the server lacks it.
+    Test / javaOptions ++= Def.uncached {
       val converter = fileConverter.value
-      val entries   = (Compile / dependencyClasspath).value.map(entry => converter.toPath(entry.data).toString)
-      s"-Dhelio.serverClasspath=${entries.mkString(java.io.File.pathSeparator)}"
+      val server    = (Compile / dependencyClasspath).value.map(entry => converter.toPath(entry.data).toString)
+      val test      = (Test / dependencyClasspath).value.map(entry => converter.toPath(entry.data).toString)
+      Seq(
+        s"-Dhelio.serverClasspath=${server.mkString(java.io.File.pathSeparator)}",
+        s"-Dhelio.testClasspath=${test.mkString(java.io.File.pathSeparator)}"
+      )
     },
     // HEL-924: bound concurrent embedded-postgres instances during `sbt test`.
     //
