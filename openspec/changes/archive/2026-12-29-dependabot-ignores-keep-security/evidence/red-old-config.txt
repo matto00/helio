@@ -1,0 +1,11 @@
+$ node scripts/check-dependabot-groups.mjs   # new rules.mjs, .github/dependabot.yml unchanged, HEAD 2a139f213
+check-dependabot-groups: FAILED
+
+  - ignore rule "typescript" of the npm block uses versions, which hides security fixes — use update-types
+  - ignore rule "eslint" of the npm block uses versions, which hides security fixes — use update-types
+  - ignore rule "@eslint/js" of the npm block uses versions, which hides security fixes — use update-types
+  - ignore rule "js-yaml" of the npm block uses versions, which hides security fixes — use update-types
+  - ignore rule "react-grid-layout" of the npm block uses versions, which hides security fixes — use update-types
+
+5 problem(s). See docs/dependency-management.md and the comments in .github/dependabot.yml.
+exit status: 1

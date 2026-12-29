@@ -10,8 +10,9 @@ version: 2
 # - A family group has no `update-types`: its packages move together, majors
 #   included. Every other group takes only minor and patch.
 # - No group sets `applies-to`, so security updates are never grouped with these.
-# - In `ignore`, `update-types` leaves security updates alone. `versions` hides
-#   them too: use `update-types` for every new rule.
+# - In `ignore`, `update-types` leaves security updates alone. That comes from
+#   dependabot-core's code (ignore_condition.rb); GitHub's docs do not state it.
+#   `versions` and `allow` can limit security updates: the check rejects both.
 updates:
   - package-ecosystem: "npm"
     directories: ["/", "/frontend", "/helio-mcp"]
@@ -25,30 +26,32 @@ updates:
       # HEL-1725: these majors broke every grouped PR that carried them
       # (ts-jest peers typescript <7; eslint-plugin-react peers eslint <=9).
       # Migration tracked in HEL-1726; remove these rules there.
+      # typescript 6 failed CI too (HEL-2295).
       - dependency-name: "typescript"
-        versions: [">=7"]
+        update-types: ["version-update:semver-major"]
       - dependency-name: "eslint"
-        versions: [">=10"]
+        update-types: ["version-update:semver-major"]
       - dependency-name: "@eslint/js"
-        versions: [">=10"]
+        update-types: ["version-update:semver-major"]
       - dependency-name: "js-yaml"
-        versions: [">=5"]
+        update-types: ["version-update:semver-major"]
       # HEL-1728: react-grid-layout 2.3.0 regressed drag/resize: the item lags
       # until the pointer crosses half a grid step, then jumps (GridItem memo
       # #2240 plus the stable onDragStop from eb35b82c). Upstream:
       # https://github.com/react-grid-layout/react-grid-layout/issues/2303,
-      # fixed by PR #2304 (commit 1468c0f), unreleased as of 2026-11-17.
-      # Remove this rule once a release contains 1468c0f and
-      # the hel1573-motion-grid-chart-entrance spec's `chart: the entrance runs about the standard token ...` test passes 20/20 on it.
+      # fixed by PR #2304 (commit 1468c0f), released in 2.4.0.
+      # Remove this rule once the hel1573-motion-grid-chart-entrance spec's
+      # `chart: the entrance runs about the standard token ...` test passes 20/20
+      # on a release with the fix.
+      # Minor too, because the regression came in a minor. Security updates
+      # still arrive.
       - dependency-name: "react-grid-layout"
-        versions: [">=2.3.0"]
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
       # HEL-2295: held majors. To take one, remove its rule.
       # Failed CI:
       - dependency-name: "audit-ci"
         update-types: ["version-update:semver-major"]
       - dependency-name: "parse5"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
       # Follows the Node major we run (22):
       - dependency-name: "@types/node"

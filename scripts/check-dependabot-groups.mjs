@@ -10,8 +10,8 @@
 //   4. Every production dependency is in a family or in DECLARED_INDEPENDENT,
 //      so the family table cannot silently miss one.
 //   5. What GitHub would reject, or what would hide updates unseen, fails here:
-//      unknown or repeated keys, wrong values, a missing update block, and an
-//      `ignore` rule without `update-types` (five old `versions` rules aside).
+//      unknown or repeated keys, wrong values, a missing update block, an `ignore`
+//      rule without `update-types` or with `versions`, and an `allow` list.
 //
 // No YAML dependency, by design: this runs as a `.husky/pre-commit` gate in
 // linked worktrees where the root `node_modules` may be absent entirely. The

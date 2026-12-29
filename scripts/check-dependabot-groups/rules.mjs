@@ -68,16 +68,12 @@ const IGNORE_KEYS = new Set(["dependency-name", "update-types", "versions"]);
 const IGNORE_TYPES = new Set(
   ["major", "minor", "patch"].map((level) => `version-update:semver-${level}`),
 );
-// `versions` hides security fixes too. These npm rules did before the check; add none.
-const VERSIONS_RULES = new Set([
-  "typescript",
-  "eslint",
-  "@eslint/js",
-  "js-yaml",
-  "react-grid-layout",
-]);
-
+/** `versions` in an ignore rule, and an `allow` list, limit security updates too. */
 export function checkIgnore(block, errors) {
+  if ("allow" in block.update)
+    errors.push(
+      `the ${block.ecosystem} block sets allow, which can limit security updates — use ignore with update-types`,
+    );
   for (const entry of [block.update.ignore ?? []].flat()) {
     const rule = typeof entry === "object" && entry ? entry : {};
     const name = rule["dependency-name"];
@@ -96,8 +92,7 @@ export function checkIgnore(block, errors) {
       if (!IGNORE_TYPES.has(type))
         errors.push(`${at} lists update type "${type}" — GitHub rejects the file`);
     }
-    const oldRule = block.ecosystem === "npm" && VERSIONS_RULES.has(name);
-    if (rule.versions !== undefined && !oldRule)
+    if (rule.versions !== undefined)
       errors.push(`${at} uses versions, which hides security fixes — use update-types`);
     if (types.length === 0 && rule.versions === undefined)
       errors.push(`${at} has no update-types, so it hides every update, security fixes included`);

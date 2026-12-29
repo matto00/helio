@@ -1,0 +1,5 @@
+- `.github/dependabot.yml` — the five `versions` ignore rules now use `update-types`; one rule for `typescript`; header and `react-grid-layout` comments corrected
+- `scripts/check-dependabot-groups/rules.mjs` — no `versions` exception; a block with `allow` fails
+- `scripts/check-dependabot-groups.mjs` — header comment matches the rules
+- `scripts/check-dependabot-groups.selftest.mjs` — three new failing cases (nn, oo, pp); case (dd) is a level rule only; count 42
+- `docs/dependency-management.md` — held table, the "older rules" sentence, what a security fix in a held version does
