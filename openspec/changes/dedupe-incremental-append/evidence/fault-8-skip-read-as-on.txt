@@ -1,0 +1,29 @@
+== fault f8-skip-read-as-on
+diff --git a/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookStoreOps.scala b/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookStoreOps.scala
+index 138715519..32b8ac83f 100644
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookStoreOps.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookStoreOps.scala
+@@ -41,7 +41,7 @@ private[sources] trait DataSourceWebhookStoreOps { self: DataSourceRepository =>
+   private implicit val planResult: GetResult[WebhookPlan] = GetResult { r =>
+     val config = WebhookConfigCodec.decode(r.nextString())
+     val shape  = r.nextStringOption().map(WebhookShapeCodec.decode).getOrElse(StoredShape())
+-    WebhookPlan(config.incremental, shape.structPaths, shape.mapPaths, config.rowKey, config.skipRepeatedDeliveries)
++    WebhookPlan(config.incremental, shape.structPaths, shape.mapPaths, config.rowKey, true)
+   }
+ 
+   private def planOf(id: DataSourceId): DBIO[Option[WebhookPlan]] =
+exit 1
+[info] - should answer a repeat as accepted, change nothing and count it
+[info] - should store and count a delivery with no usable id
+[info] - should remember only accepted deliveries with rows
+[info] - should keep the newest 10,000 ids
+[info] - should forget the ids when turned off, and start from none when turned on
+[info] - should store a delivery sent twice twice *** FAILED ***
+[info]   1 was not equal to 2 (WebhookRepeatDeliverySpec.scala:93)
+[info] - should skip a redelivery only while the setting is on *** FAILED ***
+[info]   1 was not equal to 2 (WebhookRepeatSignedSpec.scala:36)
+[info] - should not take an id from an unverified request
+[info] - should skip a retried event by the id in the signed body, whatever the root selector *** FAILED ***
+[info]   1 was not equal to 2 (WebhookRepeatSignedSpec.scala:64)
+[info] - should store a corrected delivery under the id of one refused with 422
+[info] Tests: succeeded 7, failed 3, canceled 0, ignored 0, pending 0

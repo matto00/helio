@@ -14,12 +14,14 @@ const LIMIT_NOTICE_MS = 7 * 24 * 60 * 60 * 1000;
 /** The server keeps the last limit refusal until the secret is replaced; an old warning would read as current. */
 const recent = (iso: string) => Date.now() - Date.parse(iso) < LIMIT_NOTICE_MS;
 
-/** A stored result and the payload it stored carry the same time. An empty delivery in `incremental` mode stores none. */
-function resultText({ lastResult, lastDelivery }: WebhookTokenStatus): string {
+/** A stored result and the payload it stored carry the same time. An empty delivery in `incremental` mode stores none; one that added
+ *  nothing because its rows or id were known carries the time of `lastUnchangedAt` (HEL-609). */
+function resultText({ lastResult, lastDelivery, dedupe }: WebhookTokenStatus): string {
   if (!lastResult) return "No verified delivery yet.";
   const at = when(lastResult.at);
   switch (lastResult.result) {
     case "stored":
+      if (dedupe?.lastUnchangedAt === lastResult.at) return `Received ${at}, nothing new to add.`;
       return lastDelivery?.receivedAt === lastResult.at
         ? `Stored, ${at}.`
         : `Received ${at}, no rows.`;
@@ -36,6 +38,8 @@ interface SignedDeliveryDetailsProps {
   status: WebhookTokenStatus;
   onChange: (status: WebhookTokenStatus) => void;
   deliveriesOn: boolean;
+  /** HEL-609: with a row key the stored number is the rows kept, not the rows received. */
+  keyed: boolean;
 }
 
 export function SignedDeliveryDetails({
@@ -44,6 +48,7 @@ export function SignedDeliveryDetails({
   status,
   onChange,
   deliveriesOn,
+  keyed,
 }: SignedDeliveryDetailsProps) {
   const last = status.lastDelivery;
   return (
@@ -78,7 +83,7 @@ export function SignedDeliveryDetails({
       )}
       <p className="webhook-delivery__text">
         {last
-          ? `Last stored delivery: ${rows(last.rowCount)}, received ${when(last.receivedAt)}`
+          ? `Last stored delivery: ${rows(last.rowCount)}${keyed ? " added" : ""}, received ${when(last.receivedAt)}`
           : "Nothing stored yet."}
       </p>
       <p className="webhook-delivery__text">

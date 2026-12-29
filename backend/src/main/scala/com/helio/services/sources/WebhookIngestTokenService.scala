@@ -1,6 +1,6 @@
 package com.helio.services.sources
 
-import com.helio.api.protocols.sources.{WebhookLastDeliveryResponse, WebhookLastResultResponse, WebhookStoredRowsResponse,
+import com.helio.api.protocols.sources.{WebhookDedupeResponse, WebhookLastDeliveryResponse, WebhookLastResultResponse, WebhookStoredRowsResponse,
   WebhookTokenCreatedResponse, WebhookTokenStatusResponse}
 import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, WebhookSource}
@@ -84,13 +84,19 @@ final class WebhookIngestTokenService(
       dataSourceRepo.webhookTokenStatus(user, id).flatMap { case (token, delivery, stored) =>
         val lastDelivery = delivery.map(d => WebhookLastDeliveryResponse(d.receivedAt.toString, d.rowCount))
         val rows = WebhookStoredRowsResponse(stored.rowCount, stored.byteCount, stored.droppedRows, stored.lastDroppedAt.map(_.toString))
+        // HEL-609 D11: sent while a setting is on, and afterwards while a delivery that added nothing is on record.
+        val counts = stored.dedupe
+        val dedupe = Option.when(source.config.rowKey.isDefined || source.config.skipRepeatedDeliveries || counts.lastUnchangedAt.isDefined)(
+          WebhookDedupeResponse(counts.leftOutRows, counts.replacedRows, counts.rowsWithoutKey, counts.repeatedDeliveries,
+            counts.deliveriesWithoutId, counts.repeatsKnownSince.map(_.toString), counts.lastUnchangedAt.map(_.toString)))
         if (source.config.service.isEmpty)
           Future.successful(Right(WebhookTokenStatusResponse(
             active = token.isDefined,
             createdAt = token.map(_.createdAt.toString),
             lastUsedAt = token.flatMap(_.lastUsedAt).map(_.toString),
             lastDelivery = lastDelivery,
-            stored = rows
+            stored = rows,
+            dedupe = dedupe
           )))
         else
           dataSourceRepo.webhookSigningStatus(user, id).map { secret =>
@@ -105,7 +111,8 @@ final class WebhookIngestTokenService(
                 result <- s.lastResult
                 at     <- s.lastResultAt
               } yield WebhookLastResultResponse(result, at.toString, s.lastRefusal),
-              lastLimitedAt = secret.flatMap(_.lastLimitedAt).map(_.toString)
+              lastLimitedAt = secret.flatMap(_.lastLimitedAt).map(_.toString),
+              dedupe = dedupe
             ))
           }
       }

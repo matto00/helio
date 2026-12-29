@@ -58,6 +58,7 @@ object EmptyClusterList {
     persistence("V150DashboardWriteAccessMigrationSpec") -> Entry(OtherRoleOrDatabase),
     persistence("V170WebhookIngestNonSuperuserSpec") -> Entry(OtherRoleOrDatabase),
     persistence("V171TwitchGrantNonSuperuserSpec") -> Entry(OtherRoleOrDatabase),
+    persistence("V176WebhookRowKeysNonSuperuserSpec") -> Entry(OtherRoleOrDatabase),
     persistence("V172IncrementalSyncNonSuperuserSpec") -> Entry(OtherRoleOrDatabase),
     persistence("V173SigningSecretsNonSuperuserSpec") -> Entry(OtherRoleOrDatabase),
     persistence("auth/EmailLinkTokensRlsSpec") -> Entry(OtherRoleOrDatabase),

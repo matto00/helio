@@ -1,0 +1,20 @@
+MEASURE keep first, one-row store          memory reserved at the write: 4965 bytes
+MEASURE keep first new row, one-row store, series 1 n=100 lock median    17.7 ms p95    37.2 ms | WAL/100    0.48 MiB | table+TOAST/100    0.04 MiB
+MEASURE keep first new row, one-row store, series 2 n=100 lock median    15.0 ms p95    32.0 ms | WAL/100    0.51 MiB | table+TOAST/100    0.02 MiB
+MEASURE keep first new row, one-row store, series 3 n=100 lock median    15.9 ms p95    31.2 ms | WAL/100    0.50 MiB | table+TOAST/100    0.03 MiB
+MEASURE keep first new+known, one-row store n=100 lock median    16.6 ms p95    28.2 ms | WAL/100    0.57 MiB | table+TOAST/100    0.02 MiB
+MEASURE keep first, one-row store: stored payloads before 100 deliveries 10000, of them with text or hashes changed 0
+MEASURE keep last, one-row store           memory reserved at the write: 16777216 bytes
+MEASURE keep last new row, one-row store, series 1 n=100 lock median    16.8 ms p95    28.6 ms | WAL/100    0.52 MiB | table+TOAST/100    0.03 MiB
+MEASURE keep last new row, one-row store, series 2 n=100 lock median    16.9 ms p95    28.1 ms | WAL/100    0.56 MiB | table+TOAST/100    0.02 MiB
+MEASURE keep last new row, one-row store, series 3 n=100 lock median    16.8 ms p95    29.6 ms | WAL/100    0.55 MiB | table+TOAST/100    0.03 MiB
+MEASURE keep first, 2 MiB store            memory reserved at the write: 6066 bytes
+MEASURE keep first new row, 2 MiB store, series 1 n=100 lock median     2.8 ms p95     7.8 ms | WAL/100    0.53 MiB | table+TOAST/100    0.04 MiB
+MEASURE keep first new row, 2 MiB store, series 2 n=100 lock median     3.0 ms p95     8.6 ms | WAL/100    0.56 MiB | table+TOAST/100    0.04 MiB
+MEASURE keep first new row, 2 MiB store, series 3 n=100 lock median     2.2 ms p95     8.1 ms | WAL/100    0.55 MiB | table+TOAST/100    0.03 MiB
+MEASURE keep first new+known, 2 MiB store  n=100 lock median     3.4 ms p95     8.5 ms | WAL/100    0.56 MiB | table+TOAST/100    0.04 MiB
+MEASURE keep first, 2 MiB store: stored payloads before 100 deliveries 302, of them with text or hashes changed 0
+MEASURE keep last, 2 MiB store             memory reserved at the write: 16777216 bytes
+MEASURE keep last new row, 2 MiB store, series 1 n=100 lock median     2.5 ms p95     5.3 ms | WAL/100    0.54 MiB | table+TOAST/100    0.03 MiB
+MEASURE keep last new row, 2 MiB store, series 2 n=100 lock median     2.5 ms p95     5.6 ms | WAL/100    0.52 MiB | table+TOAST/100    0.04 MiB
+MEASURE keep last new row, 2 MiB store, series 3 n=100 lock median     2.6 ms p95     6.0 ms | WAL/100    0.51 MiB | table+TOAST/100    0.04 MiB

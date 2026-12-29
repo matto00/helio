@@ -12,21 +12,21 @@ import { FormField, SegmentedRadioGroup, TextField } from "../../../../shared/ui
 import { useToast } from "../../../toasts/hooks/useToast";
 import { createWebhookSource } from "../../services/dataSourceServiceWebhook";
 import { fetchSources, setSelectedSourceId } from "../../state/sourcesSlice";
+import { repeatText, type WebhookSender } from "../../types/webhookRepeatText";
+import { parseKeyColumns } from "../../types/webhookRowKey";
 import {
   WEBHOOK_CAP_NOTE,
-  WEBHOOK_REPEAT_NOTE,
+  type WebhookRowKeep,
   type WebhookService,
   type WebhookSyncMode,
 } from "../../types/webhookSourceConfig";
 import type { BrandFormProps } from "../brandForms";
+import { DedupeFields } from "../webhook/DedupeFields";
 import { SIGNING_SERVICES } from "../webhook/signingServices";
 
 const MAX_ROW_PATH = 200;
 
-/** HEL-2271: "own" is a sender that takes an ingest token; the others sign their deliveries. */
-type Sender = "own" | WebhookService;
-
-const SENDERS: readonly { value: Sender; label: string }[] = [
+const SENDERS: readonly { value: WebhookSender; label: string }[] = [
   { value: "own", label: "Your own system" },
   ...(Object.keys(SIGNING_SERVICES) as WebhookService[]).map((value) => ({
     value,
@@ -59,11 +59,17 @@ export function WebhookSourceForm({
 }: BrandFormProps) {
   const dispatch = useAppDispatch();
   const { push: pushToast } = useToast();
-  const [sender, setSender] = useState<Sender>("own");
+  const [sender, setSender] = useState<WebhookSender>("own");
   const signing = sender === "own" ? undefined : SIGNING_SERVICES[sender];
   const [rowPath, setRowPath] = useState("");
   const [rowPathError, setRowPathError] = useState<string | null>(null);
   const [mode, setMode] = useState<WebhookSyncMode>("replace");
+  // HEL-609: the duplicate settings, used only while rows are added.
+  const [keyText, setKeyText] = useState("");
+  const [keyError, setKeyError] = useState<string | null>(null);
+  const [keep, setKeep] = useState<WebhookRowKeep>("last");
+  const [skip, setSkip] = useState(false);
+  const columns = parseKeyColumns(keyText).columns;
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
@@ -86,17 +92,31 @@ export function WebhookSourceForm({
     const problem = rowPathProblem(selector);
     setRowPathError(problem);
     if (problem) return;
+    const adding = mode === "incremental";
+    const keys = parseKeyColumns(keyText);
+    setKeyError(adding ? keys.problem : null);
+    if (adding && keys.problem) return;
+    const settings =
+      adding && (keys.columns.length > 0 || skip)
+        ? {
+            rowKey: keys.columns.length > 0 ? { columns: keys.columns, keep } : null,
+            skipRepeatedDeliveries: skip,
+          }
+        : undefined;
 
     setCreating(true);
     try {
       const path = selector || undefined;
       // `replace` is the default and is not sent.
       const syncMode = mode === "incremental" ? mode : undefined;
-      const { source } = await (sender !== "own"
-        ? createWebhookSource(name.trim(), path, syncMode, sender)
-        : syncMode
-          ? createWebhookSource(name.trim(), path, syncMode)
-          : createWebhookSource(name.trim(), path));
+      const service = sender === "own" ? undefined : sender;
+      const { source } = await (settings
+        ? createWebhookSource(name.trim(), path, syncMode, service, settings)
+        : service
+          ? createWebhookSource(name.trim(), path, syncMode, service)
+          : syncMode
+            ? createWebhookSource(name.trim(), path, syncMode)
+            : createWebhookSource(name.trim(), path));
       void dispatch(fetchSources());
       dispatch(setSelectedSourceId(source.id));
       pushToast({
@@ -168,7 +188,7 @@ export function WebhookSourceForm({
         label="Each delivery"
         hint={
           mode === "incremental"
-            ? `${WEBHOOK_CAP_NOTE} ${signing?.repeatNote ?? WEBHOOK_REPEAT_NOTE}`
+            ? `${WEBHOOK_CAP_NOTE} ${repeatText(sender, columns.length > 0 ? keep : undefined, skip)}`
             : signing &&
               `${signing.label} sends one event in each delivery, so only the newest is kept. To keep every event, choose “Add to the existing rows”.`
         }
@@ -180,6 +200,23 @@ export function WebhookSourceForm({
           options={MODE_OPTIONS}
         />
       </FormField>
+      {mode === "incremental" && (
+        <DedupeFields
+          idPrefix="webhook-new"
+          sender={sender}
+          rowPath={rowPath.trim()}
+          columnsText={keyText}
+          onColumnsText={(text) => {
+            setKeyText(text);
+            setKeyError(null);
+          }}
+          keep={keep}
+          onKeep={setKeep}
+          skip={skip}
+          onSkip={setSkip}
+          columnsError={keyError}
+        />
+      )}
       {error && (
         <p ref={errorRef} tabIndex={-1} className="add-source-modal__error" role="alert">
           {error}

@@ -1,0 +1,22 @@
+== fault f9-floor-for-every-adding-source
+diff --git a/backend/src/main/scala/com/helio/services/sources/WebhookIngestService.scala b/backend/src/main/scala/com/helio/services/sources/WebhookIngestService.scala
+index caca71514..b7c6d0ce4 100644
+--- a/backend/src/main/scala/com/helio/services/sources/WebhookIngestService.scala
++++ b/backend/src/main/scala/com/helio/services/sources/WebhookIngestService.scala
+@@ -185,7 +185,7 @@ final class WebhookIngestService(
+               val parseDeadline = left.fromNow
+               // HEL-609 D6: a source that keeps the newest row rewrites stored deliveries under the lock; the floor covers that.
+               val config   = WebhookConfigCodec.decode(admitted.config)
+-              val reserved = new Reserved(hold, if (keepsNewest(config.rowKey)) estimate max rewriteFloor else estimate)
++              val reserved = new Reserved(hold, if (config.incremental) estimate max rewriteFloor else estimate)
+               hold.toParse(reserved.bytes, () => Some(parseDeadline.timeLeft)).flatMap {
+                 case false => refused(WebhookRefusal.Busy)
+                 case true  => parseAndStore(admitted, bytes, sent, reserved)
+exit 1
+[info] - should be at least the floor only while the source keeps the newest row *** FAILED ***
+[info] - should leave every stored payload as it was, for a source that keeps the first row
+[info] - should keep deliveries arriving together within the pool, and answer the ones over it busy
+[info] - should claim the difference when the key is set after admission, and give it back
+[info] - should be answered busy, storing nothing, when the pool has no room for the difference *** FAILED ***
+[info]   200 was not equal to 503 (WebhookDedupeCapacitySpec.scala:97)
+[info] Tests: succeeded 3, failed 2, canceled 0, ignored 0, pending 0

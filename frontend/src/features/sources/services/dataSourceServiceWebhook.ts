@@ -4,6 +4,7 @@
 import { httpClient } from "../../../services/httpClient";
 import type { DataSource } from "../types/dataSource";
 import type {
+  WebhookRowKey,
   WebhookService,
   WebhookSigningSecretStored,
   WebhookSyncMode,
@@ -11,11 +12,18 @@ import type {
   WebhookTokenStatus,
 } from "../types/webhookSourceConfig";
 
+/** HEL-609: the duplicate settings of a source that adds rows. `null` removes the key. */
+export interface WebhookDedupeSettings {
+  rowKey: WebhookRowKey | null;
+  skipRepeatedDeliveries: boolean;
+}
+
 export async function createWebhookSource(
   name: string,
   rootSelector?: string,
   syncMode?: WebhookSyncMode,
   service?: WebhookService,
+  settings?: Partial<WebhookDedupeSettings>,
 ): Promise<{ source: DataSource }> {
   const response = await httpClient.post<{ source: DataSource }>("/api/sources", {
     name,
@@ -24,17 +32,27 @@ export async function createWebhookSource(
       ...(rootSelector ? { rootSelector } : {}),
       ...(syncMode ? { syncMode } : {}),
       ...(service ? { service } : {}),
+      ...(settings?.rowKey ? { rowKey: settings.rowKey } : {}),
+      ...(settings?.skipRepeatedDeliveries ? { skipRepeatedDeliveries: true } : {}),
     },
   });
   return response.data;
 }
 
-/** HEL-606: the one editable setting of a webhook source. It changes no stored row. */
+/** HEL-606: switches what a delivery does to the stored rows. It changes no stored row. */
 export async function switchWebhookSyncMode(
   sourceId: string,
   syncMode: WebhookSyncMode,
 ): Promise<void> {
   await httpClient.patch(`/api/data-sources/${sourceId}`, { config: { syncMode } });
+}
+
+/** HEL-609: sets, changes and removes the row key and the skip setting. It removes no stored row. */
+export async function saveWebhookDedupeSettings(
+  sourceId: string,
+  settings: WebhookDedupeSettings,
+): Promise<void> {
+  await httpClient.patch(`/api/data-sources/${sourceId}`, { config: settings });
 }
 
 /** Sets a signed source's secret, replacing (and stopping) any earlier one. `secret` is the pasted value; without

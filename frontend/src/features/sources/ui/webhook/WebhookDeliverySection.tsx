@@ -6,14 +6,19 @@ import { apiUrl } from "../../../../services/apiUrl";
 import { InlineError } from "../../../../shared/chrome/InlineError";
 import { useFeature } from "../../../featureFlags/useFeature";
 import { Spinner } from "../../../../shared/ui/Spinner";
-import type { WebhookService } from "../../types/webhookSourceConfig";
+import { repeatText } from "../../types/webhookRepeatText";
+import type {
+  WebhookRowKey,
+  WebhookService,
+  WebhookSyncMode,
+} from "../../types/webhookSourceConfig";
 import { CopyButton } from "./CopyButton";
-import type { WebhookSyncMode } from "../../types/webhookSourceConfig";
 import { exampleRequest, TOKEN_PLACEHOLDER } from "./exampleRequest";
 import { SignedDeliveryDetails } from "./SignedDeliveryDetails";
 import { SIGNING_SERVICES } from "./signingServices";
 import { useWebhookTokenStatus } from "./useWebhookTokenStatus";
-import { WebhookStoredRowsPanel } from "./WebhookStoredRowsPanel";
+import { WebhookDuplicatesPanel } from "./WebhookDuplicatesPanel";
+import { removedSettings, WebhookStoredRowsPanel } from "./WebhookStoredRowsPanel";
 import { WebhookTokenControls } from "./WebhookTokenControls";
 
 interface WebhookDeliverySectionProps {
@@ -22,6 +27,9 @@ interface WebhookDeliverySectionProps {
   syncMode?: WebhookSyncMode;
   /** HEL-2271: set for a source whose deliveries are signed by a service. */
   service?: WebhookService;
+  /** HEL-609: the duplicate settings of a source that adds rows. */
+  rowKey?: WebhookRowKey;
+  skipRepeatedDeliveries?: boolean;
 }
 
 export function WebhookDeliverySection({
@@ -29,6 +37,8 @@ export function WebhookDeliverySection({
   rootSelector,
   syncMode = "replace",
   service,
+  rowKey,
+  skipRepeatedDeliveries = false,
 }: WebhookDeliverySectionProps) {
   const credential = service ? "signing secret" : "token";
   const { status, setStatus, loadError, retry } = useWebhookTokenStatus(sourceId, credential);
@@ -38,6 +48,10 @@ export function WebhookDeliverySection({
   const url = new URL(apiUrl(`/api/ingest/webhook/${sourceId}`), window.location.origin).href;
   const last = status?.lastDelivery;
   const signing = service ? SIGNING_SERVICES[service] : undefined;
+  const sender = service ?? "own";
+  const unchanged = status?.dedupe?.lastUnchangedAt;
+  // HEL-609 D11: a token source has no result, so a later delivery that added nothing is said beside the last stored one.
+  const addedNothing = unchanged && (!last || Date.parse(unchanged) > Date.parse(last.receivedAt));
 
   return (
     <section className="webhook-delivery" aria-label="Incoming webhook">
@@ -84,6 +98,7 @@ export function WebhookDeliverySection({
           status={status}
           onChange={setStatus}
           deliveriesOn={deliveriesOn}
+          keyed={rowKey !== undefined}
         />
       ) : (
         <>
@@ -96,18 +111,39 @@ export function WebhookDeliverySection({
           <h5 className="eyebrow webhook-delivery__label">Last delivery</h5>
           <p className="webhook-delivery__text">
             {last
-              ? `${last.rowCount.toLocaleString()} ${last.rowCount === 1 ? "row" : "rows"}, received ${new Date(last.receivedAt).toLocaleString()}`
+              ? // With a row key the stored number is the rows kept, which can be fewer than the rows received.
+                `${last.rowCount.toLocaleString()} ${last.rowCount === 1 ? "row" : "rows"}${rowKey ? " added" : ""}, received ${new Date(last.receivedAt).toLocaleString()}`
               : "No deliveries yet."}
           </p>
+          {addedNothing && (
+            <p className="webhook-delivery__text">
+              {last ? "A later delivery" : "A delivery"}, received{" "}
+              {new Date(unchanged).toLocaleString()}, added nothing new.
+            </p>
+          )}
         </>
       )}
       {status?.stored && (
         <WebhookStoredRowsPanel
           sourceId={sourceId}
           syncMode={syncMode}
-          repeatNote={signing?.repeatNote}
+          repeatNote={repeatText(sender, rowKey?.keep, skipRepeatedDeliveries)}
+          removed={removedSettings(rowKey !== undefined, skipRepeatedDeliveries)}
           stored={status.stored}
           canSwitch={deliveriesOn}
+          onStatus={setStatus}
+        />
+      )}
+
+      {status && syncMode === "incremental" && (
+        <WebhookDuplicatesPanel
+          sourceId={sourceId}
+          sender={sender}
+          rootSelector={rootSelector}
+          rowKey={rowKey}
+          skip={skipRepeatedDeliveries}
+          status={status}
+          canEdit={deliveriesOn}
           onStatus={setStatus}
         />
       )}
@@ -115,7 +151,9 @@ export function WebhookDeliverySection({
       {!signing && (
         <div role="group" aria-label="Example request">
           <h5 className="eyebrow webhook-delivery__label">Example request</h5>
-          <pre className="webhook-delivery__example">{exampleRequest(url, rootSelector)}</pre>
+          <pre className="webhook-delivery__example">
+            {exampleRequest(url, rootSelector, skipRepeatedDeliveries)}
+          </pre>
           <p className="webhook-delivery__text">
             Replace {TOKEN_PLACEHOLDER} with the token. The sender must be able to set an
             Authorization header. For GitHub or Stripe, which sign their requests instead, create a

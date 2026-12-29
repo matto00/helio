@@ -1,0 +1,39 @@
+/* HEL-609: the row key and skip setting, in the add-source form and on the source's page. */
+.dedupe-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-self: stretch;
+  min-width: 0;
+}
+
+/* The two labels wrap inside the control on a narrow phone, as the sync-mode choice does. */
+.dedupe-fields .ui-segmented {
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.dedupe-fields .ui-segmented__option {
+  height: auto;
+  min-height: var(--control-md);
+  white-space: normal;
+}
+
+/* On the page's panel and on the modal the shared indicator is all but invisible; DESIGN.md section 3 (HEL-866) gives a selected state
+   `--app-surface-soft` there. */
+.dedupe-fields .ui-segmented__indicator {
+  background: var(--app-surface-soft);
+}
+
+.dedupe-fields__skip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.dedupe-fields__hint {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+}

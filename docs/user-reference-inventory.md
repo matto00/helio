@@ -80,7 +80,7 @@ three columns and the `| Table | Column | ON DELETE |` header exactly.
 Since V119 (HEL-1347), `DELETE FROM users` cascades into `data_sources` (and from there `dataset_rows`,
 `webhook_payloads`, `webhook_ingest_tokens` (V170, HEL-604: neither names a user), `source_row_state` (V172, HEL-606: names no user),
 `webhook_signing_secrets` (V173, HEL-2271: names no user; its `credential_id` cascades from `connector_credentials`, which cascades from
-`users`) and `pipeline_roots`) and `image_uploads`. A `pipeline_roots` delete cascades further: `pipeline_steps`, `outputs` and
+`users`), `source_delivery_ids` (V176, HEL-609: names no user) and `pipeline_roots`) and `image_uploads`. A `pipeline_roots` delete cascades further: `pipeline_steps`, `outputs` and
 `binary_refs` (all via `root_id`), and from `outputs` to `panels`, `alert_rules`, `alert_events` and
 `output_snapshot_history`. Only a lane's first step carries `root_id`; later steps hang off it through
 `pipeline_steps.parent_step_id`, which is `NO ACTION`.

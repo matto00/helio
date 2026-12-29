@@ -1,10 +1,10 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{WebhookConfigCodec, WebhookDeliveryResponse}
-import com.helio.domain.connectors.ReadReservations
+import com.helio.domain.connectors.{PageHold, ReadReservations}
 import com.helio.domain.engine.JsonFlattener
 import com.helio.domain.features.FeatureFlags
-import com.helio.domain.model.{DataSourceId, UserId}
+import com.helio.domain.model.{DataSourceId, RowKeep, RowKey, UserId}
 import com.helio.infrastructure.crypto.TokenHashing
 import com.helio.infrastructure.persistence.sources.{DataSourceRepository, WebhookAdmission, WebhookCredential, WebhookDelivery, WebhookStoreResult}
 import com.helio.services.features.FeatureGate
@@ -90,10 +90,11 @@ final class WebhookIngestService(
       admitted: WebhookAdmission,
       acceptableType: Boolean,
       declaredLength: Option[Long],
-      body: () => Future[Either[WebhookRefusal, ByteString]]
+      body: () => Future[Either[WebhookRefusal, ByteString]],
+      sent: SentDeliveryId
   ): Future[Either[WebhookRefusal, WebhookDeliveryResponse]] =
     if (!acceptableType) refused(WebhookRefusal.ContentTypeUnsupported)
-    else countDelivery(admitted).fold(storeCounted(admitted, declaredLength, body))(refused)
+    else countDelivery(admitted).fold(storeCounted(admitted, declaredLength, body, sent = sent))(refused)
 
   /** Counts one delivery against its source's limit: `Some` is the refusal. Once per delivery, and first after the sender is known. */
   def countDelivery(admitted: WebhookAdmission): Option[WebhookRefusal] =
@@ -108,11 +109,12 @@ final class WebhookIngestService(
       admitted: WebhookAdmission,
       declaredLength: Option[Long],
       body: () => Future[Either[WebhookRefusal, ByteString]],
-      release: () => Unit = () => ()
+      release: () => Unit = () => (),
+      sent: SentDeliveryId = SentDeliveryId.Header(Nil)
   ): Future[Either[WebhookRefusal, WebhookDeliveryResponse]] = {
     val outcome =
       if (declaredLength.exists(_ > WebhookPayloadReader.MaxBodyBytes)) refused(WebhookRefusal.TooLarge)
-      else held(admitted, declaredLength, body)
+      else held(admitted, declaredLength, body, sent)
     outcome.flatMap { answered => release(); noted(admitted, answered) }
   }
 
@@ -162,7 +164,8 @@ final class WebhookIngestService(
   private def held(
       admitted: WebhookAdmission,
       declaredLength: Option[Long],
-      body: () => Future[Either[WebhookRefusal, ByteString]]
+      body: () => Future[Either[WebhookRefusal, ByteString]],
+      sent: SentDeliveryId
   ): Future[Either[WebhookRefusal, WebhookDeliveryResponse]] = {
     val reads = ReadReservations(settings.readPools)
     reads.principal = s"webhook:${admitted.ownerId.value}"
@@ -180,37 +183,48 @@ final class WebhookIngestService(
             if (estimate > hold.budgetBytes) refused(WebhookRefusal.of(WebhookPayloadReader.TooDense))
             else {
               val parseDeadline = left.fromNow
-              hold.toParse(estimate, () => Some(parseDeadline.timeLeft)).flatMap {
+              // HEL-609 D6: a source that keeps the newest row rewrites stored deliveries under the lock; the floor covers that.
+              val config   = WebhookConfigCodec.decode(admitted.config)
+              val reserved = new Reserved(hold, if (keepsNewest(config.rowKey)) estimate max rewriteFloor else estimate)
+              hold.toParse(reserved.bytes, () => Some(parseDeadline.timeLeft)).flatMap {
                 case false => refused(WebhookRefusal.Busy)
-                case true  => parseAndStore(admitted, bytes)
+                case true  => parseAndStore(admitted, bytes, sent, reserved)
               }
             }
         }.transform { outcome => hold.releaseAll(); outcome }
     }.transform { outcome => reads.finish(); outcome }
   }
 
-  private def parseAndStore(admitted: WebhookAdmission, bytes: ByteString): Future[Either[WebhookRefusal, WebhookDeliveryResponse]] =
-    attempt(admitted, bytes, 1).recover { case NonFatal(e) =>
+  private def keepsNewest(key: Option[RowKey]): Boolean = key.exists(_.keep == RowKeep.Last)
+
+  private def rewriteFloor: Long = RewriteFloorBytes min settings.readPools.parse.capacity
+
+  private def parseAndStore(admitted: WebhookAdmission, bytes: ByteString, sent: SentDeliveryId, reserved: Reserved): Future[Either[WebhookRefusal, WebhookDeliveryResponse]] =
+    attempt(admitted, bytes, sent, reserved, 1).recover { case NonFatal(e) =>
       log.error(s"Webhook delivery write failed for source ${admitted.sourceId.value}: ${e.getClass.getName}")
       Left(WebhookRefusal.StoreFailed)
     }
 
   /** HEL-606 D3: parses under the mode and paths the source has now, then writes only if they still hold under the source lock. A change in
    *  between parses the held body again, under the same reservation. */
-  private def attempt(admitted: WebhookAdmission, bytes: ByteString, tries: Int): Future[Either[WebhookRefusal, WebhookDeliveryResponse]] =
+  private def attempt(admitted: WebhookAdmission, bytes: ByteString, sent: SentDeliveryId, reserved: Reserved, tries: Int): Future[Either[WebhookRefusal, WebhookDeliveryResponse]] =
     dataSourceRepo.webhookPlan(admitted.ownerId, admitted.sourceId).flatMap {
       case None => refused(WebhookRefusal.Unauthorized)
+      // Set since admission: the difference is claimed without waiting, or the delivery is busy. `releaseAll` gives it back.
+      case Some(plan) if plan.incremental && keepsNewest(plan.rowKey) && !reserved.atLeast(rewriteFloor) => refused(WebhookRefusal.Busy)
       case Some(plan) =>
         val selector = WebhookConfigCodec.decode(admitted.config).rootSelector
         val parsed =
-          if (plan.incremental) WebhookPayloadReader.readIncremental(bytes, selector, JsonFlattener.KnownPaths(plan.structPaths, plan.mapPaths))
+          if (plan.incremental) WebhookPayloadReader.readIncremental(bytes, selector, JsonFlattener.KnownPaths(plan.structPaths, plan.mapPaths),
+            plan.rowKey.map(k => admitted.sourceId.value -> k.columns))
           else WebhookPayloadReader.read(bytes, selector)
         parsed match {
           case Left(rejection) => refused(WebhookRefusal.of(rejection))
           case Right(payload) =>
             val receivedAt = Instant.now().truncatedTo(ChronoUnit.MICROS)
             val delivery = WebhookDelivery(payload.rows, payload.rowCount, payload.byteCount, payload.schema, receivedAt,
-              incremental = payload.incremental)
+              incremental = payload.incremental,
+              deliveryIdHash = if (plan.skipRepeats) SentDeliveryId.hash(admitted.sourceId.value, sent, payload.bodyId) else None)
             settings.beforeDeliveryWrite(admitted.sourceId)
             // HEL-2271: the credential (token or signing secret) that admitted the delivery is re-checked under the lock, on every try.
             dataSourceRepo.storeWebhookDelivery(admitted.ownerId, admitted.sourceId, admitted.credential, delivery, plan).flatMap {
@@ -221,10 +235,20 @@ final class WebhookIngestService(
               case WebhookStoreResult.TokenGone        => refused(WebhookRefusal.Unauthorized)
               case WebhookStoreResult.Refused(message) => refused(WebhookRefusal(422, message))
               case WebhookStoreResult.Changed =>
-                if (tries < MaxParseTries) attempt(admitted, bytes, tries + 1) else refused(WebhookRefusal.Busy)
+                if (tries < MaxParseTries) attempt(admitted, bytes, sent, reserved, tries + 1) else refused(WebhookRefusal.Busy)
             }
         }
     }
+
+  /** The parse reservation of one delivery, which may grow to the rewrite floor after it was taken. */
+  private final class Reserved(hold: PageHold, var bytes: Long) {
+    def atLeast(floor: Long): Boolean =
+      bytes >= floor || {
+        val added = hold.tryAdd(floor - bytes)
+        if (added) bytes = floor
+        added
+      }
+  }
 
   private def committed(sourceId: DataSourceId, ownerId: UserId, payloadId: UUID): Unit =
     try settings.afterDeliveryCommitted(sourceId, ownerId, payloadId)
@@ -240,6 +264,10 @@ object WebhookIngestService {
 
   /** HEL-606: how often a delivery is parsed again because the source's mode or paths changed under it, before it is answered busy. */
   private[sources] val MaxParseTries = 3
+
+  /** HEL-609 D6: the least a delivery to a source that keeps the newest row reserves of the parse pool, so that the rewrites under the lock
+   *  are covered. At least 1.25 times the highest live heap measured for one write (38.5 MiB), rounded up to 8 MiB. */
+  private[sources] val RewriteFloorBytes: Long = 56L * 1024 * 1024
 
   private val DummyHash: String = TokenHashing.sha256Hex("no-webhook-token")
 

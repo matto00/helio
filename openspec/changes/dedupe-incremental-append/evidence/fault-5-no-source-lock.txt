@@ -1,0 +1,23 @@
+== fault f5-no-source-lock
+diff --git a/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookStoreOps.scala b/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookStoreOps.scala
+index 138715519..fb6e19c9f 100644
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookStoreOps.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookStoreOps.scala
+@@ -61,7 +61,6 @@ private[sources] trait DataSourceWebhookStoreOps { self: DataSourceRepository =>
+     val at = Timestamp.from(delivery.receivedAt)
+     def undo(r: WebhookStoreResult): DBIO[Nothing] = DBIO.failed(Undo(r))
+     val action = for {
+-      _      <- lockSource(id)
+       used   <- credential.claim(id.value, at)
+       _      <- if (used == 1) DBIO.successful(()) else undo(TokenGone)
+       plan   <- planOf(id)
+exit 0
+[info] - should leave one row (first)
+[info] - should leave one row (last)
+[info] - should be the key the delivery is stored under
+[info] - should see the rows before the replacement, whole
+[info] - should refuse the delivery and leave nothing when it is deleted
+[info] - should be stored as a replacing one when it is switched to replace
+[info] - should be refused with 503 and Retry-After after three tries, changing nothing
+[info] - should wait for the source and never deadlock
+[info] Tests: succeeded 8, failed 0, canceled 0, ignored 0, pending 0
