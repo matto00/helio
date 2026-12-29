@@ -7,8 +7,8 @@ import { pathToFileURL } from "node:url";
 import { commitResult, nightlyRuns, RESULT_JOB, WORKFLOW_FILE } from "../nightly/results.mjs";
 
 const PATH = `.github/workflows/${WORKFLOW_FILE}`;
-// Estimate until the first nightly runs are measured.
-const HOW_LONG = "about 30 minutes";
+// Measured on run 52526080763: the result came 21 minutes after the start, 10 of one leg's waiting for a runner.
+const HOW_LONG = "about 20 minutes, longer when runners are busy";
 
 const run = (command, args) =>
   execFileSync(command, args, {

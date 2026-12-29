@@ -7,6 +7,21 @@ const X = "scripts/nightly/text.mjs";
 const RECORDED = "tickets: a run already recorded";
 
 export const MORE_MUTATIONS = [
+  [
+    "the gather job outlives its budgets",
+    "scripts/nightly/gather.mjs",
+    `flaky: 600000`,
+    `flaky: 1200000`,
+    "structure: gather's job limit",
+  ],
+  [
+    "the gather job limit",
+    ".github/workflows/e2e-slow.yml",
+    `timeout-minutes: 20`,
+    `timeout-minutes: 12`,
+    "structure: gather's job limit",
+  ],
+  ["the refusal says how long", Q, `about 20 minutes`, `about 30 minutes`, "release: red refuses"],
   ["a filed run is not filed again", T, `if (same) return`, `if (same && !same) return`, RECORDED],
   [
     "the date alone records nothing",

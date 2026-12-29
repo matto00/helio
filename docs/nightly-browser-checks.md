@@ -73,19 +73,25 @@ It prints what was missing and the reason.
 
 ## Cost
 
-**Local estimate, not yet measured on GitHub** (2026-12-28, 2 workers, this repository's desktop): 251 tests, about
-38 minutes of test time. Three legs, allowing GitHub to be 1.5 times slower and 2.5 minutes of setup per leg:
+Measured on 2026-12-29 on GitHub's `ubuntu-24.04` runners, run 52526080763 (the pull request that added the checks,
+merged with `main`, all green; 251 tests in three legs):
 
-| Leg | Tests | Local test time | Estimated job time |
-| --- | ----: | --------------: | -----------------: |
-| 1   |    86 |         9.4 min |             17 min |
-| 2   |    84 |         6.1 min |             12 min |
-| 3   |    81 |         4.7 min |             10 min |
+| Job                      |                         Job time | Browser test time |
+| ------------------------ | -------------------------------: | ----------------: |
+| `decide`                 |                          0.3 min |                   |
+| `sweep (1)`              |                         16.6 min |             863 s |
+| `sweep (2)`              |                         11.3 min |             535 s |
+| `sweep (3)`              | 9.5 min, after 10 min of waiting |             429 s |
+| `nightly-result`         |                    under 0.1 min |                   |
+| `gather`                 |                          4.4 min |                   |
+| **Total runner minutes** |                     **about 42** |                   |
 
-About 40 runner minutes of legs a night, plus a few for the small jobs. `main` moves often, so a release usually needs
-one more run started by hand, at the same cost. Leg 1 is the heaviest because Playwright splits
-by file order, so all three MAXIMAL phone sweeps (about 7.5 minutes together) land in it. It is under the 30 minute
-limit; four legs would only take it to about 15 minutes. Replace these figures with the measured ones from the first run.
+`tickets` did not run (it never does on a pull request). The result, which the release check reads, is there about 17 to
+18 minutes after the start when runners are free; this run took 21 because one leg waited. `gather` finishes after it:
+its counting step took 245 s (223 job lists, 85 annotation reads) of its 600 s budget.
+
+`main` moves often, so a release usually needs one more run started by hand, at the same cost. Leg 1 is the heaviest
+because Playwright splits by file order, so all three MAXIMAL phone sweeps land in it. It is under the 30 minute limit.
 
 ## Planting a failure after the merge
 

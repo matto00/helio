@@ -38,7 +38,7 @@
 - [x] 5.1 Planted failure end to end against the fake Linear: ticket, comment, nothing
 - [x] 5.2 Counting replayed over runs since 14 December, compared with the known list
 - [x] 5.3 `DRY_RUN=1` run on real main and on this branch's commit; override prints what was skipped. Real main cannot refuse before the merge: its workflow has no `nightly-result` job, so D8 lets it pass
-- [ ] 5.4 Cost from the PR's own run written into `docs/nightly-browser-checks.md` (needs the CI slot; the local estimate first, marked as an estimate)
+- [x] 5.4 Cost from the PR's own run written into `docs/nightly-browser-checks.md` (needs the CI slot; the local estimate first, marked as an estimate)
 
 ## 6. Documentation
 

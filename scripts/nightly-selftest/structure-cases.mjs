@@ -97,7 +97,7 @@ export function structureTests() {
     const gather = workflow().jobs.gather;
     assert.deepEqual([gather.needs].flat(), ["nightly-result"]);
     assert.equal(gather.if, "!cancelled()");
-    assert.equal(gather["timeout-minutes"], 15);
+    assert.equal(gather["timeout-minutes"], 20);
     const runs = steps(gather).filter((s) => s.run);
     assert.deepEqual(
       runs.map((s) => s.run),
@@ -108,6 +108,13 @@ export function structureTests() {
     assert.equal(upload.if, "always()");
     const jobs = workflow().jobs;
     assert.deepEqual([jobs.tickets.needs].flat(), ["nightly-result", "gather"]);
+  });
+  test("structure: gather's job limit is above the sum of both budgets", async () => {
+    const { BUDGET_MS } = await load("scripts/nightly/gather.mjs");
+    // The counting step took 245 s on GitHub (run 52526080763).
+    assert.equal(BUDGET_MS.flaky, 600000);
+    const limit = workflow().jobs.gather["timeout-minutes"] * 60000;
+    assert.ok(limit > BUDGET_MS.red + BUDGET_MS.flaky, `${limit} ms`);
   });
   test("structure: nightly schedules, manual start, the pull request filter, no push", () => {
     const on = workflow().on;

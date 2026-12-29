@@ -57,10 +57,10 @@ judgement of each. `nightly-cells.md` in this change lists every ledger row as "
    (its own run id is left out) for this commit is still running or has a result, green or red. The clock plays no part (driver ruling). Any error or doubt: `true`. The reason goes to the log and the run summary. On a
    pull request or manual start it also prints the answer a schedule would get. A selftest case has the asking run in the list and must answer `true`.
 2. `sweep`, matrix of `n` legs, `fail-fast: false`, `if: !cancelled() && needs.decide.outputs.run != 'false'`. Setup is today's. The leg count comes from measurement: 3 unless the slowest
-   leg would pass 20 minutes. Timeout 30 minutes.
+   leg would pass 20 minutes. Timeout 30 minutes. Measured (run 52526080763, 2026-12-29): 3 legs, 16.6, 11.3 and 9.5 minutes; about 42 runner minutes with the small jobs.
 3. `nightly-result`, same condition: red unless every leg succeeded. **This job's conclusion is the nightly result of the commit.** On a skipped night it is skipped, so nothing can read a
    result from it. The selftest pins the job's name to the constant in `results.mjs`: a rename would switch the release check off (D8).
-4. `gather` (contents: read, no key), after `nightly-result`, `if: !cancelled()`, timeout 15 minutes. Two steps, each writing its own file; the upload is `if: always()`.
+4. `gather` (contents: read, no key), after `nightly-result`, `if: !cancelled()`, timeout 20 minutes (measured 4.4). Two steps, each writing its own file; the upload is `if: always()`.
    - `red.json` first: the red run to report, or "none". That is this run when it is red. On a skipped night it is the newest red run of the same commit, if that is the commit's result. So a ticket that
      could not be filed because Linear was down is filed by the spare start or the next night, although `main` did not move. The failed tests come from the annotations of that run's `sweep` jobs (D5).
    - `flaky.json` second (D6).
@@ -88,7 +88,7 @@ attempt's job `nightly-result`: `success` is green, `failure` is red, anything e
 for nothing.
 
 The GitHub client is the existing `scripts/ci-main-reuse/github.mjs` (GET only, bounded retries, an anonymous retry on 403),
-with its own limits passed in: 20 s a request, one budget of 8 minutes shared by both steps' work (3 for the first, 5 for the second), 4 requests at a time.
+with its own limits passed in: 20 s a request, a budget for each step (3 minutes for the first, 10 for the second, together under the job's limit), 4 requests at a time.
 
 ## D5. Failed test names as annotations
 
@@ -107,7 +107,7 @@ change to a pull request's browser jobs: which tests run does not change. Why no
 - Two or more events: a repair finding, with the runs.
 - A job with more than 8 failed tests broke as a whole: it is counted and shown in the summary, but gives no event. The same goes for a job that failed without a name (time limit, setup).
 - Too many results to page (GitHub returns 1,000), an unknown shape or an unreadable record: `gather` fails and says which.
-- Cost: about 5 list requests, 280 job reads and 100 annotation reads a night, 2 to 4 minutes at 4 at a time, against a token limit of 1,000 an hour.
+- Cost, measured (run 52526080763): 387 runs, 100 of them rerun, 223 job lists and 85 annotation reads, 245 s at 4 at a time, against a token limit of 1,000 an hour.
 - Checked against December without starting a run: the same function replayed over the reports of the failed attempts since 14 December (downloaded with a normal login,
   outside the repository), compared with the list of known flaky tests.
 

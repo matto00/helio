@@ -128,7 +128,7 @@ export function releaseTests() {
       assert.equal(out.code, 1, out.text);
       assert.ok(out.text.includes(out.sha));
       assert.match(out.text, /gh workflow run e2e-slow\.yml --ref main/);
-      assert.match(out.text, /minutes/);
+      assert.match(out.text, /\(about 20 minutes, longer when runners are busy\)/);
       assert.match(out.text, /SKIP_NIGHTLY_CHECK/);
     });
   }

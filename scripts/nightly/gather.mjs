@@ -12,6 +12,8 @@ import { commitResult, latestJobs, nightlyRuns, RESULT_JOB, runResult } from "./
 const LEG = /^sweep \(\d+\)$/;
 const COMMITS_SHOWN = 40;
 const GREEN_PAGES = 3;
+/** Time each step may spend reading GitHub. The job's `timeout-minutes` in e2e-slow.yml is above their sum. */
+export const BUDGET_MS = { red: 180000, flaky: 600000 };
 
 /** The run to report: this one when it is red; on a skipped night the commit's red run; else none. */
 async function redRun(client, runId) {
@@ -113,12 +115,11 @@ export async function gatherRed({ client, repository, runId, onPartial = () => {
 
 export async function main({ mode, env = process.env, client, log = console.log }) {
   if (mode !== "red" && mode !== "flaky") throw new Error("usage: gather.mjs red|flaky");
-  // One budget of 8 minutes for both steps: 3 for the first, 5 for the second.
   client ??= createClient({
     token: env.GH_TOKEN,
     repository: env.GITHUB_REPOSITORY,
     timeoutMs: 20000,
-    budgetMs: mode === "red" ? 180000 : 300000,
+    budgetMs: BUDGET_MS[mode],
   });
   const dir = env.NIGHTLY_OUT || "nightly-out";
   mkdirSync(dir, { recursive: true });
