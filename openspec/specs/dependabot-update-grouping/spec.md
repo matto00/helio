@@ -145,9 +145,9 @@ No group SHALL apply to security updates, and a rule that leaves one update out 
 ### Requirement: Ignore rules cannot hide updates by mistake
 
 Every `ignore` rule SHALL name a dependency and the update levels it leaves out, so that security updates still arrive.
-The `versions` form SHALL be limited to the five npm rules that used it before this requirement. The grouping check
-SHALL fail on an unknown key or value in a rule, on a rule without `update-types` outside those five, and on a new rule
-with `versions`.
+No rule SHALL use `versions`, and no update block SHALL set `allow`, because both also limit security updates. The
+grouping check SHALL fail on an unknown key or value in a rule, on a rule without `update-types`, on a rule with
+`versions` and on a block with `allow`.
 
 #### Scenario: A misspelled update type is rejected
 
@@ -161,8 +161,13 @@ with `versions`.
 
 #### Scenario: A new versions rule is rejected
 
-- **WHEN** an `ignore` rule outside the five old ones uses `versions`
+- **WHEN** an `ignore` rule of any package uses `versions`, alone or beside `update-types`
 - **THEN** the check exits non-zero and names the rule
+
+#### Scenario: An allow list is rejected
+
+- **WHEN** an update block sets `allow`
+- **THEN** the check exits non-zero and names the block
 
 ### Requirement: A configuration that loses updates unseen is rejected
 
