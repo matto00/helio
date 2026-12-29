@@ -68,7 +68,7 @@ was issued for, expire after 5 minutes and be spent by its first use. The author
 - **THEN** the answer is `403` and no state is issued
 
 ### Requirement: The callback does not leak the code or the state
-The callback SHALL answer every outcome with a redirect to a fixed page of the configured app, carrying only a status from a fixed list, with `Cache-Control: no-store` and `Referrer-Policy: no-referrer`. No log line SHALL hold the code or the state.
+The callback SHALL answer every outcome with a redirect to a fixed page of the configured app, carrying only a status from a fixed list, with `Cache-Control: no-store` and `Referrer-Policy: no-referrer`, except that it SHALL answer a fixed `503` on a server where signing in is not set up. No log line SHALL hold the code or the state.
 
 #### Scenario: Return from the provider
 - **WHEN** the browser opens the callback with a code and a state
