@@ -22,8 +22,8 @@ The backend's compile classpath SHALL contain no `org.apache.spark` artifact. Th
 - **THEN** `target/sbom.cdx.json` has no component in group `org.apache.spark`, and has `lz4-java`, and `hadoop-client-api` and `hadoop-client-runtime` at one matching version
 
 #### Scenario: The built image reads Parquet
-- **WHEN** the backend image is built and its Parquet read check is given a snappy file and a zstd file
-- **THEN** both are read
+- **WHEN** the backend image is built and its Parquet read check is given a snappy, a zstd and an LZ4 file
+- **THEN** each is read
 
 ### Requirement: Parquet's lz4-java resolves to an advisory-free version
 The backend build SHALL resolve exactly one lz4-java artifact on the compile classpath, and it SHALL be
