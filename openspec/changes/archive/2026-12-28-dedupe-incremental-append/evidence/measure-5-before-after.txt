@@ -1,0 +1,32 @@
+cmp-old-1.log:MEASURE no key, one-row store, series 1    n=100 lock median     8.7 ms p95     9.8 ms | WAL/100    0.39 MiB | table+TOAST/100    0.02 MiB
+cmp-old-1.log:MEASURE no key, one-row store, series 2    n=100 lock median     9.1 ms p95    19.3 ms | WAL/100    0.38 MiB | table+TOAST/100    0.03 MiB
+cmp-old-1.log:MEASURE no key, one-row store, series 3    n=100 lock median     9.0 ms p95    17.7 ms | WAL/100    0.39 MiB | table+TOAST/100    0.02 MiB
+cmp-old-1.log:MEASURE no key, one-row store              memory reserved at the write: 4975 bytes
+cmp-old-1.log:MEASURE no key, 2 MiB store, series 1      n=100 lock median     3.6 ms p95     8.3 ms | WAL/100    0.38 MiB | table+TOAST/100    0.03 MiB
+cmp-old-1.log:MEASURE no key, 2 MiB store, series 2      n=100 lock median     3.1 ms p95     5.3 ms | WAL/100    0.41 MiB | table+TOAST/100    0.03 MiB
+cmp-old-1.log:MEASURE no key, 2 MiB store, series 3      n=100 lock median     1.4 ms p95     4.5 ms | WAL/100    0.42 MiB | table+TOAST/100    0.03 MiB
+cmp-old-1.log:MEASURE no key, 2 MiB store                memory reserved at the write: 6076 bytes
+cmp-new-1.log:MEASURE no key, one-row store, series 1    n=100 lock median    14.9 ms p95    20.0 ms | WAL/100    0.42 MiB | table+TOAST/100    0.02 MiB
+cmp-new-1.log:MEASURE no key, one-row store, series 2    n=100 lock median    11.5 ms p95    23.4 ms | WAL/100    0.38 MiB | table+TOAST/100    0.02 MiB
+cmp-new-1.log:MEASURE no key, one-row store, series 3    n=100 lock median    10.7 ms p95    18.4 ms | WAL/100    0.38 MiB | table+TOAST/100    0.03 MiB
+cmp-new-1.log:MEASURE no key, one-row store              memory reserved at the write: 4975 bytes
+cmp-new-1.log:MEASURE no key, 2 MiB store, series 1      n=100 lock median     6.2 ms p95    14.0 ms | WAL/100    0.39 MiB | table+TOAST/100    0.03 MiB
+cmp-new-1.log:MEASURE no key, 2 MiB store, series 2      n=100 lock median     5.6 ms p95     9.5 ms | WAL/100    0.41 MiB | table+TOAST/100    0.03 MiB
+cmp-new-1.log:MEASURE no key, 2 MiB store, series 3      n=100 lock median     4.3 ms p95     8.3 ms | WAL/100    0.40 MiB | table+TOAST/100    0.03 MiB
+cmp-new-1.log:MEASURE no key, 2 MiB store                memory reserved at the write: 6076 bytes
+cmp-old-2.log:MEASURE no key, one-row store, series 1    n=100 lock median     9.4 ms p95    13.9 ms | WAL/100    0.38 MiB | table+TOAST/100    0.02 MiB
+cmp-old-2.log:MEASURE no key, one-row store, series 2    n=100 lock median     9.7 ms p95    24.6 ms | WAL/100    0.41 MiB | table+TOAST/100    0.03 MiB
+cmp-old-2.log:MEASURE no key, one-row store, series 3    n=100 lock median     9.6 ms p95    19.7 ms | WAL/100    0.38 MiB | table+TOAST/100    0.02 MiB
+cmp-old-2.log:MEASURE no key, one-row store              memory reserved at the write: 4975 bytes
+cmp-old-2.log:MEASURE no key, 2 MiB store, series 1      n=100 lock median     4.4 ms p95    11.3 ms | WAL/100    0.38 MiB | table+TOAST/100    0.03 MiB
+cmp-old-2.log:MEASURE no key, 2 MiB store, series 2      n=100 lock median     4.0 ms p95     8.7 ms | WAL/100    0.39 MiB | table+TOAST/100    0.03 MiB
+cmp-old-2.log:MEASURE no key, 2 MiB store, series 3      n=100 lock median     2.4 ms p95     7.6 ms | WAL/100    0.41 MiB | table+TOAST/100    0.03 MiB
+cmp-old-2.log:MEASURE no key, 2 MiB store                memory reserved at the write: 6076 bytes
+cmp-new-2.log:MEASURE no key, one-row store, series 1    n=100 lock median     9.7 ms p95    13.4 ms | WAL/100    0.38 MiB | table+TOAST/100    0.02 MiB
+cmp-new-2.log:MEASURE no key, one-row store, series 2    n=100 lock median     9.2 ms p95    14.2 ms | WAL/100    0.39 MiB | table+TOAST/100    0.02 MiB
+cmp-new-2.log:MEASURE no key, one-row store, series 3    n=100 lock median     9.3 ms p95    16.8 ms | WAL/100    0.39 MiB | table+TOAST/100    0.03 MiB
+cmp-new-2.log:MEASURE no key, one-row store              memory reserved at the write: 4975 bytes
+cmp-new-2.log:MEASURE no key, 2 MiB store, series 1      n=100 lock median     5.1 ms p95     9.7 ms | WAL/100    0.37 MiB | table+TOAST/100    0.03 MiB
+cmp-new-2.log:MEASURE no key, 2 MiB store, series 2      n=100 lock median     3.0 ms p95     6.3 ms | WAL/100    0.43 MiB | table+TOAST/100    0.03 MiB
+cmp-new-2.log:MEASURE no key, 2 MiB store, series 3      n=100 lock median     1.7 ms p95     7.2 ms | WAL/100    0.39 MiB | table+TOAST/100    0.03 MiB
+cmp-new-2.log:MEASURE no key, 2 MiB store                memory reserved at the write: 6076 bytes

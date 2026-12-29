@@ -102,7 +102,7 @@ from the list, and on 409 the conflict notice is shown.
 ### Requirement: Backend PATCH /api/data-sources/:id renames a DataSource
 The backend SHALL expose `PATCH /api/data-sources/:id` accepting an optional `name` and, for `rest_api` and `sql`
 sources, an optional `config` merge-patch (see the `source-config-edit` capability), and for a `webhook` source a `config`
-holding `syncMode` only (see `incremental-source-sync`). A body with only `name` SHALL update
+holding only `syncMode`, `rowKey` and `skipRepeatedDeliveries` (see `incremental-source-sync` and `incremental-append-dedupe`). A body with only `name` SHALL update
 the DataSource name and return 200 with the updated DataSource. ACL rules (owner-only) SHALL apply. A missing or unknown
 id, and a source the caller does not own, SHALL return the same 404.
 

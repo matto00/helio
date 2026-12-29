@@ -226,6 +226,8 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
           rootSelector={source.config.rootSelector}
           syncMode={source.config.syncMode}
           service={source.config.service}
+          rowKey={source.config.rowKey}
+          skipRepeatedDeliveries={source.config.skipRepeatedDeliveries}
         />
       ) : null}
 

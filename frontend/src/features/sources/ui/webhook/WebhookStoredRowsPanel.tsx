@@ -14,27 +14,38 @@ import {
 import { fetchSources } from "../../state/sourcesSlice";
 import {
   WEBHOOK_CAP_NOTE,
-  WEBHOOK_REPEAT_NOTE,
   WEBHOOK_STORED_ROW_CAP,
   type WebhookStoredRows,
   type WebhookSyncMode,
   type WebhookTokenStatus,
 } from "../../types/webhookSourceConfig";
 
-function confirmText(to: WebhookSyncMode, stored: number): string {
+/** HEL-609: what a switch to `replace` takes away besides rows; empty when neither setting is on. */
+export function removedSettings(keyed: boolean, skip: boolean): string {
+  if (keyed && skip) return "The row key is removed and repeated deliveries are no longer skipped.";
+  if (keyed) return "The row key is removed.";
+  return skip ? "Repeated deliveries are no longer skipped." : "";
+}
+
+function confirmText(to: WebhookSyncMode, stored: number, removed: string): string {
+  if (stored === 0) return `Replace all rows? ${removed}`;
   const kept =
     stored === 1 ? "The 1 stored row stays" : `The ${stored.toLocaleString()} stored rows stay`;
-  return to === "incremental"
-    ? `Add to the existing rows? ${kept}, and later deliveries add to them. Only the newest rows are kept, up to ${WEBHOOK_STORED_ROW_CAP.toLocaleString()}.`
-    : `Replace all rows? ${kept} until the next delivery, which removes ${stored === 1 ? "it" : "them all"}.`;
+  if (to === "incremental") {
+    return `Add to the existing rows? ${kept}, and later deliveries add to them. Only the newest rows are kept, up to ${WEBHOOK_STORED_ROW_CAP.toLocaleString()}.`;
+  }
+  const question = `Replace all rows? ${kept} until the next delivery, which removes ${stored === 1 ? "it" : "them all"}.`;
+  return removed ? `${question} ${removed}` : question;
 }
 
 interface WebhookStoredRowsPanelProps {
   sourceId: string;
   syncMode: WebhookSyncMode;
   stored: WebhookStoredRows;
-  /** How this source's sender comes to send one delivery twice; a signing service words its own (HEL-2271). */
-  repeatNote?: string;
+  /** What a repeated delivery does, in the sender's words and under the source's settings (HEL-609). */
+  repeatNote: string;
+  /** What a switch to `replace` removes besides rows; empty when neither setting is on. */
+  removed: string;
   /** False while the owner's `webhookSource` flag is off: the server refuses the switch. */
   canSwitch: boolean;
   /** Takes a status read again before a switch, so the page shows what it decided on. */
@@ -45,7 +56,8 @@ export function WebhookStoredRowsPanel({
   sourceId,
   syncMode,
   stored,
-  repeatNote = WEBHOOK_REPEAT_NOTE,
+  repeatNote,
+  removed,
   canSwitch,
   onStatus,
 }: WebhookStoredRowsPanelProps) {
@@ -97,7 +109,7 @@ export function WebhookStoredRowsPanel({
       onStatus(fresh);
       const count = fresh.stored?.rowCount ?? stored.rowCount;
       setChecking(false);
-      if (count === 0) {
+      if (count === 0 && !(to === "replace" && removed)) {
         await apply();
         return;
       }
@@ -147,7 +159,7 @@ export function WebhookStoredRowsPanel({
       {!canSwitch ? null : confirmCount !== null ? (
         <div ref={confirmRef} onKeyDown={handleKeyDown}>
           <ConfirmInline
-            label={confirmText(to, confirmCount)}
+            label={confirmText(to, confirmCount, to === "replace" ? removed : "")}
             confirmLabel="Change"
             confirmAriaLabel="Confirm change of sync mode"
             cancelAriaLabel="Cancel change of sync mode"

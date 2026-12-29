@@ -1,0 +1,33 @@
+== fault f2-recheck-ignores-settings
+diff --git a/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookStoreOps.scala b/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookStoreOps.scala
+index 138715519..c781598a9 100644
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookStoreOps.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookStoreOps.scala
+@@ -14,7 +14,8 @@ import scala.util.control.NoStackTrace
+ final case class WebhookPlan(incremental: Boolean, structPaths: Set[String], mapPaths: Set[String], rowKey: Option[RowKey] = None,
+                              skipRepeats: Boolean = false) {
+   /** `replace` reads no paths and has no settings, so only a change of mode makes its parse stale. */
+-  def sameParseAs(other: WebhookPlan): Boolean = if (incremental) this == other else !other.incremental
++  def sameParseAs(other: WebhookPlan): Boolean =
++    if (incremental) other.incremental && structPaths == other.structPaths && mapPaths == other.mapPaths else !other.incremental
+ }
+ 
+ sealed trait WebhookStoreResult
+exit 1
+[info] - should be at least the floor only while the source keeps the newest row
+[info] - should leave every stored payload as it was, for a source that keeps the first row
+[info] - should keep deliveries arriving together within the pool, and answer the ones over it busy
+[info] - should claim the difference when the key is set after admission, and give it back *** FAILED ***
+[info]   634 was not equal to 58720256 (WebhookDedupeCapacitySpec.scala:84)
+[info] - should be answered busy, storing nothing, when the pool has no room for the difference *** FAILED ***
+[info]   200 was not equal to 503 (WebhookDedupeCapacitySpec.scala:97)
+[info] - should leave one row (first)
+[info] - should leave one row (last)
+[info] - should be the key the delivery is stored under *** FAILED ***
+[info]   1 was not equal to 2 (WebhookDedupeRaceSpec.scala:70)
+[info] - should see the rows before the replacement, whole
+[info] - should refuse the delivery and leave nothing when it is deleted
+[info] - should be stored as a replacing one when it is switched to replace
+[info] - should be refused with 503 and Retry-After after three tries, changing nothing
+[info] - should wait for the source and never deadlock
+[info] Tests: succeeded 10, failed 3, canceled 0, ignored 0, pending 0

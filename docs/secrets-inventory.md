@@ -132,6 +132,9 @@ should be added here as a new entry rather than documented only in `CLAUDE.md`'s
   gives it to the sender; the stored rows are kept.
 - **Senders that sign instead**: a source created for GitHub or Stripe takes a signing secret (below) and no token. Other
   signing services, and senders that can do neither, are not supported.
+- **Not secrets, but kept as hashes too** (HEL-609): the values of a row key (`webhook_payloads.row_keys`) and the delivery ids a
+  sender gives (`source_delivery_ids`) are stored only as SHA-256 hashes that differ between sources, under the owner's RLS, and are
+  in no log or answer.
 
 ## Webhook signing secrets (stored by Helio, not a deploy secret)
 

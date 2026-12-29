@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.domain.connectors.{JsonValueScan, RestRootSelector}
-import com.helio.domain.engine.{JsonFlattener, JsonTextLength, PipelineRowJson, RunLimits, SchemaField, SchemaInferenceEngine, SourceReadLimits, StoredRowsPrice}
+import com.helio.domain.engine.{JsonFlattener, JsonTextLength, PipelineRowJson, RowKeyHash, RunLimits, SchemaField, SchemaInferenceEngine, SourceReadLimits, StoredRowsPrice}
 import com.helio.domain.model.{DataFieldType, StorableJson, StoredJson}
 import com.helio.infrastructure.persistence.sources.IncrementalFacts
 import org.apache.pekko.util.ByteString
@@ -43,9 +43,10 @@ object WebhookPayloadReader {
   private val BodyParserSettings: JsonParserSettings =
     JsonParserSettings.default.withMaxNumberCharacters(MaxNumberChars).withMaxDepth(MaxDepth + 1)
 
-  /** `schema` is `None` for an empty delivery, which keeps the source's columns. `incremental` only from [[readIncremental]]. */
+  /** `schema` is `None` for an empty delivery, which keeps the source's columns. `incremental` and `bodyId` (the body's top-level string
+   *  `id`, HEL-609) only from [[readIncremental]]. */
   final case class Payload(rows: String, rowCount: Int, byteCount: Int, schema: Option[Vector[SchemaField]],
-                           incremental: Option[IncrementalFacts] = None)
+                           incremental: Option[IncrementalFacts] = None, bodyId: Option[String] = None)
 
   sealed abstract class Rejection(val status: Int, val message: String)
   case object NotJson extends Rejection(400, s"The body is not valid JSON, is not UTF-8, or is nested more than $MaxDepth levels deep")
@@ -79,31 +80,42 @@ object WebhookPayloadReader {
   /** THIS IS WHAT GUARANTEES A STORED DELIVERY CAN BE READ: the exact text to be stored is parsed back with the readers' own settings and
    *  must be the rows it came from, whatever made it differ. It adds nothing to the claim: [[extract]] returns no reference to the first
    *  parsed tree, so the second one takes its place under the same [[estimate]] (which is also why the two are compared by a digest). */
-  def read(body: ByteString, rootSelector: Option[String]): Either[Rejection, Payload] = readWith(body, rootSelector, None)
+  def read(body: ByteString, rootSelector: Option[String]): Either[Rejection, Payload] = readWith(body, rootSelector, None, None)
 
   /** HEL-606: [[read]] for a source in `incremental` mode, whose decided paths shape the columns and the width check, and which also needs
-   *  the facts the stored delivery is merged and priced by. */
-  def readIncremental(body: ByteString, rootSelector: Option[String], known: JsonFlattener.KnownPaths): Either[Rejection, Payload] =
-    readWith(body, rootSelector, Some(known))
+   *  the facts the stored delivery is merged and priced by. `key` (HEL-609) is the source id and the key columns: each row's hash is taken from
+   *  the stored text read back, so a number that cannot be stored stays [[Unreadable]]. */
+  def readIncremental(body: ByteString, rootSelector: Option[String], known: JsonFlattener.KnownPaths,
+                      key: Option[(String, Vector[String])] = None): Either[Rejection, Payload] =
+    readWith(body, rootSelector, Some(known), key)
 
-  private def readWith(body: ByteString, rootSelector: Option[String], known: Option[JsonFlattener.KnownPaths]): Either[Rejection, Payload] =
+  private def readWith(body: ByteString, rootSelector: Option[String], known: Option[JsonFlattener.KnownPaths],
+                       key: Option[(String, Vector[String])]): Either[Rejection, Payload] =
     extract(body, rootSelector, known).flatMap { found =>
-      Either.cond(readsBack(found.stored, found.digest), Payload(found.stored, found.rowCount,
-        found.stored.getBytes(StandardCharsets.UTF_8).length, found.schema,
-        known.map(_ => IncrementalFacts(found.untyped, found.structPaths, found.mapPaths,
-          StoredRowsPrice.heapBytes(found.stored, found.repeatedNameChars)))), Unreadable)
+      readBack(found.stored, found.digest).toRight(Unreadable).map { rows =>
+        val facts = known.map { _ =>
+          IncrementalFacts(found.untyped, found.structPaths, found.mapPaths,
+            StoredRowsPrice.heapBytes(found.stored, found.repeatedNameChars),
+            key.map { case (sourceId, columns) => RowKeyHash.ofRows(sourceId, columns, rows, found.mapPaths) })
+        }
+        Payload(found.stored, found.rowCount, found.stored.getBytes(StandardCharsets.UTF_8).length, found.schema, facts, found.bodyId)
+      }
     }
 
   /** What is kept of a parsed body: the text to store, the digest of the rows it must read back as, and the column facts. */
   private final case class Extracted(stored: String, rowCount: Int, schema: Option[Vector[SchemaField]], digest: Array[Byte],
-                                     untyped: TreeSet[String], structPaths: TreeSet[String], mapPaths: TreeSet[String], repeatedNameChars: Long)
+                                     untyped: TreeSet[String], structPaths: TreeSet[String], mapPaths: TreeSet[String], repeatedNameChars: Long,
+                                     bodyId: Option[String])
 
   private final case class Columns(fields: Option[Vector[SchemaField]], untyped: TreeSet[String], counted: Option[JsonFlattener.ColumnCounts])
 
-  private[sources] def readsBack(stored: String, digest: Array[Byte]): Boolean =
+  private[sources] def readsBack(stored: String, digest: Array[Byte]): Boolean = readBack(stored, digest).isDefined
+
+  /** The rows of the stored text, when they are the rows it came from. */
+  private def readBack(stored: String, digest: Array[Byte]): Option[Vector[JsValue]] =
     orNotJson(parseStored(stored)) match {
-      case Right(JsArray(rows)) => MessageDigest.isEqual(JsonValueDigest.of(rows), digest)
-      case _                    => false
+      case Right(JsArray(rows)) if MessageDigest.isEqual(JsonValueDigest.of(rows), digest) => Some(rows)
+      case _                                                                                 => None
     }
 
   private def extract(body: ByteString, rootSelector: Option[String], known: Option[JsonFlattener.KnownPaths]): Either[Rejection, Extracted] =
@@ -118,8 +130,14 @@ object WebhookPayloadReader {
     } yield {
       def sorted(paths: Option[Set[String]]) = TreeSet.from(paths.getOrElse(Set.empty))
       Extracted(JsArray(rows).compactPrint, rows.size, columns.fields, JsonValueDigest.of(rows), columns.untyped,
-        sorted(columns.counted.map(_.structPaths)), sorted(columns.counted.map(_.mapPaths)), columns.counted.fold(0L)(_.repeatedNameChars))
+        sorted(columns.counted.map(_.structPaths)), sorted(columns.counted.map(_.mapPaths)), columns.counted.fold(0L)(_.repeatedNameChars),
+        known.flatMap(_ => topLevelId(json)))
     }
+
+  private def topLevelId(body: JsValue): Option[String] = body match {
+    case JsObject(fields) => fields.get("id").collect { case JsString(s) => s }
+    case _                => None
+  }
 
   private def parse(body: ByteString): Either[Rejection, JsValue] =
     for {

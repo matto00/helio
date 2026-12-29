@@ -1,0 +1,3939 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=webhookRepeatText|WebhookSourceForm.dedupe|WebhookDuplicatesPanel
+
+FAIL src/features/sources/ui/forms/WebhookSourceForm.dedupe.test.tsx
+  ● the duplicate settings of a new webhook source › are offered only while rows are added, with no key and the setting off
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "textbox" and name `/Key columns/`
+
+    Here are the accessible roles:
+
+      radiogroup:
+
+      Name "Who sends the data?":
+      [36m<div[39m
+        [33maria-label[39m=[32m"Who sends the data?"[39m
+        [33mclass[39m=[32m"ui-segmented"[39m
+        [33mdata-indicator[39m=[32m"snap"[39m
+        [33mrole[39m=[32m"radiogroup"[39m
+        [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+      [36m/>[39m
+
+      Name "Each delivery":
+      [36m<div[39m
+        [33maria-label[39m=[32m"Each delivery"[39m
+        [33mclass[39m=[32m"ui-segmented"[39m
+        [33mdata-indicator[39m=[32m"snap"[39m
+        [33mrole[39m=[32m"radiogroup"[39m
+        [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      radio:
+
+      Name "Your own system":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"true"[39m
+        [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+        [33mdata-indicator-active[39m=[32m""[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"0"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "GitHub":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"false"[39m
+        [33mclass[39m=[32m"ui-segmented__option"[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Stripe":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"false"[39m
+        [33mclass[39m=[32m"ui-segmented__option"[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Replace all rows":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"false"[39m
+        [33mclass[39m=[32m"ui-segmented__option"[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Add to the existing rows":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"true"[39m
+        [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+        [33mdata-indicator-active[39m=[32m""[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"0"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"webhook-source-form__intro"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"webhook-row-path-hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      textbox:
+
+      Name "Row path (optional)":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"webhook-row-path-hint"[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"webhook-row-path"[39m
+        [33mplaceholder[39m=[32m"data.items"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Cancel":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Create source":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+        [33mtype[39m=[32m"submit"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"webhook-source-form"[39m
+          [33mid[39m=[32m"webhook-dedupe-form"[39m
+          [33mnovalidate[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+            [36m>[39m
+              [0mWho sends the data?[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Who sends the data?"[39m
+              [33mclass[39m=[32m"ui-segmented"[39m
+              [33mdata-indicator[39m=[32m"snap"[39m
+              [33mrole[39m=[32m"radiogroup"[39m
+              [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"motion-indicator ui-segmented__indicator"[39m
+              [36m/>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+                [33mdata-indicator-active[39m=[32m""[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mYour own system[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"false"[39m
+                [33mclass[39m=[32m"ui-segmented__option"[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mGitHub[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"false"[39m
+                [33mclass[39m=[32m"ui-segmented__option"[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mStripe[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-source-form__intro"[39m
+          [36m>[39m
+            [0mAnother system sends rows to this source. After creating it, open the source to get its delivery URL and token. The sender must be able to set an Authorization header. GitHub and Stripe sign their requests instead: choose them above. Other senders that only sign (HMAC) are not supported.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"webhook-row-path"[39m
+            [36m>[39m
+              [0mRow path (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-describedby[39m=[32m"webhook-row-path-hint"[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"webhook-row-path"[39m
+              [33mplaceholder[39m=[32m"data.items"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [33mid[39m=[32m"webhook-row-path-hint"[39m
+            [36m>[39m
+              [0mWhere the rows sit in each delivery, e.g. data.items. Left empty, the whole body is read.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+            [36m>[39m
+              [0mEach delivery[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Each delivery"[39m
+              [33mclass[39m=[32m"ui-segmented"[39m
+              [33mdata-indicator[39m=[32m"snap"[39m
+              [33mrole[39m=[32m"radiogroup"[39m
+              [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"motion-indicator ui-segmented__indicator"[39m
+              [36m/>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"false"[39m
+                [33mclass[39m=[32m"ui-segmented__option"[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mReplace all rows[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+                [33mdata-indicator-active[39m=[32m""[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mAdd to the existing rows[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large. If a sender repeats a delivery, for example after a timeout, its rows are added twice.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"add-source-modal__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mCreate source[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      33 |
+      34 | const radio = (name: string) => screen.getByRole("radio", { name });
+    > 35 | const keys = () => screen.getByRole("textbox", { name: /Key columns/ });
+         |                           ^
+      36 | const skip = () => screen.getByRole("switch", { name: "Skip repeated deliveries" });
+      37 | const create = () => fireEvent.click(screen.getByRole("button", { name: "Create source" }));
+      38 | const form = () => document.getElementById("webhook-dedupe-form") as HTMLElement;
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at keys (src/features/sources/ui/forms/WebhookSourceForm.dedupe.test.tsx:35:27)
+      at Object.<anonymous> (src/features/sources/ui/forms/WebhookSourceForm.dedupe.test.tsx:56:12)
+
+  ● the duplicate settings of a new webhook source › offer which row to keep once a name is entered, the newest chosen, and say what follows
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "textbox" and name `/Key columns/`
+
+    Here are the accessible roles:
+
+      radiogroup:
+
+      Name "Who sends the data?":
+      [36m<div[39m
+        [33maria-label[39m=[32m"Who sends the data?"[39m
+        [33mclass[39m=[32m"ui-segmented"[39m
+        [33mdata-indicator[39m=[32m"snap"[39m
+        [33mrole[39m=[32m"radiogroup"[39m
+        [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+      [36m/>[39m
+
+      Name "Each delivery":
+      [36m<div[39m
+        [33maria-label[39m=[32m"Each delivery"[39m
+        [33mclass[39m=[32m"ui-segmented"[39m
+        [33mdata-indicator[39m=[32m"snap"[39m
+        [33mrole[39m=[32m"radiogroup"[39m
+        [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      radio:
+
+      Name "Your own system":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"true"[39m
+        [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+        [33mdata-indicator-active[39m=[32m""[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"0"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "GitHub":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"false"[39m
+        [33mclass[39m=[32m"ui-segmented__option"[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Stripe":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"false"[39m
+        [33mclass[39m=[32m"ui-segmented__option"[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Replace all rows":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"false"[39m
+        [33mclass[39m=[32m"ui-segmented__option"[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Add to the existing rows":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"true"[39m
+        [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+        [33mdata-indicator-active[39m=[32m""[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"0"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"webhook-source-form__intro"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"webhook-row-path-hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      textbox:
+
+      Name "Row path (optional)":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"webhook-row-path-hint"[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"webhook-row-path"[39m
+        [33mplaceholder[39m=[32m"data.items"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Cancel":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Create source":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+        [33mtype[39m=[32m"submit"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"webhook-source-form"[39m
+          [33mid[39m=[32m"webhook-dedupe-form"[39m
+          [33mnovalidate[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+            [36m>[39m
+              [0mWho sends the data?[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Who sends the data?"[39m
+              [33mclass[39m=[32m"ui-segmented"[39m
+              [33mdata-indicator[39m=[32m"snap"[39m
+              [33mrole[39m=[32m"radiogroup"[39m
+              [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"motion-indicator ui-segmented__indicator"[39m
+              [36m/>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+                [33mdata-indicator-active[39m=[32m""[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mYour own system[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"false"[39m
+                [33mclass[39m=[32m"ui-segmented__option"[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mGitHub[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"false"[39m
+                [33mclass[39m=[32m"ui-segmented__option"[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mStripe[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-source-form__intro"[39m
+          [36m>[39m
+            [0mAnother system sends rows to this source. After creating it, open the source to get its delivery URL and token. The sender must be able to set an Authorization header. GitHub and Stripe sign their requests instead: choose them above. Other senders that only sign (HMAC) are not supported.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"webhook-row-path"[39m
+            [36m>[39m
+              [0mRow path (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-describedby[39m=[32m"webhook-row-path-hint"[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"webhook-row-path"[39m
+              [33mplaceholder[39m=[32m"data.items"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [33mid[39m=[32m"webhook-row-path-hint"[39m
+            [36m>[39m
+              [0mWhere the rows sit in each delivery, e.g. data.items. Left empty, the whole body is read.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+            [36m>[39m
+              [0mEach delivery[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Each delivery"[39m
+              [33mclass[39m=[32m"ui-segmented"[39m
+              [33mdata-indicator[39m=[32m"snap"[39m
+              [33mrole[39m=[32m"radiogroup"[39m
+              [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"motion-indicator ui-segmented__indicator"[39m
+              [36m/>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"false"[39m
+                [33mclass[39m=[32m"ui-segmented__option"[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mReplace all rows[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+                [33mdata-indicator-active[39m=[32m""[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mAdd to the existing rows[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large. If a sender repeats a delivery, for example after a timeout, its rows are added twice.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"add-source-modal__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mCreate source[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      33 |
+      34 | const radio = (name: string) => screen.getByRole("radio", { name });
+    > 35 | const keys = () => screen.getByRole("textbox", { name: /Key columns/ });
+         |                           ^
+      36 | const skip = () => screen.getByRole("switch", { name: "Skip repeated deliveries" });
+      37 | const create = () => fireEvent.click(screen.getByRole("button", { name: "Create source" }));
+      38 | const form = () => document.getElementById("webhook-dedupe-form") as HTMLElement;
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at keys (src/features/sources/ui/forms/WebhookSourceForm.dedupe.test.tsx:35:27)
+      at Object.<anonymous> (src/features/sources/ui/forms/WebhookSourceForm.dedupe.test.tsx:64:22)
+
+  ● the duplicate settings of a new webhook source › send the names, one per line, trimmed and without empty lines
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "textbox" and name `/Key columns/`
+
+    Here are the accessible roles:
+
+      radiogroup:
+
+      Name "Who sends the data?":
+      [36m<div[39m
+        [33maria-label[39m=[32m"Who sends the data?"[39m
+        [33mclass[39m=[32m"ui-segmented"[39m
+        [33mdata-indicator[39m=[32m"snap"[39m
+        [33mrole[39m=[32m"radiogroup"[39m
+        [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+      [36m/>[39m
+
+      Name "Each delivery":
+      [36m<div[39m
+        [33maria-label[39m=[32m"Each delivery"[39m
+        [33mclass[39m=[32m"ui-segmented"[39m
+        [33mdata-indicator[39m=[32m"snap"[39m
+        [33mrole[39m=[32m"radiogroup"[39m
+        [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      radio:
+
+      Name "Your own system":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"true"[39m
+        [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+        [33mdata-indicator-active[39m=[32m""[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"0"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "GitHub":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"false"[39m
+        [33mclass[39m=[32m"ui-segmented__option"[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Stripe":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"false"[39m
+        [33mclass[39m=[32m"ui-segmented__option"[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Replace all rows":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"false"[39m
+        [33mclass[39m=[32m"ui-segmented__option"[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Add to the existing rows":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"true"[39m
+        [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+        [33mdata-indicator-active[39m=[32m""[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"0"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"webhook-source-form__intro"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"webhook-row-path-hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      textbox:
+
+      Name "Row path (optional)":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"webhook-row-path-hint"[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"webhook-row-path"[39m
+        [33mplaceholder[39m=[32m"data.items"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Cancel":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Create source":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+        [33mtype[39m=[32m"submit"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"webhook-source-form"[39m
+          [33mid[39m=[32m"webhook-dedupe-form"[39m
+          [33mnovalidate[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+            [36m>[39m
+              [0mWho sends the data?[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Who sends the data?"[39m
+              [33mclass[39m=[32m"ui-segmented"[39m
+              [33mdata-indicator[39m=[32m"snap"[39m
+              [33mrole[39m=[32m"radiogroup"[39m
+              [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"motion-indicator ui-segmented__indicator"[39m
+              [36m/>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+                [33mdata-indicator-active[39m=[32m""[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mYour own system[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"false"[39m
+                [33mclass[39m=[32m"ui-segmented__option"[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mGitHub[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"false"[39m
+                [33mclass[39m=[32m"ui-segmented__option"[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mStripe[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-source-form__intro"[39m
+          [36m>[39m
+            [0mAnother system sends rows to this source. After creating it, open the source to get its delivery URL and token. The sender must be able to set an Authorization header. GitHub and Stripe sign their requests instead: choose them above. Other senders that only sign (HMAC) are not supported.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"webhook-row-path"[39m
+            [36m>[39m
+              [0mRow path (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-describedby[39m=[32m"webhook-row-path-hint"[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"webhook-row-path"[39m
+              [33mplaceholder[39m=[32m"data.items"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [33mid[39m=[32m"webhook-row-path-hint"[39m
+            [36m>[39m
+              [0mWhere the rows sit in each delivery, e.g. data.items. Left empty, the whole body is read.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+            [36m>[39m
+              [0mEach delivery[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Each delivery"[39m
+              [33mclass[39m=[32m"ui-segmented"[39m
+              [33mdata-indicator[39m=[32m"snap"[39m
+              [33mrole[39m=[32m"radiogroup"[39m
+              [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"motion-indicator ui-segmented__indicator"[39m
+              [36m/>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"false"[39m
+                [33mclass[39m=[32m"ui-segmented__option"[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mReplace all rows[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+                [33mdata-indicator-active[39m=[32m""[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mAdd to the existing rows[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large. If a sender repeats a delivery, for example after a timeout, its rows are added twice.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"add-source-modal__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mCreate source[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      33 |
+      34 | const radio = (name: string) => screen.getByRole("radio", { name });
+    > 35 | const keys = () => screen.getByRole("textbox", { name: /Key columns/ });
+         |                           ^
+      36 | const skip = () => screen.getByRole("switch", { name: "Skip repeated deliveries" });
+      37 | const create = () => fireEvent.click(screen.getByRole("button", { name: "Create source" }));
+      38 | const form = () => document.getElementById("webhook-dedupe-form") as HTMLElement;
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at keys (src/features/sources/ui/forms/WebhookSourceForm.dedupe.test.tsx:35:27)
+      at Object.<anonymous> (src/features/sources/ui/forms/WebhookSourceForm.dedupe.test.tsx:74:22)
+
+  ● the duplicate settings of a new webhook source › refuse names the server would refuse, and create nothing
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "textbox" and name `/Key columns/`
+
+    Here are the accessible roles:
+
+      radiogroup:
+
+      Name "Who sends the data?":
+      [36m<div[39m
+        [33maria-label[39m=[32m"Who sends the data?"[39m
+        [33mclass[39m=[32m"ui-segmented"[39m
+        [33mdata-indicator[39m=[32m"snap"[39m
+        [33mrole[39m=[32m"radiogroup"[39m
+        [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+      [36m/>[39m
+
+      Name "Each delivery":
+      [36m<div[39m
+        [33maria-label[39m=[32m"Each delivery"[39m
+        [33mclass[39m=[32m"ui-segmented"[39m
+        [33mdata-indicator[39m=[32m"snap"[39m
+        [33mrole[39m=[32m"radiogroup"[39m
+        [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      radio:
+
+      Name "Your own system":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"true"[39m
+        [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+        [33mdata-indicator-active[39m=[32m""[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"0"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "GitHub":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"false"[39m
+        [33mclass[39m=[32m"ui-segmented__option"[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Stripe":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"false"[39m
+        [33mclass[39m=[32m"ui-segmented__option"[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Replace all rows":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"false"[39m
+        [33mclass[39m=[32m"ui-segmented__option"[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Add to the existing rows":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"true"[39m
+        [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+        [33mdata-indicator-active[39m=[32m""[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"0"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"webhook-source-form__intro"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"webhook-row-path-hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      textbox:
+
+      Name "Row path (optional)":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"webhook-row-path-hint"[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"webhook-row-path"[39m
+        [33mplaceholder[39m=[32m"data.items"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Cancel":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Create source":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+        [33mtype[39m=[32m"submit"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"webhook-source-form"[39m
+          [33mid[39m=[32m"webhook-dedupe-form"[39m
+          [33mnovalidate[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+            [36m>[39m
+              [0mWho sends the data?[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Who sends the data?"[39m
+              [33mclass[39m=[32m"ui-segmented"[39m
+              [33mdata-indicator[39m=[32m"snap"[39m
+              [33mrole[39m=[32m"radiogroup"[39m
+              [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"motion-indicator ui-segmented__indicator"[39m
+              [36m/>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+                [33mdata-indicator-active[39m=[32m""[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mYour own system[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"false"[39m
+                [33mclass[39m=[32m"ui-segmented__option"[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mGitHub[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"false"[39m
+                [33mclass[39m=[32m"ui-segmented__option"[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mStripe[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-source-form__intro"[39m
+          [36m>[39m
+            [0mAnother system sends rows to this source. After creating it, open the source to get its delivery URL and token. The sender must be able to set an Authorization header. GitHub and Stripe sign their requests instead: choose them above. Other senders that only sign (HMAC) are not supported.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"webhook-row-path"[39m
+            [36m>[39m
+              [0mRow path (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-describedby[39m=[32m"webhook-row-path-hint"[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"webhook-row-path"[39m
+              [33mplaceholder[39m=[32m"data.items"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [33mid[39m=[32m"webhook-row-path-hint"[39m
+            [36m>[39m
+              [0mWhere the rows sit in each delivery, e.g. data.items. Left empty, the whole body is read.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+            [36m>[39m
+              [0mEach delivery[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Each delivery"[39m
+              [33mclass[39m=[32m"ui-segmented"[39m
+              [33mdata-indicator[39m=[32m"snap"[39m
+              [33mrole[39m=[32m"radiogroup"[39m
+              [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"motion-indicator ui-segmented__indicator"[39m
+              [36m/>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"false"[39m
+                [33mclass[39m=[32m"ui-segmented__option"[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mReplace all rows[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+                [33mdata-indicator-active[39m=[32m""[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mAdd to the existing rows[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large. If a sender repeats a delivery, for example after a timeout, its rows are added twice.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"add-source-modal__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mCreate source[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      33 |
+      34 | const radio = (name: string) => screen.getByRole("radio", { name });
+    > 35 | const keys = () => screen.getByRole("textbox", { name: /Key columns/ });
+         |                           ^
+      36 | const skip = () => screen.getByRole("switch", { name: "Skip repeated deliveries" });
+      37 | const create = () => fireEvent.click(screen.getByRole("button", { name: "Create source" }));
+      38 | const form = () => document.getElementById("webhook-dedupe-form") as HTMLElement;
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at keys (src/features/sources/ui/forms/WebhookSourceForm.dedupe.test.tsx:35:27)
+      at Object.<anonymous> (src/features/sources/ui/forms/WebhookSourceForm.dedupe.test.tsx:87:22)
+
+  ● the duplicate settings of a new webhook source › name the header for an own system once repeats are skipped, and the signer's id otherwise
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "switch" and name "Skip repeated deliveries"
+
+    Here are the accessible roles:
+
+      radiogroup:
+
+      Name "Who sends the data?":
+      [36m<div[39m
+        [33maria-label[39m=[32m"Who sends the data?"[39m
+        [33mclass[39m=[32m"ui-segmented"[39m
+        [33mdata-indicator[39m=[32m"snap"[39m
+        [33mrole[39m=[32m"radiogroup"[39m
+        [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+      [36m/>[39m
+
+      Name "Each delivery":
+      [36m<div[39m
+        [33maria-label[39m=[32m"Each delivery"[39m
+        [33mclass[39m=[32m"ui-segmented"[39m
+        [33mdata-indicator[39m=[32m"snap"[39m
+        [33mrole[39m=[32m"radiogroup"[39m
+        [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      radio:
+
+      Name "Your own system":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"true"[39m
+        [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+        [33mdata-indicator-active[39m=[32m""[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"0"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "GitHub":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"false"[39m
+        [33mclass[39m=[32m"ui-segmented__option"[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Stripe":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"false"[39m
+        [33mclass[39m=[32m"ui-segmented__option"[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Replace all rows":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"false"[39m
+        [33mclass[39m=[32m"ui-segmented__option"[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Add to the existing rows":
+      [36m<button[39m
+        [33maria-checked[39m=[32m"true"[39m
+        [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+        [33mdata-indicator-active[39m=[32m""[39m
+        [33mrole[39m=[32m"radio"[39m
+        [33mtabindex[39m=[32m"0"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"webhook-source-form__intro"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"webhook-row-path-hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      textbox:
+
+      Name "Row path (optional)":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"webhook-row-path-hint"[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"webhook-row-path"[39m
+        [33mplaceholder[39m=[32m"data.items"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Cancel":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Create source":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+        [33mtype[39m=[32m"submit"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"webhook-source-form"[39m
+          [33mid[39m=[32m"webhook-dedupe-form"[39m
+          [33mnovalidate[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+            [36m>[39m
+              [0mWho sends the data?[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Who sends the data?"[39m
+              [33mclass[39m=[32m"ui-segmented"[39m
+              [33mdata-indicator[39m=[32m"snap"[39m
+              [33mrole[39m=[32m"radiogroup"[39m
+              [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"motion-indicator ui-segmented__indicator"[39m
+              [36m/>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+                [33mdata-indicator-active[39m=[32m""[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mYour own system[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"false"[39m
+                [33mclass[39m=[32m"ui-segmented__option"[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mGitHub[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"false"[39m
+                [33mclass[39m=[32m"ui-segmented__option"[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mStripe[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-source-form__intro"[39m
+          [36m>[39m
+            [0mAnother system sends rows to this source. After creating it, open the source to get its delivery URL and token. The sender must be able to set an Authorization header. GitHub and Stripe sign their requests instead: choose them above. Other senders that only sign (HMAC) are not supported.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"webhook-row-path"[39m
+            [36m>[39m
+              [0mRow path (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-describedby[39m=[32m"webhook-row-path-hint"[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"webhook-row-path"[39m
+              [33mplaceholder[39m=[32m"data.items"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [33mid[39m=[32m"webhook-row-path-hint"[39m
+            [36m>[39m
+              [0mWhere the rows sit in each delivery, e.g. data.items. Left empty, the whole body is read.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+            [36m>[39m
+              [0mEach delivery[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Each delivery"[39m
+              [33mclass[39m=[32m"ui-segmented"[39m
+              [33mdata-indicator[39m=[32m"snap"[39m
+              [33mrole[39m=[32m"radiogroup"[39m
+              [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"motion-indicator ui-segmented__indicator"[39m
+              [36m/>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"false"[39m
+                [33mclass[39m=[32m"ui-segmented__option"[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mReplace all rows[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-checked[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+                [33mdata-indicator-active[39m=[32m""[39m
+                [33mrole[39m=[32m"radio"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mAdd to the existing rows[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large. If a sender repeats a delivery, for example after a timeout, its rows are added twice.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"add-source-modal__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mCreate source[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      34 | const radio = (name: string) => screen.getByRole("radio", { name });
+      35 | const keys = () => screen.getByRole("textbox", { name: /Key columns/ });
+    > 36 | const skip = () => screen.getByRole("switch", { name: "Skip repeated deliveries" });
+         |                           ^
+      37 | const create = () => fireEvent.click(screen.getByRole("button", { name: "Create source" }));
+      38 | const form = () => document.getElementById("webhook-dedupe-form") as HTMLElement;
+      39 |
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at skip (src/features/sources/ui/forms/WebhookSourceForm.dedupe.test.tsx:36:27)
+      at Object.<anonymous> (src/features/sources/ui/forms/WebhookSourceForm.dedupe.test.tsx:100:21)
+
+FAIL src/features/sources/types/webhookRepeatText.test.ts
+  ● what a repeated delivery does › own, key undefined, skip false
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If a sender repeats a delivery, for example after a timeout, its rows are added twice."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+  ● what a repeated delivery does › own, key first, skip false
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If a sender repeats a delivery, for example after a timeout, its rows are left out if their keys are still stored. Rows without a key are added twice."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+  ● what a repeated delivery does › own, key last, skip false
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If a sender repeats a delivery, for example after a timeout, its rows replace the ones with the same key, which can put an older state back. To prevent that, turn on Skip repeated deliveries. Rows without a key are added twice. The newest row is the last to arrive: an event that arrives late can put an older state back."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+  ● what a repeated delivery does › own, key undefined, skip true
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If a sender repeats a delivery, for example after a timeout, it is skipped if both carry the same Idempotency-Key header. The last 10,000 deliveries are remembered. A delivery without that header is treated as new."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+  ● what a repeated delivery does › own, key first, skip true
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If a sender repeats a delivery, for example after a timeout, it is skipped if both carry the same Idempotency-Key header. The last 10,000 deliveries are remembered. A delivery without that header is treated as new."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+  ● what a repeated delivery does › own, key last, skip true
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If a sender repeats a delivery, for example after a timeout, it is skipped if both carry the same Idempotency-Key header. The last 10,000 deliveries are remembered. A delivery without that header is treated as new. The newest row is the last to arrive: an event that arrives late can put an older state back."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+  ● what a repeated delivery does › github, key undefined, skip false
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If you redeliver an event from GitHub that was already stored, its rows are added twice."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+  ● what a repeated delivery does › github, key first, skip false
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If you redeliver an event from GitHub that was already stored, its rows are left out if their keys are still stored. Rows without a key are added twice."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+  ● what a repeated delivery does › github, key last, skip false
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If you redeliver an event from GitHub that was already stored, its rows replace the ones with the same key, which can put an older state back. To prevent that, turn on Skip repeated deliveries. Rows without a key are added twice. The newest row is the last to arrive: an event that arrives late can put an older state back."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+  ● what a repeated delivery does › github, key undefined, skip true
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If you redeliver an event from GitHub that was already stored, it is skipped. The last 10,000 deliveries are remembered."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+  ● what a repeated delivery does › github, key first, skip true
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If you redeliver an event from GitHub that was already stored, it is skipped. The last 10,000 deliveries are remembered."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+  ● what a repeated delivery does › github, key last, skip true
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If you redeliver an event from GitHub that was already stored, it is skipped. The last 10,000 deliveries are remembered. The newest row is the last to arrive: an event that arrives late can put an older state back."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+  ● what a repeated delivery does › stripe, key undefined, skip false
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If Stripe retries an event that was already stored, for example after a timeout, its rows are added twice."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+  ● what a repeated delivery does › stripe, key first, skip false
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If Stripe retries an event that was already stored, for example after a timeout, its rows are left out if their keys are still stored. Rows without a key are added twice."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+  ● what a repeated delivery does › stripe, key last, skip false
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If Stripe retries an event that was already stored, for example after a timeout, its rows replace the ones with the same key, which can put an older state back. To prevent that, turn on Skip repeated deliveries. Rows without a key are added twice. The newest row is the last to arrive: an event that arrives late can put an older state back."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+  ● what a repeated delivery does › stripe, key undefined, skip true
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If Stripe retries an event that was already stored, for example after a timeout, it is skipped. The last 10,000 deliveries are remembered."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+  ● what a repeated delivery does › stripe, key first, skip true
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If Stripe retries an event that was already stored, for example after a timeout, it is skipped. The last 10,000 deliveries are remembered."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+  ● what a repeated delivery does › stripe, key last, skip true
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "If Stripe retries an event that was already stored, for example after a timeout, it is skipped. The last 10,000 deliveries are remembered. The newest row is the last to arrive: an event that arrives late can put an older state back."
+    Received: ""
+
+      39 |     ["stripe", "last", true, STRIPE + SKIPPED + NEWEST],
+      40 |   ] as const)("%s, key %s, skip %s", (sender, keep, skip, expected) => {
+    > 41 |     expect(repeatText(sender, keep, skip)).toBe(expected);
+         |                                            ^
+      42 |   });
+      43 | });
+      44 |
+
+      at src/features/sources/types/webhookRepeatText.test.ts:41:44
+
+FAIL src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx (11.794 s)
+  ● the Duplicates group › shows the settings and each count that is not zero
+
+    Unable to find role="group" and name "Duplicates"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Incoming webhook"[39m
+          [33mclass[39m=[32m"webhook-delivery"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+          [36m>[39m
+            [0mIncoming webhook[0m
+          [36m</h4>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mAnother system[0m
+            [0m sends rows to this source with an HTTP POST, and each delivery[0m
+            [0m [0m
+            [0madds its rows to the stored ones[0m
+            [0m. This is not the pipeline run hook, which starts a run and takes no data.[0m
+          [36m</p>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mDelivery URL[0m
+          [36m</h5>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__row"[39m
+          [36m>[39m
+            [36m<code[39m
+              [33mclass[39m=[32m"webhook-delivery__url"[39m
+              [33mdata-testid[39m=[32m"webhook-url"[39m
+            [36m>[39m
+              [0mhttp://localhost/api/ingest/webhook/wh-1[0m
+            [36m</code>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Copy delivery URL"[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-copy"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mrx[39m=[32m"2"[39m
+                  [33mry[39m=[32m"2"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mx[39m=[32m"8"[39m
+                  [33my[39m=[32m"8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mCopy[0m
+            [36m</button>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"webhook-delivery__copy-status"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mToken[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mActive token[0m
+              [36m</strong>[39m
+              [0m · not used yet[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"webhook-delivery__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mReplace token[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn webhook-delivery__btn--danger"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRevoke token[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mLast delivery[0m
+          [36m</h5>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mNo deliveries yet.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Stored rows"[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mStored rows[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mAdds to the existing rows[0m
+              [36m</strong>[39m
+              [0m · Rows stored: 5[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large.[0m
+              [0m [0m
+              [0mIf a sender repeats a delivery, for example after a timeout, its rows are added twice.[0m
+            [36m</p>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mReplace all rows instead[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Example request"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mExample request[0m
+            [36m</h5>[39m
+            [36m<pre[39m
+              [33mclass[39m=[32m"webhook-delivery__example"[39m
+            [36m>[39m
+              [0mcurl -X POST "http://localhost/api/ingest/webhook/wh-1" \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '[{"sku":"A-1","qty":2}]'[0m
+            [36m</pre>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mReplace [0m
+              [0mYOUR_TOKEN[0m
+              [0m with the token. The sender must be able to set an Authorization header. For GitHub or Stripe, which sign their requests instead, create a source for that service; other senders that only sign (HMAC) are not supported. A delivery holds up to 10,000 rows and 2 MiB, and too many in a minute are refused with 429.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      47 |
+      48 | const section = () => screen.getByRole("region", { name: "Incoming webhook" });
+    > 49 | const group = () => screen.findByRole("group", { name: "Duplicates" });
+         |                            ^
+      50 | const button = (name: string | RegExp) => screen.findByRole("button", { name });
+      51 | const rowKey = { columns: ["id"], keep: "last" as const };
+      52 |
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at group (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:49:28)
+      at Object.<anonymous> (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:85:23)
+
+  ● the Duplicates group › shows no count of a setting that is off
+
+    Unable to find role="group" and name "Duplicates"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Incoming webhook"[39m
+          [33mclass[39m=[32m"webhook-delivery"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+          [36m>[39m
+            [0mIncoming webhook[0m
+          [36m</h4>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mAnother system[0m
+            [0m sends rows to this source with an HTTP POST, and each delivery[0m
+            [0m [0m
+            [0madds its rows to the stored ones[0m
+            [0m. This is not the pipeline run hook, which starts a run and takes no data.[0m
+          [36m</p>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mDelivery URL[0m
+          [36m</h5>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__row"[39m
+          [36m>[39m
+            [36m<code[39m
+              [33mclass[39m=[32m"webhook-delivery__url"[39m
+              [33mdata-testid[39m=[32m"webhook-url"[39m
+            [36m>[39m
+              [0mhttp://localhost/api/ingest/webhook/wh-1[0m
+            [36m</code>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Copy delivery URL"[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-copy"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mrx[39m=[32m"2"[39m
+                  [33mry[39m=[32m"2"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mx[39m=[32m"8"[39m
+                  [33my[39m=[32m"8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mCopy[0m
+            [36m</button>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"webhook-delivery__copy-status"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mToken[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mActive token[0m
+              [36m</strong>[39m
+              [0m · not used yet[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"webhook-delivery__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mReplace token[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn webhook-delivery__btn--danger"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRevoke token[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mLast delivery[0m
+          [36m</h5>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mNo deliveries yet.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Stored rows"[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mStored rows[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mAdds to the existing rows[0m
+              [36m</strong>[39m
+              [0m · Rows stored: 5[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large.[0m
+              [0m [0m
+              [0mIf a sender repeats a delivery, for example after a timeout, its rows are added twice.[0m
+            [36m</p>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mReplace all rows instead[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Example request"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mExample request[0m
+            [36m</h5>[39m
+            [36m<pre[39m
+              [33mclass[39m=[32m"webhook-delivery__example"[39m
+            [36m>[39m
+              [0mcurl -X POST "http://localhost/api/ingest/webhook/wh-1" \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '[{"sku":"A-1","qty":2}]'[0m
+            [36m</pre>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mReplace [0m
+              [0mYOUR_TOKEN[0m
+              [0m with the token. The sender must be able to set an Authorization header. For GitHub or Stripe, which sign their requests instead, create a source for that service; other senders that only sign (HMAC) are not supported. A delivery holds up to 10,000 rows and 2 MiB, and too many in a minute are refused with 429.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      47 |
+      48 | const section = () => screen.getByRole("region", { name: "Incoming webhook" });
+    > 49 | const group = () => screen.findByRole("group", { name: "Duplicates" });
+         |                            ^
+      50 | const button = (name: string | RegExp) => screen.findByRole("button", { name });
+      51 | const rowKey = { columns: ["id"], keep: "last" as const };
+      52 |
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at group (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:49:28)
+      at Object.<anonymous> (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:103:23)
+
+  ● the Duplicates group › edits, saves and returns focus, saying what stays
+
+    Unable to find role="button" and name "Edit duplicate settings"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Incoming webhook"[39m
+          [33mclass[39m=[32m"webhook-delivery"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+          [36m>[39m
+            [0mIncoming webhook[0m
+          [36m</h4>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mAnother system[0m
+            [0m sends rows to this source with an HTTP POST, and each delivery[0m
+            [0m [0m
+            [0madds its rows to the stored ones[0m
+            [0m. This is not the pipeline run hook, which starts a run and takes no data.[0m
+          [36m</p>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mDelivery URL[0m
+          [36m</h5>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__row"[39m
+          [36m>[39m
+            [36m<code[39m
+              [33mclass[39m=[32m"webhook-delivery__url"[39m
+              [33mdata-testid[39m=[32m"webhook-url"[39m
+            [36m>[39m
+              [0mhttp://localhost/api/ingest/webhook/wh-1[0m
+            [36m</code>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Copy delivery URL"[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-copy"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mrx[39m=[32m"2"[39m
+                  [33mry[39m=[32m"2"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mx[39m=[32m"8"[39m
+                  [33my[39m=[32m"8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mCopy[0m
+            [36m</button>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"webhook-delivery__copy-status"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mToken[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mActive token[0m
+              [36m</strong>[39m
+              [0m · not used yet[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"webhook-delivery__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mReplace token[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn webhook-delivery__btn--danger"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRevoke token[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mLast delivery[0m
+          [36m</h5>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mNo deliveries yet.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Stored rows"[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mStored rows[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mAdds to the existing rows[0m
+              [36m</strong>[39m
+              [0m · Rows stored: 5[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large.[0m
+              [0m [0m
+              [0mIf a sender repeats a delivery, for example after a timeout, its rows are added twice.[0m
+            [36m</p>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mReplace all rows instead[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Example request"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mExample request[0m
+            [36m</h5>[39m
+            [36m<pre[39m
+              [33mclass[39m=[32m"webhook-delivery__example"[39m
+            [36m>[39m
+              [0mcurl -X POST "http://localhost/api/ingest/webhook/wh-1" \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '[{"sku":"A-1","qty":2}]'[0m
+            [36m</pre>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mReplace [0m
+              [0mYOUR_TOKEN[0m
+              [0m with the token. The sender must be able to set an Authorization header. For GitHub or Stripe, which sign their requests instead, create a source for that service; other senders that only sign (HMAC) are not supported. A delivery holds up to 10,000 rows and 2 MiB, and too many in a minute are refused with 429.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      48 | const section = () => screen.getByRole("region", { name: "Incoming webhook" });
+      49 | const group = () => screen.findByRole("group", { name: "Duplicates" });
+    > 50 | const button = (name: string | RegExp) => screen.findByRole("button", { name });
+         |                                                  ^
+      51 | const rowKey = { columns: ["id"], keep: "last" as const };
+      52 |
+      53 | function show(props: Partial<Parameters<typeof WebhookDeliverySection>[0]> = {}) {
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at button (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:50:50)
+      at Object.<anonymous> (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:112:27)
+
+  ● the Duplicates group › removes the key when the names are emptied, and cancels on Escape without a request
+
+    Unable to find role="button" and name "Edit duplicate settings"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Incoming webhook"[39m
+          [33mclass[39m=[32m"webhook-delivery"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+          [36m>[39m
+            [0mIncoming webhook[0m
+          [36m</h4>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mAnother system[0m
+            [0m sends rows to this source with an HTTP POST, and each delivery[0m
+            [0m [0m
+            [0madds its rows to the stored ones[0m
+            [0m. This is not the pipeline run hook, which starts a run and takes no data.[0m
+          [36m</p>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mDelivery URL[0m
+          [36m</h5>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__row"[39m
+          [36m>[39m
+            [36m<code[39m
+              [33mclass[39m=[32m"webhook-delivery__url"[39m
+              [33mdata-testid[39m=[32m"webhook-url"[39m
+            [36m>[39m
+              [0mhttp://localhost/api/ingest/webhook/wh-1[0m
+            [36m</code>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Copy delivery URL"[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-copy"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mrx[39m=[32m"2"[39m
+                  [33mry[39m=[32m"2"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mx[39m=[32m"8"[39m
+                  [33my[39m=[32m"8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mCopy[0m
+            [36m</button>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"webhook-delivery__copy-status"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mToken[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mActive token[0m
+              [36m</strong>[39m
+              [0m · not used yet[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"webhook-delivery__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mReplace token[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn webhook-delivery__btn--danger"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRevoke token[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mLast delivery[0m
+          [36m</h5>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mNo deliveries yet.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Stored rows"[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mStored rows[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mAdds to the existing rows[0m
+              [36m</strong>[39m
+              [0m · Rows stored: 5[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large.[0m
+              [0m [0m
+              [0mIf a sender repeats a delivery, for example after a timeout, its rows are added twice.[0m
+            [36m</p>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mReplace all rows instead[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Example request"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mExample request[0m
+            [36m</h5>[39m
+            [36m<pre[39m
+              [33mclass[39m=[32m"webhook-delivery__example"[39m
+            [36m>[39m
+              [0mcurl -X POST "http://localhost/api/ingest/webhook/wh-1" \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '[{"sku":"A-1","qty":2}]'[0m
+            [36m</pre>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mReplace [0m
+              [0mYOUR_TOKEN[0m
+              [0m with the token. The sender must be able to set an Authorization header. For GitHub or Stripe, which sign their requests instead, create a source for that service; other senders that only sign (HMAC) are not supported. A delivery holds up to 10,000 rows and 2 MiB, and too many in a minute are refused with 429.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      48 | const section = () => screen.getByRole("region", { name: "Incoming webhook" });
+      49 | const group = () => screen.findByRole("group", { name: "Duplicates" });
+    > 50 | const button = (name: string | RegExp) => screen.findByRole("button", { name });
+         |                                                  ^
+      51 | const rowKey = { columns: ["id"], keep: "last" as const };
+      52 |
+      53 | function show(props: Partial<Parameters<typeof WebhookDeliverySection>[0]> = {}) {
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at button (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:50:50)
+      at Object.<anonymous> (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:135:27)
+
+  ● the Duplicates group › keeps the fields and announces a refusal
+
+    Unable to find role="button" and name "Edit duplicate settings"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Incoming webhook"[39m
+          [33mclass[39m=[32m"webhook-delivery"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+          [36m>[39m
+            [0mIncoming webhook[0m
+          [36m</h4>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mAnother system[0m
+            [0m sends rows to this source with an HTTP POST, and each delivery[0m
+            [0m [0m
+            [0madds its rows to the stored ones[0m
+            [0m. This is not the pipeline run hook, which starts a run and takes no data.[0m
+          [36m</p>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mDelivery URL[0m
+          [36m</h5>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__row"[39m
+          [36m>[39m
+            [36m<code[39m
+              [33mclass[39m=[32m"webhook-delivery__url"[39m
+              [33mdata-testid[39m=[32m"webhook-url"[39m
+            [36m>[39m
+              [0mhttp://localhost/api/ingest/webhook/wh-1[0m
+            [36m</code>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Copy delivery URL"[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-copy"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mrx[39m=[32m"2"[39m
+                  [33mry[39m=[32m"2"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mx[39m=[32m"8"[39m
+                  [33my[39m=[32m"8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mCopy[0m
+            [36m</button>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"webhook-delivery__copy-status"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mToken[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mActive token[0m
+              [36m</strong>[39m
+              [0m · not used yet[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"webhook-delivery__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mReplace token[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn webhook-delivery__btn--danger"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRevoke token[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mLast delivery[0m
+          [36m</h5>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mNo deliveries yet.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Stored rows"[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mStored rows[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mAdds to the existing rows[0m
+              [36m</strong>[39m
+              [0m · Rows stored: 5[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large.[0m
+              [0m [0m
+              [0mIf a sender repeats a delivery, for example after a timeout, its rows are added twice.[0m
+            [36m</p>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mReplace all rows instead[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Example request"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mExample request[0m
+            [36m</h5>[39m
+            [36m<pre[39m
+              [33mclass[39m=[32m"webhook-delivery__example"[39m
+            [36m>[39m
+              [0mcurl -X POST "http://localhost/api/ingest/webhook/wh-1" \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '[{"sku":"A-1","qty":2}]'[0m
+            [36m</pre>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mReplace [0m
+              [0mYOUR_TOKEN[0m
+              [0m with the token. The sender must be able to set an Authorization header. For GitHub or Stripe, which sign their requests instead, create a source for that service; other senders that only sign (HMAC) are not supported. A delivery holds up to 10,000 rows and 2 MiB, and too many in a minute are refused with 429.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      48 | const section = () => screen.getByRole("region", { name: "Incoming webhook" });
+      49 | const group = () => screen.findByRole("group", { name: "Duplicates" });
+    > 50 | const button = (name: string | RegExp) => screen.findByRole("button", { name });
+         |                                                  ^
+      51 | const rowKey = { columns: ["id"], keep: "last" as const };
+      52 |
+      53 | function show(props: Partial<Parameters<typeof WebhookDeliverySection>[0]> = {}) {
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at button (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:50:50)
+      at Object.<anonymous> (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:156:27)
+
+  ● a delivery that added nothing › is told apart on a signed source: then repeated
+
+    Unable to find an element with the text: Received 12/5/2026, 3:00:00 AM, nothing new to add.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Incoming webhook"[39m
+          [33mclass[39m=[32m"webhook-delivery"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+          [36m>[39m
+            [0mIncoming webhook[0m
+          [36m</h4>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mStripe[0m
+            [0m sends rows to this source with an HTTP POST, and each delivery[0m
+            [0m [0m
+            [0madds its rows to the stored ones[0m
+            [0m. Choose one event type per source in the service[0m
+            [0m. This is not the pipeline run hook, which starts a run and takes no data.[0m
+          [36m</p>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mDelivery URL[0m
+          [36m</h5>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__row"[39m
+          [36m>[39m
+            [36m<code[39m
+              [33mclass[39m=[32m"webhook-delivery__url"[39m
+              [33mdata-testid[39m=[32m"webhook-url"[39m
+            [36m>[39m
+              [0mhttp://localhost/api/ingest/webhook/wh-1[0m
+            [36m</code>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Copy delivery URL"[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-copy"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mrx[39m=[32m"2"[39m
+                  [33mry[39m=[32m"2"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mx[39m=[32m"8"[39m
+                  [33my[39m=[32m"8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mCopy[0m
+            [36m</button>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"webhook-delivery__copy-status"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Set up in Stripe"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mSet up in [0m
+              [0mStripe[0m
+            [36m</h5>[39m
+            [36m<ol[39m
+              [33mclass[39m=[32m"webhook-delivery__steps"[39m
+            [36m>[39m
+              [36m<li>[39m
+                [0mIn Stripe's Dashboard, open Webhooks and add an endpoint with the delivery URL above.[0m
+              [36m</li>[39m
+              [36m<li>[39m
+                [0mChoose the Snapshot payload style (Thin events hold only ids), and one event type.[0m
+              [36m</li>[39m
+              [36m<li>[39m
+                [0mReveal the endpoint's signing secret, which starts with whsec_, and paste it below. Test and live endpoints have different secrets.[0m
+              [36m</li>[39m
+            [36m</ol>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mSigning secret[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mSecret stored[0m
+              [36m</strong>[39m
+              [0m · not used yet[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"webhook-delivery__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mReplace secret[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn webhook-delivery__btn--danger"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRemove secret[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mLast result[0m
+          [36m</h5>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mReceived 12/5/2026, 3:00:00 AM, no rows.[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mLast stored delivery: 2 rows, received 12/5/2026, 2:00:00 AM[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mA 401 in Stripe's event delivery log means the secret does not match.[0m
+            [0m Helio records nothing about a request it cannot verify. A delivery holds up to 10,000 rows and 2 MiB.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Stored rows"[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mStored rows[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mAdds to the existing rows[0m
+              [36m</strong>[39m
+              [0m · Rows stored: 5[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large.[0m
+              [0m [0m
+              [0mIf Stripe retries an event that was already stored, for example after a timeout, its rows are added twice.[0m
+            [36m</p>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mReplace all rows instead[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      176 |     statusMock.mockResolvedValue(loaded);
+      177 |     show({ service: "stripe", skipRepeatedDeliveries: true });
+    > 178 |     expect(await screen.findByText(expected)).toBeInTheDocument();
+          |                         ^
+      179 |   });
+      180 |
+      181 |   it.each([
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:178:25
+
+  ● a delivery that added nothing › adds a sentence on a token source only when later: stored
+
+    Unable to find role="group" and name "Duplicates"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Incoming webhook"[39m
+          [33mclass[39m=[32m"webhook-delivery"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+          [36m>[39m
+            [0mIncoming webhook[0m
+          [36m</h4>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mAnother system[0m
+            [0m sends rows to this source with an HTTP POST, and each delivery[0m
+            [0m [0m
+            [0madds its rows to the stored ones[0m
+            [0m. This is not the pipeline run hook, which starts a run and takes no data.[0m
+          [36m</p>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mDelivery URL[0m
+          [36m</h5>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__row"[39m
+          [36m>[39m
+            [36m<code[39m
+              [33mclass[39m=[32m"webhook-delivery__url"[39m
+              [33mdata-testid[39m=[32m"webhook-url"[39m
+            [36m>[39m
+              [0mhttp://localhost/api/ingest/webhook/wh-1[0m
+            [36m</code>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Copy delivery URL"[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-copy"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mrx[39m=[32m"2"[39m
+                  [33mry[39m=[32m"2"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mx[39m=[32m"8"[39m
+                  [33my[39m=[32m"8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mCopy[0m
+            [36m</button>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"webhook-delivery__copy-status"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mToken[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mActive token[0m
+              [36m</strong>[39m
+              [0m · not used yet[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"webhook-delivery__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mReplace token[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn webhook-delivery__btn--danger"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRevoke token[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mLast delivery[0m
+          [36m</h5>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0m2 rows, received 12/5/2026, 2:00:00 AM[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Stored rows"[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mStored rows[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mAdds to the existing rows[0m
+              [36m</strong>[39m
+              [0m · Rows stored: 5[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large.[0m
+              [0m [0m
+              [0mIf a sender repeats a delivery, for example after a timeout, its rows are added twice.[0m
+            [36m</p>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mReplace all rows instead[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Example request"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mExample request[0m
+            [36m</h5>[39m
+            [36m<pre[39m
+              [33mclass[39m=[32m"webhook-delivery__example"[39m
+            [36m>[39m
+              [0mcurl -X POST "http://localhost/api/ingest/webhook/wh-1" \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '[{"sku":"A-1","qty":2}]'[0m
+            [36m</pre>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mReplace [0m
+              [0mYOUR_TOKEN[0m
+              [0m with the token. The sender must be able to set an Authorization header. For GitHub or Stripe, which sign their requests instead, create a source for that service; other senders that only sign (HMAC) are not supported. A delivery holds up to 10,000 rows and 2 MiB, and too many in a minute are refused with 429.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      47 |
+      48 | const section = () => screen.getByRole("region", { name: "Incoming webhook" });
+    > 49 | const group = () => screen.findByRole("group", { name: "Duplicates" });
+         |                            ^
+      50 | const button = (name: string | RegExp) => screen.findByRole("button", { name });
+      51 | const rowKey = { columns: ["id"], keep: "last" as const };
+      52 |
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at group (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:49:28)
+      at src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:192:11
+
+  ● a delivery that added nothing › adds a sentence on a token source only when later: then repeated
+
+    Unable to find role="group" and name "Duplicates"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Incoming webhook"[39m
+          [33mclass[39m=[32m"webhook-delivery"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+          [36m>[39m
+            [0mIncoming webhook[0m
+          [36m</h4>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mAnother system[0m
+            [0m sends rows to this source with an HTTP POST, and each delivery[0m
+            [0m [0m
+            [0madds its rows to the stored ones[0m
+            [0m. This is not the pipeline run hook, which starts a run and takes no data.[0m
+          [36m</p>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mDelivery URL[0m
+          [36m</h5>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__row"[39m
+          [36m>[39m
+            [36m<code[39m
+              [33mclass[39m=[32m"webhook-delivery__url"[39m
+              [33mdata-testid[39m=[32m"webhook-url"[39m
+            [36m>[39m
+              [0mhttp://localhost/api/ingest/webhook/wh-1[0m
+            [36m</code>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Copy delivery URL"[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-copy"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mrx[39m=[32m"2"[39m
+                  [33mry[39m=[32m"2"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mx[39m=[32m"8"[39m
+                  [33my[39m=[32m"8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mCopy[0m
+            [36m</button>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"webhook-delivery__copy-status"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mToken[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mActive token[0m
+              [36m</strong>[39m
+              [0m · not used yet[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"webhook-delivery__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mReplace token[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn webhook-delivery__btn--danger"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRevoke token[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mLast delivery[0m
+          [36m</h5>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0m2 rows, received 12/5/2026, 2:00:00 AM[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Stored rows"[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mStored rows[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mAdds to the existing rows[0m
+              [36m</strong>[39m
+              [0m · Rows stored: 5[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large.[0m
+              [0m [0m
+              [0mIf a sender repeats a delivery, for example after a timeout, its rows are added twice.[0m
+            [36m</p>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mReplace all rows instead[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Example request"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mExample request[0m
+            [36m</h5>[39m
+            [36m<pre[39m
+              [33mclass[39m=[32m"webhook-delivery__example"[39m
+            [36m>[39m
+              [0mcurl -X POST "http://localhost/api/ingest/webhook/wh-1" \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '[{"sku":"A-1","qty":2}]'[0m
+            [36m</pre>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mReplace [0m
+              [0mYOUR_TOKEN[0m
+              [0m with the token. The sender must be able to set an Authorization header. For GitHub or Stripe, which sign their requests instead, create a source for that service; other senders that only sign (HMAC) are not supported. A delivery holds up to 10,000 rows and 2 MiB, and too many in a minute are refused with 429.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      47 |
+      48 | const section = () => screen.getByRole("region", { name: "Incoming webhook" });
+    > 49 | const group = () => screen.findByRole("group", { name: "Duplicates" });
+         |                            ^
+      50 | const button = (name: string | RegExp) => screen.findByRole("button", { name });
+      51 | const rowKey = { columns: ["id"], keep: "last" as const };
+      52 |
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at group (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:49:28)
+      at src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:192:11
+
+  ● a delivery that added nothing › is still shown after both settings are turned off
+
+    Unable to find an element with the text: Received 12/5/2026, 3:00:00 AM, nothing new to add.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Incoming webhook"[39m
+          [33mclass[39m=[32m"webhook-delivery"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+          [36m>[39m
+            [0mIncoming webhook[0m
+          [36m</h4>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mGitHub[0m
+            [0m sends rows to this source with an HTTP POST, and each delivery[0m
+            [0m [0m
+            [0madds its rows to the stored ones[0m
+            [0m. Choose one event type per source in the service[0m
+            [0m. This is not the pipeline run hook, which starts a run and takes no data.[0m
+          [36m</p>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mDelivery URL[0m
+          [36m</h5>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__row"[39m
+          [36m>[39m
+            [36m<code[39m
+              [33mclass[39m=[32m"webhook-delivery__url"[39m
+              [33mdata-testid[39m=[32m"webhook-url"[39m
+            [36m>[39m
+              [0mhttp://localhost/api/ingest/webhook/wh-1[0m
+            [36m</code>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Copy delivery URL"[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-copy"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mrx[39m=[32m"2"[39m
+                  [33mry[39m=[32m"2"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mx[39m=[32m"8"[39m
+                  [33my[39m=[32m"8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mCopy[0m
+            [36m</button>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"webhook-delivery__copy-status"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Set up in GitHub"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mSet up in [0m
+              [0mGitHub[0m
+            [36m</h5>[39m
+            [36m<ol[39m
+              [33mclass[39m=[32m"webhook-delivery__steps"[39m
+            [36m>[39m
+              [36m<li>[39m
+                [0mIn your repository or organization on GitHub, open Settings, then Webhooks, then Add webhook.[0m
+              [36m</li>[39m
+              [36m<li>[39m
+                [0mPayload URL: the delivery URL above. Content type: application/json.[0m
+              [36m</li>[39m
+              [36m<li>[39m
+                [0mSecret: create one below and paste it into GitHub's Secret field.[0m
+              [36m</li>[39m
+              [36m<li>[39m
+                [0mChoose “Let me select individual events”, pick one, then Add webhook. GitHub sends a ping, which shows here as a setup check.[0m
+              [36m</li>[39m
+            [36m</ol>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mSigning secret[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mSecret stored[0m
+              [36m</strong>[39m
+              [0m · not used yet[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"webhook-delivery__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mReplace secret[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn webhook-delivery__btn--danger"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRemove secret[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mLast result[0m
+          [36m</h5>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mReceived 12/5/2026, 3:00:00 AM, no rows.[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mLast stored delivery: 2 rows, received 12/5/2026, 2:00:00 AM[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mA 401 in GitHub's Recent Deliveries means the secret does not match.[0m
+            [0m Helio records nothing about a request it cannot verify. A delivery holds up to 10,000 rows and 2 MiB.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Stored rows"[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mStored rows[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mAdds to the existing rows[0m
+              [36m</strong>[39m
+              [0m · Rows stored: 5[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large.[0m
+              [0m [0m
+              [0mIf you redeliver an event from GitHub that was already stored, its rows are added twice.[0m
+            [36m</p>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mReplace all rows instead[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      200 |     show({ service: "github" });
+      201 |     expect(
+    > 202 |       await screen.findByText(`Received ${at(T2)}, nothing new to add.`),
+          |                    ^
+      203 |     ).toBeInTheDocument();
+      204 |   });
+      205 | });
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:202:20)
+
+  ● the page around the settings › shows the header in the example request only while repeats are skipped
+
+    Unable to find role="group" and name "Duplicates"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Incoming webhook"[39m
+          [33mclass[39m=[32m"webhook-delivery"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+          [36m>[39m
+            [0mIncoming webhook[0m
+          [36m</h4>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mAnother system[0m
+            [0m sends rows to this source with an HTTP POST, and each delivery[0m
+            [0m [0m
+            [0madds its rows to the stored ones[0m
+            [0m. This is not the pipeline run hook, which starts a run and takes no data.[0m
+          [36m</p>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mDelivery URL[0m
+          [36m</h5>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__row"[39m
+          [36m>[39m
+            [36m<code[39m
+              [33mclass[39m=[32m"webhook-delivery__url"[39m
+              [33mdata-testid[39m=[32m"webhook-url"[39m
+            [36m>[39m
+              [0mhttp://localhost/api/ingest/webhook/wh-1[0m
+            [36m</code>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Copy delivery URL"[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-copy"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mrx[39m=[32m"2"[39m
+                  [33mry[39m=[32m"2"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mx[39m=[32m"8"[39m
+                  [33my[39m=[32m"8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mCopy[0m
+            [36m</button>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"webhook-delivery__copy-status"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mToken[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mActive token[0m
+              [36m</strong>[39m
+              [0m · not used yet[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"webhook-delivery__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mReplace token[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn webhook-delivery__btn--danger"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRevoke token[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mLast delivery[0m
+          [36m</h5>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mNo deliveries yet.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Stored rows"[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mStored rows[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mAdds to the existing rows[0m
+              [36m</strong>[39m
+              [0m · Rows stored: 5[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large.[0m
+              [0m [0m
+              [0mIf a sender repeats a delivery, for example after a timeout, its rows are added twice.[0m
+            [36m</p>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mReplace all rows instead[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Example request"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mExample request[0m
+            [36m</h5>[39m
+            [36m<pre[39m
+              [33mclass[39m=[32m"webhook-delivery__example"[39m
+            [36m>[39m
+              [0mcurl -X POST "http://localhost/api/ingest/webhook/wh-1" \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '[{"sku":"A-1","qty":2}]'[0m
+            [36m</pre>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mReplace [0m
+              [0mYOUR_TOKEN[0m
+              [0m with the token. The sender must be able to set an Authorization header. For GitHub or Stripe, which sign their requests instead, create a source for that service; other senders that only sign (HMAC) are not supported. A delivery holds up to 10,000 rows and 2 MiB, and too many in a minute are refused with 429.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      47 |
+      48 | const section = () => screen.getByRole("region", { name: "Incoming webhook" });
+    > 49 | const group = () => screen.findByRole("group", { name: "Duplicates" });
+         |                            ^
+      50 | const button = (name: string | RegExp) => screen.findByRole("button", { name });
+      51 | const rowKey = { columns: ["id"], keep: "last" as const };
+      52 |
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at group (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:49:28)
+      at Object.<anonymous> (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:211:11)
+
+  ● the page around the settings › says before a switch to replace that the settings go, even with no row stored
+
+    Unable to find role="button" and name "Confirm change of sync mode"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Incoming webhook"[39m
+          [33mclass[39m=[32m"webhook-delivery"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+          [36m>[39m
+            [0mIncoming webhook[0m
+          [36m</h4>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mAnother system[0m
+            [0m sends rows to this source with an HTTP POST, and each delivery[0m
+            [0m [0m
+            [0madds its rows to the stored ones[0m
+            [0m. This is not the pipeline run hook, which starts a run and takes no data.[0m
+          [36m</p>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mDelivery URL[0m
+          [36m</h5>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__row"[39m
+          [36m>[39m
+            [36m<code[39m
+              [33mclass[39m=[32m"webhook-delivery__url"[39m
+              [33mdata-testid[39m=[32m"webhook-url"[39m
+            [36m>[39m
+              [0mhttp://localhost/api/ingest/webhook/wh-1[0m
+            [36m</code>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Copy delivery URL"[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-copy"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mrx[39m=[32m"2"[39m
+                  [33mry[39m=[32m"2"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mx[39m=[32m"8"[39m
+                  [33my[39m=[32m"8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0mCopy[0m
+            [36m</button>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"webhook-delivery__copy-status"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mToken[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mActive token[0m
+              [36m</strong>[39m
+              [0m · not used yet[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"webhook-delivery__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mReplace token[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"webhook-delivery__btn webhook-delivery__btn--danger"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRevoke token[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<h5[39m
+            [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+          [36m>[39m
+            [0mLast delivery[0m
+          [36m</h5>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"webhook-delivery__text"[39m
+          [36m>[39m
+            [0mNo deliveries yet.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Stored rows"[39m
+            [33mclass[39m=[32m"webhook-delivery__token"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mStored rows[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mAdds to the existing rows[0m
+              [36m</strong>[39m
+              [0m · Rows stored: 0[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large.[0m
+              [0m [0m
+              [0mIf a sender repeats a delivery, for example after a timeout, its rows are added twice.[0m
+            [36m</p>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"webhook-delivery__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mReplace all rows instead[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Example request"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mExample request[0m
+            [36m</h5>[39m
+            [36m<pre[39m
+              [33mclass[39m=[32m"webhook-delivery__example"[39m
+            [36m>[39m
+              [0mcurl -X POST "http://localhost/api/ingest/webhook/wh-1" \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '[{"sku":"A-1","qty":2}]'[0m
+            [36m</pre>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mReplace [0m
+              [0mYOUR_TOKEN[0m
+              [0m with the token. The sender must be able to set an Authorization header. For GitHub or Stripe, which sign their requests instead, create a source for that service; other senders that only sign (HMAC) are not supported. A delivery holds up to 10,000 rows and 2 MiB, and too many in a minute are refused with 429.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      48 | const section = () => screen.getByRole("region", { name: "Incoming webhook" });
+      49 | const group = () => screen.findByRole("group", { name: "Duplicates" });
+    > 50 | const button = (name: string | RegExp) => screen.findByRole("button", { name });
+         |                                                  ^
+      51 | const rowKey = { columns: ["id"], keep: "last" as const };
+      52 |
+      53 | function show(props: Partial<Parameters<typeof WebhookDeliverySection>[0]> = {}) {
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at button (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:50:50)
+      at Object.<anonymous> (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:221:11)
+
+Test Suites: 3 failed, 3 total
+Tests:       34 failed, 3 passed, 37 total
+Snapshots:   0 total
+Time:        12.293 s
+Ran all test suites matching webhookRepeatText|WebhookSourceForm.dedupe|WebhookDuplicatesPanel.

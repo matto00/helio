@@ -1,0 +1,18 @@
+MEASURE filled one-row payloads (None): 10000 payloads, 10000 rows, 2.10 MiB text
+MEASURE unkeyed, new row (one-row payloads)    n=100 lock median      9.9 ms p95     14.8 ms | WAL/100      0.4 MiB | table+TOAST/100      0.0 MiB | after: 10000 payloads, 10000 rows, 2.10 MiB text
+MEASURE filled one 2 MiB payload (None): 1 payloads, 10000 rows, 1.94 MiB text
+MEASURE unkeyed, new row (2 MiB payload)       n= 20 lock median     18.5 ms p95     46.9 ms | WAL/100      0.9 MiB | table+TOAST/100      0.0 MiB | after: 21 payloads, 10000 rows, 1.95 MiB text
+MEASURE filled one 2 MiB payload (Some(last)): 1 payloads, 10000 rows, 1.94 MiB text
+MEASURE BAR ordinary: 2 MiB, replace one row   n=100 lock median     66.2 ms p95    122.8 ms | WAL/100    232.8 MiB | table+TOAST/100    216.6 MiB | after: 101 payloads, 10000 rows, 1.94 MiB text
+MEASURE heap, ordinary replace: live peak 13.1 MiB, allocated-before-collection 20.3 MiB
+MEASURE set a key on a 2 MiB payload store: 315 ms
+MEASURE filled 8 x 2 MiB (Some(last)): 8 payloads, 10000 rows, 15.73 MiB text
+MEASURE BAR worst: 8 x 2 MiB, one key each     n=100 lock median    153.6 ms p95    195.4 ms | WAL/100   1744.1 MiB | table+TOAST/100   1583.2 MiB | after: 108 payloads, 10000 rows, 15.73 MiB text
+MEASURE heap, 8 x 2 MiB rewrite: live peak 22.0 MiB, allocated-before-collection 126.4 MiB
+MEASURE set a key on 8 x 2 MiB: 24387 ms (with heap sampling), live peak 13.3 MiB
+MEASURE set a key on 8 x 2 MiB, unsampled: 187 ms
+MEASURE 5,000 pairs after one delivery: 5001 payloads, 10000 rows, 2.00 MiB text
+MEASURE BAR 5,000 payloads of two rows          n=  5 lock median    184.1 ms max    336.0 ms | WAL/100    902.1 MiB | table+TOAST/100    275.2 MiB
+MEASURE heap, 5,000 pairs: live peak 36.0 MiB
+MEASURE filled one 2 MiB payload (Some(last)): 1 payloads, 10000 rows, 1.94 MiB text
+MEASURE 10,000 rows replace 10,000 stored      n= 10 lock median     29.5 ms p95     60.1 ms | WAL/100    253.0 MiB | table+TOAST/100    217.6 MiB | after: 1 payloads, 10000 rows, 1.94 MiB text

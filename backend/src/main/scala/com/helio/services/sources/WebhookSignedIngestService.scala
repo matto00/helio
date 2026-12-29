@@ -66,7 +66,8 @@ final class WebhookSignedIngestService(
       presented: PresentedSignature,
       network: String,
       setupCheck: Boolean,
-      read: (FlatBuffer, UnverifiedBodyPool) => Future[Either[WebhookRefusal, ByteString]]
+      read: (FlatBuffer, UnverifiedBodyPool) => Future[Either[WebhookRefusal, ByteString]],
+      sent: SentDeliveryId = SentDeliveryId.Header(Nil)
   ): Future[Either[WebhookRefusal, WebhookDeliveryResponse]] =
     pool.admit(network).flatMap {
       case None => Future.successful(Left(WebhookRefusal.Busy))
@@ -78,7 +79,7 @@ final class WebhookSignedIngestService(
           case Right(body) =>
             verify(pathSourceId, scheme, presented, body).flatMap {
               case Left(refusal) => Future.successful(Left(refusal))
-              case Right(admitted) => afterVerification(admitted, hold, body, setupCheck)
+              case Right(admitted) => afterVerification(admitted, hold, body, setupCheck, sent)
             }
         }.andThen { case _ => hold.release() }
     }
@@ -90,7 +91,8 @@ final class WebhookSignedIngestService(
       admitted: WebhookAdmission,
       hold: UnverifiedHold,
       body: ByteString,
-      setupCheck: Boolean
+      setupCheck: Boolean,
+      sent: SentDeliveryId
   ): Future[Either[WebhookRefusal, WebhookDeliveryResponse]] = {
     hold.releaseSlot()
     val release = () => hold.release()
@@ -107,7 +109,7 @@ final class WebhookSignedIngestService(
       case None =>
         // The body moves to the shared reservation, which is taken before this is called.
         val handOver = () => { release(); Future.successful(Right(body): Either[WebhookRefusal, ByteString]) }
-        ingest.storeCounted(admitted, Some(body.length.toLong), handOver, release)
+        ingest.storeCounted(admitted, Some(body.length.toLong), handOver, release, sent)
     }
   }
 

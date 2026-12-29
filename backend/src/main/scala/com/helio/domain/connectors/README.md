@@ -52,7 +52,7 @@ when the request has ended, which after an abort that does not take effect is la
 **`push`** (HEL-604, the `webhook` kind, "Incoming webhook") fetches nothing: an outside system sends the rows to
 `POST /api/ingest/webhook/:sourceId`, with the source's ingest token in `Authorization: Bearer` or, for a source created for a
 signing service (`config.service`, HEL-2271), that service's signature over the body. There is no egress, so infer,
-connection test and refresh refuse with fixed text, a config edit takes `syncMode` alone, and a run or preview reads the stored
+connection test and refresh refuse with fixed text, a config edit takes `syncMode`, `rowKey` and `skipRepeatedDeliveries` alone, and a run or preview reads the stored
 deliveries. This is not the pipeline-run hook (`/api/hooks/run`), which starts a run and takes no data.
 
 Signing services are one `WebhookSignatureScheme` each (`services/sources/signing`): GitHub and Stripe. A new one adds an
@@ -64,18 +64,39 @@ request can be sent again. GitHub signs no time (and `X-GitHub-Delivery` is outs
 request stays valid until the secret is replaced. Capturing one needs TLS or an endpoint to be broken, and a captured token
 is worse: it signs anything. In `replace` mode a replay puts an old delivery over newer rows; in `incremental` mode it adds its
 rows again, as a GitHub redelivery or a Stripe retry of an event already stored does, and repeating it pushes real rows out at
-the cap. Recognising repeats is not done yet (HEL-609).
+the cap. **Skip repeated deliveries** (below) recognises the sender's own repeats by their id; it is not protection against
+replays: a captured GitHub request can be sent under any new id.
 
-**Sync mode** (HEL-606, `syncMode` in the config, the one key a config edit accepts). `replace`, the default and stored as absent:
+**Sync mode** (HEL-606, `syncMode` in the config, with `rowKey` and `skipRepeatedDeliveries` the keys a config edit accepts). `replace`, the default and stored as absent:
 each delivery replaces the rows. `incremental`: each delivery adds its rows after the stored ones, up to `StoredRowsCap` (10,000
 rows, 16 MiB of stored text, 128 MiB of read memory), oldest dropped first and the newest delivery always kept whole; a delivery
-sent twice adds its rows twice. The store is `webhook_payloads` (one row per delivery, `skipped_rows`, `heap_bytes`) plus
+sent twice adds its rows twice unless a setting below says otherwise. The store is `webhook_payloads` (one row per delivery, `skipped_rows`, `heap_bytes`) plus
 `source_row_state` (V172: nested-path shape, untyped columns, dropped count). A nested path's shape (separate columns or one map
 column) is decided by the delivery in which it is first an object and never changes, so a stored row keeps the columns, width and
 price it was accepted with; the column list only grows (`ColumnMerge`, with its limits). `StoredRowsPrice` is the one price of
-reading a delivery. Switching changes no rows; `WebhookSyncModeSwitch` prices a `replace` delivery before a source becomes
+reading a delivery. Switching changes no rows; `WebhookSettingsWrite` prices a `replace` delivery before a source becomes
 `incremental`. The store is built for the pulled kinds to use unchanged: a sync is one payload with `run_armed = true`; a
 watermark is theirs to add.
+
+**Repeated rows and deliveries** (HEL-609, `incremental` only, both off by default; a switch to `replace` removes them).
+
+- `rowKey: {columns, keep}`: 1 to 10 columns, named as the source's columns are. `last` replaces the stored rows with the same key
+  (the newest to ARRIVE, so a late event can put an older state back); `first` leaves the new row out. `RowKeyHash` hashes each row,
+  `RowKeyDecision` decides over hashes alone, `StoredRowsCut` takes rows out of the stored text: a replaced row uses none of the
+  three limits. Setting or changing the columns hashes the rows already stored and removes none of them.
+- `skipRepeatedDeliveries`: a delivery whose id was received before is answered as accepted and changes nothing. The id is Stripe's
+  event `id`, GitHub's `X-GitHub-Delivery`, or one `Idempotency-Key` header of an own system (1 to 255 characters; a new value per
+  delivery). The newest 10,000 ids per source are kept (`source_delivery_ids`), from the moment the setting is on.
+- The sender's answer is the same either way. What was left out, replaced or had no key or id is counted on the source.
+- **Cost of a key with `last`, to be settled before `webhookSource` goes on:** replacing a row rewrites the stored delivery that held
+  it, so one small delivery can cause about 17 MiB of database writes (write-ahead log), at up to 30 deliveries a minute per source:
+  about 500 MiB a minute for one source. `first` rewrites nothing.
+- Key or the pipeline `dedupe` step? The key keeps repeats out of the store, so they never use the row limit; the step removes them
+  at run time and changes no stored row. Keys compare as in the step, with two differences: a row with no value in any key column is
+  stored and counted (the step makes all of them one row), and numbers are compared exactly (the step compares floating point, so
+  ids above 2^53 that differ in the last digits are one there).
+- For the pulled syncs (HEL-2279 SQL, HEL-2280 REST): `DataSourceRowAppendOps.appendRows` takes an `AppendBatch` and an
+  `AppendPolicy`; a sync is one batch with `runArmed = true` and its rows' hashes. They add a default key and a watermark.
 
 **`object_storage`** (HEL-564) reads one object of a bucket and parses it with `ObjectFormatParser` (CSV, JSON, NDJSON, Parquet). `ObjectStoreClient`
 / `ObjectStoreSession` is the provider seam: a second provider (S3, HEL-568) adds a client and a kind, not a second read path.

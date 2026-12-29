@@ -26,6 +26,13 @@
   font-weight: var(--weight-semibold);
 }
 
+/* HEL-609: a column name may be 1,000 characters with no space: the key columns break anywhere rather than run out of the panel. */
+.webhook-delivery__keys {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 .webhook-delivery__label {
   margin: var(--space-3) 0 var(--space-1);
   color: var(--app-text-muted);
@@ -234,4 +241,13 @@
   .webhook-delivery__actions {
     row-gap: var(--space-4);
   }
+}
+
+/* HEL-609: the duplicate settings being edited. */
+.webhook-delivery__edit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  align-self: stretch;
 }

@@ -15,16 +15,25 @@ import scala.concurrent.Future
 final case class WebhookAdmission(sourceId: DataSourceId, ownerId: UserId, credential: WebhookCredential, config: String)
 
 /** HEL-604: one accepted delivery. `rows` is the compact JSON array of the selected row objects; `schema` is `None` for an empty one, which
- *  keeps the columns the source already has. `id` becomes the stored payload's id, which marks its auto-run arming. */
+ *  keeps the columns the source already has. `id` becomes the stored payload's id, which marks its auto-run arming. `deliveryIdHash`
+ *  (HEL-609) is the hash of the id its sender gave it, when it gave a usable one. */
 final case class WebhookDelivery(rows: String, rowCount: Int, byteCount: Int, schema: Option[Vector[SchemaField]], receivedAt: Instant,
-                                 id: UUID = UUID.randomUUID(), incremental: Option[IncrementalFacts] = None)
+                                 id: UUID = UUID.randomUUID(), incremental: Option[IncrementalFacts] = None,
+                                 deliveryIdHash: Option[Array[Byte]] = None)
 
 /** HEL-606: what parsing a delivery for an `incremental` source leaves besides the text and columns: the names that were only null, the paths
- *  it decides if they are new, and what a read of it claims. */
-final case class IncrementalFacts(untyped: TreeSet[String], structPaths: TreeSet[String], mapPaths: TreeSet[String], heapBytes: Long)
+ *  it decides if they are new, and what a read of it claims. `rowKeys` (HEL-609) holds 16 bytes per row when the source has a row key. */
+final case class IncrementalFacts(untyped: TreeSet[String], structPaths: TreeSet[String], mapPaths: TreeSet[String], heapBytes: Long,
+                                  rowKeys: Option[Array[Byte]] = None)
 
 /** HEL-606: what a source holds now; `droppedRows` is since the last replacing delivery. */
-final case class WebhookStoredSummary(rowCount: Long, byteCount: Long, droppedRows: Long, lastDroppedAt: Option[Instant])
+final case class WebhookStoredSummary(rowCount: Long, byteCount: Long, droppedRows: Long, lastDroppedAt: Option[Instant],
+                                      dedupe: WebhookDedupeCounts = WebhookDedupeCounts())
+
+/** HEL-609 D11: what a row key and the skip setting left out, replaced or could not compare. */
+final case class WebhookDedupeCounts(leftOutRows: Long = 0, replacedRows: Long = 0, rowsWithoutKey: Long = 0, repeatedDeliveries: Long = 0,
+                                     deliveriesWithoutId: Long = 0, repeatsKnownSince: Option[Instant] = None,
+                                     lastUnchangedAt: Option[Instant] = None)
 
 /** HEL-604: a stored delivery whose auto-run arming never completed. */
 final case class UnarmedWebhookDelivery(payloadId: UUID, sourceId: DataSourceId, ownerId: UserId)
@@ -61,12 +70,19 @@ private[sources] trait DataSourceWebhookOps { self: DataSourceRepository =>
   }
 
   /** Marks a delivery as armed, by its payload id, with every earlier one of its source (the run it arms reads them all); a later delivery
-   *  stays unarmed. Privileged callsite: the arming runs after the delivery's transaction, outside any request. */
-  def markWebhookRunArmed(payloadId: UUID): Future[Unit] =
+   *  stays unarmed. Privileged callsite: the arming runs after the delivery's transaction, outside any request. HEL-609 D10: the source row
+   *  is locked first, as an append does, which may rewrite any of these rows; a delivery replaced meanwhile marks nothing. */
+  def markWebhookRunArmed(payloadId: UUID): Future[Unit] = {
+    val mark = sqlu"""UPDATE webhook_payloads p SET run_armed = true FROM webhook_payloads armed
+                      WHERE armed.id = ${payloadId.toString}::uuid AND p.data_source_id = armed.data_source_id AND p.seq <= armed.seq
+                        AND NOT p.run_armed"""
     ctx.withSystemContext(
-      sqlu"""UPDATE webhook_payloads p SET run_armed = true FROM webhook_payloads armed
-             WHERE armed.id = ${payloadId.toString}::uuid AND p.data_source_id = armed.data_source_id AND p.seq <= armed.seq AND NOT p.run_armed"""
+      sql"SELECT data_source_id FROM webhook_payloads WHERE id = ${payloadId.toString}::uuid".as[String].headOption.flatMap {
+        case Some(source) => lockSource(DataSourceId(source)).andThen(mark)
+        case None         => DBIO.successful(0)
+      }
     ).map(_ => ())
+  }
 
   /** For each source, its newest unarmed delivery received in `(after, atOrBefore]`, oldest first. Privileged callsite: the scheduler tick
    *  has no user. */
@@ -126,13 +142,18 @@ private[sources] trait DataSourceWebhookOps { self: DataSourceRepository =>
     implicit val token: GetResult[WebhookTokenInfo] =
       GetResult(r => WebhookTokenInfo(r.nextTimestamp().toInstant, r.nextTimestampOption().map(_.toInstant)))
     implicit val delivery: GetResult[WebhookLastDelivery] = GetResult(r => WebhookLastDelivery(r.nextTimestamp().toInstant, r.nextInt()))
-    implicit val summary: GetResult[WebhookStoredSummary] =
-      GetResult(r => WebhookStoredSummary(r.nextLong(), r.nextLong(), r.nextLong(), r.nextTimestampOption().map(_.toInstant)))
+    implicit val summary: GetResult[WebhookStoredSummary] = GetResult { r =>
+      def at() = r.nextTimestampOption().map(_.toInstant)
+      WebhookStoredSummary(r.nextLong(), r.nextLong(), r.nextLong(), at(),
+        WebhookDedupeCounts(r.nextLong(), r.nextLong(), r.nextLong(), r.nextLong(), r.nextLong(), at(), at()))
+    }
     ctx.withUserContext(user.id.value)(for {
       t <- sql"SELECT created_at, last_used_at FROM webhook_ingest_tokens WHERE data_source_id = ${id.value}".as[WebhookTokenInfo].headOption
       d <- sql"SELECT received_at, row_count FROM webhook_payloads WHERE data_source_id = ${id.value} ORDER BY seq DESC LIMIT 1"
              .as[WebhookLastDelivery].headOption
-      s <- sql"""SELECT p.live, p.bytes, COALESCE(s.dropped_rows, 0), s.last_dropped_at
+      s <- sql"""SELECT p.live, p.bytes, COALESCE(s.dropped_rows, 0), s.last_dropped_at, COALESCE(s.left_out_rows, 0),
+                        COALESCE(s.replaced_rows, 0), COALESCE(s.rows_without_key, 0), COALESCE(s.repeated_deliveries, 0),
+                        COALESCE(s.deliveries_without_id, 0), s.repeats_known_since, s.last_unchanged_at
                  FROM (SELECT COALESCE(SUM(row_count - skipped_rows), 0)::bigint AS live, COALESCE(SUM(byte_count), 0)::bigint AS bytes
                        FROM webhook_payloads WHERE data_source_id = ${id.value}) p
                  LEFT JOIN source_row_state s ON s.data_source_id = ${id.value}""".as[WebhookStoredSummary].head

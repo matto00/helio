@@ -176,6 +176,7 @@ class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     // V172 — a source's flattening shape and dropped count, indirect owner via data_source_id (HEL-606)
     "source_row_state" -> None,
     "webhook_signing_secrets" -> None, // V173, a signing-secret link, owner via data_source_id (HEL-2271)
+    "source_delivery_ids" -> None, // V176, hashes of remembered delivery ids, owner via data_source_id (HEL-609)
     // V109 — pipeline_run_rate_window, direct owner (user_id is part of the composite PK),
     // V88 (assistant_daily_usage) pattern (HEL-505)
     "pipeline_run_rate_window" -> None,

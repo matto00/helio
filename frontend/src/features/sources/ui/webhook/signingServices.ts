@@ -19,8 +19,6 @@ export interface SigningService {
   limited: { heading: string; outcome: string };
   /** What replacing the secret stops. */
   replaceWarning: string;
-  /** What this service does that stores one event twice in `incremental` mode (HEL-606). */
-  repeatNote: string;
 }
 
 export const SIGNING_SERVICES: Record<WebhookService, SigningService> = {
@@ -45,8 +43,6 @@ export const SIGNING_SERVICES: Record<WebhookService, SigningService> = {
     },
     replaceWarning:
       "Replace the secret? The current one stops working at once: GitHub's deliveries are refused until you paste the new one into GitHub, and you can redeliver what failed.",
-    repeatNote:
-      "If you redeliver an event from GitHub that was already stored, its rows are added twice.",
   },
   stripe: {
     label: "Stripe",
@@ -68,7 +64,5 @@ export const SIGNING_SERVICES: Record<WebhookService, SigningService> = {
     },
     replaceWarning:
       "Replace the secret? Deliveries signed only with the current one are refused as soon as you save the new one.",
-    repeatNote:
-      "If Stripe retries an event that was already stored, for example after a timeout, its rows are added twice.",
   },
 };

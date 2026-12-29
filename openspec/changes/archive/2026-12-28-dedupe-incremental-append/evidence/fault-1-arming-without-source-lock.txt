@@ -1,0 +1,26 @@
+== fault f1-arming-without-source-lock
+diff --git a/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookOps.scala b/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookOps.scala
+index 4dd8fd552..5e402b81d 100644
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookOps.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWebhookOps.scala
+@@ -78,7 +78,7 @@ private[sources] trait DataSourceWebhookOps { self: DataSourceRepository =>
+                         AND NOT p.run_armed"""
+     ctx.withSystemContext(
+       sql"SELECT data_source_id FROM webhook_payloads WHERE id = ${payloadId.toString}::uuid".as[String].headOption.flatMap {
+-        case Some(source) => lockSource(DataSourceId(source)).andThen(mark)
++        case Some(_) => mark
+         case None         => DBIO.successful(0)
+       }
+     ).map(_ => ())
+exit 1
+[info] - should leave one row (first)
+[info] - should leave one row (last)
+[info] - should be the key the delivery is stored under
+[info] - should see the rows before the replacement, whole
+[info] - should refuse the delivery and leave nothing when it is deleted
+[info] - should be stored as a replacing one when it is switched to replace
+[info] - should be refused with 503 and Retry-After after three tries, changing nothing
+13:28:16.793 INFO  [postgres:pid(1579330)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 13:28:16.793 PST [1579354] ERROR:  deadlock detected
+[info] - should wait for the source and never deadlock *** FAILED ***
+[info]   org.postgresql.util.PSQLException: ERROR: deadlock detected
+[info] Tests: succeeded 7, failed 1, canceled 0, ignored 0, pending 0
