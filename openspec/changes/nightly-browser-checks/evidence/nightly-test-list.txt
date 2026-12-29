@@ -1,0 +1,251 @@
+dev	hel1023-breakpoint-layout-derivation-invalid-states.spec.ts	HEL-1023 derive/repair the breakpoint layout at render › A_lg_only: no overlap, inside the container, no PATCH on view, at every width
+dev	hel1023-breakpoint-layout-derivation-invalid-states.spec.ts	HEL-1023 derive/repair the breakpoint layout at render › B_partial: no overlap, inside the container, no PATCH on view, at every width
+dev	hel1023-breakpoint-layout-derivation-invalid-states.spec.ts	HEL-1023 derive/repair the breakpoint layout at render › C_lg_coords_everywhere: no overlap, inside the container, no PATCH on view, at every width
+dev	hel1023-breakpoint-layout-derivation-invalid-states.spec.ts	HEL-1023 derive/repair the breakpoint layout at render › D_md_overlap: no overlap, inside the container, no PATCH on view, at every width
+dev	hel1028-layout-undo-redo-visual-revert.spec.ts	HEL-1028 layout undo/redo visually reverts the grid › lg dark: drag, immediate undo, redo via button
+dev	hel1028-layout-undo-redo-visual-revert.spec.ts	HEL-1028 layout undo/redo visually reverts the grid › lg dark: drag, immediate undo, redo via keyboard
+dev	hel1028-layout-undo-redo-visual-revert.spec.ts	HEL-1028 layout undo/redo visually reverts the grid › sm dark: drag, immediate undo, redo via button
+dev	hel1028-layout-undo-redo-visual-revert.spec.ts	HEL-1028 layout undo/redo visually reverts the grid › sm dark: drag, immediate undo, redo via keyboard
+dev	hel1398-chart-narrow-footnotes-geometry.spec.ts	HEL-1398 containment: w=2,h=4 @1504px no control bar (dark)
+dev	hel1398-chart-narrow-footnotes-geometry.spec.ts	HEL-1398 containment: w=2,h=4 @1504px with control bar (dark)
+dev	hel1398-chart-narrow-footnotes-geometry.spec.ts	HEL-1398 containment: w=2,h=4 @1900px no control bar (dark)
+dev	hel1398-chart-narrow-footnotes-geometry.spec.ts	HEL-1398 containment: w=2,h=4 @1900px with control bar (dark)
+dev	hel1398-chart-narrow-footnotes-geometry.spec.ts	HEL-1398 scope: non-footnote w=2,h=4 cards keep an unclamped title (dark)
+dev	hel1444-footnoted-chart-canvas-widths.spec.ts	HEL-1444 canvas floors, containment, title, y-axis @1504px (dark)
+dev	hel1444-footnoted-chart-canvas-widths.spec.ts	HEL-1444 canvas floors, containment, title, y-axis @1900px (dark)
+dev	hel1579-pipeline-spine-layout-layout-and-accent.spec.ts	HEL-1579 pipeline detail step spine (live) › 820/900/1100px [dark]: the header keeps one row and the page does not scroll (screenshots)
+dev	hel1579-pipeline-spine-layout-selection-and-sweep.spec.ts	HEL-1579 pipeline detail step spine (live) › sweep 769-1100px: header and editor actions fit, list at default and max width
+dev	hel1582-mobile-pipeline-motion-and-states-sheet-motion-and-probes.spec.ts	HEL-1582 phone pipeline page (live) › the "N fields" panel opens fully on screen, above the sheet, with a real filter hit area, on a 3-step pipeline with a 17-column source at 375x812
+dev	hel1582-mobile-pipeline-motion-and-states-sheet-motion-and-probes.spec.ts	HEL-1582 phone pipeline page (live) › the "N fields" panel opens fully on screen, above the sheet, with a real filter hit area, on a 3-step pipeline with a 17-column source at 390x844
+dev	hel1582-mobile-pipeline-motion-and-states-sheet-motion-and-probes.spec.ts	HEL-1582 phone pipeline page (live) › the sheet composes HEL-1584's Modal motion: one entrance, no transform at rest, a held exit with no flash, an anchored popover, under Full, Subtle and Off, and in dark under Full
+dev	hel1583-mobile-dashboard.spec.ts	HEL-1583 phone dashboard (dark) › a non-panel .panel-list child shares the 12px edge
+dev	hel1583-mobile-dashboard.spec.ts	HEL-1583 phone dashboard (dark) › markdown text is within 28px of each edge at 375px; cards 12px from the edge; gaps 8-12px
+dev	hel1583-mobile-dashboard.spec.ts	HEL-1583 phone dashboard (dark) › one tap on a chip switches dashboards; the active chip is visible on load, 44px hit areas tile
+dev	hel1583-mobile-dashboard.spec.ts	HEL-1583 phone dashboard (dark) › renders the single-column stack (not the grid) and no zoom widget at 375px
+dev	hel1583-mobile-dashboard.spec.ts	HEL-1583 phone dashboard (dark) › renders the single-column stack (not the grid) and no zoom widget at 600px
+dev	hel1583-mobile-dashboard.spec.ts	HEL-1583 phone dashboard (dark) › renders the single-column stack (not the grid) and no zoom widget at 768px
+dev	hel1583-mobile-dashboard.spec.ts	HEL-1583 phone dashboard (dark) › the last card sits above the glass nav when scrolled to the end
+dev	hel1584-motion-surfaces-surface-matrix.spec.ts	HEL-1584 grid, modal and palette: full / dark
+dev	hel1584-motion-surfaces-surface-matrix.spec.ts	HEL-1584 grid, modal and palette: off / dark
+dev	hel1584-motion-surfaces-surface-matrix.spec.ts	HEL-1584 grid, modal and palette: os-reduce / dark
+dev	hel1584-motion-surfaces-surface-matrix.spec.ts	HEL-1584 grid, modal and palette: subtle / dark
+dev	hel1646-skeleton-refresh-slot.spec.ts	375px dark › markdown-only dashboard: no slot in the skeleton or after, and no jump
+dev	hel1646-skeleton-refresh-slot.spec.ts	375px dark › pipeline-fed dashboard: the slot is reserved in the skeleton and the placeholders sit where the real cards land
+dev	hel1646-skeleton-refresh-slot.spec.ts	430px dark › markdown-only dashboard: no slot in the skeleton or after, and no jump
+dev	hel1646-skeleton-refresh-slot.spec.ts	430px dark › pipeline-fed dashboard: the slot is reserved in the skeleton and the placeholders sit where the real cards land
+dev	hel1665-home-phone-stability-dark-dashboards-first.spec.ts	Home settled at 1280x900 (mono dark): a long opening sentence keeps the web font's 40ch width and its line count
+dev	hel1665-home-phone-stability-dark-dashboards-first.spec.ts	Home settled at 1280x900 (sans dark): a long opening sentence keeps the web font's 40ch width and its line count
+dev	hel1665-home-phone-stability-dark-dashboards-first.spec.ts	Home settled at 1280x900 (serif dark): a long opening sentence keeps the web font's 40ch width and its line count
+dev	hel1665-home-phone-stability-dark-summary-first.spec.ts	Home data before the web font (1024x900 dark): the timeline does not move when the font arrives
+dev	hel1665-home-phone-stability-dark-summary-first.spec.ts	Home data before the web font (1280x900 dark): the timeline does not move when the font arrives
+dev	hel1665-home-phone-stability-dark-summary-first.spec.ts	Home data before the web font (1440x900 dark): the timeline does not move when the font arrives
+dev	hel1665-home-phone-stability-light-dashboards-first.spec.ts	Home at 375x667 (dark): the timeline heading and the top of the first row are above the bottom nav (guard)
+dev	hel1665-home-phone-stability-light-dashboards-first.spec.ts	Home settled at 1280x900 (dark): boxes equal the pinned base numbers
+dev	hel1668-header-meta.spec.ts	hidden count reserves no width; count shows when there is room (1280x800)
+dev	hel1668-header-meta.spec.ts	hidden count reserves no width; count shows when there is room (1440x800)
+dev	hel1668-header-meta.spec.ts	last-run meta never shows a cut figure: 12,345,678 rows at 1000x800
+dev	hel1668-header-meta.spec.ts	last-run meta never shows a cut figure: 12,345,678 rows at 1024x800
+dev	hel1668-header-meta.spec.ts	last-run meta never shows a cut figure: 12,345,678 rows at 375x812
+dev	hel1668-header-meta.spec.ts	last-run meta never shows a cut figure: 14 rows at 1000x800
+dev	hel1668-header-meta.spec.ts	last-run meta never shows a cut figure: 14 rows at 1024x800
+dev	hel1668-header-meta.spec.ts	last-run meta never shows a cut figure: 14 rows at 375x812
+dev	hel1668-phone-sheet.spec.ts	HEL-1668 phone sheet polish at 375x812 › item 1: the ?step= deep link opens that step's sheet, closing clears it, an unknown id opens none (375x812)
+dev	hel1668-phone-sheet.spec.ts	HEL-1668 phone sheet polish at 375x812 › item 2: a failed step move's error toast shows above the sheet, is dismissable and was announced after its region sat empty for two frames (375x812)
+dev	hel1668-phone-sheet.spec.ts	HEL-1668 phone sheet polish at 375x812 › item 3: Escape closes only the schema panel, then only the step menu, then the sheet (375x812)
+dev	hel1668-phone-sheet.spec.ts	HEL-1668 phone sheet polish at 390x844 › item 1: the ?step= deep link opens that step's sheet, closing clears it, an unknown id opens none (390x844)
+dev	hel1668-phone-sheet.spec.ts	HEL-1668 phone sheet polish at 390x844 › item 2: a failed step move's error toast shows above the sheet, is dismissable and was announced after its region sat empty for two frames (390x844)
+dev	hel1668-phone-sheet.spec.ts	HEL-1668 phone sheet polish at 390x844 › item 3: Escape closes only the schema panel, then only the step menu, then the sheet (390x844)
+dev	hel1668-phone-sheet.spec.ts	HEL-1668 phone sheet polish at 768x1024 › item 1: the ?step= deep link opens that step's sheet, closing clears it, an unknown id opens none (768x1024)
+dev	hel1668-phone-sheet.spec.ts	HEL-1668 phone sheet polish at 768x1024 › item 2: a failed step move's error toast shows above the sheet, is dismissable and was announced after its region sat empty for two frames (768x1024)
+dev	hel1668-phone-sheet.spec.ts	HEL-1668 phone sheet polish at 768x1024 › item 3: Escape closes only the schema panel, then only the step menu, then the sheet (768x1024)
+dev	hel1668-schema-panel-copy.spec.ts	HEL-1668 item 4 desktop schema panel at 1000x800 › a panel whose content fits above its trigger opens above although its 24rem cap would not (1000x800)
+dev	hel1668-schema-panel-copy.spec.ts	HEL-1668 item 4 desktop schema panel at 1000x800 › content taller than the room above opens on the roomier side, capped, inside the viewport (1000x800)
+dev	hel1668-schema-panel-copy.spec.ts	HEL-1668 item 4 desktop schema panel at 1280x840 › a panel whose content fits above its trigger opens above although its 24rem cap would not (1280x840)
+dev	hel1668-schema-panel-copy.spec.ts	HEL-1668 item 4 desktop schema panel at 1280x840 › content taller than the room above opens on the roomier side, capped, inside the viewport (1280x840)
+dev	hel1668-schema-panel-copy.spec.ts	HEL-1668 item 4 phone schema panel at 375x812 › a panel opened below its trigger on the phone Preview tab ends above the bottom nav (375x812)
+dev	hel1668-schema-panel-copy.spec.ts	HEL-1668 item 4 phone schema panel at 768x1024 › a panel opened below its trigger on the phone Preview tab ends above the bottom nav (768x1024)
+dev	hel1668-schema-panel-copy.spec.ts	HEL-1668 item 6 copy at 1000x800 › the source card names Static once, the Output reads "from", and an 8-digit row count never clips the time (1000x800)
+dev	hel1668-schema-panel-copy.spec.ts	HEL-1668 item 6 copy at 1280x800 › the source card names Static once, the Output reads "from", and an 8-digit row count never clips the time (1280x800)
+dev	hel1668-schema-panel-copy.spec.ts	HEL-1668 item 6 copy at 375x812 › the source card names Static once, the Output reads "from", and an 8-digit row count never clips the time (375x812)
+dev	hel1668-schema-panel-copy.spec.ts	HEL-1668 item 6 copy at 390x844 › the source card names Static once, the Output reads "from", and an 8-digit row count never clips the time (390x844)
+dev	hel1668-schema-panel-copy.spec.ts	HEL-1668 item 6 copy at 768x1024 › the source card names Static once, the Output reads "from", and an 8-digit row count never clips the time (768x1024)
+dev	hel1744-insight-panel-author-and-public-viewer.spec.ts	insight: author, two cited sentences, chip popover focus, public viewer (dark desktop)
+dev	hel1744-insight-panel-author-and-public-viewer.spec.ts	insight: author, two cited sentences, chip popover focus, public viewer (light phone)
+dev	hel1746-ask-ui-viewer-free-and-errors.spec.ts	ask: a viewer sees no pin, a free user sees the upsell and sends no ask, and the error states (dark desktop)
+dev	hel1746-ask-ui-viewer-free-and-errors.spec.ts	ask: a viewer sees no pin, a free user sees the upsell and sends no ask, and the error states (light phone)
+dev	hel1749-home-opening-skeleton-lines.spec.ts	HEL-1749 bars are 0.8em thick, >= 8px apart, with rounded ends, at every width and type style
+dev	hel1749-home-opening-skeleton-lines.spec.ts	HEL-1749 one painted bar fragment per line of the hidden sentence, at every width
+dev	hel1756-popover-viewport-fit-provenance-popover.spec.ts	provenance popover: last section reachable (desktop short 1280x400, dark)
+dev	hel1756-popover-viewport-fit-provenance-popover.spec.ts	provenance popover: last section reachable (desktop very short 1280x320, dark)
+dev	hel1756-popover-viewport-fit-provenance-popover.spec.ts	provenance popover: last section reachable (phone short 390x400, light)
+dev	hel1759-popover-keyboard-focus.spec.ts	HEL-1759 desktop dark › actions menu: Shift+Tab from the first item closes it and focuses its trigger
+dev	hel1759-popover-keyboard-focus.spec.ts	HEL-1759 desktop dark › actions menu: forward Tab off the last item closes it and moves on to the next control
+dev	hel1759-popover-keyboard-focus.spec.ts	HEL-1759 desktop dark › appearance editor: Shift+Tab from the first preset closes it and focuses its trigger
+dev	hel1759-popover-keyboard-focus.spec.ts	HEL-1759 desktop dark › appearance editor: a failed keyboard save keeps it open, the pick intact and focus on Save
+dev	hel1759-popover-keyboard-focus.spec.ts	HEL-1759 desktop dark › appearance editor: forward Tab off Save closes it and moves on to the next control
+dev	hel1759-popover-keyboard-focus.spec.ts	HEL-1759 phone light › actions menu: Shift+Tab from the first item closes it and focuses its trigger
+dev	hel1759-popover-keyboard-focus.spec.ts	HEL-1759 phone light › actions menu: forward Tab off the last item closes it and moves on to the next control
+dev	hel1759-popover-keyboard-focus.spec.ts	phone light: the appearance editor trigger is hidden, so the editor cases run on desktop only
+dev	hel1875-ai-disclosure.spec.ts	AI disclosure: assistant (new and loaded) and Refine with AI state it once (dark desktop)
+dev	hel1875-ai-disclosure.spec.ts	AI disclosure: assistant (new and loaded) and Refine with AI state it once (light phone)
+dev	hel2010-source-warning-spacing.spec.ts	HEL-2010 warning spacing, desktop 1280px › add-source modal SQL tab: 8px above and below the TLS warning, other gaps unchanged
+dev	hel2010-source-warning-spacing.spec.ts	HEL-2010 warning spacing, desktop 1280px › pending-save confirm row: 12px gap to either warning, nothing saved
+dev	hel2010-source-warning-spacing.spec.ts	HEL-2010 warning spacing, desktop 1280px › source detail panel (dark): warnings keep a 12px gap from the open form, form closed unchanged
+dev	hel2010-source-warning-spacing.spec.ts	HEL-2010 warning spacing, phone 390px › add-source modal SQL tab: 8px above and below the TLS warning, other gaps unchanged
+dev	hel2010-source-warning-spacing.spec.ts	HEL-2010 warning spacing, phone 390px › pending-save confirm row: 12px gap to either warning, nothing saved
+dev	hel2010-source-warning-spacing.spec.ts	HEL-2010 warning spacing, phone 390px › source detail panel (light): warnings keep a 12px gap from the open form, form closed unchanged
+dev	hel2029-backgrounds-pinned.spec.ts	pinned body cell matches the surface beside it: scrimmed-flat dark 390px
+dev	hel2029-backgrounds-pinned.spec.ts	pinned body cell matches the surface beside it: soft-gradient light 390px
+dev	hel2029-backgrounds-pinned.spec.ts	pinned body cell matches the surface beside it: strong-gradient dark 390px
+dev	hel2029-backgrounds-pinned.spec.ts	pinned body cell matches the surface beside it: strong-gradient light 390px
+dev	hel2029-backgrounds-render.spec.ts	flat-paper dark 390px: canvas, scrim only when strong, readable pixels
+dev	hel2029-backgrounds-render.spec.ts	flat-paper light 390px: canvas, scrim only when strong, readable pixels
+dev	hel2029-backgrounds-render.spec.ts	flat-twilight dark 390px: canvas, scrim only when strong, readable pixels
+dev	hel2029-backgrounds-render.spec.ts	gradient-dawn dark 390px: canvas, scrim only when strong, readable pixels
+dev	hel2029-backgrounds-render.spec.ts	gradient-dawn light 390px: canvas, scrim only when strong, readable pixels
+dev	hel2029-backgrounds-render.spec.ts	gradient-dusk dark 390px: canvas, scrim only when strong, readable pixels
+dev	hel2029-backgrounds-render.spec.ts	gradient-dusk light 390px: canvas, scrim only when strong, readable pixels
+dev	hel2029-backgrounds-render.spec.ts	texture-grain light 390px: canvas, scrim only when strong, readable pixels
+dev	hel2029-backgrounds-render.spec.ts	texture-paper dark 390px: canvas, scrim only when strong, readable pixels
+dev	hel2029-backgrounds-render.spec.ts	texture-paper light 390px: canvas, scrim only when strong, readable pixels
+dev	hel2029-backgrounds-scrolled.spec.ts	scrolled rows are not legible under the header or the pinned column: scrimmed-flat dark 390px
+dev	hel2029-backgrounds-scrolled.spec.ts	scrolled rows are not legible under the header or the pinned column: soft-gradient light 390px
+dev	hel2029-backgrounds-scrolled.spec.ts	scrolled rows are not legible under the header or the pinned column: strong-gradient dark 390px
+dev	hel2029-backgrounds-scrolled.spec.ts	scrolled rows are not legible under the header or the pinned column: strong-gradient light 390px
+dev	hel2030-home-key-numbers-load.spec.ts	Home load with a key number (1280x900 dark): the shelf and the timeline move by the strip's footprint (height plus one row gap), once
+dev	hel2030-home-key-numbers-load.spec.ts	Home load with a key number (375x812 light): the shelf and the timeline move by the strip's footprint (height plus one row gap), once
+dev	hel2030-home-key-numbers-load.spec.ts	Home load with no key numbers (1280x900 dark): nothing moves (0px)
+dev	hel2030-home-key-numbers-load.spec.ts	Home load with no key numbers (375x812 light): nothing moves (0px)
+dev	hel2042-proposal-review-summary.spec.ts	HEL-2042 combined review reads as a summary at 1280px, dark
+dev	hel2042-proposal-review-summary.spec.ts	HEL-2042 combined review reads as a summary at 390px, light
+dev	hel2042-proposal-review-summary.spec.ts	HEL-2042 dashboard review reads as a summary at 1280px, dark
+dev	hel2042-proposal-review-summary.spec.ts	HEL-2042 dashboard review reads as a summary at 390px, light
+dev	hel2042-proposal-review-summary.spec.ts	HEL-2042 patch review reads as a summary at 1280px, dark
+dev	hel2042-proposal-review-summary.spec.ts	HEL-2042 patch review reads as a summary at 390px, light
+dev	hel2042-proposal-review-summary.spec.ts	HEL-2042 pipeline review reads as a summary at 1280px, dark
+dev	hel2042-proposal-review-summary.spec.ts	HEL-2042 pipeline review reads as a summary at 390px, light
+dev	hel2043-dashboard-proposal-card.spec.ts	HEL-2043 dashboard: apply, then refresh, at 1280px dark
+dev	hel2043-dashboard-proposal-card.spec.ts	HEL-2043 dashboard: apply, then refresh, at 390px light
+dev	hel2043-dashboard-proposal-card.spec.ts	HEL-2043 dashboard: failed apply, retry, then refresh, at 1280px dark
+dev	hel2043-dashboard-proposal-card.spec.ts	HEL-2043 dashboard: failed apply, retry, then refresh, at 390px light
+dev	hel2043-dashboard-proposal-card.spec.ts	HEL-2043 dashboard: reject, then refresh, at 1280px dark
+dev	hel2043-dashboard-proposal-card.spec.ts	HEL-2043 dashboard: reject, then refresh, at 390px light
+dev	hel2043-patch-proposal-card.spec.ts	HEL-2043 patch: apply, then refresh, at 1280px dark
+dev	hel2043-patch-proposal-card.spec.ts	HEL-2043 patch: apply, then refresh, at 390px light
+dev	hel2043-patch-proposal-card.spec.ts	HEL-2043 patch: failed apply, retry re-previews, then refresh, at 1280px dark
+dev	hel2043-patch-proposal-card.spec.ts	HEL-2043 patch: failed apply, retry re-previews, then refresh, at 390px light
+dev	hel2043-patch-proposal-card.spec.ts	HEL-2043 patch: reject, then refresh, at 1280px dark
+dev	hel2043-patch-proposal-card.spec.ts	HEL-2043 patch: reject, then refresh, at 390px light
+dev	hel2043-patch-proposal-card.spec.ts	HEL-2043 patch: stale refusal, re-preview, successful retry, at 1280px dark
+dev	hel2043-patch-proposal-card.spec.ts	HEL-2043 patch: stale refusal, re-preview, successful retry, at 390px light
+dev	hel2078-desktop-unchanged.spec.ts	1280 px folder header and menu boxes, connectors, dark
+dev	hel2078-desktop-unchanged.spec.ts	1280 px folder header and menu boxes, dashboards-side, dark
+dev	hel2078-desktop-unchanged.spec.ts	1280 px folder header and menu boxes, pipelines, dark
+dev	hel2078-desktop-unchanged.spec.ts	1280 px folder header and menu boxes, pipelines-side, dark
+dev	hel2078-desktop-unchanged.spec.ts	1280 px folder header and menu boxes, sources, dark
+dev	hel2078-desktop-unchanged.spec.ts	1280 px folder header and menu boxes, sources-side, dark
+dev	hel2078-desktop-unchanged.spec.ts	1280 px folder requests on a fresh /dashboards, dark
+dev	hel2078-desktop-unchanged.spec.ts	1280 px folder requests on a fresh /pipelines, dark
+dev	hel2078-folder-header-pinned.spec.ts	connectors overview at 390 px, dark › folder header controls meet the 44 px touch floor
+dev	hel2078-folder-header-pinned.spec.ts	connectors overview at 390 px, dark › the folder header stays reachable and pinned at both scroll ends
+dev	hel2078-folder-header-pinned.spec.ts	connectors overview at 390 px, dark › the rename input stays pinned at the far scroll end
+dev	hel2078-folder-header-pinned.spec.ts	pipelines overview at 390 px, dark › folder header controls meet the 44 px touch floor
+dev	hel2078-folder-header-pinned.spec.ts	pipelines overview at 390 px, dark › the folder header stays reachable and pinned at both scroll ends
+dev	hel2078-folder-header-pinned.spec.ts	pipelines overview at 390 px, dark › the rename input stays pinned at the far scroll end
+dev	hel2078-folder-header-pinned.spec.ts	side lists at 1024 px with a coarse pointer, dark › dashboards and pipelines side-list folder controls reach 44 px
+dev	hel2078-folder-header-pinned.spec.ts	sources overview at 390 px, dark › folder header controls meet the 44 px touch floor
+dev	hel2078-folder-header-pinned.spec.ts	sources overview at 390 px, dark › the folder header stays reachable and pinned at both scroll ends
+dev	hel2078-folder-header-pinned.spec.ts	sources overview at 390 px, dark › the rename input stays pinned at the far scroll end
+dev	hel2078-overview-widths.spec.ts	overview pages at 1100 px, dark › no page scrolls sideways, and the folder menu stays inside its scroller
+dev	hel2078-overview-widths.spec.ts	overview pages at 1280 px, dark › no page scrolls sideways, and the folder menu stays inside its scroller
+dev	hel2078-overview-widths.spec.ts	overview pages at 390 px, dark › no page scrolls sideways, and the folder menu stays inside its scroller
+dev	hel2078-overview-widths.spec.ts	overview pages at 700 px, dark › no page scrolls sideways, and the folder menu stays inside its scroller
+dev	hel2078-overview-widths.spec.ts	overview pages at 768 px, dark › no page scrolls sideways, and the folder menu stays inside its scroller
+dev	hel2083-image-plates.spec.ts	share view empty state plate: black image, dark, 390px
+dev	hel2083-image-plates.spec.ts	share view empty state plate: white image, light, 390px
+dev	hel2083-image-readability.spec.ts	black image, dark theme, 390px: scrim, text floors and the out-of-panel plate
+dev	hel2083-image-readability.spec.ts	white image, light theme, 390px: scrim, text floors and the out-of-panel plate
+dev	hel2083-image-tinted-rows.spec.ts	cross-filter indicator plate: black image, dark, 390px
+dev	hel2083-image-tinted-rows.spec.ts	cross-filter indicator plate: black image, light, 390px
+dev	hel2083-image-tinted-rows.spec.ts	cross-filter indicator plate: white image, dark, 390px
+dev	hel2083-image-tinted-rows.spec.ts	cross-filter indicator plate: white image, light, 390px
+dev	hel2097-move-picker-sheet.spec.ts	connectors: the picker is a sheet that names the item, dark
+dev	hel2097-move-picker-sheet.spec.ts	pipelines: the picker is a sheet that names the item, dark
+dev	hel2097-move-picker-sheet.spec.ts	sources: the picker is a sheet that names the item, dark
+dev	hel2107-folder-header-heights.spec.ts	1280 px, comfortable, dark › folder header rows share one height and item rows keep theirs
+dev	hel2107-folder-header-heights.spec.ts	1280 px, compact, dark › folder header rows share one height and item rows keep theirs
+dev	hel2107-folder-header-heights.spec.ts	390 px, comfortable, light › folder header rows share one height and item rows keep theirs
+dev	hel2107-folder-header-heights.spec.ts	390 px, compact, light › folder header rows share one height and item rows keep theirs
+dev	hel2107-folder-header-heights.spec.ts	phone sheet Unfiled alignment, light › the Unfiled title lines up with the folder row and its chevron
+dev	hel514-google-sheets-return.spec.ts	HEL-514 Google Sheets source, desktop › round trip: values return after Google, a failed read offers Reconnect, a good read closes
+dev	hel514-google-sheets-return.spec.ts	HEL-514 Google Sheets source, phone › round trip: values return after Google, a failed read offers Reconnect, a good read closes
+dev	support/hel1573-motion-primitives.ts	HEL-1573 primitives under Motion = full, dark theme
+dev	support/hel1573-motion-primitives.ts	HEL-1573 primitives under Motion = off, dark theme
+dev	support/hel1573-motion-primitives.ts	HEL-1573 primitives under Motion = os-reduce, dark theme
+dev	support/hel1573-motion-primitives.ts	HEL-1573 primitives under Motion = subtle, dark theme
+dev	support/hel1582Phone/c8.ts	HEL-1582 phone pipeline page (live) › AC4 (C8): every step kind's editor in the sheet clears the 44px touch floor by real hit area at 375x812
+dev	support/hel1582Phone/c8.ts	HEL-1582 phone pipeline page (live) › AC4 (C8): every step kind's editor in the sheet clears the 44px touch floor by real hit area at 768x1024
+dev	support/hel1582Phone/maximal.ts	HEL-1582 phone pipeline page (live) › MAXIMAL sweep (C8, both axes): header, every tab, every menu and every step kind's editor and preview on the widest fixture at 375x812
+dev	support/hel1582Phone/maximal.ts	HEL-1582 phone pipeline page (live) › MAXIMAL sweep (C8, both axes): header, every tab, every menu and every step kind's editor and preview on the widest fixture at 390x844
+dev	support/hel1582Phone/maximal.ts	HEL-1582 phone pipeline page (live) › MAXIMAL sweep (C8, both axes): header, every tab, every menu and every step kind's editor and preview on the widest fixture at 768x1024
+dev	support/hel1583-glass-nav/icon.ts	HEL-1583 glass nav, dark theme › the active pill is content-sized and tabs are evenly spaced at 430px
+dev	support/hel1583-glass-nav/icon.ts	HEL-1583 glass nav, dark theme › the active pill is content-sized and tabs are evenly spaced at 768px
+dev	support/hel1583-glass-nav/icon.ts	HEL-1583 glass nav, dark theme › the icon box and its vertical position do not change on activation
+dev	support/hel1583-glass-nav/menus.ts	HEL-1583 glass nav, dark theme › a beta user reaches /chat in two taps: Open assistant, then Browse all conversations
+dev	support/hel1583-glass-nav/menus.ts	HEL-1583 glass nav, dark theme › a free-tier user reaches the assistant overlay in one tap; the header has no avatar
+dev	support/hel1583-glass-nav/menus.ts	HEL-1583 glass nav, dark theme › an owner reaches Usage through the Me menu, which opens above the nav
+dev	support/hel1583-glass-nav/menus.ts	HEL-1583 glass nav, dark theme › the refreshed line sits above the chip row on a dashboard whose pipeline has run
+dev	support/hel1583-glass-nav/tabs.ts	HEL-1583 glass nav, dark theme › at 320px nothing crosses the capsule, the lozenge stays in its tab, and a long label truncates
+dev	support/hel1583-glass-nav/tabs.ts	HEL-1583 glass nav, dark theme › five tabs, the active label visible, exactly one current tab per route; Connectors via Data
+dev	support/hel1583-glass-nav/tabs.ts	HEL-1583 glass nav, dark theme › tap targets are at least 44px and do not overlap at 320px
+dev	support/hel1583-glass-nav/tabs.ts	HEL-1583 glass nav, dark theme › tap targets are at least 44px and do not overlap at 375px
+dev	support/hel1583-glass-nav/tabs.ts	HEL-1583 glass nav, dark theme › tap targets are at least 44px and do not overlap at 768px
+dev	support/hel1665-home-phone-stability.ts	Home load (1024x900 dark dashboards-first): the timeline and the shelf do not move
+dev	support/hel1665-home-phone-stability.ts	Home load (1024x900 dark summary-first): the timeline and the shelf do not move
+dev	support/hel1665-home-phone-stability.ts	Home load (1280x900 dark dashboards-first): the timeline and the shelf do not move
+dev	support/hel1665-home-phone-stability.ts	Home load (1280x900 dark summary-first): the timeline and the shelf do not move
+dev	support/hel1665-home-phone-stability.ts	Home load (1440x900 dark dashboards-first): the timeline and the shelf do not move
+dev	support/hel1665-home-phone-stability.ts	Home load (1440x900 dark summary-first): the timeline and the shelf do not move
+dev	support/hel1665-home-phone-stability.ts	Home load (375x667 dark dashboards-first): the timeline and the shelf do not move
+dev	support/hel1665-home-phone-stability.ts	Home load (375x667 dark summary-first): the timeline and the shelf do not move
+dev	support/hel1665-home-phone-stability.ts	Home load (375x812 dark dashboards-first): the timeline and the shelf do not move
+dev	support/hel1665-home-phone-stability.ts	Home load (375x812 dark summary-first): the timeline and the shelf do not move
+dev	support/hel1665-home-phone-stability.ts	Home load (430x932 dark dashboards-first): the timeline and the shelf do not move
+dev	support/hel1665-home-phone-stability.ts	Home load (430x932 dark summary-first): the timeline and the shelf do not move
+dev	support/hel1665-home-phone-stability.ts	Home load (480x900 dark dashboards-first): the timeline and the shelf do not move
+dev	support/hel1665-home-phone-stability.ts	Home load (480x900 dark summary-first): the timeline and the shelf do not move
+dev	support/hel1665-home-phone-stability.ts	Home load (540x900 dark dashboards-first): the timeline and the shelf do not move
+dev	support/hel1665-home-phone-stability.ts	Home load (540x900 dark summary-first): the timeline and the shelf do not move
+dev	support/hel1665-home-phone-stability.ts	Home load (620x900 dark dashboards-first): the timeline and the shelf do not move
+dev	support/hel1665-home-phone-stability.ts	Home load (620x900 dark summary-first): the timeline and the shelf do not move
+dev	support/hel2034-add-source-suite.ts	HEL-2034 add-source modal spacing, desktop 1280px › SQL tab: no 0px pair, role note attached to the TLS group
+dev	support/hel2034-add-source-suite.ts	HEL-2034 add-source modal spacing, desktop 1280px › dataset: hint clears the chips, action column is centred, action row reaches the edges
+dev	support/hel2034-add-source-suite.ts	HEL-2034 add-source modal spacing, desktop 1280px › every source type: name, type toggle and the form below use one gap
+dev	support/hel2034-add-source-suite.ts	HEL-2034 add-source modal spacing, phone 390px › SQL tab: no 0px pair, role note attached to the TLS group
+dev	support/hel2034-add-source-suite.ts	HEL-2034 add-source modal spacing, phone 390px › dataset: hint clears the chips, action column is centred, action row reaches the edges
+dev	support/hel2034-add-source-suite.ts	HEL-2034 add-source modal spacing, phone 390px › every source type: name, type toggle and the form below use one gap
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (dashboard-dialogs): 1280x800, dark › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (dashboard-panels): 1280x800, dark › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (dashboard-panels): 375x812, light › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (dashboard-panels): 390x844, dark › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (dashboard-panels): 390x844, light › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (pipeline-dialogs): 1280x800, dark › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (pipeline-dialogs): 375x812, light › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (pipeline-dialogs): 390x844, dark › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (pipeline-dialogs): 390x844, light › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (pipeline-editor): 1280x800, dark › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (pipeline-editor): 375x812, light › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (pipeline-editor): 390x844, dark › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (pipeline-editor): 390x844, light › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (pipeline-palettes): 1280x800, dark › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (pipeline-palettes): 375x812, light › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (pipeline-palettes): 390x844, dark › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (pipeline-palettes): 390x844, light › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (settings): 1280x800, dark › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (settings): 375x812, light › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (settings): 390x844, dark › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (settings): 390x844, light › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (shell): 1280x800, dark › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (shell): 375x812, light › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (shell): 390x844, dark › every modal in the group ends at its content, natural and with an injected hidden element
+dev	support/modalScrollExtent/suite.ts	HEL-1774 modal scroll extent (shell): 390x844, light › every modal in the group ends at its content, natural and with an injected hidden element

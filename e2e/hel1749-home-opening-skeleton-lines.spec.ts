@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { registerAndLogin } from "./support/auth";
+import { cells } from "./support/nightly";
 
 // HEL-1749 -- Home's opening-line loading placeholder shows one skeleton bar per rendered line of the hidden default
 // sentence (it was one bar centred over two lines at 431-604px in Sans). The placeholder is held in its loading
@@ -295,11 +296,14 @@ async function expectFlatFill(page: Page) {
   expect(p.frags.length).toBeGreaterThanOrEqual(2);
 }
 
+/** The two geometry tests run light on pull requests and dark nightly (HEL-2306). */
+const [GEOMETRY_THEME] = cells<"light" | "dark">(["light"], ["dark"]);
+
 test(
   "HEL-1749 one painted bar fragment per line of the hidden sentence, at every width",
-  { tag: "@layout" },
+  { tag: ["@layout", "@nightly"] },
   async ({ page, request }) => {
-    await openPlaceholder(page, request, "light", WIDTHS[0], "fragments");
+    await openPlaceholder(page, request, GEOMETRY_THEME, WIDTHS[0], "fragments");
     // sweep: one page resized across the wrap points, which is what this test is about
     for (const width of WIDTHS) {
       await resize(page, width);
@@ -310,12 +314,12 @@ test(
 
 test(
   "HEL-1749 bars are 0.8em thick, >= 8px apart, with rounded ends, at every width and type style",
-  { tag: "@layout" },
+  { tag: ["@layout", "@nightly"] },
   async ({ page, request }) => {
     // A flat fill (reduced motion): in the light theme the shimmer gradient passes through the page background's
     // own colour (soft < page < raised), which a pixel scan cannot tell from "no bar". Geometry does not depend on it.
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await openPlaceholder(page, request, "light", GEOMETRY_WIDTHS[0], "geometry");
+    await openPlaceholder(page, request, GEOMETRY_THEME, GEOMETRY_WIDTHS[0], "geometry");
     // sweep: one page resized through the widths where the bar can wrap
     for (const width of GEOMETRY_WIDTHS) {
       await resize(page, width);

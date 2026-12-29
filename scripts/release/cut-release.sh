@@ -6,6 +6,9 @@
 # any of the git push / git tag / gh release create commands, and without
 # prompting for confirmation.
 #
+# The commit needs a green nightly browser result (scripts/release/require-nightly.mjs, HEL-2306), also under
+# DRY_RUN. SKIP_NIGHTLY_CHECK="<reason>" goes on without one and says so.
+#
 # Set RELEASE_HEADLINE to prepend hand-written prose above the generated
 # changelog (a title line, then any explanatory paragraphs). Use this when a
 # release needs narrative -- a diagnostic build, an incident fix, a milestone.
@@ -77,6 +80,13 @@ cat <<EOF
 EOF
 cat "$NOTES"
 echo
+
+# HEL-2306: only a commit the nightly browser checks passed on is released. SKIP_NIGHTLY_CHECK="<reason>" overrides.
+step "checking the nightly browser result of $SHA8"
+if ! node "$(dirname "$0")/require-nightly.mjs" "$TARGET"; then
+  rm -f "$NOTES"
+  exit 1
+fi
 
 if [ "${DRY_RUN:-0}" = "1" ]; then
   echo "DRY_RUN=1: would push $BRANCH and tag $NEXT (no changes made)."

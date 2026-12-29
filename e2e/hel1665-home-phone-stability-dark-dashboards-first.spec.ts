@@ -3,7 +3,14 @@ import { expect, test } from "@playwright/test";
 import { evidencePath } from "./support/evidencePath";
 import { assertTypeStyleActive, seedTypeStyle, type TypeStyle } from "./support/typeStyle";
 import { holdRequests, renderedFaces, seedHome, spread } from "./support/homeLoadProbe";
-import { TOLERANCE, setup, loadHome, lastSettled } from "./support/hel1665-home-phone-stability";
+import {
+  TOLERANCE,
+  setup,
+  loadHome,
+  lastSettled,
+  describeHomeLoadMatrix,
+} from "./support/hel1665-home-phone-stability";
+import { cells } from "./support/nightly";
 
 // HEL-1665 -- Home's run timeline must not move while Home loads. The shelf heading used to grow ~31px when the
 // "All N" link mounted, and the skeleton cards, the runs card's legend and the opening line's placeholder each
@@ -25,76 +32,86 @@ const MEASURE_CASES: { style: TypeStyle; web: string; lines: number }[] = [
   { style: "serif", web: "Fraunces", lines: 2 },
   { style: "mono", web: "JetBrains Mono", lines: 3 },
 ];
-for (const theme of ["light"] as const) {
+// sweep: the dark load matrix, nightly only
+for (const theme of cells<"dark">([], ["dark"])) {
+  describeHomeLoadMatrix(theme, "dashboards-first");
+}
+
+// sweep: the other theme runs nightly
+for (const theme of cells(["light"], ["dark"])) {
   for (const { style, web, lines } of MEASURE_CASES) {
-    test(`Home settled at 1280x900 (${style} ${theme}): a long opening sentence keeps the web font's 40ch width and its line count`, async ({
-      page,
-      request,
-    }) => {
-      await setup(page, theme, { width: 1280, height: 900 });
-      await seedHome(page, request, `long${style}${theme}`);
-      await seedTypeStyle(page.request, style);
-      const gates = await holdRequests(page, (body) => {
-        const item = (kind: string, id: number) => ({
-          kind,
-          pipelineId: `00000000-0000-4000-8000-00000000000${id}`,
-          pipelineName: `long-${id}`,
-          runId: null,
-          at: new Date().toISOString(),
-          reason: null,
-          resolvedAt: null,
-          inFlight: false,
+    test(
+      `Home settled at 1280x900 (${style} ${theme}): a long opening sentence keeps the web font's 40ch width and its line count`,
+      {
+        tag: "@nightly",
+      },
+      async ({ page, request }) => {
+        await setup(page, theme, { width: 1280, height: 900 });
+        await seedHome(page, request, `long${style}${theme}`);
+        await seedTypeStyle(page.request, style);
+        const gates = await holdRequests(page, (body) => {
+          const item = (kind: string, id: number) => ({
+            kind,
+            pipelineId: `00000000-0000-4000-8000-00000000000${id}`,
+            pipelineName: `long-${id}`,
+            runId: null,
+            at: new Date().toISOString(),
+            reason: null,
+            resolvedAt: null,
+            inFlight: false,
+          });
+          body.attention = [
+            item("failed", 1),
+            item("failed", 2),
+            item("stuck", 3),
+            item("missed", 4),
+          ];
         });
-        body.attention = [
-          item("failed", 1),
-          item("failed", 2),
-          item("stuck", 3),
-          item("missed", 4),
-        ];
-      });
-      gates.releaseDashboards();
-      gates.releaseSummary();
-      await page.goto("/home");
-      const sentence = page.locator(".home-opening__sentence");
-      await expect(sentence).toContainText("everything else is quiet");
-      await assertTypeStyleActive(page, style);
-      await page.evaluate(() => document.fonts.ready.then(() => undefined));
-      // Precondition: the web face is what rendered (poll: the swap lands a moment after the data).
-      await expect
-        .poll(async () =>
-          (await renderedFaces(page, ".home-opening__sentence")).map((f) => f.familyName),
-        )
-        .toContain(web);
-      // ...and no font load is still in flight, so `40ch` is read from a settled font set.
-      await expect.poll(() => page.evaluate(() => document.fonts.status)).toBe("loaded");
-      const measure = () =>
-        page.evaluate(() => {
-          const el = document.querySelector<HTMLElement>(".home-opening__sentence")!;
-          const style = getComputedStyle(el);
-          const settledMax = parseFloat(style.maxWidth);
-          const box = el.getBoundingClientRect();
-          el.style.maxWidth = "40ch";
-          const ch40 = parseFloat(getComputedStyle(el).maxWidth);
-          el.style.maxWidth = "";
-          return {
-            text: el.textContent,
-            settledMax,
-            ch40,
-            width: box.width,
-            lines: Math.round(box.height / parseFloat(style.lineHeight)),
-          };
-        });
-      const m = await measure();
-      console.log(`HEL1665-LONG ${JSON.stringify({ style, ...m })}`);
-      writeFileSync(
-        evidencePath("HEL-1665", `long-sentence-1280-${style}-${theme}.json`),
-        JSON.stringify({ style, ...m }, null, 2),
-      );
-      expect(Math.abs(m.settledMax - m.ch40), "cap equals the web font's 40ch").toBeLessThanOrEqual(
-        0.5,
-      );
-      expect(m.lines).toBe(lines);
-    });
+        gates.releaseDashboards();
+        gates.releaseSummary();
+        await page.goto("/home");
+        const sentence = page.locator(".home-opening__sentence");
+        await expect(sentence).toContainText("everything else is quiet");
+        await assertTypeStyleActive(page, style);
+        await page.evaluate(() => document.fonts.ready.then(() => undefined));
+        // Precondition: the web face is what rendered (poll: the swap lands a moment after the data).
+        await expect
+          .poll(async () =>
+            (await renderedFaces(page, ".home-opening__sentence")).map((f) => f.familyName),
+          )
+          .toContain(web);
+        // ...and no font load is still in flight, so `40ch` is read from a settled font set.
+        await expect.poll(() => page.evaluate(() => document.fonts.status)).toBe("loaded");
+        const measure = () =>
+          page.evaluate(() => {
+            const el = document.querySelector<HTMLElement>(".home-opening__sentence")!;
+            const style = getComputedStyle(el);
+            const settledMax = parseFloat(style.maxWidth);
+            const box = el.getBoundingClientRect();
+            el.style.maxWidth = "40ch";
+            const ch40 = parseFloat(getComputedStyle(el).maxWidth);
+            el.style.maxWidth = "";
+            return {
+              text: el.textContent,
+              settledMax,
+              ch40,
+              width: box.width,
+              lines: Math.round(box.height / parseFloat(style.lineHeight)),
+            };
+          });
+        const m = await measure();
+        console.log(`HEL1665-LONG ${JSON.stringify({ style, ...m })}`);
+        writeFileSync(
+          evidencePath("HEL-1665", `long-sentence-1280-${style}-${theme}.json`),
+          JSON.stringify({ style, ...m }, null, 2),
+        );
+        expect(
+          Math.abs(m.settledMax - m.ch40),
+          "cap equals the web font's 40ch",
+        ).toBeLessThanOrEqual(0.5);
+        expect(m.lines).toBe(lines);
+      },
+    );
   }
 }
 

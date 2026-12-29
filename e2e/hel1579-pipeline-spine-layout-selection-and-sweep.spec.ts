@@ -6,6 +6,7 @@ import {
   type ApiRequestCounter,
 } from "./support/apiRequestCounter";
 import { registerAndLogin } from "./support/auth";
+import { cells } from "./support/nightly";
 import { waitForWebFonts } from "./support/webFonts";
 import { AUTH, CSRF, seedPipeline } from "./support/hel1579-pipeline-spine-layout";
 
@@ -121,141 +122,152 @@ test.describe("HEL-1579 pipeline detail step spine (live)", () => {
   // nothing in the header overflows or is clipped, Run and the actions menu stay inside the viewport, the editor's
   // action row stays inside the centre column and the document never scrolls. One page load per theme and list
   // width; the viewport is resized in a loop (8px steps plus 1100).
-  test("sweep 769-1100px: header and editor actions fit, list at default and max width", async ({
-    page,
-    request,
-  }) => {
-    test.setTimeout(240_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "sweep" });
-    const { pipelineId } = await seedPipeline(page, true);
-    const put = await page.request.put(`/api/pipelines/${pipelineId}/schedule`, {
-      data: { kind: "interval", expression: "15m", timezone: "UTC", enabled: false },
-      headers: CSRF,
-    });
-    expect(put.status()).toBeLessThan(300);
-    const widths = [...Array.from({ length: 42 }, (_, i) => 769 + i * 8), 1100];
-    const sampled = new Set([769, 825, 897, 1100]);
-    for (const listWidth of ["default", "max"] as const) {
-      // One theme: the sweep measures widths and overlaps only.
-      for (const theme of ["light"] as const) {
-        await page.setViewportSize({ width: 1280, height: 900 });
-        await page.evaluate((t) => window.localStorage.setItem("helio-theme", t), theme);
-        await page.goto(`/pipelines/${pipelineId}`);
-        await expect(page.getByRole("region", { name: /^Rows after step/ })).toBeVisible();
-        if (listWidth === "max") {
-          const handle = page.getByRole("separator").first();
-          await handle.focus();
-          await page.keyboard.press("End");
-        }
-        await waitForWebFonts(page.locator(".pipeline-detail-page--spine"));
-        if (listWidth === "default") {
-          // HEL-1608: the committed 1280 invariant -- the spine track stays 270-340px with the list at default.
-          const spine = await page.locator(".spine-body__spine").boundingBox();
-          expect(spine!.width, `1280 ${theme}: spine track width`).toBeGreaterThanOrEqual(269.5);
-          expect(spine!.width, `1280 ${theme}: spine track width`).toBeLessThanOrEqual(340.5);
-        }
-        for (const width of widths) {
-          await page.setViewportSize({ width, height: 900 });
-          await page.mouse.move(0, 0);
-          const m = await page.evaluate(() => {
-            const vw = window.innerWidth;
-            const header = document.querySelector<HTMLElement>(".spine-header")!;
-            const items = Array.from(
-              header.querySelectorAll<HTMLElement>(
-                ".spine-header__name, .ui-status-chip, .spine-header__run-status, .spine-header__meta, .spine-header__chip, .spine-header__btn, .popover__trigger",
-              ),
-            )
-              .filter((el) => el.offsetWidth > 0)
-              .map((el) => ({
-                cls: el.className.toString().split(" ")[0],
-                ...el.getBoundingClientRect().toJSON(),
-              }))
-              .sort((a, b) => a.x - b.x);
-            const main = document.querySelector(".spine-body__main")!.getBoundingClientRect();
-            const actions = Array.from(
-              document.querySelectorAll<HTMLElement>(".step-focused__actions button"),
-            ).map((el) => el.getBoundingClientRect().right);
-            const doc = document.documentElement;
-            return {
-              vw,
-              headerOverflow: header.scrollWidth - header.clientWidth,
-              items,
-              mainRight: main.right,
-              actionRights: actions,
-              docH: doc.scrollHeight - window.innerHeight,
-              docW: doc.scrollWidth - vw,
-            };
-          });
-          const at = `${width}px ${theme} list=${listWidth}`;
-          expect(
-            m.headerOverflow,
-            `${at}: header scrollWidth must not exceed clientWidth (over by ${m.headerOverflow}px; items ${m.items.map((i) => `${i.cls}:${Math.round(i.width)}`).join(" ")})`,
-          ).toBeLessThanOrEqual(0);
-          for (let i = 0; i < m.items.length; i++) {
-            expect(
-              m.items[i].right,
-              `${at}: "${m.items[i].cls}" right edge inside the viewport`,
-            ).toBeLessThanOrEqual(m.vw);
-            if (i > 0)
-              expect(
-                m.items[i - 1].right,
-                `${at}: "${m.items[i - 1].cls}" overlaps "${m.items[i].cls}"`,
-              ).toBeLessThanOrEqual(m.items[i].x + 0.5);
+  test(
+    "sweep 769-1100px: header and editor actions fit, list at default and max width",
+    {
+      tag: "@nightly",
+    },
+    async ({ page, request }) => {
+      test.setTimeout(240_000);
+      await registerAndLogin(page, request, { ...AUTH, label: "sweep" });
+      const { pipelineId } = await seedPipeline(page, true);
+      const put = await page.request.put(`/api/pipelines/${pipelineId}/schedule`, {
+        data: { kind: "interval", expression: "15m", timezone: "UTC", enabled: false },
+        headers: CSRF,
+      });
+      expect(put.status()).toBeLessThan(300);
+      const widths = [...Array.from({ length: 42 }, (_, i) => 769 + i * 8), 1100];
+      const sampled = new Set([769, 825, 897, 1100]);
+      for (const listWidth of ["default", "max"] as const) {
+        // One theme: the sweep measures widths and overlaps only.
+        // sweep: the other theme runs nightly
+        for (const theme of cells(["light"], ["dark"])) {
+          await page.setViewportSize({ width: 1280, height: 900 });
+          await page.evaluate((t) => window.localStorage.setItem("helio-theme", t), theme);
+          await page.goto(`/pipelines/${pipelineId}`);
+          await expect(page.getByRole("region", { name: /^Rows after step/ })).toBeVisible();
+          if (listWidth === "max") {
+            const handle = page.getByRole("separator").first();
+            await handle.focus();
+            await page.keyboard.press("End");
           }
-          for (const r of m.actionRights)
-            expect(
-              r,
-              `${at}: editor action inside the centre column (rights ${m.actionRights.map(Math.round)} vs main ${Math.round(m.mainRight)})`,
-            ).toBeLessThanOrEqual(m.mainRight + 0.5);
-          expect(m.docH, `${at}: document must not scroll vertically`).toBeLessThanOrEqual(0);
-          expect(m.docW, `${at}: document must not scroll horizontally`).toBeLessThanOrEqual(0);
-          // HEL-1608: every spine step title (trunk and lane rows) is readable: unoccluded at both ends of its
-          // visible part, and either whole or at least 60px visible.
-          const titles = await page.evaluate(() => {
-            const col = document.querySelector<HTMLElement>(".spine-body__spine")!;
-            const cr = col.getBoundingClientRect();
-            const clientRight = cr.left + col.clientWidth;
-            return Array.from(col.querySelectorAll<HTMLElement>(".spine-row__title")).map((el) => {
-              const r = el.getBoundingClientRect();
-              const left = Math.max(r.left, cr.left);
-              const right = Math.min(r.right, clientRight);
-              const visible = Math.max(0, right - left);
-              const cy = r.top + r.height / 2;
-              const hit = (x: number) => {
-                const at = document.elementFromPoint(x, cy);
-                return !!at && (at === el || el.contains(at));
-              };
+          await waitForWebFonts(page.locator(".pipeline-detail-page--spine"));
+          if (listWidth === "default") {
+            // HEL-1608: the committed 1280 invariant -- the spine track stays 270-340px with the list at default.
+            const spine = await page.locator(".spine-body__spine").boundingBox();
+            expect(spine!.width, `1280 ${theme}: spine track width`).toBeGreaterThanOrEqual(269.5);
+            expect(spine!.width, `1280 ${theme}: spine track width`).toBeLessThanOrEqual(340.5);
+          }
+          for (const width of widths) {
+            await page.setViewportSize({ width, height: 900 });
+            await page.mouse.move(0, 0);
+            const m = await page.evaluate(() => {
+              const vw = window.innerWidth;
+              const header = document.querySelector<HTMLElement>(".spine-header")!;
+              const items = Array.from(
+                header.querySelectorAll<HTMLElement>(
+                  ".spine-header__name, .ui-status-chip, .spine-header__run-status, .spine-header__meta, .spine-header__chip, .spine-header__btn, .popover__trigger",
+                ),
+              )
+                .filter((el) => el.offsetWidth > 0)
+                .map((el) => ({
+                  cls: el.className.toString().split(" ")[0],
+                  ...el.getBoundingClientRect().toJSON(),
+                }))
+                .sort((a, b) => a.x - b.x);
+              const main = document.querySelector(".spine-body__main")!.getBoundingClientRect();
+              const actions = Array.from(
+                document.querySelectorAll<HTMLElement>(".step-focused__actions button"),
+              ).map((el) => el.getBoundingClientRect().right);
+              const doc = document.documentElement;
               return {
-                label:
-                  el.closest(".spine-row")?.querySelector("button")?.getAttribute("aria-label") ??
-                  el.textContent ??
-                  "",
-                full:
-                  el.scrollWidth <= el.clientWidth + 0.5 &&
-                  r.left >= cr.left &&
-                  r.right <= clientRight + 0.5,
-                visible,
-                unoccluded: visible > 8 && hit(left + 4) && hit(right - 4),
+                vw,
+                headerOverflow: header.scrollWidth - header.clientWidth,
+                items,
+                mainRight: main.right,
+                actionRights: actions,
+                docH: doc.scrollHeight - window.innerHeight,
+                docW: doc.scrollWidth - vw,
               };
             });
-          });
-          expect(titles.length, `${at}: spine step titles found`).toBeGreaterThanOrEqual(4);
-          for (const ti of titles)
+            const at = `${width}px ${theme} list=${listWidth}`;
             expect(
-              ti.unoccluded && (ti.full || ti.visible >= 60),
-              `${at}: step title unreadable -- "${ti.label}" visible ${Math.round(ti.visible)}px, full=${ti.full}, unoccluded=${ti.unoccluded}`,
-            ).toBe(true);
-          if (sampled.has(width)) {
-            await page.getByRole("button", { name: "Pipeline actions" }).click();
-            const menu = page.getByRole("menu", { name: "Pipeline actions" });
-            await expect(menu, `${at}: actions menu opens`).toBeVisible();
-            const box = (await menu.boundingBox())!;
-            expect(box.x, `${at}: menu inside the viewport`).toBeGreaterThanOrEqual(0);
-            expect(box.x + box.width, `${at}: menu inside the viewport`).toBeLessThanOrEqual(width);
-            await page.keyboard.press("Escape");
+              m.headerOverflow,
+              `${at}: header scrollWidth must not exceed clientWidth (over by ${m.headerOverflow}px; items ${m.items.map((i) => `${i.cls}:${Math.round(i.width)}`).join(" ")})`,
+            ).toBeLessThanOrEqual(0);
+            for (let i = 0; i < m.items.length; i++) {
+              expect(
+                m.items[i].right,
+                `${at}: "${m.items[i].cls}" right edge inside the viewport`,
+              ).toBeLessThanOrEqual(m.vw);
+              if (i > 0)
+                expect(
+                  m.items[i - 1].right,
+                  `${at}: "${m.items[i - 1].cls}" overlaps "${m.items[i].cls}"`,
+                ).toBeLessThanOrEqual(m.items[i].x + 0.5);
+            }
+            for (const r of m.actionRights)
+              expect(
+                r,
+                `${at}: editor action inside the centre column (rights ${m.actionRights.map(Math.round)} vs main ${Math.round(m.mainRight)})`,
+              ).toBeLessThanOrEqual(m.mainRight + 0.5);
+            expect(m.docH, `${at}: document must not scroll vertically`).toBeLessThanOrEqual(0);
+            expect(m.docW, `${at}: document must not scroll horizontally`).toBeLessThanOrEqual(0);
+            // HEL-1608: every spine step title (trunk and lane rows) is readable: unoccluded at both ends of its
+            // visible part, and either whole or at least 60px visible.
+            const titles = await page.evaluate(() => {
+              const col = document.querySelector<HTMLElement>(".spine-body__spine")!;
+              const cr = col.getBoundingClientRect();
+              const clientRight = cr.left + col.clientWidth;
+              return Array.from(col.querySelectorAll<HTMLElement>(".spine-row__title")).map(
+                (el) => {
+                  const r = el.getBoundingClientRect();
+                  const left = Math.max(r.left, cr.left);
+                  const right = Math.min(r.right, clientRight);
+                  const visible = Math.max(0, right - left);
+                  const cy = r.top + r.height / 2;
+                  const hit = (x: number) => {
+                    const at = document.elementFromPoint(x, cy);
+                    return !!at && (at === el || el.contains(at));
+                  };
+                  return {
+                    label:
+                      el
+                        .closest(".spine-row")
+                        ?.querySelector("button")
+                        ?.getAttribute("aria-label") ??
+                      el.textContent ??
+                      "",
+                    full:
+                      el.scrollWidth <= el.clientWidth + 0.5 &&
+                      r.left >= cr.left &&
+                      r.right <= clientRight + 0.5,
+                    visible,
+                    unoccluded: visible > 8 && hit(left + 4) && hit(right - 4),
+                  };
+                },
+              );
+            });
+            expect(titles.length, `${at}: spine step titles found`).toBeGreaterThanOrEqual(4);
+            for (const ti of titles)
+              expect(
+                ti.unoccluded && (ti.full || ti.visible >= 60),
+                `${at}: step title unreadable -- "${ti.label}" visible ${Math.round(ti.visible)}px, full=${ti.full}, unoccluded=${ti.unoccluded}`,
+              ).toBe(true);
+            if (sampled.has(width)) {
+              await page.getByRole("button", { name: "Pipeline actions" }).click();
+              const menu = page.getByRole("menu", { name: "Pipeline actions" });
+              await expect(menu, `${at}: actions menu opens`).toBeVisible();
+              const box = (await menu.boundingBox())!;
+              expect(box.x, `${at}: menu inside the viewport`).toBeGreaterThanOrEqual(0);
+              expect(box.x + box.width, `${at}: menu inside the viewport`).toBeLessThanOrEqual(
+                width,
+              );
+              await page.keyboard.press("Escape");
+            }
           }
         }
       }
-    }
-  });
+    },
+  );
 });

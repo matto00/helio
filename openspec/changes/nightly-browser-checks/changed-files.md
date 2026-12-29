@@ -1,0 +1,89 @@
+# Changed files (run 1: tasks 1, 2, 4, 5.1-5.3)
+
+- `.github/workflows/e2e-slow.yml` — nightly jobs: decide, sweep, nightly-result, gather, tickets; two schedules
+- `.github/workflows/ci.yml` — `selftest:nightly` step; two "weekly" comments
+- `package.json` — `selftest:nightly`
+- `playwright.config.ts` — failed-test reporter in the CI reporters
+- `e2e/support/failedTestsReporter.ts` — names failed tests in one annotation
+- `e2e/hel1582-sweep-390.spec.ts`, `e2e/hel1582-sweep-768.spec.ts`, `e2e/support/hel1582Phone/c8.ts`, `e2e/support/hel1582Phone/maximal.ts` — "weekly" in comments and skip reasons
+- `scripts/check-e2e-slow-results.selftest.mjs` — "weekly" comment
+- `scripts/nightly/annotation.cjs` — the annotation's writer and reader
+- `scripts/nightly/results.mjs` — nightly result of a run and of a commit
+- `scripts/nightly/decide.mjs` — skip rule
+- `scripts/nightly/flaky.mjs` — fail-then-pass counting
+- `scripts/nightly/gather.mjs` — writes red.json and flaky.json
+- `scripts/nightly/linear.mjs` — every Linear query, key handling, retries
+- `scripts/nightly/tickets.mjs` — red-night and repair tickets
+- `scripts/nightly/text.mjs` — ticket texts, cleaning of untrusted text, markers
+- `scripts/release/require-nightly.mjs` — the release check
+- `scripts/release/cut-release.sh` — calls it before the DRY_RUN exit
+- `scripts/nightly.selftest.mjs` — selftest entry
+- `scripts/nightly-selftest/fake-github.mjs` — selftest cases, fakes or mutations
+- `scripts/nightly-selftest/fake-linear.mjs` — selftest cases, fakes or mutations
+- `scripts/nightly-selftest/flaky-cases.mjs` — selftest cases, fakes or mutations
+- `scripts/nightly-selftest/gather-cases.mjs` — selftest cases, fakes or mutations
+- `scripts/nightly-selftest/linear-cases.mjs` — selftest cases, fakes or mutations
+- `scripts/nightly-selftest/mutate.mjs` — selftest cases, fakes or mutations
+- `scripts/nightly-selftest/mutations-2.mjs` — selftest cases, fakes or mutations
+- `scripts/nightly-selftest/mutations.mjs` — selftest cases, fakes or mutations
+- `scripts/nightly-selftest/proof-cases.mjs` — selftest cases, fakes or mutations
+- `scripts/nightly-selftest/release-cases.mjs` — selftest cases, fakes or mutations
+- `scripts/nightly-selftest/reporter-cases.mjs` — selftest cases, fakes or mutations
+- `scripts/nightly-selftest/reporter-fixture/planted.pw.ts` — selftest cases, fakes or mutations
+- `scripts/nightly-selftest/reporter-fixture/playwright.config.mjs` — selftest cases, fakes or mutations
+- `scripts/nightly-selftest/results-cases.mjs` — selftest cases, fakes or mutations
+- `scripts/nightly-selftest/structure-cases.mjs` — selftest cases, fakes or mutations
+- `scripts/nightly-selftest/subject.mjs` — selftest cases, fakes or mutations
+- `scripts/nightly-selftest/tickets-cases.mjs` — selftest cases, fakes or mutations
+
+Run 2 (tasks 3 and 6):
+
+- `e2e/support/nightly.ts` — `NIGHTLY`, `cells`, `cellsWhere`
+- `e2e/hel1023-breakpoint-layout-derivation-invalid-states.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1028-layout-undo-redo-visual-revert.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1398-chart-narrow-footnotes-geometry.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1444-footnoted-chart-canvas-widths.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1579-pipeline-spine-layout-layout-and-accent.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1579-pipeline-spine-layout-selection-and-sweep.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1582-mobile-pipeline-motion-and-states-sheet-motion-and-probes.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1582-sweep-375-maximal.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1583-mobile-dashboard.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1584-motion-surfaces-surface-matrix.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1646-skeleton-refresh-slot.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1665-home-phone-stability-dark-dashboards-first.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1665-home-phone-stability-dark-summary-first.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1665-home-phone-stability-light-dashboards-first.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1668-header-meta.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1668-phone-sheet.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1668-schema-panel-copy.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1744-insight-panel-author-and-public-viewer.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1746-ask-ui-viewer-free-and-errors.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1749-home-opening-skeleton-lines.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1756-popover-viewport-fit-provenance-popover.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1759-popover-keyboard-focus.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel1875-ai-disclosure.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel2010-source-warning-spacing.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel2029-backgrounds-pinned.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel2029-backgrounds-render.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel2029-backgrounds-scrolled.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel2030-home-key-numbers-load.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel2042-proposal-review-summary.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel2043-dashboard-proposal-card.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel2043-patch-proposal-card.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel2078-desktop-unchanged.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel2078-folder-header-pinned.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel2078-overview-widths.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel2083-image-plates.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel2083-image-readability.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel2083-image-tinted-rows.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel2097-move-picker-sheet.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel2107-folder-header-heights.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/hel514-google-sheets-return.spec.ts` — nightly loop lists and `@nightly` tags
+- `e2e/support/hel1573-motion-primitives.ts` — nightly loop lists and `@nightly` tags
+- `e2e/support/hel1582Phone.ts` — nightly loop lists and `@nightly` tags
+- `e2e/support/hel1582Phone/sweeps.ts` — nightly loop lists and `@nightly` tags
+- `e2e/support/hel1583-glass-nav/describe.ts` — nightly loop lists and `@nightly` tags
+- `e2e/support/hel1665-home-phone-stability.ts` — nightly loop lists and `@nightly` tags
+- `e2e/support/hel2034-add-source-suite.ts` — nightly loop lists and `@nightly` tags
+- `e2e/support/modalScrollExtent/suite.ts` — nightly loop lists and `@nightly` tags
+- `docs/nightly-browser-checks.md` (new), `docs/secrets-inventory.md`, `docs/README.md`, `e2e/README.md`, `CONTRIBUTING.md`, `.claude/commands/release.md`

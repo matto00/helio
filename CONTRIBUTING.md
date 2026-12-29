@@ -425,7 +425,8 @@ The numbers and labels are in `test-rules.json`, and the check fails if this sec
 - The labels: `@flow` several pages through the real backend, `@layout` real sizes, `@colour` colour, `@focus` focus,
   `@browser` storage, timing or network.
 - Proof that doesn't become a test (rule 5) is saved with the ticket.
-- The nightly run isn't built yet (HEL-2306). No check of the two time limits is built yet (HEL-2307).
+- The nightly run of rule 2 is `e2e-slow.yml` (`docs/nightly-browser-checks.md`): use `cells` or `cellsWhere` from
+  `e2e/support/nightly.ts` and tag the test `@nightly`. No check of the two time limits is built yet (HEL-2307).
 
 **Answering a finding**
 

@@ -14,6 +14,7 @@ import {
   type TableKind,
 } from "./support/hel2097MovePicker";
 import { setMotion } from "./support/motionPrimitivesSeed";
+import { cells } from "./support/nightly";
 import { saved } from "./support/resourceFolders";
 
 // HEL-2097 -- at 390 px the shared Move to picker is a bottom sheet titled "Move <item> to" on every surface that can
@@ -45,108 +46,112 @@ async function start(
 }
 
 // Geometry and focus only, no colour: one theme.
-for (const theme of ["light"] as const) {
+// sweep: the other theme runs nightly
+for (const theme of cells(["light"], ["dark"])) {
   for (const { kind, moving: base } of TABLES) {
     const moving = kind === "sources" ? LONG : base;
-    test(`${kind}: the picker is a sheet that names the item, ${theme}`, async ({
-      page,
-      request,
-    }) => {
-      await start(page, request, kind, moving, `sheet-${kind}-${theme}`, theme);
-      // A phone user reaches the row's actions by scrolling the table sideways to its end; the seeded foldered tables
-      // overflow at 390 px, so the read-back asserts the precondition instead of assuming it (HEL-2078).
-      const scrolledTo = await tableOpener(page, kind, moving).evaluate((el) => {
-        let node: HTMLElement | null = el.parentElement;
-        while (node && getComputedStyle(node).overflowX !== "auto") node = node.parentElement;
-        if (!node) throw new Error("no overflow-x: auto ancestor");
-        node.scrollLeft = node.scrollWidth;
-        return node.scrollLeft;
-      });
-      expect(
-        scrolledTo,
-        "the table was scrolled sideways before opening the picker",
-      ).toBeGreaterThan(0);
-      await openTablePicker(page, kind, moving);
-      const sheet = moveSheet(page, moving);
-      await atRest(sheet);
-      await expect(sheet.getByRole("heading", { name: `Move ${moving} to` })).toBeVisible();
-      const group = sheet.getByRole("group", { name: `Move ${moving} to folder` });
-      await expect(group.getByRole("button", { name: "Raw", exact: true })).toBeFocused();
-      const m = await sheet.evaluate((dlg) => {
-        const r = dlg.getBoundingClientRect();
-        const title = dlg.querySelector(".ui-modal__title")!.getBoundingClientRect();
-        const probe = document.createElement("div");
-        probe.style.cssText = "position:absolute;padding:var(--space-2)";
-        document.body.appendChild(probe);
-        const token = parseFloat(getComputedStyle(probe).paddingTop);
-        probe.remove();
-        const g = dlg.querySelector<HTMLElement>("[role=group]")!;
-        const gcs = getComputedStyle(g);
-        // The group's scroller: its nearest computed `overflow-x: auto` ancestor (`.ui-modal__body` in the sheet).
-        let scrollerEl: HTMLElement | null = g.parentElement;
-        while (scrollerEl && getComputedStyle(scrollerEl).overflowX !== "auto") {
-          scrollerEl = scrollerEl.parentElement;
-        }
-        if (!scrollerEl) throw new Error("no overflow-x: auto ancestor");
-        const sr = scrollerEl.getBoundingClientRect();
-        const buttons = [...g.querySelectorAll("button")].map((b) => {
-          const br = b.getBoundingClientRect();
+    test(
+      `${kind}: the picker is a sheet that names the item, ${theme}`,
+      { tag: "@nightly" },
+      async ({ page, request }) => {
+        await start(page, request, kind, moving, `sheet-${kind}-${theme}`, theme);
+        // A phone user reaches the row's actions by scrolling the table sideways to its end; the seeded foldered tables
+        // overflow at 390 px, so the read-back asserts the precondition instead of assuming it (HEL-2078).
+        const scrolledTo = await tableOpener(page, kind, moving).evaluate((el) => {
+          let node: HTMLElement | null = el.parentElement;
+          while (node && getComputedStyle(node).overflowX !== "auto") node = node.parentElement;
+          if (!node) throw new Error("no overflow-x: auto ancestor");
+          node.scrollLeft = node.scrollWidth;
+          return node.scrollLeft;
+        });
+        expect(
+          scrolledTo,
+          "the table was scrolled sideways before opening the picker",
+        ).toBeGreaterThan(0);
+        await openTablePicker(page, kind, moving);
+        const sheet = moveSheet(page, moving);
+        await atRest(sheet);
+        await expect(sheet.getByRole("heading", { name: `Move ${moving} to` })).toBeVisible();
+        const group = sheet.getByRole("group", { name: `Move ${moving} to folder` });
+        await expect(group.getByRole("button", { name: "Raw", exact: true })).toBeFocused();
+        const m = await sheet.evaluate((dlg) => {
+          const r = dlg.getBoundingClientRect();
+          const title = dlg.querySelector(".ui-modal__title")!.getBoundingClientRect();
+          const probe = document.createElement("div");
+          probe.style.cssText = "position:absolute;padding:var(--space-2)";
+          document.body.appendChild(probe);
+          const token = parseFloat(getComputedStyle(probe).paddingTop);
+          probe.remove();
+          const g = dlg.querySelector<HTMLElement>("[role=group]")!;
+          const gcs = getComputedStyle(g);
+          // The group's scroller: its nearest computed `overflow-x: auto` ancestor (`.ui-modal__body` in the sheet).
+          let scrollerEl: HTMLElement | null = g.parentElement;
+          while (scrollerEl && getComputedStyle(scrollerEl).overflowX !== "auto") {
+            scrollerEl = scrollerEl.parentElement;
+          }
+          if (!scrollerEl) throw new Error("no overflow-x: auto ancestor");
+          const sr = scrollerEl.getBoundingClientRect();
+          const buttons = [...g.querySelectorAll("button")].map((b) => {
+            const br = b.getBoundingClientRect();
+            return {
+              name: (b.textContent ?? "").trim(),
+              w: br.width,
+              h: br.height,
+              left: br.left,
+              right: br.right,
+              after: getComputedStyle(b, "::after").content,
+            };
+          });
           return {
-            name: (b.textContent ?? "").trim(),
-            w: br.width,
-            h: br.height,
-            left: br.left,
-            right: br.right,
-            after: getComputedStyle(b, "::after").content,
+            rect: { top: r.top, bottom: r.bottom, left: r.left, right: r.right, h: r.height },
+            titleRight: title.right,
+            overflowX: dlg.scrollWidth - dlg.clientWidth,
+            token,
+            gap: [gcs.rowGap, gcs.columnGap],
+            group: g.getBoundingClientRect().width,
+            scroller: { left: sr.left, right: sr.right },
+            buttons,
           };
         });
-        return {
-          rect: { top: r.top, bottom: r.bottom, left: r.left, right: r.right, h: r.height },
-          titleRight: title.right,
-          overflowX: dlg.scrollWidth - dlg.clientWidth,
-          token,
-          gap: [gcs.rowGap, gcs.columnGap],
-          group: g.getBoundingClientRect().width,
-          scroller: { left: sr.left, right: sr.right },
-          buttons,
-        };
-      });
-      console.log(`M|${theme}|${kind}|${JSON.stringify(m)}`);
-      expect(m.rect.left).toBeGreaterThanOrEqual(0);
-      expect(m.rect.right).toBeLessThanOrEqual(390.5);
-      expect(m.rect.h, "content-height sheet is shorter than the viewport").toBeLessThan(844 - 16);
-      expect(Math.abs(m.rect.bottom - 844)).toBeLessThanOrEqual(1);
-      expect(m.titleRight).toBeLessThanOrEqual(m.rect.right + 0.5);
-      expect(m.overflowX).toBeLessThanOrEqual(0);
-      expect(m.buttons.map((b) => b.name)).toEqual([
-        "Raw",
-        "Finance",
-        "Q1",
-        "Archive",
-        "Unfiled",
-        "Cancel",
-      ]);
-      for (const b of m.buttons) {
-        expect(b.h, `${b.name} height`).toBeGreaterThanOrEqual(43.5);
-        expect(b.w, `${b.name} full width`).toBeGreaterThanOrEqual(m.group - 1);
-        expect(b.w, `${b.name} width`).toBeGreaterThanOrEqual(43.5);
-        expect(b.left, `${b.name} inside`).toBeGreaterThanOrEqual(0);
-        expect(b.right, `${b.name} inside`).toBeLessThanOrEqual(390.5);
-        expect(b.left, `${b.name} left edge inside the scroller`).toBeGreaterThanOrEqual(
-          m.scroller.left - 0.5,
+        console.log(`M|${theme}|${kind}|${JSON.stringify(m)}`);
+        expect(m.rect.left).toBeGreaterThanOrEqual(0);
+        expect(m.rect.right).toBeLessThanOrEqual(390.5);
+        expect(m.rect.h, "content-height sheet is shorter than the viewport").toBeLessThan(
+          844 - 16,
         );
-        expect(b.right, `${b.name} right edge inside the scroller`).toBeLessThanOrEqual(
-          m.scroller.right + 0.5,
-        );
-        // D5a: no compact hit expander inside the sheet.
-        expect(["none", "normal"], `${b.name} ::after`).toContain(b.after);
-      }
-      // D5a: the sheet's own gap token, not the compact tiling gap.
-      expect(m.gap).toEqual([`${m.token}px`, `${m.token}px`]);
-      await page.screenshot({
-        path: evidencePath("HEL-2097", `after-sheet-${kind}-${theme}-390.png`),
-      });
-    });
+        expect(Math.abs(m.rect.bottom - 844)).toBeLessThanOrEqual(1);
+        expect(m.titleRight).toBeLessThanOrEqual(m.rect.right + 0.5);
+        expect(m.overflowX).toBeLessThanOrEqual(0);
+        expect(m.buttons.map((b) => b.name)).toEqual([
+          "Raw",
+          "Finance",
+          "Q1",
+          "Archive",
+          "Unfiled",
+          "Cancel",
+        ]);
+        for (const b of m.buttons) {
+          expect(b.h, `${b.name} height`).toBeGreaterThanOrEqual(43.5);
+          expect(b.w, `${b.name} full width`).toBeGreaterThanOrEqual(m.group - 1);
+          expect(b.w, `${b.name} width`).toBeGreaterThanOrEqual(43.5);
+          expect(b.left, `${b.name} inside`).toBeGreaterThanOrEqual(0);
+          expect(b.right, `${b.name} inside`).toBeLessThanOrEqual(390.5);
+          expect(b.left, `${b.name} left edge inside the scroller`).toBeGreaterThanOrEqual(
+            m.scroller.left - 0.5,
+          );
+          expect(b.right, `${b.name} right edge inside the scroller`).toBeLessThanOrEqual(
+            m.scroller.right + 0.5,
+          );
+          // D5a: no compact hit expander inside the sheet.
+          expect(["none", "normal"], `${b.name} ::after`).toContain(b.after);
+        }
+        // D5a: the sheet's own gap token, not the compact tiling gap.
+        expect(m.gap).toEqual([`${m.token}px`, `${m.token}px`]);
+        await page.screenshot({
+          path: evidencePath("HEL-2097", `after-sheet-${kind}-${theme}-390.png`),
+        });
+      },
+    );
   }
 }
 

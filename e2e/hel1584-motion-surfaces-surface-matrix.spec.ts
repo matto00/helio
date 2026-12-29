@@ -3,6 +3,7 @@ import { writeFileSync } from "node:fs";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 
 import { evidencePath } from "./support/evidencePath";
+import { cells } from "./support/nightly";
 import { clearLog, log, type Mode, type MotionRecord, type Theme } from "./support/motionRecorder";
 import { cardEnters, start, TICKET } from "./support/hel1584-motion-surfaces";
 import { waitForPanelGrid } from "./support/panelGridReady";
@@ -302,9 +303,14 @@ async function runMatrix(
 }
 
 for (const mode of ["full", "subtle", "off", "os-reduce"] as const) {
-  for (const theme of ["light"] as const) {
-    test(`HEL-1584 grid, modal and palette: ${mode} / ${theme}`, async ({ page, request }) => {
-      await runMatrix(mode, theme, { page, request });
-    });
+  // sweep: the other theme runs nightly
+  for (const theme of cells(["light"], ["dark"])) {
+    test(
+      `HEL-1584 grid, modal and palette: ${mode} / ${theme}`,
+      { tag: "@nightly" },
+      async ({ page, request }) => {
+        await runMatrix(mode, theme, { page, request });
+      },
+    );
   }
 }

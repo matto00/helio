@@ -1,0 +1,108 @@
+ok   results: success is green, failure is red
+ok   results: a skipped night is no result
+ok   results: a cancelled run is no result
+ok   results: a run that has not finished is running
+ok   results: a pull request run and another branch do not count
+ok   results: an old weekly run without the result job counts for nothing
+ok   results: the newest finished result wins, also over a newer run still going
+ok   results: the latest attempt decides
+ok   decide: the asking run is left out, so a new commit runs
+ok   decide: a green or red result for the commit skips
+ok   decide: another run still going skips, however old
+ok   decide: a result for another commit does not skip
+ok   decide: unreadable records run the tests
+ok   decide: a manual start and a pull request always run, and print the schedule answer
+ok   flaky: a run listed twice because a new one pushed the pages counts once
+ok   flaky: a run skipped because one went away between pages fails
+ok   flaky: two runs within 14 days make one finding with both runs
+ok   flaky: one run is not enough
+ok   flaky: a job that never passed on the commit gives no event
+ok   flaky: a test counts once per run however many attempts
+ok   flaky: a fork's run is left out
+ok   flaky: a run older than 14 days is left out
+ok   flaky: a job that is not a browser job is left out
+ok   flaky: the prod-build job and the nightly legs count
+ok   flaky: a job with more than 8 failed tests is counted and gives no event
+ok   flaky: a job that failed without naming a test is counted and gives no event
+ok   flaky: an unreadable record fails and says which
+ok   flaky: a malformed annotation fails and says which job
+ok   flaky: more than 1000 runs cannot be paged and fails
+ok   flaky: a run of an unknown shape fails
+ok   flaky: findings are ordered by events
+ok   gather: a red run names its tests, the legs without a name, and the commits
+ok   gather: the newest 40 commits, then how many more
+ok   gather: no green night on record says so
+ok   gather: a green run reports nothing
+ok   gather: a skipped night reports the commit's earlier red run
+ok   gather: a skipped night after a green result reports nothing
+ok   gather: unreadable details still leave the run and the night
+ok   tickets: the first red night creates one bug, Medium, no parent, never parked
+ok   tickets: red again adds one comment to the open ticket
+ok   tickets: a ticket that only mentions the marker is not the red-night ticket
+ok   tickets: a run already recorded adds nothing, even closed, however Linear wrote the link
+ok   tickets: a closed ticket of the same date does not swallow another run
+ok   tickets: an open ticket created on the same date for another run gets a comment
+ok   tickets: an open ticket gets at most one comment per date
+ok   tickets: the link of a longer run number is another run
+ok   tickets: a run link in a repair ticket or as the last green run records nothing
+ok   tickets: a deleted repair ticket (archived, state unchanged) does not count as open
+ok   tickets: no last green night says so
+ok   tickets: missing details still open a ticket
+ok   tickets: a green night with nothing to do never calls Linear
+ok   tickets: untrusted text is cleaned, cut and put in code spans
+ok   tickets: two events open one repair ticket with the runs and the rule
+ok   tickets: an open ticket with the marker means nothing to do
+ok   tickets: a person's open ticket holding the test's title means nothing to do, and is named
+ok   tickets: a person's ticket on the second page is found
+ok   tickets: the red-night ticket and other repair tickets do not suppress by title
+ok   tickets: a title under 15 characters is not searched for
+ok   tickets: only events after the closed ticket's close count
+ok   tickets: at most 3 repair tickets a night, the rest named
+ok   tickets: a missing label or project does not stop the ticket, then the job fails
+ok   tickets: the parked label is refused before anything is created
+ok   linear: a refused key is said once, not retried
+ok   linear: a refused request is not retried
+ok   linear: errors in a 200 answer are a refused request
+ok   linear: a network error, 429 and 5xx get 3 attempts
+ok   linear: a rate limit answered as 400 is retried
+ok   linear: a create whose answer was lost is looked up, not sent again
+ok   linear: a create that never arrived is sent again
+ok   linear: a comment whose answer was lost is not added twice
+ok   linear: the lost-answer lookup of a create is not fooled by a longer run number
+ok   linear: the lost-answer lookup of a comment is not fooled by a longer run number
+ok   linear: a cut-off reply is not a refusal, and gets 3 attempts
+ok   linear: a create whose reply was cut off is looked up, not sent again
+ok   linear: the key goes only in the Authorization header and is never printed
+ok   linear: the endpoint is Linear's and no environment variable changes it
+ok   linear: without the key the job fails and says so
+ok   release: a green result goes on and prints the run
+ok   release: red refuses, naming the commit, the command and the override
+ok   release: running refuses, naming the commit, the command and the override
+ok   release: skipped refuses, naming the commit, the command and the override
+ok   release: none refuses, naming the commit, the command and the override
+ok   release: unreadable refuses, naming the commit, the command and the override
+ok   release: a commit from before the result job is not refused
+ok   release: the override goes on and prints the reason, the commit and what was missing
+ok   release: an empty or blank override refuses, green or not
+ok   release: cut-release.sh DRY_RUN prints the plan, then refuses and leaves nothing
+ok   release: started in a subfolder, a commit without a green result is still refused
+ok   release: the real workflow file counts as having the result job
+ok   release: a comment after the job's name does not switch the check off
+ok   release: cut-release.sh DRY_RUN goes on when green
+ok   reporter: one command naming the failed test with its describe titles
+ok   reporter: long lists stay under 3500, titles cut at 300, the count stays true
+ok   reporter: nothing when no test failed or tests are only listed
+ok   reporter: playwright.config.ts adds it to the CI reporters only
+ok   reporter: what it writes is what the counting reads
+ok   structure: the secret is named in one job and one step's env only
+ok   structure: the key job runs only on main, from the schedule or a manual start
+ok   structure: no pull_request_target, permissions are exactly contents: read
+ok   structure: the key job checks out scripts/nightly only and runs nothing else
+ok   structure: a missing result file does not stop the key job
+ok   structure: no expression inside a run block holds an untrusted value
+ok   structure: the result job has the name results.mjs reads, and is red unless every leg passed
+ok   structure: a failed decide runs the tests, and the legs are named sweep (n)
+ok   structure: gather reads red first, flaky even when that fails, and always uploads
+ok   structure: nightly schedules, manual start, the pull request filter, no push
+ok   proof: planted failure gives a ticket, then a comment, then nothing
+nightly selftest: 107 passed, 0 failed, 107 total

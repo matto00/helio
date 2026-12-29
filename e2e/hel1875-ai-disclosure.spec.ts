@@ -8,6 +8,7 @@ import {
   createConversation,
   stubConversationRead,
 } from "./support/hel2039-chat-latest";
+import { cellsWhere } from "./support/nightly";
 import { VIEWPORTS, newUser, openDashboard, seedWorld } from "./support/hel1746-ask-ui";
 
 // HEL-1875 -- the assistant (a new, empty conversation and a loaded one) and "Refine with AI" each show one plain sentence
@@ -38,72 +39,77 @@ async function assistantMeasurements(page: Page) {
 }
 
 for (const theme of ["light", "dark"] as const) {
-  // One theme per size: presence, order and position only.
   // sweep: desktop and phone lay the conversation out differently
-  for (const viewport of VIEWPORTS.filter((v) => (v.name === "desktop") === (theme === "light"))) {
+  for (const viewport of cellsWhere(
+    VIEWPORTS,
+    (v) => (v.name === "desktop") === (theme === "light"),
+  )) {
     const tag = `${theme} ${viewport.name}`;
 
-    test(`AI disclosure: assistant (new and loaded) and Refine with AI state it once (${tag})`, async ({
-      page,
-      request,
-    }) => {
-      test.setTimeout(120_000);
-      await page.setViewportSize({ width: viewport.width, height: viewport.height });
-      await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
-      await newUser(page, request, `disclosure-${theme}-${viewport.name}`, "beta");
+    test(
+      `AI disclosure: assistant (new and loaded) and Refine with AI state it once (${tag})`,
+      {
+        tag: "@nightly",
+      },
+      async ({ page, request }) => {
+        test.setTimeout(120_000);
+        await page.setViewportSize({ width: viewport.width, height: viewport.height });
+        await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
+        await newUser(page, request, `disclosure-${theme}-${viewport.name}`, "beta");
 
-      // A new, empty conversation: the sentence is visible and the composer is on the first screen (the page scrolls a
-      // loaded conversation to its end, so visibility is only asserted here).
-      await page.goto("/chat");
-      const notice = page.getByText(NOTICE);
-      await expect(notice).toBeVisible({ timeout: 30_000 });
-      await expect(notice).toHaveCount(1);
-      await expect(page.getByLabel("Message")).toBeInViewport();
-      await expect(notice).toBeInViewport();
-      const empty = await assistantMeasurements(page);
-      await page.screenshot({
-        path: evidencePath("HEL-1875", `assistant-empty-${theme}-${viewport.name}.png`),
-      });
-      writeFileSync(
-        evidencePath("HEL-1875", `assistant-empty-${theme}-${viewport.name}.json`),
-        JSON.stringify(empty, null, 2),
-      );
-
-      // A loaded conversation: once, and before the transcript.
-      const id = await createConversation(request, "HEL-1875 loaded");
-      await stubConversationRead(page, id, "HEL-1875 loaded", buildTranscript("D"));
-      await page.goto("/chat");
-      await expect(page.getByRole("log")).toBeVisible({ timeout: 30_000 });
-      await expect(page.getByText(NOTICE)).toHaveCount(1);
-      const precedes = await page.evaluate(() => {
-        const n = Array.from(document.querySelectorAll("p")).find((p) =>
-          /talking to an AI assistant/.test(p.textContent ?? ""),
+        // A new, empty conversation: the sentence is visible and the composer is on the first screen (the page scrolls a
+        // loaded conversation to its end, so visibility is only asserted here).
+        await page.goto("/chat");
+        const notice = page.getByText(NOTICE);
+        await expect(notice).toBeVisible({ timeout: 30_000 });
+        await expect(notice).toHaveCount(1);
+        await expect(page.getByLabel("Message")).toBeInViewport();
+        await expect(notice).toBeInViewport();
+        const empty = await assistantMeasurements(page);
+        await page.screenshot({
+          path: evidencePath("HEL-1875", `assistant-empty-${theme}-${viewport.name}.png`),
+        });
+        writeFileSync(
+          evidencePath("HEL-1875", `assistant-empty-${theme}-${viewport.name}.json`),
+          JSON.stringify(empty, null, 2),
         );
-        const log = document.querySelector('[role="log"]');
-        if (!n || !log) return false;
-        return (
-          !log.contains(n) &&
-          Boolean(n.compareDocumentPosition(log) & Node.DOCUMENT_POSITION_FOLLOWING)
-        );
-      });
-      expect(
-        precedes,
-        "the sentence precedes the transcript and sits outside the live region",
-      ).toBe(true);
 
-      // Refine with AI on a real dashboard: visible in the dialog before any turn.
-      const world = await seedWorld(page.request, `disclosure ${tag}`);
-      await openDashboard(page, world.dashboardId);
-      await page.getByRole("button", { name: "Dashboard actions" }).click();
-      await page.getByRole("menuitem", { name: "Refine with AI" }).click();
-      const dialog = page.getByRole("dialog", { name: "Refine with AI" });
-      await expect(dialog).toBeVisible();
-      await expect(dialog.getByText(NOTICE)).toBeVisible();
-      await expect(dialog.getByText(NOTICE)).toHaveCount(1);
-      await page.screenshot({
-        path: evidencePath("HEL-1875", `refine-${theme}-${viewport.name}.png`),
-      });
-    });
+        // A loaded conversation: once, and before the transcript.
+        const id = await createConversation(request, "HEL-1875 loaded");
+        await stubConversationRead(page, id, "HEL-1875 loaded", buildTranscript("D"));
+        await page.goto("/chat");
+        await expect(page.getByRole("log")).toBeVisible({ timeout: 30_000 });
+        await expect(page.getByText(NOTICE)).toHaveCount(1);
+        const precedes = await page.evaluate(() => {
+          const n = Array.from(document.querySelectorAll("p")).find((p) =>
+            /talking to an AI assistant/.test(p.textContent ?? ""),
+          );
+          const log = document.querySelector('[role="log"]');
+          if (!n || !log) return false;
+          return (
+            !log.contains(n) &&
+            Boolean(n.compareDocumentPosition(log) & Node.DOCUMENT_POSITION_FOLLOWING)
+          );
+        });
+        expect(
+          precedes,
+          "the sentence precedes the transcript and sits outside the live region",
+        ).toBe(true);
+
+        // Refine with AI on a real dashboard: visible in the dialog before any turn.
+        const world = await seedWorld(page.request, `disclosure ${tag}`);
+        await openDashboard(page, world.dashboardId);
+        await page.getByRole("button", { name: "Dashboard actions" }).click();
+        await page.getByRole("menuitem", { name: "Refine with AI" }).click();
+        const dialog = page.getByRole("dialog", { name: "Refine with AI" });
+        await expect(dialog).toBeVisible();
+        await expect(dialog.getByText(NOTICE)).toBeVisible();
+        await expect(dialog.getByText(NOTICE)).toHaveCount(1);
+        await page.screenshot({
+          path: evidencePath("HEL-1875", `refine-${theme}-${viewport.name}.png`),
+        });
+      },
+    );
   }
 }
 

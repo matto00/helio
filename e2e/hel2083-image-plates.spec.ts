@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { CONTRACT_RATIO } from "../frontend/src/theme/contrastFloor";
 import { evidencePath } from "./support/evidencePath";
 import { uploadSolidImage } from "./support/hel2083-image";
+import { NIGHTLY } from "./support/nightly";
 import {
   MAX_DELTA,
   NONE,
@@ -146,44 +147,48 @@ for (const [imageName, pixel] of Object.entries(IMAGES)) {
         }
       });
 
-      // The share view at 390 px keeps black in light and white in dark (HEL-2299); this is the loop's last test.
-      if (width === 390 && imageName !== (theme === "light" ? "black" : "white")) continue;
+      // The share view at 390 px keeps black in light and white in dark on pull requests (HEL-2299), and the nightly run
+      // holds the other two; this is the loop's last test.
+      if ((width !== 390 || imageName === (theme === "light" ? "black" : "white")) === NIGHTLY)
+        continue;
 
-      test(`share view empty state plate: ${imageName} image, ${theme}, ${width}px`, async ({
-        page,
-        request,
-        browser,
-      }) => {
-        await loginFor(page, request, `image-share-${imageName}-${theme}-${width}`);
-        const dash = await post<{ id: string }>(page, "/api/dashboards", {
-          name: "hel2083 empty share",
-        });
-        await patchCanvas(page, dash.id, await imageCanvas(page, pixel));
-        const { token } = await post<{ token: string }>(
-          page,
-          `/api/dashboards/${dash.id}/share-tokens`,
-          {},
-        );
-        const context = await browser.newContext({
-          viewport: { width, height: width < 600 ? 844 : 900 },
-        });
-        const viewer = await context.newPage();
-        await viewer.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
-        await viewer.goto(`/dashboards/${dash.id}/panels?token=${token}`);
-        const host = viewer.locator(".public-dashboard-canvas");
-        await expect(host).toHaveAttribute("data-dashboard-canvas", "image", { timeout: 30_000 });
-        await viewer.waitForTimeout(600);
-        await expectPlate(
-          viewer,
-          host.locator(".ui-empty-state").first(),
-          theme,
-          "share empty state",
-        );
-        await viewer.screenshot({
-          path: evidencePath("HEL-2083", `share-empty-${imageName}-${theme}-${width}.png`),
-        });
-        await context.close();
-      });
+      test(
+        `share view empty state plate: ${imageName} image, ${theme}, ${width}px`,
+        {
+          tag: "@nightly",
+        },
+        async ({ page, request, browser }) => {
+          await loginFor(page, request, `image-share-${imageName}-${theme}-${width}`);
+          const dash = await post<{ id: string }>(page, "/api/dashboards", {
+            name: "hel2083 empty share",
+          });
+          await patchCanvas(page, dash.id, await imageCanvas(page, pixel));
+          const { token } = await post<{ token: string }>(
+            page,
+            `/api/dashboards/${dash.id}/share-tokens`,
+            {},
+          );
+          const context = await browser.newContext({
+            viewport: { width, height: width < 600 ? 844 : 900 },
+          });
+          const viewer = await context.newPage();
+          await viewer.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
+          await viewer.goto(`/dashboards/${dash.id}/panels?token=${token}`);
+          const host = viewer.locator(".public-dashboard-canvas");
+          await expect(host).toHaveAttribute("data-dashboard-canvas", "image", { timeout: 30_000 });
+          await viewer.waitForTimeout(600);
+          await expectPlate(
+            viewer,
+            host.locator(".ui-empty-state").first(),
+            theme,
+            "share empty state",
+          );
+          await viewer.screenshot({
+            path: evidencePath("HEL-2083", `share-empty-${imageName}-${theme}-${width}.png`),
+          });
+          await context.close();
+        },
+      );
     }
   }
 }

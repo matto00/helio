@@ -1,6 +1,7 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { CSRF_HEADER, registerAndLogin } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
+import { cells } from "./support/nightly";
 
 // HEL-1646: the phone dashboard skeleton reserves the "refreshed" line slot for a pipeline-fed dashboard BEFORE its
 // panels load (from the dashboard list's `hasPipelineFedPanels`), so the placeholder cards sit exactly where the real
@@ -228,9 +229,9 @@ function expectNoJump(r: Awaited<ReturnType<typeof finish>>) {
 }
 
 for (const width of [375, 430] as const) {
-  // Layout tops and shifts, no colour: one theme.
-  for (const theme of ["light"] as const) {
-    test.describe(`${width}px ${theme}`, () => {
+  // sweep: the other theme runs nightly (layout tops and shifts, no colour)
+  for (const theme of cells(["light"], ["dark"])) {
+    test.describe(`${width}px ${theme}`, { tag: "@nightly" }, () => {
       test.beforeEach(async ({ page }) => {
         await page.setViewportSize({ width, height: 800 });
         await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);

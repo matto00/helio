@@ -196,7 +196,12 @@ export default defineConfig({
   // override throws. With `CI` set the value is exactly 2, as before.
   workers: process.env.CI ? 2 : localWorkers(),
   reporter: process.env.CI
-    ? [["list"], ["json", { outputFile: "test-results/results.json" }]]
+    ? [
+        ["list"],
+        ["json", { outputFile: "test-results/results.json" }],
+        // HEL-2306: names the failed tests in an annotation the nightly run reads.
+        ["./e2e/support/failedTestsReporter.ts"],
+      ]
     : [["list"]],
   use: {
     baseURL: `http://localhost:${DEV_PORT}`,

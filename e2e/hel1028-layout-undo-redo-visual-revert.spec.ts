@@ -1,5 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { registerAndLogin } from "./support/auth";
+import { cells } from "./support/nightly";
 import { waitForPanelStack } from "./support/panelGridReady";
 
 // HEL-1288 — parallel mode, scoped to this file: every test registers its own user and seeds its
@@ -174,68 +175,72 @@ test.describe("HEL-1028 layout undo/redo visually reverts the grid", () => {
 
   for (const vp of viewports) {
     // One theme: the undo/redo geometry and requests do not depend on it.
-    for (const theme of ["light"] as const) {
+    // sweep: the other theme runs nightly
+    for (const theme of cells(["light"], ["dark"])) {
       for (const via of ["keyboard", "button"] as const) {
-        test(`${vp.name} ${theme}: drag, immediate undo, redo via ${via}`, async ({
-          page,
-          request,
-        }) => {
-          await page.setViewportSize({ width: vp.width, height: vp.height });
-          const { email } = await registerAndLogin(page, request, {
-            ...AUTH,
-            label: `${vp.name}-${theme}-${via}`,
-          });
-          // Registered users have no delete API; log each so residue is traceable by exact email.
-          console.log(`[HEL-1028 e2e] throwaway user registered: ${email}`);
-          const dashboardId = await seedDashboard(request);
-          try {
-            const layoutPatches: string[] = [];
-            page.on("request", (r) => {
-              if (
-                r.method() === "PATCH" &&
-                r.url().includes(`/api/dashboards/${dashboardId}/update`)
-              )
-                layoutPatches.push(r.postData() ?? "");
+        test(
+          `${vp.name} ${theme}: drag, immediate undo, redo via ${via}`,
+          {
+            tag: "@nightly",
+          },
+          async ({ page, request }) => {
+            await page.setViewportSize({ width: vp.width, height: vp.height });
+            const { email } = await registerAndLogin(page, request, {
+              ...AUTH,
+              label: `${vp.name}-${theme}-${via}`,
             });
-            await openDashboard(page, dashboardId, theme);
+            // Registered users have no delete API; log each so residue is traceable by exact email.
+            console.log(`[HEL-1028 e2e] throwaway user registered: ${email}`);
+            const dashboardId = await seedDashboard(request);
+            try {
+              const layoutPatches: string[] = [];
+              page.on("request", (r) => {
+                if (
+                  r.method() === "PATCH" &&
+                  r.url().includes(`/api/dashboards/${dashboardId}/update`)
+                )
+                  layoutPatches.push(r.postData() ?? "");
+              });
+              await openDashboard(page, dashboardId, theme);
 
-            // `boundingBox()` does not wait for visibility (it returns null while the grid
-            // container is still hidden/unlaid-out) — wait for it first, web-first (HEL-1288: a CI
-            // run saw `null` here once the file was scheduled across workers).
-            await expect(page.locator(".panel-grid:not([aria-hidden='true'] *)")).toBeVisible();
-            const container = (await page
-              .locator(".panel-grid:not([aria-hidden='true'] *)")
-              .boundingBox())!;
-            expect(container.width).toBeGreaterThanOrEqual(vp.containerMin);
-            expect(container.width).toBeLessThan(vp.containerMax);
+              // `boundingBox()` does not wait for visibility (it returns null while the grid
+              // container is still hidden/unlaid-out) — wait for it first, web-first (HEL-1288: a CI
+              // run saw `null` here once the file was scheduled across workers).
+              await expect(page.locator(".panel-grid:not([aria-hidden='true'] *)")).toBeVisible();
+              const container = (await page
+                .locator(".panel-grid:not([aria-hidden='true'] *)")
+                .boundingBox())!;
+              expect(container.width).toBeGreaterThanOrEqual(vp.containerMin);
+              expect(container.width).toBeLessThan(vp.containerMax);
 
-            const before = await settledBox(page);
-            await dragPanel(page, 40, 180);
-            const dropped = await settledBox(page);
-            expect(Math.abs(dropped.y - before.y)).toBeGreaterThan(50);
+              const before = await settledBox(page);
+              await dragPanel(page, 40, 180);
+              const dropped = await settledBox(page);
+              expect(Math.abs(dropped.y - before.y)).toBeGreaterThan(50);
 
-            // Immediate undo: no 30s wait. The panel must return to where it was before the drag.
-            await undo(page, via);
-            await expectBox(page, before);
-            await redo(page, via);
-            await expectBox(page, dropped);
-            // And once more, to prove the cycle is repeatable (history is intact).
-            await undo(page, via);
-            await expectBox(page, before);
-            await redo(page, via);
-            await expectBox(page, dropped);
+              // Immediate undo: no 30s wait. The panel must return to where it was before the drag.
+              await undo(page, via);
+              await expectBox(page, before);
+              await redo(page, via);
+              await expectBox(page, dropped);
+              // And once more, to prove the cycle is repeatable (history is intact).
+              await undo(page, via);
+              await expectBox(page, before);
+              await redo(page, via);
+              await expectBox(page, dropped);
 
-            // Flush: exactly one layout PATCH carrying the dropped layout (never lost, never doubled).
-            expect(layoutPatches).toHaveLength(0);
-            await page.getByRole("button", { name: "Save now" }).click();
-            await expect.poll(() => layoutPatches.length).toBe(1);
-            await page.waitForTimeout(500);
-            expect(layoutPatches).toHaveLength(1);
-            await expectBox(page, dropped);
-          } finally {
-            await cleanupDashboard(request, dashboardId);
-          }
-        });
+              // Flush: exactly one layout PATCH carrying the dropped layout (never lost, never doubled).
+              expect(layoutPatches).toHaveLength(0);
+              await page.getByRole("button", { name: "Save now" }).click();
+              await expect.poll(() => layoutPatches.length).toBe(1);
+              await page.waitForTimeout(500);
+              expect(layoutPatches).toHaveLength(1);
+              await expectBox(page, dropped);
+            } finally {
+              await cleanupDashboard(request, dashboardId);
+            }
+          },
+        );
       }
     }
 

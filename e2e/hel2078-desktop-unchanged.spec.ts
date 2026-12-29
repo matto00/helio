@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { registerAndLogin } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
+import { cells } from "./support/nightly";
 import { CSRF, file, post, seedFolder, seedPipeline, seedSource } from "./support/resourceFolders";
 
 // HEL-2078 -- the phone changes must leave 1280 px with a fine pointer alone: the same folder header boxes on the three
@@ -96,56 +97,69 @@ const SURFACES: readonly (readonly [string, (ids: Ids) => string, string, string
 test.describe.configure({ timeout: 60_000 });
 
 // Boxes and request lists, no colour: one theme.
-for (const theme of ["light"] as const) {
+// sweep: the other theme runs nightly
+for (const theme of cells(["light"], ["dark"])) {
   for (const [name, url, folder, scope] of SURFACES) {
-    test(`1280 px folder header and menu boxes, ${name}, ${theme}`, async ({ page, request }) => {
-      await page.setViewportSize({ width: 1280, height: 900 });
-      await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
-      await registerAndLogin(page, request, {
-        ...AUTH,
-        label: `d-${name}-${theme}`,
-        isolate: true,
-      });
-      const ids = await seedAll(page);
+    test(
+      `1280 px folder header and menu boxes, ${name}, ${theme}`,
+      { tag: "@nightly" },
+      async ({ page, request }) => {
+        await page.setViewportSize({ width: 1280, height: 900 });
+        await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
+        await registerAndLogin(page, request, {
+          ...AUTH,
+          label: `d-${name}-${theme}`,
+          isolate: true,
+        });
+        const ids = await seedAll(page);
 
-      await page.goto(url(ids));
-      const trigger = page.locator(scope).getByRole("button", { name: `${folder} folder actions` });
-      await expect(trigger).toBeVisible();
-      const header = trigger.locator("xpath=ancestor::div[contains(@class,'folder-header')][1]");
-      const h = await header.boundingBox();
-      const t = await trigger.boundingBox();
-      console.log(
-        `M|${theme}|${name}|header x=${h!.x} y=${h!.y} w=${h!.width} h=${h!.height}|trigger x=${t!.x} w=${t!.width} h=${t!.height}`,
-      );
-      // The boxes measured on main before this change: the pinned header renders exactly as it did.
-      expect(
-        [h!.x, h!.y, h!.width, h!.height, t!.x, t!.width, t!.height],
-        `${name} header and menu boxes`,
-      ).toEqual(BASELINE_BOXES[name]);
-      await page.screenshot({ path: evidencePath("HEL-2078", `${TAG}-1280-${name}-${theme}.png`) });
-    });
+        await page.goto(url(ids));
+        const trigger = page
+          .locator(scope)
+          .getByRole("button", { name: `${folder} folder actions` });
+        await expect(trigger).toBeVisible();
+        const header = trigger.locator("xpath=ancestor::div[contains(@class,'folder-header')][1]");
+        const h = await header.boundingBox();
+        const t = await trigger.boundingBox();
+        console.log(
+          `M|${theme}|${name}|header x=${h!.x} y=${h!.y} w=${h!.width} h=${h!.height}|trigger x=${t!.x} w=${t!.width} h=${t!.height}`,
+        );
+        // The boxes measured on main before this change: the pinned header renders exactly as it did.
+        expect(
+          [h!.x, h!.y, h!.width, h!.height, t!.x, t!.width, t!.height],
+          `${name} header and menu boxes`,
+        ).toEqual(BASELINE_BOXES[name]);
+        await page.screenshot({
+          path: evidencePath("HEL-2078", `${TAG}-1280-${name}-${theme}.png`),
+        });
+      },
+    );
   }
 
   for (const url of Object.keys(EXPECTED_FOLDER_REQUESTS)) {
-    test(`1280 px folder requests on a fresh ${url}, ${theme}`, async ({ page, request }) => {
-      await page.setViewportSize({ width: 1280, height: 900 });
-      await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
-      await registerAndLogin(page, request, {
-        ...AUTH,
-        label: `r${url.slice(1, 4)}-${theme}`,
-        isolate: true,
-      });
-      await seedAll(page);
+    test(
+      `1280 px folder requests on a fresh ${url}, ${theme}`,
+      { tag: "@nightly" },
+      async ({ page, request }) => {
+        await page.setViewportSize({ width: 1280, height: 900 });
+        await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
+        await registerAndLogin(page, request, {
+          ...AUTH,
+          label: `r${url.slice(1, 4)}-${theme}`,
+          isolate: true,
+        });
+        await seedAll(page);
 
-      const fresh = await page.context().newPage();
-      const freshRequests = trackFolderRequests(fresh);
-      await fresh.goto(url);
-      await expect(fresh.getByRole("button", { name: /folder actions/ }).first()).toBeVisible();
-      await fresh.waitForLoadState("networkidle");
-      const got = freshRequests();
-      console.log(`R|${theme}|${url}|${got.join(", ")}`);
-      expect(got).toEqual(EXPECTED_FOLDER_REQUESTS[url]);
-      await fresh.close();
-    });
+        const fresh = await page.context().newPage();
+        const freshRequests = trackFolderRequests(fresh);
+        await fresh.goto(url);
+        await expect(fresh.getByRole("button", { name: /folder actions/ }).first()).toBeVisible();
+        await fresh.waitForLoadState("networkidle");
+        const got = freshRequests();
+        console.log(`R|${theme}|${url}|${got.join(", ")}`);
+        expect(got).toEqual(EXPECTED_FOLDER_REQUESTS[url]);
+        await fresh.close();
+      },
+    );
   }
 }

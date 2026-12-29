@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { registerAndLogin } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
+import { cells } from "./support/nightly";
 import { LIVE_STACK_ITEMS, waitForPanelStack } from "./support/panelGridReady";
 
 // Every test registers its own user and seeds its own data, so tests are independently schedulable.
@@ -154,8 +155,9 @@ async function chipLabelContrast(page: Page, selector: string): Promise<number> 
 }
 
 // Layout and behaviour only: one theme. The "measure" tests below check chip contrast and run in both.
-for (const theme of ["light"] as const) {
-  test.describe(`HEL-1583 phone dashboard (${theme})`, () => {
+// sweep: the other theme runs nightly
+for (const theme of cells(["light"], ["dark"])) {
+  test.describe(`HEL-1583 phone dashboard (${theme})`, { tag: "@nightly" }, () => {
     test("markdown text is within 28px of each edge at 375px; cards 12px from the edge; gaps 8-12px", async ({
       page,
       request,

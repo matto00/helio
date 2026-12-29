@@ -1,0 +1,42 @@
+## REMOVED Requirements
+
+### Requirement: Slow-gated e2e sweeps run on a weekly schedule
+**Reason**: Replaced by the nightly run, which holds these sweeps and the wide copies taken off pull requests.
+**Migration**: See "Wide browser checks run every night".
+
+## ADDED Requirements
+
+### Requirement: Wide browser checks run every night
+A CI workflow SHALL run, on a nightly schedule on the default branch, the `HELIO_E2E_SLOW`-gated phone sweeps and the
+second-theme and extra-size copies that pull requests do not run, against a real backend, database and dev server. It SHALL
+be startable by hand. It SHALL NOT run on an ordinary pull request or on a push, and it SHALL NOT cancel another run. The
+tests a pull request runs SHALL NOT change because of it.
+
+#### Scenario: Nightly run
+- **WHEN** the nightly schedule fires and `main` has a commit without a nightly result
+- **THEN** the workflow runs the sweeps and the wide copies on that commit
+
+#### Scenario: Manual run
+- **WHEN** a maintainer starts the workflow by hand on `main`
+- **THEN** it runs the same tests on the newest commit, even if that commit already has a result
+
+#### Scenario: Ordinary pull requests do not run it
+- **WHEN** a pull request changes none of the files the workflow is filtered on
+- **THEN** the workflow does not run, and the pull request's browser jobs run no wide copy
+
+### Requirement: A night without a change is skipped and never counts as green
+A scheduled run SHALL run no browser test when the current commit already has a nightly result or another nightly run that is still going,
+whatever the time between the two. A skipped night SHALL NOT produce a result for any commit. When the earlier results cannot
+be read, the tests SHALL run.
+
+#### Scenario: Main has not changed
+- **WHEN** the schedule fires and the current commit already has a green or red nightly result
+- **THEN** no browser test runs, the log says why, and the commit keeps the result it had
+
+#### Scenario: A new commit after a green night
+- **WHEN** `main` moved after a green night and no run has tested the new commit
+- **THEN** the new commit has no green nightly result
+
+#### Scenario: Earlier results unreadable
+- **WHEN** the records of earlier runs cannot be read
+- **THEN** the tests run

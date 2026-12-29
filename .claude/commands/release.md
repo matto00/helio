@@ -7,6 +7,10 @@ Cut a release for version `$ARGUMENTS` (a `major.minor`, e.g. `0.8`).
 Run `scripts/release/cut-release.sh $ARGUMENTS` and show the user its full
 output — the mode, target commit, and generated changelog — before it acts.
 
+The script refuses a commit without a green nightly browser result
+(`docs/nightly-browser-checks.md`). Start a run with `gh workflow run e2e-slow.yml --ref main` and cut after it is
+green. `SKIP_NIGHTLY_CHECK="<reason>"` is the override for an urgent fix: never set it unless the user asks for it.
+
 The script prompts for confirmation itself. Do not answer the prompt on the
 user's behalf: pushing the tag triggers a production deploy.
 

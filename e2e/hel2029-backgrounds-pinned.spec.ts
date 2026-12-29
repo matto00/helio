@@ -1,6 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { evidencePath } from "./support/evidencePath";
+import { NIGHTLY } from "./support/nightly";
 import {
   MAX_DELTA,
   cardPatch,
@@ -29,53 +30,62 @@ test.setTimeout(180_000);
 for (const theme of ["light", "dark"] as const) {
   for (const width of [1280, 390]) {
     for (const c of canvasCases(theme)) {
-      // At 390 px one case per theme stays: scrimmed in light, unscrimmed in dark (HEL-2299).
-      if (width === 390 && c.name !== (theme === "light" ? "scrimmed-flat" : "soft-gradient")) {
-        continue;
-      }
-      test(`pinned body cell matches the surface beside it: ${c.name} ${theme} ${width}px`, async ({
-        page,
-        request,
-      }) => {
-        await loginFor(page, request, `pin-${c.name}-${theme}-${width}`);
-        const board = await seedBoard(request, c.appearance, `pin-${c.name}-${theme}-${width}`, 40);
-        await openBoard(page, theme, width, board.dashboardId);
-        const card = tableCard(page);
-        await card.scrollIntoViewIfNeeded();
-        await pinFirstColumn(page);
-        await scrollTable(page, "y", 100000);
-        const pinned = card.locator("tbody td.ui-data-grid__pinned-cell").last();
-        const row = pinned.locator("xpath=..");
-        const beside = row.locator("td").nth(1);
-        await pinned.scrollIntoViewIfNeeded();
-        const pb = (await pinned.boundingBox())!;
-        const nb = (await beside.boundingBox())!;
-        const pinnedPatch = await patchIn(page, pb, pb.width - 14);
-        const besidePatch = await patchIn(page, nb, 4);
-        const delta = MAX_DELTA(pinnedPatch, besidePatch);
-        const { tolerance, band } = pinnedTolerance(theme, c);
-        const result = {
-          case: c.name,
-          theme,
-          width,
-          pinnedPatch,
-          besidePatch,
-          delta,
-          band,
-          tolerance,
-        };
-        console.log(`HEL2029-PINNED ${JSON.stringify(result)}`);
-        writeFileSync(
-          evidencePath("HEL-2029", `pinned-${c.name}-${theme}-${width}.json`),
-          JSON.stringify(result, null, 2),
-        );
-        await page.screenshot({
-          path: evidencePath("HEL-2029", `pinned-${c.name}-${theme}-${width}.png`),
-        });
-        expect(delta, `pinned ${pinnedPatch} vs beside ${besidePatch}`).toBeLessThanOrEqual(
-          tolerance,
-        );
-      });
+      // At 390 px one case per theme stays on pull requests (HEL-2299): scrimmed in light, unscrimmed in dark. The
+      // nightly run holds the others.
+      const onPr =
+        width !== 390 || c.name === (theme === "light" ? "scrimmed-flat" : "soft-gradient");
+      if (onPr === NIGHTLY) continue;
+      test(
+        `pinned body cell matches the surface beside it: ${c.name} ${theme} ${width}px`,
+        {
+          tag: "@nightly",
+        },
+        async ({ page, request }) => {
+          await loginFor(page, request, `pin-${c.name}-${theme}-${width}`);
+          const board = await seedBoard(
+            request,
+            c.appearance,
+            `pin-${c.name}-${theme}-${width}`,
+            40,
+          );
+          await openBoard(page, theme, width, board.dashboardId);
+          const card = tableCard(page);
+          await card.scrollIntoViewIfNeeded();
+          await pinFirstColumn(page);
+          await scrollTable(page, "y", 100000);
+          const pinned = card.locator("tbody td.ui-data-grid__pinned-cell").last();
+          const row = pinned.locator("xpath=..");
+          const beside = row.locator("td").nth(1);
+          await pinned.scrollIntoViewIfNeeded();
+          const pb = (await pinned.boundingBox())!;
+          const nb = (await beside.boundingBox())!;
+          const pinnedPatch = await patchIn(page, pb, pb.width - 14);
+          const besidePatch = await patchIn(page, nb, 4);
+          const delta = MAX_DELTA(pinnedPatch, besidePatch);
+          const { tolerance, band } = pinnedTolerance(theme, c);
+          const result = {
+            case: c.name,
+            theme,
+            width,
+            pinnedPatch,
+            besidePatch,
+            delta,
+            band,
+            tolerance,
+          };
+          console.log(`HEL2029-PINNED ${JSON.stringify(result)}`);
+          writeFileSync(
+            evidencePath("HEL-2029", `pinned-${c.name}-${theme}-${width}.json`),
+            JSON.stringify(result, null, 2),
+          );
+          await page.screenshot({
+            path: evidencePath("HEL-2029", `pinned-${c.name}-${theme}-${width}.png`),
+          });
+          expect(delta, `pinned ${pinnedPatch} vs beside ${besidePatch}`).toBeLessThanOrEqual(
+            tolerance,
+          );
+        },
+      );
     }
   }
 }

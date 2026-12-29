@@ -182,7 +182,7 @@ jobs:
       # HEL-2305: the test rules of CONTRIBUTING.md, on what this change adds or removes; in the hook too.
       - run: npm run check:test-rules
       - run: npm run check:test-rules:selftest
-      # HEL-1698: proves the e2e-slow weekly lane's results guard (scripts/check-e2e-slow-results.mjs) is failable.
+      # HEL-1698: proves the e2e-slow nightly run's results guard (scripts/check-e2e-slow-results.mjs) is failable.
       - run: npm run check:e2e-slow-results:selftest
       # HEL-1691: the `@prod-build` partition of the e2e suite (env unset -> only `dev`, none tagged; env set -> only the
       # guard and tagged `prod-build` tests), checked on Playwright's real `--list` output, plus its failable selftest.
@@ -265,6 +265,7 @@ jobs:
       # HEL-2294: the main-result reuse decision, the ci-complete verdict and the structure of this file that both rely
       # on (CI-only like the selftests above, no `.husky/**` change).
       - run: npm run selftest:ci-main-reuse
+      - run: npm run selftest:nightly
       # HEL-2294 D7: proves on a PR that the job token can read the records the decision reads. Reports only.
       - name: Probe main result reuse (PR only, report only)
         if: github.event_name == 'pull_request'
@@ -904,7 +905,7 @@ jobs:
   # naming its follow-up ticket — see that file for the current list.
   e2e:
     # The HELIO_E2E_SLOW=1 sweeps (390/768 MAXIMAL and the 768 every-kind sweep) are skipped here;
-    # .github/workflows/e2e-slow.yml runs them weekly (both use the .github/actions/e2e-setup composite action).
+    # .github/workflows/e2e-slow.yml runs them nightly (both use the .github/actions/e2e-setup composite action).
     # HEL-1709: pinned off ubuntu-latest (now 26.04): Playwright 1.55.1 has no 26.04 browser/deps support, so `playwright install`
     # fails there. Revisit when Playwright is bumped to a release that supports 26.04.
     needs: reuse

@@ -158,6 +158,17 @@ should be added here as a new entry rather than documented only in `CLAUDE.md`'s
   re-wraps these rows with the other stored credentials.
 - **Password reset**: deletes every signing secret of the account, with the ingest tokens.
 
+## `LINEAR_CI_API_KEY`
+
+- **What it is**: a Linear API key used only by the nightly browser checks to open and comment on tickets (HEL-2306).
+  It needs Read, Create issues and Create comments on the team.
+- **Where it lives**: a GitHub Actions secret of this repository. Only the `tickets` job of
+  `.github/workflows/e2e-slow.yml` reads it, and only on `main` from the schedule or a manual start. It is not a
+  backend secret and is in no `.env` file.
+- **Rotation**: create a new key in Linear, set it with `gh secret set LINEAR_CI_API_KEY` (paste at the prompt, never on
+  the command line), start the workflow once, then revoke the old key. A refused key makes the `tickets` job fail with
+  "Linear refused the key".
+
 ## `CONNECTOR_MASTER_KEY`
 
 - **What it is**: the envelope-encryption master key for `connector_credentials` (HEL-536) — a

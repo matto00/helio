@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { registerAndLogin } from "./support/auth";
 import { seedProvenanceDashboard } from "./support/hel1756Seed";
+import { cellsWhere } from "./support/nightly";
 import { AUTH } from "./support/hel1756-popover-viewport-fit";
 
 // HEL-1756 -- the panel provenance popover keeps all of its content reachable inside the viewport. Before this change
@@ -65,60 +66,68 @@ function probeLastSection(page: Page) {
 // Position and hit tests only: one theme per size, light at desktop and dark on the phone.
 for (const theme of ["light", "dark"] as const) {
   // sweep: each window size fits the popover differently
-  for (const size of SIZES.filter((s) => s.name.startsWith("desktop") === (theme === "light"))) {
-    test(`provenance popover: last section reachable (${size.name} ${size.width}x${size.height}, ${theme})`, async ({
-      page,
-      request,
-    }) => {
-      test.setTimeout(150_000);
-      await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
-      await page.setViewportSize({ width: size.width, height: 900 });
-      await registerAndLogin(page, request, {
-        ...AUTH,
-        label: `${size.name.replaceAll(" ", "-")}-${theme}`,
-        isolate: true,
-      });
-      const { dashboardId } = await seedProvenanceDashboard(page, `HEL-1756 ${theme}`, 6);
-      await page.setViewportSize({ width: size.width, height: size.height });
-      await openDashboard(page, dashboardId);
+  for (const size of cellsWhere(
+    SIZES,
+    (s) => s.name.startsWith("desktop") === (theme === "light"),
+  )) {
+    test(
+      `provenance popover: last section reachable (${size.name} ${size.width}x${size.height}, ${theme})`,
+      {
+        tag: "@nightly",
+      },
+      async ({ page, request }) => {
+        test.setTimeout(150_000);
+        await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
+        await page.setViewportSize({ width: size.width, height: 900 });
+        await registerAndLogin(page, request, {
+          ...AUTH,
+          label: `${size.name.replaceAll(" ", "-")}-${theme}`,
+          isolate: true,
+        });
+        const { dashboardId } = await seedProvenanceDashboard(page, `HEL-1756 ${theme}`, 6);
+        await page.setViewportSize({ width: size.width, height: size.height });
+        await openDashboard(page, dashboardId);
 
-      const triggers = page.getByRole("button", { name: "Data provenance" });
-      const count = await triggers.count();
-      // The first card (trigger near the top), a middle one and the last one: neither side holds the popover for some.
-      for (const index of [0, Math.floor(count / 2), count - 1]) {
-        const trigger = triggers.nth(index);
-        await trigger.scrollIntoViewIfNeeded();
-        await boxSettled(trigger);
-        await trigger.click();
-        const popover = page.locator(".provenance-popover");
-        await expect(popover).toBeVisible();
-        await expect(popover.locator(".provenance-popover__content section").last()).toBeVisible();
-        await popover
-          .locator(".provenance-popover__content section")
-          .last()
-          .scrollIntoViewIfNeeded();
-        await expect
-          .poll(
-            async () => {
-              const p = await probeLastSection(page);
-              return (
-                p.panelTop >= 0 &&
-                p.panelBottom <= p.innerHeight &&
-                p.panelLeft >= 8 - 0.5 &&
-                p.panelRight <= p.innerWidth - 8 + 0.5 &&
-                p.hitIsLast
-              );
-            },
-            {
-              message: `trigger ${index}: popover inside the viewport and its last section hit-testable`,
-              timeout: 4_000,
-            },
-          )
-          .toBe(true);
-        await page.keyboard.press("Escape");
-        await expect(popover).toHaveCount(0);
-      }
-    });
+        const triggers = page.getByRole("button", { name: "Data provenance" });
+        const count = await triggers.count();
+        // The first card (trigger near the top), a middle one and the last one: neither side holds the popover for some.
+        for (const index of [0, Math.floor(count / 2), count - 1]) {
+          const trigger = triggers.nth(index);
+          await trigger.scrollIntoViewIfNeeded();
+          await boxSettled(trigger);
+          await trigger.click();
+          const popover = page.locator(".provenance-popover");
+          await expect(popover).toBeVisible();
+          await expect(
+            popover.locator(".provenance-popover__content section").last(),
+          ).toBeVisible();
+          await popover
+            .locator(".provenance-popover__content section")
+            .last()
+            .scrollIntoViewIfNeeded();
+          await expect
+            .poll(
+              async () => {
+                const p = await probeLastSection(page);
+                return (
+                  p.panelTop >= 0 &&
+                  p.panelBottom <= p.innerHeight &&
+                  p.panelLeft >= 8 - 0.5 &&
+                  p.panelRight <= p.innerWidth - 8 + 0.5 &&
+                  p.hitIsLast
+                );
+              },
+              {
+                message: `trigger ${index}: popover inside the viewport and its last section hit-testable`,
+                timeout: 4_000,
+              },
+            )
+            .toBe(true);
+          await page.keyboard.press("Escape");
+          await expect(popover).toHaveCount(0);
+        }
+      },
+    );
   }
 }
 

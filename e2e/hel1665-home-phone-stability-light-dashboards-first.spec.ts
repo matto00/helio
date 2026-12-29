@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { evidencePath } from "./support/evidencePath";
 import { bisectHitExtent, measureBox } from "./support/touchTargetProbe";
 import { holdRequests, seedHome, spread } from "./support/homeLoadProbe";
+import { cells } from "./support/nightly";
 import {
   TOLERANCE,
   setup,
@@ -105,101 +106,113 @@ const PINNED: Record<string, number> = {
   "sideNextCard.height": 89,
 };
 
-for (const theme of ["light"] as const) {
-  test(`Home settled at 1280x900 (${theme}): boxes equal the pinned base numbers`, async ({
-    page,
-    request,
-  }) => {
-    await setup(page, theme, { width: 1280, height: 900 });
-    await seedHome(page, request, `desk${theme}`);
-    await page.goto("/home");
-    const home = page.getByRole("region", { name: "Home" });
-    await expect(home.locator(".home-shelf__item")).toHaveCount(4);
-    const timeline = home.locator('[aria-label="Pipeline runs, last 24 hours"]');
-    await expect(timeline).toBeVisible();
-    await expect(home.locator(".home-opening__sentence")).toBeVisible();
-    await page.evaluate(() => document.fonts.ready.then(() => undefined));
-    await page.waitForTimeout(500);
-    const boxes = await page.evaluate(() => {
-      const r = (el: Element | null | undefined) => {
-        const b = el!.getBoundingClientRect();
-        return { top: b.top, height: b.height };
-      };
-      const runs = document.querySelector(".home-runs")!;
-      const timelineEl = document.querySelector('[aria-label="Pipeline runs, last 24 hours"]')!;
-      const shelf = document.querySelector(".home-section")!;
-      const side = document.querySelector(".home-page__side")!;
-      return {
-        opening: r(document.querySelector(".home-opening")),
-        shelfHead: r(shelf.querySelector(".home-section__head")),
-        shelf: r(document.querySelector(".home-shelf")),
-        runsCard: r(runs),
-        runsHead: r(runs.querySelector(".home-section__head")),
-        firstTimelineRow: r(timelineEl.firstElementChild),
-        recent: r(side.querySelector(":scope > .home-recent")),
-        sideNextCard: r(side.querySelector(":scope > .home-recent + *")),
-      };
-    });
-    const flat: Record<string, number> = {};
-    for (const [key, box] of Object.entries(boxes)) {
-      flat[`${key}.top`] = box.top;
-      flat[`${key}.height`] = box.height;
-    }
-    console.log(`HEL1665-DESKTOP ${JSON.stringify(flat)}`);
-    writeFileSync(
-      evidencePath("HEL-1665", `desktop-1280-${theme}.json`),
-      JSON.stringify(flat, null, 2),
-    );
-    await page.screenshot({ path: evidencePath("HEL-1665", `home-1280x900-${theme}-settled.png`) });
-    for (const [key, value] of Object.entries(PINNED)) {
-      expect(Math.abs(flat[key] - value), key).toBeLessThanOrEqual(TOLERANCE);
-    }
-  });
+// sweep: the other theme runs nightly
+for (const theme of cells(["light"], ["dark"])) {
+  test(
+    `Home settled at 1280x900 (${theme}): boxes equal the pinned base numbers`,
+    {
+      tag: "@nightly",
+    },
+    async ({ page, request }) => {
+      await setup(page, theme, { width: 1280, height: 900 });
+      await seedHome(page, request, `desk${theme}`);
+      await page.goto("/home");
+      const home = page.getByRole("region", { name: "Home" });
+      await expect(home.locator(".home-shelf__item")).toHaveCount(4);
+      const timeline = home.locator('[aria-label="Pipeline runs, last 24 hours"]');
+      await expect(timeline).toBeVisible();
+      await expect(home.locator(".home-opening__sentence")).toBeVisible();
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      await page.waitForTimeout(500);
+      const boxes = await page.evaluate(() => {
+        const r = (el: Element | null | undefined) => {
+          const b = el!.getBoundingClientRect();
+          return { top: b.top, height: b.height };
+        };
+        const runs = document.querySelector(".home-runs")!;
+        const timelineEl = document.querySelector('[aria-label="Pipeline runs, last 24 hours"]')!;
+        const shelf = document.querySelector(".home-section")!;
+        const side = document.querySelector(".home-page__side")!;
+        return {
+          opening: r(document.querySelector(".home-opening")),
+          shelfHead: r(shelf.querySelector(".home-section__head")),
+          shelf: r(document.querySelector(".home-shelf")),
+          runsCard: r(runs),
+          runsHead: r(runs.querySelector(".home-section__head")),
+          firstTimelineRow: r(timelineEl.firstElementChild),
+          recent: r(side.querySelector(":scope > .home-recent")),
+          sideNextCard: r(side.querySelector(":scope > .home-recent + *")),
+        };
+      });
+      const flat: Record<string, number> = {};
+      for (const [key, box] of Object.entries(boxes)) {
+        flat[`${key}.top`] = box.top;
+        flat[`${key}.height`] = box.height;
+      }
+      console.log(`HEL1665-DESKTOP ${JSON.stringify(flat)}`);
+      writeFileSync(
+        evidencePath("HEL-1665", `desktop-1280-${theme}.json`),
+        JSON.stringify(flat, null, 2),
+      );
+      await page.screenshot({
+        path: evidencePath("HEL-1665", `home-1280x900-${theme}-settled.png`),
+      });
+      for (const [key, value] of Object.entries(PINNED)) {
+        expect(Math.abs(flat[key] - value), key).toBeLessThanOrEqual(TOLERANCE);
+      }
+    },
+  );
 }
 
 // Relaxed AC2 (owner ruling C3): at 375x667 the timeline heading and the top of the first row are visible above the
 // bottom nav (light theme: geometry only). This is a GUARD, not a fails-first test: it already held on base 647734111 (heading
 // bottom 572.8, first row top 589.8, nav top 599), so it cannot be red on base; it is shown failable by a mutation
 // (HEL-1642's one-column phone shelf restored), see e2e-evidence/HEL-1665/cycle6/.
-for (const theme of ["light"] as const) {
-  test(`Home at 375x667 (${theme}): the timeline heading and the top of the first row are above the bottom nav (guard)`, async ({
-    page,
-    request,
-  }) => {
-    await setup(page, theme, { width: 375, height: 667 });
-    await seedHome(page, request, `short${theme}`);
-    await page.goto("/home");
-    const home = page.getByRole("region", { name: "Home" });
-    await expect(home.locator(".home-shelf__item")).toHaveCount(4);
-    await expect(home.locator('[aria-label="Pipeline runs, last 24 hours"]')).toBeVisible();
-    await page.evaluate(() => document.fonts.ready.then(() => undefined));
-    await page.waitForTimeout(500);
-    const m = await page.evaluate(() => {
-      const runs = document.querySelector(".home-runs")!;
-      const head = document.getElementById("home-runs-heading")!.getBoundingClientRect();
-      const list = document.querySelector('[aria-label="Pipeline runs, last 24 hours"]')!;
-      const firstRow = list.querySelector(".tl-disc__head")!.getBoundingClientRect();
-      const nav = document.querySelector(".bottom-nav")!.getBoundingClientRect();
-      return {
-        scrollTop: document.querySelector(".app-content")?.scrollTop ?? 0,
-        runsCardTop: runs.getBoundingClientRect().top,
-        runsHeadingBottom: head.bottom,
-        listTop: list.getBoundingClientRect().top,
-        firstRowTop: firstRow.top,
-        firstRowBottom: firstRow.bottom,
-        navTop: nav.top,
-      };
-    });
-    console.log(`HEL1665-SHORT ${JSON.stringify({ theme, ...m })}`);
-    writeFileSync(
-      evidencePath("HEL-1665", `short-phone-375x667-${theme}.json`),
-      JSON.stringify({ theme, ...m }, null, 2),
-    );
-    await page.screenshot({ path: evidencePath("HEL-1665", `home-375x667-${theme}-settled.png`) });
-    expect(m.scrollTop).toBe(0);
-    expect(m.runsHeadingBottom, "runs heading bottom above the nav").toBeLessThan(m.navTop);
-    expect(m.firstRowTop, "first row top above the nav").toBeLessThan(m.navTop);
-  });
+// sweep: the other theme runs nightly
+for (const theme of cells(["light"], ["dark"])) {
+  test(
+    `Home at 375x667 (${theme}): the timeline heading and the top of the first row are above the bottom nav (guard)`,
+    {
+      tag: "@nightly",
+    },
+    async ({ page, request }) => {
+      await setup(page, theme, { width: 375, height: 667 });
+      await seedHome(page, request, `short${theme}`);
+      await page.goto("/home");
+      const home = page.getByRole("region", { name: "Home" });
+      await expect(home.locator(".home-shelf__item")).toHaveCount(4);
+      await expect(home.locator('[aria-label="Pipeline runs, last 24 hours"]')).toBeVisible();
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      await page.waitForTimeout(500);
+      const m = await page.evaluate(() => {
+        const runs = document.querySelector(".home-runs")!;
+        const head = document.getElementById("home-runs-heading")!.getBoundingClientRect();
+        const list = document.querySelector('[aria-label="Pipeline runs, last 24 hours"]')!;
+        const firstRow = list.querySelector(".tl-disc__head")!.getBoundingClientRect();
+        const nav = document.querySelector(".bottom-nav")!.getBoundingClientRect();
+        return {
+          scrollTop: document.querySelector(".app-content")?.scrollTop ?? 0,
+          runsCardTop: runs.getBoundingClientRect().top,
+          runsHeadingBottom: head.bottom,
+          listTop: list.getBoundingClientRect().top,
+          firstRowTop: firstRow.top,
+          firstRowBottom: firstRow.bottom,
+          navTop: nav.top,
+        };
+      });
+      console.log(`HEL1665-SHORT ${JSON.stringify({ theme, ...m })}`);
+      writeFileSync(
+        evidencePath("HEL-1665", `short-phone-375x667-${theme}.json`),
+        JSON.stringify({ theme, ...m }, null, 2),
+      );
+      await page.screenshot({
+        path: evidencePath("HEL-1665", `home-375x667-${theme}-settled.png`),
+      });
+      expect(m.scrollTop).toBe(0);
+      expect(m.runsHeadingBottom, "runs heading bottom above the nav").toBeLessThan(m.navTop);
+      expect(m.firstRowTop, "first row top above the nav").toBeLessThan(m.navTop);
+    },
+  );
 }
 
 // Task 2.2: the section-head links keep a >=44px hit region (the sized ::after expander replaced the grown box)
