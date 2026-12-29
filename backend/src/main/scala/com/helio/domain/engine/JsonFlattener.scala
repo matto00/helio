@@ -311,7 +311,7 @@ object JsonFlattener {
    *  intentionally-unclassified call is greppable and never mistaken for an omitted parameter. */
   def leavesUnclassified(obj: JsObject): Seq[(String, JsValue)] = leaves(obj, Set.empty)
 
-  /** Leaves re-assembled into a flat `JsObject` -- the shape `SourceService.previewRest` needs
+  /** Leaves re-assembled into a flat `JsObject` -- the shape the previews need (through `ObjectRowUnion.flatten`)
    *  so preview, the advertised schema, and the executed rows all agree (design D6). `mapPaths`
    *  is REQUIRED for the same reason as `leaves` (HEL-1015 design D1, final-gate CR1): preview is
    *  the third `JsonFlattener` consumer, and a single-argument version here would let it compile

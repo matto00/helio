@@ -9,7 +9,8 @@ const byCodePoint = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 
 export function orderColumns(names: Iterable<string>, schemaNames: readonly string[]): string[] {
   const present = new Set(names);
   const named = new Set(schemaNames);
-  const inSchema = schemaNames.filter((n, i) => present.has(n) && schemaNames.indexOf(n) === i);
+  // A set keeps each name's first place; a search of the list per name is quadratic, and a source's schema can be huge.
+  const inSchema = [...named].filter((n) => present.has(n));
   const extras = [...present].filter((n) => !named.has(n)).sort(byCodePoint);
   return [...inSchema, ...extras];
 }

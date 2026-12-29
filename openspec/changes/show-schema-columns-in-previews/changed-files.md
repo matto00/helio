@@ -1,0 +1,17 @@
+- `backend/src/main/scala/com/helio/domain/connectors/ObjectPreviewRows.scala` -- keeps non-object rows in place, completes the first object row, orders keys by name; `withColumns` entry for flat rows; `private[helio]`
+- `backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala` -- file drivers pass only the objects of their window, so their previews keep the same rows
+- `backend/src/main/scala/com/helio/services/sources/SourceRefreshPreviewOps.scala` -- REST preview through `ObjectPreviewRows`; `previewHead` deleted; user passed to the webhook preview
+- `backend/src/main/scala/com/helio/services/sources/SourceWebhookOps.scala` -- stored column names read after the rows through `StoredSchemaLists`, both modes
+- `backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala` -- scaladoc no longer names the old preview code
+- `backend/src/main/scala/com/helio/domain/engine/JsonFlattener.scala` -- scaladoc no longer names `previewRest` as the caller
+- `backend/src/main/scala/com/helio/domain/connectors/README.md` -- "Preview columns" covers REST and webhook
+- `.claude/skills/helio-api-contract/SKILL.md` -- preview columns of webhook and REST sources
+- `frontend/src/features/panels/state/columnOrder.ts` -- quadratic `indexOf` replaced by the schema name set, same result
+- `frontend/src/features/sources/hooks/useSourcePreview.ts` -- row previews return `headers` in the schema's order
+- `backend/src/test/scala/com/helio/services/sources/RestPreviewColumnsSpec.scala` -- new: preview, schema and run columns for REST
+- `backend/src/test/scala/com/helio/api/routes/sources/WebhookPreviewColumnsSpec.scala` -- new: the same for webhook, both modes
+- `backend/src/test/scala/com/helio/services/sources/ObjectPreviewColumnsSpec.scala` -- one existing case also asserts key order
+- `frontend/src/features/sources/ui/SourceDetailPanel.objectPreview.test.tsx` -- the page's preview header order
+- `frontend/src/features/panels/state/columnOrder.test.ts` -- a repeated name is listed once
+- `backend/src/test/scala/com/helio/services/sources/GoogleSheetsSourceFlowSpec.scala` -- a Sheets source's preview, schema and run columns, blank cells included
+- `frontend/src/features/sources/googleSheets/GoogleSheetsConnectionNotice.test.tsx` -- a preview beside the notice is in the schema's order (the fixture schema now has three names)

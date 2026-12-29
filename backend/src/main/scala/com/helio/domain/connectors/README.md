@@ -128,7 +128,13 @@ present). The flag is `s3Source` (off for every tier).
 With `objectMatch: "prefix" | "glob"` a `gcs` or `s3` source reads every matching object as one row set. `ObjectStorageDriverCore` branches to
 `ObjectUnionRead` on the same owner gate, deadline, permit and rows pool; a single-object source does not go through it.
 
-**Preview columns** (HEL-2268, HEL-2284). Every preview shows the first 10 rows, flattened. Schema inference and the preview read the rows a run
+**Preview columns** (HEL-2268, HEL-2284, HEL-2285). A preview shows at most 10 rows, flattened. REST (Google Sheets included) goes through the same
+`ObjectPreviewRows` over the one reply it reads, which is the rows schema detection reads, so no further request is made; an element that is not an
+object stays in place and adds no column. A webhook preview takes its column names from the stored schema in both sync modes (the newest deliveries
+need not hold every column, and a column stays listed after its rows are dropped, which a run's rows then lack). In these two and in a one-object
+file preview, each row's keys are in the schema's order and the first object row holds every column.
+
+For files, schema inference and the preview read the rows a run
 reads (the source's row cap): for a prefix or glob source the union, for a single-object source the file's first rows, over all of which
 `ObjectPreviewRows` classifies nested objects; a column none of the 10 shown rows holds is null in the first. So the schema, the preview and a run
 have the same columns, types and nested-name limits. Rows past the cap are read by none of them; create and `/infer` of a single-object file that

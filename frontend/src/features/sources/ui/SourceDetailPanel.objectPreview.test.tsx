@@ -1,6 +1,6 @@
 // HEL-587: Preview of a `gcs` or `s3` source in the detail panel, and the line naming the file a newest source read.
 
-import { act, fireEvent, screen } from "@testing-library/react";
+import { act, fireEvent, screen, within } from "@testing-library/react";
 
 import { fetchRestPreview } from "../services/dataSourceService";
 import { renderWithStore } from "../../../test/renderWithStore";
@@ -76,6 +76,34 @@ describe.each([
     expect(previewMock).toHaveBeenCalledWith(source.id);
     expect(screen.getByRole("columnheader", { name: /id/ })).toBeInTheDocument();
     expect(screen.queryByText(/Preview is not supported/)).not.toBeInTheDocument();
+  });
+});
+
+describe("the preview's column order", () => {
+  it("is the schema's, with a column the saved schema lacks after it", async () => {
+    const names = ["Zip", "a10", "a2", "address.city", "address.zip", "age", "id"];
+    const source = {
+      ...s3Newest,
+      inferredSchema: names.map((name) => ({
+        name,
+        displayName: name,
+        dataType: "string",
+        nullable: true,
+      })),
+    } as DataSource;
+    previewMock.mockResolvedValue({
+      rows: [
+        { id: "1", age: "30", a2: "x", "address.city": "Oslo", zeta: "n", Extra: "n" },
+        { a10: "y", "address.zip": "0150", Zip: "z" },
+      ],
+    });
+    renderWithStore(<SourceDetailPanel source={source} />);
+    preview();
+    const section = within(screen.getByRole("region", { name: "Preview" }));
+    // The loading skeleton has column headers too, so wait for one of the data's.
+    await section.findByRole("columnheader", { name: /Zip/ });
+    const headers = section.getAllByRole("columnheader");
+    expect(headers.map((h) => h.textContent)).toEqual([...names, "Extra", "zeta"]);
   });
 });
 

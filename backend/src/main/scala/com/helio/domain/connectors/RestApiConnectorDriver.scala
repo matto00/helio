@@ -238,8 +238,7 @@ class RestApiConnectorDriver(
       case Right(credential) => inferComposed(config, connector, credential, unit)
     }
 
-  /** Forwards to the existing `fetch`/`toRowsEither` methods, truncating to `maxRows` — matching
-   *  `SourceService.previewRest`'s `connector.toRows(json).take(10)` pattern. A `Left` from a
+  /** Forwards to the existing `fetch`/`toRowsEither` methods, truncating to `maxRows`. A `Left` from a
    *  broken `rootSelector` (design D5) propagates as-is so `InProcessPipelineEngine.loadRows`
    *  fails the run loudly instead of materialising zero rows.
    *

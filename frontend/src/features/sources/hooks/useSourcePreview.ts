@@ -1,5 +1,6 @@
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
+import { orderColumns } from "../../panels/state/columnOrder";
 import {
   classifyRequestError,
   type RequestErrorKind,
@@ -114,5 +115,19 @@ export function useSourcePreview(source: DataSource) {
     setState((prev) => (prev.sourceId === sourceId ? idle(sourceId) : prev));
   }
 
-  return { ...shown, load, drop };
+  // HEL-2285: rows that arrive without a column list are shown in the schema's column order, not the grid's natural sort;
+  // a column the saved schema does not have yet follows.
+  const { rows, headers } = shown;
+  const { inferredSchema } = source;
+  const rowHeaders = useMemo(() => {
+    if (headers !== undefined || rows === null || rows.length === 0) return headers;
+    const names = new Set<string>();
+    for (const row of rows) for (const name of Object.keys(row)) names.add(name);
+    return orderColumns(
+      names,
+      inferredSchema.map((field) => field.name),
+    );
+  }, [rows, headers, inferredSchema]);
+
+  return { ...shown, headers: rowHeaders, load, drop };
 }
