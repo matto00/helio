@@ -64,3 +64,13 @@ Repository methods Spark shared with the real run path stay; only their comments
 - *Merge conflicts* with HEL-609 and HEL-2275, which edit `ApiRoutes`, `Main` and shared test files: edits there only remove the Spark argument and import.
 - *First deploy:* watch for plain-text multi-line records in the log, `ClassNotFoundException` or `NoClassDefFoundError`, the start-up time, the first Parquet read, and memory over the first hours: it may level off higher than before without the forced collections.
 - Rolling back is a normal revert: no migration, no stored data.
+
+## Gate-Chain Implications Checklist
+
+One script of the commit hook changes: `scripts/check-dependabot-groups.selftest.mjs`. One case's example group names Parquet instead of Spark. No hook file, rule or other gate script changes. Written at delivery, after the delivery check asked for it.
+
+- **What does it execute?** `node scripts/check-dependabot-groups.selftest.mjs`: in-memory configurations through the checker's functions. No subprocess, no git.
+- **What environment does it inherit, and from where?** The hook's, as every step does. It reads no environment variable.
+- **Does it write anything outside its own sandbox?** No. It writes nothing at all.
+- **Does it behave differently from a linked worktree than from a main checkout?** No. It reads no file besides its own modules. It passed `test-gate-in-isolation.sh` under this ticket.
+- **What happens on its first run?** Nothing special: the case still fails for the reason it asserts, and the self-test passes.
