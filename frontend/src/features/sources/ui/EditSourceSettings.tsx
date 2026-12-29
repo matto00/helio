@@ -1,4 +1,4 @@
-// HEL-1907 D8: the "Edit settings" form of a REST or SQL source. It sends exactly the keys whose controls the user touched (a cleared
+// HEL-1907 D8: the "Edit settings" form of a REST, SQL, Cloud Storage or S3 source. It sends exactly the keys whose controls the user touched (a cleared
 // optional control as null); an untouched save sends nothing. Before any data-shaping change it asks for confirmation, naming how many
 // pipelines read the source, because the server then re-reads the source and re-detects its column types. A `fetchError` (edit saved,
 // previous schema kept) and a `400` are shown on the form. A re-read's `rowCapNotice` becomes a sticky warning toast (HEL-2235), because
@@ -11,21 +11,28 @@ import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { ConfirmInline } from "../../../shared/ui/ConfirmInline";
 import { useToast } from "../../toasts/hooks/useToast";
-import { isShapingPatch } from "../editSettings/editSourceSettings";
+import {
+  isEditableSource,
+  isShapingPatch,
+  type EditableSource,
+} from "../editSettings/editSourceSettings";
 import { useEditSourceSettings } from "../editSettings/useEditSourceSettings";
 import { useRestSourceKind } from "../editSettings/useRestSourceKind";
 import { patchSourceConfig } from "../services/sourceConfigEditService";
 import { fetchSourceReferences, fetchSources } from "../state/sourcesSlice";
-import type { RestSource, SqlSource } from "../types/dataSource";
+import { sourceSampleDropped } from "../state/sourceSamplesSlice";
 import type { SourceConfigPatch } from "../types/sourceConfigEdit";
 import { rowCapNoticeToast } from "../utils/rowCapNoticeToast";
+import { EditSourceSettingsObject } from "./EditSourceSettingsObject";
 import { EditSourceSettingsRest } from "./EditSourceSettingsRest";
 import { EditSourceSettingsSql } from "./EditSourceSettingsSql";
 import "./EditSourceSettings.css";
 
 interface EditSourceSettingsProps {
-  source: RestSource | SqlSource;
+  source: EditableSource;
   onClose: () => void;
+  /** An edit was saved (with or without a `fetchError`): anything read with the old settings is stale. */
+  onSaved?: () => void;
 }
 
 function messageOf(err: unknown): string {
@@ -37,7 +44,7 @@ function messageOf(err: unknown): string {
   return err instanceof Error && err.message ? err.message : "Failed to save the settings.";
 }
 
-export function EditSourceSettings({ source, onClose }: EditSourceSettingsProps) {
+export function EditSourceSettings({ source, onClose, onSaved }: EditSourceSettingsProps) {
   const dispatch = useAppDispatch();
   const { push: pushToast } = useToast();
   const form = useEditSourceSettings(source);
@@ -71,12 +78,14 @@ export function EditSourceSettings({ source, onClose }: EditSourceSettingsProps)
     setFetchError(null);
     try {
       const result = await patchSourceConfig(source.id, patch);
+      // HEL-2316: rows read with the old settings are no longer this source's, whether or not the re-read worked.
+      dispatch(sourceSampleDropped(source.id));
+      onSaved?.();
       void dispatch(fetchSources());
       void dispatch(fetchSourceReferences());
       if (result.fetchError) {
         setFetchError(result.fetchError);
-        if (result.source.type === "rest_api" || result.source.type === "sql")
-          form.rebase(result.source);
+        if (isEditableSource(result.source)) form.rebase(result.source);
       } else {
         const toast = rowCapNoticeToast(result.rowCapNotice);
         if (toast) pushToast(toast);
@@ -98,7 +107,7 @@ export function EditSourceSettings({ source, onClose }: EditSourceSettingsProps)
       onClose();
       return;
     }
-    if (isShapingPatch(patch)) setPending(patch);
+    if (isShapingPatch(patch, source.type)) setPending(patch);
     else void send(patch);
   }
 
@@ -113,6 +122,8 @@ export function EditSourceSettings({ source, onClose }: EditSourceSettingsProps)
       <h4 className="eyebrow edit-source-settings__title">Edit settings</h4>
       {source.type === "sql" ? (
         <EditSourceSettingsSql source={source} form={form} errors={errors} />
+      ) : source.type === "gcs" || source.type === "s3" ? (
+        <EditSourceSettingsObject source={source} form={form} errors={errors} />
       ) : (
         <EditSourceSettingsRest source={source} form={form} errors={errors} kind={kind} />
       )}

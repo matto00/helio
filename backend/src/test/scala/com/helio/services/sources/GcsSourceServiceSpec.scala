@@ -158,14 +158,15 @@ class GcsSourceServiceSpec extends AnyWordSpec with Matchers with GcsStub with D
       seenList shouldBe empty
     }
 
-    "refuse a config edit with 403 FEATURE_OFF while off, and with the create-a-new-source 400 while on" in {
+    "refuse a config edit with 403 FEATURE_OFF while off, and a fixed field with a 400 while on" in {
       reset(objectScript(csv))
       val id = DataSourceId(create(payload(), "edit-me").toOption.get.source.id)
       def edit(g: FeatureGate) =
         await(new SourceConfigEditService(sources, null, null, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, SqlRowsClaim.default, on.sheetsDerivation, g)
           .patch(id, PatchDataSourceRequest(None, Some(JsObject("bucket" -> JsString("other-bucket")))), user, unit()))
       edit(gate(None)).left.toOption.get shouldBe ServiceError.AuthRefused(AuthRefusal.GcsSourceOff)
-      edit(gate(Some("gcsSource=owner"))).left.toOption.get shouldBe a[ServiceError.BadRequest]
+      edit(gate(Some("gcsSource=owner"))).left.toOption.get shouldBe
+        ServiceError.BadRequest("bucket cannot be changed after the source is created; create a new source")
     }
 
     "keep the source and its data but refuse the reads when it goes off for the owner" in {

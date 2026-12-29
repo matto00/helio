@@ -284,8 +284,10 @@ it is for (`expectedBaseUrl`, `baseUrl`, or both), or when the address cannot ha
 Both writes lock the row and decide on it
 (`ConnectorAddressWrites`); any new write of `connectors.base_url` belongs there.
 
-A secret a SOURCE holds (`bigquery`, `gcs`, `s3`, `snowflake`) stays with its address another way: those configs cannot be edited, so a new
-bucket endpoint or account means a new source and the secret again. Making such a config editable needs the same rule.
+A secret a SOURCE holds stays with its address another way. A `bigquery` or `snowflake` config cannot be edited, so a new account means a new
+source and the secret again. A `gcs` or `s3` config edit (HEL-2316) changes only what is read inside the bucket (path, match, mode, format, row
+cap); naming the bucket, region, endpoint or a key field is refused (`ObjectSourceConfigEdit`), because an edit has no way to take the secret
+again. Making any of those editable needs the Connector rule above.
 
 ### Custom request headers (`defaultHeaders`, HEL-1717)
 

@@ -1,0 +1,106 @@
+FAIL helio-mcp/src/tools/updateDataSource.test.ts
+  updateDataSourceConfigSchema bounds
+    ✓ accepts {"rowCap":1} (3 ms)
+    ✓ accepts {"rowCap":25000}
+    ✓ accepts {"rowCap":null}
+    ✓ accepts {"maxResponseBytes":16777216}
+    ✓ accepts {"pagination":{"style":"link"}} (1 ms)
+    ✓ accepts {"pagination":null}
+    ✓ accepts {"rateLimit":{"maxRetries":0}} (1 ms)
+    ✓ accepts {"rateLimit":null}
+    ✓ accepts {"endpoint":"/v2","method":"POST","body":"{}","headers":{"A":"b"},"parameters":{"a":"b"}} (1 ms)
+    ✓ accepts {"queryParams":[{"name":"a","value":"1"}]} (1 ms)
+    ✓ accepts {"query":"SELECT 1"}
+    ✕ accepts {"objectKey":"exports/b.csv","rowCap":5000} (1 ms)
+    ✕ accepts {"objectKey":"exports/","objectMatch":"prefix","refreshMode":"newest","format":"csv"} (1 ms)
+    ✕ accepts {"objectMatch":null,"refreshMode":null,"format":null}
+    ✓ accepts {"rootSelector":null,"body":null,"bodyContentType":null,"headers":null,"queryParams":null}
+    ✓ rejects {"rowCap":0}
+    ✓ rejects {"rowCap":25001}
+    ✓ rejects {"rowCap":1.5}
+    ✓ rejects {"rowCap":"5"}
+    ✓ rejects {"maxResponseBytes":0}
+    ✓ rejects {"maxResponseBytes":16777217}
+    ✓ rejects {"pagination":{"style":"bogus"}}
+    ✓ rejects {"pagination":{"style":"link","extra":1}} (1 ms)
+    ✓ rejects {"rateLimit":{"maxRetries":11}}
+    ✓ rejects {"headers":5}
+    ✓ rejects {"endpoint":null}
+    ✓ rejects {"method":null}
+    ✓ rejects {"connectorId":"c"} (1 ms)
+    ✓ rejects {"url":"http://x"}
+    ✓ rejects {"auth":{}}
+    ✓ rejects {"host":"h"}
+    ✓ rejects {"port":1}
+    ✓ rejects {"password":"p"}
+    ✓ rejects {"dialect":"postgresql"}
+    ✓ rejects {}
+  buildUpdateDataSourceBody
+    ✓ includes only what was supplied (1 ms)
+    ✓ refuses neither name nor config, an empty config and a blank name (3 ms)
+  update_data_source — real HTTP server
+    ✓ renames with a name-only body and returns the data source (20 ms)
+    ✓ sends the add-pagination request fixture and returns the create-shaped result of its response fixture (5 ms)
+    ✓ sends the reset-row-cap request fixture and returns the create-shaped result of its response fixture (3 ms)
+    ✓ sends the change-endpoint request fixture and returns the create-shaped result of its response fixture (3 ms)
+    ✓ sends the fetch-error request fixture and returns the create-shaped result of its response fixture (3 ms)
+    ✓ still lists the columns in the result of a re-inferring edit (guard) (3 ms)
+    ✓ refuses out-of-bounds and create-only config before any request, naming the field (5 ms)
+
+  ● updateDataSourceConfigSchema bounds › accepts {"objectKey":"exports/b.csv","rowCap":5000}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      70 |     { rootSelector: null, body: null, bodyContentType: null, headers: null, queryParams: null },
+      71 |   ])("accepts %j", (config) => {
+    > 72 |     expect(updateDataSourceConfigSchema.safeParse(config).success).toBe(true);
+         |                                                                    ^
+      73 |   });
+      74 |
+      75 |   it.each([
+
+      at helio-mcp/src/tools/updateDataSource.test.ts:72:68
+
+  ● updateDataSourceConfigSchema bounds › accepts {"objectKey":"exports/","objectMatch":"prefix","refreshMode":"newest","format":"csv"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      70 |     { rootSelector: null, body: null, bodyContentType: null, headers: null, queryParams: null },
+      71 |   ])("accepts %j", (config) => {
+    > 72 |     expect(updateDataSourceConfigSchema.safeParse(config).success).toBe(true);
+         |                                                                    ^
+      73 |   });
+      74 |
+      75 |   it.each([
+
+      at helio-mcp/src/tools/updateDataSource.test.ts:72:68
+
+  ● updateDataSourceConfigSchema bounds › accepts {"objectMatch":null,"refreshMode":null,"format":null}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      70 |     { rootSelector: null, body: null, bodyContentType: null, headers: null, queryParams: null },
+      71 |   ])("accepts %j", (config) => {
+    > 72 |     expect(updateDataSourceConfigSchema.safeParse(config).success).toBe(true);
+         |                                                                    ^
+      73 |   });
+      74 |
+      75 |   it.each([
+
+      at helio-mcp/src/tools/updateDataSource.test.ts:72:68
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 41 passed, 44 total
+Snapshots:   0 total
+Time:        0.708 s, estimated 1 s
+Ran all test suites matching helio-mcp/src/tools/updateDataSource.test.ts.
+exit 1

@@ -1,4 +1,9 @@
-import { createAsyncThunk, createSelector, createSlice } from "@reduxjs/toolkit";
+import {
+  createAsyncThunk,
+  createSelector,
+  createSlice,
+  type PayloadAction,
+} from "@reduxjs/toolkit";
 
 import { clearAuth } from "../../auth/state/authSlice";
 import { extractErrorMessage } from "../../../services/extractErrorMessage";
@@ -25,6 +30,8 @@ export interface SourceSampleEntry {
   announcer?: string;
   /** `Date.now()` when the latest request was sent. */
   requestedAt: number;
+  /** HEL-2316: the latest request; only its answer is kept, so one sent before an edit cannot bring the old rows back. */
+  requestId?: string;
 }
 
 export interface SourceSamplesState {
@@ -113,7 +120,12 @@ export const fetchSourceSample = createAsyncThunk<
 const sourceSamplesSlice = createSlice({
   name: "sourceSamples",
   initialState,
-  reducers: {},
+  reducers: {
+    /** HEL-2316: the source's settings were edited, so the next editor reads it again, as after a page reload. */
+    sourceSampleDropped: (state, action: PayloadAction<string>) => {
+      delete state.entries[action.payload];
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchSourceSample.pending, (state, action) => {
@@ -123,11 +135,13 @@ const sourceSamplesSlice = createSlice({
           sample: state.entries[sourceId]?.sample,
           announcer: action.meta.arg.announcer,
           requestedAt: Date.now(),
+          requestId: action.meta.requestId,
         };
       })
       .addCase(fetchSourceSample.fulfilled, (state, action) => {
         const { sourceId, sample, epoch } = action.payload;
         if (epoch !== state.epoch) return;
+        if (state.entries[sourceId]?.requestId !== action.meta.requestId) return;
         state.entries[sourceId] = {
           status: "ready",
           sample,
@@ -138,6 +152,7 @@ const sourceSamplesSlice = createSlice({
         if (action.meta.condition || action.payload === undefined) return;
         const { sourceId, message, refused, epoch } = action.payload;
         if (epoch !== state.epoch) return;
+        if (state.entries[sourceId]?.requestId !== action.meta.requestId) return;
         if (refused) state.billed = { ...state.billed, [sourceId]: true };
         state.entries[sourceId] = {
           status: refused ? "waiting" : "error",
@@ -151,6 +166,7 @@ const sourceSamplesSlice = createSlice({
   },
 });
 
+export const { sourceSampleDropped } = sourceSamplesSlice.actions;
 export const sourceSamplesReducer = sourceSamplesSlice.reducer;
 
 // --- selectors (shaped for the HEL-1581 evaluator's inputs; HEL-1631 (e) wires them) -----------------------------

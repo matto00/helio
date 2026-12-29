@@ -18,6 +18,7 @@ import { EmptySchemaAffordance } from "./EmptySchemaAffordance";
 import { SourcePreviewSkeleton } from "./SourcePreviewSkeleton";
 import { DatasetRowGrid } from "./DatasetRowGrid";
 import { DatasetSchemaEditor } from "./DatasetSchemaEditor";
+import { isEditableSource } from "../editSettings/editSourceSettings";
 import { EditSourceSettings } from "./EditSourceSettings";
 import { SqlTlsWarning } from "./SqlTlsWarning";
 import { ICON_SIZE } from "../../../shared/ui/iconSize";
@@ -41,6 +42,7 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
     errorKind: previewErrorKind,
     unsupported: previewUnsupported,
     load: handlePreview,
+    drop: dropPreview,
   } = useSourcePreview(source);
 
   // F-070: rename exists end-to-end in state/API (`updateSource`) but had no
@@ -172,7 +174,7 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
             Preview button (which would only duplicate/shadow the editable grid) is hidden here. */}
         {source.type !== "dataset" && (
           <div className="source-detail-panel__header-actions">
-            {(source.type === "rest_api" || source.type === "sql") && (
+            {isEditableSource(source) && (
               <button
                 type="button"
                 className="source-detail-panel__preview-btn"
@@ -194,12 +196,13 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
         )}
       </div>
       {isRenaming ? <InlineError error={renameError} variant="banner" /> : null}
-      {/* HEL-1907: the owner edits a REST/SQL source's settings in place; keyed by id so a different source never inherits a form. */}
-      {isEditingSettings && (source.type === "rest_api" || source.type === "sql") ? (
+      {/* HEL-1907: the owner edits a source's settings in place; keyed by id so a different source never inherits a form. */}
+      {isEditingSettings && isEditableSource(source) ? (
         <EditSourceSettings
           key={source.id}
           source={source}
           onClose={() => setIsEditingSettings(false)}
+          onSaved={dropPreview}
         />
       ) : null}
       {/* HEL-1864: an insecure SQL source says so whenever it is shown, with the settings form closed (the owner ruling). */}

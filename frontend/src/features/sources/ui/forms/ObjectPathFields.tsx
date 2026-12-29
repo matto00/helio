@@ -84,7 +84,8 @@ function hintFor(
 }
 
 interface ObjectPathFieldsProps {
-  idPrefix: "gcs" | "s3";
+  /** Unique on the page: the Add source dialog and a source's edit form can both be mounted. */
+  idPrefix: string;
   filesToRead: FilesToRead;
   onFilesToReadChange: (value: FilesToRead) => void;
   readWhich: ReadWhich;

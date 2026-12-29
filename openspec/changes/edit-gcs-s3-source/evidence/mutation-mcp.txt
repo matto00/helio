@@ -1,0 +1,71 @@
+FAIL helio-mcp/src/tools/updateDataSource.test.ts
+  updateDataSourceConfigSchema bounds
+    ✓ accepts {"rowCap":1} (6 ms)
+    ✓ accepts {"rowCap":25000}
+    ✓ accepts {"rowCap":null}
+    ✓ accepts {"maxResponseBytes":16777216} (1 ms)
+    ✓ accepts {"pagination":{"style":"link"}}
+    ✓ accepts {"pagination":null}
+    ✓ accepts {"rateLimit":{"maxRetries":0}}
+    ✓ accepts {"rateLimit":null} (1 ms)
+    ✓ accepts {"endpoint":"/v2","method":"POST","body":"{}","headers":{"A":"b"},"parameters":{"a":"b"}}
+    ✓ accepts {"queryParams":[{"name":"a","value":"1"}]} (1 ms)
+    ✓ accepts {"query":"SELECT 1"}
+    ✓ accepts {"objectKey":"example/b.csv","rowCap":5000}
+    ✓ accepts {"objectKey":"example/","objectMatch":"prefix","refreshMode":"newest","format":"csv"}
+    ✓ accepts {"objectMatch":null,"refreshMode":null,"format":null}
+    ✓ accepts {"rootSelector":null,"body":null,"bodyContentType":null,"headers":null,"queryParams":null}
+    ✓ rejects {"rowCap":0}
+    ✓ rejects {"rowCap":25001}
+    ✓ rejects {"rowCap":1.5}
+    ✓ rejects {"rowCap":"5"}
+    ✓ rejects {"maxResponseBytes":0} (1 ms)
+    ✓ rejects {"maxResponseBytes":16777217}
+    ✓ rejects {"pagination":{"style":"bogus"}}
+    ✓ rejects {"pagination":{"style":"link","extra":1}}
+    ✓ rejects {"rateLimit":{"maxRetries":11}} (1 ms)
+    ✓ rejects {"headers":5}
+    ✓ rejects {"endpoint":null}
+    ✓ rejects {"method":null}
+    ✓ rejects {"connectorId":"c"}
+    ✓ rejects {"url":"http://x"}
+    ✓ rejects {"auth":{}}
+    ✓ rejects {"host":"h"}
+    ✓ rejects {"port":1}
+    ✓ rejects {"password":"p"}
+    ✓ rejects {"dialect":"postgresql"} (1 ms)
+    ✓ rejects {}
+  buildUpdateDataSourceBody
+    ✓ includes only what was supplied (1 ms)
+    ✓ refuses neither name nor config, an empty config and a blank name (6 ms)
+  update_data_source — real HTTP server
+    ✓ renames with a name-only body and returns the data source (19 ms)
+    ✓ sends the add-pagination request fixture and returns the create-shaped result of its response fixture (4 ms)
+    ✓ sends the reset-row-cap request fixture and returns the create-shaped result of its response fixture (2 ms)
+    ✓ sends the change-endpoint request fixture and returns the create-shaped result of its response fixture (3 ms)
+    ✓ sends the fetch-error request fixture and returns the create-shaped result of its response fixture (3 ms)
+    ✓ still lists the columns in the result of a re-inferring edit (guard) (4 ms)
+    ✕ refuses out-of-bounds and create-only config before any request, naming the field (2 ms)
+
+  ● update_data_source — real HTTP server › refuses out-of-bounds and create-only config before any request, naming the field
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "connectorId"
+    Received string:    "Error: Invalid config: config must name at least one field"
+
+      180 |       const result = await handler(harness.api)({ dataSourceId: "src-1", config });
+      181 |       expect(result.isError).toBe(true);
+    > 182 |       expect(result.content[0]!.text).toContain(field);
+          |                                       ^
+      183 |     }
+      184 |     const none = await handler(harness.api)({ dataSourceId: "src-1" });
+      185 |     expect(none.isError).toBe(true);
+
+      at Object.<anonymous> (helio-mcp/src/tools/updateDataSource.test.ts:182:39)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 43 passed, 44 total
+Snapshots:   0 total
+Time:        0.631 s, estimated 1 s
+Ran all test suites matching helio-mcp/src/tools/updateDataSource.test.ts.

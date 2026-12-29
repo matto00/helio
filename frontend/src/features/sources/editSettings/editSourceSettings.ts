@@ -12,7 +12,21 @@ import {
 } from "../pagination/restPagination";
 import { parseSpreadsheetId } from "../googleSheets/parseSpreadsheetId";
 import type { KeyValueEntry } from "../hooks/useRestSourceForm";
-import type { RestSource, SqlSource, SqlTlsMode } from "../types/dataSource";
+import type {
+  DataSource,
+  GcsSource,
+  RestSource,
+  S3Source,
+  SqlSource,
+  SqlTlsMode,
+} from "../types/dataSource";
+import {
+  buildObjectPatch,
+  EMPTY_OBJECT_STATE,
+  initObjectState,
+  isObjectSourceType,
+  type ObjectEditState,
+} from "./editObjectSettings";
 import type {
   RestConfigRead,
   RestRateLimitBody,
@@ -27,7 +41,7 @@ export interface RateLimitState {
   minIntervalMs: string;
 }
 
-export interface EditFormState {
+export interface EditFormState extends ObjectEditState {
   endpoint: string;
   method: string;
   queryParams: KeyValueEntry[];
@@ -107,7 +121,14 @@ function pairsOf(stored: RestConfigRead["queryParams"]): KeyValueEntry[] {
 
 const text = (n: number | undefined): string => (n === undefined ? "" : String(n));
 
-export function initEditState(source: RestSource | SqlSource): EditFormState {
+/** The source kinds whose settings can be edited in place. */
+export type EditableSource = RestSource | SqlSource | GcsSource | S3Source;
+
+export function isEditableSource(source: DataSource): source is EditableSource {
+  return source.type === "rest_api" || source.type === "sql" || isObjectSourceType(source.type);
+}
+
+export function initEditState(source: EditableSource): EditFormState {
   const base: EditFormState = {
     endpoint: "",
     method: "GET",
@@ -123,7 +144,11 @@ export function initEditState(source: RestSource | SqlSource): EditFormState {
     maxResponseBytes: "",
     query: "",
     tlsMode: "verify",
+    ...EMPTY_OBJECT_STATE,
   };
+  if (source.type === "gcs" || source.type === "s3") {
+    return { ...base, ...initObjectState(source), rowCap: text(source.config.rowCap) };
+  }
   if (source.type === "sql") {
     const c = source.config as SqlSourceConfigRead;
     return {
@@ -213,14 +238,20 @@ function pairsOrNull(entries: KeyValueEntry[]): Array<{ name: string; value: str
 /** The patch for the controls in `touched` (only keys that exist for this source's type), plus per-control errors. A key whose control
  *  is invalid is left out of the patch and named in `errors` (pagination fields as `pagination.<field>`). */
 export function buildConfigPatch(
-  source: RestSource | SqlSource,
+  source: EditableSource,
   state: EditFormState,
   touched: ReadonlySet<EditKey>,
   sheets = false,
 ): { patch: SourceConfigPatch; errors: Record<string, string> } {
   const patch: SourceConfigPatch = {};
   const errors: Record<string, string> = {};
-  const allowed = source.type === "sql" ? SQL_KEYS : REST_KEYS;
+  let allowed = source.type === "sql" ? SQL_KEYS : REST_KEYS;
+  if (source.type === "gcs" || source.type === "s3") {
+    allowed = ["rowCap"];
+    const object = buildObjectPatch(source, state, touched);
+    Object.assign(patch, object.patch);
+    Object.assign(errors, object.errors);
+  }
   for (const key of allowed.filter((k) => touched.has(k))) {
     switch (key) {
       case "endpoint":
@@ -290,7 +321,10 @@ export function buildConfigPatch(
   return { patch, errors };
 }
 
-/** True when saving `patch` makes the server re-read the source and re-detect its column types. */
-export function isShapingPatch(patch: SourceConfigPatch): boolean {
-  return Object.keys(patch).some((k) => SHAPING_KEYS.includes(k));
+/** True when saving `patch` makes the server re-read the source and re-detect its column types. Every change of a `gcs` or `s3` source
+ *  does, the row cap included: its columns come from exactly the rows up to the cap. */
+export function isShapingPatch(patch: SourceConfigPatch, sourceType?: string): boolean {
+  const keys = Object.keys(patch);
+  if (sourceType !== undefined && isObjectSourceType(sourceType)) return keys.length > 0;
+  return keys.some((k) => SHAPING_KEYS.includes(k));
 }

@@ -45,7 +45,7 @@ object BigQueryConnectorDriver {
   val NotSelectMessage: String = "BigQuery did not confirm a read-only SELECT; only SELECT queries are read"
   val NoEstimateMessage: String = "BigQuery did not report a byte estimate for this query, so it was not run"
   def overCapMessage(bytes: Long): String =
-    f"BigQuery estimates this query would process ${bytes / 1073741824.0}%.1f GiB, over the 1 GiB limit; narrow the query"
+    f"BigQuery estimates this query would process ${bytes / 1073741824.0}%.1f GiB, over the 1 GiB limit; narrow the query (a saved source's query can't be changed, so create a new source)"
   def refusedMessage(guard: String): String = s"BigQuery sources are read-only: $guard"
   val AuthMessage: String = "BigQuery authentication failed: Google refused the service-account key"
   val UnavailableMessage: String = "Google BigQuery is not available for this source right now"

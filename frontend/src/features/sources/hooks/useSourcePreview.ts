@@ -17,6 +17,8 @@ import { reportSourceReadFailed } from "./sourceReadFailures";
  *  of, so they are cleared together and an answer for a source that is no longer shown is dropped. */
 interface PreviewState {
   sourceId: string;
+  /** New on every reset: an answer is kept only while the state it was asked from is still this one (HEL-2316). */
+  token: object;
   rows: Record<string, unknown>[] | null;
   headers: string[] | undefined;
   newestObject: RestPreviewResponse["newestObject"];
@@ -31,6 +33,7 @@ interface PreviewState {
 function idle(sourceId: string): PreviewState {
   return {
     sourceId,
+    token: {},
     rows: null,
     headers: undefined,
     newestObject: undefined,
@@ -50,8 +53,9 @@ export function useSourcePreview(source: DataSource) {
 
   async function load() {
     const sourceId = source.id;
+    const { token } = shown;
     const settle = (next: Partial<PreviewState>) =>
-      setState((prev) => (prev.sourceId === sourceId ? { ...prev, ...next } : prev));
+      setState((prev) => (prev.token === token ? { ...prev, ...next } : prev));
     settle({ isLoading: true, error: null, errorKind: null, unsupported: null });
     try {
       if (source.type === "csv" || source.type === "dataset") {
@@ -97,5 +101,11 @@ export function useSourcePreview(source: DataSource) {
     }
   }
 
-  return { ...shown, load };
+  /** Back to the empty state, ignoring any answer still on its way: the source's settings changed. No read is made. */
+  function drop() {
+    const sourceId = source.id;
+    setState((prev) => (prev.sourceId === sourceId ? idle(sourceId) : prev));
+  }
+
+  return { ...shown, load, drop };
 }
