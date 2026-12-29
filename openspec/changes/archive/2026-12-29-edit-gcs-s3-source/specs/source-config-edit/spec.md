@@ -1,0 +1,195 @@
+## ADDED Requirements
+
+### Requirement: The owner can patch a Cloud Storage or S3 source's config
+`PATCH /api/data-sources/:id` with `config` on a `gcs` or `s3` source SHALL accept `rowCap`, `objectKey`, `objectMatch`,
+`refreshMode` and `format`. An absent key SHALL keep its stored value; `null` SHALL clear any of them but `objectKey`, on
+which it is a `400`. The merged config SHALL be validated by the rules create applies to it. While the source's flag
+(`gcsSource`, `s3Source`) is off for the caller, every config edit SHALL be `403 FEATURE_OFF`; an unknown id, a stranger and
+a grantee SHALL still get the same `404`. An access token MAY make the same edits as a signed-in session.
+
+#### Scenario: Lowering the row cap
+- **WHEN** the owner of a `gcs` or `s3` source patches `config: {rowCap: 50}` and a pipeline reading it then runs
+- **THEN** the answer is `200`, the other stored settings and the key are unchanged, and the run reads 50 rows
+
+#### Scenario: From one file to a prefix
+- **WHEN** the owner patches `config: {objectKey: "exports/", objectMatch: "prefix"}` on a one-file source
+- **THEN** the answer carries the columns of every matching file, and the source lists them
+
+#### Scenario: The flag is off
+- **WHEN** a caller with `s3Source` off patches the config of their `s3` source
+- **THEN** the answer is `403 FEATURE_OFF`, nothing is written and nothing is requested from the bucket
+
+### Requirement: A stored storage key stays with its bucket
+A config edit of a `gcs` or `s3` source SHALL NOT change where its stored key is used. Naming `bucket`, `region`, `endpoint`,
+`serviceAccountKey`, `accessKeyId` or `secretAccessKey`, with any value, SHALL be a `400` that names the field and says to
+create a new source, and SHALL write nothing. No other request (a rename, a patch set, a proposal, a helio-mcp tool) SHALL be
+able to change them on a saved source. Whatever `objectKey` holds, every request of the re-read and of later reads SHALL go
+to the stored host and bucket with the stored key.
+
+#### Scenario: Another bucket is refused
+- **WHEN** the owner patches `config: {bucket: "other"}`, alone or beside `rowCap`
+- **THEN** the answer is `400` naming `bucket`, the stored config and key are unchanged, and nothing is requested
+
+#### Scenario: A path cannot leave the bucket
+- **WHEN** an access token's patch sets `objectKey` to `../other-bucket/x.csv`, `/other/x.csv` or a key holding `?`, `#` or `%2e%2e`
+- **THEN** it is refused, or every request it causes names the stored host and bucket
+
+### Requirement: An edit of a Cloud Storage or S3 source re-reads it
+An edit that changes the stored value of any editable key of a `gcs` or `s3` source, `rowCap` included, SHALL re-infer the
+schema with one inference, making no more requests than creating the source makes. On success the schema SHALL be replaced;
+on a failed read the edit SHALL stay saved, the previous columns SHALL be kept and the answer SHALL carry `fetchError`. When
+the re-read left rows or objects out, the answer SHALL carry the `rowCapNotice` create gives. An edit that changes no stored
+value SHALL request nothing.
+
+#### Scenario: Raising the cap finds a later column
+- **WHEN** a file's column starts in row 120, the source's cap is 100, and the owner patches `rowCap` to 150
+- **THEN** the schema gains that column, and preview and the next run have the same columns
+
+#### Scenario: The new path cannot be read
+- **WHEN** the owner patches `objectKey` to an object that does not exist
+- **THEN** the answer is `200` with `fetchError`, the new path is stored and the previous columns are kept
+
+#### Scenario: Nothing changed
+- **WHEN** the owner patches a source whose cap is 100 with `config: {rowCap: 100}`
+- **THEN** the answer is `200` with the stored columns and nothing is requested from the bucket
+
+### Requirement: Pipelines say what an edit broke
+After an edit of a `gcs` or `s3` source a pipeline that reads it SHALL use the new settings on its next run. Nothing of the
+pipeline SHALL be deleted by the edit. When a column a step uses is no longer in the source, the pipeline's analysis or its
+run SHALL name the step or the column.
+
+#### Scenario: A used column is gone
+- **WHEN** a pipeline step uses the column `amount` and the owner points the source at a file without it
+- **THEN** the pipeline keeps its steps, and its analysis or its next run names what is missing
+
+### Requirement: The source page edits Cloud Storage and S3 settings
+The source detail panel SHALL offer "Edit settings" to the owner of a `gcs` or `s3` source: which files to read, the path,
+prefix or pattern, all matching files or only the newest, the format and the row cap, prefilled from the stored config. The
+bucket, and for S3 the region and endpoint, and the key's identity SHALL be shown but not editable, with the reason and the
+advice to create a new source. The form SHALL say that another path reads other files of the bucket with the stored key. Only
+changed keys SHALL be sent, after the confirmation that the source is re-read and how many pipelines read it.
+
+#### Scenario: Changing only the row cap
+- **WHEN** the owner changes the row cap of an S3 source to 200, saves and confirms the re-read
+- **THEN** the PATCH body is `{config: {rowCap: 200}}`
+
+#### Scenario: From newest of a prefix to one file
+- **WHEN** the owner of a `newest` prefix source chooses "One file" and enters a path
+- **THEN** the PATCH body clears `objectMatch` and `refreshMode` and sets `objectKey`, and nothing else
+
+### Requirement: Previews from before an edit are dropped
+When a config edit made in the app is saved, whether or not the re-read succeeded, the source page SHALL drop the preview it
+shows and any preview answer still on its way, and the pipeline editor SHALL not reuse the sample of that source it kept from
+before. A refused edit and a rename SHALL drop neither.
+
+#### Scenario: The old preview goes
+- **WHEN** the source page shows a preview and the owner saves a new path
+- **THEN** the old rows are gone, and Preview reads the new file
+
+## MODIFIED Requirements
+
+### Requirement: A config edit is validated exactly like create
+
+The merged config (stored values overlaid with the patch) SHALL be validated by the same rules source create applies,
+including pagination, rate-limit, row-cap and body-limit ranges, the body-on-GET rule and, for SQL, the read-only query
+guard. A failure SHALL be a `400` whose message names the field, SHALL write nothing, and SHALL NOT clamp any value.
+A key that exists but is fixed after create (`connectorId`, `url`, `auth`, `dialect`, `host`, `port`, `database`, `user`,
+`password`) SHALL be a `400` naming it; any other unknown key SHALL be a `400` naming it. `config` on a source type other
+than `rest_api`, `sql`, `gcs`, `s3` or `webhook` SHALL be a `400`. On a `webhook` source the accepted `config` keys are
+`syncMode`, `rowKey` (`null` removes it) and `skipRepeatedDeliveries` (see `incremental-source-sync` and `incremental-append-dedupe`): a `config` with none of them is a `400`; one with any is a
+`403 FEATURE_OFF` while `webhookSource` is off for the caller; otherwise any other key beside them, or an invalid value, is a `400`. `null` on `endpoint`, `method` or `query` SHALL be a `400` naming the field.
+For a source on a Google Sheets connector the merged `parameters` SHALL also be validated as create validates them
+(only when the patch names `parameters` or a derived field), and the googleSheets flag SHALL be checked after the rules above and before that parameter validation: while it
+is off for the caller every config edit of such a source that passes the rules above is a `403 FEATURE_OFF` that writes
+nothing and derives nothing.
+
+#### Scenario: Out-of-range row cap is refused
+
+- **WHEN** the owner patches a REST source with `config: {rowCap: 25001}`
+- **THEN** the response is `400` naming `rowCap` and its range, and the stored config is unchanged
+
+#### Scenario: Wrong type is refused
+
+- **WHEN** the owner patches a REST source with `config: {maxResponseBytes: "big"}`
+- **THEN** the response is `400` naming `maxResponseBytes`
+
+#### Scenario: A create-only field is refused
+
+- **WHEN** the owner patches a REST source with `config: {connectorId: "other"}`, or a SQL source with
+  `config: {host: "db.example"}`
+- **THEN** the response is `400` naming that field as not changeable after create, and nothing is written
+
+#### Scenario: A write query is refused
+
+- **WHEN** the owner patches a SQL source with `config: {query: "DELETE FROM t"}`
+- **THEN** the response is `400` with the same message create gives, and the stored query is unchanged
+
+#### Scenario: A wrongly typed structured field is a 400, not a 500
+
+- **WHEN** the owner patches a REST source with `config: {headers: 5}`
+- **THEN** the response is `400` naming `headers`, and nothing is written
+
+#### Scenario: An empty config is refused
+
+- **WHEN** the owner patches a REST source with `config: {}`
+- **THEN** the response is `400`, and nothing is written
+
+#### Scenario: A webhook source's sync mode is editable and nothing else is
+
+- **WHEN** the owner, with `webhookSource` on, patches a webhook source with `config: {syncMode: "incremental"}`, then with
+  `config: {rowKey: {columns: ["id"], keep: "last"}}`, then with `config: {rootSelector: "a"}`
+- **THEN** the first two are `200` and stored, the mode kept by the second, and the third is `400` and writes nothing
+
+#### Scenario: A stored limit over a lowered ceiling blocks a config edit but not a rename
+
+- **WHEN** a source's stored `rowCap` is above the current ceiling and the owner patches `config: {endpoint: "/v2"}`
+- **THEN** the response is `400` naming `rowCap`; a PATCH with only `name` on the same source still succeeds
+
+### Requirement: A data-shaping edit re-infers the schema
+
+When a patch changes the value of `endpoint`, `method`, `queryParams`, `headers`, `body`, `bodyContentType`,
+`rootSelector` or `parameters` (REST) or `query` (SQL), the server SHALL save the edit and then re-infer the source's
+schema with the new config. On success the stored inferred schema SHALL be replaced. On a fetch failure the edit SHALL
+stay saved, the previous inferred schema SHALL be kept, and the response SHALL carry `fetchError`. An edit of a REST or SQL
+source that changes only `pagination`, `rateLimit`, `rowCap`, `maxResponseBytes` or `tlsMode` SHALL NOT fetch from the source
+(every edit of a `gcs` or `s3` source re-reads it, see above). A response to
+a PATCH with `config` SHALL have the create response shape `{source, inferredSchema?, fetchError?, rowCapNotice?}`, whose
+column list is in `inferredSchema.fields` with `source.inferredSchema` `[]` when `inferredSchema` is present, and in
+`source.inferredSchema` when it is not; a
+PATCH without `config` SHALL return the data source as before. For a source on a Google Sheets connector the edit SHALL
+also count as data-shaping (re-infer, and name the changed request fields in the audit) whenever the derived request it
+stores differs from the stored request, even when the patch's own values equal the stored ones.
+
+#### Scenario: Endpoint change re-infers
+
+- **WHEN** the owner changes a REST source's `endpoint` and the new endpoint returns rows with a new column
+- **THEN** the response carries `inferredSchema` with that column and `source.inferredSchema` `[]`, and the listed
+  source's schema includes it
+
+#### Scenario: Failed fetch keeps the edit and the old schema
+
+- **WHEN** the owner changes a REST source's `endpoint` to one that returns `500`
+- **THEN** the response is `200` with `fetchError`, the new endpoint is stored, and the previous schema is kept
+
+#### Scenario: Re-inference re-detects column types
+
+- **WHEN** a REST source was created with the numeric column `amount` overridden to type `string`, and the owner changes
+  the endpoint to one that still returns numeric `amount`
+- **THEN** the re-inferred schema types `amount` as detected from the new data (numeric), not `string`
+
+#### Scenario: Tuning-only edit does not fetch
+
+- **WHEN** the owner patches only `rowCap` of a REST or SQL source
+- **THEN** no request is made to the source, the response has neither `inferredSchema` nor `fetchError`, and
+  `source.inferredSchema` carries the source's current columns
+
+#### Scenario: A TLS mode edit does not fetch
+
+- **WHEN** the owner patches only a SQL source's `tlsMode`
+- **THEN** no connection is made to the database and the response has neither `inferredSchema` nor `fetchError`
+
+#### Scenario: Repairing a Sheets source whose request disagrees
+
+- **WHEN** a Sheets source's stored endpoint disagrees with its stored `parameters`, and the owner patches
+  `parameters` with the same stored value
+- **THEN** the stored endpoint becomes the derived one, the schema is re-inferred, and the audit names `endpoint`

@@ -94,7 +94,7 @@ final class SourceService(
   private[services] val sheetsDerivation: SheetsRequestDerivation = new SheetsRequestDerivation(connectorRepo, featureGate)
 
   /** HEL-1907: the owner's config merge-patch over this service's own deps. */
-  lazy val configEdit: SourceConfigEditService = new SourceConfigEditService(dataSourceRepo, connector, auditService, sqlResolveHost, sqlIsBlocked, sqlRowsClaim, sheetsDerivation, featureGate, webhookRowsPool, webhookBeforeModeWrite)
+  lazy val configEdit: SourceConfigEditService = new SourceConfigEditService(dataSourceRepo, connector, auditService, sqlResolveHost, sqlIsBlocked, sqlRowsClaim, sheetsDerivation, featureGate, webhookRowsPool, webhookBeforeModeWrite, gcs, s3)
 
   /** HEL-1475: lets `PipelineService` build its [[InlineSourceCleanup]] over the SAME connector repository this service
    *  synthesizes implicit Connectors through. */

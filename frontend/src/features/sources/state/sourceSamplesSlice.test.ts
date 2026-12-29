@@ -11,6 +11,7 @@ import {
   selectRootFrames,
   selectSourceFrames,
   selectSourceSample,
+  sourceSampleDropped,
   sourceSamplesReducer,
 } from "./sourceSamplesSlice";
 
@@ -22,6 +23,54 @@ function makeStore() {
 }
 
 beforeEach(() => fetchMock.mockReset());
+
+describe("a source's config is edited", () => {
+  it("drops the kept sample, so the next editor reads the source again", async () => {
+    fetchMock.mockResolvedValue(sample());
+    const store = makeStore();
+    await store.dispatch(fetchSourceSample({ sourceId: "s1" }));
+    store.dispatch(sourceSampleDropped("s1"));
+    expect(store.getState().sourceSamples.entries.s1).toBeUndefined();
+    await store.dispatch(fetchSourceSample({ sourceId: "s1" }));
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it.each(["answer", "failure"])(
+    "ignores the %s of a request sent before the edit, also after a new request",
+    async (outcome) => {
+      let settle: () => void = () => {};
+      fetchMock.mockReturnValueOnce(
+        new Promise((resolve, reject) => {
+          settle = () =>
+            outcome === "answer"
+              ? resolve(sample({ capturedAt: "2026-10-16T12:00:00Z" }))
+              : reject(new Error("old failure"));
+        }),
+      );
+      const store = makeStore();
+      const stale = store.dispatch(fetchSourceSample({ sourceId: "s1" }));
+      store.dispatch(sourceSampleDropped("s1"));
+      fetchMock.mockResolvedValueOnce(sample({ capturedAt: "2026-10-16T12:05:00Z" }));
+      await store.dispatch(fetchSourceSample({ sourceId: "s1" }));
+      settle();
+      await stale;
+      const entry = store.getState().sourceSamples.entries.s1;
+      expect(entry.status).toBe("ready");
+      expect(entry.sample?.capturedAt).toBe("2026-10-16T12:05:00Z");
+    },
+  );
+
+  it("does not bring a dropped entry back when the old answer arrives", async () => {
+    let resolve: (s: ReturnType<typeof sample>) => void = () => {};
+    fetchMock.mockReturnValueOnce(new Promise((r) => (resolve = r)));
+    const store = makeStore();
+    const stale = store.dispatch(fetchSourceSample({ sourceId: "s1" }));
+    store.dispatch(sourceSampleDropped("s1"));
+    resolve(sample());
+    await stale;
+    expect(store.getState().sourceSamples.entries.s1).toBeUndefined();
+  });
+});
 
 describe("sourceSamplesSlice capture-once semantics", () => {
   it("captures a source once and never re-fetches it without force", async () => {

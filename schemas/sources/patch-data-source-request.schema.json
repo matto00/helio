@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://helio.local/schemas/sources/patch-data-source-request.schema.json",
   "title": "PatchDataSourceRequest",
-  "description": "HEL-1907: request body of `PATCH /api/data-sources/:id`. `name` renames (unchanged). `config` on a `webhook` source accepts only `syncMode` (HEL-606: `replace` or `incremental`), `rowKey` and `skipRepeatedDeliveries` (HEL-609: both with `incremental` only, removed by a switch to `replace`, and naming either in that switch is a 400; a new key is hashed over the stored rows and removes none; 503 when the source keeps changing) (403 FEATURE_OFF while `webhookSource` is off; no change of these changes a stored row; 422 when the stored rows are already past what a source can add to; a name sent with it is written too); any other config on it is a 400. `config`, for a `rest_api` or `sql` source, is a merge-patch over the STORED config: an absent key keeps its stored value; an explicit `null` clears an optional key, so a cleared `rowCap`, `maxResponseBytes`, `pagination` or `rateLimit` falls back to its default (`null` on `endpoint`, `method` or `query` is a 400). The merged config is validated by the same rules source create applies; a failure is a 400 naming the field and nothing is written, never clamped. Fixed after create (a 400 naming the key): `connectorId`, `url`, `auth`, `dialect`, `host`, `port`, `database`, `user`, `password`. A change to a data-shaping key (`endpoint`, `method`, `queryParams`, `headers`, `body`, `bodyContentType`, `rootSelector`, `parameters`, SQL `query`) re-infers the schema and re-detects every column type; the response then has the create response shape (`create-source-response.schema.json`). Owner only; an editor or viewer grantee, a stranger and an unknown id get the same 404. Refinement patch-sets stay name-only. At least one of `name` or `config` makes the request meaningful; `config: {}` is a 400.",
+  "description": "HEL-1907: request body of `PATCH /api/data-sources/:id`. `name` renames (unchanged). `config` on a `webhook` source accepts only `syncMode` (HEL-606: `replace` or `incremental`), `rowKey` and `skipRepeatedDeliveries` (HEL-609: both with `incremental` only, removed by a switch to `replace`, and naming either in that switch is a 400; a new key is hashed over the stored rows and removes none; 503 when the source keeps changing) (403 FEATURE_OFF while `webhookSource` is off; no change of these changes a stored row; 422 when the stored rows are already past what a source can add to; a name sent with it is written too); any other config on it is a 400. `config`, for a `rest_api` or `sql` source, is a merge-patch over the STORED config: an absent key keeps its stored value; an explicit `null` clears an optional key, so a cleared `rowCap`, `maxResponseBytes`, `pagination` or `rateLimit` falls back to its default (`null` on `endpoint`, `method` or `query` is a 400). The merged config is validated by the same rules source create applies; a failure is a 400 naming the field and nothing is written, never clamped. Fixed after create (a 400 naming the key): `connectorId`, `url`, `auth`, `dialect`, `host`, `port`, `database`, `user`, `password`. A change to a data-shaping key (`endpoint`, `method`, `queryParams`, `headers`, `body`, `bodyContentType`, `rootSelector`, `parameters`, SQL `query`) re-infers the schema and re-detects every column type; the response then has the create response shape (`create-source-response.schema.json`). `config`, for a `gcs` or `s3` source (HEL-2316), is the same merge-patch over `rowCap`, `objectKey`, `objectMatch`, `refreshMode` and `format` (`null` clears any of them but `objectKey`), validated by create's rules; every change of a stored value, `rowCap` included, re-reads the source and answers in the create response shape; 403 FEATURE_OFF while the source's flag is off; `bucket`, `region`, `endpoint`, `serviceAccountKey`, `accessKeyId`, `secretAccessKey`, `clientEmail`, `hasServiceAccountKey` and `hasAccessKey` are a 400 naming the key, because an edit never changes where the stored key is used. Owner only; an editor or viewer grantee, a stranger and an unknown id get the same 404. Refinement patch-sets stay name-only. At least one of `name` or `config` makes the request meaningful; `config: {}` is a 400.",
   "type": "object",
   "properties": {
     "name": { "type": "string" },
@@ -65,6 +65,25 @@
           "description": "HEL-609: webhook only, with syncMode incremental."
         },
         "query": { "type": "string" },
+        "objectKey": {
+          "type": "string",
+          "minLength": 1,
+          "description": "HEL-2316: gcs and s3 only."
+        },
+        "objectMatch": {
+          "type": ["string", "null"],
+          "enum": ["prefix", "glob", null],
+          "description": "HEL-2316: gcs and s3 only; null reads the one object."
+        },
+        "refreshMode": {
+          "type": ["string", "null"],
+          "enum": ["same", "newest", null],
+          "description": "HEL-2316: gcs and s3 only; `same` and null are stored as absent; `newest` needs objectMatch."
+        },
+        "format": {
+          "type": ["string", "null"],
+          "description": "HEL-2316: gcs and s3 only; null infers it from the object's name."
+        },
         "tlsMode": {
           "type": ["string", "null"],
           "enum": ["verify", "insecure", null],

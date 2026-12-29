@@ -43,9 +43,11 @@ object CreateSourceEnvelope {
       // the `SqlConnectorDriver.connect` call this method's `inferSchema` eventually triggers —
       // without this, the override is passed but never used.
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
-      isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
+      isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
+      previous: Option[() => Future[DataSource]] = None
   )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
-    envelope(connector.inferSchema(config, ConnectorResolveContext.Owned(user), resolveHost, isBlocked), source, now, dataSourceRepo, user, overrides).map(_.response)
+    envelope(connector.inferSchema(config, ConnectorResolveContext.Owned(user), resolveHost, isBlocked), source, now, dataSourceRepo, user, overrides, previous = previous)
+      .map(_.response)
 
   /** HEL-2215 D3: [[build]] for a REST source, its column list charged to the request's `unit` (mirrors [[buildSql]]; no trait change). */
   def buildRest(

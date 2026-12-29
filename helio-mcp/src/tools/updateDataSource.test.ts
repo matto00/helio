@@ -64,6 +64,9 @@ describe("updateDataSourceConfigSchema bounds", () => {
     { endpoint: "/v2", method: "POST", body: "{}", headers: { A: "b" }, parameters: { a: "b" } },
     { queryParams: [{ name: "a", value: "1" }] },
     { query: "SELECT 1" },
+    { objectKey: "example/b.csv", rowCap: 5000 },
+    { objectKey: "example/", objectMatch: "prefix", refreshMode: "newest", format: "csv" },
+    { objectMatch: null, refreshMode: null, format: null },
     { rootSelector: null, body: null, bodyContentType: null, headers: null, queryParams: null },
   ])("accepts %j", (config) => {
     expect(updateDataSourceConfigSchema.safeParse(config).success).toBe(true);
@@ -170,6 +173,9 @@ describe("update_data_source — real HTTP server", () => {
       [{ maxResponseBytes: 16777217 }, "maxResponseBytes"],
       [{ connectorId: "c" }, "connectorId"],
       [{ password: "p" }, "password"],
+      [{ bucket: "other" }, "bucket"],
+      [{ region: "eu-west-1" }, "region"],
+      [{ objectKey: null }, "objectKey"],
     ] as const) {
       const result = await handler(harness.api)({ dataSourceId: "src-1", config });
       expect(result.isError).toBe(true);

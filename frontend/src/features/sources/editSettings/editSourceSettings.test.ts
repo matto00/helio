@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import type { RestSource, SqlSource } from "../types/dataSource";
+import type { GcsSource, RestSource, SqlSource } from "../types/dataSource";
 import { parseRestPagination } from "../pagination/restPagination";
 import {
   buildConfigPatch,
@@ -214,6 +214,93 @@ describe("isShapingPatch", () => {
   it.each(["pagination", "rateLimit", "rowCap", "maxResponseBytes"])("treats %s as tuning", (key) =>
     expect(isShapingPatch({ [key]: null })).toBe(false),
   );
+});
+
+describe.each(["gcs", "s3"] as const)("buildConfigPatch (%s)", (type) => {
+  const stored = (config: Record<string, unknown>) =>
+    ({
+      id: "src-3",
+      type,
+      config: { bucket: "my-bucket", objectKey: "data.csv", ...config },
+    }) as unknown as GcsSource;
+  const oneFile = stored({ rowCap: 100 });
+  const newest = stored({ objectKey: "exports/", objectMatch: "prefix", refreshMode: "newest" });
+
+  function patchOf(source: GcsSource, changes: Array<[EditKey, string]>) {
+    const state = { ...initEditState(source) };
+    for (const [key, value] of changes) Object.assign(state, { [key]: value });
+    return buildConfigPatch(source, state, new Set(changes.map(([key]) => key)));
+  }
+
+  it("prefills the object controls from the stored config", () => {
+    expect(initEditState(newest)).toMatchObject({
+      objectKey: "exports/",
+      filesToRead: "prefix",
+      readWhich: "newest",
+      format: "",
+      rowCap: "",
+    });
+    expect(initEditState(oneFile)).toMatchObject({ filesToRead: "", readWhich: "", rowCap: "100" });
+  });
+
+  it("sends only the touched keys, and a cleared cap or format as null", () => {
+    expect(patchOf(oneFile, [["rowCap", "200"]]).patch).toEqual({ rowCap: 200 });
+    expect(
+      patchOf(oneFile, [
+        ["rowCap", ""],
+        ["format", ""],
+        ["objectKey", " b.csv "],
+      ]).patch,
+    ).toEqual({ rowCap: null, format: null, objectKey: "b.csv" });
+  });
+
+  it("clears the stored mode with the match when one file is chosen", () => {
+    expect(
+      patchOf(newest, [
+        ["filesToRead", ""],
+        ["objectKey", "a.csv"],
+      ]).patch,
+    ).toEqual({ objectMatch: null, refreshMode: null, objectKey: "a.csv" });
+    expect(patchOf(oneFile, [["filesToRead", ""]]).patch).toEqual({ objectMatch: null });
+  });
+
+  it("never sends newest once one file is chosen, however the mode was touched", () => {
+    const union = stored({ objectKey: "exports/", objectMatch: "prefix" });
+    for (const source of [oneFile, union, newest]) {
+      const { patch } = patchOf(source, [
+        ["filesToRead", "prefix"],
+        ["readWhich", "newest"],
+        ["filesToRead", ""],
+      ]);
+      expect(patch.refreshMode ?? null).toBeNull();
+      expect(patch.objectMatch).toBeNull();
+    }
+  });
+
+  it("sends a chosen mode, and all matching files as no mode", () => {
+    expect(patchOf(newest, [["readWhich", ""]]).patch).toEqual({ refreshMode: null });
+    expect(
+      patchOf(oneFile, [
+        ["filesToRead", "glob"],
+        ["readWhich", "newest"],
+      ]).patch,
+    ).toEqual({ objectMatch: "glob", refreshMode: "newest" });
+  });
+
+  it("refuses an empty path and a cap that is not a whole number", () => {
+    const { patch, errors } = patchOf(oneFile, [
+      ["objectKey", "  "],
+      ["rowCap", "1.5"],
+    ]);
+    expect(patch).toEqual({});
+    expect(errors.objectKey).toBe("Enter the object path, e.g. exports/orders.csv.");
+    expect(errors.rowCap).toMatch(/whole number/i);
+  });
+
+  it("asks for the re-read confirmation on a row cap change", () => {
+    expect(isShapingPatch({ rowCap: 5 }, type)).toBe(true);
+    expect(isShapingPatch({ rowCap: 5 }, "rest_api")).toBe(false);
+  });
 });
 
 describe("the shared wire fixtures (server half: SourceConfigEditRoutesSpec)", () => {

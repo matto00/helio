@@ -1,0 +1,357 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=editSourceSettings.test|sourceSamplesSlice.test
+
+FAIL src/features/sources/editSettings/editSourceSettings.test.ts
+  ● buildConfigPatch (gcs) › prefills the object controls from the stored config
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 4
+    + Received  + 0
+
+      Object {
+    -   "filesToRead": "prefix",
+    -   "format": "",
+    -   "objectKey": "exports/",
+    -   "readWhich": "newest",
+        "rowCap": "",
+      }
+
+      234 |
+      235 |   it("prefills the object controls from the stored config", () => {
+    > 236 |     expect(initEditState(newest)).toMatchObject({
+          |                                   ^
+      237 |       objectKey: "exports/",
+      238 |       filesToRead: "prefix",
+      239 |       readWhich: "newest",
+
+      at Object.<anonymous> (src/features/sources/editSettings/editSourceSettings.test.ts:236:35)
+
+  ● buildConfigPatch (gcs) › sends only the touched keys, and a cleared cap or format as null
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 0
+
+      Object {
+    -   "format": null,
+    -   "objectKey": "b.csv",
+        "rowCap": null,
+      }
+
+      252 |         ["objectKey", " b.csv "],
+      253 |       ]).patch,
+    > 254 |     ).toEqual({ rowCap: null, format: null, objectKey: "b.csv" });
+          |       ^
+      255 |   });
+      256 |
+      257 |   it("clears the stored mode with the match when one file is chosen", () => {
+
+      at Object.<anonymous> (src/features/sources/editSettings/editSourceSettings.test.ts:254:7)
+
+  ● buildConfigPatch (gcs) › clears the stored mode with the match when one file is chosen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 1
+
+    - Object {
+    -   "objectKey": "a.csv",
+    -   "objectMatch": null,
+    -   "refreshMode": null,
+    - }
+    + Object {}
+
+      261 |         ["objectKey", "a.csv"],
+      262 |       ]).patch,
+    > 263 |     ).toEqual({ objectMatch: null, refreshMode: null, objectKey: "a.csv" });
+          |       ^
+      264 |     expect(patchOf(oneFile, [["filesToRead", ""]]).patch).toEqual({ objectMatch: null });
+      265 |   });
+      266 |
+
+      at Object.<anonymous> (src/features/sources/editSettings/editSourceSettings.test.ts:263:7)
+
+  ● buildConfigPatch (gcs) › never sends newest once one file is chosen, however the mode was touched
+
+    expect(received).toBeNull()
+
+    Received: undefined
+
+      274 |       ]);
+      275 |       expect(patch.refreshMode ?? null).toBeNull();
+    > 276 |       expect(patch.objectMatch).toBeNull();
+          |                                 ^
+      277 |     }
+      278 |   });
+      279 |
+
+      at Object.<anonymous> (src/features/sources/editSettings/editSourceSettings.test.ts:276:33)
+
+  ● buildConfigPatch (gcs) › sends a chosen mode, and all matching files as no mode
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Object {
+    -   "refreshMode": null,
+    - }
+    + Object {}
+
+      279 |
+      280 |   it("sends a chosen mode, and all matching files as no mode", () => {
+    > 281 |     expect(patchOf(newest, [["readWhich", ""]]).patch).toEqual({ refreshMode: null });
+          |                                                        ^
+      282 |     expect(
+      283 |       patchOf(oneFile, [
+      284 |         ["filesToRead", "glob"],
+
+      at Object.<anonymous> (src/features/sources/editSettings/editSourceSettings.test.ts:281:56)
+
+  ● buildConfigPatch (gcs) › refuses an empty path and a cap that is not a whole number
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Enter the object path, e.g. exports/orders.csv."
+    Received: undefined
+
+      294 |     ]);
+      295 |     expect(patch).toEqual({});
+    > 296 |     expect(errors.objectKey).toBe("Enter the object path, e.g. exports/orders.csv.");
+          |                              ^
+      297 |     expect(errors.rowCap).toMatch(/whole number/i);
+      298 |   });
+      299 |
+
+      at Object.<anonymous> (src/features/sources/editSettings/editSourceSettings.test.ts:296:30)
+
+  ● buildConfigPatch (gcs) › asks for the re-read confirmation on a row cap change
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      299 |
+      300 |   it("asks for the re-read confirmation on a row cap change", () => {
+    > 301 |     expect(isShapingPatch({ rowCap: 5 }, type)).toBe(true);
+          |                                                 ^
+      302 |     expect(isShapingPatch({ rowCap: 5 }, "rest_api")).toBe(false);
+      303 |   });
+      304 | });
+
+      at Object.<anonymous> (src/features/sources/editSettings/editSourceSettings.test.ts:301:49)
+
+  ● buildConfigPatch (s3) › prefills the object controls from the stored config
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 4
+    + Received  + 0
+
+      Object {
+    -   "filesToRead": "prefix",
+    -   "format": "",
+    -   "objectKey": "exports/",
+    -   "readWhich": "newest",
+        "rowCap": "",
+      }
+
+      234 |
+      235 |   it("prefills the object controls from the stored config", () => {
+    > 236 |     expect(initEditState(newest)).toMatchObject({
+          |                                   ^
+      237 |       objectKey: "exports/",
+      238 |       filesToRead: "prefix",
+      239 |       readWhich: "newest",
+
+      at Object.<anonymous> (src/features/sources/editSettings/editSourceSettings.test.ts:236:35)
+
+  ● buildConfigPatch (s3) › sends only the touched keys, and a cleared cap or format as null
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 0
+
+      Object {
+    -   "format": null,
+    -   "objectKey": "b.csv",
+        "rowCap": null,
+      }
+
+      252 |         ["objectKey", " b.csv "],
+      253 |       ]).patch,
+    > 254 |     ).toEqual({ rowCap: null, format: null, objectKey: "b.csv" });
+          |       ^
+      255 |   });
+      256 |
+      257 |   it("clears the stored mode with the match when one file is chosen", () => {
+
+      at Object.<anonymous> (src/features/sources/editSettings/editSourceSettings.test.ts:254:7)
+
+  ● buildConfigPatch (s3) › clears the stored mode with the match when one file is chosen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 1
+
+    - Object {
+    -   "objectKey": "a.csv",
+    -   "objectMatch": null,
+    -   "refreshMode": null,
+    - }
+    + Object {}
+
+      261 |         ["objectKey", "a.csv"],
+      262 |       ]).patch,
+    > 263 |     ).toEqual({ objectMatch: null, refreshMode: null, objectKey: "a.csv" });
+          |       ^
+      264 |     expect(patchOf(oneFile, [["filesToRead", ""]]).patch).toEqual({ objectMatch: null });
+      265 |   });
+      266 |
+
+      at Object.<anonymous> (src/features/sources/editSettings/editSourceSettings.test.ts:263:7)
+
+  ● buildConfigPatch (s3) › never sends newest once one file is chosen, however the mode was touched
+
+    expect(received).toBeNull()
+
+    Received: undefined
+
+      274 |       ]);
+      275 |       expect(patch.refreshMode ?? null).toBeNull();
+    > 276 |       expect(patch.objectMatch).toBeNull();
+          |                                 ^
+      277 |     }
+      278 |   });
+      279 |
+
+      at Object.<anonymous> (src/features/sources/editSettings/editSourceSettings.test.ts:276:33)
+
+  ● buildConfigPatch (s3) › sends a chosen mode, and all matching files as no mode
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Object {
+    -   "refreshMode": null,
+    - }
+    + Object {}
+
+      279 |
+      280 |   it("sends a chosen mode, and all matching files as no mode", () => {
+    > 281 |     expect(patchOf(newest, [["readWhich", ""]]).patch).toEqual({ refreshMode: null });
+          |                                                        ^
+      282 |     expect(
+      283 |       patchOf(oneFile, [
+      284 |         ["filesToRead", "glob"],
+
+      at Object.<anonymous> (src/features/sources/editSettings/editSourceSettings.test.ts:281:56)
+
+  ● buildConfigPatch (s3) › refuses an empty path and a cap that is not a whole number
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Enter the object path, e.g. exports/orders.csv."
+    Received: undefined
+
+      294 |     ]);
+      295 |     expect(patch).toEqual({});
+    > 296 |     expect(errors.objectKey).toBe("Enter the object path, e.g. exports/orders.csv.");
+          |                              ^
+      297 |     expect(errors.rowCap).toMatch(/whole number/i);
+      298 |   });
+      299 |
+
+      at Object.<anonymous> (src/features/sources/editSettings/editSourceSettings.test.ts:296:30)
+
+  ● buildConfigPatch (s3) › asks for the re-read confirmation on a row cap change
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      299 |
+      300 |   it("asks for the re-read confirmation on a row cap change", () => {
+    > 301 |     expect(isShapingPatch({ rowCap: 5 }, type)).toBe(true);
+          |                                                 ^
+      302 |     expect(isShapingPatch({ rowCap: 5 }, "rest_api")).toBe(false);
+      303 |   });
+      304 | });
+
+      at Object.<anonymous> (src/features/sources/editSettings/editSourceSettings.test.ts:301:49)
+
+FAIL src/features/sources/state/sourceSamplesSlice.test.ts
+  ● a source's config is edited › drops the kept sample, so the next editor reads the source again
+
+    TypeError: (0 , sourceSamplesSlice_1.sourceSampleDropped) is not a function
+
+      30 |     const store = makeStore();
+      31 |     await store.dispatch(fetchSourceSample({ sourceId: "s1" }));
+    > 32 |     store.dispatch(sourceSampleDropped("s1"));
+         |                                       ^
+      33 |     expect(store.getState().sourceSamples.entries.s1).toBeUndefined();
+      34 |     await store.dispatch(fetchSourceSample({ sourceId: "s1" }));
+      35 |     expect(fetchMock).toHaveBeenCalledTimes(2);
+
+      at Object.<anonymous> (src/features/sources/state/sourceSamplesSlice.test.ts:32:39)
+
+  ● a source's config is edited › ignores the answer of a request sent before the edit, also after a new request
+
+    TypeError: (0 , sourceSamplesSlice_1.sourceSampleDropped) is not a function
+
+      50 |       const store = makeStore();
+      51 |       const stale = store.dispatch(fetchSourceSample({ sourceId: "s1" }));
+    > 52 |       store.dispatch(sourceSampleDropped("s1"));
+         |                                         ^
+      53 |       fetchMock.mockResolvedValueOnce(sample({ capturedAt: "2026-10-16T12:05:00Z" }));
+      54 |       await store.dispatch(fetchSourceSample({ sourceId: "s1" }));
+      55 |       settle();
+
+      at src/features/sources/state/sourceSamplesSlice.test.ts:52:41
+
+  ● a source's config is edited › ignores the failure of a request sent before the edit, also after a new request
+
+    TypeError: (0 , sourceSamplesSlice_1.sourceSampleDropped) is not a function
+
+      50 |       const store = makeStore();
+      51 |       const stale = store.dispatch(fetchSourceSample({ sourceId: "s1" }));
+    > 52 |       store.dispatch(sourceSampleDropped("s1"));
+         |                                         ^
+      53 |       fetchMock.mockResolvedValueOnce(sample({ capturedAt: "2026-10-16T12:05:00Z" }));
+      54 |       await store.dispatch(fetchSourceSample({ sourceId: "s1" }));
+      55 |       settle();
+
+      at src/features/sources/state/sourceSamplesSlice.test.ts:52:41
+
+  ● a source's config is edited › does not bring a dropped entry back when the old answer arrives
+
+    TypeError: (0 , sourceSamplesSlice_1.sourceSampleDropped) is not a function
+
+      66 |     const store = makeStore();
+      67 |     const stale = store.dispatch(fetchSourceSample({ sourceId: "s1" }));
+    > 68 |     store.dispatch(sourceSampleDropped("s1"));
+         |                                       ^
+      69 |     resolve(sample());
+      70 |     await stale;
+      71 |     expect(store.getState().sourceSamples.entries.s1).toBeUndefined();
+
+      at Object.<anonymous> (src/features/sources/state/sourceSamplesSlice.test.ts:68:39)
+
+
+Test Suites: 2 failed, 1 passed, 3 total
+Tests:       18 failed, 59 passed, 77 total
+Snapshots:   0 total
+Time:        1.464 s
+Ran all test suites matching editSourceSettings.test|sourceSamplesSlice.test.
+exit 1

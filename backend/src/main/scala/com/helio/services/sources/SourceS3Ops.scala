@@ -42,10 +42,7 @@ private[sources] trait SourceS3Ops { self: SourceService =>
     (for {
       keyId  <- payload.accessKeyId.map(_.trim).filter(_.nonEmpty).toRight("accessKeyId is required")
       secret <- payload.secretAccessKey.map(_.trim).filter(_.nonEmpty).toRight("secretAccessKey is required")
-      draft  <- S3SourceConfigPayload.draftConfig(payload)
-      canon  <- draft.endpoint.fold[Either[String, Option[String]]](Right(None))(e => S3ConnectorDriver.validateEndpoint(e).map(Some(_)))
-      config  = draft.copy(endpoint = canon)
-      _      <- S3ConnectorDriver.validateConfig(config)
+      config <- SourceConfigValidation.s3(payload)
       key    <- S3AccessKey.validated(keyId, secret)
     } yield (config, key)).left.map(ServiceError.BadRequest(_))
 

@@ -3,15 +3,15 @@
 
 import { useState } from "react";
 
-import type { RestSource, SqlSource } from "../types/dataSource";
 import {
   buildConfigPatch,
   initEditState,
+  type EditableSource,
   type EditFormState,
   type EditKey,
 } from "./editSourceSettings";
 
-export function useEditSourceSettings(source: RestSource | SqlSource) {
+export function useEditSourceSettings(source: EditableSource) {
   const [state, setState] = useState<EditFormState>(() => initEditState(source));
   const [touched, setTouched] = useState<ReadonlySet<EditKey>>(new Set());
 
@@ -22,7 +22,7 @@ export function useEditSourceSettings(source: RestSource | SqlSource) {
 
   /** A save succeeded (even when the follow-up read failed): the stored config now holds every touched value, so the saved source is the
    *  new baseline and nothing is touched. A later save then sends only what changed since. */
-  function rebase(saved: RestSource | SqlSource) {
+  function rebase(saved: EditableSource) {
     setState(initEditState(saved));
     setTouched(new Set());
   }
