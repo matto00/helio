@@ -8,7 +8,7 @@
 
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import type { HelioApi } from "../helioApi.js";
-import type { ClientCredentialsInput } from "../types.js";
+import type { AuthorizationCodeInput, ClientCredentialsInput } from "../types.js";
 import { HelioApiError } from "../httpClient.js";
 
 function jsonResult(value: unknown): CallToolResult {
@@ -44,8 +44,18 @@ export async function createConnectorHandler(
     apiKeyName?: string;
     apiKeyPlacement?: string;
     clientCredentials?: ClientCredentialsInput;
+    authorizationCode?: AuthorizationCodeInput;
   },
 ): Promise<CallToolResult> {
+  // HEL-2275: the same for a sign-in block.
+  if (input.authorizationCode && input.authType !== "oauth2_authorization_code") {
+    return {
+      content: [
+        { type: "text", text: "authorizationCode requires authType 'oauth2_authorization_code'." },
+      ],
+      isError: true,
+    };
+  }
   // HEL-595: the no-credential path would drop the block silently, so it is refused before any call.
   if (input.clientCredentials && input.authType !== "oauth2_client_credentials") {
     return {
@@ -80,7 +90,13 @@ export async function createConnectorHandler(
       apiKeyName: input.apiKeyName,
       apiKeyPlacement: input.apiKeyPlacement,
       clientCredentials: input.clientCredentials,
+      authorizationCode: input.authorizationCode,
     });
+    const signInNote =
+      input.authType === "oauth2_authorization_code"
+        ? " After the client secret is submitted, the Connector's owner still has to sign in at the " +
+          "provider, on the Connectors page in Helio; no tool can do that for them."
+        : "";
     return {
       ...pending,
       note:
@@ -88,7 +104,8 @@ export async function createConnectorHandler(
         `"${pending.completionUrl}" (opened at your Helio app's own URL) to a human, who must ` +
         `submit the real credential there before this Connector (or any REST source referencing ` +
         `it) can be used. The URL expires at ${pending.expiresAt}; re-run create_connector with ` +
-        "the same name/baseUrl/authType afterwards to mint a fresh one.",
+        "the same name/baseUrl/authType afterwards to mint a fresh one." +
+        signInNote,
     };
   });
 }

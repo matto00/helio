@@ -14,7 +14,8 @@ import spray.json._
  *  present in the request body and set the field themselves.
  *
  *  {{{
- *  { "authType": "none" | "bearer" | "api_key" | "oauth2" | "oauth2_client_credentials",
+ *  { "authType": "none" | "bearer" | "api_key" | "oauth2" | "oauth2_client_credentials" | "oauth2_authorization_code",
+ *    "authorizationCode": { "authorizationUrl", "tokenUrl", "clientId", "scope"?, "clientAuth" },  // only oauth2_authorization_code
  *    "clientCredentials": { "tokenUrl", "clientId", "scope"?, "clientAuth" },  // only oauth2_client_credentials (HEL-595)
  *    "apiKeyName": "<header/query param name>",  // present only when authType = "api_key"
  *    "apiKeyPlacement": "header" | "query",        // present only when authType = "api_key"
@@ -36,8 +37,18 @@ final case class ConnectorAuthShape(
     // HEL-514 D1: the id of the brand the connector was created from (`google_sheets`); `None` for a generic or pre-brand connector.
     brand: Option[String] = None,
     // HEL-595: the sign-in settings of an `oauth2_client_credentials` Connector; `None` for every other auth type and for an incomplete block.
-    clientCredentials: Option[ClientCredentialsSettings] = None
-)
+    clientCredentials: Option[ClientCredentialsSettings] = None,
+    // HEL-2275: the same for an `oauth2_authorization_code` Connector.
+    authorizationCode: Option[AuthorizationCodeSettings] = None
+) {
+
+  /** The settings of the sign-in type this shape names; `None` for every other type and for an incomplete block. */
+  def signInSettings: Option[SignInSettings] = authType match {
+    case ClientCredentialsRules.AuthType => clientCredentials
+    case AuthorizationCodeRules.AuthType => authorizationCode
+    case _                               => None
+  }
+}
 
 object ConnectorAuthShape extends DefaultJsonProtocol {
 
@@ -62,6 +73,7 @@ object ConnectorAuthShape extends DefaultJsonProtocol {
         ++ c.oauthProvider.map("oauthProvider" -> JsString(_))
         ++ c.brand.map("brand" -> JsString(_))
         ++ c.clientCredentials.map("clientCredentials" -> _.toJson)
+        ++ c.authorizationCode.map(AuthorizationCodeSettings.ConfigKey -> _.toJson)
     )
 
     override def read(json: JsValue): ConnectorAuthShape = {
@@ -74,7 +86,8 @@ object ConnectorAuthShape extends DefaultJsonProtocol {
         brand           = obj.fields.get("brand").collect { case JsString(s) => s },
         defaultHeaders  = readDefaultHeaders(obj.fields.get("defaultHeaders")),
         `implicit`      = obj.fields.get("implicit").collect { case JsBoolean(b) => b }.getOrElse(false),
-        clientCredentials = obj.fields.get("clientCredentials").flatMap(ClientCredentialsSettings.fromStored)
+        clientCredentials = obj.fields.get("clientCredentials").flatMap(ClientCredentialsSettings.fromStored),
+        authorizationCode = obj.fields.get(AuthorizationCodeSettings.ConfigKey).flatMap(AuthorizationCodeSettings.fromStored)
       )
     }
   }

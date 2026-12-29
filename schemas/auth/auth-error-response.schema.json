@@ -26,7 +26,8 @@
         "RESET_LINK_EXPIRED",
         "RESET_LINK_USED",
         "RESET_LINK_INVALID",
-        "FEATURE_OFF"
+        "FEATURE_OFF",
+        "SIGN_IN_UNAVAILABLE"
       ]
     }
   },

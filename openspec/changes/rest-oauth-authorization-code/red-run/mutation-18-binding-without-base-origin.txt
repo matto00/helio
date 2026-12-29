@@ -1,0 +1,849 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/rest-oauth-authorization-code/HEL-2275/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/rest-oauth-authorization-code/HEL-2275/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/rest-oauth-authorization-code/HEL-2275/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+16:59:44,610 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+16:59:44,611 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3b4eaf64 - No custom configurators were discovered as a service.
+16:59:44,611 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3b4eaf64 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+16:59:44,611 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3b4eaf64 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+16:59:44,612 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+16:59:44,614 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/rest-oauth-authorization-code/HEL-2275/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+16:59:44,643 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+16:59:44,644 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1b8f2fae - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+16:59:44,645 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+16:59:44,647 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+16:59:44,647 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1b8f2fae - value "plain" substituted for "${LOG_APPENDER}"
+16:59:44,648 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+16:59:44,648 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+16:59:44,648 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+16:59:44,651 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+16:59:44,661 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+16:59:44,661 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+16:59:44,661 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+16:59:44,661 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1b8f2fae - value "INFO" substituted for "${LOG_LEVEL}"
+16:59:44,661 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+16:59:44,661 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1b8f2fae - value "plain" substituted for "${LOG_APPENDER}"
+16:59:44,661 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+16:59:44,661 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@722478bd - End of configuration.
+16:59:44,662 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@6e15e568 - Registering current configuration as safe fallback point
+16:59:44,663 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3b4eaf64 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 51 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+16:59:44.665 INFO  [com-helio-api-ConnectorSignInApiSpec-pekko.actor.default-dispatcher-5] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] ConnectorSignInApiSpec:
+16:59:45.220 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+16:59:45.230 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+16:59:45.231 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+16:59:45.257 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+16:59:45.264 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+16:59:45.264 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+16:59:45.264 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:59:45.264 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+16:59:45.264 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+16:59:45.264 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:59:45.264 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+16:59:45.264 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:59:45.264 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epgprep9322771046977298998 ... ok
+16:59:45.264 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+16:59:45.264 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+16:59:45.271 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+16:59:45.281 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+16:59:45.286 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+16:59:45.287 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+16:59:45.349 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+16:59:45.540 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+16:59:45.545 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+16:59:45.545 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:59:45.545 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+16:59:45.545 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:59:45.545 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epgprep9322771046977298998 -l logfile start
+16:59:45.545 INFO  [initdb:pid(697287)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:59:45.546 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 317d45b3-9e5c-4ed5-b9c1-430a76a69d6c initdb completed in 00:00:00.287
+16:59:45.549 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 317d45b3-9e5c-4ed5-b9c1-430a76a69d6c postmaster started as Process[pid=697923, exitValue="not exited"] on port 40221.  Waiting up to PT10S for server startup to finish.
+16:59:45.565 INFO  [postgres:pid(697923)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 16:59:45.565 PST [697935] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+16:59:45.565 INFO  [postgres:pid(697923)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 16:59:45.565 PST [697935] LOG:  listening on IPv6 address "::1", port 40221
+16:59:45.565 INFO  [postgres:pid(697923)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 16:59:45.565 PST [697935] LOG:  listening on IPv4 address "127.0.0.1", port 40221
+16:59:45.565 INFO  [postgres:pid(697923)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 16:59:45.565 PST [697935] LOG:  listening on Unix socket "/tmp/.s.PGSQL.40221"
+16:59:45.566 INFO  [postgres:pid(697923)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 16:59:45.566 PST [697966] LOG:  database system was shut down at 2026-12-28 16:59:45 PST
+16:59:45.567 INFO  [postgres:pid(697923)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 16:59:45.567 PST [697935] LOG:  database system is ready to accept connections
+16:59:45.653 INFO  [postgres:pid(697923)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+16:59:45.653 INFO  [postgres:pid(697923)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+16:59:45.688 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 317d45b3-9e5c-4ed5-b9c1-430a76a69d6c postmaster startup finished in 00:00:00.140
+16:59:45.779 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:40221/postgres?user=postgres (PostgreSQL 14.10)
+16:59:45.822 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+16:59:45.825 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 168 migrations (execution time 00:00.030s)
+16:59:45.831 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+16:59:45.850 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+16:59:45.854 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+16:59:45.863 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+16:59:45.867 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+16:59:45.871 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+16:59:45.876 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+16:59:45.879 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+16:59:45.883 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+16:59:45.886 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+16:59:45.889 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+16:59:45.893 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+16:59:45.896 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+16:59:45.901 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+16:59:45.903 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+16:59:45.906 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+16:59:45.908 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+16:59:45.911 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+16:59:45.914 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+16:59:45.918 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+16:59:45.921 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+16:59:45.923 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+16:59:45.925 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+16:59:45.928 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+16:59:45.931 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+16:59:45.934 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+16:59:45.937 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+16:59:45.939 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+16:59:45.941 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+16:59:45.943 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+16:59:45.946 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+16:59:45.949 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+16:59:45.951 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+16:59:45.953 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+16:59:45.956 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+16:59:45.965 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+16:59:45.969 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+16:59:45.975 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+16:59:45.982 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+16:59:45.986 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+16:59:45.990 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+16:59:45.992 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+16:59:45.996 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+16:59:45.999 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+16:59:46.002 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+16:59:46.006 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+16:59:46.008 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+16:59:46.010 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+16:59:46.013 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+16:59:46.015 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+16:59:46.017 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+16:59:46.019 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+16:59:46.021 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+16:59:46.022 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+16:59:46.024 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+16:59:46.026 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+16:59:46.028 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+16:59:46.031 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+16:59:46.033 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+16:59:46.035 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+16:59:46.036 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+16:59:46.038 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+16:59:46.040 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+16:59:46.043 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+16:59:46.047 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+16:59:46.049 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+16:59:46.051 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+16:59:46.053 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+16:59:46.054 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+16:59:46.056 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+16:59:46.058 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+16:59:46.059 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+16:59:46.061 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+16:59:46.063 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+16:59:46.064 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+16:59:46.066 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+16:59:46.068 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+16:59:46.070 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+16:59:46.073 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+16:59:46.075 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+16:59:46.078 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+16:59:46.080 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+16:59:46.083 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+16:59:46.086 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+16:59:46.088 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+16:59:46.090 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+16:59:46.092 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+16:59:46.095 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+16:59:46.096 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+16:59:46.098 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+16:59:46.099 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+16:59:46.102 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+16:59:46.106 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+16:59:46.109 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+16:59:46.112 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+16:59:46.114 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+16:59:46.123 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+16:59:46.145 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+16:59:46.147 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+16:59:46.149 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+16:59:46.153 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+16:59:46.162 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+16:59:46.165 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+16:59:46.167 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+16:59:46.170 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+16:59:46.171 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+16:59:46.174 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+16:59:46.176 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+16:59:46.178 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+16:59:46.182 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+16:59:46.184 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+16:59:46.186 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+16:59:46.188 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+16:59:46.191 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+16:59:46.192 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+16:59:46.194 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+16:59:46.200 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+16:59:46.202 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+16:59:46.205 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+16:59:46.209 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+16:59:46.210 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+16:59:46.212 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+16:59:46.214 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+16:59:46.216 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+16:59:46.218 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+16:59:46.218 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+16:59:46.221 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+16:59:46.222 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+16:59:46.224 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+16:59:46.226 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+16:59:46.228 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+16:59:46.229 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+16:59:46.231 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+16:59:46.232 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+16:59:46.234 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+16:59:46.236 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+16:59:46.240 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+16:59:46.242 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+16:59:46.244 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+16:59:46.248 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+16:59:46.252 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+16:59:46.254 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+16:59:46.258 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+16:59:46.260 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+16:59:46.261 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+16:59:46.264 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+16:59:46.265 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+16:59:46.266 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+16:59:46.269 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+16:59:46.272 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+16:59:46.274 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+16:59:46.277 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+16:59:46.279 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+16:59:46.282 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+16:59:46.284 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+16:59:46.286 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+16:59:46.288 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+16:59:46.289 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+16:59:46.290 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+16:59:46.292 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+16:59:46.293 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+16:59:46.296 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+16:59:46.302 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+16:59:46.306 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+16:59:46.308 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+16:59:46.311 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+16:59:46.315 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+16:59:46.317 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+16:59:46.318 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+16:59:46.320 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+16:59:46.326 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "171 - add twitch source"
+16:59:46.332 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "172 - webhook incremental sync"
+16:59:46.336 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "173 - add webhook signing secrets"
+16:59:46.343 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "174 - delete unread node snapshots"
+16:59:46.347 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "175 - add snowflake source type"
+16:59:46.348 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "177 - add connector oauth sign in"
+16:59:46.355 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 168 migrations to schema "public", now at version v177 (execution time 00:00.163s)
+16:59:46.359 INFO  [postgres:pid(697923)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 16:59:46.359 PST [697935] LOG:  received fast shutdown request
+16:59:46.359 INFO  [postgres:pid(697923)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 16:59:46.359 PST [697935] LOG:  aborting any active transactions
+16:59:46.459 INFO  [pg_ctl:pid(698557)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+16:59:46.460 INFO  [pg_ctl:pid(698557)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+16:59:46.460 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 317d45b3-9e5c-4ed5-b9c1-430a76a69d6c shut down postmaster in 00:00:00.102
+16:59:46.460 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/epgprep9322771046977298998
+16:59:46.511 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - df2c88dc-c78b-4173-baaf-c8f20aa96a3d postmaster started as Process[pid=698560, exitValue="not exited"] on port 33383.  Waiting up to PT10S for server startup to finish.
+16:59:46.527 INFO  [postgres:pid(698560)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-28 16:59:46.527 PST [698563] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+16:59:46.527 INFO  [postgres:pid(698560)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 16:59:46.527 PST [698563] LOG:  listening on IPv6 address "::1", port 33383
+16:59:46.527 INFO  [postgres:pid(698560)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 16:59:46.527 PST [698563] LOG:  listening on IPv4 address "127.0.0.1", port 33383
+16:59:46.527 INFO  [postgres:pid(698560)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 16:59:46.527 PST [698563] LOG:  listening on Unix socket "/tmp/.s.PGSQL.33383"
+16:59:46.528 INFO  [postgres:pid(698560)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 16:59:46.528 PST [698564] LOG:  database system was shut down at 2026-12-28 16:59:46 PST
+16:59:46.529 INFO  [postgres:pid(698560)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 16:59:46.529 PST [698563] LOG:  database system is ready to accept connections
+16:59:46.615 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - df2c88dc-c78b-4173-baaf-c8f20aa96a3d postmaster startup finished in 00:00:00.105
+16:59:46.615 INFO  [postgres:pid(698560)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+16:59:46.615 INFO  [postgres:pid(698560)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+16:59:46.632 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:33383/postgres?user=postgres (PostgreSQL 14.10)
+16:59:46.647 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 168 migrations (execution time 00:00.010s)
+16:59:46.651 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": 177
+16:59:46.651 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+[info] a sign-in Connector
+16:59:47.023 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:59:47.023 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:59:47.190 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:59:47.194 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:59:47.247 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:59:47.248 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:59:47.248 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:59:47.249 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:59:47.890 WARN  [com-helio-api-ConnectorSignInApiSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.ContentSourceSupport$ - Could not resolve host 'token.example.test'
+java.net.UnknownHostException: token.example.test: Name or service not known
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method)
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Inet6AddressImpl.java:52)
+	at java.base/java.net.InetAddress$PlatformResolver.lookupByName(InetAddress.java:1211)
+	at java.base/java.net.InetAddress.getAddressesFromNameService(InetAddress.java:1828)
+	at java.base/java.net.InetAddress$NameServiceAddresses.get(InetAddress.java:1139)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1818)
+	at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1688)
+	at com.helio.services.sources.ContentSourceSupport$.$anonfun$defaultResolveHost$1(ContentSourceSupport.scala:87)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.services.sources.ContentSourceSupport$.defaultResolveHost(ContentSourceSupport.scala:87)
+	at com.helio.api.ApiRoutes$.$anonfun$$lessinit$greater$default$23$1(ApiRoutes.scala:79)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost(ContentSourceEgressOps.scala:101)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost$(ContentSourceEgressOps.scala:95)
+	at com.helio.services.sources.ContentSourceSupport$.checkResolvedHost(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress(ContentSourceEgressOps.scala:82)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress$(ContentSourceEgressOps.scala:70)
+	at com.helio.services.sources.ContentSourceSupport$.checkEgress(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ConnectorEntityService.checkCreateTimeEgress(ConnectorEntityService.scala:350)
+	at com.helio.services.sources.ConnectorEntityService.$anonfun$signIn$1(ConnectorEntityService.scala:51)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$checkCreate$4(SignInConnectorOps.scala:37)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$checkCreate$1(SignInConnectorOps.scala:36)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.checkCreate(SignInConnectorOps.scala:35)
+	at com.helio.services.sources.ConnectorEntityService.signInConfig$lzycompute$1(ConnectorEntityService.scala:97)
+	at com.helio.services.sources.ConnectorEntityService.signInConfig$1(ConnectorEntityService.scala:96)
+	at com.helio.services.sources.ConnectorEntityService.createChecked(ConnectorEntityService.scala:110)
+	at com.helio.services.sources.ConnectorEntityService.$anonfun$create$4(ConnectorEntityService.scala:78)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+16:59:47.896 WARN  [com-helio-api-ConnectorSignInApiSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.ContentSourceSupport$ - Could not resolve host 'api.example.test'
+java.net.UnknownHostException: api.example.test: Name or service not known
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method)
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Inet6AddressImpl.java:52)
+	at java.base/java.net.InetAddress$PlatformResolver.lookupByName(InetAddress.java:1211)
+	at java.base/java.net.InetAddress.getAddressesFromNameService(InetAddress.java:1828)
+	at java.base/java.net.InetAddress$NameServiceAddresses.get(InetAddress.java:1139)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1818)
+	at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1688)
+	at com.helio.services.sources.ContentSourceSupport$.$anonfun$defaultResolveHost$1(ContentSourceSupport.scala:87)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.services.sources.ContentSourceSupport$.defaultResolveHost(ContentSourceSupport.scala:87)
+	at com.helio.api.ApiRoutes$.$anonfun$$lessinit$greater$default$23$1(ApiRoutes.scala:79)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost(ContentSourceEgressOps.scala:101)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost$(ContentSourceEgressOps.scala:95)
+	at com.helio.services.sources.ContentSourceSupport$.checkResolvedHost(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress(ContentSourceEgressOps.scala:82)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress$(ContentSourceEgressOps.scala:70)
+	at com.helio.services.sources.ContentSourceSupport$.checkEgress(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ConnectorEntityService.checkCreateTimeEgress(ConnectorEntityService.scala:350)
+	at com.helio.services.sources.ConnectorEntityService.createChecked(ConnectorEntityService.scala:118)
+	at com.helio.services.sources.ConnectorEntityService.$anonfun$create$4(ConnectorEntityService.scala:78)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should be created, needing a sign-in, with the secret in no answer
+[info] - should refuse an http authorization URL
+[info] - should refuse a fragment
+[info] - should refuse user info
+[info] - should refuse redirect_uri in the query
+[info] - should refuse an encoded reserved name
+[info] - should refuse a reserved name in capitals
+[info] - should refuse an unknown key
+[info] - should refuse no token URL
+[info] - should answer the redirect address from the server's settings, to a session and to an access token
+[info] start
+[info] - should build the authorization URL with the stored query, a state, PKCE and the configured redirect address, whatever Host says
+[info] - should refuse an access token, another user, another auth type and a pending Connector, and write no state
+[info] a sign-in
+[info] - should not start from a stored authorization URL that is not https
+16:59:49.266 WARN  [com-helio-api-ConnectorSignInApiSpec-pekko.actor.default-dispatcher-6] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=3e1c59fa-f717-4d3d-b22a-c75273cc5503 host=token.fake.test status=400
+[info] - should send the code only to the token URL of the Connector its state names
+[info] the callback
+[info] - should store the sign-in once, and answer a reused state with invalid_state
+[info] - should answer no-store and no-referrer and redirect only to the app
+[info] - should leave a state alone for another user's browser, and for no session
+[info] - should refuse an expired state and an unknown one
+16:59:49.961 WARN  [com-helio-api-ConnectorSignInApiSpec-pekko.actor.default-dispatcher-10] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=dc36b944-9cbf-4765-a653-91f67c01255f host=token.fake.test status=401
+[info] - should answer a declined consent, a provider error and a refused client with fixed statuses
+[info] - should refuse a state whose Connector settings changed since start
+[info] a signed-in Connector
+[info] - should read with the owner's token, and stop after disconnect with no row left
+16:59:50.543 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:59:50.543 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:59:50.551 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:59:50.551 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:59:50.553 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:59:50.553 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:59:50.553 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:59:50.553 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:59:50.893 WARN  [com-helio-api-ConnectorSignInApiSpec-pekko.actor.default-dispatcher-10] c.h.s.sources.ContentSourceSupport$ - Could not resolve host 'token.fake.test'
+java.net.UnknownHostException: token.fake.test: Name or service not known
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method)
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Inet6AddressImpl.java:52)
+	at java.base/java.net.InetAddress$PlatformResolver.lookupByName(InetAddress.java:1211)
+	at java.base/java.net.InetAddress.getAddressesFromNameService(InetAddress.java:1828)
+	at java.base/java.net.InetAddress$NameServiceAddresses.get(InetAddress.java:1139)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1818)
+	at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1688)
+	at com.helio.services.sources.ContentSourceSupport$.$anonfun$defaultResolveHost$1(ContentSourceSupport.scala:87)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.services.sources.ContentSourceSupport$.defaultResolveHost(ContentSourceSupport.scala:87)
+	at com.helio.api.ApiRoutes$.$anonfun$$lessinit$greater$default$23$1(ApiRoutes.scala:79)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost(ContentSourceEgressOps.scala:101)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost$(ContentSourceEgressOps.scala:95)
+	at com.helio.services.sources.ContentSourceSupport$.checkResolvedHost(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress(ContentSourceEgressOps.scala:82)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress$(ContentSourceEgressOps.scala:70)
+	at com.helio.services.sources.ContentSourceSupport$.checkEgress(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ConnectorEntityService.checkCreateTimeEgress(ConnectorEntityService.scala:350)
+	at com.helio.services.sources.ConnectorEntityService.$anonfun$signIn$1(ConnectorEntityService.scala:51)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$rotate$18(SignInConnectorOps.scala:141)
+	at scala.Option.fold(Option.scala:263)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$rotate$16(SignInConnectorOps.scala:141)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$rotate$14(SignInConnectorOps.scala:140)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$rotate$12(SignInConnectorOps.scala:139)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$rotate$9(SignInConnectorOps.scala:138)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$rotate$6(SignInConnectorOps.scala:137)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.rotate(SignInConnectorOps.scala:136)
+	at com.helio.services.sources.ConnectorEntityService.$anonfun$rotateCredential$1(ConnectorEntityService.scala:267)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should keep the sign-in for a new secret alone, and lose it with its tokens when the settings change
+16:59:51.071 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:59:51.071 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:59:51.078 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:59:51.079 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:59:51.080 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:59:51.080 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:59:51.080 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:59:51.080 WARN  [pool-1-thread-1-ScalaTest-running-ConnectorSignInApiSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:59:51.146 WARN  [com-helio-api-ConnectorSignInApiSpec-pekko.actor.default-dispatcher-10] c.h.s.sources.ContentSourceSupport$ - Could not resolve host 'other.fake.test'
+java.net.UnknownHostException: other.fake.test: Name or service not known
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method)
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Inet6AddressImpl.java:52)
+	at java.base/java.net.InetAddress$PlatformResolver.lookupByName(InetAddress.java:1211)
+	at java.base/java.net.InetAddress.getAddressesFromNameService(InetAddress.java:1828)
+	at java.base/java.net.InetAddress$NameServiceAddresses.get(InetAddress.java:1139)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1818)
+	at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1688)
+	at com.helio.services.sources.ContentSourceSupport$.$anonfun$defaultResolveHost$1(ContentSourceSupport.scala:87)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.services.sources.ContentSourceSupport$.defaultResolveHost(ContentSourceSupport.scala:87)
+	at com.helio.api.ApiRoutes$.$anonfun$$lessinit$greater$default$23$1(ApiRoutes.scala:79)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost(ContentSourceEgressOps.scala:101)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost$(ContentSourceEgressOps.scala:95)
+	at com.helio.services.sources.ContentSourceSupport$.checkResolvedHost(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress(ContentSourceEgressOps.scala:82)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress$(ContentSourceEgressOps.scala:70)
+	at com.helio.services.sources.ContentSourceSupport$.checkEgress(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ConnectorEntityService.checkCreateTimeEgress(ConnectorEntityService.scala:350)
+	at com.helio.services.sources.ConnectorEntityService.$anonfun$signIn$1(ConnectorEntityService.scala:51)
+	at scala.Option.fold(Option.scala:263)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$rotate$14(SignInConnectorOps.scala:140)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$rotate$12(SignInConnectorOps.scala:139)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$rotate$9(SignInConnectorOps.scala:138)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$rotate$6(SignInConnectorOps.scala:137)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.rotate(SignInConnectorOps.scala:136)
+	at com.helio.services.sources.ConnectorEntityService.$anonfun$rotateCredential$1(ConnectorEntityService.scala:267)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should lose the sign-in and its tokens when re-keyed to another base URL *** FAILED ***
+[info]   1 was not equal to 0 (ConnectorSignInApiSpec.scala:247)
+[info] - should leave no grant, state or token row when changed to no authentication
+16:59:51.471 WARN  [com-helio-api-ConnectorSignInApiSpec-pekko.actor.default-dispatcher-10] c.h.s.sources.ContentSourceSupport$ - Could not resolve host 'token.example.test'
+java.net.UnknownHostException: token.example.test
+	at java.base/java.net.InetAddress$CachedLookup.get(InetAddress.java:988)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1818)
+	at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1688)
+	at com.helio.services.sources.ContentSourceSupport$.$anonfun$defaultResolveHost$1(ContentSourceSupport.scala:87)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.services.sources.ContentSourceSupport$.defaultResolveHost(ContentSourceSupport.scala:87)
+	at com.helio.api.ApiRoutes$.$anonfun$$lessinit$greater$default$23$1(ApiRoutes.scala:79)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost(ContentSourceEgressOps.scala:101)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost$(ContentSourceEgressOps.scala:95)
+	at com.helio.services.sources.ContentSourceSupport$.checkResolvedHost(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress(ContentSourceEgressOps.scala:82)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress$(ContentSourceEgressOps.scala:70)
+	at com.helio.services.sources.ContentSourceSupport$.checkEgress(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ConnectorEntityService.checkCreateTimeEgress(ConnectorEntityService.scala:350)
+	at com.helio.services.sources.ConnectorEntityService.$anonfun$signIn$1(ConnectorEntityService.scala:51)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$checkCreate$4(SignInConnectorOps.scala:37)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$checkCreate$1(SignInConnectorOps.scala:36)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.checkCreate(SignInConnectorOps.scala:35)
+	at com.helio.services.sources.ConnectorEntityService.signInConfig$lzycompute$1(ConnectorEntityService.scala:97)
+	at com.helio.services.sources.ConnectorEntityService.signInConfig$1(ConnectorEntityService.scala:96)
+	at com.helio.services.sources.ConnectorEntityService.createChecked(ConnectorEntityService.scala:110)
+	at com.helio.services.sources.ConnectorEntityService.$anonfun$create$4(ConnectorEntityService.scala:78)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+16:59:51.471 WARN  [com-helio-api-ConnectorSignInApiSpec-pekko.actor.default-dispatcher-10] c.h.s.sources.ContentSourceSupport$ - Could not resolve host 'api.example.test'
+java.net.UnknownHostException: api.example.test
+	at java.base/java.net.InetAddress$CachedLookup.get(InetAddress.java:988)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1818)
+	at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1688)
+	at com.helio.services.sources.ContentSourceSupport$.$anonfun$defaultResolveHost$1(ContentSourceSupport.scala:87)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.services.sources.ContentSourceSupport$.defaultResolveHost(ContentSourceSupport.scala:87)
+	at com.helio.api.ApiRoutes$.$anonfun$$lessinit$greater$default$23$1(ApiRoutes.scala:79)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost(ContentSourceEgressOps.scala:101)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost$(ContentSourceEgressOps.scala:95)
+	at com.helio.services.sources.ContentSourceSupport$.checkResolvedHost(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress(ContentSourceEgressOps.scala:82)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress$(ContentSourceEgressOps.scala:70)
+	at com.helio.services.sources.ContentSourceSupport$.checkEgress(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ConnectorEntityService.checkCreateTimeEgress(ConnectorEntityService.scala:350)
+	at com.helio.services.sources.ConnectorEntityService.createChecked(ConnectorEntityService.scala:118)
+	at com.helio.services.sources.ConnectorEntityService.$anonfun$create$4(ConnectorEntityService.scala:78)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+16:59:51.599 WARN  [com-helio-api-ConnectorSignInApiSpec-pekko.actor.default-dispatcher-10] c.h.s.sources.ContentSourceSupport$ - Could not resolve host 'token.example.test'
+java.net.UnknownHostException: token.example.test
+	at java.base/java.net.InetAddress$CachedLookup.get(InetAddress.java:988)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1818)
+	at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1688)
+	at com.helio.services.sources.ContentSourceSupport$.$anonfun$defaultResolveHost$1(ContentSourceSupport.scala:87)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.services.sources.ContentSourceSupport$.defaultResolveHost(ContentSourceSupport.scala:87)
+	at com.helio.api.ApiRoutes$.$anonfun$$lessinit$greater$default$23$1(ApiRoutes.scala:79)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost(ContentSourceEgressOps.scala:101)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost$(ContentSourceEgressOps.scala:95)
+	at com.helio.services.sources.ContentSourceSupport$.checkResolvedHost(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress(ContentSourceEgressOps.scala:82)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress$(ContentSourceEgressOps.scala:70)
+	at com.helio.services.sources.ContentSourceSupport$.checkEgress(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ConnectorEntityService.checkCreateTimeEgress(ConnectorEntityService.scala:350)
+	at com.helio.services.sources.ConnectorEntityService.$anonfun$signIn$1(ConnectorEntityService.scala:51)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$rotate$18(SignInConnectorOps.scala:141)
+	at scala.Option.fold(Option.scala:263)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$rotate$16(SignInConnectorOps.scala:141)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$rotate$14(SignInConnectorOps.scala:140)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$rotate$12(SignInConnectorOps.scala:139)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$rotate$9(SignInConnectorOps.scala:138)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.$anonfun$rotate$6(SignInConnectorOps.scala:137)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.SignInConnectorOps.rotate(SignInConnectorOps.scala:136)
+	at com.helio.services.sources.ConnectorEntityService.$anonfun$rotateCredential$1(ConnectorEntityService.scala:267)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should refuse a PATCH that moves an address, and a move by an access token
+[info] - should leave no grant, state or token row when deleted
+[info] an agent
+16:59:51.879 WARN  [com-helio-api-ConnectorSignInApiSpec-pekko.actor.default-dispatcher-10] c.h.s.sources.ContentSourceSupport$ - Could not resolve host 'api.example.test'
+java.net.UnknownHostException: api.example.test
+	at java.base/java.net.InetAddress$CachedLookup.get(InetAddress.java:988)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1818)
+	at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1688)
+	at com.helio.services.sources.ContentSourceSupport$.$anonfun$defaultResolveHost$1(ContentSourceSupport.scala:87)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.services.sources.ContentSourceSupport$.defaultResolveHost(ContentSourceSupport.scala:87)
+	at com.helio.api.ApiRoutes$.$anonfun$$lessinit$greater$default$23$1(ApiRoutes.scala:79)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost(ContentSourceEgressOps.scala:101)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost$(ContentSourceEgressOps.scala:95)
+	at com.helio.services.sources.ContentSourceSupport$.checkResolvedHost(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress(ContentSourceEgressOps.scala:82)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress$(ContentSourceEgressOps.scala:70)
+	at com.helio.services.sources.ContentSourceSupport$.checkEgress(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ConnectorCompletionService.egress(ConnectorCompletionService.scala:90)
+	at com.helio.services.sources.ConnectorCompletionService.$anonfun$withSignInSettings$2(ConnectorCompletionService.scala:79)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.ConnectorCompletionService.withSignInSettings(ConnectorCompletionService.scala:78)
+	at com.helio.services.sources.ConnectorCompletionService.createOrRemintPending(ConnectorCompletionService.scala:59)
+	at com.helio.api.routes.sources.ConnectorPendingRoutes.mint(ConnectorCompletionRoutes.scala:154)
+	at com.helio.api.routes.sources.ConnectorPendingRoutes.$anonfun$routes$19(ConnectorCompletionRoutes.scala:131)
+	at org.apache.pekko.http.scaladsl.server.util.ApplyConverterInstances$$anon$1.$anonfun$apply$1(ApplyConverterInstances.scala:23)
+	at org.apache.pekko.http.scaladsl.server.ConjunctionMagnet$$anon$2.$anonfun$apply$3(Directive.scala:255)
+	at org.apache.pekko.http.scaladsl.server.directives.BasicDirectives.$anonfun$mapRouteResult$2(BasicDirectives.scala:80)
+	at org.apache.pekko.http.scaladsl.server.directives.FutureDirectives.$anonfun$onComplete$3(FutureDirectives.scala:47)
+	at org.apache.pekko.http.scaladsl.util.FastFuture$.transformWith$extension(FastFuture.scala:45)
+	at org.apache.pekko.http.scaladsl.server.directives.FutureDirectives.$anonfun$onComplete$2(FutureDirectives.scala:47)
+	at org.apache.pekko.http.scaladsl.server.directives.BasicDirectives.$anonfun$textract$2(BasicDirectives.scala:173)
+	at org.apache.pekko.http.scaladsl.server.directives.BasicDirectives.$anonfun$mapRouteResult$2(BasicDirectives.scala:80)
+	at org.apache.pekko.http.scaladsl.server.directives.BasicDirectives.$anonfun$textract$2(BasicDirectives.scala:173)
+	at org.apache.pekko.http.scaladsl.server.directives.BasicDirectives.$anonfun$mapRequestContext$2(BasicDirectives.scala:55)
+	at org.apache.pekko.http.scaladsl.server.directives.BasicDirectives.$anonfun$textract$2(BasicDirectives.scala:173)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$2(RouteConcatenation.scala:58)
+	at org.apache.pekko.http.scaladsl.util.FastFuture$.flatMap$extension(FastFuture.scala:49)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.directives.FutureDirectives.$anonfun$onComplete$3(FutureDirectives.scala:47)
+	at org.apache.pekko.http.scaladsl.util.FastFuture$.$anonfun$transformWith$1(FastFuture.scala:45)
+	at org.apache.pekko.http.scaladsl.util.FastFuture$.strictTransform$1(FastFuture.scala:49)
+	at org.apache.pekko.http.scaladsl.util.FastFuture$.$anonfun$transformWith$3(FastFuture.scala:59)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+16:59:51.879 WARN  [com-helio-api-ConnectorSignInApiSpec-pekko.actor.default-dispatcher-10] c.h.s.sources.ContentSourceSupport$ - Could not resolve host 'token.example.test'
+java.net.UnknownHostException: token.example.test
+	at java.base/java.net.InetAddress$CachedLookup.get(InetAddress.java:988)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1818)
+	at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1688)
+	at com.helio.services.sources.ContentSourceSupport$.$anonfun$defaultResolveHost$1(ContentSourceSupport.scala:87)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.services.sources.ContentSourceSupport$.defaultResolveHost(ContentSourceSupport.scala:87)
+	at com.helio.api.ApiRoutes$.$anonfun$$lessinit$greater$default$23$1(ApiRoutes.scala:79)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost(ContentSourceEgressOps.scala:101)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost$(ContentSourceEgressOps.scala:95)
+	at com.helio.services.sources.ContentSourceSupport$.checkResolvedHost(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress(ContentSourceEgressOps.scala:82)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress$(ContentSourceEgressOps.scala:70)
+	at com.helio.services.sources.ContentSourceSupport$.checkEgress(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ConnectorCompletionService.egress(ConnectorCompletionService.scala:90)
+	at com.helio.services.sources.ConnectorCompletionService.$anonfun$withSignInSettings$3(ConnectorCompletionService.scala:80)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.ConnectorCompletionService.$anonfun$withSignInSettings$2(ConnectorCompletionService.scala:79)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.services.sources.ConnectorCompletionService.withSignInSettings(ConnectorCompletionService.scala:78)
+	at com.helio.services.sources.ConnectorCompletionService.createOrRemintPending(ConnectorCompletionService.scala:59)
+	at com.helio.api.routes.sources.ConnectorPendingRoutes.mint(ConnectorCompletionRoutes.scala:154)
+	at com.helio.api.routes.sources.ConnectorPendingRoutes.$anonfun$routes$19(ConnectorCompletionRoutes.scala:131)
+	at org.apache.pekko.http.scaladsl.server.util.ApplyConverterInstances$$anon$1.$anonfun$apply$1(ApplyConverterInstances.scala:23)
+	at org.apache.pekko.http.scaladsl.server.ConjunctionMagnet$$anon$2.$anonfun$apply$3(Directive.scala:255)
+	at org.apache.pekko.http.scaladsl.server.directives.BasicDirectives.$anonfun$mapRouteResult$2(BasicDirectives.scala:80)
+	at org.apache.pekko.http.scaladsl.server.directives.FutureDirectives.$anonfun$onComplete$3(FutureDirectives.scala:47)
+	at org.apache.pekko.http.scaladsl.util.FastFuture$.transformWith$extension(FastFuture.scala:45)
+	at org.apache.pekko.http.scaladsl.server.directives.FutureDirectives.$anonfun$onComplete$2(FutureDirectives.scala:47)
+	at org.apache.pekko.http.scaladsl.server.directives.BasicDirectives.$anonfun$textract$2(BasicDirectives.scala:173)
+	at org.apache.pekko.http.scaladsl.server.directives.BasicDirectives.$anonfun$mapRouteResult$2(BasicDirectives.scala:80)
+	at org.apache.pekko.http.scaladsl.server.directives.BasicDirectives.$anonfun$textract$2(BasicDirectives.scala:173)
+	at org.apache.pekko.http.scaladsl.server.directives.BasicDirectives.$anonfun$mapRequestContext$2(BasicDirectives.scala:55)
+	at org.apache.pekko.http.scaladsl.server.directives.BasicDirectives.$anonfun$textract$2(BasicDirectives.scala:173)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$2(RouteConcatenation.scala:58)
+	at org.apache.pekko.http.scaladsl.util.FastFuture$.flatMap$extension(FastFuture.scala:49)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.RouteConcatenation$RouteWithConcatenation.$anonfun$$tilde$1(RouteConcatenation.scala:55)
+	at org.apache.pekko.http.scaladsl.server.directives.FutureDirectives.$anonfun$onComplete$3(FutureDirectives.scala:47)
+	at org.apache.pekko.http.scaladsl.util.FastFuture$.$anonfun$transformWith$1(FastFuture.scala:45)
+	at org.apache.pekko.http.scaladsl.util.FastFuture$.strictTransform$1(FastFuture.scala:49)
+	at org.apache.pekko.http.scaladsl.util.FastFuture$.$anonfun$transformWith$3(FastFuture.scala:59)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should prepare a sign-in Connector, and the person's lookup shows all three origins and the redirect address
+16:59:51.928 INFO  [postgres:pid(698560)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 16:59:51.928 PST [698563] LOG:  received fast shutdown request
+16:59:51.929 INFO  [postgres:pid(698560)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-28 16:59:51.928 PST [698563] LOG:  aborting any active transactions
+16:59:52.029 INFO  [pg_ctl:pid(698958)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+16:59:52.029 INFO  [pg_ctl:pid(698958)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+16:59:52.029 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - df2c88dc-c78b-4173-baaf-c8f20aa96a3d shut down postmaster in 00:00:00.102
+16:59:52.071 INFO  [com-helio-api-ConnectorSignInApiSpec-pekko.actor.default-dispatcher-10] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SignInBindingSpec:
+[info] the sign-in binding
+[info] - should change with the authorization URL
+[info] - should change with the token URL
+[info] - should change with the client ID
+[info] - should change with the scope
+[info] - should change with the base URL's origin *** FAILED ***
+[info]   "17a2a3aa3749c53f56816d8e42b47a586dc9a6e234a5de6fda95f728035fac15" was equal to "17a2a3aa3749c53f56816d8e42b47a586dc9a6e234a5de6fda95f728035fac15" (SignInBindingSpec.scala:25)
+[info] - should stay for another path on the same origin, and for another way of sending the client secret
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 8 seconds, 429 milliseconds.
+[info] Total number of tests run: 33
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 31, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.ConnectorSignInApiSpec
+[error] 	com.helio.domain.connectors.SignInBindingSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 10 s, cache 93%, 27 disk cache hits, 2 onsite tasks

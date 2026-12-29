@@ -23,8 +23,10 @@
 
 import { isAxiosError } from "axios";
 import { type FormEvent, useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
+import { AUTHORIZATION_CODE } from "../authorizationCode";
+import { CLIENT_CREDENTIALS } from "../clientCredentials";
 import { useNoReferrer } from "../../../hosting/useNoReferrer";
 import { TextField } from "../../../shared/ui/index";
 import { OrbitMark } from "../../../shared/chrome/OrbitMark";
@@ -34,7 +36,7 @@ import {
 } from "../services/connectorCompletionService";
 import "../../auth/ui/auth.css";
 import "./ConnectorCompletionPage.css";
-import { ClientCredentialsDestinations, describedByRows } from "./ClientCredentialsDestinations";
+import { describedByRows, SignInDestinations } from "./SignInDestinations";
 
 type ShapeStatus =
   | { kind: "loading" }
@@ -44,6 +46,8 @@ type ShapeStatus =
       destination?: string;
       clientId?: string;
       apiDestination?: string;
+      authorizationDestination?: string;
+      redirectAddress?: string;
     }
   | { kind: "error" }
   | { kind: "busy" };
@@ -98,9 +102,7 @@ function CompletionForm({ token }: { token: string }) {
     let cancelled = false;
     getPendingConnectorAuthShape(token)
       .then((result) => {
-        const { authType, destination, clientId, apiDestination } = result;
-        if (!cancelled)
-          setShape({ kind: "loaded", authType, destination, clientId, apiDestination });
+        if (!cancelled) setShape({ kind: "loaded", ...result });
       })
       .catch((failure: unknown) => {
         if (!cancelled) setShape(isTooManyRequests(failure) ? { kind: "busy" } : { kind: "error" });
@@ -127,9 +129,19 @@ function CompletionForm({ token }: { token: string }) {
 
   // HEL-595: the person typing a client secret chose neither where it goes nor where the access token goes, so the page says both, and
   // asks for nothing when it cannot.
+  // HEL-2275: the same for a sign-in connector, which also needs where the person signs in and the address to register.
+  const signsInAtProvider = shape.kind === "loaded" && shape.authType === AUTHORIZATION_CODE;
   const signIn =
-    shape.kind === "loaded" && shape.authType === "oauth2_client_credentials" ? shape : null;
-  const unusable = signIn !== null && !(signIn.destination && signIn.apiDestination);
+    shape.kind === "loaded" && (shape.authType === CLIENT_CREDENTIALS || signsInAtProvider)
+      ? shape
+      : null;
+  const unusable =
+    signIn !== null &&
+    !(
+      signIn.destination &&
+      signIn.apiDestination &&
+      (!signsInAtProvider || (signIn.authorizationDestination && signIn.redirectAddress))
+    );
   const credentialLabel = signIn
     ? "Client secret"
     : shape.kind === "loaded" && shape.authType === "api_key"
@@ -149,6 +161,11 @@ function CompletionForm({ token }: { token: string }) {
         {!token ? (
           <p className="auth-card__subtitle">
             This link is missing its completion token. Open the original link again.
+          </p>
+        ) : submitStatus === "success" && signsInAtProvider ? (
+          <p className="auth-card__subtitle">
+            Client secret saved. To finish, the connector&apos;s owner signs in on the{" "}
+            <Link to="/connectors">Connectors page</Link> in Helio.
           </p>
         ) : submitStatus === "success" ? (
           <p className="auth-card__subtitle">
@@ -189,10 +206,14 @@ function CompletionForm({ token }: { token: string }) {
             </p>
             <form onSubmit={(e) => void handleSubmit(e)} noValidate>
               {signIn?.destination && signIn.apiDestination ? (
-                <ClientCredentialsDestinations
+                <SignInDestinations
                   id="completion-destination"
+                  authorizationDestination={
+                    signsInAtProvider ? signIn.authorizationDestination : undefined
+                  }
                   secretDestination={signIn.destination}
                   tokenDestination={signIn.apiDestination}
+                  redirectAddress={signsInAtProvider ? signIn.redirectAddress : undefined}
                   clientId={signIn.clientId ?? ""}
                 />
               ) : (
@@ -213,7 +234,7 @@ function CompletionForm({ token }: { token: string }) {
                   autoComplete="off"
                   aria-describedby={
                     signIn
-                      ? describedByRows("completion-destination")
+                      ? describedByRows("completion-destination", signsInAtProvider)
                       : destination
                         ? "completion-destination"
                         : undefined

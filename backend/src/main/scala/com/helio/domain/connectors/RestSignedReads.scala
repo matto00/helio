@@ -67,13 +67,13 @@ private[connectors] trait RestSignedReads { self: RestApiConnectorDriver =>
     signedRead(config, resolveContext, reads, page.mayRepeat _, page.timeLeft _)(page.send)
   }
 
-  /** The connection test of a resolved Connector. For a client-credentials one its limit covers the token fetch and the repeat too; every
+  /** The connection test of a resolved Connector. For one that signs in at a token URL its limit covers the token fetch and the repeat too; every
    *  other auth type is tested as before. */
   protected def signedTest(config: RestApiConfig, resolveContext: ConnectorResolveContext, limit: Long): Future[Either[String, Unit]] =
     resolver.resolveConnector(config.connectorId, resolveContext).flatMap {
       case Left(err) => Future.successful(Left(err))
       case Right(connector) =>
-        val signsIn  = ConnectorAuthShape.parse(connector.config).authType == ClientCredentialsRules.AuthType
+        val signsIn  = SignInRules.isSignInType(ConnectorAuthShape.parse(connector.config).authType)
         val deadline = connectionTestDeadline.fromNow
         def left     = if (signsIn) deadline.timeLeft else connectionTestDeadline
         def test(request: HttpRequest): Future[Either[String, Unit]] =

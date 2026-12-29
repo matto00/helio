@@ -233,14 +233,8 @@ The `twitch` kind (HEL-2257) is `oauth2` with no Connector: `services/twitch/` h
 database lease (one refresh at a time across instances) and validates it hourly, `TwitchConnectorDriver` reads with it, and every
 request goes through `TwitchHttp` over `PinnedExchange`. Its texts are `TwitchMessages`; the flag is `twitchSource`.
 
-`oauth2_client_credentials` (HEL-595, REST only) is a type of its own: its client secret IS a stored credential, and
-`config.clientCredentials` (`tokenUrl`, `clientId`, `scope`, `clientAuth`) says where it goes. `services/oauth` fetches the
-access token (`OAuthTokenClient`, over `PinnedExchange`) and keeps it in process memory only (`ClientCredentialsTokens`, one
-entry per Connector and version of credential row plus settings); `ClientCredentialsTokenSource` is the domain seam. A read
-whose cached token the API answers `401` is repeated once (`RestSignInRepeat`). Sign-in failures are the fixed
-`OAuthTokenMessages`; nothing of the token URL's reply is shown or logged. The secret goes only where its owner sent it:
-`ClientCredentialsRules` validates the shape, and changing the token URL, client id, another sign-in setting or the base
-URL's origin takes the secret again (`ClientCredentialsConnectorOps`, `ConnectorSignInWrites`).
+`oauth2_client_credentials` (HEL-595) and `oauth2_authorization_code` (HEL-2275), the REST types that sign in at a token URL, are
+in [`TOKEN-URL-SIGN-IN.md`](TOKEN-URL-SIGN-IN.md).
 
 - REST: a stored `Connector` (`connectors` row). `ConnectorAuthShape` reads `config` (`authType` none | bearer |
   api_key | oauth2, `apiKeyName`, `apiKeyPlacement`, `oauthProvider`, `brand`, `defaultHeaders`, `implicit`); the secret is encrypted in

@@ -1,0 +1,28 @@
+.connector-sign-in {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.connector-sign-in > .eyebrow {
+  margin: 0;
+}
+
+.connector-sign-in__grant {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.connector-sign-in__grant__text {
+  margin: 0;
+  color: var(--app-text);
+  font-size: var(--text-sm);
+}
+
+.connector-sign-in__grant__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

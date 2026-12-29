@@ -1,6 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { Provider } from "react-redux";
+import { MemoryRouter } from "react-router-dom";
 
 import * as folderService from "../../folders/services/resourceFolderService";
 import { resourceFoldersReducer } from "../../folders/state/resourceFoldersSlice";
@@ -66,7 +67,9 @@ function renderPage(
   });
   return render(
     <Provider store={store}>
-      <ConnectorsPage />
+      <MemoryRouter>
+        <ConnectorsPage />
+      </MemoryRouter>
     </Provider>,
   );
 }

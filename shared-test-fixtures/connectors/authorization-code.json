@@ -1,0 +1,46 @@
+{
+  "createRequest": {
+    "name": "Vendor account",
+    "kind": "rest_api",
+    "baseUrl": "https://api.vendor.example/v2",
+    "config": {
+      "authType": "oauth2_authorization_code",
+      "authorizationCode": {
+        "authorizationUrl": "https://auth.vendor.example/authorize?access_type=offline",
+        "tokenUrl": "https://login.vendor.example/oauth/token",
+        "clientId": "billing-reader",
+        "scope": "read:invoices",
+        "clientAuth": "basic"
+      }
+    },
+    "credential": "fake-client-secret"
+  },
+  "redirectAddress": {
+    "redirectAddress": "https://api.helio.test/api/connectors/oauth/callback"
+  },
+  "start": {
+    "authorizationUrl": "https://auth.vendor.example/authorize?access_type=offline&response_type=code&state=fake-state"
+  },
+  "signIn": {
+    "needsSignIn": { "state": "needs_sign_in", "reason": "not_signed_in" },
+    "signedIn": { "state": "signed_in", "signedInAt": "2026-12-01T10:00:00Z" }
+  },
+  "lookup": {
+    "authType": "oauth2_authorization_code",
+    "authorizationDestination": "https://auth.vendor.example",
+    "destination": "https://login.vendor.example",
+    "apiDestination": "https://api.vendor.example",
+    "redirectAddress": "https://api.helio.test/api/connectors/oauth/callback",
+    "clientId": "billing-reader"
+  },
+  "statuses": [
+    "signed_in",
+    "invalid_state",
+    "access_denied",
+    "client_refused",
+    "exchange_failed",
+    "storage_unavailable",
+    "unavailable",
+    "signed_out"
+  ]
+}

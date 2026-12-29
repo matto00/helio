@@ -17,21 +17,22 @@ object AppOrigin {
   private val EnvVar = "HELIO_APP_URL"
   private val log    = LoggerFactory.getLogger(getClass)
 
-  def parse(raw: String): Either[String, AppOrigin] = {
+  /** HEL-2275: `variable` names the setting in a refusal; the API's public origin (`HELIO_API_URL`) is parsed by these rules too. */
+  def parse(raw: String, variable: String = EnvVar): Either[String, AppOrigin] = {
     val trimmed = raw.trim
     Try(new URI(trimmed)).toOption match {
-      case None => Left(s"$EnvVar is not a valid URL")
+      case None => Left(s"$variable is not a valid URL")
       case Some(u) =>
         val scheme    = Option(u.getScheme).map(_.toLowerCase)
         val host      = Option(u.getHost)
         val localhost = host.exists(h => h == "localhost" || h == "127.0.0.1")
         val path      = Option(u.getRawPath).getOrElse("")
         val bare      = (path.isEmpty || path == "/") && u.getRawQuery == null && u.getRawFragment == null && u.getRawUserInfo == null
-        if (host.isEmpty || !bare) Left(s"$EnvVar must be an origin: scheme and host only")
+        if (host.isEmpty || !bare) Left(s"$variable must be an origin: scheme and host only")
         else if (scheme.contains("https") || (scheme.contains("http") && localhost)) {
           val port = if (u.getPort >= 0) s":${u.getPort}" else ""
           Right(AppOrigin(s"${scheme.get}://${host.get.toLowerCase}$port"))
-        } else Left(s"$EnvVar must be https (http is allowed only for localhost)")
+        } else Left(s"$variable must be https (http is allowed only for localhost)")
     }
   }
 

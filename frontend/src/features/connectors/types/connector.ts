@@ -14,9 +14,22 @@ export type ConnectorAuthType =
   | "bearer"
   | "api_key"
   | "oauth2"
-  | "oauth2_client_credentials";
+  | "oauth2_client_credentials"
+  | "oauth2_authorization_code";
 
 export type ApiKeyPlacement = "header" | "query";
+
+/** HEL-2275: the sign-in settings of an `oauth2_authorization_code` connector. The client secret is never among them. */
+export interface AuthorizationCodeSettings extends ClientCredentialsSettings {
+  authorizationUrl: string;
+}
+
+/** HEL-2275: whether such a connector can be read, as the server says. */
+export interface ConnectorSignIn {
+  state: "signed_in" | "needs_sign_in";
+  reason?: "not_signed_in" | "ended" | "refused";
+  signedInAt?: string;
+}
 
 /** HEL-595: how the client signs in at the token URL. */
 export type ClientAuthMethod = "basic" | "body";
@@ -38,6 +51,8 @@ export interface ConnectorConfig {
   oauthProvider?: string;
   /** HEL-595: present for `oauth2_client_credentials`. */
   clientCredentials?: ClientCredentialsSettings;
+  /** HEL-2275: present for `oauth2_authorization_code`. */
+  authorizationCode?: AuthorizationCodeSettings;
   /** HEL-514: the non-generic brand the connector was created from; absent on generic and pre-brand connectors. */
   brand?: string;
   /** HEL-1717: extra, non-secret request headers sent on every request to the host (validated server-side). */
@@ -70,6 +85,8 @@ export interface Connector {
   // absent-or-present here, never a literal `null` on the wire.
   completedAt?: string;
   completedBy?: string;
+  /** HEL-2275: present for `oauth2_authorization_code` only. */
+  signIn?: ConnectorSignIn;
 }
 
 export interface CreateConnectorRequest {
@@ -96,4 +113,6 @@ export interface RotateConnectorCredentialRequest {
   clientCredentials?: ClientCredentialsSettings;
   /** HEL-595: the stored token URL the person saw, as `expectedBaseUrl` is for the base URL. */
   expectedTokenUrl?: string;
+  /** HEL-2275: the same as `clientCredentials` for `oauth2_authorization_code`. */
+  authorizationCode?: AuthorizationCodeSettings;
 }

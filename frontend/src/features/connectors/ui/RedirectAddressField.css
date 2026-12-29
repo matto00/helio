@@ -1,0 +1,25 @@
+.redirect-address__copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.redirect-address__button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-soft);
+  color: var(--app-text);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.redirect-address__status {
+  color: var(--app-text-muted);
+  font-size: var(--text-sm);
+}

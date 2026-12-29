@@ -40,7 +40,7 @@ export const FALLBACK_CONNECTOR_BRANDS: readonly ConnectorBrand[] = [
     "rest_api",
     "REST API",
     "http",
-    ["none", "bearer", "api_key", "oauth2_client_credentials"],
+    ["none", "bearer", "api_key", "oauth2_client_credentials", "oauth2_authorization_code"],
     "globe",
   ),
   generic("csv", "CSV File", "file", ["none"], "file-spreadsheet"),

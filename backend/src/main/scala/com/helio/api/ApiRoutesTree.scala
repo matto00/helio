@@ -155,6 +155,7 @@ private[api] final class ApiRoutesTree(
               googleSheetsWiring.routes.callback(authDirectives),
               // HEL-2257: the Twitch OAuth callback, on its exact path only, with the same redirecting identity.
               twitch.routes.callback(authDirectives),
+              connectorSignIn.routes.callback(authDirectives), // HEL-2275: the same, for a Connector's sign-in.
               // HEL-955 design.md D5 / HEL-1923: the connector completion routes, so an unauthenticated human (or one
               // whose browser holds a stale session cookie) can complete a pending Connector out-of-band, while a VALID
               // session is still checked against ownership inside the service. Mounted ahead of
@@ -164,7 +165,7 @@ private[api] final class ApiRoutesTree(
               // whole branch already); any non-matching request under the prefix falls through to the branches below.
               pathPrefixTest("connectors" / "completion") {
                 authDirectives.completionIdentity { userOpt =>
-                  new ConnectorCompletionRoutes(connectorCompletionService, userOpt).routes
+                  new ConnectorCompletionRoutes(connectorCompletionService, userOpt, connectorSignIn.redirectAddress).routes
                 }
               },
               authDirectives.optionalAuthenticate { userOpt =>
@@ -281,7 +282,8 @@ private[api] final class ApiRoutesTree(
                   // "pending" path segment is never shadowed by ConnectorEntityRoutes'
                   // `ConnectorIdSegment` matcher.
                   new ConnectorPendingRoutes(connectorCompletionService, authenticatedUser).routes,
-                  new ConnectorEntityRoutes(connectorEntityService, authenticatedUser).routes,
+                  connectorSignIn.routes.routes(authenticatedUser), // HEL-2275: literal `oauth` paths, so ahead of `:id`.
+                  new ConnectorEntityRoutes(connectorEntityService, authenticatedUser, connectorSignIn.service.statuses(authenticatedUser, _)).routes,
                   // HEL-955 design.md D9: owner-initiated completion-token re-mint.
                   new ConnectorCompletionTokenRoutes(connectorCompletionService, authenticatedUser).routes,
                   // HEL-391: distinct top-level `pipeline-shapes` prefix, NOT nested under

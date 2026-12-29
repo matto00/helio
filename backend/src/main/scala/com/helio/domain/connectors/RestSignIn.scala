@@ -8,8 +8,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 import scala.concurrent.duration._
 import scala.concurrent.{ExecutionContext, Future, Promise}
 
-/** HEL-595 D4: whether the API answered 401 to a request of a client-credentials or `oauth2` (HEL-2266) read. It rides on the request as an
- *  in-memory attribute (pages built with `withUri` share it); the issuer marks it, and no error text is parsed. */
+/** HEL-595 D4: whether the API answered 401 to a request of a read signed with an issued token or an `oauth2` (HEL-2266) one. It rides on
+ *  the request as an in-memory attribute (pages built with `withUri` share it); the issuer marks it, and no error text is parsed. */
 private[connectors] object RestSignIn {
 
   val Key: AttributeKey[AtomicBoolean] = AttributeKey[AtomicBoolean]("helio-sign-in-refused")
@@ -20,44 +20,71 @@ private[connectors] object RestSignIn {
     if (status == 401) request.attribute(Key).foreach(_.set(true))
 }
 
-/** The credential one read sends: a stored value, or a token (`issued`), with the mark its requests carry. */
-private[connectors] final case class ResolvedCredential(value: String, issued: Option[IssuedToken] = None) {
+/** The credential one read sends: a stored value, or a token (`issued`), with the mark its requests carry. `ownersSignIn` says the token is
+ *  the Connector owner's sign-in (HEL-2275), not a client-credentials one. */
+private[connectors] final case class ResolvedCredential(value: String, issued: Option[IssuedToken] = None, ownersSignIn: Boolean = false) {
   val refused: AtomicBoolean = new AtomicBoolean(false)
   override def toString: String = "ResolvedCredential(<redacted>)"
 }
 
-/** HEL-595 D4: runs one read with a resolved credential and, when the API refused a cached token, once more with a new one. HEL-2266: an
- *  `oauth2` read is never repeated (its credential has no `issued` token); when Google answered it 401, its error is replaced by the reconnect
- *  text, since Helio only sends a token its own clock says is valid. */
-private[connectors] final class RestSignInRepeat(source: Option[ClientCredentialsTokenSource])(implicit system: ActorSystem[_]) {
+/** HEL-595 D4: runs one read with a resolved credential and, when the API refused its token and another one can help, once more. HEL-2266:
+ *  an `oauth2` read is never repeated (its credential has no `issued` token); when Google answered it 401, its error is replaced by the
+ *  reconnect text, since Helio only sends a token its own clock says is valid. */
+private[connectors] final class RestSignInRepeat(
+    clientCredentials: Option[ClientCredentialsTokenSource],
+    authorizationCode: Option[AuthorizationCodeTokenSource]
+)(implicit system: ActorSystem[_]) {
 
   private implicit val ec: ExecutionContext = system.executionContext
 
+  private val NotRefused = SignInRefusal(repeat = false, None)
+
   /** `mayRepeat` says the read can still be repeated (no page completed, time left). `timeLeft`, when the read has a deadline, bounds the wait
-   *  for the new token. A token fetched by this read is never repeated: a new one would be refused too. */
+   *  for the new token. The refusal is reported before it is decided, so an owner's sign-in records it even when nothing can be repeated. */
   def apply[A](
       connector: Connector,
       first: ResolvedCredential,
       resolve: () => Future[Either[String, ResolvedCredential]],
       mayRepeat: () => Boolean = () => true,
       timeLeft: () => Option[FiniteDuration] = () => None
-  )(attempt: ResolvedCredential => Future[Either[String, A]]): Future[Either[String, A]] = {
-    def drop(c: ResolvedCredential): Unit = if (c.refused.get) for (s <- source; t <- c.issued) s.refused(connector, t)
+  )(attempt: ResolvedCredential => Future[Either[String, A]]): Future[Either[String, A]] =
     attempt(first).flatMap { result =>
-      drop(first)
-      if (first.refused.get && result.isLeft && ConnectorAuthShape.parse(connector.config).authType == "oauth2")
-        Future.successful(Left(GoogleSheetsMessages.Reconnect))
-      else if (!first.refused.get || result.isRight || !first.issued.exists(_.fromCache) || !mayRepeat()) Future.successful(result)
-      else
-        within(timeLeft(), resolve()).flatMap {
-          case None              => Future.successful(result)
-          case Some(Left(err))   => Future.successful(Left(err))
-          case Some(Right(next)) =>
-            if (!mayRepeat()) Future.successful(result)
-            else attempt(next).map { repeated => drop(next); repeated }
-        }
+      reported(connector, first, repeated = false, result).flatMap { refusal =>
+        def ended: Either[String, A] = if (result.isRight) result else refusal.message.fold(result)(Left(_))
+        if (!refusal.repeat || result.isRight || !mayRepeat()) Future.successful(ended)
+        else
+          within(timeLeft(), resolve()).flatMap {
+            case None              => Future.successful(ended)
+            case Some(Left(err))   => Future.successful(Left(err))
+            case Some(Right(next)) =>
+              if (!mayRepeat()) Future.successful(ended)
+              else
+                attempt(next).flatMap { repeated =>
+                  reported(connector, next, repeated = true, repeated).map(last =>
+                    if (repeated.isRight) repeated else last.message.fold(repeated)(Left(_)))
+                }
+          }
+      }
     }
-  }
+
+  private def reported[A](connector: Connector, c: ResolvedCredential, repeated: Boolean, result: Either[String, A]): Future[SignInRefusal] =
+    c.issued match {
+      // HEL-2266: a Google Sheets (`oauth2`) credential has no issued token.
+      case None if c.refused.get && result.isLeft && ConnectorAuthShape.parse(connector.config).authType == "oauth2" =>
+        Future.successful(SignInRefusal(repeat = false, Some(GoogleSheetsMessages.Reconnect)))
+      case None => Future.successful(NotRefused)
+      case Some(token) if c.ownersSignIn =>
+        authorizationCode.fold(Future.successful(NotRefused)) { source =>
+          if (c.refused.get) source.refused(connector, token, repeated)
+          else if (result.isRight && token.wasRefused) source.succeeded(connector, token).map(_ => NotRefused)
+          else Future.successful(NotRefused)
+        }
+      // A token fetched by this read is never repeated: a new one would be refused too.
+      case Some(token) if c.refused.get =>
+        clientCredentials.foreach(_.refused(connector, token))
+        Future.successful(SignInRefusal(repeat = token.fromCache && !repeated, None))
+      case Some(_) => Future.successful(NotRefused)
+    }
 
   private def within[A](limit: Option[FiniteDuration], future: Future[A]): Future[Option[A]] = limit match {
     case None => future.map(Some(_))

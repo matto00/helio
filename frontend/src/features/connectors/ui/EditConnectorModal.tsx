@@ -18,7 +18,10 @@ import {
   updateConnector,
 } from "../state/connectorsSlice";
 import type { KeyValueEntry } from "../../sources/hooks/useRestSourceForm";
+import { AUTHORIZATION_CODE, authorizationCodeFieldsOf } from "../authorizationCode";
 import { CLIENT_CREDENTIALS, clientCredentialsFieldsOf } from "../clientCredentials";
+import { AuthorizationCodeInputs } from "./AuthorizationCodeInputs";
+import { ConnectorSignInSection } from "./ConnectorSignInSection";
 import {
   hasHeaderError,
   headerEntriesFromConfig,
@@ -63,8 +66,9 @@ export function EditConnectorModal({ connector: opened, onClose }: EditConnector
   const authType = connector.config.authType;
   // HEL-504: an oauth2 connector reads with its owner's Google grant, so it has no credential to rotate.
   const canRotate = authType !== "none" && authType !== "oauth2";
-  // HEL-595: its sign-in settings and the base URL's host change only together with the client secret.
-  const signsIn = authType === CLIENT_CREDENTIALS;
+  // HEL-595, HEL-2275: the sign-in settings and the base URL's host change only together with the client secret.
+  const signsInAtProvider = authType === AUTHORIZATION_CODE;
+  const signsIn = authType === CLIENT_CREDENTIALS || signsInAtProvider;
 
   const typedName = name.trim();
   const typedUrl = baseUrl.trim();
@@ -270,7 +274,22 @@ export function EditConnectorModal({ connector: opened, onClose }: EditConnector
             aria-describedby={pendingMove ? "edit-connector-base-url-error" : undefined}
           />
         </FormField>
-        {signsIn && (
+        {signsInAtProvider && !connector.pending && (
+          <ConnectorSignInSection
+            // A changed setting ends the sign-in: the section reads the state again.
+            key={JSON.stringify([connector.baseUrl, connector.config.authorizationCode])}
+            connector={connector}
+          />
+        )}
+        {signsInAtProvider && (
+          <AuthorizationCodeInputs
+            value={authorizationCodeFieldsOf(connector)}
+            onChange={() => undefined}
+            idPrefix="edit-connector"
+            readOnly
+          />
+        )}
+        {authType === CLIENT_CREDENTIALS && (
           <ClientCredentialsInputs
             value={clientCredentialsFieldsOf(connector)}
             onChange={() => undefined}

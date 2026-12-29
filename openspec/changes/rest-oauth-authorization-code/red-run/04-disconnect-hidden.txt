@@ -1,0 +1,149 @@
+FAIL src/features/connectors/ui/AuthorizationCodeConnector.test.tsx
+  ● the sign-in section of the edit form › keeps Disconnect when signing in again turns out not to be set up
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Disconnect"
+
+    Here are the accessible roles:
+
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"eyebrow"[39m
+      [36m/>[39m
+
+      --------------------------------------------------term:
+
+      Name "":
+      [36m<dt[39m
+        [33mclass[39m=[32m"eyebrow"[39m
+        [33mid[39m=[32m"sign-in-destination-authorization-label"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<dt[39m
+        [33mclass[39m=[32m"eyebrow"[39m
+        [33mid[39m=[32m"sign-in-destination-secret-label"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<dt[39m
+        [33mclass[39m=[32m"eyebrow"[39m
+        [33mid[39m=[32m"sign-in-destination-token-label"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      definition:
+
+      Name "":
+      [36m<dd[39m
+        [33mid[39m=[32m"sign-in-destination-authorization"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<dd[39m
+        [33mid[39m=[32m"sign-in-destination-secret"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<dd[39m
+        [33mid[39m=[32m"sign-in-destination-token"[39m
+      [36m/>[39m
+
+      --------------------------------------------------paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"connector-sign-in__grant__text"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<div[39m
+      [33maria-label[39m=[32m"Sign-in"[39m
+      [33mclass[39m=[32m"connector-sign-in"[39m
+      [33mrole[39m=[32m"group"[39m
+    [36m>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"eyebrow"[39m
+      [36m>[39m
+        [0mSign-in[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"connector-completion__rows"[39m
+      [36m>[39m
+        [36m<dl>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"eyebrow"[39m
+            [33mid[39m=[32m"sign-in-destination-authorization-label"[39m
+          [36m>[39m
+            [0mYou sign in at[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mid[39m=[32m"sign-in-destination-authorization"[39m
+          [36m>[39m
+            [36m<bdi>[39m
+              [0mhttps://auth.vendor.example[0m
+            [36m</bdi>[39m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"eyebrow"[39m
+            [33mid[39m=[32m"sign-in-destination-secret-label"[39m
+          [36m>[39m
+            [0mClient secret goes to[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mid[39m=[32m"sign-in-destination-secret"[39m
+          [36m>[39m
+            [36m<bdi>[39m
+              [0mhttps://login.vendor.example[0m
+            [36m</bdi>[39m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"eyebrow"[39m
+            [33mid[39m=[32m"sign-in-destination-token-label"[39m
+          [36m>[39m
+            [0mAccess token goes to[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mid[39m=[32m"sign-in-destination-token"[39m
+          [36m>[39m
+            [36m<bdi>[39m
+              [0mhttps://api.vendor.example[0m
+            [36m</bdi>[39m
+          [36m</dd>[39m
+        [36m</dl>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-live[39m=[32m"polite"[39m
+        [33mclass[39m=[32m"connector-sign-in__grant"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"connector-sign-in__grant__text"[39m
+        [36m>[39m
+          [0mSigning in to a provider is not set up on this server. The server needs HELIO_API_URL and HELIO_APP_URL.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+
+      190 |     expect(section.queryByRole("button", { name: "Sign in again" })).not.toBeInTheDocument();
+      191 |     getMock.mockResolvedValue(connector({ state: "needs_sign_in", reason: "not_signed_in" }));
+    > 192 |     fireEvent.click(section.getByRole("button", { name: "Disconnect" }));
+          |                             ^
+      193 |     await waitFor(() => expect(disconnectMock).toHaveBeenCalledWith("c1"));
+      194 |     await waitFor(() =>
+      195 |       expect(section.queryByRole("button", { name: "Disconnect" })).not.toBeInTheDocument(),
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/connectors/ui/AuthorizationCodeConnector.test.tsx:192:29)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 15 passed, 16 total
+Snapshots:   0 total
+Time:        1.129 s
+Ran all test suites matching src/features/connectors/ui/AuthorizationCodeConnector.

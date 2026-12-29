@@ -9,6 +9,8 @@ object AuthRefusalKind {
   case object Conflict   extends AuthRefusalKind
   /** HEL-2216: a feature flag is off for the caller; the route layer maps it to 403. */
   case object FeatureOff extends AuthRefusalKind
+  /** HEL-2275: this server lacks a setting the request needs; the route layer maps it to 503. */
+  case object NotSetUp extends AuthRefusalKind
 }
 
 /** A refusal with its stable wire `code` and the user-facing `message` (pinned by the `shared-test-fixtures/auth-errors` seam). */
@@ -70,6 +72,13 @@ object AuthRefusal {
     AuthRefusalKind.FeatureOff,
     FeatureOffCode,
     "Twitch is not available for your account"
+  )
+
+  /** HEL-2275 D2: creating, preparing or starting a sign-in Connector on a server without its public addresses. */
+  val SignInUnavailable: AuthRefusal = AuthRefusal(
+    AuthRefusalKind.NotSetUp,
+    "SIGN_IN_UNAVAILABLE",
+    "Signing in to a provider is not set up on this server. The server needs HELIO_API_URL and HELIO_APP_URL."
   )
 
   val GoogleEmailUnverified: AuthRefusal = AuthRefusal(

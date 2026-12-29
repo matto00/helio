@@ -8,7 +8,7 @@ import org.apache.pekko.http.scaladsl.server.{Directives, MalformedRequestConten
 import com.helio.api._
 import com.helio.api.protocols.IdParsing.ConnectorIdSegment
 import com.helio.api.protocols.sources.{CompletionLookupRequest, CompletionRequest, CompletionTokenResponse, CreatePendingConnectorRequest, PendingConnectorAuthShapeResponse}
-import com.helio.domain.connectors.{ClientCredentialsRules, ConnectorAuthShape}
+import com.helio.domain.connectors.{AuthorizationCodeRules, ClientCredentialsRules, ConnectorAuthShape, SecretDestination, SignInRules}
 import com.helio.domain.model.AuthenticatedUser
 import com.helio.services.sources.ConnectorCompletionService
 import spray.json._
@@ -29,7 +29,9 @@ import scala.util.{Failure, Success, Try}
  *  anything outside the process are outside it. */
 final class ConnectorCompletionRoutes(
     completionService: ConnectorCompletionService,
-    userOpt: Option[AuthenticatedUser]
+    userOpt: Option[AuthenticatedUser],
+    // HEL-2275: shown for an authorization-code Connector, to register with the provider.
+    redirectAddress: Option[String] = None
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -69,8 +71,10 @@ final class ConnectorCompletionRoutes(
           post {
             entity(as[CompletionLookupRequest]) { request =>
               ServiceResponse.run(completionService.describePending(request.token, userOpt)) { case (shape, destination, apiDestination) =>
+                val code = shape.authorizationCode.filter(_ => shape.authType == AuthorizationCodeRules.AuthType)
                 PendingConnectorAuthShapeResponse(shape.authType, shape.apiKeyName, shape.apiKeyPlacement, destination,
-                  shape.clientCredentials.map(_.clientId), apiDestination)
+                  shape.signInSettings.map(_.clientId), apiDestination,
+                  code.flatMap(s => SecretDestination.printableOrigin(s.authorizationUrl)), code.flatMap(_ => redirectAddress))
               }
             }
           }
@@ -136,14 +140,16 @@ final class ConnectorPendingRoutes(
       apiKeyName      = request.apiKeyName,
       apiKeyPlacement = request.apiKeyPlacement
     )
-    // HEL-595 D7: a client-credentials request is validated as the client sent it, so a key it must not carry (a pasted secret) is a 400
+    // HEL-595 D7: a sign-in request is validated as the client sent it, so a key it must not carry (a pasted secret) is a 400
     // instead of being dropped by the decoder. Every other auth type keeps ignoring unknown keys.
-    val signIn = request.authType == ClientCredentialsRules.AuthType || request.clientCredentials.isDefined
+    val signIn = SignInRules.isSignInType(request.authType) || request.clientCredentials.isDefined || request.authorizationCode.isDefined
     val unknown = if (signIn) body.fields.keys.toVector.sorted.find(!CreatePendingConnectorRequest.Fields(_)) else None
     val rawConfig =
       if (signIn) Some(JsObject(body.fields.filter { case (k, _) => ConnectorPendingRoutes.ConfigFields(k) })) else None
+    val signInType =
+      if (request.authType == AuthorizationCodeRules.AuthType) AuthorizationCodeRules.AuthType else ClientCredentialsRules.AuthType
     unknown match {
-      case Some(key) => complete(StatusCodes.BadRequest, ErrorResponse(s"$key is not accepted for authType '${ClientCredentialsRules.AuthType}'"))
+      case Some(key) => complete(StatusCodes.BadRequest, ErrorResponse(s"$key is not accepted for authType '$signInType'"))
       case None =>
         ServiceResponse.run(completionService.createOrRemintPending(request.name, request.kind, request.baseUrl, authShape, user, rawConfig)) {
           minted => CompletionTokenResponse(minted.connectorId.value, minted.rawToken, minted.expiresAt.toString)
@@ -154,5 +160,5 @@ final class ConnectorPendingRoutes(
 
 object ConnectorPendingRoutes {
   /** The body's fields that describe the Connector's `config`. */
-  private val ConfigFields = Set("authType", "apiKeyName", "apiKeyPlacement", "clientCredentials")
+  private val ConfigFields = Set("authType", "apiKeyName", "apiKeyPlacement", "clientCredentials", "authorizationCode")
 }
