@@ -99,8 +99,7 @@ private[pipelines] final class PipelineRunTerminalWrites(
     logExecutionFailure(s"Pipeline execution failed for pipeline ${pipelineId.value}, run ${runId.value}", ex)
     // HEL-859 (design.md Decision 3, Decision 3a): when the failure was
     // attributed to a specific step by the in-process engine, forward its
-    // curated message (id, kind, allowlisted reason); the Spark path
-    // (out of scope) never produces a StepExecutionException, so it still
+    // curated message (id, kind, allowlisted reason); any other failure
     // falls through to the generic constant.
     val errMsg = ex match {
       case see: StepExecutionException => see.getMessage

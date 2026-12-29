@@ -11,7 +11,8 @@ import org.apache.pekko.Done
 import com.helio.api.http.CookieConfig
 import com.helio.api.ApiRoutes
 import com.helio.api.routes.pipelines.PipelineRunNotifyBus
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.logging.JulBridge
+import com.helio.spark.PipelineRunCache
 import com.helio.domain.connectors.{RestApiConnectorDriver, SqlPoolRegistry}
 import com.helio.domain.util.SystemClock
 import com.helio.infrastructure.persistence.agents.{AgentMemoryRepository, AgentPreferencesRepository}
@@ -199,11 +200,10 @@ object Main {
           throw new IllegalStateException(s"Unknown HELIO_UPLOADS_BACKEND value: $unknown")
       }
 
-      val sparkMasterUrl    = config.getString("spark.masterUrl")
-      val pipelineRunCache  = new PipelineRunCache()
-      val sparkJobSubmitter = new SparkJobSubmitter(sparkMasterUrl, dataSourceRepo, pipelineRepo, pipelineRunRepo)
-      // Eagerly initialise SparkSession to absorb cold-start penalty
-      Future(sparkJobSubmitter.initialize())(ec)
+      // HEL-2309: from here on java.util.logging records (Google libraries, the PostgreSQL driver) go through Logback.
+      JulBridge.install()
+
+      val pipelineRunCache = new PipelineRunCache()
 
       // HEL-904 task 2.10: `SourceSchemaHealthCheck` (HEL-256) is retired
       // outright, not rewired -- its entire purpose was flagging a
@@ -289,7 +289,6 @@ object Main {
         pipelineRepo,
         pipelineStepRepo,
         pipelineRunCache,
-        sparkJobSubmitter,
         pipelineRunRepo,
         apiTokenRepo,
         binaryRefRepo,

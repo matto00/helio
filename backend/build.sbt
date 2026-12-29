@@ -112,22 +112,6 @@ lazy val root = (project in file("."))
     // races, e.g. ConnectorCompletionServiceSpec; a concurrent env-map mutation can also poison
     // ConfigImpl$EnvVariablesHolder). Pin the sbt 1 behaviour so suites in a group stay sequential.
     Test / testForkedParallel := false,
-    // Spark 3.5.x on Java 17+ requires these JVM flags to access restricted sun.* APIs
-    javaOptions ++= Seq(
-      "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
-      "--add-opens=java.base/java.lang=ALL-UNNAMED",
-      "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
-      "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
-      "--add-opens=java.base/java.io=ALL-UNNAMED",
-      "--add-opens=java.base/java.net=ALL-UNNAMED",
-      "--add-opens=java.base/java.nio=ALL-UNNAMED",
-      "--add-opens=java.base/java.util=ALL-UNNAMED",
-      "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED",
-      "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
-      "--add-opens=java.base/jdk.internal.ref=ALL-UNNAMED",
-      "--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED",
-      "--add-opens=java.nio.channels.spi/sun.nio.ch=ALL-UNNAMED"
-    ),
     // HEL-1450: tests no longer read backend/.env at all. Test / envVars is the fixed, committed, test-only map
     // DevEnv.testEnv (the same public CONNECTOR_MASTER_KEY/_ID values CI uses); a forked JVM still inherits the
     // sbt process env. The dev server gets .env minus DevEnv.neverForwardKeys, never overriding a shell-exported
@@ -138,20 +122,24 @@ lazy val root = (project in file("."))
       DevEnv.runEnv(DevEnv.parseDotEnv(baseDirectory.value / ".env"), sys.env)
     ),
     Test / envVars := DevEnv.testEnv,
-    // Required for Spark to access internal JDK classes under Java 9+ module system
+    // For specs only (the server needs no flag). ClaudeConfigSpec, GcsFileSystemSpec, LocalFileSystemFromEnvSpec and the
+    // two NoAmbientCredentials specs rewrite the JDK's process environment map by reflection (25 cases fail without
+    // java.util). java.lang is kept open beside it.
     Test / javaOptions ++= Seq(
-      "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
       "--add-opens=java.base/java.lang=ALL-UNNAMED",
-      "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
-      "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
-      "--add-opens=java.base/java.io=ALL-UNNAMED",
-      "--add-opens=java.base/java.net=ALL-UNNAMED",
-      "--add-opens=java.base/java.nio=ALL-UNNAMED",
-      "--add-opens=java.base/java.util=ALL-UNNAMED",
-      "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED",
-      "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
-      "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED"
+      "--add-opens=java.base/java.util=ALL-UNNAMED"
     ) ++ Def.uncached(LocalJvmHeap.options(sys.env)),
+    // HEL-2309: the class path the SERVER gets and the test one, for ServerClasspathLinkageSpec. The test class path is
+    // larger, and a library a test dependency brings hides that the server lacks it.
+    Test / javaOptions ++= Def.uncached {
+      val converter = fileConverter.value
+      val server    = (Compile / dependencyClasspath).value.map(entry => converter.toPath(entry.data).toString)
+      val test      = (Test / dependencyClasspath).value.map(entry => converter.toPath(entry.data).toString)
+      Seq(
+        s"-Dhelio.serverClasspath=${server.mkString(java.io.File.pathSeparator)}",
+        s"-Dhelio.testClasspath=${test.mkString(java.io.File.pathSeparator)}"
+      )
+    },
     // HEL-924: bound concurrent embedded-postgres instances during `sbt test`.
     //
     // Root cause (probe-confirmed via ~110 repeated `testOnly` runs against every
@@ -239,19 +227,7 @@ lazy val root = (project in file("."))
         new Tests.Group(name = s"hel924-group-$idx", tests = tests, runPolicy = Tests.SubProcess(baseForkOptions))
       }
     },
-    Compile / run / javaOptions ++= Seq(
-      "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
-      "--add-opens=java.base/java.lang=ALL-UNNAMED",
-      "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
-      "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
-      "--add-opens=java.base/java.io=ALL-UNNAMED",
-      "--add-opens=java.base/java.net=ALL-UNNAMED",
-      "--add-opens=java.base/java.nio=ALL-UNNAMED",
-      "--add-opens=java.base/java.util=ALL-UNNAMED",
-      "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED",
-      "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
-      "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED"
-    ) ++ Def.uncached(LocalJvmHeap.options(sys.env)),
+    Compile / run / javaOptions ++= Def.uncached(LocalJvmHeap.options(sys.env)),
     libraryDependencies ++= Seq(
       "com.fasterxml.jackson.core" % "jackson-core" % "2.18.11", // HEL-542: named by the Snowflake reader; pinned below
       // HEL-837: `InetAddresses` parses address literals without a DNS lookup (same version as the pin below).
@@ -271,6 +247,11 @@ lazy val root = (project in file("."))
       "org.codehaus.janino" % "janino" % "3.1.12",
       "com.typesafe.slick" %% "slick" % "3.5.2",
       "com.typesafe.slick" %% "slick-hikaricp" % "3.5.2",
+      // HEL-2309: needed at RUN time and declared by nothing else. Slick keeps macro code in classes the server loads
+      // (`slick.lifted.ShapedValue`), so the byte code verifier loads `scala.reflect` types; without this jar the server
+      // died on a query using `getOrElse`. Spark used to bring it, and a test dependency still does, so no spec that runs
+      // on the test class path can miss it (ServerClasspathLinkageSpec reads the server's).
+      "org.scala-lang" % "scala-reflect" % scalaVersion.value,
       // HEL-452: 42.7.13 clears GHSA-98qh-xjc8-98pq, GHSA-hq9p-pm7w-8p54, GHSA-j92g-9f8w-j867.
       "org.postgresql" % "postgresql" % "42.7.13",
       "org.flywaydb" % "flyway-core" % "10.20.1",
@@ -306,32 +287,24 @@ lazy val root = (project in file("."))
       "com.google.auth" % "google-auth-library-oauth2-http" % "1.27.0",
       "org.apache.pdfbox" % "pdfbox" % "3.0.3",
       "com.knuddels" % "jtokkit" % "1.1.0",
-      // Spark -- compile scope (driver runs in this JVM); exclude Akka/Pekko and logging conflicts
-      // HEL-452: 3.5.9 clears GHSA-jwp6-cvj8-fw65 (Spark History Server RCE)
-      "org.apache.spark" %% "spark-core" % "3.5.9"
-        exclude("org.apache.pekko", "*")
-        exclude("com.typesafe.akka", "akka-actor_2.13")
-        exclude("com.typesafe.akka", "akka-stream_2.13")
-        exclude("com.typesafe.akka", "akka-slf4j_2.13")
-        exclude("org.slf4j", "slf4j-log4j12")
-        exclude("org.apache.logging.log4j", "log4j-slf4j2-impl"),
-      "org.apache.spark" %% "spark-sql" % "3.5.9"
-        exclude("org.apache.pekko", "*")
-        exclude("com.typesafe.akka", "akka-actor_2.13")
-        exclude("com.typesafe.akka", "akka-stream_2.13")
-        exclude("com.typesafe.akka", "akka-slf4j_2.13")
-        exclude("org.slf4j", "slf4j-log4j12")
-        exclude("org.apache.logging.log4j", "log4j-slf4j2-impl"),
-      // HEL-578: the Parquet reader, declared on its own because the object-format parse layer reads Parquet in a child
-      // JVM and must not stop having it if Spark leaves. TRACK SPARK: keep this equal to the parquet-hadoop version
-      // spark-sql 3.5.9 resolves (1.13.1); a different version here would change the jar Spark's own code runs against.
-      // The one transitive Spark does not already bring is commons-pool 1.6 (not used by the read path); excluded so the
-      // SBOM component set is unchanged.
+      // HEL-578: the Parquet reader, used by the object-format parse layer in a child JVM. commons-pool 1.6 is not used by
+      // the read path and is excluded.
       "org.apache.parquet" % "parquet-hadoop" % "1.13.1"
-        exclude("commons-pool", "commons-pool")
+        exclude("commons-pool", "commons-pool"),
+      // HEL-2309: what parquet-hadoop needs at run time and does not declare. Spark used to bring these; a missing one
+      // still compiles and fails only when a file is read. hadoop-client-api and -runtime must be one version.
+      "org.apache.hadoop" % "hadoop-client-api" % "3.3.4",
+      "org.apache.hadoop" % "hadoop-client-runtime" % "3.3.4",
+      // Hadoop's Lz4Codec (Parquet's LZ4) loads it. HEL-452, HEL-1367: 1.11.4 is the lowest version that fixes all seven
+      // lz4-java advisories OSV reports: GHSA-mcr4-qmvw-px4g, GHSA-cmp6-m4wj-q63q, GHSA-xx22-p4ch-683r,
+      // GHSA-343h-94h5-c4wr, GHSA-4v53-57pg-c464, GHSA-6cx8-rjf8-pr8g and GHSA-gm45-99xc-r7wv.
+      // Fixed only under at.yawk.lz4 (org.lz4 is last_affected 1.8.1).
+      "at.yawk.lz4" % "lz4-java" % "1.11.4",
+      // HEL-2309: java.util.logging records go through Logback (com.helio.logging.JulBridge).
+      "org.slf4j" % "jul-to-slf4j" % "2.0.7"
     ),
     // HEL-452: Pin Jackson to a single patched version across all artifacts on the
-    // classpath (Spark 3.5.x and logstash-logback-encoder 7.4 both link Jackson).
+    // classpath (logstash-logback-encoder 7.4, the Google libraries and Flyway link Jackson).
     // 2.18.9 is the lowest version clearing every advisory in the set — GHSA-5jmj-h7xm-6q6v
     // is fixed only at 2.18.9; the other six (GHSA-r7wm-3cxj-wff9, GHSA-j3rv-43j4-c7qm,
     // GHSA-rmj7-2vxq-3g9f, GHSA-72hv-8253-57qq, GHSA-3pjw-73gf-8qr5, GHSA-hgj6-7826-r7m5)
@@ -346,63 +319,20 @@ lazy val root = (project in file("."))
       "com.fasterxml.jackson.core"     % "jackson-core"           % "2.18.11",
       "com.fasterxml.jackson.core"     % "jackson-databind"       % "2.18.11",
       "com.fasterxml.jackson.core"     % "jackson-annotations"    % "2.18.11",
-      "com.fasterxml.jackson.module"   %% "jackson-module-scala"  % "2.18.11",
       "com.fasterxml.jackson.datatype" % "jackson-datatype-jsr310" % "2.18.11",
       "com.fasterxml.jackson.dataformat" % "jackson-dataformat-toml" % "2.18.11",
-      // HEL-452: netty family pinned to one consistent version (design D2 worked
-      // example — 4.1.137.Final is required by GHSA-8c42-7qj2-3j46 on
-      // netty-codec-http; it also clears every other netty advisory in the set).
-      "io.netty" % "netty-codec"                  % "4.1.137.Final",
-      "io.netty" % "netty-codec-http"              % "4.1.137.Final",
-      "io.netty" % "netty-codec-http2"             % "4.1.137.Final",
-      "io.netty" % "netty-common"                  % "4.1.137.Final",
-      "io.netty" % "netty-handler"                 % "4.1.137.Final",
-      "io.netty" % "netty-handler-proxy"           % "4.1.137.Final",
-      "io.netty" % "netty-transport"               % "4.1.137.Final",
-      "io.netty" % "netty-transport-native-epoll"  % "4.1.137.Final",
-      "io.netty" % "netty-transport-native-kqueue" % "4.1.137.Final",
-      "io.netty" % "netty-transport-native-unix-common" % "4.1.137.Final",
-      "io.netty" % "netty-buffer"                  % "4.1.137.Final",
-      "io.netty" % "netty-resolver"                % "4.1.137.Final",
       // HEL-452: clears GHSA-prj3-ccx8-p6x4 (MadeYouReset HTTP/2 DDoS) on grpc-netty-shaded's
       // shaded Netty; grpc-netty-shaded itself has no separate advisory once its Netty is
       // patched, so no direct override on the artifact itself is needed.
       "io.grpc" % "grpc-netty-shaded" % "1.75.0",
       // HEL-452: clears GHSA-735f-pc8j-v9w8 (DoS)
       "com.google.protobuf" % "protobuf-java" % "3.25.5",
-      // HEL-452: clears GHSA-2jc4-r94c-rp7h (External Entity Reference)
-      "org.apache.ivy" % "ivy" % "2.5.2",
-      // HEL-452: clears GHSA-j288-q9x7-2f5v (Uncontrolled Recursion)
-      "org.apache.commons" % "commons-lang3" % "3.18.0",
-      // HEL-452: log4j 2.x pinned to one consistent version. 2.25.5 is required by
-      // log4j-api's GHSA-qv9r-c865-cp47; log4j-core and log4j-1.2-api's own advisories
-      // are already cleared at 2.25.4, so the family target is the max, 2.25.5.
-      "org.apache.logging.log4j" % "log4j-api"      % "2.25.5",
-      "org.apache.logging.log4j" % "log4j-core"     % "2.25.5",
-      "org.apache.logging.log4j" % "log4j-1.2-api"  % "2.25.5",
-      // HEL-452: clears GHSA-vqf4-7m7x-wgfc (out-of-bounds memory / DoS). Central now publishes
-      // org.lz4:lz4-java:1.8.1 as a relocation POM to at.yawk.lz4:lz4-java, so this line resolves to the
-      // at.yawk.lz4 jar. HEL-1367: the at.yawk.lz4 override below lifts it to 1.11.4, the lowest version
-      // that fixes all seven lz4-java advisories OSV reports against 1.8.1: GHSA-mcr4-qmvw-px4g,
-      // GHSA-cmp6-m4wj-q63q, GHSA-xx22-p4ch-683r, GHSA-343h-94h5-c4wr, GHSA-4v53-57pg-c464,
-      // GHSA-6cx8-rjf8-pr8g and GHSA-gm45-99xc-r7wv (mcr4, 343h and gm45 are first fixed in 1.11.4).
-      // org.lz4 has no fix (all are last_affected 1.8.1); at.yawk.lz4 is fixed from 1.11.4.
-      "org.lz4" % "lz4-java" % "1.8.1",
-      "at.yawk.lz4" % "lz4-java" % "1.11.4",
       // HEL-1893: clears GHSA-vx9q-rhv9-3jvg (aircompressor Snappy/LZ4 decompressors leak a reused output buffer).
-      // 2.0.3 is the only fixed version on the 2.x line (ORC 1.9.x pins 0.27). Its protected/public API is
-      // identical to 0.27's (javap over all 124 classes, 0 diff lines); TransitiveJarLinkageSpec guards the ORC link.
+      // 2.0.3 is the only fixed version on the 2.x line. Parquet's LZ4_RAW codec is what uses it here;
+      // TransitiveJarLinkageSpec guards that link.
       "io.airlift" % "aircompressor" % "2.0.3",
-      // HEL-1893: clears GHSA-7286-pgfv-vxvh and GHSA-r978-9m6m-6gm6 (Spark pins 3.6.3). 3.8.6 is the lowest 3.8.x
-      // with no OSV advisory (3.8.4/3.8.5 carry GHSA-7xrh-hqfc-g7qr, GHSA-crhr-qqj8-rpxc). Both artifacts are pinned
-      // so client and jute never diverge; TransitiveJarLinkageSpec guards Spark's Curator 2.13 link.
-      "org.apache.zookeeper" % "zookeeper"      % "3.8.6",
-      "org.apache.zookeeper" % "zookeeper-jute" % "3.8.6",
-      // HEL-1018: under sbt 1 the Test-scope embedded-postgres dependency lifted commons-compress to
-      // 1.26.2 on every classpath (sbt 1 unified versions across configurations); sbt 2 resolves
-      // Compile on its own and falls back to Spark's 1.23.0 (< 1.26.0, which carries
-      // CVE-2024-25710 / CVE-2024-26308). Pin the version the app has been shipping.
-      "org.apache.commons" % "commons-compress" % "1.26.2",
+      // HEL-2309: parquet-hadoop alone resolves 1.5.0-1, an older native library than the one the backend has shipped.
+      "com.github.luben" % "zstd-jni" % "1.5.5-4",
       // HEL-1709: guava 33.7.2 clears GHSA-xxph-c9ww-hj94; the -android flavour is kept, as the build resolved
       // 33.3.1-android before this pin.
       "com.google.guava" % "guava" % "33.7.2-android",

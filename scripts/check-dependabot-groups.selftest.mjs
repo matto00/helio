@@ -267,13 +267,13 @@ function fileCases() {
         otherBlock(
           "sbt",
           sbt("apache", "org.apache.*") +
-            sbt("spark", "org.apache.spark:*") +
-            bundle({ name: "all", exclude: ["org.apache.*", "org.apache.spark:*"] }),
+            sbt("parquet", "org.apache.parquet:*") +
+            bundle({ name: "all", exclude: ["org.apache.*", "org.apache.parquet:*"] }),
         ),
       ),
       { families: [], manifests: {} },
     ),
-    /pattern "org\.apache\.spark:\*" of group "spark" is not excluded from "apache"/,
+    /pattern "org\.apache\.parquet:\*" of group "parquet" is not excluded from "apache"/,
   );
   expectFailure(
     "(hh) a required update block is missing",

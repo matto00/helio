@@ -243,7 +243,7 @@ final case class PdfSource(
  *  is large and write-once-per-refresh, and the typed ADT shouldn't pretend
  *  it belongs to the source identity. `DataSourceRepository.readDatasetRows`
  *  materializes the `{columns, rows}` blob on demand from `dataset_schema` +
- *  `dataset_rows` for the legacy in-process / Spark engines and the preview
+ *  `dataset_rows` for the in-process engine and the preview
  *  endpoint, all of which consume that same shape directly. */
 /** HEL-1076 design.md Decision 1: `dataset_schema`'s Scala-side declared-field shape, replacing
  *  `Vector[SchemaField]` for `dataset`-kind sources. Distinct from `SchemaField` (shared by

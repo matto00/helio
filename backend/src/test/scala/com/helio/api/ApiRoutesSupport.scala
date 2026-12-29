@@ -11,7 +11,7 @@ import org.apache.pekko.http.scaladsl.model.headers.{Authorization, Cookie, RawH
 import com.helio.domain.model.{AuthenticatedUser, UserId}
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.domain.panels.ChartTypes
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.api.protocols.auth.RedeemInviteCodeRequest
 import com.helio.infrastructure.persistence.{Database, DbContext}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
@@ -135,7 +135,7 @@ trait ApiRoutesSupport extends HelioRouteTest with BeforeAndAfterAll { this: Any
 
   /** Builds the raw routes (no automatic auth header). */
   protected def rawRoutes(connector: RestApiConnectorDriver = stubConnector(Left("no real HTTP in tests"))): Route =
-    new ApiRoutes(dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, stubFileSystem, connector, userRepo, stubSessionRepo, userPreferenceRepo, pipelineRepo, pipelineStepRepo, new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(typedSystem.executionContext),
+    new ApiRoutes(dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, stubFileSystem, connector, userRepo, stubSessionRepo, userPreferenceRepo, pipelineRepo, pipelineStepRepo, new PipelineRunCache(),
       // HEL-822: dbContext wired so SourceService.createRest's bare-url dual-support path has a
       // real ConnectorRepository to synthesize an implicit Connector through.
       dbContext = ctx
@@ -143,7 +143,7 @@ trait ApiRoutesSupport extends HelioRouteTest with BeforeAndAfterAll { this: Any
 
   /** Routes that use the real DB-backed session repository (needed for auth/me tests). */
   protected def realSessionRoutes(): Route =
-    new ApiRoutes(dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, stubFileSystem, stubConnector(Left("no real HTTP in tests")), userRepo, realSessionRepo, userPreferenceRepo, pipelineRepo, pipelineStepRepo, new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(typedSystem.executionContext), dbContext = ctx).routes
+    new ApiRoutes(dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, stubFileSystem, stubConnector(Left("no real HTTP in tests")), userRepo, realSessionRepo, userPreferenceRepo, pipelineRepo, pipelineStepRepo, new PipelineRunCache(), dbContext = ctx).routes
 
   import org.apache.pekko.http.scaladsl.server.Directives.mapRequest
 

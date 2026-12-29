@@ -1,0 +1,12 @@
+== before/helio-backend-base.jar
+load() with this environment: ok
+unknown property: org.flywaydb.core.api.FlywayException: Unknown configuration property: flyway.bogusKey. Please check your conf files or commandline parameters
+-- with FLYWAY_BOGUS_KEY=1
+load() with this environment: ok
+unknown property: org.flywaydb.core.api.FlywayException: Unknown configuration property: flyway.bogusKey. Please check your conf files or commandline parameters
+== after/helio-backend-after.jar
+load() with this environment: ok
+unknown property: org.flywaydb.core.api.FlywayException: Unknown configuration property: flyway.bogusKey. Please check your conf files or commandline parameters
+-- with FLYWAY_BOGUS_KEY=1
+load() with this environment: ok
+unknown property: org.flywaydb.core.api.FlywayException: Unknown configuration property: flyway.bogusKey. Please check your conf files or commandline parameters

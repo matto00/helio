@@ -10,7 +10,7 @@ import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.{HelioRouteTest, VerifiedEmbeddedPostgres}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
@@ -72,7 +72,7 @@ class InlineSourceLeakApiRoutesWiringSpec extends AnyWordSpec with Matchers with
     val raw = new ApiRoutes(
       new DashboardRepository(ctx)(ec), new PanelRepository(ctx)(ec), dataSourceRepo, new ResourcePermissionRepository(ctx)(ec), fs, rest,
       new UserRepository(db)(ec), sessions, new UserPreferenceRepository(db)(ec), pipelineRepo, new PipelineStepRepository(ctx)(ec),
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(ec),
+      new PipelineRunCache(),
       dbContext = ctx
     ).routes
     val csrf = RawHeader(AuthDirectives.CsrfHeaderName, AuthDirectives.CsrfHeaderValue)

@@ -1,0 +1,20 @@
+JulBridgeSpec red run (JulBridge.install a no-op stub). Extract of the runner output (testOnly), lines around the failing case:
+430-WARNING: a library warning
+431:[info] - should send a java.util.logging warning to Logback once, installed twice, and leave no console handler *** FAILED ***
+432-[info]   ArrayBuffer() was not equal to List((WARN, "com.helio.logging.julbridgespec", "a library warning")) (JulBridgeSpec.scala:38)
+433-[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+437:[info] Tests: succeeded 21, failed 2, canceled 0, ignored 0, pending 0
+438-[info] *** 2 TESTS FAILED ***
+439-[error] Failed tests:
+440-[error] 	com.helio.logging.JulBridgeSpec
+441-[error] 	com.helio.spark.TransitiveJarLinkageSpec
+442-[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+
+Mutation: install() removes only the console handler, so a second call adds a second bridge handler. Raw runner lines:
+[info] - should send a java.util.logging warning to Logback once, installed twice, and leave no console handler *** FAILED ***
+[info]   ArrayBuffer((WARN, "com.helio.logging.julbridgespec", "a library warning"), (WARN, "com.helio.logging.julbridgespec", "a library warning")) was not equal to List((WARN, "com.helio.logging.julbridgespec", "a library warning")) (JulBridgeSpec.scala:38)
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+--
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.logging.JulBridgeSpec

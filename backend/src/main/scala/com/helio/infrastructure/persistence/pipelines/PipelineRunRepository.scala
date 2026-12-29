@@ -21,11 +21,10 @@ import scala.concurrent.{ExecutionContext, Future}
  *  become silent no-ops — keeps the run-lifecycle path resilient to a
  *  pipeline being deleted mid-run.
  *
- *  The privileged Spark driver path uses [[insertRunInternal]] /
- *  [[insertDryRunInternal]] / [[updateRunTerminalInternal]] /
- *  [[deleteOldRunsInternal]] / [[deleteOldDryRunsInternal]]; the
- *  pipeline ACL was checked at submit time and the background driver
- *  does not carry a request-bound user. */
+ *  [[insertRunInternal]] / [[insertDryRunInternal]] /
+ *  [[updateRunTerminalInternal]] / [[deleteOldRunsInternal]] /
+ *  [[deleteOldDryRunsInternal]] bypass the ACL, for a caller that has
+ *  already authorized the run. */
 class PipelineRunRepository(private[pipelines] val ctx: DbContext)(implicit private[pipelines] val ec: ExecutionContext)
     extends PipelineRunInsertOps with PipelineRunCapOps with PipelineRunLifecycleOps with PipelineRunReadOps {
 
@@ -68,7 +67,7 @@ class PipelineRunRepository(private[pipelines] val ctx: DbContext)(implicit priv
     ctx.withSystemContext(action)
   }
 
-  /** ACL-bypassing dry-run insert for the privileged Spark driver path. */
+  /** ACL-bypassing dry-run insert, for a caller that has already authorized the run. */
   def insertDryRunInternal(runId: PipelineRunId, pipelineId: PipelineId, startedAt: Instant, rowCount: Int, truncatedReadsJson: String, triggeredByUserId: Option[String] = None): Future[Unit] =
     ctx.withSystemContext(dryRunRowAction(runId, pipelineId, startedAt, rowCount, truncatedReadsJson, triggeredByUserId))
 
@@ -98,7 +97,7 @@ class PipelineRunRepository(private[pipelines] val ctx: DbContext)(implicit priv
       case true  => deleteOldRunsInternal(pipelineId, keepN)
     }
 
-  /** ACL-bypassing retention pass for the privileged Spark driver path.
+  /** ACL-bypassing retention pass, for a caller that has already authorized the run.
     *
     *  HEL-1578 (owner answer `keep-24h`): keeps the `keepN` newest real runs UNION every real run started
     *  within the last [[RetentionWindowHours]] hours, then caps the survivors at the [[RetentionMaxRuns]]
@@ -143,7 +142,7 @@ class PipelineRunRepository(private[pipelines] val ctx: DbContext)(implicit priv
       case true  => deleteOldDryRunsInternal(pipelineId, keepN)
     }
 
-  /** ACL-bypassing dry-run retention for the privileged Spark driver path. */
+  /** ACL-bypassing dry-run retention, for a caller that has already authorized the run. */
   def deleteOldDryRunsInternal(pipelineId: PipelineId, keepN: Int = 10): Future[Unit] = {
     val pid = pipelineId.value
     val keepIds = runsTable
@@ -241,12 +240,12 @@ object PipelineRunRepository {
       // (see `PanelRepository`/`AlertRuleRepository`).
       truncatedReads: Option[String] = None,
       // HEL-1492: the user who submitted the run (owner, editor grantee, the scheduler's synthetic owner, a hook
-      // token's user). NULL on rows written before V124 and on the dormant SparkJobSubmitter path.
+      // token's user). NULL on rows written before V124.
       triggeredByUserId: Option[UUID] = None,
       // HEL-1511: last liveness stamp; NULL = never stamped (rows predating V126, and dry runs).
       heartbeatAt: Option[Instant] = None,
       // HEL-1579 (V135): per-step row counts as compact JSON text (step id -> count); NULL = not recorded (failed /
-      // blocked / reaped / Spark / dry-run rows, and rows predating V135).
+      // blocked / reaped / dry-run rows, and rows predating V135).
       stepRowCounts: Option[String] = None
   )
 

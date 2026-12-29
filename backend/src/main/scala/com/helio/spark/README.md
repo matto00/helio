@@ -1,9 +1,8 @@
-# Spark
+# Pipeline run cache
 
-Apache Spark job submission and result caching for pipeline execution:
-`SparkJobSubmitter`, `PipelineRunCache`.
+`PipelineRunCache`, the in-memory store of pipeline run state that every run writes and the run-status route reads.
 
-**Belongs here:** Spark-cluster integration — submitting jobs and caching
-their results.
-**Does not belong here:** pipeline step/shape logic itself, which lives in
-`domain.steps`/`domain.shapes`; this package only runs it on Spark.
+The package keeps the name `com.helio.spark` from before HEL-2309 removed Apache Spark from the backend. Nothing here
+runs on Spark.
+
+**Belongs here:** nothing new. Run execution lives in `services.pipelines` and `domain.engine`.

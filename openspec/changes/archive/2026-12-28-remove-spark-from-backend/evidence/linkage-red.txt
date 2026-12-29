@@ -1,0 +1,12 @@
+ServerClasspathLinkageSpec, both cases, with the scala-reflect dependency removed (testOnly; runner lines, failure lists cut at 700 characters):
+[info] - should mention no class that only the test class path has, beyond the reviewed cases *** FAILED ***
+[info]   List("(org.apache.pekko.http.ccompat.pre213macro,scala-reflect) mentions scala.reflect.api.Exprs, scala.reflect.api.Exprs$Expr, scala.reflect.api.Position", "(org.apache.pekko.http.ccompat.since213macro,scala-reflect) mentions scala.reflect.api.Exprs, scala.reflect.api.Exprs$Expr, scala.reflect.api.Position", "(org.apache.pekko.macros.LogHelperMacro,scala-reflect) mentions scala.reflect.api.Constants, scala.reflect.api.Constants$ConstantApi, scala.reflect.api.Constants$ConstantExtractor", "(org.parboiled2.DynamicRuleDispatch,scala-reflect) mentions scala.reflect.api.Exprs, scala.reflect.api.Exprs$Expr, scala.reflect.api.TypeTags", "(org.parboiled2.DynamicRuleDispatchMacro,scala-refl
+[info] - should link every class of the backend and of the Scala libraries it builds on *** FAILED ***
+[info]   ListBuffer("slick.lifted.ShapedValue$$anonfun$1: java.lang.NoClassDefFoundError: scala/reflect/macros/blackbox/Context", "slick.lifted.ShapedValue$$typecreator1$1: java.lang.NoClassDefFoundError: scala/reflect/api/TypeCreator", "slick.lifted.ShapedValue$: java.lang.NoClassDefFoundError: scala/reflect/api/Trees$TreeApi", "slick.lifted.TableQueryMacroImpl$$treecreator1$1: java.lang.NoClassDefFoundError: scala/reflect/api/TreeCreator", "slick.lifted.TableQueryMacroImpl$$typecreator1$1: java.lang.NoClassDefFoundError: scala/reflect/api/TypeCreator", "slick.lifted.TableQueryMacroImpl$$typecreator2$1: java.lang.NoClassDefFoundError: scala/reflect/api/TypeCreator", "slick.lifted.TableQuery
+[info] Tests: succeeded 0, failed 2, canceled 0, ignored 0, pending 0
+
+With it:
+[info] - should mention no class that only the test class path has, beyond the reviewed cases
+[info] - should link every class of the backend and of the Scala libraries it builds on
+[info] Run completed in 10 seconds, 177 milliseconds.
+[info] Tests: succeeded 2, failed 0, canceled 0, ignored 0, pending 0

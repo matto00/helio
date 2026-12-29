@@ -1212,12 +1212,12 @@ jobs:
     # (docker-install-sbt.sh: 3 x (15 s connect, 60 s total) + 2 s + 4 s) + dependency resolution 585 s
     # (docker-sbt-update.sh: 3 x (180 s + 5 s) + 10 s + 20 s) + assembly 180 s (no network; measured 168 s and 195 s in CI
     # under sbt's default 1 GB heap, mostly GC, which HEL-2278 raised; about 90 s locally at 4 GB on 2 CPUs)
-    # + copies/export 30 s = 981 s; HEL-578's Parquet read check adds 2 x (60 s + 5 s) = 130 s; job set-up/report/clean-up
-    # 40 s. Total 1481 s; +60 s required headroom = 1541 s, so 28 min (1680 s, 199 s headroom). The step clamps below
-    # (6 + 17 + 3 min = 1560 s) plus the 40 s set-up allowance (1600 s) also fit inside 1680 s. Healthy runs are about 230 s,
+    # + copies/export 30 s = 981 s; HEL-578's Parquet read check adds 3 x (60 s + 5 s) = 195 s; job set-up/report/clean-up
+    # 40 s. Total 1546 s; +60 s required headroom = 1606 s, so 28 min (1680 s, 134 s headroom). The step clamps below
+    # (6 + 17 + 4 min = 1620 s) plus the 40 s set-up allowance (1660 s) also fit inside 1680 s. Healthy runs are about 230 s,
     # measured 184-222 s before the check, which adds a few seconds; HEL-1427's 8 min
     # (195 s x ~2.5) could not hold a single bounded retry. The step timeouts clamp the slow steps to their own
-    # worst case (360 s over 330 s; 1020 s over 981 s; 180 s over 130 s). The 180 s per-attempt bound is 2x the slowest measured
+    # worst case (360 s over 330 s; 1020 s over 981 s; 240 s over 195 s). The 180 s per-attempt bound is 2x the slowest measured
     # mirror-only cold resolution (about 90 s), the path that rescues a jar 429.
     timeout-minutes: 28
     steps:
@@ -1241,13 +1241,14 @@ jobs:
       - name: Check the image build's sbt heap
         run: bash scripts/check-image-build-heap.sh "$RUNNER_TEMP/docker-build.log"
       # HEL-578: the Parquet child JVM runs snappy and zstd natively, which depend on musl: no other test can see a codec that
-      # fails only in this Alpine image (an older snappy-java did). `ParquetReadCheck` reads the object from stdin with every
+      # fails only in this Alpine image (an older snappy-java did). HEL-2309: the LZ4 file needs lz4-java, which the build
+      # declares only for this codec, so the shipped jar is checked for it too. `ParquetReadCheck` reads the object from stdin with every
       # default (the class path too) and prints only `rows=N` or the curated message, so a child that cannot start turns this red.
       # Each run is bounded (`timeout`, 5 s kill grace) and the step by its own timeout.
       - name: Read Parquet in the built image
-        timeout-minutes: 3
+        timeout-minutes: 4
         run: |
-          for f in types_snappy types_zstd; do
+          for f in types_snappy types_zstd types_lz4; do
             out="$(timeout -k 5 60 docker run --rm -i --entrypoint java -m 3g --cpus 1 helio-backend:ci-${{ github.sha }} \
               -cp helio-backend.jar com.helio.services.sources.formats.ParquetReadCheck < "backend/src/test/resources/hel578/$f.parquet")"
             echo "$f: $out"

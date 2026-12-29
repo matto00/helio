@@ -26,7 +26,7 @@ import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
 import com.helio.services.sources.SourceService
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testsupport.PdfFixtures
 import spray.json._
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
@@ -154,7 +154,6 @@ trait AuditMutationInstrumentationSupport extends HelioRouteTest with BeforeAndA
     val raw = new ApiRoutes(
       dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, stubFileSystem, stubConnector,
       userRepo, stubSessionRepo, userPreferenceRepo, pipelineRepo, pipelineStepRepo, new PipelineRunCache(),
-      new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(typedSystem.executionContext),
       auditEventRepo = auditEventRepo,
       mfaRepo = mfaRepo,
       apiTokenRepo = apiTokenRepo,
@@ -181,7 +180,6 @@ trait AuditMutationInstrumentationSupport extends HelioRouteTest with BeforeAndA
     new ApiRoutes(
       dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, stubFileSystem, stubConnector,
       userRepo, stubSessionRepo, userPreferenceRepo, pipelineRepo, pipelineStepRepo, new PipelineRunCache(),
-      new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(typedSystem.executionContext),
       auditEventRepo = auditEventRepo,
       mfaRepo = mfaRepo,
       apiTokenRepo = apiTokenRepo,
@@ -199,7 +197,6 @@ trait AuditMutationInstrumentationSupport extends HelioRouteTest with BeforeAndA
     new ApiRoutes(
       dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, stubFileSystem, stubConnector,
       userRepo, realSessionRepo, userPreferenceRepo, pipelineRepo, pipelineStepRepo, new PipelineRunCache(),
-      new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(typedSystem.executionContext),
       auditEventRepo = auditEventRepo,
       mfaRepo = mfaRepo,
       apiTokenRepo = apiTokenRepo,

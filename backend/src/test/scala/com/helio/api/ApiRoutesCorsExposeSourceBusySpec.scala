@@ -9,7 +9,7 @@ import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineStepRepository}
 import com.helio.infrastructure.storage.LocalFileSystem
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testsupport.{CorsExposeAssertions, PagingRunHarness}
 import org.apache.pekko.http.scaladsl.model.headers.{Cookie, RawHeader}
 import org.apache.pekko.http.scaladsl.model.{HttpMethods, HttpRequest, StatusCodes}
@@ -45,7 +45,7 @@ class ApiRoutesCorsExposeSourceBusySpec extends AnyWordSpec with Matchers with P
     new ApiRoutes(
       new DashboardRepository(ctx), new PanelRepository(ctx), dataSourceRepo, new ResourcePermissionRepository(ctx), new LocalFileSystem(Paths.get("/")),
       driver, new UserRepository(db), sessions, new UserPreferenceRepository(db), pipelineRepo, new PipelineStepRepository(ctx),
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo),
+      new PipelineRunCache(),
       dbContext = ctx
     ).routes
   }

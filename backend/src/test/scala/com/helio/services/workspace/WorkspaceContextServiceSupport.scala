@@ -259,7 +259,7 @@ trait WorkspaceContextServiceSupport extends HelioRouteTest with BeforeAndAfterA
   /** A freshly-created pipeline's output DataType starts with `fields =
    *  Vector.empty` (`PipelineRepository.create`) — real fields only land
    *  after a run. Sample-row tests (4.3/4.4/4.5) need a declared schema to
-   *  sample against without running a real Spark job, so this sets it
+   *  sample against without running a real pipeline run, so this sets it
    *  directly via the owner-scoped repo update, the same op `DataTypeService.update`
    *  itself performs. */
   // HEL-904 task 3.12: `id` is now the Output's own id string (`SeededPipeline.outputId`

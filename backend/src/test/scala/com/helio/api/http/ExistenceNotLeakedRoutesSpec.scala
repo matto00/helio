@@ -10,7 +10,7 @@ import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.pipelines.{OutputRepository, PipelineRepository, PipelineRunRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.LocalFileSystem
-import com.helio.spark.{PipelineRunCache, RunStatus, SparkJobSubmitter}
+import com.helio.spark.{PipelineRunCache, RunStatus}
 import com.helio.testkit.HelioRouteTest
 import com.helio.testkit.TempDirectorySupport
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
@@ -176,7 +176,6 @@ class ExistenceNotLeakedRoutesSpec
       userRepo, stubSessionRepo, userPrefRepo,
       pipelineRepo, new PipelineStepRepository(ctx)(routeEc),
       cache,
-      new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(routeEc),
       pipelineRunRepo = new PipelineRunRepository(ctx)(routeEc),
       dbContext       = ctx,
       // HEL-2052: hermetic -- an admitted ask is always the 503 after the access gate, whatever the ambient env holds.

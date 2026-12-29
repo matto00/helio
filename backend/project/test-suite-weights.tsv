@@ -1538,10 +1538,7 @@ com.helio.services.workspace.WorkspaceContextServiceSpec	4.245
 com.helio.services.workspace.WorkspaceSearchServiceSpec	2.030
 com.helio.services.workspace.WorkspaceSharedDashboardsSpec	3.509
 com.helio.services.workspace.WorkspaceTeardownServiceSpec	1.953
-com.helio.spark.Lz4CodecSpec	1.104
 com.helio.spark.PipelineRunCacheSpec	1.057
-com.helio.spark.SparkJobSubmitterSpec	8.855
-com.helio.spark.SparkJobSubmitterSubmitSpec	10.370
 com.helio.spark.TransitiveJarLinkageSpec	1.402
 com.helio.testkit.EmbeddedPostgresGuardLexerSpec	2.931
 com.helio.testkit.EmbeddedPostgresStartGuardSpec	2.561

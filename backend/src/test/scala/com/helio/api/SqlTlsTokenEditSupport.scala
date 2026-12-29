@@ -8,7 +8,7 @@ import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, Pipel
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.services.sources.ContentSourceSupport
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
 import org.apache.pekko.http.scaladsl.model._
 import org.apache.pekko.http.scaladsl.server.Route
@@ -53,7 +53,6 @@ trait SqlTlsTokenEditSupport extends ApiTokenAuthSupport { this: AnyWordSpec wit
       stubFileSystem, new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP in tests")))),
       new UserRepository(appDb)(ec), new SlickUserSessionRepository(appDb)(ec), new UserPreferenceRepository(appDb)(ec),
       pipelineRepo, new PipelineStepRepository(ctx)(ec), new PipelineRunCache(),
-      new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(ec),
       auditEventRepo = new AuditEventRepository(ctx)(ec),
       apiTokenRepo = apiTokenRepo,
       dbContext = ctx,

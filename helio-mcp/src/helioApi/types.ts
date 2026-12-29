@@ -93,7 +93,7 @@ export interface RunOutcome {
   /** HEL-1069: the persisted run id, when the backend reports one. */
   runId?: string;
   /** HEL-1069: step id -> rows that step produced (disabled steps have no entry). Empty when the
-   *  backend reported no per-step counts (e.g. Spark-executed runs). */
+   *  backend reported no per-step counts. */
   stepRowCounts: Record<string, number>;
   /** HEL-1069: `false` when `stepRowCounts` is empty, so an absent `warnings` is never mistaken
    *  for a healthy run; `true` otherwise. */

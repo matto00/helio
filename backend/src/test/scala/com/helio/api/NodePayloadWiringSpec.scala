@@ -11,7 +11,7 @@ import com.helio.infrastructure.persistence.auth.{UserPreferenceRepository, User
 import com.helio.infrastructure.persistence.pipelines.{NodePayloadHistoryRepository, OutputHistoryRepository, OutputInsightRepository}
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.services.pipelines.{OutputHistoryRetentionConfig, OutputHistoryRetentionService}
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
 import com.helio.testsupport.NodePayloadFixtures
 import org.apache.pekko.actor.typed.ActorSystem
@@ -65,7 +65,7 @@ class NodePayloadWiringSpec extends AnyWordSpec with Matchers with HelioRouteTes
     api = new ApiRoutes(
       dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, stubFs, new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP")))),
       new UserRepository(db)(harnessEc), stubSessions, new UserPreferenceRepository(db)(harnessEc), pipelineRepo, stepRepo,
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(harnessEc),
+      new PipelineRunCache(),
       dbContext = ctx
     ).routes
   }

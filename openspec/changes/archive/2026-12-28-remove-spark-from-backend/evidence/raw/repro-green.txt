@@ -1,0 +1,9 @@
+jar: after/helio-backend-after.jar
+register: POST /api/auth/register -> 201
+source: POST /api/data-sources -> 201
+pipeline: POST /api/pipelines -> 201
+output: POST /api/pipelines/<id>/outputs -> 201
+list: GET /api/pipelines/<id>/outputs -> 200
+health after: GET /health -> 200
+server: still running
+-- server log, lines about the failure:

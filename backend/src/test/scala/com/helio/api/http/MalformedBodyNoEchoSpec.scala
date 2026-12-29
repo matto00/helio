@@ -7,7 +7,7 @@ import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.infrastructure.persistence.auth.{ApiTokenRepository, UserPreferenceRepository, UserRepository, UserSessionRepository}
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.domain.model.{AuthenticatedUser, UserId}
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
 import com.helio.testsupport.CompletionTokenApiFixture
 import org.apache.pekko.actor.typed.ActorSystem
@@ -83,7 +83,7 @@ class MalformedBodyNoEchoSpec
       new ApiRoutes(
         dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, noFs, new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP")))),
         new UserRepository(db)(harnessEc), sessions, new UserPreferenceRepository(db)(harnessEc), pipelineRepo, stepRepo,
-        new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(harnessEc),
+        new PipelineRunCache(),
         apiTokenRepo = new ApiTokenRepository(ctx)(harnessEc), dbContext = ctx
       ).routes
     }

@@ -18,7 +18,7 @@ import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.auth.{ResourcePermissionRepository, UserPreferenceRepository, UserRepository, UserSessionRepository}
 import com.helio.services.pipelines.PipelineRunGuardConfig
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
 import com.zaxxer.hikari.{HikariConfig, HikariDataSource}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
@@ -151,7 +151,7 @@ abstract class CombinedApplyProposalSpecBase
       dashboardRepo, panelRepo, dataSourceRepo, permissionRepo,
       stubFileSystem, restDriver,
       userRepo, stubSessionRepo, userPrefRepo, pipelineRepo, pipelineStepRepo,
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(routeEc),
+      new PipelineRunCache(),
       pipelineRunRepo = pipelineRunRepo,
       // HEL-904 task 3.9: wires a real OutputRepository so an "output"-kind
       // panel's binding validates against it.

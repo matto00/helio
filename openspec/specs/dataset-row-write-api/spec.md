@@ -280,7 +280,7 @@ rejected with a `400 Bad Request`, never a `500`.
 ### Requirement: Row listing runs under the caller's own RLS-scoped database context
 `GET /api/data-sources/:id/rows` SHALL read `dataset_rows` under the requesting caller's own
 row-level-security-scoped database context, never the privileged/system database pool used
-internally by `readDatasetRows` for the pipeline engine, Spark submitter, and preview call sites.
+internally by `readDatasetRows` for the pipeline engine and preview call sites.
 Access to another owner's rows SHALL be denied by Postgres row-level security itself, not solely by
 an application-level ownership check.
 
@@ -299,10 +299,10 @@ an application-level ownership check.
 ### Requirement: Row listing does not modify readDatasetRows or its existing callers
 `GET /api/data-sources/:id/rows` SHALL be implemented as a new, additive read path. It SHALL NOT
 change `readDatasetRows`'s method signature, response shape, or the behavior of any of its existing
-callers (the in-process pipeline engine, the Spark job submitter, and dataset preview).
+callers (the in-process pipeline engine and dataset preview).
 
 #### Scenario: Existing readDatasetRows consumers are unaffected
-- **WHEN** the pipeline engine, Spark submitter, or preview code path reads a dataset source's rows
+- **WHEN** the pipeline engine or preview code path reads a dataset source's rows
   after this change ships
 - **THEN** they continue to receive exactly the `{columns, rows}` shape `readDatasetRows` already
   returned before this change, unchanged

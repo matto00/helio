@@ -301,7 +301,6 @@ add_days($created_at, 7)                    // one week later
 
 A `cast` to `timestamp`/`date` still also keeps values the source-schema reader accepts (such as
 `MM/dd/yyyy`), which the shared parser reads as `null`; cast keeps the original string either way.
-The Spark execution path (`SparkJobSubmitter`'s `F.expr`) does not have these functions.
 
 ### Blank CSV cells and `coalesce`
 
@@ -414,11 +413,3 @@ for this change (see the `compute-step-expression-rework` OpenSpec change's desi
 - No member-access/property-traversal operator — a dot is only ever part of a literal column
   name, never an operator, and no quoted/bracketed reference syntax exists for column names
   containing spaces or operator characters.
-- Pre-existing, out of scope: the Spark execution path (`SparkJobSubmitter`) hands the same
-  stored expression string to Spark SQL's `F.expr`, a different grammar where `$` is not a
-  column sigil and a dotted name means struct access unless backtick-quoted. This divergence
-  predates dotted references and is unaffected (not fixed) by this grammar change. The comparison and boolean
-  syntax is likewise not Spark-compatible (`=`/`and` happen to parse there, `if` is a different function, and the
-  three-valued/typing rules differ). Unary minus
-  itself exists in Spark SQL with the same precedence, but `--` begins a SQL line comment there, so
-  `2--3` / `--$x` would differ; every `$`-reference expression already diverges on that path.

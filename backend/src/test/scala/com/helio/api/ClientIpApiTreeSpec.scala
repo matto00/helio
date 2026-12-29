@@ -9,7 +9,7 @@ import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, Pipel
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.ratelimit.{RateLimitConfig, TopologyLog}
 import com.helio.testsupport.CapturingLog
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import org.apache.pekko.http.scaladsl.model.{HttpMethods, HttpRequest, StatusCode, StatusCodes}
 import org.apache.pekko.http.scaladsl.model.headers.{`Access-Control-Request-Method`, HttpOrigin, Origin, RawHeader}
 import org.apache.pekko.http.scaladsl.server.Route
@@ -45,7 +45,6 @@ class ClientIpApiTreeSpec extends AnyWordSpec with Matchers with JsonProtocols w
       new UserRepository(appDb)(ec), sessions, new UserPreferenceRepository(appDb)(ec),
       pipelineRepo, new PipelineStepRepository(ctx)(ec),
       new PipelineRunCache(),
-      new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(ec),
       mfaRepo = new MfaRepository(appDb)(ec),
       apiTokenRepo = apiTokenRepo,
       dbContext = ctx,

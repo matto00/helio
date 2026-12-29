@@ -343,8 +343,8 @@ object DataSourceRepository {
 
   /** Parse a raw `{columns, rows}` JSON string into a `JsObject`, defaulting to empty on any
    *  non-object shape. HEL-1074: no `main` caller reads this off `data_sources.config` anymore
-   *  (that store is retired for `dataset`-kind sources) -- the in-process engine, Spark
-   *  submitter, and `previewStatic` all read `dataset_rows`/`dataset_schema` via
+   *  (that store is retired for `dataset`-kind sources) -- the in-process engine
+   *  and `previewStatic` both read `dataset_rows`/`dataset_schema` via
    *  `readDatasetRows` instead, which already returns a `JsObject` of this exact shape. Kept
    *  as a small parsing helper for tests (and for `PipelineRowJson.parseStaticRows`'s
    *  `raw: String`-taking overload, which pre-migration test fixtures still exercise). */

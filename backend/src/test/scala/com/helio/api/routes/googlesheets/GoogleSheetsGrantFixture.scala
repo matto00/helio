@@ -18,7 +18,7 @@ import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.googlesheets.{GoogleSheetsScopes, GoogleSheetsSettings, GoogleSheetsTokenProvider, GoogleTokenClient, GoogleTokenGrant}
 import com.helio.services.sources.ContentSourceSupport
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.{HelioRouteTest, VerifiedEmbeddedPostgres}
 import com.helio.domain.features.FeatureFlagResolver
 import com.helio.testsupport.{FeatureFlagTestSupport, JsonSchemaValidation, RlsTestRoleGrants}
@@ -184,7 +184,6 @@ trait GoogleSheetsGrantFixture extends HelioRouteTest with BeforeAndAfterAll { t
       new UserRepository(appDb)(ec), sessionRepo, new UserPreferenceRepository(appDb)(ec),
       new PipelineRepository(ctx, dataSourceRepo)(ec), new PipelineStepRepository(ctx)(ec),
       new PipelineRunCache(),
-      new SparkJobSubmitter("local", dataSourceRepo, new PipelineRepository(ctx, dataSourceRepo)(ec))(ec),
       pipelineRunRepo = new PipelineRunRepository(ctx)(ec),
       pipelineScheduleRepo = new PipelineScheduleRepository(ctx)(ec),
       dataSourceUrlIsBlocked = urlIsBlocked,

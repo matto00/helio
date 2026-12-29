@@ -18,7 +18,7 @@ import com.helio.services.ratelimit.RateLimitConfig
 import com.helio.services.sources.WebhookIngestSettings
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.{HelioRouteTest, VerifiedEmbeddedPostgres}
 import com.zaxxer.hikari.{HikariConfig, HikariDataSource}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
@@ -174,7 +174,7 @@ abstract class TwoUserRlsApiFixture
       dashboardRepo, panelRepo, dataSourceRepo, new ResourcePermissionRepository(ctx)(ec),
       fileSystemFor, new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP")))),
       new UserRepository(appDb)(ec), sessionRepo, prefRepo, pipelineRepo, new PipelineStepRepository(ctx)(ec),
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(ec),
+      new PipelineRunCache(),
       pipelineScheduleRepo = new PipelineScheduleRepository(ctx)(ec),
       pipelineRunRepo = pipelineRunRepoFor(ctx)(ec),
       auditEventRepo = auditEventRepoFor(ctx)(ec),

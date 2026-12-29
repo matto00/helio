@@ -14,7 +14,7 @@ import org.apache.pekko.http.scaladsl.server.Directives._
 import org.apache.pekko.http.scaladsl.model.headers.{Cookie, RawHeader}
 import com.helio.domain.model.{AuthenticatedUser, ImageUploadId, UserId}
 import com.helio.domain.connectors.RestApiConnectorDriver
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.sources.{DataSourceRepository, ImageUploadRepository}
@@ -125,7 +125,6 @@ class UploadRoutesSpec
       new ApiRoutes(
         dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, fileSystem, stubConnector, userRepo,
         stubSessionRepo, userPreferenceRepo, pipelineRepo, pipelineStepRepo, new PipelineRunCache(),
-        new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(typedSystem.executionContext),
         imageUploadRepo = imageUploadRepo,
         dbContext = ctx
       ).routes
@@ -147,7 +146,6 @@ class UploadRoutesSpec
     new ApiRoutes(
       dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, fileSystem, stubConnector, userRepo,
       stubSessionRepo, userPreferenceRepo, pipelineRepo, pipelineStepRepo, new PipelineRunCache(),
-      new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(typedSystem.executionContext),
       imageUploadRepo = imageUploadRepo,
       dbContext = ctx
     ).routes

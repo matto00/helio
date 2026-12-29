@@ -1,0 +1,20 @@
+[info] - should map every value type from a none file
+[info] - should map every value type from a snappy file
+[info] - should map every value type from a gzip file
+[info] - should map every value type from a zstd file
+[info] - should map every value type from a lz4 file
+[info] - should map every value type from a lz4_raw file
+[info] - should read version 1 and version 2 data pages into the same rows, with boolean and nested optional columns
+[info] - should read delta-encoded columns
+[info] - should refuse a brotli file as an unsupported feature
+[info] - should refuse an encrypted file, with an encrypted footer or with a plaintext footer, as an unsupported feature
+[info] - should refuse a truncated file and arbitrary bytes as not a valid Parquet file
+[info] - should reject non-Parquet bytes and a bad footer length before starting any process
+[info] - should give a curated error, not a crash, when the child cannot be started
+[info] - should never trust the output of a child that did not exit 0, however well-formed it looks
+[info] - should refuse more rows than the row cap, from the footer, with the limits message
+[info] - should refuse more cells (rows x columns) than the cell cap
+[info] - should refuse a file whose output holds more JSON values than the value budget
+[info] - should refuse a file whose child output passes the output cap, and stop the child
+[info] - should refuse a Parquet object over the byte cap without starting a process
+[info] Tests: succeeded 19, failed 0, canceled 0, ignored 0, pending 0

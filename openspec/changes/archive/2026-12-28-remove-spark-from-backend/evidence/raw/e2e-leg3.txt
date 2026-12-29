@@ -1,0 +1,25 @@
+CI e2e leg 3 (21 spec files) against the packaged jar, 2 workers:
+0 failed
+95 passed (5.8m)
+backend log: 245 lines, NoClassDefFoundError/ClassNotFoundException/Uncaught error: 0
+hel1003-actions-menu-keyboard-reach.spec.ts
+hel1230-drag-then-create-persists.spec.ts
+hel1307-conditional-formatting.spec.ts
+hel1311-heatmap-histogram-charts-render.spec.ts
+hel1392-remount-request-burst.spec.ts
+hel1566-chart-words.spec.ts
+hel1574-shell-rail-folders-and-phone.spec.ts
+hel1591-landing-rects.spec.ts
+hel1632-live-output-baseline-burst-and-stale.spec.ts
+hel1632-live-output-server-step-and-screenshots.spec.ts
+hel1668-phone-sheet.spec.ts
+hel1678-home-large-font.spec.ts
+hel1735-feature-hover-touch-tap.spec.ts
+hel2028-panel-group-editing.spec.ts
+hel2029-backgrounds-maskless.spec.ts
+hel2033-pipeline-resizable-panes-fit-and-chart.spec.ts
+hel2083-image-background.spec.ts
+hel2083-image-tinted-rows.spec.ts
+hel2106-empty-folder-width.spec.ts
+hel2172-warm-output-settings-draft.spec.ts
+hel908-trunk-reorder-order.spec.ts

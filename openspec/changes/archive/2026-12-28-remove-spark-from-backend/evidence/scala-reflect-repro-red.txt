@@ -1,0 +1,17 @@
+jar: after/helio-backend-after.jar
+register: POST /api/auth/register -> 201
+source: POST /api/data-sources -> 201
+pipeline: POST /api/pipelines -> 201
+output: POST /api/pipelines/<id>/outputs -> 201
+list: GET /api/pipelines/<id>/outputs -> no answer (ECONNRESET)
+health after: GET /health -> no answer (ECONNREFUSED)
+server: process exited
+-- server log, lines about the failure:
+Uncaught error from thread [helio-pekko.actor.default-dispatcher-11]: scala/reflect/api/Trees$TreeApi, shutting down JVM since 'pekko.jvm-exit-on-fatal-error' is enabled for ActorSystem[helio]
+java.lang.NoClassDefFoundError: scala/reflect/api/Trees$TreeApi
+	at slick.lifted.AnyOptionExtensionMethods$.getOrElse$extension(ExtensionMethods.scala:219)
+	at com.helio.infrastructure.persistence.panels.PanelRepository.$anonfun$countByOutputIdsInternal$1(PanelRepository.scala:212)
+	at slick.lifted.Query.withFilter(Query.scala:44)
+	at slick.lifted.Query.filter(Query.scala:51)
+	at com.helio.infrastructure.persistence.panels.PanelRepository.countByOutputIdsInternal(PanelRepository.scala:212)
+Caused by: java.lang.ClassNotFoundException: scala.reflect.api.Trees$TreeApi

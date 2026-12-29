@@ -16,7 +16,7 @@ import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, Pipel
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.services.auth.ApiTokenService
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.{HelioRouteTest, VerifiedEmbeddedPostgres}
 import com.helio.testsupport.JsonSchemaValidation
 import com.networknt.schema.JsonSchema
@@ -123,7 +123,6 @@ trait McpRefreshFamilyRoutesSupport extends HelioRouteTest with BeforeAndAfterAl
       new UserRepository(appDb)(ec), stubSessionRepo, new UserPreferenceRepository(appDb)(ec),
       new PipelineRepository(ctx, dataSourceRepo)(ec), new PipelineStepRepository(ctx)(ec),
       new PipelineRunCache(),
-      new SparkJobSubmitter("local", dataSourceRepo, new PipelineRepository(ctx, dataSourceRepo)(ec))(ec),
       apiTokenRepo = new ApiTokenRepository(ctx)(ec),
       auditEventRepo = new AuditEventRepository(ctx)(ec),
       dbContext = ctx

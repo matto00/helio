@@ -12,7 +12,7 @@ import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, Pipel
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.services.telemetry.ProductTelemetryConfig
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
@@ -90,7 +90,7 @@ class ProductEventRoutesSpec extends AnyWordSpec with Matchers with HelioRouteTe
       repos.dashboard, repos.panel, repos.dataSource, repos.permission, stubFileSystem,
       new RestApiConnectorDriver(Some(_ => Future.successful(Left("no http")))),
       repos.user, sessionRepo, repos.pref, repos.pipeline, repos.step,
-      new PipelineRunCache(), new SparkJobSubmitter("local", repos.dataSource, repos.pipeline)(typedSystem.executionContext),
+      new PipelineRunCache(),
       dbContext = ctx,
       productTelemetryConfig = ProductTelemetryConfig(rateLimitPerWindow = limit, retentionDays = 90)
     ).routes

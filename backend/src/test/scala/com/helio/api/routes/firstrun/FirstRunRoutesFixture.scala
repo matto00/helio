@@ -15,7 +15,7 @@ import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, Pipel
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.sources.DataSourceService
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
 import com.helio.testkit.TempDirectorySupport
 import com.zaxxer.hikari.{HikariConfig, HikariDataSource}
@@ -126,7 +126,7 @@ trait FirstRunRoutesFixture
       dashboardRepo, panelRepo, dataSourceRepo, new ResourcePermissionRepository(ctx)(ec), fs,
       new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP")))),
       new UserRepository(appDb)(ec), stubSessionRepo, new UserPreferenceRepository(appDb)(ec), pipelineRepo,
-      new PipelineStepRepository(ctx)(ec), new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(ec),
+      new PipelineStepRepository(ctx)(ec), new PipelineRunCache(),
       pipelineRunRepo = new PipelineRunRepository(ctx)(ec), dbContext = ctx,
       claudeConfigProvider   = () => Right(ClaudeConfig("sk-ant-stub-never-used", "claude-test", 1.0, 4096, 100000)),
       claudeTransportFactory = Some(_ => new CountingTransport)

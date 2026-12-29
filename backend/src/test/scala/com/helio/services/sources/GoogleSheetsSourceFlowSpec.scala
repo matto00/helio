@@ -19,7 +19,7 @@ import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.googlesheets.{GoogleSheetsScopes, GoogleSheetsSettings, GoogleSheetsTokenWiring}
 import com.helio.services.pipelines.PipelineRunService
 import com.helio.services.ServiceError
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.VerifiedEmbeddedPostgres
 import com.helio.testsupport.{FeatureFlagTestSupport, StoredColumns}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
@@ -318,7 +318,6 @@ class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with BeforeAn
         new ResourcePermissionRepository(ctx), new LocalFileSystem(Paths.get("/")), driver,
         new UserRepository(db), noSessions, new UserPreferenceRepository(db),
         new PipelineRepository(ctx, dsRepo), new PipelineStepRepository(ctx), new PipelineRunCache(),
-        new SparkJobSubmitter("local", dsRepo, new PipelineRepository(ctx, dsRepo)),
         apiTokenRepo = new ApiTokenRepository(ctx),
         auditEventRepo = new AuditEventRepository(ctx),
         dbContext = ctx,

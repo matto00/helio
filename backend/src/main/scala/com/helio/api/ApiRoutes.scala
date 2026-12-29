@@ -17,7 +17,7 @@ import com.helio.services.pipelines.draftpreview.{DraftPreviewConfig, DraftPrevi
 import com.helio.services.insights.InsightRenderService
 import com.helio.services.pipelines.{AutoRunTriggerService, PipelineRunGuardConfig}
 import com.helio.services.ratelimit.{RateLimitConfig, TopologyLog}
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.infrastructure.persistence.agents.{AgentMemoryRepository, AgentPreferencesRepository}
 import com.helio.infrastructure.persistence.alerts.{AlertEventRepository, AlertRuleRepository}
 import com.helio.infrastructure.persistence.audit.AuditEventRepository
@@ -51,7 +51,6 @@ final class ApiRoutes(
     pipelineRepo: PipelineRepository,
     pipelineStepRepo: PipelineStepRepository,
     pipelineRunCache: PipelineRunCache,
-    sparkJobSubmitter: SparkJobSubmitter,
     pipelineRunRepo: PipelineRunRepository = null,
     apiTokenRepo: ApiTokenRepository = null,
     // HEL-216: first real caller of BinaryRefRepository.overwriteForNode (renamed from

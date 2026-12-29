@@ -17,7 +17,7 @@ import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.infrastructure.persistence.audit.AuditEventRepository
 import com.helio.infrastructure.persistence.auth.{ApiTokenRepository, MfaRepository, ResourcePermissionRepository, SlickUserSessionRepository, UserPreferenceRepository, UserRepository}
 import com.helio.infrastructure.persistence.panels.PanelRepository
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
@@ -86,7 +86,6 @@ trait MfaApiRoutesSupport extends HelioRouteTest with BeforeAndAfterAll { this: 
       pipelineRepo,
       pipelineStepRepo,
       new PipelineRunCache(),
-      new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(typedSystem.executionContext),
       mfaRepo = mfaRepo,
       // HEL-1995: a real PAT repository and audit repository, so a spec can mint a PAT through the session route and
       // snapshot the audit rows (the other specs sharing this trait are unaffected: they never send a bearer token).

@@ -60,7 +60,7 @@ caller.
   check (chicken-and-egg) and therefore BYPASSRLS is required
 
 #### Scenario: Background and pipeline callers are justified
-- **WHEN** `SparkJobSubmitter`, `PipelineRunRepository` internal methods,
+- **WHEN** `PipelineRunRepository` internal methods,
   `NodeSnapshotRepository`, `SourceSchemaHealthCheck`, or `DemoData` call
   `withSystemContext`
 - **THEN** each callsite has a comment stating the pipeline/boot ACL gate that

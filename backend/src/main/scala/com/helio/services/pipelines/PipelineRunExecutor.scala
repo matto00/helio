@@ -86,7 +86,7 @@ private[pipelines] final class PipelineRunExecutor(
             // HEL-1100 design.md Decision 3: the backend is a deployment choice, not a pipeline
             // property -- step CREATION is unaffected either way (PipelineService's own
             // pre-flight is the create-time gate). Rejected at SUBMIT time, before `executeRun`/
-            // `backend.execute` ever runs, so a Spark-backed deployment never silently drops an
+            // `backend.execute` ever runs, so a backend without write-back never silently drops an
             // `upsertsource` step's write.
             if (!backend.supportsWriteBack && allSteps.exists(s => s.enabled && s.kind == PipelineStepKind.UpsertSource))
               Future.successful(Left(ServiceError.UnprocessableEntity(

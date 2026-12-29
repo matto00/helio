@@ -41,7 +41,7 @@ private[pipelines] trait PipelineLastRunOps { self: PipelineRepository =>
       // guards against). `None` is the not-recorded state; a real run passes `Some(...)`.
       truncated: Option[Boolean],
       // HEL-1579 (design.md D9): written in the SAME statement as `rowCount`/`truncated`. Defaults to `None` = "not
-      // recorded", which is what every failed/blocked/Spark path must write (the column is cleared, never left stale).
+      // recorded", which is what every failed/blocked path must write (the column is cleared, never left stale).
       stepRowCountsJson: Option[String] = None
   ): Future[Unit] = {
     val ownerUuid = UUID.fromString(user.id.value)
@@ -65,9 +65,8 @@ private[pipelines] trait PipelineLastRunOps { self: PipelineRepository =>
   // was removed in the same task since no panel carries a `dataTypeId`
   // binding anymore.
 
-  /** ACL-bypassing variant of [[updateLastRun]] for the privileged Spark
-    * driver path. The pipeline ACL was already checked at submit time; the
-    * background driver does not carry a request-bound user. */
+  /** ACL-bypassing variant of [[updateLastRun]] for a run whose pipeline ACL
+    * was already checked at submit time and whose writer is not the owner. */
   def updateLastRunInternal(
       id: PipelineId,
       status: String,

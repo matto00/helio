@@ -17,7 +17,7 @@ import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.services.auth.ApiTokenService
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
 import com.helio.testsupport.RlsTestRoleGrants
 import com.zaxxer.hikari.{HikariConfig, HikariDataSource}
@@ -138,7 +138,6 @@ trait ApiTokenAuthSupport extends HelioRouteTest with BeforeAndAfterAll { this: 
       userRepo, stubSessionRepo, userPreferenceRepo,
       pipelineRepo, pipelineStepRepo,
       new PipelineRunCache(),
-      new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(typedSystem.executionContext),
       apiTokenRepo = apiTokenRepo,
       dbContext = ctx
     ).routes

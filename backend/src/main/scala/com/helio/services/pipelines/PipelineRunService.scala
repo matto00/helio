@@ -206,11 +206,10 @@ final class PipelineRunService(
     }
 
   /** Persist a "never attempted" run for a pipeline whose resolved source
-   *  kind the execution engine can't run at all (`rest_api`/`sql` —
-   *  [[PipelineRunService.SparkUnsupportedKinds]], design.md D2/D3 of
+   *  kind the execution engine can't run at all
+   *  ([[PipelineRunService.UnsupportedKinds]], design.md D2/D3 of
    *  HEL-755). Reached from `PipelineProposalService.createPipeline` when it
-   *  skips [[submit]] entirely rather than reaching [[PipelineRunExecutor.runPipeline]]'s
-   *  Spark-submission rejection. Mirrors `PipelineRunTerminalWrites.onBlockedRun`'s persistence
+   *  skips [[submit]] entirely. Mirrors `PipelineRunTerminalWrites.onBlockedRun`'s persistence
    *  pattern — best-effort `insertRun`, then `updateRunTerminal`/
    *  `pipelineRepo.updateLastRun`, both terminal status `"failed"` — so the
    *  reason is durable: it survives a page reload via the pipeline's
@@ -334,13 +333,12 @@ final class PipelineRunService(
  *  `PipelineProposalService`'s guard branch stay wired to this set so a new
  *  unrunnable kind needs only a one-line addition here, no new plumbing. */
 object PipelineRunService {
-  val SparkUnsupportedKinds: Set[String] = Set.empty[String]
+  val UnsupportedKinds: Set[String] = Set.empty[String]
 
   /** HEL-873 (evaluation-1.md CR1): the recorded-and-complete `truncated_reads` payload -- a
     * literal matching `truncatedReadsToJson(None, Vector.empty)`'s object shape (never a bare
     * `"[]"`, which the read side no longer accepts as valid JSON for this column). Every
-    * failure/blocked terminal write uses this same constant, including `SparkJobSubmitter`'s two
-    * dormant call sites, so there is exactly one "recorded, nothing truncated, no primary count"
+    * failure/blocked terminal write uses this same constant, so there is exactly one "recorded, nothing truncated, no primary count"
     * literal in the codebase to keep in sync with the write-side object shape. */
   val EmptyTruncationJson: String = """{"primaryAvailableRowCount":null,"reads":[],"pagingStops":[]}"""
 

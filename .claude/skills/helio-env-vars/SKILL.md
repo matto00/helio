@@ -12,7 +12,6 @@ description: Reference for every helio backend environment variable (defaults, w
 | `DB_USER` | Yes (prod) | Database username — passed to both Flyway and Slick/HikariCP |
 | `DB_PASSWORD` | Yes (prod) | Database password — passed to both Flyway and Slick/HikariCP |
 | `COOKIE_SECURE` | Yes (prod) | Marks the `helio_session` cookie `Secure` and derives `SameSite=None` (else `Lax`). **Must be `true` in production** — the frontend (Firebase Hosting) and backend (Cloud Run) are cross-site with no reverse proxy, so `SameSite=Lax` never attaches the cookie there. Set by `infra/deploy-backend.sh`; not read from `.env.deploy` (see `infra/.env.deploy.example`). See HEL-287 / `docs/deployment.md`. |
-| `SPARK_MASTER_URL` | No | Spark master URL (default: `spark://localhost:7077`); required in prod once HEL-202 ships |
 | `HELIO_UPLOADS_BACKEND` | No | File storage backend (values: `local`, `gcs`; default: `local`). Set to `gcs` for Cloud Run production; local dev defaults to `local`. |
 | `HELIO_UPLOADS_BUCKET` | Conditional | GCS bucket name for uploads (required when `HELIO_UPLOADS_BACKEND=gcs`). Example: `helio-uploads-prod`. |
 | `HELIO_UPLOADS_ROOT` | No | Absolute path for the uploads root (default: `~/.helio/uploads`). Used only when `HELIO_UPLOADS_BACKEND=local`. Set this when running multiple backend instances (worktrees) to share a single upload store. See HEL-269. |

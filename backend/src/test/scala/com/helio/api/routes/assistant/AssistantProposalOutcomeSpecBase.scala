@@ -15,7 +15,7 @@ import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.assistant.ProposalApplyHooks
 import com.helio.services.pipelines.PipelineRunGuardConfig
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import com.helio.testkit.{HelioRouteTest, TempDirectorySupport, VerifiedEmbeddedPostgres}
 import com.zaxxer.hikari.{HikariConfig, HikariDataSource}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
@@ -156,7 +156,7 @@ abstract class AssistantProposalOutcomeSpecBase
       dashboardRepo, panelRepo, dataSourceRepo, permissionRepo,
       new LocalFileSystem(newTempDir("assistant-proposal-outcome-spec")), restDriver,
       userRepo, stubSessionRepo, userPrefRepo, pipelineRepo, pipelineStepRepo,
-      new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(ec),
+      new PipelineRunCache(),
       pipelineRunRepo = pipelineRunRepo,
       dbContext = ctx,
       pipelineRunGuardConfig = guardConfig,

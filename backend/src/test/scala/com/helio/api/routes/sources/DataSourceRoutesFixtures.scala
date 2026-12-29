@@ -13,7 +13,7 @@ import org.apache.pekko.http.scaladsl.server.Directives._
 import org.apache.pekko.http.scaladsl.model.headers.{Cookie, RawHeader}
 import com.helio.domain.model.AuthenticatedUser
 import com.helio.domain.connectors.RestApiConnectorDriver
-import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
+import com.helio.spark.PipelineRunCache
 import org.apache.pekko.util.ByteString
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.domain.engine.SchemaField
@@ -204,7 +204,6 @@ trait DataSourceRoutesFixtures extends DataSourceRoutesLifecycle { this: AnyWord
       new ApiRoutes(
         dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, fileSystem, c, userRepo,
         stubSessionRepo, userPreferenceRepo, pipelineRepo, pipelineStepRepo, new PipelineRunCache(),
-        new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(typedSystem.executionContext),
         dataSourceUrlIsBlocked = testIsBlocked,
         // HEL-952 task 8.1b: same "localhost"-only admission as dataSourceUrlIsBlocked above,
         // for the SQL path — repairs the /api/sources/test SQL-connection coverage below now

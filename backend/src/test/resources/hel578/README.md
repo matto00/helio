@@ -15,6 +15,18 @@ pyarrow 26.0.1 produced byte-identical files for every other fixture (checked wi
 bytes. A different pyarrow writes a different `created_by` footer string and may reorder
 encodings, so the specs assert rows, never bytes.
 
+`types_lz4.parquet` and `types_lz4_raw.parquet` are `types_none.parquet` rewritten by parquet-hadoop (`RecodeParquet.java` in
+this directory), because pyarrow cannot write the legacy `LZ4` codec: asked for `lz4` it may write `LZ4_RAW`. The two codecs
+read through different libraries (`LZ4`: Hadoop's codec over lz4-java; `LZ4_RAW`: aircompressor), so the tool prints the codec
+it found in the footer. From this directory, with the backend jar:
+
+```bash
+java -cp <backend jar> RecodeParquet.java types_none.parquet types_lz4.parquet LZ4          # footerCodec=[LZ4]
+java -cp <backend jar> RecodeParquet.java types_none.parquet types_lz4_raw.parquet LZ4_RAW  # footerCodec=[LZ4_RAW]
+```
+
+Delete the `.*.crc` file Hadoop writes beside each output.
+
 | File                                             | What it is                                                                                                                                                                                                                                                                                                                   |
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `types_{none,snappy,gzip,zstd}.parquet`          | one 3-row table of every value type, version 1 pages                                                                                                                                                                                                                                                                         |
