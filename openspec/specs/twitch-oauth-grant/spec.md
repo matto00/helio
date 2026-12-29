@@ -144,10 +144,10 @@ taken from a request or stored as a path.
 - **THEN** the user stays on Home and is not sent to any address taken from the record
 
 ### Requirement: Disconnect in Settings
-A user with a Twitch grant, usable or not, SHALL be able to disconnect it in Settings > Connected accounts whether or not `twitchSource` is on. The section SHALL say,
+A user with a Twitch grant, usable or not, SHALL be able to disconnect it in Settings > Connected accounts whether or not `twitchSource` is on. Its row SHALL say,
 before the button is pressed, that existing Twitch sources stay but cannot be read until Twitch is connected again, that saved rows
 stay, and, while the flag is off, that connecting again is not possible until it is on. Disconnect SHALL ask for a confirmation. A user without a
-grant SHALL see no such section; when the status could not be read the section SHALL say so and offer Retry.
+Twitch grant SHALL see no Twitch row, and without a grant of any provider no such section; when the status could not be read the row SHALL say so and offer Retry.
 
 #### Scenario: Disconnect while the flag is off
 - **WHEN** a connected user whose flag is off confirms Disconnect in Settings
@@ -155,7 +155,7 @@ grant SHALL see no such section; when the status could not be read the section S
 
 #### Scenario: Never connected
 - **WHEN** a user without a Twitch grant opens Settings, with the flag on or off
-- **THEN** no Connected accounts section is shown
+- **THEN** no Twitch row is shown, and no Connected accounts section when no other provider has a grant
 
 #### Scenario: Disconnect fails
 - **WHEN** the request fails

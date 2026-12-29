@@ -54,7 +54,7 @@ route and the form's entered values (including the source name and the chosen co
 created-but-unreadable state it SHALL save the route and the created source instead of the values. When the app loads with a `googleSheets` query parameter, it
 SHALL remove that parameter from the URL, return to the saved route, open the Add source modal on the Google Sheets
 tile with the saved values, and show the outcome: connected, or a curated message for each failure status the callback
-sends. Saved values SHALL be used once and then cleared, and ignored after 15 minutes. When the Add source modal was
+sends. A return saved from a source's own page SHALL go back to that page and open no modal. Saved values SHALL be used once and then cleared, and ignored after 15 minutes. When the Add source modal was
 opened from inside another modal (pipeline creation, add root), the return SHALL restore the route and the Add source
 step only, and say that the outer step must be resumed by hand.
 
