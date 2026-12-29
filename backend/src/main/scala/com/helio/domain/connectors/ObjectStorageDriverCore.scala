@@ -7,7 +7,7 @@ import com.helio.services.sources.formats.ObjectFormatLimits.Caps
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.pattern
 import org.slf4j.LoggerFactory
-import spray.json.JsValue
+import spray.json.{JsObject, JsValue}
 
 import scala.concurrent.duration._
 import scala.concurrent.{ExecutionContext, Future}
@@ -177,7 +177,7 @@ private[connectors] final class ObjectStorageDriverCore(
   def preview(plan: ObjectReadPlan, principal: UserId): Future[Either[String, FetchOutcome]] =
     if (plan.objectMatch.isEmpty)
       withFileRows(plan, principal) { (window, _, _) =>
-        ObjectPreviewRows(window, PreviewRows).left.map(FileSourceMessages.of)
+        ObjectPreviewRows(window.collect { case o: JsObject => o }, PreviewRows).left.map(FileSourceMessages.of)
           .map(FetchOutcome(_, truncated = window.size > PreviewRows, availableRowCount = None))
       }
     else

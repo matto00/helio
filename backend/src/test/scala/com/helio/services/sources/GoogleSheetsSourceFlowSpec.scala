@@ -97,6 +97,7 @@ class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with Eventual
       case "denied" => HttpResponse(StatusCodes.Unauthorized, entity = HttpEntity(ContentTypes.`application/json`, s"""{"error":"rejected ${auth.getOrElse("")}"}"""))
       case "broken" => HttpResponse(StatusCodes.InternalServerError,entity = HttpEntity(ContentTypes.`application/json`, s"""{"error":"rejected ${auth.getOrElse("")}"}"""))
       case "empty"  => HttpResponse(entity = HttpEntity(ContentTypes.`application/json`, """{"range":"'Tab'!A1:C3","majorDimension":"ROWS"}"""))
+      case "mixed"  => HttpResponse(entity = HttpEntity(ContentTypes.`application/json`, """{"values":[["name","qty","a2","a10","Zip"],["a",1,"x","","z"],["b",2,"x","y"]]}"""))
       case "wide"   => sheetOf(columns = 1001, rows = 1)
       case "heavy"  => sheetOf(columns = 800, rows = 1000)
       case _ =>
@@ -264,6 +265,21 @@ class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with Eventual
         JsObject("name" -> JsString("c"), "qty" -> JsNumber(3), "paid" -> JsBoolean(false))
       )
       seen.asScala.map(_.authorization).toSet shouldBe Set(Some(s"Bearer ${StubGoogleTokenClient.AccessToken1}"))
+    }
+
+    // HEL-2285. Five columns: a map of up to four keys keeps the order it was filled in, which would hide a missing sort.
+    "have the columns its preview and schema have, the preview in the schema's order, not the sheet's" in {
+      val created = create(ownerConnector, owner, id = "mixed", name = "Mixed columns").toOption.get
+      val schema  = created.inferredSchema.get.fields.map(_.name).toVector
+      schema shouldBe Vector("Zip", "a10", "a2", "name", "qty")
+
+      val shown = await(sourceService.preview(DataSourceId(created.source.id), owner)).fold(e => fail(s"preview failed: $e"), _.rows.map(_.asJsObject))
+      shown.map(_.fields.keys.toVector) shouldBe Vector.fill(2)(schema)
+      // A cell left blank in the middle of a row, and one Google trimmed off its end.
+      shown.map(r => (r.fields("a10"), r.fields("Zip"))) shouldBe Vector((JsNull, JsString("z")), (JsString("y"), JsNull))
+
+      val run = await(runService.submit(PipelineId(pipelineOver(created.source.id)), isDry = false, owner)).fold(e => fail(s"the run was refused: $e"), identity)
+      run.rows.flatMap(_.asJsObject.fields.keySet).toSet shouldBe schema.toSet
     }
   }
 

@@ -107,6 +107,8 @@ trait ObjectPreviewColumnsBehaviours extends BeforeAndAfterAll { this: AnyWordSp
       threeWays(id, Set("address.city", "address.zip", "id"))
       val shown = previewRows(id)
       shown should have size 10
+      // HEL-2285: in the schema's order, the null column in its place and not at the end.
+      shown.head.fields.keys.toVector shouldBe Vector("address.city", "address.zip", "id")
       shown.head.fields("address.zip") shouldBe JsNull
       shown.head.fields("address.city") shouldBe JsString("Oslo")
     }

@@ -1,7 +1,7 @@
 // HEL-2293: what a Google Sheets source's page says about the grant, for every row of the design's table (through the real
 // SourceDetailPanel).
 
-import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { AxiosError, AxiosHeaders } from "axios";
 
 import { renderWithStore } from "../../../test/renderWithStore";
@@ -62,7 +62,7 @@ const source = (withSchema = true) =>
     type: "rest_api",
     createdAt: "2026-12-01T00:00:00Z",
     updatedAt: "2026-12-01T00:00:00Z",
-    inferredSchema: withSchema ? [{ name: "qty", dataType: "integer", nullable: true }] : [],
+    inferredSchema: (withSchema ? ["Zip", "a10", "a2"] : []).map((name) => ({ name })),
     config: {
       connectorId: "conn-1",
       parameters: { spreadsheetId: "abc", tab: "Sheet1", range: "A1:B3" },
@@ -190,8 +190,16 @@ describe("the Google Sheets source page's connection notice", () => {
   it("offers Connect without a grant and saves the way back", async () => {
     grant.getGoogleSheetsGrantStatus.mockResolvedValue({ connected: false });
     grant.startGoogleSheetsGrant.mockResolvedValue("https://accounts.google.com/o?x=1");
+    jest.mocked(fetchRestPreview).mockResolvedValue({ rows: [{ a2: 1, a10: 2, Zip: 3 }] } as never);
     renderPage();
     expect(await screen.findByText(NOT_CONNECTED)).toBeInTheDocument();
+    // HEL-2285: beside the notice, a preview is in the schema's order.
+    await pressPreview();
+    const preview = within(screen.getByRole("region", { name: "Preview" }));
+    await preview.findByRole("columnheader", { name: "Zip" });
+    const headers = preview.getAllByRole("columnheader").map((h) => h.textContent);
+    expect(headers).toEqual(["Zip", "a10", "a2"]);
+    expect(screen.getByText(NOT_CONNECTED)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Connect Google Sheets" }));
     await waitFor(() => expect(redirectToGoogle).toHaveBeenCalled());
     expect(takeReturnRecord("user-1")).toMatchObject({

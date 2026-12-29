@@ -8,6 +8,10 @@ describe("orderColumns", () => {
       orderColumns(["alpha", "b", "10", "Z", "zeta"], ["zeta", "10", "alpha", "gone"]),
     ).toEqual(["zeta", "10", "alpha", "Z", "b"]);
   });
+
+  it("lists a name once, at its first place in the schema", () => {
+    expect(orderColumns(["a", "b", "a"], ["b", "a", "b"])).toEqual(["b", "a"]);
+  });
 });
 
 describe("mergeColumns", () => {
