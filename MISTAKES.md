@@ -243,6 +243,13 @@ recompile of every test source ran out of heap at 3 GB). The suite weights live 
   50 ms token lifetime and replaced it with an injected `Clock`; other timing-sensitive specs were not swept, and
   the fork count is unchanged (a separate decision).
 
+The browser test groups restore the same `backend-compile-v3-` entry before they start their backend (HEL-2312, only for
+a change of at most 15 files under `backend/src/main` and no build definition; how to read the log:
+[`e2e/README.md`](e2e/README.md)). Two traps: the cache action hides a failed or cut-short unpack (the step succeeds
+with no `cache-matched-key` and leaves what it had written, and sbt does not look again inside a class directory that
+exists), so such a restore must be deleted, not compiled on top of; and the `path` list is part of an entry's version, so
+a restore whose list differs from the save's in any way, order included, silently never matches.
+
 The merge-readiness script's poll window (CON-159) is still shorter than a slow run; its fix reaches this repo
 only via `concertino sync`.
 

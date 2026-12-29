@@ -1,0 +1,18 @@
+ok   lane-start without ports exits 2 naming both variables
+ok   lane-start with only DEV_PORT exits 2
+ok   start writes its pgid file but no concertino-servers/backend.pid
+ok   live record refused (exit 1, names file and pid)
+ok   live record left byte-identical
+ok   dead record replaced with the new setsid pid (1262725 -> 1262740)
+ok   lane-start reports pid and record path
+ok   backend got PORT, CORS for DEV_PORT and the repo-root backend dir
+ok   lane pgid file in admin dir matches the record
+ok   wait logic ran (stub never compiles: fails fast via the stage check, exit 1)
+ok   answering BACKEND_PORT refused (exit 1, names the port)
+ok   refusal on an answering port wrote no record
+FAIL wait: coloured compile lines are summed, the build definition is not counted -> 6
+FAIL wait: a fork with no compile line -> 0
+ok   wait: a log without the fork line -> unknown
+ok   wait: a compile line for an unknown directory -> unknown
+ok   real worktree backend.pid unchanged by this selftest (ABSENT)
+2 check(s) FAILED

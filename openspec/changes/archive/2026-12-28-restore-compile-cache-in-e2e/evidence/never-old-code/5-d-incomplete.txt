@@ -1,0 +1,132 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/project
+[info] compiling 5 Scala sources to /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/target/out/jvm/scala-3.8.4/backend-build/classes ...
+[info] done compiling
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/build.sbt:244:8 [0m[0m
+[33m244 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/build.sbt:245:8 [0m[0m
+[33m245 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/build.sbt:246:8 [0m[0m
+[33m246 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/build.sbt:247:8 [0m[0m
+[33m247 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/build.sbt:248:8 [0m[0m
+[33m248 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/build.sbt:249:8 [0m[0m
+[33m249 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/build.sbt:251:8 [0m[0m
+[33m251 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/build.sbt:252:8 [0m[0m
+[33m252 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/build.sbt:253:8 [0m[0m
+[33m253 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/build.sbt:254:8 [0m[0m
+[33m254 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/build.sbt:255:8 [0m[0m
+[33m255 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/build.sbt:256:8 [0m[0m
+[33m256 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/build.sbt:263:8 [0m[0m
+[33m263 |[0m        exclude([32m"commons-pool"[0m, [32m"commons-pool"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/)
+[info] Executing in batch mode. For better performance use sbt's shell
+[info] compiling 1122 Scala sources to /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/src/main/scala/com/helio/api/ApiRoutesCoreWiring.scala:87:24: Implicit definition should have explicit type (inferred scala.concurrent.ExecutionContextExecutor) [quickfixable]
+[warn]   private implicit val ec = system.executionContext
+[warn]                        ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/src/main/scala/com/helio/services/sources/JsonValueDigest.scala:32:38: match may not be exhaustive.
+[warn] It would fail on the following inputs: JsFalse, JsTrue
+[warn]     def walk(value: JsValue): Unit = value match {
+[warn]                                      ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/src/main/scala/com/helio/api/http/RateLimitDirective.scala:52:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Resolved(key: String) extends Credential
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/src/main/scala/com/helio/domain/connectors/SqlConnectionPool.scala:25:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Idle(pooled: PooledConnection, returnedAt: Long)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/src/main/scala/com/helio/infrastructure/persistence/twitch/TwitchGrantRepository.scala:83:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Inserted(action: DBIO[Int], id: UUID)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/src/main/scala/com/helio/services/dashboards/DashboardPanelStatusService.scala:48:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Resolved(panelId: String, output: Output, pipeline: Pipeline)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/src/main/scala/com/helio/services/patchsets/RefinementService.scala:61:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class AttemptOutcome(patchSet: PatchSet, finalResponseText: String, tokens: TokenUsage)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/src/main/scala/com/helio/services/proposals/DashboardAuthoringService.scala:69:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class GroundedContext(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/src/main/scala/com/helio/services/proposals/DashboardAuthoringService.scala:81:39: The outer reference in this type test cannot be checked at run time.
+[warn]   private[proposals] final case class AttemptOutcome(proposal: DashboardProposal, warnings: Vector[String], finalResponseText: String, tokens: TokenUsage)
+[warn]                                       ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/src/main/scala/com/helio/services/twitch/TwitchTokenProvider.scala:42:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Waiting(lease: Option[(UUID, UUID)] = None, claim: Option[UUID] = None)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala:193:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ColumnFold(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/src/main/scala/com/helio/services/workspace/WorkspaceContextJoinHints.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class JoinCandidate(outputId: String, column: WorkspaceContextColumn, stats: WorkspaceContextColumnStats)
+[warn]                            ^
+[warn] 3 deprecations (since 1.0.0)
+[warn] 5 deprecations (since 1.1.0)
+[warn] 1 deprecation (since 2.13.7)
+[warn] 10 deprecations (since Akka HTTP 10.1.11)
+[warn] 1 deprecation (since Akka HTTP 10.1.7)
+[warn] 20 deprecations in total; re-run with -deprecation for details
+[warn] 1 feature warning; re-run with -feature for details
+[warn] 19 warnings found
+[info] done compiling
+[success] elapsed time: 46 s, cache 33%, 3 disk cache hits, 6 onsite tasks

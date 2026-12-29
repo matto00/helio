@@ -46,3 +46,22 @@ wildcard, each with a comment naming HEL-1751, the reason, the paths and a revie
 #### Scenario: Same advisory via a non-allowlisted path fails
 - **WHEN** GHSA-fc5q-39xc-vjpf is reported through a dependency path not matched by any allowlist scope
 - **THEN** audit-ci reports it as a vulnerable path and exits non-zero
+
+### Requirement: a lock file that does not follow package.json fails CI
+
+CI SHALL fail when the lock file of the repository root, `frontend/` or `helio-mcp/` does not satisfy its `package.json`, `overrides` included, even when `npm ci` accepts it. The check SHALL use no network and SHALL fail when it cannot read a tree.
+
+#### Scenario: an override the lock file ignores
+
+- **WHEN** an `overrides` entry demands a version range and the lock file holds a version outside it
+- **THEN** the check fails and names the package, its locked version and the directory
+
+#### Scenario: the three trees agree
+
+- **WHEN** every locked version satisfies `package.json` and its overrides
+- **THEN** the check passes
+
+#### Scenario: the check cannot read a tree
+
+- **WHEN** npm is missing, or a lock file cannot be parsed
+- **THEN** the check fails

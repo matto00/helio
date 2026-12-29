@@ -1,0 +1,21 @@
+restored: 34 store files; target/out present
+ci-e2e-compile-cache: restored backend-compile-v3-Linux-local; sbt compiles only what differs
+--- a: restored, before compile
+class files under classes: 6450
+Hel2312Body$.class Hel2312Body.class Hel2312Const$.class Hel2312Const.class Hel2312Gone$.class Hel2312Gone.class Hel2312Inlines$.class Hel2312Inlines.class 
+Hel2312Const$.class sha256=92269ecf767dea17 strings: hel2312-old-constant 
+Hel2312Inlines$.class sha256=083a649d2c6ad015 strings: hel2312-old-constant 
+Hel2312Body$.class sha256=a8d71e222f6ab804 strings: hel2312-old-body 
+Hel2312Gone$.class sha256=e2f79189af071efb strings: hel2312-deleted-source 
+links under target/out: 25, into the private store: 25, dangling: 0
+compile exit 0
+[success] elapsed time: 1 s, cache 100%, 9 disk cache hits
+shared store: 0 file(s) newer than this compile's start, 0 of them also in the private store (of 34)
+--- a: after compile
+class files under classes: 6450
+Hel2312Body$.class Hel2312Body.class Hel2312Const$.class Hel2312Const.class Hel2312Gone$.class Hel2312Gone.class Hel2312Inlines$.class Hel2312Inlines.class 
+Hel2312Const$.class sha256=92269ecf767dea17 strings: hel2312-old-constant 
+Hel2312Inlines$.class sha256=083a649d2c6ad015 strings: hel2312-old-constant 
+Hel2312Body$.class sha256=a8d71e222f6ab804 strings: hel2312-old-body 
+Hel2312Gone$.class sha256=e2f79189af071efb strings: hel2312-deleted-source 
+links under target/out: 25, into the private store: 25, dangling: 0

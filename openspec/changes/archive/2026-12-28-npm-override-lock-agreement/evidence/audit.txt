@@ -1,0 +1,221 @@
+npm 10.9.9
+
+=== HEL-2314: npx audit-ci --config .audit-ci.jsonc
+[36mNPM audit report results:[0m
+{
+  "advisories": {},
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 83,
+      "dev": 533,
+      "optional": 27,
+      "peer": 3,
+      "peerOptional": 0,
+      "total": 618
+    }
+  }
+}
+[33mConsider not allowlisting paths: GHSA-fc5q-39xc-vjpf|@jest/console>*, GHSA-fc5q-39xc-vjpf|@jest/core>*, GHSA-fc5q-39xc-vjpf|@jest/environment>*, GHSA-fc5q-39xc-vjpf|@jest/expect>*, GHSA-fc5q-39xc-vjpf|@jest/fake-timers>*, GHSA-fc5q-39xc-vjpf|@jest/globals>*, GHSA-fc5q-39xc-vjpf|@jest/reporters>*, GHSA-fc5q-39xc-vjpf|@jest/test-result>*, GHSA-fc5q-39xc-vjpf|@jest/test-sequencer>*, GHSA-fc5q-39xc-vjpf|@jest/transform>*, GHSA-fc5q-39xc-vjpf|@types/jest>*, GHSA-fc5q-39xc-vjpf|@typescript-eslint/eslint-plugin>*, GHSA-fc5q-39xc-vjpf|@typescript-eslint/parser>*, GHSA-fc5q-39xc-vjpf|@typescript-eslint/type-utils>*, GHSA-fc5q-39xc-vjpf|@typescript-eslint/typescript-estree>*, GHSA-fc5q-39xc-vjpf|@typescript-eslint/utils>*, GHSA-fc5q-39xc-vjpf|anymatch>*, GHSA-fc5q-39xc-vjpf|babel-jest>*, GHSA-fc5q-39xc-vjpf|expect>*, GHSA-fc5q-39xc-vjpf|fdir>*, GHSA-fc5q-39xc-vjpf|jest-changed-files>*, GHSA-fc5q-39xc-vjpf|jest-circus>*, GHSA-fc5q-39xc-vjpf|jest-cli>*, GHSA-fc5q-39xc-vjpf|jest-config>*, GHSA-fc5q-39xc-vjpf|jest-each>*, GHSA-fc5q-39xc-vjpf|jest-environment-node>*, GHSA-fc5q-39xc-vjpf|jest-haste-map>*, GHSA-fc5q-39xc-vjpf|jest-message-util>*, GHSA-fc5q-39xc-vjpf|jest-mock>*, GHSA-fc5q-39xc-vjpf|jest-resolve-dependencies>*, GHSA-fc5q-39xc-vjpf|jest-resolve>*, GHSA-fc5q-39xc-vjpf|jest-runner>*, GHSA-fc5q-39xc-vjpf|jest-runtime>*, GHSA-fc5q-39xc-vjpf|jest-snapshot>*, GHSA-fc5q-39xc-vjpf|jest-util>*, GHSA-fc5q-39xc-vjpf|jest-watcher>*, GHSA-fc5q-39xc-vjpf|jest-worker>*, GHSA-fc5q-39xc-vjpf|jest>*, GHSA-fc5q-39xc-vjpf|micromatch>*, GHSA-fc5q-39xc-vjpf|picomatch>*, GHSA-fc5q-39xc-vjpf|tinyglobby>*, GHSA-fc5q-39xc-vjpf|ts-jest>*, GHSA-fc5q-39xc-vjpf|typescript-eslint>*.[0m
+[32mPassed npm security audit.[0m
+exit 0
+
+=== frontend: npx audit-ci --config .audit-ci.jsonc
+[36mNPM audit report results:[0m
+{
+  "advisories": {
+    "@jest/environment-jsdom-abstract": {
+      "name": "@jest/environment-jsdom-abstract",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@types/jsdom"
+      ],
+      "effects": [
+        "jest-environment-jsdom"
+      ],
+      "range": "<=30.4.1",
+      "nodes": [
+        "node_modules/@jest/environment-jsdom-abstract"
+      ],
+      "fixAvailable": {
+        "name": "jest-environment-jsdom",
+        "version": "28.1.3",
+        "isSemVerMajor": true
+      }
+    },
+    "@types/jsdom": {
+      "name": "@types/jsdom",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "parse5"
+      ],
+      "effects": [
+        "@jest/environment-jsdom-abstract"
+      ],
+      "range": "20.0.0 - 28.0.1",
+      "nodes": [
+        "node_modules/@types/jsdom"
+      ],
+      "fixAvailable": {
+        "name": "jest-environment-jsdom",
+        "version": "28.1.3",
+        "isSemVerMajor": true
+      }
+    },
+    "jest-environment-jsdom": {
+      "name": "jest-environment-jsdom",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@jest/environment-jsdom-abstract",
+        "jsdom"
+      ],
+      "effects": [],
+      "range": ">=29.0.0-alpha.0",
+      "nodes": [
+        "node_modules/jest-environment-jsdom"
+      ],
+      "fixAvailable": {
+        "name": "jest-environment-jsdom",
+        "version": "28.1.3",
+        "isSemVerMajor": true
+      }
+    },
+    "jsdom": {
+      "name": "jsdom",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "parse5"
+      ],
+      "effects": [
+        "jest-environment-jsdom"
+      ],
+      "range": "20.0.0 - 27.0.0",
+      "nodes": [
+        "node_modules/jsdom"
+      ],
+      "fixAvailable": {
+        "name": "jest-environment-jsdom",
+        "version": "28.1.3",
+        "isSemVerMajor": true
+      }
+    },
+    "parse5": {
+      "name": "parse5",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        {
+          "source": 1253787,
+          "name": "parse5",
+          "dependency": "parse5",
+          "title": "parse5: denial of service through incorrect low-surrogate pairing",
+          "url": "https://github.com/advisories/GHSA-wp8c-jm64-5g84",
+          "severity": "high",
+          "cwe": [
+            "CWE-248"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=7.0.0 <8.1.1"
+        }
+      ],
+      "effects": [
+        "@types/jsdom",
+        "jsdom"
+      ],
+      "range": "7.0.0 - 8.1.0",
+      "nodes": [
+        "node_modules/parse5"
+      ],
+      "fixAvailable": {
+        "name": "parse5",
+        "version": "8.1.1",
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 5,
+      "critical": 0,
+      "total": 5
+    },
+    "dependencies": {
+      "prod": 163,
+      "dev": 809,
+      "optional": 105,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 971
+    }
+  }
+}
+[33mConsider not allowlisting paths: GHSA-fc5q-39xc-vjpf|@jest/console>*, GHSA-fc5q-39xc-vjpf|@jest/core>*, GHSA-fc5q-39xc-vjpf|@jest/environment-jsdom-abstract>*, GHSA-fc5q-39xc-vjpf|@jest/environment>*, GHSA-fc5q-39xc-vjpf|@jest/expect>*, GHSA-fc5q-39xc-vjpf|@jest/fake-timers>*, GHSA-fc5q-39xc-vjpf|@jest/globals>*, GHSA-fc5q-39xc-vjpf|@jest/reporters>*, GHSA-fc5q-39xc-vjpf|@jest/test-result>*, GHSA-fc5q-39xc-vjpf|@jest/test-sequencer>*, GHSA-fc5q-39xc-vjpf|@jest/transform>*, GHSA-fc5q-39xc-vjpf|@rollup/plugin-babel>*, GHSA-fc5q-39xc-vjpf|@rollup/plugin-node-resolve>*, GHSA-fc5q-39xc-vjpf|@rollup/plugin-replace>*, GHSA-fc5q-39xc-vjpf|@rollup/pluginutils>*, GHSA-fc5q-39xc-vjpf|@types/jest>*, GHSA-fc5q-39xc-vjpf|anymatch>*, GHSA-fc5q-39xc-vjpf|babel-jest>*, GHSA-fc5q-39xc-vjpf|expect>*, GHSA-fc5q-39xc-vjpf|fdir>*, GHSA-fc5q-39xc-vjpf|jest-changed-files>*, GHSA-fc5q-39xc-vjpf|jest-circus>*, GHSA-fc5q-39xc-vjpf|jest-cli>*, GHSA-fc5q-39xc-vjpf|jest-config>*, GHSA-fc5q-39xc-vjpf|jest-each>*, GHSA-fc5q-39xc-vjpf|jest-environment-jsdom>*, GHSA-fc5q-39xc-vjpf|jest-environment-node>*, GHSA-fc5q-39xc-vjpf|jest-haste-map>*, GHSA-fc5q-39xc-vjpf|jest-message-util>*, GHSA-fc5q-39xc-vjpf|jest-mock>*, GHSA-fc5q-39xc-vjpf|jest-resolve-dependencies>*, GHSA-fc5q-39xc-vjpf|jest-resolve>*, GHSA-fc5q-39xc-vjpf|jest-runner>*, GHSA-fc5q-39xc-vjpf|jest-runtime>*, GHSA-fc5q-39xc-vjpf|jest-snapshot>*, GHSA-fc5q-39xc-vjpf|jest-util>*, GHSA-fc5q-39xc-vjpf|jest-watcher>*, GHSA-fc5q-39xc-vjpf|jest-worker>*, GHSA-fc5q-39xc-vjpf|jest>*, GHSA-fc5q-39xc-vjpf|picomatch>*, GHSA-fc5q-39xc-vjpf|rollup-plugin-visualizer>*, GHSA-fc5q-39xc-vjpf|tinyglobby>*, GHSA-fc5q-39xc-vjpf|ts-jest>*, GHSA-fc5q-39xc-vjpf|vite-plugin-pwa>*, GHSA-fc5q-39xc-vjpf|vite>*, GHSA-fc5q-39xc-vjpf|workbox-build>*, GHSA-wp8c-jm64-5g84|@jest/environment-jsdom-abstract>*, GHSA-wp8c-jm64-5g84|@types/jsdom>*.[0m
+[32mPassed npm security audit.[0m
+exit 0
+
+=== HEL-2314: npx audit-ci --config helio-mcp/.audit-ci.jsonc --directory helio-mcp
+[36mNPM audit report results:[0m
+{
+  "advisories": {},
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 1,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 1
+    },
+    "dependencies": {
+      "prod": 95,
+      "dev": 42,
+      "optional": 27,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 136
+    }
+  }
+}
+[32mPassed npm security audit.[0m
+exit 0
+
+=== HEL-2314: npm ls brace-expansion --package-lock-only --include=dev
+helio@0.7.4 /home/matt/Development/helio/.claude/worktrees/bug/npm-override-lock-mismatch/HEL-2314
+├─┬ eslint-plugin-react@7.37.5
+│ └─┬ minimatch@3.1.5 overridden
+│   └── brace-expansion@1.1.22
+├─┬ jest@30.2.0
+│ └─┬ @jest/core@30.2.0
+│   └─┬ @jest/reporters@30.2.0 overridden
+│     └─┬ glob@14.0.6 overridden
+│       └─┬ minimatch@11.0.10
+│         └── brace-expansion@5.0.13
+├─┬ ts-jest@29.4.6
+│ └─┬ @jest/transform@30.2.0
+│   └─┬ babel-plugin-istanbul@7.0.1
+│     └─┬ test-exclude@7.0.2 overridden
+│       └─┬ minimatch@11.0.10 overridden
+│         └── brace-expansion@5.0.13
+└─┬ typescript-eslint@8.56.1
+  └─┬ @typescript-eslint/typescript-estree@8.56.1 overridden
+    └─┬ minimatch@11.0.10 overridden
+      └── brace-expansion@5.0.13
+
+exit 0

@@ -1,0 +1,12 @@
+
+> helio@0.7.4 check:npm-lock:selftest
+> node scripts/check-npm-lock.selftest.mjs
+
+PASS agreement passes
+PASS ignored override fails
+FAIL ignored override fails in a hostile environment -- exit 0
+check-npm-lock: OK — package.json and the lock file agree in ./, frontend/, helio-mcp/.
+
+PASS unreadable lock file fails
+PASS missing npm fails
+check-npm-lock.selftest: 1 case(s) FAILED

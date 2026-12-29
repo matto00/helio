@@ -1,0 +1,9 @@
+
+> helio@0.7.4 check:npm-lock
+> node scripts/check-npm-lock.mjs
+
+check-npm-lock: FAILED (checked ./, frontend/, helio-mcp/)
+
+  - ./: invalid: brace-expansion@1.1.22 /home/matt/Development/helio/.claude/worktrees/bug/npm-override-lock-mismatch/HEL-2314/node_modules/minimatch/node_modules/brace-expansion
+
+See the manual triage runbook in docs/dependency-management.md: `npm install` alone does not apply an override.

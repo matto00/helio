@@ -174,6 +174,30 @@ contrast/focus guards (`state-surface-contrast-guard`, `focus-presence-guard`) a
 the same reason; the per-view `[HEL-866 guard] view ...` / `[HEL-520 focus-presence guard] view ...` log lines are the
 population contract (compare them to a green main run when touching a guard).
 
+## CI: the backend's compile cache in browser test groups (HEL-2312)
+
+Each group (`e2e`, `e2e-prod-build`, `e2e-slow`) starts its own backend. Before it does, `.github/actions/e2e-setup`
+restores the newest `backend-compile-v3-` entry that a push to `main` saved (`backend/target/out` and `~/.cache/sbt`),
+and sbt compiles only the sources whose content differs. No group saves an entry.
+
+The limit (`scripts/ci-e2e-compile-cache.sh decide`): nothing is restored when the change under test (`HEAD^1..HEAD`)
+touches more than 15 files under `backend/src/main`, or `backend/build.sbt`, `backend/project/*.scala`,
+`backend/project/*.sbt` or `backend/project/build.properties`. A wide change costs zinc as much as a full compile, so
+the restore time would be lost. The checkout needs `fetch-depth: 2`; without the parent commit nothing is restored.
+
+How to read a group's log:
+
+- `ci-e2e-compile-cache: restore=true|false -- <reason>`: whether the restore runs, and why.
+- `ci-e2e-compile-cache: restored <key>` / `nothing arrived`: what the restore delivered.
+- `::warning::ci-e2e-compile-cache: incomplete restore: ...`: a partial restore was deleted; the group compiled everything.
+- `e2e-backend: main source files compiled: N`: what sbt still had to compile (printed once the backend is healthy).
+  A small `N` is expected after a restore. A number near the whole tree on a group that restored means the cache no
+  longer helps (a new JDK patch on one runner image, or a changed path list). `unknown` means the log lacked the sbt
+  lines the count reads, not that nothing compiled.
+
+The restored entry is the newest on `main`, which can be ahead of or behind the pull request's base, so compare the
+restored key before reading a non-zero `N` as a fault.
+
 ## Auth and live-page isolation helpers (HEL-1300 / HEL-1330 / HEL-2300)
 
 **The race.** After a UI login the page stays live on `/`: it fetches dashboards, auto-selects the newest one and

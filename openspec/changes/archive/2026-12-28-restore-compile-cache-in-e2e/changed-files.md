@@ -1,0 +1,29 @@
+- `scripts/ci-e2e-compile-cache.sh` - new: `decide` (is the change small enough) and `check` (delete an incomplete restore)
+- `scripts/ci-e2e-compile-cache.selftest.sh` - new: self-test of both modes and of the workflow wiring
+- `.github/actions/e2e-setup/action.yml` - decide, restore (only), check before the backend starts
+- `.github/workflows/ci.yml` - `fetch-depth: 2` for `e2e` and `e2e-prod-build`; self-test run line in `frontend`
+- `.github/workflows/e2e-slow.yml` - `fetch-depth: 2`
+- `scripts/e2e-backend.sh` - `wait` prints how many main source files were compiled
+- `scripts/e2e-backend-lane.selftest.sh` - cases for that count
+- `package.json` - `selftest:ci-e2e-compile-cache`
+- `e2e/README.md` - what a group restores, the limit, how to read the log
+- `MISTAKES.md` - the two traps of restoring the entry
+- `docs/dependency-management.md` - HEL-2314: how to apply an override and what the "does not satisfy" error means
+- `scripts/check-npm-lock.mjs` - HEL-2314: new check
+- `scripts/check-npm-lock.selftest.mjs` - HEL-2314: its self-test
+- `openspec/changes/npm-override-lock-agreement/.openspec.yaml` - HEL-2314: plan and evidence
+- `openspec/changes/npm-override-lock-agreement/changed-files.md` - HEL-2314: plan and evidence
+- `openspec/changes/npm-override-lock-agreement/design.md` - HEL-2314: plan and evidence
+- `openspec/changes/npm-override-lock-agreement/evaluation-1.md` - HEL-2314: plan and evidence
+- `openspec/changes/npm-override-lock-agreement/evaluation-2.md` - HEL-2314: plan and evidence
+- `openspec/changes/npm-override-lock-agreement/evidence/audit.txt` - HEL-2314: plan and evidence
+- `openspec/changes/npm-override-lock-agreement/evidence/bundle-install.txt` - HEL-2314: plan and evidence
+- `openspec/changes/npm-override-lock-agreement/evidence/green.txt` - HEL-2314: plan and evidence
+- `openspec/changes/npm-override-lock-agreement/evidence/red-main.txt` - HEL-2314: plan and evidence
+- `openspec/changes/npm-override-lock-agreement/evidence/red-selftest-no-include-dev.txt` - HEL-2314: plan and evidence
+- `openspec/changes/npm-override-lock-agreement/evidence/red-selftest-npm-config.txt` - HEL-2314: plan and evidence
+- `openspec/changes/npm-override-lock-agreement/proposal.md` - HEL-2314: plan and evidence
+- `openspec/changes/npm-override-lock-agreement/skeptic-design-1.md` - HEL-2314: plan and evidence
+- `openspec/changes/npm-override-lock-agreement/specs/root-dependency-audit/spec.md` - HEL-2314: plan and evidence
+- `openspec/changes/npm-override-lock-agreement/tasks.md` - HEL-2314: plan and evidence
+- `openspec/changes/npm-override-lock-agreement/ticket.md` - HEL-2314: plan and evidence

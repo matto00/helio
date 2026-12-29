@@ -1,0 +1,30 @@
+/*stdin*\ : Read error (39) : premature end 
+tar: Unexpected EOF in archive
+tar: Unexpected EOF in archive
+tar: Error is not recoverable: exiting now
+cut-short unpack exit 2
+--- d: after the cut-short unpack
+class files under classes: 4973
+Hel2312Body$.class Hel2312Body.class Hel2312Const$.class Hel2312Const.class Hel2312Gone$.class Hel2312Gone.class Hel2312Inlines$.class Hel2312Inlines.class 
+Hel2312Const$.class sha256=92269ecf767dea17 strings: hel2312-old-constant 
+Hel2312Inlines$.class sha256=083a649d2c6ad015 strings: hel2312-old-constant 
+Hel2312Body$.class sha256=a8d71e222f6ab804 strings: hel2312-old-body 
+Hel2312Gone$.class sha256=e2f79189af071efb strings: hel2312-deleted-source 
+links under target/out: 20, into the private store: 20, dangling: 0
+::warning::ci-e2e-compile-cache: incomplete restore: backend/target/out exists but the restore step reported no whole entry (matched key '', outcome success). Deleted backend/target/out and ~/.cache/sbt/v2; the backend compiles everything.
+after check: target/out absent, private store v2 absent
+compile exit 0
+[info] compiling 5 Scala sources to /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/target/out/jvm/scala-3.8.4/backend-build/classes ...
+[info] done compiling
+[info] compiling 1122 Scala sources to /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[success] elapsed time: 46 s, cache 33%, 3 disk cache hits, 6 onsite tasks
+shared store: 8 file(s) newer than this compile's start, 0 of them also in the private store (of 34)
+--- d: after compile
+class files under classes: 6448
+Hel2312Body$.class Hel2312Body.class Hel2312Const$.class Hel2312Const.class Hel2312Inlines$.class Hel2312Inlines.class 
+Hel2312Const$.class sha256=55171485027a45ab strings: hel2312-new-constant 
+Hel2312Inlines$.class sha256=3a00a6e84e43f254 strings: hel2312-new-constant 
+Hel2312Body$.class sha256=e36144c114ffbf1e strings: hel2312-new-body 
+Hel2312Gone$.class ABSENT
+links under target/out: 25, into the private store: 25, dangling: 0

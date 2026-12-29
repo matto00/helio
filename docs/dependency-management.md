@@ -99,6 +99,12 @@ One bad update holds the whole bundle until you leave it out.
    red bundle PR, or wait for the next weekly run. If the set of packages
    changes, Dependabot closes that PR and opens a new one: look for the new one.
 
+**`npm ci` says `lock file's <package>@<version> does not satisfy ...`** (or
+`npm run check:npm-lock` reports `invalid`). The lock file does not follow
+`package.json`, usually because an `overrides` entry never took effect there, so
+no single package in the bundle is to blame. Fix the override or the lock file on
+`main` in a normal PR (manual triage runbook, step 2), then do step 5.
+
 **Do not push to the Dependabot branch.** Your push makes you the author of the
 CI run, so the PR no longer merges by itself.
 
@@ -249,13 +255,18 @@ filter runs, so a suppression fully removes an entry from the gate, not just
 from the visible failure count.
 
 **Frontend:** `audit-ci` wraps `npm audit` for the root, `frontend/` and
-`helio-mcp/` lockfiles. All three are configured `"moderate": true`: the root
-(`.audit-ci.jsonc`, HEL-1364) carries one path-scoped allowlist entry (HEL-1246);
-`frontend/.audit-ci.jsonc` (HEL-1320) and `helio-mcp/.audit-ci.jsonc` (HEL-1204)
-have an empty `allowlist`.
+`helio-mcp/` lockfiles. All three are configured `"moderate": true`:
+`.audit-ci.jsonc` (HEL-1364), `frontend/.audit-ci.jsonc` (HEL-1320) and
+`helio-mcp/.audit-ci.jsonc` (HEL-1204). Accepted advisories are in each file's
+`allowlist`, path-scoped, each with its ticket and reason.
+
+The audit reads the locked versions, not `overrides`. Whether each lock file
+follows its `package.json` is checked by `npm run check:npm-lock` in the
+`frontend` job. It relies on the npm version CI installs with: npm 11 does not
+report an ignored override.
 
 Source: `.github/workflows/ci.yml` (`security` job), `backend/osv-scanner.toml`,
-`.audit-ci.jsonc`, `frontend/.audit-ci.jsonc`.
+`.audit-ci.jsonc`, `frontend/.audit-ci.jsonc`, `helio-mcp/.audit-ci.jsonc`.
 
 ## Suppression / allowlist process
 
@@ -286,12 +297,12 @@ config at all and exits 127. CI's scan step already hard-fails on any exit
 code >= 127, so a future typo fails closed (loud CI break) rather than open
 (silent permanent suppression).
 
-**Frontend** — `.audit-ci.jsonc` / `frontend/.audit-ci.jsonc`, `allowlist`
-array. The root carries one path-scoped entry (HEL-1246); `frontend/` is
-empty. The same manual-convention caveat still
-applies here: any future entry should carry an inline comment with the ticket
-and a review-by date, but `audit-ci` does not enforce expiry — this frontend
-gap is unchanged by HEL-839, which only addressed the backend.
+**Frontend** — the `allowlist` array in `.audit-ci.jsonc`,
+`frontend/.audit-ci.jsonc` or `helio-mcp/.audit-ci.jsonc`. Accepted advisories
+are listed there, each with its ticket and reason. The same manual-convention
+caveat still applies here: any future entry should carry an inline comment with
+the ticket and a review-by date, but `audit-ci` does not enforce expiry — this
+frontend gap is unchanged by HEL-839, which only addressed the backend.
 
 Never add a suppression without a real, written justification — a false-clean
 gate is worse than no gate.
@@ -322,17 +333,29 @@ the normal PR flow:
    ```
 2. **Determine direct vs. transitive.**
    - `npm`: check `package.json` — if the vulnerable package isn't a direct
-     dependency, it's transitive. Fix via the top-level `overrides` field in
-     `package.json` (root or `frontend/package.json`) pinning the transitive
-     package to a patched version, then regenerate the lockfile.
+     dependency, it's transitive. If a patched release is inside the range its
+     parent asks for, `npm update <package>` is enough: add no override. Run it
+     in the directory whose lock file holds the package (from the root,
+     `npm --prefix frontend update <package>` or
+     `npm --prefix helio-mcp update <package>`).
+     If no patched release is inside that range, add an override to the
+     top-level `overrides` field in `package.json` (root, `frontend/` or
+     `helio-mcp/`) that pins the package to a patched version, and apply it as
+     in step 3.
    - `sbt`: check `build.sbt` — if not a direct `libraryDependencies` entry,
      it's pulled in by another library (often Spark). A version bump may not
      be possible without bumping the parent library (see the existing
      `backend/osv-scanner.toml` suppressions for examples where it isn't).
-3. **Regenerate lockfiles after any `overrides`/version change:**
+3. **Update the lock file after any `overrides`/version change.** An override
+   does not change an entry that is already in the lock file, and `npm install`
+   alone can leave it as it was. First delete the entries the override covers
+   from `package-lock.json` (the keys under `packages` that end in
+   `node_modules/<package>`), then run the lines for the directory you changed:
    ```bash
-   npm install            # root
+   npm install                        # root
    npm --prefix frontend install
+   npm --prefix helio-mcp install
+   npm run check:npm-lock             # every lock file follows its package.json
    ```
    Commit the updated `package-lock.json` alongside the `package.json` change.
 4. **If genuinely unfixable**, add a suppression per the section above with a

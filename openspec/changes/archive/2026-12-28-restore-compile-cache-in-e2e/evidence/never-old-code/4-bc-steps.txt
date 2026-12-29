@@ -1,0 +1,31 @@
+restored: 34 store files; target/out present
+ci-e2e-compile-cache: restored backend-compile-v3-Linux-local; sbt compiles only what differs
+checkout sources:
+Hel2312Body.scala
+Hel2312Const.scala
+Hel2312Inlines.scala
+  def answer: String = "hel2312-new-body"
+  final val Tag = "hel2312-new-constant"
+--- bc: restored, before compile (the control: old values)
+class files under classes: 6450
+Hel2312Body$.class Hel2312Body.class Hel2312Const$.class Hel2312Const.class Hel2312Gone$.class Hel2312Gone.class Hel2312Inlines$.class Hel2312Inlines.class 
+Hel2312Const$.class sha256=92269ecf767dea17 strings: hel2312-old-constant 
+Hel2312Inlines$.class sha256=083a649d2c6ad015 strings: hel2312-old-constant 
+Hel2312Body$.class sha256=a8d71e222f6ab804 strings: hel2312-old-body 
+Hel2312Gone$.class sha256=e2f79189af071efb strings: hel2312-deleted-source 
+links under target/out: 25, into the private store: 25, dangling: 0
+compile exit 0
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[info] compiling 1 Scala source to /home/matt/Development/helio/.concertino/scratch/HEL-2312/proof/wt/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[success] elapsed time: 5 s, cache 77%, 7 disk cache hits, 2 onsite tasks
+shared store: 4 file(s) newer than this compile's start, 0 of them also in the private store (of 39)
+--- bc: after compile
+class files under classes: 6448
+Hel2312Body$.class Hel2312Body.class Hel2312Const$.class Hel2312Const.class Hel2312Inlines$.class Hel2312Inlines.class 
+Hel2312Const$.class sha256=55171485027a45ab strings: hel2312-new-constant 
+Hel2312Inlines$.class sha256=3a00a6e84e43f254 strings: hel2312-new-constant 
+Hel2312Body$.class sha256=e36144c114ffbf1e strings: hel2312-new-body 
+Hel2312Gone$.class ABSENT
+links under target/out: 27, into the private store: 27, dangling: 0
