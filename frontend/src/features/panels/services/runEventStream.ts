@@ -1,11 +1,13 @@
 // HEL-2276 D8 -- the page's one run stream (`POST /api/run-events`) for every watched pipeline, one per 100. A change of
 // the watched set settles first (150 ms without a change, at most 500), then a new stream is opened and the old one is
 // closed once the new one is accepted. A refused or dropped stream retries with backoff; 40 s without a byte is a drop.
+// A stream that does not get through is remembered for the visit (`streamHeldMemory.ts`).
 
 import { apiUrl } from "../../../services/apiUrl";
 import { CSRF_HEADER, CSRF_HEADER_VALUE } from "../../../services/csrfHeader";
 import { readLines } from "../../../services/readLines";
 import { clearDelay, noteRefused } from "../../../services/updatesDelayed";
+import { createStreamHeldMemory, type OpeningEnd } from "./streamHeldMemory";
 
 export interface SnapshotRun {
   runId: string;
@@ -16,7 +18,7 @@ export interface SnapshotRun {
 export interface RunStreamHandlers {
   latestRuns: (pipelineId: string, runs: SnapshotRun[]) => void;
   runStatus: (pipelineId: string, status: string, runId: string | undefined) => void;
-  /** True while the stream cannot be had (an older server, or 3 failures in a row). */
+  /** True while the stream cannot be had (an older server, 3 failures in a row, or remembered as not getting through). */
   unavailable: (unavailable: boolean) => void;
 }
 
@@ -45,6 +47,8 @@ interface Connection {
   attempt: number;
   accepted: boolean;
   failing: boolean;
+  /** When the opening under way started; `null` once it has been judged, or when none is. */
+  openedAt: number | null;
 }
 
 export function createRunEventStream(handlers: RunStreamHandlers) {
@@ -55,15 +59,27 @@ export function createRunEventStream(handlers: RunStreamHandlers) {
   let retiring: Connection[] = [];
   let settleTimer: ReturnType<typeof setTimeout> | null = null;
   let changedAt = 0;
+  const memory = createStreamHeldMemory(jittered);
+
+  function report(): void {
+    handlers.unavailable(current.some((c) => c.failing));
+  }
+
+  /** Judges the opening of `connection`, if one is under way and still unanswered. */
+  function judge(connection: Connection, how: OpeningEnd): void {
+    const startedAt = connection.openedAt;
+    if (startedAt === null) return;
+    connection.openedAt = null;
+    if (!memory.ended(startedAt, how)) return;
+    for (const c of current) if (!c.accepted) c.failing = true;
+    report();
+  }
 
   function close(connection: Connection): void {
     if (connection.timer !== null) clearTimeout(connection.timer);
     connection.timer = null;
+    judge(connection, "closed");
     connection.controller.abort();
-  }
-
-  function report(): void {
-    handlers.unavailable(current.some((c) => c.failing));
   }
 
   function retireOld(): void {
@@ -76,10 +92,19 @@ export function createRunEventStream(handlers: RunStreamHandlers) {
   function retry(connection: Connection, delay: number): void {
     // A replaced or closed stream is not reopened.
     if (!current.includes(connection)) return;
-    connection.timer = setTimeout(() => {
-      connection.timer = null;
-      void open(connection);
-    }, delay);
+    connection.timer = setTimeout(
+      () => {
+        connection.timer = null;
+        void open(connection);
+      },
+      Math.max(delay, memory.waitMs()),
+    );
+  }
+
+  /** The first opening of a new connection: at once, unless a remembered stream makes it wait. */
+  function start(connection: Connection): void {
+    if (memory.waitMs() > 0) retry(connection, 0);
+    else void open(connection);
   }
 
   function failed(connection: Connection, immediately: boolean): void {
@@ -165,6 +190,8 @@ export function createRunEventStream(handlers: RunStreamHandlers) {
   }
 
   function accept(connection: Connection): void {
+    connection.openedAt = null;
+    memory.answered();
     if (!current.includes(connection)) return;
     connection.accepted = true;
     connection.attempt = 0;
@@ -178,6 +205,7 @@ export function createRunEventStream(handlers: RunStreamHandlers) {
     const controller = new AbortController();
     connection.controller = controller;
     connection.accepted = false;
+    connection.openedAt = memory.started();
     let response: Response | null = null;
     const unanswered = setTimeout(() => controller.abort(), FIRST_MESSAGE_MS);
     try {
@@ -196,12 +224,14 @@ export function createRunEventStream(handlers: RunStreamHandlers) {
     // Closed meanwhile (replaced, the set emptied, or sign-out): nothing more to do.
     if (!current.includes(connection) || controller !== connection.controller) return;
     if (response?.status === 429) {
+      judge(connection, "refused");
       noteRefused("stream");
       const seconds = Number(response.headers.get("Retry-After"));
       return retry(connection, jittered((seconds > 0 ? seconds : 1) * 1000));
     }
     const type = response?.headers.get("Content-Type") ?? "";
     if (!response?.ok || !response.body || !type.includes("text/event-stream")) {
+      judge(connection, response === null || response.status === 504 ? "silent" : "failed");
       return failed(connection, response?.status === 404 || response?.status === 405);
     }
     try {
@@ -209,7 +239,10 @@ export function createRunEventStream(handlers: RunStreamHandlers) {
     } catch {
       // A drop, or silence: the same as a stream that ends without saying so.
     }
-    if (controller === connection.controller) failed(connection, false);
+    if (controller === connection.controller) {
+      judge(connection, "silent");
+      failed(connection, false);
+    }
   }
 
   function connect(ids: string[]): Connection {
@@ -219,14 +252,19 @@ export function createRunEventStream(handlers: RunStreamHandlers) {
       timer: null,
       attempt: 0,
       accepted: false,
-      failing: false,
+      failing: memory.learned,
+      openedAt: null,
     };
   }
 
   function apply(): void {
     settleTimer = null;
     const key = wanted.join(",");
-    if (key === openedKey) return;
+    if (key === openedKey) {
+      // Left and returned to within the wait: the reading that stopped when nothing was watched has to start again.
+      if (current.some((c) => c.failing)) report();
+      return;
+    }
     openedKey = key;
     for (const old of current) {
       // Only an accepted stream is worth keeping until its successor is.
@@ -246,8 +284,20 @@ export function createRunEventStream(handlers: RunStreamHandlers) {
       report();
       return;
     }
-    current.forEach((connection) => void open(connection));
+    if (memory.learned) report();
+    current.forEach(start);
   }
+
+  // What was in the way may be gone with the old network: try now. Without a remembered stream nothing changes.
+  window.addEventListener("online", () => {
+    if (!memory.mayTryNow()) return;
+    for (const connection of current) {
+      if (connection.timer === null) continue;
+      clearTimeout(connection.timer);
+      connection.timer = null;
+      void open(connection);
+    }
+  });
 
   return {
     watch(pipelineIds: Iterable<string>): void {
@@ -266,11 +316,15 @@ export function createRunEventStream(handlers: RunStreamHandlers) {
     forgetOpened(): void {
       openedKey = null;
     },
-    /** Sign-out (and tests): closes everything at once and forgets the watched set. */
+    /** Sign-out (and tests): closes everything at once and forgets the watched set and what was remembered. */
     reset(): void {
       if (settleTimer !== null) clearTimeout(settleTimer);
       settleTimer = null;
-      [...current, ...retiring].forEach(close);
+      for (const connection of [...current, ...retiring]) {
+        connection.openedAt = null; // closing for a sign-out teaches nothing
+        close(connection);
+      }
+      memory.forget();
       current = [];
       retiring = [];
       wanted = [];

@@ -53,6 +53,7 @@ describe("a success followed by a failed or dry run is not hidden (D8)", () => {
 
   it("also when the later run is already known, from a read while there was no stream", async () => {
     const id = "hidden-known";
+    h.server.oldServer = true; // only its read names the newest run alone
     const { told, terminal } = await h.open(id);
     await h.run(id, "r1");
     await h.pastTheGap();

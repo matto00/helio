@@ -1,5 +1,7 @@
 import { act, fireEvent, screen } from "@testing-library/react";
 import { useDashboardMeta } from "../../features/panels/hooks/useDashboardMeta";
+import { fetchDashboardPanelStatus } from "../../features/panels/services/panelStatusService";
+import { resetPanelStatusStoreForTests } from "../../features/panels/state/panelStatusStore";
 import { resetUseNowForTests } from "../../hooks/useNow";
 import { makeOutputPanel } from "../../test/panelFixtures";
 import { renderWithStore } from "../../test/renderWithStore";
@@ -178,4 +180,93 @@ describe("DashboardRefreshLine on a shared dashboard (HEL-1773, HEL-1786)", () =
       expect(metaMock).toHaveBeenLastCalledWith("d1", []);
     },
   );
+});
+
+// The refreshed text arriving must not replace the button: a replaced button drops keyboard focus and loses a press
+// that began on the old element. Jsdom does not turn Enter into a click, so the click goes to whatever holds focus.
+describe("DashboardRefreshLine refresh button while the line's text arrives", () => {
+  const registry: { current: PullRefreshRegistry | null } = { current: null };
+  function Spy() {
+    const found = useContext(PullRefreshContext);
+    useEffect(() => {
+      registry.current = found;
+    });
+    return null;
+  }
+  const line = () => (
+    <PhoneDashboardRefreshProvider>
+      <Spy />
+      <DashboardRefreshLine />
+    </PhoneDashboardRefreshProvider>
+  );
+  const button = () => screen.getByRole("button", { name: "Refresh dashboard" });
+
+  async function focusThenFill(accessRole: "owner" | "viewer", fill: () => Promise<void> | void) {
+    const view = renderWithStore(
+      line(),
+      {
+        dashboards: {
+          items: [{ id: "d1", name: "Ops", accessRole }],
+          selectedDashboardId: "d1",
+        },
+        panels: {
+          items: [makeOutputPanel({ id: "p1", dashboardId: "d1", config: { outputId: "o1" } })],
+          loadedDashboardId: "d1",
+          status: "succeeded",
+        },
+      } as never,
+      "/dashboards",
+    );
+    const refresh = jest.fn();
+    act(() => {
+      registry.current!.register("p1", { refresh, isRefreshing: false });
+    });
+    const before = button();
+    act(() => before.focus());
+    expect(view.container.querySelector(".dashboard-refresh-line time")).toBeNull();
+    await act(async () => {
+      await fill();
+      view.rerender(line());
+    });
+    expect(view.container.querySelector(".dashboard-refresh-line time")).not.toBeNull();
+    expect(button()).toBe(before);
+    expect(before).toHaveFocus();
+    fireEvent.click(document.activeElement!);
+    expect(refresh).toHaveBeenCalledTimes(1);
+  }
+
+  it("keeps the owner's button, and its focus, when the refreshed text arrives", async () => {
+    await focusThenFill("owner", () => {
+      metaMock.mockReturnValue({
+        ...baseMeta,
+        refreshState: "ran",
+        refreshedAt: nineHoursAgo(),
+        refreshIntent: "success",
+      });
+    });
+  });
+
+  it("keeps a viewer's button, and its focus, when the refreshed text arrives", async () => {
+    resetPanelStatusStoreForTests();
+    let arrive = () => {};
+    jest.mocked(fetchDashboardPanelStatus).mockReturnValueOnce(
+      new Promise((resolve) => {
+        arrive = () =>
+          resolve({
+            items: [
+              {
+                panelId: "p1",
+                lastRunAt: nineHoursAgo(),
+                runStatus: "succeeded",
+                dataUpdatedAt: nineHoursAgo(),
+                invalid: false,
+              },
+            ],
+            sources: [],
+          });
+      }),
+    );
+    await focusThenFill("viewer", () => arrive());
+    resetPanelStatusStoreForTests();
+  });
 });

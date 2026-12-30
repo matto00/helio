@@ -1,0 +1,22 @@
+- `frontend/src/app/dashboardMeta/DashboardRefreshLine.tsx` — one key for the refresh button in all three forms
+- `frontend/src/features/panels/services/streamHeldMemory.ts` — new: what the page remembers about a held-back stream
+- `frontend/src/features/panels/services/runEventStream.ts` — judges each opening, waits while remembered, `online`, leave and return
+- `frontend/src/features/panels/services/pipelineRunRecord.ts` — reads `finishedRuns` through the stream's rules, and the one repeat
+- `frontend/src/features/panels/services/pipelineRunFanout.heldBack.test.ts` — new: D2 to D4
+- `frontend/src/features/panels/services/pipelineRunFanout.latestRuns.test.ts` — new: D6 and D7
+- `frontend/src/features/panels/services/pipelineRunFanout.held.test.ts` — the new retry cadence once remembered, and the one repeat
+- `frontend/src/features/panels/services/pipelineRunFanout.snapshot.test.ts` — the known-later-run case now stands for an older server
+- `frontend/src/features/panels/services/runSharing.seam.test.ts` — reads the server's latest-run fixture
+- `frontend/src/features/panels/test/runStreamMock.ts` — answers `finishedRuns`; older-server and finish helpers
+- `frontend/src/app/dashboardMeta/DashboardRefreshLine.refreshButton.test.tsx` — the button stays the same element
+- `backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineRunModels.scala` — `finishedRuns`, `FinishedRunSummary`
+- `backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineProtocol.scala` — their formats
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineRunQueries.scala` — fills `finishedRuns` after the unchanged access check
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunReadOps.scala` — `FinishedRun.ageMs`
+- `backend/src/main/scala/com/helio/api/routes/pipelines/DashboardRunEventsStream.scala` — uses it
+- `backend/src/test/scala/com/helio/api/routes/pipelines/LatestRunFinishedRunsSpec.scala` — new: real database
+- `backend/src/test/scala/com/helio/api/routes/pipelines/SharedRunSeamSpec.scala` — writes the seam fixture
+- `schemas/pipelines/latest-run-response.schema.json` — new
+- `shared-test-fixtures/run-sharing/latest-run.json` — new seam fixture
+- `.claude/skills/helio-api-contract/SKILL.md` — the route's entry
+- `e2e/hel2269-run-while-stream-opens.spec.ts` — seeds and runs in small groups

@@ -10,6 +10,7 @@ import { fetchOutputHistory } from "../history/outputHistoryService";
 import { fetchOutputInsight } from "../insight/insightService";
 import { getOutputById, getOutputRows } from "../../pipelines/services/outputService";
 import { getPipelineById } from "../../pipelines/services/pipelineService";
+import { reconcile, type FanoutEntry } from "./pipelineRunRecord";
 import { createRunEventStream } from "./runEventStream";
 
 const fixture = <T>(name: string): T =>
@@ -63,6 +64,31 @@ it("asks for the run stream with the body the server accepts, and reads its fram
   ]);
   expect(handlers.runStatus.mock.calls).toEqual([[request.pipelineIds[1], "failed", "run-2"]]);
   stream.reset();
+});
+
+it("reads the finished runs of the server's latest-run answer, behind a run still in progress", async () => {
+  const { answer: latest } = fixture<{ answer: object }>("latest-run.json");
+  global.fetch = (() =>
+    Promise.resolve({
+      ok: true,
+      status: 200,
+      json: () => Promise.resolve(latest),
+    } as Response)) as typeof fetch;
+  const told = jest.fn();
+  const entry: FanoutEntry = {
+    listeners: new Set([told]),
+    terminalListeners: new Set(),
+    lastObservedRunId: undefined,
+    pending: null,
+    waiting: [],
+    watchedSince: Date.now(),
+  };
+
+  await reconcile("seam-latest", entry, new AbortController().signal);
+  await jest.advanceTimersByTimeAsync(2_500);
+
+  expect(told).toHaveBeenCalledTimes(1);
+  expect(entry.lastObservedRunId).toBe("run-1");
 });
 
 it("asks for joint reads with the body the server accepts, and answers each caller from its line", async () => {

@@ -25,6 +25,8 @@ export interface RunStream {
   close: () => void;
   /** Fails the stream mid-read. */
   drop: () => void;
+  /** Loses a pending request: no answer at all, as a refused or broken connection gives. */
+  fail: () => void;
 }
 
 export function createRunStreamServer() {
@@ -33,6 +35,8 @@ export function createRunStreamServer() {
   const server = {
     streams: [] as RunStream[],
     latestReads: [] as string[],
+    /** A server from before `finishedRuns`: `runs/latest` names only the newest run. */
+    oldServer: false,
     fetch: jest.fn(),
     lastStream(): RunStream {
       return server.streams[server.streams.length - 1];
@@ -40,6 +44,15 @@ export function createRunStreamServer() {
     /** A run of `pipelineId`, newest last. */
     record(pipelineId: string, id: string, status: RunStatus = "succeeded", at = Date.now()) {
       records.set(pipelineId, [...(records.get(pipelineId) ?? []), { id, status, at }]);
+    },
+    /** A run recorded as queued or running ends; it keeps its place by start. */
+    finish(pipelineId: string, id: string, status: RunStatus = "succeeded") {
+      records.set(
+        pipelineId,
+        (records.get(pipelineId) ?? []).map((r) =>
+          r.id === id ? { id, status, at: Date.now() } : r,
+        ),
+      );
     },
     forget(pipelineId: string) {
       records.delete(pipelineId);
@@ -77,7 +90,16 @@ export function createRunStreamServer() {
         return Promise.resolve({
           ok: last !== undefined,
           status: last === undefined ? 404 : 200,
-          json: () => Promise.resolve(last ? { id: last.id, status: last.status } : {}),
+          json: () =>
+            Promise.resolve(
+              last
+                ? {
+                    id: last.id,
+                    status: last.status,
+                    ...(server.oldServer ? {} : { finishedRuns: latest(read[1]) }),
+                  }
+                : {},
+            ),
         } as Response);
       }
       if (!String(url).endsWith("/api/run-events")) {
@@ -124,6 +146,7 @@ export function createRunStreamServer() {
           raw,
           close: () => controller?.close(),
           drop: () => controller?.error(new Error("connection lost")),
+          fail: () => reject(new TypeError("Failed to fetch")),
         });
       });
     },
