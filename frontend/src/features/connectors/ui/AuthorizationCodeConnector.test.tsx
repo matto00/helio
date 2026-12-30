@@ -7,6 +7,7 @@ import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 
 import fixture from "../../../../../shared-test-fixtures/connectors/authorization-code.json";
+import { authReducer } from "../../auth/state/authSlice";
 import { toastsReducer } from "../../toasts/state/toastsSlice";
 import { FALLBACK_CONNECTOR_BRANDS, type ConnectorBrand } from "../connectorBrands";
 import * as completionService from "../services/connectorCompletionService";
@@ -67,7 +68,7 @@ const connector = (signIn: ConnectorSignIn): Connector => ({
 
 function withStore(node: React.ReactNode) {
   const store = configureStore({
-    reducer: { connectors: connectorsReducer, toasts: toastsReducer },
+    reducer: { auth: authReducer, connectors: connectorsReducer, toasts: toastsReducer },
   });
   return render(<Provider store={store}>{node}</Provider>);
 }

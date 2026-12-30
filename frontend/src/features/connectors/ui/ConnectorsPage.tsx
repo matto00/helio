@@ -29,6 +29,7 @@ import type { Connector } from "../types/connector";
 import { ConnectorRow, authTypeLabel } from "./ConnectorRow";
 import { CreateConnectorModal } from "./CreateConnectorModal";
 import { useSignInReturn } from "../hooks/useSignInReturn";
+import type { KeptName } from "../signInReturnState";
 import { genericBrandOf } from "../brandOfConnector";
 import { FALLBACK_CONNECTOR_BRANDS } from "../connectorBrands";
 import { EditConnectorModal } from "./EditConnectorModal";
@@ -91,9 +92,16 @@ export function ConnectorsPage() {
     direction: "desc",
   });
 
-  useSignInReturn();
   const [createOpen, setCreateOpen] = useState(false);
-  const [editingConnector, setEditingConnector] = useState<Connector | null>(null);
+  const [editing, setEditing] = useState<{ connector: Connector; name?: string } | null>(null);
+  // The edit form a sign-in left with an unsaved name is opened again, once the list says the Connector still exists.
+  const [kept, setKept] = useState<KeptName | null>(null);
+  useSignInReturn(setKept);
+  if (kept !== null && status === "succeeded") {
+    setKept(null);
+    const connector = items.find((c) => c.id === kept.connectorId);
+    if (connector) setEditing({ connector, name: kept.name });
+  }
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   // HEL-1022: genuinely reactive (matchMedia + resize listener), not a
   // CSS-hidden duplicate -- exactly one of the standalone button / menu item
@@ -221,7 +229,7 @@ export function ConnectorsPage() {
                     isConfirmingDelete={confirmDeleteId === connector.id}
                     conflict={deleteConflict[connector.id]}
                     folderRow={folderRow}
-                    onEdit={() => setEditingConnector(connector)}
+                    onEdit={() => setEditing({ connector })}
                     onTestFromMenu={() => void handleTestConnectionFromMenu(connector)}
                     onAskDelete={() => {
                       dispatch(clearDeleteConflict(connector.id));
@@ -256,15 +264,16 @@ export function ConnectorsPage() {
           // HEL-2275: a new sign-in connector goes straight to its sign-in.
           onCreated={(created) => {
             if (created.config.authType === "oauth2_authorization_code") {
-              setEditingConnector(created);
+              setEditing({ connector: created });
             }
           }}
         />
       )}
-      {editingConnector && (
+      {editing && (
         <EditConnectorModal
-          connector={editingConnector}
-          onClose={() => setEditingConnector(null)}
+          connector={editing.connector}
+          initialName={editing.name}
+          onClose={() => setEditing(null)}
         />
       )}
     </PageShell>

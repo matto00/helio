@@ -42,6 +42,25 @@ class SecretDestinationSpec extends AnyWordSpec with Matchers {
     }
   }
 
+  // Guard for `connectorOrigin.ts`, whose browser `URL` rewrites these; `connectorOrigin.test.ts` has the same rows.
+  "a numeric host" should {
+    "stay as written, never equal to the dotted form a browser turns it into" in {
+      Seq(
+        ("https://010.0.0.1/v1", "https://8.0.0.1", "https://010.0.0.1"),
+        ("https://0x7F.0.0.1", "https://127.0.0.1", "https://0x7f.0.0.1"),
+        ("https://2130706433", "https://127.0.0.1", "https://2130706433"),
+        ("https://127.1", "https://127.0.0.1", "https://127.1"),
+        ("https://user:pw@010.0.0.1:8443/v1", "https://8.0.0.1:8443", "https://010.0.0.1:8443")
+      ).foreach { case (written, rewritten, named) =>
+        withClue(written) {
+          SecretDestination.sameOrigin(written, rewritten) shouldBe false
+          SecretDestination.sameOrigin(written, written) shouldBe true
+          SecretDestination.describe(written) shouldBe named
+        }
+      }
+    }
+  }
+
   "SecretDestination.printableOrigin" should {
     "be empty for an address it cannot parse" in {
       SecretDestination.printableOrigin("not a url") shouldBe None

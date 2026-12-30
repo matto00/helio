@@ -1,0 +1,77 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/connector-dialog-loose-ends/HEL-2323/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/connector-dialog-loose-ends/HEL-2323/backend/)
+[info] compiling 1858 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/connector-dialog-loose-ends/HEL-2323/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[info] GoogleSheetsOAuthIdentitySpec:
+[info] The callback identity
+[info] - should redirect signed_out for a request with no cookie, consuming no state and never calling Google
+[info] - should redirect signed_out (never 401) for a stale cookie, consuming no state
+[info] - should ignore an Authorization header: a bearer token is not a session
+[info] - should redirect unavailable, not signed_out, when the session lookup itself fails
+[info] - should answer a fixed 503 JSON, with no redirect and no state consumed, when HELIO_APP_URL is unset
+[info] - should apply the redirecting identity to the exact callback path only (a stale cookie elsewhere is still 401)
+[info] ConnectorSignInReadSpec:
+[info] a sign-in that cannot be used
+[info] - should say the connector is not signed in, on every surface
+[info] - should say the sign-in was revoked, on every surface, once the provider refuses the refresh token
+[info] a signed-in connector
+[info] - should renew a revoked access token after one 401 without the user noticing
+[info] - should end an endpoint that always answers 401 in the fixed text, with one renewal for two sources, and recover on success
+[info] - should run a shared pipeline for another user with the owner's sign-in, which that user cannot see, start or end
+[info] - should keep the secret, the codes, the verifiers, the states and every token out of answers and logs, however the fakes echo them
+[info] the agent's path
+[info] - should prepare, have a person type the secret, and have the owner sign in; no agent step signs in or shows a secret
+[info] the callback
+[info] - should name itself when the session lookup fails *** FAILED ***
+[info]   Vector("Session lookup failed on the Google Sheets callback (java.lang.RuntimeException)") was not equal to Vector("Session lookup failed on the connector sign-in callback (java.lang.RuntimeException)") (ConnectorSignInReadSpec.scala:228)
+[info] a server without its public API origin
+[info] - should refuse to create, prepare, start or finish a sign-in, warn once, and still read with an earlier one
+[info] - should be given the same address by both deploy files
+[info] TwitchConnectSpec:
+[info] connecting Twitch
+[info] - should ask for the one scope with state, PKCE S256 and force_verify
+[info] - should store an encrypted grant and report the channel
+[info] - should redirect with no-store and no-referrer
+[info] - should store nothing when the user declines
+[info] - should store nothing when the scope is missing
+[info] - should store nothing when the token belongs to another client
+[info] - should refuse an unknown, expired, reused or foreign state without calling Twitch
+[info] - should answer signed_out without a session
+[info] - should name its own callback when the session lookup fails *** FAILED ***
+[info]   Vector("Session lookup failed on the Google Sheets callback (java.lang.RuntimeException)") was not equal to Vector("Session lookup failed on the Twitch callback (java.lang.RuntimeException)") (TwitchConnectSpec.scala:88)
+[info] - should refuse a personal access token on start
+[info] - should leave one grant and no orphan credential after two simultaneous first grants
+[info] - should replace the old credentials on reconnect
+[info] the grant status while the flag is off
+[info] - should answer a connected user with the login and the channel id, sending Twitch nothing
+[info] - should answer a user who needs a reconnect with the login and the channel id
+[info] - should answer a user who never connected with nothing, also on the free tier
+[info] - should never answer another user's grant
+[info] - should still refuse start, and store nothing from a callback
+[info] SecretDestinationSpec:
+[info] SecretDestination.sameOrigin
+[info] - should compare scheme, host and effective port
+[info] - should never treat an address it cannot parse as the same origin
+[info] - should ignore the path, query and fragment
+[info] - should tell schemes and ports apart, a default port being the same as an explicit one
+[info] - should tell another host apart, and judge by the host rather than the user-info before it
+[info] - should never treat an unparseable or relative address as an origin, itself included
+[info] a numeric host
+[info] - should stay as written, never equal to the dotted form a browser turns it into
+[info] SecretDestination.printableOrigin
+[info] - should be empty for an address it cannot parse
+[info] SecretDestination.describe
+[info] - should print only scheme, host and a non-default port
+[info] - should not echo an address it cannot parse
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 23 seconds, 559 milliseconds.
+[info] Total number of tests run: 43
+[info] Suites: completed 4, aborted 0
+[info] Tests: succeeded 41, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.twitch.TwitchConnectSpec
+[error] 	com.helio.api.ConnectorSignInReadSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 26 s, cache 86%, 26 disk cache hits, 4 onsite tasks

@@ -57,7 +57,7 @@ final class ConnectorSignInRoutes(service: ConnectorSignInService, appOrigin: Op
         appOrigin.filter(_ => service.redirectAddress.isDefined) match {
           case None => NotSetUp
           case Some(origin) =>
-            directives.sessionRedirectIdentity {
+            directives.sessionRedirectIdentity("connector sign-in") {
               case RedirectIdentity.SignedOut    => redirectTo(origin, "signed_out")
               case RedirectIdentity.LookupFailed => redirectTo(origin, "unavailable")
               case RedirectIdentity.SignedIn(user) =>

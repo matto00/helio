@@ -1,5 +1,7 @@
 package com.helio.api.routes.googlesheets
 
+import ch.qos.logback.classic.Level
+import com.helio.testsupport.RootLogCapture
 import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.scalatest.BeforeAndAfterEach
 import org.scalatest.matchers.should.Matchers
@@ -45,10 +47,14 @@ class GoogleSheetsOAuthIdentitySpec extends AnyWordSpec with Matchers with Googl
 
     "redirect unavailable, not signed_out, when the session lookup itself fails" in {
       val q = startFlow()
-      Get(callbackPath(q("state"))).addHeader(sessionCookie(broken)) ~> routes ~> check {
-        status shouldBe StatusCodes.Found
-        header("Location").get.value() shouldBe "https://app.helio.test/home?googleSheets=unavailable"
-      }
+      val (_, logs) = RootLogCapture.during({
+        Get(callbackPath(q("state"))).addHeader(sessionCookie(broken)) ~> routes ~> check {
+          status shouldBe StatusCodes.Found
+          header("Location").get.value() shouldBe "https://app.helio.test/home?googleSheets=unavailable"
+        }
+      }, Level.WARN)
+      logs.filter(_.startsWith("Session lookup failed")) shouldBe
+        Vector("Session lookup failed on the Google Sheets callback (java.lang.RuntimeException)")
       statesCount() shouldBe 1
     }
 

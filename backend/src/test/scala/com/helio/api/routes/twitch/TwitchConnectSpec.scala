@@ -1,6 +1,8 @@
 package com.helio.api.routes.twitch
 
+import ch.qos.logback.classic.Level
 import com.helio.infrastructure.crypto.TokenHashing
+import com.helio.testsupport.RootLogCapture
 import com.helio.testsupport.twitch.TwitchFixture
 import org.apache.pekko.http.scaladsl.model.{HttpMethod, HttpMethods}
 import org.apache.pekko.http.scaladsl.model.headers.{Authorization, OAuth2BearerToken}
@@ -78,6 +80,13 @@ class TwitchConnectSpec extends AnyWordSpec with Matchers with TwitchFixture {
     "answer signed_out without a session" in {
       callback(startFlow()("state"), session = None) shouldBe "signed_out"
       count("twitch_grants") shouldBe 0
+    }
+
+    "name its own callback when the session lookup fails" in {
+      val (status, logs) = RootLogCapture.during(callback("s", session = Some("broken-session")), Level.WARN)
+      status shouldBe "unavailable"
+      logs.filter(_.startsWith("Session lookup failed")) shouldBe
+        Vector("Session lookup failed on the Twitch callback (java.lang.RuntimeException)")
     }
 
     "refuse a personal access token on start" in {

@@ -7,9 +7,11 @@ import { MemoryRouter, useLocation } from "react-router-dom";
 
 import fixture from "../../../../../shared-test-fixtures/connectors/authorization-code.json";
 import { useAppSelector } from "../../../hooks/reduxHooks";
+import { authReducer } from "../../auth/state/authSlice";
 import { toastsReducer } from "../../toasts/state/toastsSlice";
 import { providerRedirectTarget } from "../providerRedirect";
 import { SIGN_IN_TEXT, useSignInReturn } from "../hooks/useSignInReturn";
+import { signedInAuth } from "./signedInAuth.testSupport";
 
 function Page() {
   useSignInReturn();
@@ -26,7 +28,12 @@ function Page() {
 
 const at = (search: string) =>
   render(
-    <Provider store={configureStore({ reducer: { toasts: toastsReducer } })}>
+    <Provider
+      store={configureStore({
+        reducer: { auth: authReducer, toasts: toastsReducer },
+        preloadedState: { auth: signedInAuth() },
+      })}
+    >
       <MemoryRouter initialEntries={[`/connectors${search}`]}>
         <Page />
       </MemoryRouter>

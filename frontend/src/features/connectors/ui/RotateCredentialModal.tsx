@@ -16,6 +16,8 @@ import {
   ConnectorCredentialField,
   emptyConnectorCredentialFieldValue,
 } from "./ConnectorCredentialField";
+// The connector forms' field stack (`.create-connector-form`).
+import "./CreateConnectorModal.css";
 import "./ConnectorAddress.css";
 
 interface RotateCredentialModalProps {
@@ -112,7 +114,12 @@ export function RotateCredentialModal({
         </>
       }
     >
-      <form id="rotate-credential-form" onSubmit={(e) => void handleSubmit(e)} noValidate>
+      <form
+        id="rotate-credential-form"
+        className="create-connector-form"
+        onSubmit={(e) => void handleSubmit(e)}
+        noValidate
+      >
         <ConnectorCredentialField
           value={value}
           onChange={setValue}

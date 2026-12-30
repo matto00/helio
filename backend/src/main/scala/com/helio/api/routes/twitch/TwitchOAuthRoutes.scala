@@ -93,7 +93,7 @@ final class TwitchOAuthRoutes(service: TwitchGrantService, appOrigin: Option[App
       get {
         appOrigin match {
           case Some(origin) if service.available =>
-            directives.sessionRedirectIdentity {
+            directives.sessionRedirectIdentity("Twitch") {
               case RedirectIdentity.SignedOut    => redirectTo(origin, "signed_out")
               case RedirectIdentity.LookupFailed => redirectTo(origin, "unavailable")
               case RedirectIdentity.SignedIn(user) =>
