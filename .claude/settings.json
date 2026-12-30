@@ -27,12 +27,48 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|Monitor|Read|Grep|mcp__linear__save_issue|mcp__claude_ai_Linear__save_issue",
+        "matcher": "^(Bash|Monitor|Read|Grep)$|^mcp__(?:.*[Ll][Ii][Nn][Ee][Aa][Rr].*|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})__(CreateIssue|UpdateIssue|BulkUpdateIssue|save_issue)$",
         "hooks": [
           {
             "type": "command",
             "timeout": 10,
             "command": "node \"$CLAUDE_PROJECT_DIR\"/scripts/concertino/agent-guard.cjs --in-place-edits=refuse"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/concertino/report-cost.sh",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/concertino/report-cost.sh",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/concertino/report-cost.sh",
+            "timeout": 60
           }
         ]
       }
