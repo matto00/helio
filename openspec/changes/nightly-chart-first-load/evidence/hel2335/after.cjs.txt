@@ -1,0 +1,56 @@
+// node after.cjs <run name>...  Per test: its result, and each chart wait of waitForChartCanvas with ms and ok/FAILED.
+const fs = require("fs");
+const path = require("path");
+const probe = path.join(__dirname, "probe");
+
+function testsOf(suite, out) {
+  const prefix = /modal scroll extent/.test(suite.title) ? `${suite.title} | ` : "";
+  for (const s of suite.suites || []) testsOf(s, out);
+  for (const spec of suite.specs || [])
+    for (const t of spec.tests) out.push({ title: prefix + spec.title, results: t.results });
+  return out;
+}
+
+function waits(dir) {
+  const found = [];
+  for (const f of fs.readdirSync(dir).filter((x) => /^\d.*\.trace$/.test(x))) {
+    const before = {};
+    for (const line of fs.readFileSync(path.join(dir, f), "utf8").split("\n")) {
+      if (!line) continue;
+      const o = JSON.parse(line);
+      if (o.type === "before") before[o.callId] = o;
+      if (o.type !== "after" || !before[o.callId]) continue;
+      const b = before[o.callId];
+      const selector = b.params?.selector || "";
+      if (b.method !== "expect" || !selector.includes("chart-panel__canvas")) continue;
+      const step = selector.includes("suspense-fallback")
+        ? "code"
+        : /canvas >> nth=0$/.test(selector) && /chart-panel__canvas.*(>>| ) *canvas/.test(selector)
+          ? "drawn"
+          : "data";
+      found.push(`${step} ${Math.round(o.endTime - b.startTime)} ms ${o.error ? "FAILED" : "ok"}`);
+    }
+  }
+  return found;
+}
+
+const names = process.argv.slice(2);
+let total = 0;
+let failed = 0;
+for (const name of names) {
+  const report = JSON.parse(fs.readFileSync(path.join(probe, `${name}.json`), "utf8"));
+  const tests = report.suites.reduce((acc, s) => testsOf(s, acc), []);
+  console.log(`${name}: ${tests.length} test(s)`);
+  for (const t of tests) {
+    const r = t.results.at(-1);
+    total += 1;
+    if (r.status !== "passed") failed += 1;
+    const trace = (r.attachments || []).find((a) => a.name === "trace" && a.path);
+    const dir = trace && path.join(path.dirname(trace.path), "t");
+    const w = dir && fs.existsSync(dir) ? waits(dir) : ["(no trace)"];
+    console.log(`  ${name} | ${t.title} | ${r.status} | ${w.join(" | ")}`);
+    if (r.status !== "passed")
+      console.log(`    error: ${(r.error?.message || "").split("\n").slice(0, 3).join(" / ")}`);
+  }
+}
+console.log(`runs ${names.length}, tests ${total}, not passed ${failed}`);

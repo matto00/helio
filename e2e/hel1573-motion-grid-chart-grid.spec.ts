@@ -1,6 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { registerAndLogin } from "./support/auth";
+import { waitForChartCanvas } from "./support/chartReady";
 import { maybeThrottleCpu } from "./support/cpuThrottle";
 import { evidencePath } from "./support/evidencePath";
 import { AUTH, TICKET } from "./support/hel1573-motion-grid-chart";
@@ -213,7 +214,7 @@ test.describe("HEL-1573 panel grid vendor overrides (C2) and chart entrance (C1)
     await maybeThrottleCpu(page);
     await page.goto(`/dashboards/${world.dashboardId}`);
     await waitForPanelGrid(page, 3);
-    await expect(page.locator(".chart-panel__canvas canvas").first()).toBeVisible();
+    await waitForChartCanvas(page);
     await page.waitForTimeout(1200);
 
     const overflow = () =>

@@ -1,0 +1,183 @@
+=== round 1 ===
+
+Running 12 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel1573-full-1798653410961-60203@example.test
+[HEL-1300 e2e] throwaway user: hel1573-subtle-1798653410961-28593@example.test
+  ✓   2 [dev] › e2e/support/hel1573-motion-primitives.ts:288:11 › HEL-1573 primitives under Motion = subtle, dark theme @nightly (18.8s)
+[HEL-1300 e2e] throwaway user: hel1573-off-1798653429187-51472@example.test
+  ✓   1 [dev] › e2e/support/hel1573-motion-primitives.ts:288:11 › HEL-1573 primitives under Motion = full, dark theme @nightly (19.2s)
+[HEL-1300 e2e] throwaway user: hel1573-os-reduce-1798653429663-70975@example.test
+  ✓   3 [dev] › e2e/support/hel1573-motion-primitives.ts:288:11 › HEL-1573 primitives under Motion = off, dark theme @nightly (16.1s)
+  ✓   4 [dev] › e2e/support/hel1573-motion-primitives.ts:288:11 › HEL-1573 primitives under Motion = os-reduce, dark theme @nightly (16.0s)
+[HEL-1300 e2e] throwaway user: hel1584-full-dark-1798653446133-36050@example.test
+[HEL-1300 e2e] throwaway user: hel1584-subtle-dark-1798653446348-13539@example.test
+  ✓   6 [dev] › e2e/hel1584-motion-surfaces-surface-matrix.spec.ts:309:9 › HEL-1584 grid, modal and palette: subtle / dark @nightly (12.2s)
+[HEL-1300 e2e] throwaway user: hel1584-off-dark-1798653458216-13761@example.test
+  ✓   5 [dev] › e2e/hel1584-motion-surfaces-surface-matrix.spec.ts:309:9 › HEL-1584 grid, modal and palette: full / dark @nightly (12.7s)
+[HEL-1300 e2e] throwaway user: hel1584-os-reduce-dark-1798653458372-92557@example.test
+  ✓   7 [dev] › e2e/hel1584-motion-surfaces-surface-matrix.spec.ts:309:9 › HEL-1584 grid, modal and palette: off / dark @nightly (11.1s)
+[HEL-1300 e2e] throwaway user: hel1774-pipeline-editor-375-light-1798653469313-68860@example.test
+  ✓   8 [dev] › e2e/hel1584-motion-surfaces-surface-matrix.spec.ts:309:9 › HEL-1584 grid, modal and palette: os-reduce / dark @nightly (11.2s)
+[HEL-1774 natural] output-editor 375x812 light {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":1982,"clientHeight":611,"contentBottom":1982}}
+[HEL-1774 abs] output-editor 375x812 light [{"el":"input.ui-toggle__input","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1381.09375,"left":56,"width":1,"height":1}},{"el":"span.sr-only","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1530.59375,"left":96,"width":1,"height":1}},{"el":"canvas.","position":"absolute","containingBlock":"div.","hidden":false,"rect":{"top":1627.59375,"left":57,"width":261,"height":240}},{"el":"span.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1991.59375,"left":275,"width":1,"height":1}},{"el":"p.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1960.59375,"left":56,"width":1,"height":1}}]
+[HEL-1774 injected] output-editor 375x812 light {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":3606,"clientHeight":611,"contentBottom":3606}}
+[HEL-1774 natural] output-history 375x812 light {"dialog":{"scrollHeight":617,"clientHeight":617,"contentBottom":618.296875},"body":{"scrollHeight":556,"clientHeight":556,"contentBottom":556.296875}}
+[HEL-1774 abs] output-history 375x812 light []
+[HEL-1774 injected] output-history 375x812 light {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":2180,"clientHeight":668,"contentBottom":2180.296875}}
+[HEL-1774 api] pipeline-editor 375 light 48 /api requests, max 60s window 48 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 3 GET /api/auth/me; 3 GET /api/dashboards; 2 POST /api/panels; 2 GET /api/pipelines/:id; 2 GET /api/pipelines/:id/steps; 2 GET /api/pipelines/:id/analyze; 2 GET /api/pipelines/:id/schedule; 2 GET /api/pipelines/:id/outputs
+  ✓   9 [dev] › e2e/support/modalScrollExtent/suite.ts:54:13 › HEL-1774 modal scroll extent (pipeline-editor): 375x812, light › every modal in the group ends at its content, natural and with an injected hidden element @nightly (7.8s)
+[HEL-1300 e2e] throwaway user: hel1774-pipeline-editor-390-light-1798653477137-97976@example.test
+[HEL-1774 natural] output-editor 390x844 light {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":1982,"clientHeight":640,"contentBottom":1982}}
+[HEL-1774 abs] output-editor 390x844 light [{"el":"input.ui-toggle__input","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1382.703125,"left":56,"width":1,"height":1}},{"el":"span.sr-only","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1532.203125,"left":96,"width":1,"height":1}},{"el":"canvas.","position":"absolute","containingBlock":"div.","hidden":false,"rect":{"top":1629.203125,"left":57,"width":276,"height":240}},{"el":"span.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1993.203125,"left":242,"width":1,"height":1}},{"el":"p.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1962.203125,"left":56,"width":1,"height":1}}]
+[HEL-1774 injected] output-editor 390x844 light {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":3670,"clientHeight":640,"contentBottom":3670}}
+[HEL-1774 natural] output-history 390x844 light {"dialog":{"scrollHeight":617,"clientHeight":617,"contentBottom":618.296875},"body":{"scrollHeight":556,"clientHeight":556,"contentBottom":556.296875}}
+[HEL-1774 abs] output-history 390x844 light []
+[HEL-1774 injected] output-history 390x844 light {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":2244,"clientHeight":697,"contentBottom":2244.296875}}
+[HEL-1774 api] pipeline-editor 390 light 48 /api requests, max 60s window 48 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 3 GET /api/auth/me; 3 GET /api/dashboards; 2 POST /api/panels; 2 GET /api/pipelines/:id; 2 GET /api/pipelines/:id/steps; 2 GET /api/pipelines/:id/analyze; 2 GET /api/pipelines/:id/schedule; 2 GET /api/pipelines/:id/outputs
+  ✓  10 [dev] › e2e/support/modalScrollExtent/suite.ts:54:13 › HEL-1774 modal scroll extent (pipeline-editor): 390x844, light › every modal in the group ends at its content, natural and with an injected hidden element @nightly (7.7s)
+[HEL-1300 e2e] throwaway user: hel1774-pipeline-editor-390-dark-1798653484858-60774@example.test
+[HEL-1774 natural] output-editor 390x844 dark {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":1982,"clientHeight":640,"contentBottom":1982}}
+[HEL-1774 abs] output-editor 390x844 dark [{"el":"input.ui-toggle__input","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1382.703125,"left":56,"width":1,"height":1}},{"el":"span.sr-only","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1532.203125,"left":96,"width":1,"height":1}},{"el":"canvas.","position":"absolute","containingBlock":"div.","hidden":false,"rect":{"top":1629.203125,"left":57,"width":276,"height":240}},{"el":"span.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1993.203125,"left":242,"width":1,"height":1}},{"el":"p.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1962.203125,"left":56,"width":1,"height":1}}]
+[HEL-1774 injected] output-editor 390x844 dark {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":3670,"clientHeight":640,"contentBottom":3670}}
+[HEL-1774 natural] output-history 390x844 dark {"dialog":{"scrollHeight":617,"clientHeight":617,"contentBottom":618.296875},"body":{"scrollHeight":556,"clientHeight":556,"contentBottom":556.296875}}
+[HEL-1774 abs] output-history 390x844 dark []
+[HEL-1774 injected] output-history 390x844 dark {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":2244,"clientHeight":697,"contentBottom":2244.296875}}
+[HEL-1774 api] pipeline-editor 390 dark 48 /api requests, max 60s window 48 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 3 GET /api/auth/me; 3 GET /api/dashboards; 2 POST /api/panels; 2 GET /api/pipelines/:id; 2 GET /api/pipelines/:id/steps; 2 GET /api/pipelines/:id/analyze; 2 GET /api/pipelines/:id/schedule; 2 GET /api/pipelines/:id/outputs
+  ✓  11 [dev] › e2e/support/modalScrollExtent/suite.ts:54:13 › HEL-1774 modal scroll extent (pipeline-editor): 390x844, dark › every modal in the group ends at its content, natural and with an injected hidden element @nightly (7.7s)
+[HEL-1300 e2e] throwaway user: hel1774-pipeline-editor-1280-dark-1798653492529-98183@example.test
+[HEL-1774 natural] output-editor 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":1683,"clientHeight":600,"contentBottom":1683}}
+[HEL-1774 abs] output-editor 1280x800 dark [{"el":"input.ui-toggle__input","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1176.5,"left":317,"width":1,"height":1}},{"el":"span.sr-only","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1251,"left":614,"width":1,"height":1}},{"el":"canvas.","position":"absolute","containingBlock":"div.","hidden":false,"rect":{"top":1348,"left":318,"width":644,"height":240}},{"el":"span.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1694,"left":751,"width":1,"height":1}},{"el":"p.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1681,"left":317,"width":1,"height":1}}]
+[HEL-1774 injected] output-editor 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":3283,"clientHeight":600,"contentBottom":3283}}
+[HEL-1774 natural] output-history 1280x800 dark {"dialog":{"scrollHeight":567,"clientHeight":567,"contentBottom":567.796875},"body":{"scrollHeight":506,"clientHeight":506,"contentBottom":505.796875}}
+[HEL-1774 abs] output-history 1280x800 dark [{"el":"canvas.","position":"absolute","containingBlock":"div.","hidden":false,"rect":{"top":372.390625,"left":181,"width":918,"height":260}}]
+[HEL-1774 injected] output-history 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":2106,"clientHeight":657,"contentBottom":2105.796875}}
+[HEL-1774 api] pipeline-editor 1280 dark 54 /api requests, max 60s window 54 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 4 GET /api/outputs/:id/history; 3 GET /api/auth/me; 3 GET /api/dashboards; 2 POST /api/panels; 2 GET /api/pipeline-folders; 2 GET /api/pipeline-schedules; 2 GET /api/pipelines; 2 GET /api/pipelines/:id
+  ✓  12 [dev] › e2e/support/modalScrollExtent/suite.ts:54:13 › HEL-1774 modal scroll extent (pipeline-editor): 1280x800, dark › every modal in the group ends at its content, natural and with an injected hidden element @nightly (8.1s)
+userCleanup: removed 0 of 12 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 12 recorded throwaway user(s)
+
+  12 passed (1.5m)
+exit 0
+=== round 2 ===
+
+Running 12 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel1573-full-1798653502252-54573@example.test
+[HEL-1300 e2e] throwaway user: hel1573-subtle-1798653502252-89905@example.test
+  ✓   1 [dev] › e2e/support/hel1573-motion-primitives.ts:288:11 › HEL-1573 primitives under Motion = full, dark theme @nightly (16.3s)
+[HEL-1300 e2e] throwaway user: hel1573-off-1798653517976-77189@example.test
+  ✓   2 [dev] › e2e/support/hel1573-motion-primitives.ts:288:11 › HEL-1573 primitives under Motion = subtle, dark theme @nightly (16.5s)
+[HEL-1300 e2e] throwaway user: hel1573-os-reduce-1798653518204-6583@example.test
+  ✓   3 [dev] › e2e/support/hel1573-motion-primitives.ts:288:11 › HEL-1573 primitives under Motion = off, dark theme @nightly (15.4s)
+  ✓   4 [dev] › e2e/support/hel1573-motion-primitives.ts:288:11 › HEL-1573 primitives under Motion = os-reduce, dark theme @nightly (15.7s)
+[HEL-1300 e2e] throwaway user: hel1584-full-dark-1798653534034-66773@example.test
+[HEL-1300 e2e] throwaway user: hel1584-subtle-dark-1798653534568-2229@example.test
+  ✓   5 [dev] › e2e/hel1584-motion-surfaces-surface-matrix.spec.ts:309:9 › HEL-1584 grid, modal and palette: full / dark @nightly (12.0s)
+[HEL-1300 e2e] throwaway user: hel1584-off-dark-1798653545745-78957@example.test
+  ✓   6 [dev] › e2e/hel1584-motion-surfaces-surface-matrix.spec.ts:309:9 › HEL-1584 grid, modal and palette: subtle / dark @nightly (11.6s)
+[HEL-1300 e2e] throwaway user: hel1584-os-reduce-dark-1798653545875-8816@example.test
+  ✓   7 [dev] › e2e/hel1584-motion-surfaces-surface-matrix.spec.ts:309:9 › HEL-1584 grid, modal and palette: off / dark @nightly (10.9s)
+[HEL-1300 e2e] throwaway user: hel1774-pipeline-editor-375-light-1798653556691-43544@example.test
+  ✓   8 [dev] › e2e/hel1584-motion-surfaces-surface-matrix.spec.ts:309:9 › HEL-1584 grid, modal and palette: os-reduce / dark @nightly (11.3s)
+[HEL-1774 natural] output-editor 375x812 light {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":1982,"clientHeight":611,"contentBottom":1982}}
+[HEL-1774 abs] output-editor 375x812 light [{"el":"input.ui-toggle__input","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1381.09375,"left":56,"width":1,"height":1}},{"el":"span.sr-only","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1530.59375,"left":96,"width":1,"height":1}},{"el":"canvas.","position":"absolute","containingBlock":"div.","hidden":false,"rect":{"top":1627.59375,"left":57,"width":261,"height":240}},{"el":"span.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1991.59375,"left":275,"width":1,"height":1}},{"el":"p.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1960.59375,"left":56,"width":1,"height":1}}]
+[HEL-1774 injected] output-editor 375x812 light {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":3606,"clientHeight":611,"contentBottom":3606}}
+[HEL-1774 natural] output-history 375x812 light {"dialog":{"scrollHeight":617,"clientHeight":617,"contentBottom":618.296875},"body":{"scrollHeight":556,"clientHeight":556,"contentBottom":556.296875}}
+[HEL-1774 abs] output-history 375x812 light []
+[HEL-1774 injected] output-history 375x812 light {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":2180,"clientHeight":668,"contentBottom":2180.296875}}
+[HEL-1774 api] pipeline-editor 375 light 48 /api requests, max 60s window 48 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 3 GET /api/auth/me; 3 GET /api/dashboards; 2 POST /api/panels; 2 GET /api/pipelines/:id; 2 GET /api/pipelines/:id/steps; 2 GET /api/pipelines/:id/analyze; 2 GET /api/pipelines/:id/schedule; 2 GET /api/pipelines/:id/outputs
+  ✓   9 [dev] › e2e/support/modalScrollExtent/suite.ts:54:13 › HEL-1774 modal scroll extent (pipeline-editor): 375x812, light › every modal in the group ends at its content, natural and with an injected hidden element @nightly (7.8s)
+[HEL-1300 e2e] throwaway user: hel1774-pipeline-editor-390-light-1798653564512-64329@example.test
+[HEL-1774 natural] output-editor 390x844 light {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":1982,"clientHeight":640,"contentBottom":1982}}
+[HEL-1774 abs] output-editor 390x844 light [{"el":"input.ui-toggle__input","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1382.703125,"left":56,"width":1,"height":1}},{"el":"span.sr-only","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1532.203125,"left":96,"width":1,"height":1}},{"el":"canvas.","position":"absolute","containingBlock":"div.","hidden":false,"rect":{"top":1629.203125,"left":57,"width":276,"height":240}},{"el":"span.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1993.203125,"left":242,"width":1,"height":1}},{"el":"p.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1962.203125,"left":56,"width":1,"height":1}}]
+[HEL-1774 injected] output-editor 390x844 light {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":3670,"clientHeight":640,"contentBottom":3670}}
+[HEL-1774 natural] output-history 390x844 light {"dialog":{"scrollHeight":617,"clientHeight":617,"contentBottom":618.296875},"body":{"scrollHeight":556,"clientHeight":556,"contentBottom":556.296875}}
+[HEL-1774 abs] output-history 390x844 light []
+[HEL-1774 injected] output-history 390x844 light {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":2244,"clientHeight":697,"contentBottom":2244.296875}}
+[HEL-1774 api] pipeline-editor 390 light 48 /api requests, max 60s window 48 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 3 GET /api/auth/me; 3 GET /api/dashboards; 2 POST /api/panels; 2 GET /api/pipelines/:id; 2 GET /api/pipelines/:id/steps; 2 GET /api/pipelines/:id/analyze; 2 GET /api/pipelines/:id/schedule; 2 GET /api/pipelines/:id/outputs
+  ✓  10 [dev] › e2e/support/modalScrollExtent/suite.ts:54:13 › HEL-1774 modal scroll extent (pipeline-editor): 390x844, light › every modal in the group ends at its content, natural and with an injected hidden element @nightly (7.8s)
+[HEL-1300 e2e] throwaway user: hel1774-pipeline-editor-390-dark-1798653572302-35488@example.test
+[HEL-1774 natural] output-editor 390x844 dark {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":1982,"clientHeight":640,"contentBottom":1982}}
+[HEL-1774 abs] output-editor 390x844 dark [{"el":"input.ui-toggle__input","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1382.703125,"left":56,"width":1,"height":1}},{"el":"span.sr-only","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1532.203125,"left":96,"width":1,"height":1}},{"el":"canvas.","position":"absolute","containingBlock":"div.","hidden":false,"rect":{"top":1629.203125,"left":57,"width":276,"height":240}},{"el":"span.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1993.203125,"left":242,"width":1,"height":1}},{"el":"p.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1962.203125,"left":56,"width":1,"height":1}}]
+[HEL-1774 injected] output-editor 390x844 dark {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":3670,"clientHeight":640,"contentBottom":3670}}
+[HEL-1774 natural] output-history 390x844 dark {"dialog":{"scrollHeight":617,"clientHeight":617,"contentBottom":618.296875},"body":{"scrollHeight":556,"clientHeight":556,"contentBottom":556.296875}}
+[HEL-1774 abs] output-history 390x844 dark []
+[HEL-1774 injected] output-history 390x844 dark {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":2244,"clientHeight":697,"contentBottom":2244.296875}}
+[HEL-1774 api] pipeline-editor 390 dark 48 /api requests, max 60s window 48 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 3 GET /api/auth/me; 3 GET /api/dashboards; 2 POST /api/panels; 2 GET /api/pipelines/:id; 2 GET /api/pipelines/:id/steps; 2 GET /api/pipelines/:id/analyze; 2 GET /api/pipelines/:id/schedule; 2 GET /api/pipelines/:id/outputs
+  ✓  11 [dev] › e2e/support/modalScrollExtent/suite.ts:54:13 › HEL-1774 modal scroll extent (pipeline-editor): 390x844, dark › every modal in the group ends at its content, natural and with an injected hidden element @nightly (7.7s)
+[HEL-1300 e2e] throwaway user: hel1774-pipeline-editor-1280-dark-1798653580040-9521@example.test
+[HEL-1774 natural] output-editor 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":1683,"clientHeight":600,"contentBottom":1683}}
+[HEL-1774 abs] output-editor 1280x800 dark [{"el":"input.ui-toggle__input","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1176.5,"left":317,"width":1,"height":1}},{"el":"span.sr-only","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1251,"left":614,"width":1,"height":1}},{"el":"canvas.","position":"absolute","containingBlock":"div.","hidden":false,"rect":{"top":1348,"left":318,"width":644,"height":240}},{"el":"span.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1694,"left":751,"width":1,"height":1}},{"el":"p.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1681,"left":317,"width":1,"height":1}}]
+[HEL-1774 injected] output-editor 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":3283,"clientHeight":600,"contentBottom":3283}}
+[HEL-1774 natural] output-history 1280x800 dark {"dialog":{"scrollHeight":567,"clientHeight":567,"contentBottom":567.796875},"body":{"scrollHeight":506,"clientHeight":506,"contentBottom":505.796875}}
+[HEL-1774 abs] output-history 1280x800 dark [{"el":"canvas.","position":"absolute","containingBlock":"div.","hidden":false,"rect":{"top":372.390625,"left":181,"width":918,"height":260}}]
+[HEL-1774 injected] output-history 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":2106,"clientHeight":657,"contentBottom":2105.796875}}
+[HEL-1774 api] pipeline-editor 1280 dark 54 /api requests, max 60s window 54 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 4 GET /api/outputs/:id/history; 3 GET /api/auth/me; 3 GET /api/dashboards; 2 POST /api/panels; 2 GET /api/pipeline-folders; 2 GET /api/pipeline-schedules; 2 GET /api/pipelines; 2 GET /api/pipelines/:id
+  ✓  12 [dev] › e2e/support/modalScrollExtent/suite.ts:54:13 › HEL-1774 modal scroll extent (pipeline-editor): 1280x800, dark › every modal in the group ends at its content, natural and with an injected hidden element @nightly (8.0s)
+userCleanup: removed 0 of 12 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 12 recorded throwaway user(s)
+
+  12 passed (1.4m)
+exit 0
+=== round 3 ===
+
+Running 12 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel1573-full-1798653589736-68732@example.test
+[HEL-1300 e2e] throwaway user: hel1573-subtle-1798653589736-9418@example.test
+  ✓   1 [dev] › e2e/support/hel1573-motion-primitives.ts:288:11 › HEL-1573 primitives under Motion = subtle, dark theme @nightly (16.3s)
+[HEL-1300 e2e] throwaway user: hel1573-off-1798653605481-78596@example.test
+  ✓   2 [dev] › e2e/support/hel1573-motion-primitives.ts:288:11 › HEL-1573 primitives under Motion = full, dark theme @nightly (16.8s)
+[HEL-1300 e2e] throwaway user: hel1573-os-reduce-1798653606012-32056@example.test
+  ✓   3 [dev] › e2e/support/hel1573-motion-primitives.ts:288:11 › HEL-1573 primitives under Motion = off, dark theme @nightly (15.6s)
+  ✓   4 [dev] › e2e/support/hel1573-motion-primitives.ts:288:11 › HEL-1573 primitives under Motion = os-reduce, dark theme @nightly (15.6s)
+[HEL-1300 e2e] throwaway user: hel1584-full-dark-1798653621780-93708@example.test
+[HEL-1300 e2e] throwaway user: hel1584-subtle-dark-1798653622273-94957@example.test
+  ✓   5 [dev] › e2e/hel1584-motion-surfaces-surface-matrix.spec.ts:309:9 › HEL-1584 grid, modal and palette: full / dark @nightly (12.0s)
+[HEL-1300 e2e] throwaway user: hel1584-off-dark-1798653633409-5421@example.test
+  ✓   6 [dev] › e2e/hel1584-motion-surfaces-surface-matrix.spec.ts:309:9 › HEL-1584 grid, modal and palette: subtle / dark @nightly (11.5s)
+[HEL-1300 e2e] throwaway user: hel1584-os-reduce-dark-1798653633512-94560@example.test
+  ✓   7 [dev] › e2e/hel1584-motion-surfaces-surface-matrix.spec.ts:309:9 › HEL-1584 grid, modal and palette: off / dark @nightly (10.9s)
+[HEL-1300 e2e] throwaway user: hel1774-pipeline-editor-375-light-1798653644308-54086@example.test
+  ✓   8 [dev] › e2e/hel1584-motion-surfaces-surface-matrix.spec.ts:309:9 › HEL-1584 grid, modal and palette: os-reduce / dark @nightly (11.2s)
+[HEL-1774 natural] output-editor 375x812 light {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":1982,"clientHeight":611,"contentBottom":1982}}
+[HEL-1774 abs] output-editor 375x812 light [{"el":"input.ui-toggle__input","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1381.09375,"left":56,"width":1,"height":1}},{"el":"span.sr-only","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1530.59375,"left":96,"width":1,"height":1}},{"el":"canvas.","position":"absolute","containingBlock":"div.","hidden":false,"rect":{"top":1627.59375,"left":57,"width":261,"height":240}},{"el":"span.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1991.59375,"left":275,"width":1,"height":1}},{"el":"p.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1960.59375,"left":56,"width":1,"height":1}}]
+[HEL-1774 injected] output-editor 375x812 light {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":3606,"clientHeight":611,"contentBottom":3606}}
+[HEL-1774 natural] output-history 375x812 light {"dialog":{"scrollHeight":617,"clientHeight":617,"contentBottom":618.296875},"body":{"scrollHeight":556,"clientHeight":556,"contentBottom":556.296875}}
+[HEL-1774 abs] output-history 375x812 light []
+[HEL-1774 injected] output-history 375x812 light {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":2180,"clientHeight":668,"contentBottom":2180.296875}}
+[HEL-1774 api] pipeline-editor 375 light 48 /api requests, max 60s window 48 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 3 GET /api/auth/me; 3 GET /api/dashboards; 2 POST /api/panels; 2 GET /api/pipelines/:id; 2 GET /api/pipelines/:id/steps; 2 GET /api/pipelines/:id/analyze; 2 GET /api/pipelines/:id/schedule; 2 GET /api/pipelines/:id/outputs
+  ✓   9 [dev] › e2e/support/modalScrollExtent/suite.ts:54:13 › HEL-1774 modal scroll extent (pipeline-editor): 375x812, light › every modal in the group ends at its content, natural and with an injected hidden element @nightly (7.7s)
+[HEL-1300 e2e] throwaway user: hel1774-pipeline-editor-390-light-1798653652045-29496@example.test
+[HEL-1774 natural] output-editor 390x844 light {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":1982,"clientHeight":640,"contentBottom":1982}}
+[HEL-1774 abs] output-editor 390x844 light [{"el":"input.ui-toggle__input","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1382.703125,"left":56,"width":1,"height":1}},{"el":"span.sr-only","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1532.203125,"left":96,"width":1,"height":1}},{"el":"canvas.","position":"absolute","containingBlock":"div.","hidden":false,"rect":{"top":1629.203125,"left":57,"width":276,"height":240}},{"el":"span.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1993.203125,"left":242,"width":1,"height":1}},{"el":"p.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1962.203125,"left":56,"width":1,"height":1}}]
+[HEL-1774 injected] output-editor 390x844 light {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":3670,"clientHeight":640,"contentBottom":3670}}
+[HEL-1774 natural] output-history 390x844 light {"dialog":{"scrollHeight":617,"clientHeight":617,"contentBottom":618.296875},"body":{"scrollHeight":556,"clientHeight":556,"contentBottom":556.296875}}
+[HEL-1774 abs] output-history 390x844 light []
+[HEL-1774 injected] output-history 390x844 light {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":2244,"clientHeight":697,"contentBottom":2244.296875}}
+[HEL-1774 api] pipeline-editor 390 light 48 /api requests, max 60s window 48 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 3 GET /api/auth/me; 3 GET /api/dashboards; 2 POST /api/panels; 2 GET /api/pipelines/:id; 2 GET /api/pipelines/:id/steps; 2 GET /api/pipelines/:id/analyze; 2 GET /api/pipelines/:id/schedule; 2 GET /api/pipelines/:id/outputs
+  ✓  10 [dev] › e2e/support/modalScrollExtent/suite.ts:54:13 › HEL-1774 modal scroll extent (pipeline-editor): 390x844, light › every modal in the group ends at its content, natural and with an injected hidden element @nightly (7.7s)
+[HEL-1300 e2e] throwaway user: hel1774-pipeline-editor-390-dark-1798653659718-17012@example.test
+[HEL-1774 natural] output-editor 390x844 dark {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":1982,"clientHeight":640,"contentBottom":1982}}
+[HEL-1774 abs] output-editor 390x844 dark [{"el":"input.ui-toggle__input","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1382.703125,"left":56,"width":1,"height":1}},{"el":"span.sr-only","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1532.203125,"left":96,"width":1,"height":1}},{"el":"canvas.","position":"absolute","containingBlock":"div.","hidden":false,"rect":{"top":1629.203125,"left":57,"width":276,"height":240}},{"el":"span.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1993.203125,"left":242,"width":1,"height":1}},{"el":"p.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1962.203125,"left":56,"width":1,"height":1}}]
+[HEL-1774 injected] output-editor 390x844 dark {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":3670,"clientHeight":640,"contentBottom":3670}}
+[HEL-1774 natural] output-history 390x844 dark {"dialog":{"scrollHeight":617,"clientHeight":617,"contentBottom":618.296875},"body":{"scrollHeight":556,"clientHeight":556,"contentBottom":556.296875}}
+[HEL-1774 abs] output-history 390x844 dark []
+[HEL-1774 injected] output-history 390x844 dark {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":2244,"clientHeight":697,"contentBottom":2244.296875}}
+[HEL-1774 api] pipeline-editor 390 dark 48 /api requests, max 60s window 48 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 3 GET /api/auth/me; 3 GET /api/dashboards; 2 POST /api/panels; 2 GET /api/pipelines/:id; 2 GET /api/pipelines/:id/steps; 2 GET /api/pipelines/:id/analyze; 2 GET /api/pipelines/:id/schedule; 2 GET /api/pipelines/:id/outputs
+  ✓  11 [dev] › e2e/support/modalScrollExtent/suite.ts:54:13 › HEL-1774 modal scroll extent (pipeline-editor): 390x844, dark › every modal in the group ends at its content, natural and with an injected hidden element @nightly (7.4s)
+[HEL-1300 e2e] throwaway user: hel1774-pipeline-editor-1280-dark-1798653667170-44290@example.test
+[HEL-1774 natural] output-editor 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":1683,"clientHeight":600,"contentBottom":1683}}
+[HEL-1774 abs] output-editor 1280x800 dark [{"el":"input.ui-toggle__input","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1176.5,"left":317,"width":1,"height":1}},{"el":"span.sr-only","position":"absolute","containingBlock":"div.output-editor-sheet__group","hidden":true,"rect":{"top":1251,"left":614,"width":1,"height":1}},{"el":"canvas.","position":"absolute","containingBlock":"div.","hidden":false,"rect":{"top":1348,"left":318,"width":644,"height":240}},{"el":"span.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1694,"left":751,"width":1,"height":1}},{"el":"p.sr-only","position":"absolute","containingBlock":"details.output-editor-sheet__group","hidden":true,"rect":{"top":1681,"left":317,"width":1,"height":1}}]
+[HEL-1774 injected] output-editor 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":3283,"clientHeight":600,"contentBottom":3283}}
+[HEL-1774 natural] output-history 1280x800 dark {"dialog":{"scrollHeight":567,"clientHeight":567,"contentBottom":567.796875},"body":{"scrollHeight":506,"clientHeight":506,"contentBottom":505.796875}}
+[HEL-1774 abs] output-history 1280x800 dark [{"el":"canvas.","position":"absolute","containingBlock":"div.","hidden":false,"rect":{"top":372.390625,"left":181,"width":918,"height":260}}]
+[HEL-1774 injected] output-history 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":2106,"clientHeight":657,"contentBottom":2105.796875}}
+[HEL-1774 api] pipeline-editor 1280 dark 54 /api requests, max 60s window 54 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 4 GET /api/outputs/:id/history; 3 GET /api/auth/me; 3 GET /api/dashboards; 2 POST /api/panels; 2 GET /api/pipeline-folders; 2 GET /api/pipeline-schedules; 2 GET /api/pipelines; 2 GET /api/pipelines/:id
+  ✓  12 [dev] › e2e/support/modalScrollExtent/suite.ts:54:13 › HEL-1774 modal scroll extent (pipeline-editor): 1280x800, dark › every modal in the group ends at its content, natural and with an injected hidden element @nightly (7.9s)
+userCleanup: removed 0 of 12 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 12 recorded throwaway user(s)
+
+  12 passed (1.4m)
+exit 0

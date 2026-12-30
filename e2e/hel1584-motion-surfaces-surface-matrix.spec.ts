@@ -2,6 +2,7 @@ import { writeFileSync } from "node:fs";
 
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 
+import { waitForChartCanvas } from "./support/chartReady";
 import { evidencePath } from "./support/evidencePath";
 import { cells } from "./support/nightly";
 import { clearLog, log, type Mode, type MotionRecord, type Theme } from "./support/motionRecorder";
@@ -68,7 +69,7 @@ async function driveSurfaces(page: Page, mode: Mode, theme: Theme, world: { dash
   await page.waitForTimeout(250);
   await shot("1-grid-entrance-midflight");
   await waitForPanelGrid(page, 3);
-  await expect(page.locator(".chart-panel__canvas canvas").first()).toBeVisible();
+  await waitForChartCanvas(page);
   await page.waitForTimeout(1500);
   await collect("load");
 

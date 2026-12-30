@@ -1,0 +1,36 @@
+# before the repair
+dark0 | HEL-1573 primitives under Motion = full, dark theme | passed | 0/5 rows inferred | 
+dark0 | HEL-1573 primitives under Motion = subtle, dark theme | passed | 0/5 rows inferred | 
+light0 | HEL-1573 primitives under Motion = full, light theme | passed | 3/5 rows inferred | 
+light0 | HEL-1573 primitives under Motion = subtle, light theme | failed | no motion log (failed before it) | Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+colddark1 | HEL-1573 primitives under Motion = full, dark theme | passed | 0/5 rows inferred | 
+colddark1 | HEL-1573 primitives under Motion = subtle, dark theme | passed | 2/5 rows inferred | 
+warmdark1 | HEL-1573 primitives under Motion = full, dark theme | passed | 0/5 rows inferred | 
+warmdark1 | HEL-1573 primitives under Motion = subtle, dark theme | passed | 3/5 rows inferred | 
+warmlight0 | HEL-1573 primitives under Motion = full, light theme | passed | 0/5 rows inferred | 
+warmlight0 | HEL-1573 primitives under Motion = subtle, light theme | passed | 1/5 rows inferred | 
+r-dark-1 | HEL-1573 primitives under Motion = full, dark theme | passed | 1/5 rows inferred | 
+r-dark-1 | HEL-1573 primitives under Motion = subtle, dark theme | passed | 0/5 rows inferred | 
+r-dark-2 | HEL-1573 primitives under Motion = full, dark theme | failed | no motion log (failed before it) | Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+r-dark-2 | HEL-1573 primitives under Motion = subtle, dark theme | passed | 1/5 rows inferred | 
+r-dark-3 | HEL-1573 primitives under Motion = full, dark theme | passed | 0/5 rows inferred | 
+r-dark-3 | HEL-1573 primitives under Motion = subtle, dark theme | passed | 2/5 rows inferred | 
+r-light-1 | HEL-1573 primitives under Motion = full, light theme | passed | 3/5 rows inferred | 
+r-light-1 | HEL-1573 primitives under Motion = subtle, light theme | passed | 0/5 rows inferred | 
+r-light-2 | HEL-1573 primitives under Motion = full, light theme | passed | 1/5 rows inferred | 
+r-light-2 | HEL-1573 primitives under Motion = subtle, light theme | failed | no motion log (failed before it) | Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+r-light-3 | HEL-1573 primitives under Motion = full, light theme | failed | no motion log (failed before it) | Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+r-light-3 | HEL-1573 primitives under Motion = subtle, light theme | failed | no motion log (failed before it) | Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+# after the repair
+a-dark-1 | HEL-1573 primitives under Motion = full, dark theme | passed | 2/5 rows inferred | 
+a-dark-1 | HEL-1573 primitives under Motion = subtle, dark theme | passed | 0/5 rows inferred | 
+a-light-1 | HEL-1573 primitives under Motion = full, light theme | passed | 0/5 rows inferred | 
+a-light-1 | HEL-1573 primitives under Motion = subtle, light theme | passed | 0/5 rows inferred | 
+a-dark-2 | HEL-1573 primitives under Motion = full, dark theme | passed | 2/5 rows inferred | 
+a-dark-2 | HEL-1573 primitives under Motion = subtle, dark theme | failed | 5/5 rows inferred | Error: at least one real (not inferred) record
+a-light-2 | HEL-1573 primitives under Motion = full, light theme | passed | 1/5 rows inferred | 
+a-light-2 | HEL-1573 primitives under Motion = subtle, light theme | passed | 2/5 rows inferred | 
+a-dark-3 | HEL-1573 primitives under Motion = full, dark theme | passed | 1/5 rows inferred | 
+a-dark-3 | HEL-1573 primitives under Motion = subtle, dark theme | passed | 0/5 rows inferred | 
+a-light-3 | HEL-1573 primitives under Motion = full, light theme | passed | 0/5 rows inferred | 
+a-light-3 | HEL-1573 primitives under Motion = subtle, light theme | passed | 2/5 rows inferred | 

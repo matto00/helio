@@ -2,6 +2,7 @@ import { writeFileSync } from "node:fs";
 import { type APIRequestContext, expect, type Page, test, type TestInfo } from "@playwright/test";
 
 import { registerAndLogin } from "./auth";
+import { waitForChartCanvas } from "./chartReady";
 import { evidencePath } from "./evidencePath";
 import {
   clearLog,
@@ -63,7 +64,7 @@ export async function drivePrimitives(page: Page, mode: Mode, theme: Theme, tag:
   await page.waitForTimeout(120);
   await save(page, mode, theme, "1-stagger-midflight");
   await waitForPanelGrid(page, 3);
-  await expect(page.locator(".chart-panel__canvas canvas").first()).toBeVisible();
+  await waitForChartCanvas(page);
   await page.waitForTimeout(1500);
   await save(page, mode, theme, "2-home-settled");
   await collect("load");

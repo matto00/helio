@@ -3,6 +3,7 @@ import { writeFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
 import { CSRF_HEADER } from "./support/auth";
+import { waitForChartCanvas } from "./support/chartReady";
 import { evidencePath } from "./support/evidencePath";
 import { clearLog, log } from "./support/motionRecorder";
 import { post } from "./support/motionPrimitivesSeed";
@@ -189,7 +190,7 @@ test.describe("HEL-1584 chart refresh", () => {
     test.setTimeout(150_000);
     const world = await start(page, request, "full", "refresh");
     await openDashboard(page, world.dashboardId);
-    await expect(page.locator(".chart-panel__canvas canvas").first()).toBeVisible();
+    await waitForChartCanvas(page);
     await page.waitForTimeout(2500);
 
     const put = await request.put(`/api/data-sources/${world.sourceId}/rows`, {

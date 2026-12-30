@@ -1,6 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { CSRF_HEADER, registerAndLogin } from "./support/auth";
+import { waitForChartCanvas } from "./support/chartReady";
 import { maybeThrottleCpu } from "./support/cpuThrottle";
 import { evidencePath } from "./support/evidencePath";
 import { AUTH, TICKET } from "./support/hel1573-motion-grid-chart";
@@ -28,14 +29,7 @@ test.describe("HEL-1573 panel grid vendor overrides (C2) and chart entrance (C1)
     await page.mouse.move(5, 5);
     await maybeThrottleCpu(page);
     await page.goto("/dashboards");
-    // HEL-1651: wait for the dashboard's data to be on screen (a seeded Table row), the state the chart's own render
-    // follows, so the canvas assertion below measures the chart's chunk + init and not the app's startup waterfall (auth,
-    // dashboards, panels, Output metadata), which on a slow host alone outlasts 5s. The wait has the grid helper's 15s
-    // ceiling; the canvas assertion keeps the 5s default and is unchanged.
-    await expect(page.getByRole("cell", { name: "500", exact: true }).first()).toBeVisible({
-      timeout: 15_000,
-    });
-    await expect(page.locator(".chart-panel__canvas canvas").first()).toBeVisible();
+    await waitForChartCanvas(page);
     await page.waitForTimeout(2500);
 
     type Edge = { t: number; unfinished: boolean };
