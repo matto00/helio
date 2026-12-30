@@ -1,12 +1,13 @@
 package com.helio.api
 
 import ch.qos.logback.classic.Level
+import com.helio.api.http.SessionCookies
 import com.helio.domain.connectors.OAuthTokenMessages
 import com.helio.domain.model.{AuthenticatedUser, PipelineId, UserId}
 import com.helio.services.pipelines.TriggerSource
 import com.helio.testsupport.{ConnectorSignInApiHarness, FakeOAuthServers, RootLogCapture}
 import org.apache.pekko.http.scaladsl.model._
-import org.apache.pekko.http.scaladsl.model.headers.{Authorization, Location, OAuth2BearerToken}
+import org.apache.pekko.http.scaladsl.model.headers.{Authorization, Cookie, Location, OAuth2BearerToken}
 import org.apache.pekko.http.scaladsl.server.Route
 import slick.jdbc.PostgresProfile.api._
 import spray.json._
@@ -212,6 +213,20 @@ class ConnectorSignInReadSpec extends ConnectorSignInApiHarness {
         header[Location].map(_.uri.query().get("signIn")) shouldBe Some(Some("signed_out"))
       }
       asAgent(lenient, HttpMethods.DELETE, s"/api/connectors/$id/oauth").status shouldBe StatusCodes.NoContent
+    }
+  }
+
+  "the callback" should {
+
+    "name itself when the session lookup fails" in {
+      val (_, logs) = RootLogCapture.during({
+        HttpRequest(HttpMethods.GET, "/api/connectors/oauth/callback?code=c&state=s")
+          .addHeader(Cookie(SessionCookies.Name -> "broken-session")) ~> routes ~> check {
+          header[Location].map(_.uri.query().get("signIn")) shouldBe Some(Some("unavailable"))
+        }
+      }, Level.WARN)
+      logs.filter(_.startsWith("Session lookup failed")) shouldBe
+        Vector("Session lookup failed on the connector sign-in callback (java.lang.RuntimeException)")
     }
   }
 

@@ -1,9 +1,9 @@
 // HEL-2275: the owner's sign-in at the connector's provider: its state, the three addresses it involves, and Sign in or Disconnect.
 
 import { isAxiosError } from "axios";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { useAppDispatch } from "../../../hooks/reduxHooks";
+import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { OAuthGrantPanel, type OAuthGrantWording } from "../../sources/oauthGrant/OAuthGrantPanel";
 import { useOAuthGrant, type OAuthGrantApi } from "../../sources/oauthGrant/useOAuthGrant";
@@ -15,6 +15,7 @@ import {
   redirectToProvider,
   startSignIn,
 } from "../services/connectorSignInService";
+import { keepName } from "../signInReturnState";
 import { fetchConnectors } from "../state/connectorsSlice";
 import type { Connector, ConnectorSignIn } from "../types/connector";
 import { SignInDestinations } from "./SignInDestinations";
@@ -65,9 +66,27 @@ function isNotSetUp(error: unknown): boolean {
   );
 }
 
-export function ConnectorSignInSection({ connector }: { connector: Connector }) {
+interface ConnectorSignInSectionProps {
+  connector: Connector;
+  /** The name typed in the form and not saved, kept across the sign-in; `null` when there is none. */
+  unsavedName: string | null;
+  /** The server has already said it is not set up for signing in, so no sign-in is offered. */
+  notSetUp: boolean;
+}
+
+export function ConnectorSignInSection({
+  connector,
+  unsavedName,
+  notSetUp,
+}: ConnectorSignInSectionProps) {
   const dispatch = useAppDispatch();
   const id = connector.id;
+  const userId = useAppSelector((state) => state.auth.currentUser?.id ?? null);
+  // Read when the browser leaves, which is after the start request answers.
+  const latestName = useRef(unsavedName);
+  useEffect(() => {
+    latestName.current = unsavedName;
+  });
   const [notFollowed, setNotFollowed] = useState(false);
   const api = useMemo<OAuthGrantApi<SignInStatus>>(
     () => ({
@@ -96,10 +115,14 @@ export function ConnectorSignInSection({ connector }: { connector: Connector }) 
         />
       )}
       <OAuthGrantPanel
-        grant={grant}
+        grant={notSetUp ? { ...grant, unavailable: true } : grant}
         wording={wordingFor(grant.details)}
         classBase="connector-sign-in__grant"
-        onConnect={() => void grant.connect()}
+        onConnect={() =>
+          void grant.connect(() => {
+            if (userId !== null) keepName(userId, id, latestName.current);
+          })
+        }
         showReconnect={grant.status === "connected"}
       />
       <InlineError error={notFollowed ? NOT_FOLLOWED : null} variant="banner" />

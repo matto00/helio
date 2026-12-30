@@ -7,6 +7,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 
+import { authReducer } from "../../auth/state/authSlice";
 import { resourceFoldersReducer } from "../../folders/state/resourceFoldersSlice";
 import { toastsReducer } from "../../toasts/state/toastsSlice";
 import * as connectorEntityService from "../services/connectorEntityService";
@@ -61,6 +62,7 @@ const implicitConnector: Connector = {
 function buildStore(items: Connector[] = []) {
   return configureStore({
     reducer: {
+      auth: authReducer,
       connectors: connectorsReducer,
       toasts: toastsReducer,
       resourceFolders: resourceFoldersReducer,

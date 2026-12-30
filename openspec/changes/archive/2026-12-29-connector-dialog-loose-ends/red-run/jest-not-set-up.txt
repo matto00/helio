@@ -1,0 +1,60 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=EditConnectorModal.redirectAddress
+
+FAIL src/features/connectors/ui/EditConnectorModal.redirectAddress.test.tsx
+  ● EditConnectorModal: the redirect address › says so once on a server that is not set up, offering no sign-in (needsSignIn)
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <button class="add-source-modal__btn add-source-modal__btn--secondary" type="button">Sign in</button> instead
+
+      91 |       );
+      92 |       expect(sentences()).toHaveLength(1);
+    > 93 |       expect(signInButton()).not.toBeInTheDocument();
+         |                                  ^
+      94 |     },
+      95 |   );
+      96 |
+
+      at src/features/connectors/ui/EditConnectorModal.redirectAddress.test.tsx:93:34
+
+  ● EditConnectorModal: the redirect address › says so once on a server that is not set up, offering no sign-in (signedIn)
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <button class="add-source-modal__btn add-source-modal__btn--secondary" type="button">Sign in again</button> instead
+
+      91 |       );
+      92 |       expect(sentences()).toHaveLength(1);
+    > 93 |       expect(signInButton()).not.toBeInTheDocument();
+         |                                  ^
+      94 |     },
+      95 |   );
+      96 |
+
+      at src/features/connectors/ui/EditConnectorModal.redirectAddress.test.tsx:93:34
+
+  ● EditConnectorModal: the redirect address › says so once when the sign-in was asked for before the address answered
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 2
+    Received array:  [<p class="connector-sign-in__grant__text">Signing in to a provider is not set up on this server. The server needs HELIO_API_URL and HELIO_APP_URL.</p>, <p class="connector-credential-field__note">Signing in to a provider is not set up on this server. The server needs HELIO_API_URL and HELIO_APP_URL.</p>]
+
+      109 |     await waitFor(() => expect(sentences()).toHaveLength(1));
+      110 |     await act(async () => answer(null));
+    > 111 |     expect(sentences()).toHaveLength(1);
+          |                         ^
+      112 |   });
+      113 |
+      114 |   it("can be asked for again after a failed read", async () => {
+
+      at Object.<anonymous> (src/features/connectors/ui/EditConnectorModal.redirectAddress.test.tsx:111:25)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 6 passed, 9 total
+Snapshots:   0 total
+Time:        1.337 s
+Ran all test suites matching EditConnectorModal.redirectAddress.

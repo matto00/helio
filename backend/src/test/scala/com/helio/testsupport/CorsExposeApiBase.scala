@@ -79,7 +79,8 @@ abstract class CorsExposeApiBase
 
   private val sessionRepo: UserSessionRepository = new UserSessionRepository {
     override def findValidSession(token: String): Future[Option[AuthenticatedUser]] =
-      Future.successful(tokens.get(token).map(id => AuthenticatedUser(UserId(id))))
+      if (token == "broken-session") Future.failed(new RuntimeException("session store is down"))
+      else Future.successful(tokens.get(token).map(id => AuthenticatedUser(UserId(id))))
   }
 
   private val stubFileSystem: FileSystem = new FileSystem {

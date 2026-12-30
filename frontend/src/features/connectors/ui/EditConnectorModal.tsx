@@ -29,7 +29,12 @@ import {
   reservedHeaderName,
   sameHeaders,
 } from "../connectorHeaders";
-import { isAnotherOrigin, originOf, sameOrigin } from "../connectorOrigin";
+import { isAnotherOrigin } from "../connectorOrigin";
+import { useAskedCredential } from "../hooks/useAskedCredential";
+import { useRedirectAddress } from "../hooks/useRedirectAddress";
+import { EditConnectorCredential } from "./EditConnectorCredential";
+import { RedirectAddressField } from "./RedirectAddressField";
+import { RedirectAddressPending } from "./RedirectAddressPending";
 import type { Connector, UpdateConnectorRequest } from "../types/connector";
 import { ChangeSignInModal } from "./ChangeSignInModal";
 import { ClientCredentialsInputs } from "./ClientCredentialsInputs";
@@ -41,19 +46,24 @@ import { RotateCredentialModal } from "./RotateCredentialModal";
 
 interface EditConnectorModalProps {
   connector: Connector;
+  /** A name typed before a sign-in and not saved. */
+  initialName?: string;
   onClose: () => void;
 }
 
-export function EditConnectorModal({ connector: opened, onClose }: EditConnectorModalProps) {
+export function EditConnectorModal({
+  connector: opened,
+  initialName,
+  onClose,
+}: EditConnectorModalProps) {
   const dispatch = useAppDispatch();
   // The stored connector as it is now: a save from this dialog, or a fetch, can change it.
   const connector =
     useAppSelector((state) => state.connectors.items.find((c) => c.id === opened.id)) ?? opened;
   const { push: pushToast } = useToast();
 
-  const [name, setName] = useState(opened.name);
+  const [name, setName] = useState(initialName ?? opened.name);
   const [baseUrl, setBaseUrl] = useState(opened.baseUrl);
-  const [credential, setCredential] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [rotating, setRotating] = useState(false);
@@ -69,6 +79,8 @@ export function EditConnectorModal({ connector: opened, onClose }: EditConnector
   // HEL-595, HEL-2275: the sign-in settings and the base URL's host change only together with the client secret.
   const signsInAtProvider = authType === AUTHORIZATION_CODE;
   const signsIn = authType === CLIENT_CREDENTIALS || signsInAtProvider;
+  const redirect = useRedirectAddress(signsInAtProvider);
+  const notSetUp = redirect.status === "unavailable";
 
   const typedName = name.trim();
   const typedUrl = baseUrl.trim();
@@ -76,7 +88,16 @@ export function EditConnectorModal({ connector: opened, onClose }: EditConnector
   const urlChanged = typedUrl !== baseline.baseUrl && typedUrl !== connector.baseUrl;
   const moves = urlChanged && isAnotherOrigin(connector.baseUrl, typedUrl);
   const pendingMove = moves && connector.pending;
-  const asksCredential = moves && canRotate && !connector.pending && !signsIn;
+  const {
+    asks: asksCredential,
+    credential,
+    setCredential,
+  } = useAskedCredential({
+    storedUrl: connector.baseUrl,
+    typedUrl,
+    moves,
+    eligible: canRotate && !connector.pending && !signsIn,
+  });
   // HEL-595: this type needs both its addresses named with the secret, so the move is made in "Change sign-in settings".
   const signInMove = moves && signsIn && !connector.pending;
 
@@ -104,7 +125,6 @@ export function EditConnectorModal({ connector: opened, onClose }: EditConnector
   function changeBaseUrl(value: string) {
     setBaseUrl(value);
     setError(null);
-    if (sameOrigin(connector.baseUrl, value)) setCredential("");
   }
 
   function saved(result: Connector) {
@@ -279,8 +299,17 @@ export function EditConnectorModal({ connector: opened, onClose }: EditConnector
             // A changed setting ends the sign-in: the section reads the state again.
             key={JSON.stringify([connector.baseUrl, connector.config.authorizationCode])}
             connector={connector}
+            unsavedName={nameChanged && typedName !== "" ? typedName : null}
+            notSetUp={notSetUp}
           />
         )}
+        {signsInAtProvider &&
+          (redirect.status === "ready" ? (
+            <RedirectAddressField address={redirect.address} idPrefix="edit-connector" />
+          ) : // Said once: the sign-in section, shown for every other Connector, says it.
+          notSetUp && !connector.pending ? null : (
+            <RedirectAddressPending redirect={redirect} />
+          ))}
         {signsInAtProvider && (
           <AuthorizationCodeInputs
             value={authorizationCodeFieldsOf(connector)}
@@ -297,56 +326,16 @@ export function EditConnectorModal({ connector: opened, onClose }: EditConnector
             readOnly
           />
         )}
-        {asksCredential ? (
-          <FormField
-            label="Credential"
-            htmlFor="edit-connector-credential"
-            hintId="edit-connector-credential-hint"
-            hint={`This is another address, so enter the credential again. It will be sent to ${originOf(typedUrl)}.`}
-          >
-            <TextField
-              id="edit-connector-credential"
-              type="password"
-              mono
-              required
-              autoComplete="off"
-              aria-describedby="edit-connector-credential-hint"
-              value={credential}
-              onChange={(e) => setCredential(e.target.value)}
-            />
-          </FormField>
-        ) : (
-          <FormField
-            label={signsIn ? "Client secret" : "Credential"}
-            hint={
-              canRotate
-                ? signsIn
-                  ? "The client secret is never shown again."
-                  : "The credential is never shown after creation."
-                : authType === "oauth2"
-                  ? "This connector reads with your connected Google account; it holds no credential."
-                  : "This connector has no authentication configured."
-            }
-          >
-            <div className="connectors-page__credential-row">
-              {/* HEL-514: only a stored credential gets the masked placeholder; oauth2 and none have none. */}
-              {canRotate && (
-                <>
-                  <span className="connectors-page__credential-mask" aria-hidden="true">
-                    ••••••••
-                  </span>
-                  <button
-                    type="button"
-                    className="connectors-page__btn connectors-page__btn--secondary"
-                    onClick={() => setRotating(true)}
-                  >
-                    {signsIn ? "Change sign-in settings" : "Replace credential"}
-                  </button>
-                </>
-              )}
-            </div>
-          </FormField>
-        )}
+        <EditConnectorCredential
+          connector={connector}
+          typedUrl={typedUrl}
+          asks={asksCredential}
+          credential={credential}
+          onCredentialChange={setCredential}
+          canRotate={canRotate}
+          signsIn={signsIn}
+          onReplace={() => setRotating(true)}
+        />
         <ConnectorAdvancedSection
           entries={headerEntries}
           onChange={(next) => {

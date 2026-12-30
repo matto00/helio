@@ -97,7 +97,7 @@ final class GoogleSheetsOAuthRoutes(service: GoogleSheetsGrantService, appOrigin
       get {
         appOrigin match {
           case Some(origin) if service.available =>
-            directives.sessionRedirectIdentity {
+            directives.sessionRedirectIdentity("Google Sheets") {
               case RedirectIdentity.SignedOut    => redirectTo(origin, "signed_out")
               case RedirectIdentity.LookupFailed => redirectTo(origin, "unavailable")
               // HEL-2216 D4.2: with the flag off for the signed-in user the browser is sent back with an existing status code, before

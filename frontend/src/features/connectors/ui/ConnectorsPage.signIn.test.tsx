@@ -8,6 +8,7 @@ import { MemoryRouter } from "react-router-dom";
 
 import fixture from "../../../../../shared-test-fixtures/connectors/authorization-code.json";
 import { useAppSelector } from "../../../hooks/reduxHooks";
+import { authReducer } from "../../auth/state/authSlice";
 import { resourceFoldersReducer } from "../../folders/state/resourceFoldersSlice";
 import { toastsReducer } from "../../toasts/state/toastsSlice";
 import { SIGN_IN_TEXT } from "../hooks/useSignInReturn";
@@ -16,6 +17,7 @@ import * as signInService from "../services/connectorSignInService";
 import { connectorsReducer } from "../state/connectorsSlice";
 import type { Connector, ConnectorConfig, ConnectorSignIn } from "../types/connector";
 import { ConnectorsPage } from "./ConnectorsPage";
+import { signedInAuth } from "./signedInAuth.testSupport";
 
 jest.mock("../../folders/services/resourceFolderService", () =>
   require("../../../app/test/AppMockFactories").resourceFolderServiceMock(),
@@ -69,10 +71,12 @@ function open(items: Connector[], path = "/connectors") {
   fetchMock.mockResolvedValue(items);
   const store = configureStore({
     reducer: {
+      auth: authReducer,
       connectors: connectorsReducer,
       toasts: toastsReducer,
       resourceFolders: resourceFoldersReducer,
     },
+    preloadedState: { auth: signedInAuth() },
   });
   return render(
     <Provider store={store}>

@@ -6,6 +6,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 
+import { authReducer } from "../../auth/state/authSlice";
 import { resourceFoldersReducer } from "../../folders/state/resourceFoldersSlice";
 import { toastsReducer } from "../../toasts/state/toastsSlice";
 import { testConnection } from "../../sources/services/dataSourceService";
@@ -47,6 +48,7 @@ const stripe: Connector = {
 function renderNarrowPage() {
   const store = configureStore({
     reducer: {
+      auth: authReducer,
       connectors: connectorsReducer,
       toasts: toastsReducer,
       resourceFolders: resourceFoldersReducer,

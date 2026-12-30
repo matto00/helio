@@ -4,6 +4,7 @@ import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 
 import * as folderService from "../../folders/services/resourceFolderService";
+import { authReducer } from "../../auth/state/authSlice";
 import { resourceFoldersReducer } from "../../folders/state/resourceFoldersSlice";
 import { toastsReducer } from "../../toasts/state/toastsSlice";
 import * as connectorEntityService from "../services/connectorEntityService";
@@ -57,6 +58,7 @@ function renderPage(
   jest.mocked(connectorEntityService.fetchConnectors).mockResolvedValue(items);
   const store = configureStore({
     reducer: {
+      auth: authReducer,
       connectors: connectorsReducer,
       toasts: toastsReducer,
       resourceFolders: resourceFoldersReducer,

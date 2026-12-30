@@ -4,7 +4,9 @@
 import { useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
+import { useAppSelector } from "../../../hooks/reduxHooks";
 import { useToast } from "../../toasts/hooks/useToast";
+import { takeKeptName, type KeptName } from "../signInReturnState";
 
 interface SignInNotice {
   tone: "success" | "error";
@@ -28,18 +30,23 @@ export const SIGN_IN_TEXT: Record<string, SignInNotice> = {
 
 const UNKNOWN = failed("The sign-in did not finish. Try again.");
 
-export function useSignInReturn(): void {
+/** `onKept` receives the unsaved name the sign-in left with, on the landing only. */
+export function useSignInReturn(onKept?: (kept: KeptName) => void): void {
   const location = useLocation();
   const navigate = useNavigate();
   const { push } = useToast();
+  // The record names its user, so the landing waits for that one.
+  const userId = useAppSelector((state) => state.auth.currentUser?.id ?? null);
   // Once per landing: StrictMode runs the effect twice.
   const consumed = useRef(false);
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const status = params.get("signIn");
-    if (status === null || consumed.current) return;
+    if (status === null || userId === null || consumed.current) return;
     consumed.current = true;
+    const kept = takeKeptName(userId);
+    if (kept !== null) onKept?.(kept);
     params.delete("signIn");
     const rest = params.toString();
     const notice = Object.prototype.hasOwnProperty.call(SIGN_IN_TEXT, status)
@@ -52,5 +59,5 @@ export function useSignInReturn(): void {
       ...(notice.tone === "error" ? { duration: 0 } : {}),
     });
     navigate({ pathname: location.pathname, search: rest ? `?${rest}` : "" }, { replace: true });
-  }, [location.pathname, location.search, navigate, push]);
+  }, [location.pathname, location.search, userId, onKept, navigate, push]);
 }

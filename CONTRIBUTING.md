@@ -141,6 +141,10 @@ table owner silently sees all rows even on the non-privileged connection.
    the guard spec will fail CI if this step is missed.
 4. Add `idx_<table>_owner_id` if the policy predicate references `owner_id`
    directly (see V37 for the pattern).
+5. If a column of the table references `users`, add a seed row for it in
+   `everything()` in `scripts/dev-data/selftest/seeds.mjs` (not needed for a
+   reference declared `ON DELETE SET NULL`). Without one the dev-data teardown
+   self-test (`npm run selftest:dev-data`) fails CI's `frontend` job.
 
 ### API Contracts
 

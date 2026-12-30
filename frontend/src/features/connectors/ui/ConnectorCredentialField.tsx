@@ -8,7 +8,6 @@ import { FormField, Select, TextField } from "../../../shared/ui/index";
 import {
   AUTHORIZATION_CODE,
   emptyAuthorizationCodeFields,
-  SIGN_IN_NOT_SET_UP,
   type AuthorizationCodeFields,
 } from "../authorizationCode";
 import {
@@ -21,6 +20,7 @@ import type { ApiKeyPlacement, ConnectorAuthType } from "../types/connector";
 import { AuthorizationCodeInputs } from "./AuthorizationCodeInputs";
 import { ClientCredentialsInputs } from "./ClientCredentialsInputs";
 import { RedirectAddressField } from "./RedirectAddressField";
+import { RedirectAddressPending } from "./RedirectAddressPending";
 import "./ConnectorCredentialField.css";
 
 const AUTH_TYPE_OPTIONS = [
@@ -73,24 +73,6 @@ interface ConnectorCredentialFieldProps {
   authTypes?: readonly string[];
   /** HEL-2275: the address to register with the provider, from the create forms. */
   redirect?: RedirectAddress;
-}
-
-/** Shown instead of the sign-in fields until the server has answered its redirect address. */
-function RedirectAddressPending({ redirect }: { redirect: RedirectAddress }) {
-  if (redirect.status === "unavailable") {
-    return <p className="connector-credential-field__note">{SIGN_IN_NOT_SET_UP}</p>;
-  }
-  if (redirect.status === "error") {
-    return (
-      <>
-        <p className="connector-credential-field__note">Could not read the redirect address.</p>
-        <button type="button" className="connectors-page__btn" onClick={redirect.retry}>
-          Retry
-        </button>
-      </>
-    );
-  }
-  return <p className="connector-credential-field__note">Checking the redirect address…</p>;
 }
 
 /** Renders the connector-kind-agnostic auth-type selector + credential input.

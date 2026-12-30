@@ -37,6 +37,7 @@ import "../features/pipelines/state/keptDraft";
 // full page load back from Google, when no lazy chunk that would otherwise import it has loaded.
 import "../features/sources/googleSheets/googleSheetsReturnState";
 import "../features/sources/twitch/twitchReturnState";
+import "../features/connectors/signInReturnState";
 import "../features/dashboards/state/refinementConversationIds";
 import { TOAST_IGNORED_ACTION_PATHS } from "./serializableCheckPaths";
 import { addRecentVisitsListeners } from "../features/commandPalette/state/recentVisitsListeners";

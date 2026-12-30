@@ -90,7 +90,8 @@ trait TwitchFixture extends HelioRouteTest with BeforeAndAfterAll with BeforeAnd
 
   private val sessionRepo: UserSessionRepository = new UserSessionRepository {
     override def findValidSession(token: String): Future[Option[AuthenticatedUser]] =
-      Future.successful(Map("s-a" -> ownerA, "s-b" -> ownerB, "s-c" -> freeC).get(token).map(id => AuthenticatedUser(UserId(id))))
+      if (token == "broken-session") Future.failed(new RuntimeException("session store is down"))
+      else Future.successful(Map("s-a" -> ownerA, "s-b" -> ownerB, "s-c" -> freeC).get(token).map(id => AuthenticatedUser(UserId(id))))
   }
 
   private val noFileSystem: FileSystem = new FileSystem {
