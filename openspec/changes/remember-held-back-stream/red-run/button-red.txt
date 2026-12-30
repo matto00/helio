@@ -1,0 +1,26 @@
+FAIL src/app/dashboardMeta/DashboardRefreshLine.refreshButton.test.tsx
+  ● DashboardRefreshLine refresh button while the line's text arrives › keeps the owner's button, and its focus, when the refreshed text arrives
+
+    expect(received).toBe(expected) // Object.is equality
+
+    If it should pass with deep equality, replace "toBe" with "toStrictEqual"
+
+    Expected: <button aria-label="Refresh dashboard" class="dashboard-refresh-line__button" title="Refresh dashboard" type="button"><svg aria-hidden="true" class="lucide lucide-rotate-cw" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></svg></button>
+    Received: serializes to the same string
+
+      230 |     });
+      231 |     expect(view.container.querySelector(".dashboard-refresh-line time")).not.toBeNull();
+    > 232 |     expect(button()).toBe(before);
+          |                      ^
+      233 |     expect(before).toHaveFocus();
+      234 |     fireEvent.click(document.activeElement!);
+      235 |     expect(refresh).toHaveBeenCalledTimes(1);
+
+      at focusThenFill (src/app/dashboardMeta/DashboardRefreshLine.refreshButton.test.tsx:232:22)
+      at Object.<anonymous> (src/app/dashboardMeta/DashboardRefreshLine.refreshButton.test.tsx:239:5)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 9 passed, 10 total
+Snapshots:   0 total
+Time:        1.625 s
+Ran all test suites matching DashboardRefreshLine.refreshButton.

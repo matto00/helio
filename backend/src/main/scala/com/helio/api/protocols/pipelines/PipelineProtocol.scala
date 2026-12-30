@@ -239,7 +239,8 @@ trait PipelineProtocol
     }
   }
 
-  implicit val latestRunResponseFormat: RootJsonFormat[LatestRunResponse] = jsonFormat5(LatestRunResponse.apply)
+  implicit val finishedRunSummaryFormat: RootJsonFormat[FinishedRunSummary] = jsonFormat3(FinishedRunSummary.apply)
+  implicit val latestRunResponseFormat: RootJsonFormat[LatestRunResponse] = jsonFormat6(LatestRunResponse.apply)
 
   // HEL-861: MUST be declared ABOVE runResultResponseFormat -- implicit vals in a spray-json
   // protocol trait initialize in declaration order, so declaring this after runResultResponseFormat

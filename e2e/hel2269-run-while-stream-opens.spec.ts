@@ -53,6 +53,16 @@ async function seed(page: Page, request: APIRequestContext, label: string) {
   return { dashboardId: dash.id, sourceId: source.id, pipelineId: pipeline.id };
 }
 
+/** `fn` over `items`, `size` at a time; the results are in the items' order. */
+async function inGroups<T, R>(items: T[], size: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+  const results: R[] = [];
+  // sweep: request batching, not viewport sizes
+  for (let from = 0; from < items.length; from += size) {
+    results.push(...(await Promise.all(items.slice(from, from + size).map(fn))));
+  }
+  return results;
+}
+
 /** Holds every run stream asked for from now on until `release()` is called. */
 async function holdRunEvents(page: Page) {
   let release: () => void = () => undefined;
@@ -124,31 +134,40 @@ test(
       columns: [{ name: "region", type: "string", required: true }],
       rows: [["East"]],
     });
-    const pipelines: string[] = [];
-    const panels: { title: string; type: "output"; outputId: string }[] = [];
-    for (let i = 0; i < count; i++) {
-      const pipeline = await post<{ id: string }>(page.request, "/api/pipelines", {
-        name: `HEL-2269 pipeline ${i}`,
-        roots: [{ sourceId: source.id }],
-      });
-      const output = await post<{ id: string }>(
-        page.request,
-        `/api/pipelines/${pipeline.id}/outputs`,
-        { kind: "table", name: `HEL-2269 table ${i}`, config: {} },
-      );
-      pipelines.push(pipeline.id);
-      panels.push({ title: `HEL-2269 card ${i}`, type: "output", outputId: output.id });
-    }
+    const seeded = await inGroups(
+      Array.from({ length: count }, (_, i) => i),
+      4,
+      async (i) => {
+        const pipeline = await post<{ id: string }>(page.request, "/api/pipelines", {
+          name: `HEL-2269 pipeline ${i}`,
+          roots: [{ sourceId: source.id }],
+        });
+        const output = await post<{ id: string }>(
+          page.request,
+          `/api/pipelines/${pipeline.id}/outputs`,
+          { kind: "table", name: `HEL-2269 table ${i}`, config: {} },
+        );
+        return {
+          pipelineId: pipeline.id,
+          panel: { title: `HEL-2269 card ${i}`, type: "output", outputId: output.id },
+        };
+      },
+    );
+    const pipelines = seeded.map((s) => s.pipelineId);
+    const panels = seeded.map((s) => s.panel);
     const { dashboard: dash } = await post<{ dashboard: { id: string } }>(
       page.request,
       "/api/dashboards/apply-proposal",
       { dashboardName: "HEL-2269 twenty", panels },
     );
-    // More runs than one user may start in a minute (10), so the run window is emptied as it goes.
+    // One user may start 10 runs a minute and have 3 under way: the run window is emptied before each ten, and the
+    // runs go out three at a time, each group ending before the next.
     const runAll = async () => {
-      for (const [i, id] of pipelines.entries()) {
-        if (i % 10 === 0) await clearRunRateWindow(page.request);
-        await post(page.request, `/api/pipelines/${id}/run`, {});
+      for (let from = 0; from < pipelines.length; from += 10) {
+        await clearRunRateWindow(page.request);
+        await inGroups(pipelines.slice(from, from + 10), 3, (id) =>
+          post(page.request, `/api/pipelines/${id}/run`, {}),
+        );
       }
     };
     await runAll();

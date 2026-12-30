@@ -1,7 +1,7 @@
 package com.helio.services.pipelines
 
 import com.helio.services.ServiceError
-import com.helio.api.protocols.pipelines.{AssertionFailureDetail, AssertionSummary, LatestRunResponse, PipelineRunRecord, PagingStopResponse, RunResultResponse, RunTruncationRecord, TruncatedReadResponse}
+import com.helio.api.protocols.pipelines.{AssertionFailureDetail, AssertionSummary, FinishedRunSummary, LatestRunResponse, PipelineRunRecord, PagingStopResponse, RunResultResponse, RunTruncationRecord, TruncatedReadResponse}
 import com.helio.domain.connectors.PagingEarlyStop
 import com.helio.domain.model.{AuthenticatedUser, Pipeline, PipelineId, PipelineRunId, StoredJson, TruncatedRead}
 import com.helio.domain.engine.{PipelineRowJson, SourceReadLimits}
@@ -11,6 +11,7 @@ import com.helio.spark.PipelineRunCache
 import org.slf4j.LoggerFactory
 import spray.json._
 import spray.json.DefaultJsonProtocol._
+import java.time.Instant
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success, Try}
 
@@ -42,17 +43,23 @@ private[pipelines] final class PipelineRunQueries(
           Future.successful(Left(ServiceError.NotFound("Pipeline not found: " + pipelineId.value)))
         case Some(_) =>
           // Safe: access confirmed by findByIdShared, same as history's own system-context read.
-          pipelineRunRepo.latestRunInternal(pipelineId).map {
+          pipelineRunRepo.latestRunInternal(pipelineId).flatMap {
             case None =>
-              Left(ServiceError.NotFound("No runs yet for pipeline: " + pipelineId.value))
+              Future.successful(Left(ServiceError.NotFound("No runs yet for pipeline: " + pipelineId.value)))
             case Some(row) =>
-              Right(LatestRunResponse(
-                id          = row.id,
-                status      = row.status,
-                completedAt = row.completedAt.map(_.toString),
-                rowCount    = row.rowCount,
-                errorLog    = row.errorLog
-              ))
+              pipelineRunRepo.latestFinishedInternalBatch(Set(pipelineId)).map { finished =>
+                val now = Instant.now()
+                Right(LatestRunResponse(
+                  id           = row.id,
+                  status       = row.status,
+                  completedAt  = row.completedAt.map(_.toString),
+                  rowCount     = row.rowCount,
+                  errorLog     = row.errorLog,
+                  finishedRuns = finished.getOrElse(pipelineId, Vector.empty).map { run =>
+                    FinishedRunSummary(run.runId, run.status, run.ageMs(now))
+                  }
+                ))
+              }
           }
       }
 

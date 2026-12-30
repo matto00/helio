@@ -108,7 +108,7 @@ export function DashboardRefreshLine() {
             {viewOnly}
             <UpdatesDelayedNotice />
           </span>
-          <RefreshButton />
+          <RefreshButton key="refresh" />
         </p>
       );
     }
@@ -118,7 +118,7 @@ export function DashboardRefreshLine() {
         <span className="dashboard-refresh-line__text" aria-hidden="true" />
         {/* HEL-2276: beside the hidden placeholder, not in it, so it is heard. */}
         <UpdatesDelayedNotice />
-        <RefreshButton />
+        <RefreshButton key="refresh" />
       </p>
     ) : null;
   }
@@ -129,7 +129,9 @@ export function DashboardRefreshLine() {
         {viewOnly !== null && " · "}
         <RefreshFact fact={fact} intent={meta.refreshIntent} />
       </span>
-      <RefreshButton />
+      {/* One key in all three forms: the text arriving moves the button among its siblings, and without the key React
+          replaces it, which drops keyboard focus and a mouse press in progress. */}
+      <RefreshButton key="refresh" />
     </p>
   );
 }

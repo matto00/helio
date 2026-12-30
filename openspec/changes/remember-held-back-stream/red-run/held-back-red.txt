@@ -1,0 +1,196 @@
+FAIL src/features/panels/services/pipelineRunFanout.heldBack.test.ts
+  ● what the page remembers › starts the next dashboard by reading latest runs, and shows its runs within 30 s
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "dash-2"
+    Received array: ["dash-1"]
+
+      62 |     await learn();
+      63 |     const second = await openDashboard();
+    > 64 |     expect(h.server.latestReads).toContain(second.id);
+         |                                  ^
+      65 |     await h.advance(5_000);
+      66 |     h.server.record(second.id, "new");
+      67 |     await h.advance(31_000);
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.heldBack.test.ts:64:34)
+
+  ● what the page remembers › carries the count from one dashboard to the next
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "dash-4"
+    Received array: []
+
+      77 |     expect(h.server.latestReads).not.toContain(second.id);
+      78 |     await heldToTheLimit();
+    > 79 |     expect(h.server.latestReads).toContain(second.id);
+         |                                  ^
+      80 |   });
+      81 |
+      82 |   it("counts an opening the user moved on from after 10 s or more", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.heldBack.test.ts:79:34)
+
+  ● what the page remembers › counts an opening the user moved on from after 10 s or more
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      83 |     await twoHeld();
+      84 |     await h.advance(12_000);
+    > 85 |     expect(await nextStartsReading()).toBe(true);
+         |                                       ^
+      86 |   });
+      87 |
+      88 |   it("counts a 504 that came after 12 s", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.heldBack.test.ts:85:39)
+
+  ● what the page remembers › counts a 504 that came after 12 s
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      92 |       if (attempt < 2) await backoff(attempt);
+      93 |     }
+    > 94 |     expect(await nextStartsReading()).toBe(true);
+         |                                       ^
+      95 |   });
+      96 |
+      97 |   it("counts a stream that was opened and said nothing", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.heldBack.test.ts:94:39)
+
+  ● what the page remembers › counts a stream that was opened and said nothing
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      102 |       if (attempt < 2) await backoff(attempt);
+      103 |     }
+    > 104 |     expect(await nextStartsReading()).toBe(true);
+          |                                       ^
+      105 |   });
+      106 |
+      107 |   it("counts connections opened together (over 100 pipelines) as one round", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.heldBack.test.ts:104:39)
+
+  ● what does not teach the page › a refusal for too many streams (429), which leaves the count as it is
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      175 |     await h.advance(1_000);
+      176 |     await heldToTheLimit();
+    > 177 |     expect(await nextStartsReading()).toBe(true);
+          |                                       ^
+      178 |   });
+      179 |
+      180 |   it("dashboards left within 10 s", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.heldBack.test.ts:177:39)
+
+  ● while the page remembers › tries the stream again 30 s after the last try ended, also across dashboards
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 3
+    Received length: 5
+    Received array:  [{"aborted": [Function aborted], "accept": [Function accept], "close": [Function close], "drop": [Function drop], "ids": ["dash-39"], "push": [Function push], "raw": [Function raw], "refuse": [Function refuse], "signal": {}}, {"aborted": [Function aborted], "accept": [Function accept], "close": [Function close], "drop": [Function drop], "ids": ["dash-39"], "push": [Function push], "raw": [Function raw], "refuse": [Function refuse], "signal": {}}, {"aborted": [Function aborted], "accept": [Function accept], "close": [Function close], "drop": [Function drop], "ids": ["dash-39"], "push": [Function push], "raw": [Function raw], "refuse": [Function refuse], "signal": {}}, {"aborted": [Function aborted], "accept": [Function accept], "close": [Function close], "drop": [Function drop], "ids": ["dash-39"], "push": [Function push], "raw": [Function raw], "refuse": [Function refuse], "signal": {}}, {"aborted": [Function aborted], "accept": [Function accept], "close": [Function close], "drop": [Function drop], "ids": ["dash-40"], "push": [Function push], "raw": [Function raw], "refuse": [Function refuse], "signal": {}}]
+
+      201 |     await h.advance(10_000);
+      202 |     await openDashboard();
+    > 203 |     expect(h.server.streams).toHaveLength(3);
+          |                              ^
+      204 |     await h.advance(19_800);
+      205 |     expect(h.server.streams).toHaveLength(3);
+      206 |     await h.advance(200);
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.heldBack.test.ts:203:30)
+
+  ● while the page remembers › opens few streams when dashboards are switched quickly
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 10
+    Received:    60
+
+      216 |     const tried = h.server.streams.length - 3;
+      217 |     expect(tried).toBeGreaterThan(0);
+    > 218 |     expect(tried).toBeLessThanOrEqual(10);
+          |                   ^
+      219 |   });
+      220 |
+      221 |   it("tries at once when the browser is online again, at most every 5 s", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.heldBack.test.ts:218:19)
+
+  ● while the page remembers › tries at once when the browser is online again, at most every 5 s
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 5
+    Received length: 4
+    Received array:  [{"aborted": [Function aborted], "accept": [Function accept], "close": [Function close], "drop": [Function drop], "ids": ["dash-102"], "push": [Function push], "raw": [Function raw], "refuse": [Function refuse], "signal": {}}, {"aborted": [Function aborted], "accept": [Function accept], "close": [Function close], "drop": [Function drop], "ids": ["dash-102"], "push": [Function push], "raw": [Function raw], "refuse": [Function refuse], "signal": {}}, {"aborted": [Function aborted], "accept": [Function accept], "close": [Function close], "drop": [Function drop], "ids": ["dash-102"], "push": [Function push], "raw": [Function raw], "refuse": [Function refuse], "signal": {}}, {"aborted": [Function aborted], "accept": [Function accept], "close": [Function close], "drop": [Function drop], "ids": ["dash-102"], "push": [Function push], "raw": [Function raw], "refuse": [Function refuse], "signal": {}}]
+
+      232 |     window.dispatchEvent(new Event("online"));
+      233 |     await h.settle();
+    > 234 |     expect(h.server.streams).toHaveLength(5);
+          |                              ^
+      235 |   });
+      236 |
+      237 |   it("goes on reading when a dashboard is left and returned to within the settling wait", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.heldBack.test.ts:234:30)
+
+  ● while the page remembers › goes on reading when a dashboard is left and returned to within the settling wait
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 1
+    Received:   1
+
+      242 |     h.watch(first.id);
+      243 |     await h.settled();
+    > 244 |     expect(h.server.latestReads.length).toBeGreaterThan(reads);
+          |                                         ^
+      245 |   });
+      246 | });
+      247 |
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.heldBack.test.ts:244:41)
+
+  ● when the page forgets › returns to the stream at the first whole first message
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 2
+    Received length: 3
+    Received array:  ["dash-104", "dash-104", "dash-104"]
+
+      253 |     const reads = h.server.latestReads.length;
+      254 |     await h.advance(39_000);
+    > 255 |     expect(h.server.latestReads).toHaveLength(reads);
+          |                                  ^
+      256 |     expect(await nextStartsReading()).toBe(false);
+      257 |   });
+      258 |
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.heldBack.test.ts:255:34)
+
+Test Suites: 1 failed, 1 total
+Tests:       11 failed, 13 passed, 24 total
+Snapshots:   0 total
+Time:        1.763 s
+Ran all test suites matching pipelineRunFanout.heldBack.

@@ -10,8 +10,10 @@ import java.time.Instant
 import java.util.UUID
 import scala.concurrent.Future
 
-/** HEL-2276 D3: one finished run, as the shared run stream reports it first. */
-final case class FinishedRun(runId: String, status: String, completedAt: Instant)
+/** HEL-2276 D3: one finished run, as the shared run stream reports it first and the latest-run answer lists it. */
+final case class FinishedRun(runId: String, status: String, completedAt: Instant) {
+  def ageMs(now: Instant): Long = math.max(0L, now.toEpochMilli - completedAt.toEpochMilli)
+}
 
 private[pipelines] trait PipelineRunReadOps { self: PipelineRunRepository =>
 

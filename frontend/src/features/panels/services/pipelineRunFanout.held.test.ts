@@ -121,7 +121,7 @@ async function fallBack(id: string) {
 
 it("keeps trying after it has fallen back, and stops reading latest runs at the first complete message", async () => {
   await fallBack("back");
-  await h.advance(4_000);
+  await h.advance(30_000); // the stream is remembered as not getting through: the next try waits
   expect(h.server.streams).toHaveLength(4);
   await answerHeadersOnly();
   await arrives(latestRuns("back", []));
@@ -132,7 +132,8 @@ it("keeps trying after it has fallen back, and stops reading latest runs at the 
 
 it("goes on reading latest runs when its next stream is refused for too many open", async () => {
   await fallBack("full");
-  await h.advance(4_000);
+  await h.advance(30_000);
+  expect(h.server.streams).toHaveLength(4);
   h.server.lastStream().refuse(429, { "Retry-After": "30" });
   const reads = h.server.latestReads.length;
   await h.advance(29_000);
@@ -212,7 +213,8 @@ it("tells of a run that ended before the fallback's first read", async () => {
   await h.advance(25_000 + 1_000 + 25_000 + 2_000 + 25_000);
   expect(h.server.latestReads.length).toBeGreaterThan(0);
   await h.advance(120_000);
-  expect(told).toHaveBeenCalledTimes(1);
+  // Once from the read, and once more at the next one in case the rows were still being stored.
+  expect(told).toHaveBeenCalledTimes(2);
 });
 
 // What a proxy that never closes its side towards the server leaves open there: the server ends a stream at 270 s, and
@@ -221,7 +223,7 @@ it("asks for no more than 8 unanswered streams in the 270 s the server keeps one
   h.watch("places");
   await h.settled();
   await h.advance(269_000);
-  expect(h.server.streams).toHaveLength(8);
+  expect(h.server.streams).toHaveLength(6);
   await h.advance(270_000);
-  expect(h.server.streams.length - 8).toBeLessThanOrEqual(5);
+  expect(h.server.streams.length - 6).toBeLessThanOrEqual(5);
 });
