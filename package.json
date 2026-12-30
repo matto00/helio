@@ -55,6 +55,7 @@
     "check:test-rules:selftest": "node scripts/check-test-rules.selftest.mjs",
     "check:jest-shards": "node scripts/check-jest-shards.mjs",
     "check:jest-shards:selftest": "node scripts/check-jest-shards.selftest.mjs",
+    "check:ci-checkout-stall": "node scripts/check-ci-checkout-stall.mjs && node scripts/check-ci-checkout-stall.selftest.mjs",
     "check:ci-complete-needs": "node scripts/check-ci-complete-needs.mjs",
     "check:ci-complete-needs:selftest": "node scripts/check-ci-complete-needs.selftest.mjs",
     "check:precommit-ci-parity": "node scripts/check-precommit-ci-parity.mjs",

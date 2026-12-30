@@ -1,0 +1,56 @@
+2 busy workers (PIDs 3908432 3908433) and the self-test all pinned to CPU 0 at nice -n 19
+    PID  NI PSR %CPU COMMAND
+3908432  19   0 49.5 node -e const end=Date.now()+540000; while(Date.now()<end);
+3908433  19   0 49.5 node -e const end=Date.now()+540000; while(Date.now()<end);
+=== run 1
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:41679/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:42483/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+check-ci-checkout-stall selftest: all passed
+exit=0 oks=20 wall=1.2s
+=== run 2
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:43489/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:37175/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+check-ci-checkout-stall selftest: all passed
+exit=0 oks=20 wall=1.2s
+=== run 3
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:46741/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:44957/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+check-ci-checkout-stall selftest: all passed
+exit=0 oks=20 wall=1.2s
+=== run 4
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:33469/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:43471/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+check-ci-checkout-stall selftest: all passed
+exit=0 oks=20 wall=1.2s
+=== run 5
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:45751/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:38171/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+check-ci-checkout-stall selftest: all passed
+exit=0 oks=20 wall=1.3s
+=== run 6
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:34427/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:37289/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+check-ci-checkout-stall selftest: all passed
+exit=0 oks=20 wall=1.2s
+=== run 7
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:46477/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:37329/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+check-ci-checkout-stall selftest: all passed
+exit=0 oks=20 wall=1.2s
+=== run 8
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:46217/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:44359/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+check-ci-checkout-stall selftest: all passed
+exit=0 oks=20 wall=1.2s
+=== run 9
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:42773/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:43999/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+check-ci-checkout-stall selftest: all passed
+exit=0 oks=20 wall=1.2s
+=== run 10
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:42419/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:37009/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+check-ci-checkout-stall selftest: all passed
+exit=0 oks=20 wall=1.2s
+green: 10/10
+workers stopped

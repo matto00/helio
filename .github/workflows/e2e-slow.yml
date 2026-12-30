@@ -26,6 +26,11 @@ concurrency:
   group: e2e-slow-${{ github.ref }}
   cancel-in-progress: false
 
+# HEL-2319: ends a stalled git transfer so `actions/checkout` tries again, as in ci.yml (check:ci-checkout-stall).
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 20
+
 jobs:
   # A scheduled run of a commit that another nightly run has tested (or is testing) does nothing.
   decide:

@@ -1,0 +1,70 @@
+=== actions/checkout v7, mode=ok stalls=0 low=none cap=60s: rc=0 in 0.3 s; big present: yes
+7:::debug::fetch depth = 1
+8:::debug::fetch tags = false
+81:[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +847fdbbb1817448e15a1165dac10269dc6043785:refs/remotes/origin/main
+lines showing the token: 0
+=== actions/checkout v7, mode=ok stalls=0 low=20 cap=60s: rc=0 in 0.2 s; big present: yes
+7:::debug::fetch depth = 1
+8:::debug::fetch tags = false
+81:[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +847fdbbb1817448e15a1165dac10269dc6043785:refs/remotes/origin/main
+lines showing the token: 0
+=== actions/checkout v7, mode=refs stalls=1 low=none cap=60s: rc=124 in 60.0 s; big present: no
+7:::debug::fetch depth = 1
+8:::debug::fetch tags = false
+81:[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +847fdbbb1817448e15a1165dac10269dc6043785:refs/remotes/origin/main
+lines showing the token: 0
+=== actions/checkout v7, mode=refs stalls=1 low=20 cap=90s: rc=0 in 35.3 s; big present: yes
+7:::debug::fetch depth = 1
+8:::debug::fetch tags = false
+81:[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +847fdbbb1817448e15a1165dac10269dc6043785:refs/remotes/origin/main
+82:fatal: unable to access 'http://127.0.0.1:42635/o/r/': Operation too slow. Less than 1000 bytes/sec transferred the last 20 seconds
+84:Waiting 15 seconds before trying again
+85:[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +847fdbbb1817448e15a1165dac10269dc6043785:refs/remotes/origin/main
+lines showing the token: 0
+=== actions/checkout v7, mode=midpack stalls=1 low=20 cap=90s: rc=0 in 45.4 s; big present: yes
+7:::debug::fetch depth = 1
+8:::debug::fetch tags = false
+81:[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +847fdbbb1817448e15a1165dac10269dc6043785:refs/remotes/origin/main
+82:error: RPC failed; curl 28 Operation too slow. Less than 1000 bytes/sec transferred the last 20 seconds
+83:error: 6313 bytes of body are still expected
+84:fetch-pack: unexpected disconnect while reading sideband packet
+85:fatal: early EOF
+86:fatal: unpack-objects failed
+88:Waiting 19 seconds before trying again
+89:[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +847fdbbb1817448e15a1165dac10269dc6043785:refs/remotes/origin/main
+lines showing the token: 0
+=== actions/checkout v7, mode=post stalls=1 low=20 cap=90s: rc=0 in 35.3 s; big present: yes
+7:::debug::fetch depth = 1
+8:::debug::fetch tags = false
+81:[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +847fdbbb1817448e15a1165dac10269dc6043785:refs/remotes/origin/main
+82:error: RPC failed; curl 28 Operation too slow. Less than 1000 bytes/sec transferred the last 20 seconds
+83:fatal: expected 'packfile'
+85:Waiting 15 seconds before trying again
+86:[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +847fdbbb1817448e15a1165dac10269dc6043785:refs/remotes/origin/main
+lines showing the token: 0
+=== actions/checkout v7, mode=refs stalls=99 low=20 cap=200s: rc=1 in 96.2 s; big present: no
+7:::debug::fetch depth = 1
+8:::debug::fetch tags = false
+81:[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +847fdbbb1817448e15a1165dac10269dc6043785:refs/remotes/origin/main
+82:fatal: unable to access 'http://127.0.0.1:45139/o/r/': Operation too slow. Less than 1000 bytes/sec transferred the last 20 seconds
+84:Waiting 19 seconds before trying again
+85:[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +847fdbbb1817448e15a1165dac10269dc6043785:refs/remotes/origin/main
+86:fatal: unable to access 'http://127.0.0.1:45139/o/r/': Operation too slow. Less than 1000 bytes/sec transferred the last 20 seconds
+88:Waiting 17 seconds before trying again
+89:[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +847fdbbb1817448e15a1165dac10269dc6043785:refs/remotes/origin/main
+90:fatal: unable to access 'http://127.0.0.1:45139/o/r/': Operation too slow. Less than 1000 bytes/sec transferred the last 20 seconds
+93:::error::The process '/usr/bin/git' failed with exit code 128
+lines showing the token: 0
+=== actions/checkout v7, mode=refuse stalls=0 low=20 cap=120s: rc=1 in 32.1 s; big present: no
+7:::debug::fetch depth = 1
+8:::debug::fetch tags = false
+81:[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +847fdbbb1817448e15a1165dac10269dc6043785:refs/remotes/origin/main
+82:fatal: unable to access 'http://127.0.0.1:40753/o/r/': Failed to connect to 127.0.0.1:40753 after 0 ms: Could not connect to server
+84:Waiting 19 seconds before trying again
+85:[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +847fdbbb1817448e15a1165dac10269dc6043785:refs/remotes/origin/main
+86:fatal: unable to access 'http://127.0.0.1:40753/o/r/': Failed to connect to 127.0.0.1:40753 after 0 ms: Could not connect to server
+88:Waiting 13 seconds before trying again
+89:[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +847fdbbb1817448e15a1165dac10269dc6043785:refs/remotes/origin/main
+90:fatal: unable to access 'http://127.0.0.1:40753/o/r/': Failed to connect to 127.0.0.1:40753 after 0 ms: Could not connect to server
+93:::error::The process '/usr/bin/git' failed with exit code 128
+lines showing the token: 0

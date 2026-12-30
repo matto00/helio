@@ -1,0 +1,13 @@
+git version 2.43.0
+libcurl3t64-gnutls:amd64  8.5.0-2ubuntu10.18
+fatal: unable to access 'http://127.0.0.1:37293/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 20 seconds
+rc=128 20s
+error: RPC failed; curl 28 Operation too slow. Less than 1000 bytes/sec transferred the last 20 seconds
+fatal: expected flush after ref listing
+rc=128 21s
+error: RPC failed; curl 28 Operation too slow. Less than 1000 bytes/sec transferred the last 20 seconds
+error: 6313 bytes of body are still expected
+fetch-pack: unexpected disconnect while reading sideband packet
+fatal: early EOF
+fatal: unpack-objects failed
+rc=128 22s

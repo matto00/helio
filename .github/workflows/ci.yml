@@ -17,6 +17,12 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# HEL-2319: git has no time limit by default, so a silent server hung `actions/checkout` until the job's limit. A transfer
+# below 1,000 bytes/s for 20 s now fails and the action tries again. Set only here (check:ci-checkout-stall).
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 20
+
 jobs:
   # HEL-2294 (docs/ci-main-reuse.md): may this push to main reuse the green PR run that tested the same tree? Any doubt,
   # error or missing record answers no. Every step is continue-on-error, so a failure leaves the output empty and the
@@ -266,6 +272,8 @@ jobs:
       # on (CI-only like the selftests above, no `.husky/**` change).
       - run: npm run selftest:ci-main-reuse
       - run: npm run selftest:nightly
+      # HEL-2319: the checkout stall limit in both workflows, and the runner's git obeying it (CI-only, no `.husky/**` change).
+      - run: npm run check:ci-checkout-stall
       # HEL-2294 D7: proves on a PR that the job token can read the records the decision reads. Reports only.
       - name: Probe main result reuse (PR only, report only)
         if: github.event_name == 'pull_request'

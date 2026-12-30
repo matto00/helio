@@ -1,0 +1,35 @@
+$ node scripts/check-ci-checkout-stall.mjs
+check-ci-checkout-stall: FAILED
+
+  - ci.yml: workflow `env.GIT_HTTP_LOW_SPEED_LIMIT` must be a whole number above 0
+  - ci.yml: workflow `env.GIT_HTTP_LOW_SPEED_TIME` must be a whole number from 10 to 60
+  - e2e-slow.yml: workflow `env.GIT_HTTP_LOW_SPEED_LIMIT` must be a whole number above 0
+  - e2e-slow.yml: workflow `env.GIT_HTTP_LOW_SPEED_TIME` must be a whole number from 10 to 60
+
+Set GIT_HTTP_LOW_SPEED_LIMIT and GIT_HTTP_LOW_SPEED_TIME in the workflow-level `env:` only.
+exit=1
+
+$ node scripts/check-ci-checkout-stall.selftest.mjs
+ok   - valid fixture passes
+ok   - no env (expects "env.GIT_HTTP_LOW_SPEED_LIMIT"; got ["fixture: workflow `env.GIT_HTTP_LOW_SPEED_LIMIT` must be a whole number above 0","fixture: workflow `env.GIT_HTTP_LOW_SPEED_TIME` must be a whole number from 10 to 60"])
+ok   - zero limit (expects "env.GIT_HTTP_LOW_SPEED_LIMIT"; got ["fixture: workflow `env.GIT_HTTP_LOW_SPEED_LIMIT` must be a whole number above 0"])
+ok   - no time (expects "env.GIT_HTTP_LOW_SPEED_TIME"; got ["fixture: workflow `env.GIT_HTTP_LOW_SPEED_TIME` must be a whole number from 10 to 60"])
+ok   - time too short (expects "env.GIT_HTTP_LOW_SPEED_TIME"; got ["fixture: workflow `env.GIT_HTTP_LOW_SPEED_TIME` must be a whole number from 10 to 60"])
+ok   - time too long (expects "env.GIT_HTTP_LOW_SPEED_TIME"; got ["fixture: workflow `env.GIT_HTTP_LOW_SPEED_TIME` must be a whole number from 10 to 60"])
+ok   - time not whole (expects "env.GIT_HTTP_LOW_SPEED_TIME"; got ["fixture: workflow `env.GIT_HTTP_LOW_SPEED_TIME` must be a whole number from 10 to 60"])
+ok   - job env override (expects "job \"b\" mentions"; got ["fixture: job \"b\" mentions GIT_HTTP_LOW_SPEED*, which would override the workflow setting"])
+ok   - step env override (expects "job \"a\" mentions"; got ["fixture: job \"a\" mentions GIT_HTTP_LOW_SPEED*, which would override the workflow setting"])
+ok   - run line override (expects "job \"a\" mentions"; got ["fixture: job \"a\" mentions GIT_HTTP_LOW_SPEED*, which would override the workflow setting"])
+ok   - no checkout (expects "no `actions/checkout@` step"; got ["fixture: no `actions/checkout@` step found"])
+ok   - ssh checkout (expects "`ssh-key`"; got ["fixture: job \"a\" checks out with `ssh-key`; the limit works over HTTP only"])
+ok   - reusable call (expects "job \"b\" calls a reusable"; got ["fixture: job \"b\" calls a reusable workflow, which does not receive this workflow's env"])
+ok   - steps not a list (expects "not a list"; got ["fixture: job \"b\" has a `steps:` that is not a list"])
+ok   - no jobs (expects "no `jobs:` mapping"; got ["fixture: no `jobs:` mapping with at least one job"])
+ok   - broken YAML is an error
+FAIL - real ci.yml passes (got ["ci.yml: workflow `env.GIT_HTTP_LOW_SPEED_LIMIT` must be a whole number above 0","ci.yml: workflow `env.GIT_HTTP_LOW_SPEED_TIME` must be a whole number from 10 to 60"])
+FAIL - real e2e-slow.yml passes (got ["e2e-slow.yml: workflow `env.GIT_HTTP_LOW_SPEED_LIMIT` must be a whole number above 0","e2e-slow.yml: workflow `env.GIT_HTTP_LOW_SPEED_TIME` must be a whole number from 10 to 60"])
+FAIL - ci.yml: git ends a transfer from a silent server (exit null, requests 1, killed at the 120 s cap, stderr "")
+FAIL - e2e-slow.yml: git ends a transfer from a silent server (exit null, requests 1, killed at the 120 s cap, stderr "")
+
+check-ci-checkout-stall selftest: 4 failure(s)
+exit=1
