@@ -32,6 +32,7 @@ const KINDS = {
       "pipeline_auto_run_debounce",
       "binary_refs",
       "node_payload_history",
+      "node_snapshot_versions",
       "outputs",
       "output_snapshot_history",
       "output_insights",

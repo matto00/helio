@@ -108,7 +108,7 @@ describe("usePanelRunRefresh", () => {
     deliveredCallback?.();
 
     expect(mockFetchOutputMeta).toHaveBeenCalledTimes(1);
-    expect(mockFetchOutputMeta).toHaveBeenCalledWith("out-1");
+    expect(mockFetchOutputMeta).toHaveBeenCalledWith("out-1", { join: false });
   });
 
   it("does NOT call refresh after unmount", () => {

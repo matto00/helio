@@ -1,0 +1,20 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/task/shared-run-event-stream/HEL-2276/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/task/shared-run-event-stream/HEL-2276/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/task/shared-run-event-stream/HEL-2276/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/task/shared-run-event-stream/HEL-2276/backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRunRegistrySpec.scala:138:31: value subscribeMany is not a member of com.helio.api.routes.pipelines.PipelineRunRegistry
+[error]       val events   = registry.subscribeMany(Seq("shared-a", "shared-b")).source.take(3).runWith(Sink.seq)(mat)
+[error]                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/task/shared-run-event-stream/HEL-2276/backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRunRegistrySpec.scala:153:31: value subscribeMany is not a member of com.helio.api.routes.pipelines.PipelineRunRegistry
+[error]       val shared   = registry.subscribeMany(Seq("gone-a", "gone-b"))
+[error]                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/task/shared-run-event-stream/HEL-2276/backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRunRegistrySpec.scala:169:31: value subscribeMany is not a member of com.helio.api.routes.pipelines.PipelineRunRegistry
+[error]       val shared   = registry.subscribeMany(Seq("slow"))
+[error]                               ^
+[error] three errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] No tests match the patterns: com.helio.api.routes.pipelines.PipelineRunRegistrySpec
+[error] The following patterns were specified but no tests were found in any subproject:
+[error]   - com.helio.api.routes.pipelines.PipelineRunRegistrySpec
+[error] Available tests:

@@ -80,6 +80,8 @@ private[api] final class ApiRoutesTree(
   private val assistantRoutes = new AssistantRouteGroup(
     pipelines, services, dashboardRepo, pipelineRepo, userPreferenceRepo, converseRequestTimeout, proposalApplyHooks, schemaUnits
   )
+  // HEL-2276: one per tree (it holds the per-account limits); it also builds the Output and Pipeline routes mounted below.
+  private val runRoutes = new DashboardRunRouteGroup(core, pipelines, pipelineRepo, payloadHistoryConfig, schemaUnits)
 
   // HEL-750: no ExceptionHandler/RejectionHandler was registered anywhere in the
   // backend before this. Pekko's default handling for an unhandled exception or
@@ -303,10 +305,11 @@ private[api] final class ApiRoutesTree(
                   // reason as above.
                   new DraftPreviewRoutes(draftPreviewService, authenticatedUser, draftPreviewRateLimitDirective, draftPreviewGate, draftPreviewConfig).routes,
                   new PipelineDraftRoutes(draftSaveService, authenticatedUser).routes,
-                  new PipelineRoutes(pipelineService, authenticatedUser, Some(draftSaveService), schemaUnits).routes,
+                  runRoutes.pipelineRoutes(authenticatedUser),
                   new PipelineStepRoutes(pipelineService, authenticatedUser).routes,
                   // HEL-906: `/api/pipelines/:id/outputs` + `/api/outputs/:id`.
-                  new OutputRoutes(outputService, authenticatedUser, Some(outputHistoryService), Some((resolvedNodePayloadHistoryRepo, payloadHistoryConfig)), Some(outputInsightReadService), Some(InsightRefreshWiring(insightRenderService, insightRefreshRateLimitDirective, insightRefreshRateLimitPerWindow))).routes,
+                  runRoutes.outputRoutes(authenticatedUser),
+                  runRoutes.routes(authenticatedUser), // HEL-2276: POST /api/run-events and /api/run-reads.
                   provenanceServiceOpt.fold(reject: Route)(svc => new ProvenanceRoutes(svc, authenticatedUser).routes),
                   new PipelineProposalRoutes(pipelineProposalService, authenticatedUser, schemaUnits).routes,
                   // HEL-387: brand-new top-level `proposals` prefix (design.md

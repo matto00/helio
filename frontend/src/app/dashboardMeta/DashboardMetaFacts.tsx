@@ -4,6 +4,7 @@ import { SaveStateIndicator } from "../../shared/chrome/SaveStateIndicator";
 import { useNow } from "../../hooks/useNow";
 import { ICON_SIZE } from "../../shared/ui/iconSize";
 import { RefreshFact, refreshFactOf } from "./RefreshFact";
+import { UpdatesDelayedNotice } from "./UpdatesDelayedNotice";
 import type { DashboardMeta } from "../../features/panels/state/dashboardMeta";
 
 /** Relative-time copy is re-rendered at most once a minute (design D2). */
@@ -65,7 +66,12 @@ export function DashboardMetaFacts({
           </span>
         )}
         {countText !== null && <span className="dashboard-meta-row__fact">{countText}</span>}
-        {refresh !== null && <RefreshFact fact={refresh} intent={meta.refreshIntent} />}
+        {refresh !== null ? (
+          <RefreshFact fact={refresh} intent={meta.refreshIntent} />
+        ) : (
+          // HEL-2276: the hint that updates are delayed does not wait for a refresh time to be held.
+          <UpdatesDelayedNotice />
+        )}
         {sources !== null && <span className="dashboard-meta-row__fact">{sources}</span>}
       </p>
       {showSaveState && <SaveStateIndicator onSaveNow={onSaveNow} />}

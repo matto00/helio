@@ -1,0 +1,80 @@
+[
+  {
+    "removed": [
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.besideStream.test.ts", "title": "a live event reaches the listeners while the comparison never answers" },
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.besideStream.test.ts", "title": "the live event arrives before the comparison answers" },
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.besideStream.test.ts", "title": "the comparison answers after a newer run was announced by the stream" },
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.besideStream.test.ts", "title": "the comparison answers after the waiting run was announced by its timer" },
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.besideStream.test.ts", "title": "the stream ends while the comparison is still out" },
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.besideStream.test.ts", "title": "after a terminal event" },
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.besideStream.test.ts", "title": "after a %s and a reconnect" },
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.besideStream.test.ts", "title": "after the last listener left" }
+    ],
+    "behaviour removed": "the runs/latest comparison read beside each per-pipeline stream (HEL-2269 D3): the shared stream sends the record itself, first"
+  },
+  {
+    "removed": [
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.compare.test.ts", "title": "a reconnect reads once" },
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.compare.test.ts", "title": "not before 500 ms" },
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.compare.test.ts", "title": "leaving during the delay leaves no timer and opens nothing" },
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.test.ts", "title": "reconnects after a succeeded event while a listener remains subscribed" }
+    ],
+    "behaviour removed": "a stream no longer ends at a finished run, so there is no reopening 500 ms later (HEL-2269 D6) and no read for it"
+  },
+  {
+    "removed": [
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.compare.test.ts", "title": "a plain page load tells nobody, with two reads" }
+    ],
+    "survivor": { "file": "frontend/src/features/panels/services/pipelineRunFanout.compare.test.ts", "title": "a plain page load tells nobody, with no read beside the stream" },
+    "fault": "every run of a snapshot taken as news; red run in openspec/changes/shared-run-event-stream/red-run/frontend-fault-a-everything-is-news.txt"
+  },
+  {
+    "removed": [
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.compare.test.ts", "title": "a running run is not adopted by either read, so its event tells" }
+    ],
+    "survivor": { "file": "frontend/src/features/panels/services/pipelineRunFanout.compare.test.ts", "title": "a running run is not in the snapshot, so its event tells" },
+    "fault": "live events ignored; red run in openspec/changes/shared-run-event-stream/red-run/frontend-fault-b-live-events-ignored.txt"
+  },
+  {
+    "removed": [
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.compare.test.ts", "title": "the event tells the listeners at once: only the reopening waits" }
+    ],
+    "survivor": { "file": "frontend/src/features/panels/services/pipelineRunFanout.compare.test.ts", "title": "the event tells the listeners at once, with no timer advanced" },
+    "fault": "live events ignored; red run in openspec/changes/shared-run-event-stream/red-run/frontend-fault-b-live-events-ignored.txt"
+  },
+  {
+    "removed": [
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.compare.test.ts", "title": "two pipelines whose runs end together: each told once, each reopened 500 ms later" }
+    ],
+    "survivor": { "file": "frontend/src/features/panels/services/pipelineRunFanout.compare.test.ts", "title": "two pipelines whose runs end together are each told once" },
+    "fault": "live events ignored; red run in openspec/changes/shared-run-event-stream/red-run/frontend-fault-b-live-events-ignored.txt"
+  },
+  {
+    "removed": [
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.compare.test.ts", "title": "a refused stream reads once per attempt, and a run found while down is told" }
+    ],
+    "survivor": { "file": "frontend/src/features/panels/services/pipelineRunFanout.compare.test.ts", "title": "a run found while the stream is refused is told" },
+    "fault": "no run of a snapshot taken as news; red run in openspec/changes/shared-run-event-stream/red-run/frontend-fault-c-nothing-is-news.txt"
+  },
+  {
+    "removed": [
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.compare.test.ts", "title": "an id known only from a live event is compared with (both first reads failed)" }
+    ],
+    "survivor": { "file": "frontend/src/features/panels/services/pipelineRunFanout.compare.test.ts", "title": "a run known only from a live event is compared with the next snapshot" },
+    "fault": "no run of a snapshot taken as news; red run in openspec/changes/shared-run-event-stream/red-run/frontend-fault-c-nothing-is-news.txt"
+  },
+  {
+    "removed": [
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.compare.test.ts", "title": "a run that ends during the delay is told once, from the read after the reopened stream" }
+    ],
+    "survivor": { "file": "frontend/src/features/panels/services/pipelineRunFanout.compare.test.ts", "title": "a run that ends while there is no stream is told once, from the next snapshot" },
+    "fault": "no run of a snapshot taken as news; red run in openspec/changes/shared-run-event-stream/red-run/frontend-fault-c-nothing-is-news.txt"
+  },
+  {
+    "removed": [
+      { "file": "frontend/src/features/panels/services/pipelineRunFanout.streamGap.test.ts", "title": "first ever run, the read before the stream found %s: told once" }
+    ],
+    "survivor": { "file": "frontend/src/features/panels/services/pipelineRunFanout.streamGap.test.ts", "title": "first ever run, when the watching began there was %s: told once" },
+    "fault": "no run of a snapshot taken as news; red run in openspec/changes/shared-run-event-stream/red-run/frontend-fault-c-nothing-is-news.txt"
+  }
+]

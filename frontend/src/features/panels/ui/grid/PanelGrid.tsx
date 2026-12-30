@@ -13,6 +13,7 @@ import {
 import { useStoredLayoutRepair } from "../../hooks/useStoredLayoutRepair";
 import { useAppSelector } from "../../../../hooks/reduxHooks";
 import { useFirstMountForToken } from "../../../../shared/motion/useFirstMountForToken";
+import { DashboardReadsContext } from "../../hooks/dashboardReads";
 import { panelGridConfig } from "./panelGridConfig";
 import "./PanelGrid.css";
 
@@ -93,27 +94,29 @@ export const PanelGrid = React.forwardRef<PanelGridHandle, PanelGridProps>(funct
   }
 
   return (
-    <div className="panel-grid-shell">
-      {isPhone ? (
-        <MobilePanelStack
-          panels={phonePanels}
-          groupedIds={groupedIds}
-          layout={layout}
-          containerWidth={width}
-          playEntrance={playEntrance}
-        />
-      ) : (
-        <DesktopPanelGrid
-          dashboardId={dashboardId}
-          layout={layout}
-          layoutVersion={layoutVersion}
-          panels={panels}
-          zoomLevel={zoomLevel}
-          width={width}
-          registerLayoutFlush={registerLayoutFlush}
-          playEntrance={playEntrance}
-        />
-      )}
-    </div>
+    <DashboardReadsContext.Provider value={true}>
+      <div className="panel-grid-shell">
+        {isPhone ? (
+          <MobilePanelStack
+            panels={phonePanels}
+            groupedIds={groupedIds}
+            layout={layout}
+            containerWidth={width}
+            playEntrance={playEntrance}
+          />
+        ) : (
+          <DesktopPanelGrid
+            dashboardId={dashboardId}
+            layout={layout}
+            layoutVersion={layoutVersion}
+            panels={panels}
+            zoomLevel={zoomLevel}
+            width={width}
+            registerLayoutFlush={registerLayoutFlush}
+            playEntrance={playEntrance}
+          />
+        )}
+      </div>
+    </DashboardReadsContext.Provider>
   );
 });

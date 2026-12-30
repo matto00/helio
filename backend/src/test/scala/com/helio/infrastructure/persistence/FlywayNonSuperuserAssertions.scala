@@ -214,6 +214,16 @@ private[persistence] object FlywayNonSuperuserAssertions extends FlywayNonSuperu
     await(migratedDb.run(
       sql"SELECT count(*) FROM pg_class WHERE relname IN ('data_sources', 'image_uploads', 'pipeline_roots', 'pipeline_steps', 'panels') AND relforcerowsecurity".as[Int].head
     )) shouldBe 5
+    // HEL-2276: V178 creates node_snapshot_versions as this same role: forced, and writable by the privileged role that
+    // every write of saved rows runs as.
+    await(migratedDb.run(
+      sql"SELECT relforcerowsecurity FROM pg_class WHERE relname = 'node_snapshot_versions' AND relkind = 'r'".as[Boolean].head
+    )) shouldBe true
+    await(migratedDb.run(
+      sql"""SELECT count(*) FROM information_schema.role_table_grants
+            WHERE table_name = 'node_snapshot_versions' AND grantee = 'helio_privileged'
+              AND privilege_type IN ('SELECT', 'INSERT', 'UPDATE', 'DELETE')""".as[Int].head
+    )) shouldBe 4
     // HEL-1522: V131 (after the V118 target the list above is checked at) creates and FORCEs
     // patch_set_applied_proposals as this same non-superuser role.
     withClue("Table 'patch_set_applied_proposals' should have FORCE ROW LEVEL SECURITY after the full chain: ") {

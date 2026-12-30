@@ -89,7 +89,8 @@ function watchRows(page: Page) {
       concurrent.set(req.url(), n);
       maxConcurrentPerUrl = Math.max(maxConcurrentPerUrl, n);
     }
-    if (/\/runs?\b/.test(req.url()) && req.method() === "POST") runs.push(req.url());
+    if (/\/pipelines\/[^/]+\/runs?\b/.test(req.url()) && req.method() === "POST")
+      runs.push(req.url());
   });
   const done = (req: Request) => {
     if (!isRowsGet(req)) return;

@@ -1,0 +1,7 @@
+{
+  "frames": [
+    "event: latest-runs\ndata: {\"pipelines\":[{\"pipelineId\":\"5f0d3a52-1111-4222-8333-000000000001\",\"runs\":[{\"ageMs\":2000,\"runId\":\"run-1\",\"status\":\"succeeded\"}]},{\"pipelineId\":\"5f0d3a52-1111-4222-8333-000000000002\",\"runs\":[]}]}\n\n",
+    "event: run-status\ndata: {\"pipelineId\":\"5f0d3a52-1111-4222-8333-000000000002\",\"status\":\"failed\",\"runId\":\"run-2\"}\n\n",
+    "event: reopen\ndata: {}\n\n"
+  ]
+}

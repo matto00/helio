@@ -1,0 +1,81 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=swap.test|openingJoin
+
+FAIL src/features/panels/ui/grid/PanelGrid.openingJoin.test.tsx
+  ● desktop grid: joins the metadata reads, and a return within 30 s reads nothing
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 8
+    + Received  + 1
+
+    - Array [
+    -   Array [
+    -     "output",
+    -     "output",
+    -     "output",
+    -     "output",
+    -   ],
+    - ]
+    + Array []
+
+      86 |   const first = renderGridAt(width, PANELS, "/");
+      87 |   await advance(50);
+    > 88 |   expect(joint.requests.map((r) => r.reads.map((read) => read.kind))).toEqual([
+         |                                                                       ^
+      89 |     PANELS.map(() => "output"),
+      90 |   ]);
+      91 |   expect(metadataSingles()).toEqual([]);
+
+      at src/features/panels/ui/grid/PanelGrid.openingJoin.test.tsx:88:71
+
+  ● phone stack: joins the metadata reads, and a return within 30 s reads nothing
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 8
+    + Received  + 1
+
+    - Array [
+    -   Array [
+    -     "output",
+    -     "output",
+    -     "output",
+    -     "output",
+    -   ],
+    - ]
+    + Array []
+
+      86 |   const first = renderGridAt(width, PANELS, "/");
+      87 |   await advance(50);
+    > 88 |   expect(joint.requests.map((r) => r.reads.map((read) => read.kind))).toEqual([
+         |                                                                       ^
+      89 |     PANELS.map(() => "output"),
+      90 |   ]);
+      91 |   expect(metadataSingles()).toEqual([]);
+
+      at src/features/panels/ui/grid/PanelGrid.openingJoin.test.tsx:88:71
+
+FAIL src/features/panels/services/pipelineRunFanout.swap.test.ts
+  ● a run that ends while nobody watches it, then a return before the stream is replaced, is told
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      77 |
+      78 |   const again = await comeBack(id, 0);
+    > 79 |   expect(again.told).toHaveBeenCalledTimes(1);
+         |                      ^
+      80 | });
+      81 |
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.swap.test.ts:79:22)
+
+Test Suites: 2 failed, 1 passed, 3 total
+Tests:       3 failed, 7 passed, 10 total
+Snapshots:   0 total
+Time:        1.3 s
+Ran all test suites matching swap.test|openingJoin.

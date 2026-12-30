@@ -12,6 +12,10 @@ Every request the web client sends to the Helio API, and every API URL it hands 
 - **WHEN** the API base is configured as `https://api.example.test` and a pipeline's live run-status stream opens
 - **THEN** the stream request targets `https://api.example.test/api/pipelines/<id>/run-events`
 
+#### Scenario: The dashboard's run stream and joint reads on a separate API origin
+- **WHEN** the API base is configured as `https://api.example.test` and a dashboard opens its run stream and refreshes after a run
+- **THEN** the requests target `https://api.example.test/api/run-events` and `https://api.example.test/api/run-reads`
+
 #### Scenario: Latest-run reconcile on a separate API origin
 - **WHEN** the API base is configured as `https://api.example.test` and the client reconciles a pipeline's latest run
 - **THEN** the request targets `https://api.example.test/api/pipelines/<id>/runs/latest`

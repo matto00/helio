@@ -1,0 +1,295 @@
+FAIL src/features/panels/services/pipelineRunFanout.streamGap.test.ts
+  ● a run that ends while the stream is opening (G1) › first connect: the listener is told once
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      19 |     await pastTheWait();
+      20 |
+    > 21 |     expect(told).toHaveBeenCalledTimes(1);
+         |                  ^
+      22 |   });
+      23 |
+      24 |   it("reconnect: the listener is told once about the new run", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.streamGap.test.ts:21:18)
+
+  ● a run that ends while the stream is opening (G1) › reconnect: the listener is told once about the new run
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 2
+    Received number of calls: 1
+
+      33 |     await pastTheWait();
+      34 |
+    > 35 |     expect(told).toHaveBeenCalledTimes(2);
+         |                  ^
+      36 |   });
+      37 |
+      38 |   it.each([
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.streamGap.test.ts:35:18)
+
+  ● a run that ends while the stream is opening (G1) › first ever run, when the watching began there was no run at all: told once
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      49 |     await pastTheWait();
+      50 |
+    > 51 |     expect(told).toHaveBeenCalledTimes(1);
+         |                  ^
+      52 |   });
+      53 | });
+      54 |
+
+      at src/features/panels/services/pipelineRunFanout.streamGap.test.ts:51:18
+
+  ● a run that ends while the stream is opening (G1) › first ever run, when the watching began there was a run still in progress: told once
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      49 |     await pastTheWait();
+      50 |
+    > 51 |     expect(told).toHaveBeenCalledTimes(1);
+         |                  ^
+      52 |   });
+      53 | });
+      54 |
+
+      at src/features/panels/services/pipelineRunFanout.streamGap.test.ts:51:18
+
+FAIL src/features/panels/services/pipelineRunFanout.compare.test.ts
+  ● what is not told › a failed run in the record is told at once to terminal listeners, and its event is dropped
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      70 |     h.server.record("failed", "r2", "failed");
+      71 |     await h.reconnect();
+    > 72 |     expect(terminal).toHaveBeenCalledTimes(1);
+         |                      ^
+      73 |     await h.pastTheGap();
+      74 |     await event("failed", "failed", "r2");
+      75 |     expect(terminal).toHaveBeenCalledTimes(1);
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:72:22)
+
+  ● reconnects and leaving › a run found while the stream is refused is told
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+       98 |     await h.accept();
+       99 |     await h.advance(2_000);
+    > 100 |     expect(told).toHaveBeenCalledTimes(1);
+          |                  ^
+      101 |   });
+      102 |
+      103 |   it("a reconnect needs no read beside the stream", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:100:18)
+
+  ● reconnects and leaving › a run known only from a live event is compared with the next snapshot
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 2
+    Received number of calls: 1
+
+      134 |     await h.reconnect();
+      135 |     await h.advance(2_000);
+    > 136 |     expect(told).toHaveBeenCalledTimes(2);
+          |                  ^
+      137 |   });
+      138 |
+      139 |   it("a return to a pipeline that never ran opens once and tells nobody", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:136:18)
+
+  ● reconnects and leaving › a first run that finished while away is told once on the return
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      154 |     const { told } = await h.open("first-away");
+      155 |     await h.advance(2_000);
+    > 156 |     expect(told).toHaveBeenCalledTimes(1);
+          |                  ^
+      157 |   });
+      158 | });
+      159 |
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:156:18)
+
+  ● the stream stays open after a terminal event (HEL-2276) › a run that ends while there is no stream is told once, from the next snapshot
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 2
+    Received number of calls: 1
+
+      192 |     await h.accept();
+      193 |     await h.advance(10_000);
+    > 194 |     expect(told).toHaveBeenCalledTimes(2);
+          |                  ^
+      195 |     expect(getObservedRunId("during")).toBe("r2");
+      196 |   });
+      197 |
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:194:18)
+
+  ● a succeeded run found in the snapshot waits for its event (D5) › event within the wait: told once, not before the event
+
+    expect(received).toBeUndefined()
+
+    Received: "d5-within-new"
+
+      211 |     await h.advance(1_500);
+      212 |     expect(told).not.toHaveBeenCalled();
+    > 213 |     expect(getObservedRunId("d5-within")).toBeUndefined(); // not adopted while it waits
+          |                                           ^
+      214 |     await event("d5-within", "succeeded", "d5-within-new");
+      215 |     await h.advance(10_000);
+      216 |     expect(told).toHaveBeenCalledTimes(1);
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:213:43)
+
+  ● a succeeded run found in the snapshot waits for its event (D5) › no event: told once, after the wait
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      223 |     expect(told).not.toHaveBeenCalled();
+      224 |     await h.advance(1);
+    > 225 |     expect(told).toHaveBeenCalledTimes(1);
+          |                  ^
+      226 |     await h.advance(10_000);
+      227 |     expect(told).toHaveBeenCalledTimes(1);
+      228 |     expect(getObservedRunId("d5-none")).toBe("d5-none-new");
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:225:18)
+
+  ● a succeeded run found in the snapshot waits for its event (D5) › event after the wait: told again, and only once more
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 2
+    Received number of calls: 1
+
+      234 |     await h.pastTheGap();
+      235 |     await event("d5-late", "succeeded", "d5-late-new");
+    > 236 |     expect(told).toHaveBeenCalledTimes(2);
+          |                  ^
+      237 |     await h.reconnect();
+      238 |     await event("d5-late", "succeeded", "d5-late-new");
+      239 |     await h.advance(5_000);
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:236:18)
+
+  ● a succeeded run found in the snapshot waits for its event (D5) › a newer succeeded run replaces the waiting one and restarts the wait
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      251 |     expect(told).not.toHaveBeenCalled();
+      252 |     await h.advance(1);
+    > 253 |     expect(told).toHaveBeenCalledTimes(1);
+          |                  ^
+      254 |     expect(getObservedRunId("d5-newer")).toBe("d5-newer-newest");
+      255 |   });
+      256 |
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:253:18)
+
+  ● a succeeded run found in the snapshot waits for its event (D5) › a newer failed run announced during the wait stays the baseline
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      260 |     await h.advance(2_000); // the waiting run's timer fires
+      261 |     await h.pastTheGap();
+    > 262 |     expect(told).toHaveBeenCalledTimes(1);
+          |                  ^
+      263 |     expect(getObservedRunId("d5-back")).toBe("d5-back-failed");
+      264 |
+      265 |     await h.reconnect();
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:262:18)
+
+  ● a succeeded run found in the snapshot waits for its event (D5) › a late event after a newer run is told again, and the newer run stays the baseline
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 2
+    Received number of calls: 1
+
+      278 |
+      279 |     await event("d5-late-back", "succeeded", "d5-late-back-new");
+    > 280 |     expect(told).toHaveBeenCalledTimes(2);
+          |                  ^
+      281 |     expect(getObservedRunId("d5-late-back")).toBe("d5-late-back-failed");
+      282 |
+      283 |     await h.reconnect(); // the record names the newer run
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:280:18)
+
+  ● a succeeded run found in the snapshot waits for its event (D5) › the same run found again after a reconnect keeps its first deadline
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      305 |     expect(told).not.toHaveBeenCalled();
+      306 |     await h.advance(1);
+    > 307 |     expect(told).toHaveBeenCalledTimes(1);
+          |                  ^
+      308 |   });
+      309 |
+      310 |   it("leaving within the wait leaves no timer, and the return tells", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:307:18)
+
+  ● a succeeded run found in the snapshot waits for its event (D5) › leaving within the wait leaves no timer, and the return tells
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      318 |     const { told } = await h.open("d5-leave");
+      319 |     await h.advance(2_000);
+    > 320 |     expect(told).toHaveBeenCalledTimes(1);
+          |                  ^
+      321 |   });
+      322 |
+      323 |   it("a session reset within the wait leaves no timer and tells nothing", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:320:18)
+
+Test Suites: 2 failed, 2 total
+Tests:       17 failed, 16 passed, 33 total
+Snapshots:   0 total
+Time:        1.142 s
+Ran all test suites matching pipelineRunFanout.compare|pipelineRunFanout.streamGap.

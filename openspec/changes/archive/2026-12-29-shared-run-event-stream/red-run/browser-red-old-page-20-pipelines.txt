@@ -1,0 +1,44 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2269-twenty-1798534529154-10345@example.test
+  ✘  1 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:108:5 › twenty pipelines on one dashboard: a run still reaches its card @browser (14.9s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:108:5 › twenty pipelines on one dashboard: a run still reaches its card @browser 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  locator('.panel-grid-card').filter({ has: getByRole('heading', { name: 'HEL-2269 card 0', exact: true }) }).getByRole('cell', { name: 'North', exact: true })
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for locator('.panel-grid-card').filter({ has: getByRole('heading', { name: 'HEL-2269 card 0', exact: true }) }).getByRole('cell', { name: 'North', exact: true })[22m
+
+
+      173 |
+      174 |     for (const card of cards) {
+    > 175 |       await expect(card.getByRole("cell", { name: "North", exact: true })).toBeVisible();
+          |                                                                            ^
+      176 |     }
+      177 |     await counter.settle();
+      178 |     console.log(`[HEL-2269 api] ${counter.describe()}`);
+        at /home/matt/Development/helio/.claude/worktrees/task/shared-run-event-stream/HEL-2276/e2e/hel2269-run-while-stream-opens.spec.ts:175:76
+
+    Error Context: test-results/hel2269-run-while-stream-o-3b63b--run-still-reaches-its-card-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2269-run-while-stream-o-3b63b--run-still-reaches-its-card-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2269-run-while-stream-o-3b63b--run-still-reaches-its-card-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:108:5 › twenty pipelines on one dashboard: a run still reaches its card @browser 

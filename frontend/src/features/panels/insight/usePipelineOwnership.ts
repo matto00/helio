@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { isCancel } from "axios";
 
 import { useAppSelector } from "../../../hooks/reduxHooks";
 import { registerSessionReset } from "../../../shared/session/sessionReset";
@@ -26,7 +27,11 @@ function pipelineOwner(pipelineId: string): Promise<string | null> {
   if (!pending) {
     pending = getPipelineById(pipelineId).then(
       (p) => p.ownerId ?? null,
-      () => null,
+      (error: unknown) => {
+        // HEL-2276: a cancelled read is no answer, so it is not kept for the session.
+        if (isCancel(error)) ownerByPipeline.delete(pipelineId);
+        return null;
+      },
     );
     ownerByPipeline.set(pipelineId, pending);
   }

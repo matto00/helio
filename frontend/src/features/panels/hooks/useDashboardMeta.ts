@@ -62,7 +62,7 @@ export function useDashboardMeta(
       }
       const seq = (outputSeq.current.get(id) ?? 0) + 1;
       outputSeq.current.set(id, seq);
-      fetchOutputMeta(id)
+      fetchOutputMeta(id, { join: true })
         .then((output) => {
           if (!cancelled && outputSeq.current.get(id) === seq) {
             setOutputs((prev) => ({ ...prev, [id]: output }));
@@ -112,7 +112,7 @@ export function useDashboardMeta(
       requestSeq.current.set(id, seq);
       // Dropped when the id left the feeding set (unmount empties it) or a later request superseded this one.
       const isCurrent = () => feeding.current.has(id) && requestSeq.current.get(id) === seq;
-      getPipelineById(id).then(
+      getPipelineById(id, { join: true }).then(
         (summary) => {
           if (isCurrent()) setSummaries((prev) => ({ ...prev, [id]: summary }));
         },

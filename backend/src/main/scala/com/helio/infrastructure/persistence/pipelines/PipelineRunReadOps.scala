@@ -2,11 +2,16 @@ package com.helio.infrastructure.persistence.pipelines
 
 import com.helio.domain.model.{AssertionResult, AuthenticatedUser, PipelineId, PipelineRunId}
 import slick.jdbc.PostgresProfile.api._
+import slick.jdbc.SetParameter
 import PipelineRepository.instantColumnType
 
+import java.sql.{Timestamp, Types}
 import java.time.Instant
 import java.util.UUID
 import scala.concurrent.Future
+
+/** HEL-2276 D3: one finished run, as the shared run stream reports it first. */
+final case class FinishedRun(runId: String, status: String, completedAt: Instant)
 
 private[pipelines] trait PipelineRunReadOps { self: PipelineRunRepository =>
 
@@ -166,6 +171,29 @@ private[pipelines] trait PipelineRunReadOps { self: PipelineRunRepository =>
     } yield a
     ctx.withUserContext(user.id.value)(query.sortBy(a => (a.createdAt, a.id)).result).map(_.toVector)
   }
+
+  /** HEL-2276 D3: for each of `pipelineIds`, its newest SUCCEEDED run and its newest finished one (succeeded, failed or
+   *  dry), both by `completed_at`, in one query; often the same run, then listed once. A pipeline with no finished run is
+   *  absent. Postgres picks the rows, so a long run history is never loaded. ACL-bypassing: the caller must feed it an id
+   *  set it has ALREADY confirmed access to (`PipelineRepository.accessibleIds`). */
+  def latestFinishedInternalBatch(pipelineIds: Set[PipelineId]): Future[Map[PipelineId, Vector[FinishedRun]]] =
+    if (pipelineIds.isEmpty) Future.successful(Map.empty)
+    else {
+      implicit val textArray: SetParameter[Seq[String]] = SetParameter { (v, pp) =>
+        pp.setObject(pp.ps.getConnection.createArrayOf("text", v.toArray[AnyRef]), Types.ARRAY)
+      }
+      val ids = pipelineIds.toSeq.map(_.value)
+      ctx.withSystemContext(
+        sql"""(SELECT DISTINCT ON (pipeline_id) pipeline_id, id, status, completed_at FROM pipeline_runs
+                WHERE pipeline_id = ANY($ids) AND completed_at IS NOT NULL AND status = 'succeeded'
+                ORDER BY pipeline_id, completed_at DESC, id DESC)
+              UNION
+              (SELECT DISTINCT ON (pipeline_id) pipeline_id, id, status, completed_at FROM pipeline_runs
+                WHERE pipeline_id = ANY($ids) AND completed_at IS NOT NULL AND status IN ('succeeded', 'failed', 'dry_run')
+                ORDER BY pipeline_id, completed_at DESC, id DESC)"""
+          .as[(String, String, String, Timestamp)]
+      ).map(_.toVector.groupMap(r => PipelineId(r._1))(r => FinishedRun(r._2, r._3, r._4.toInstant)))
+    }
 
   /** HEL-1619: the batched sibling of `listByPipelineInternal(...).head` -- the id of the most
     * recent run (`startedAt` desc, any status, dry included) of each pipeline in `pipelineIds` that has

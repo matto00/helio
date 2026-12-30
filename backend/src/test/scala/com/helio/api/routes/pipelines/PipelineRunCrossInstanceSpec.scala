@@ -102,6 +102,26 @@ class PipelineRunCrossInstanceSpec
       }
     }
 
+    // HEL-2276: the shared (multi-pipeline) subscription is fed by the same notices, with the pipeline and run named.
+    "a run finished on instance A reaches a shared subscription held by instance B" in {
+      val pid  = UUID.randomUUID().toString
+      val busA = newBus()
+      val busB = newBus()
+      try {
+        val registryA = new PipelineRunRegistry(eventBus = busA)(typedSystem)
+        val registryB = new PipelineRunRegistry(eventBus = busB)(typedSystem)
+
+        val shared = registryB.subscribeMany(Seq(pid)).source.take(1).runWith(Sink.seq)(Materializer(system))
+        registryA.publish(pid, RunStatusEvent("succeeded", runId = Some("run-from-a")))
+
+        Await.result(shared, 10.seconds).map { case (p, e) => (p, e.status, e.runId) } shouldBe
+          Seq((pid, "succeeded", Some("run-from-a")))
+      } finally {
+        busA.shutdown()
+        busB.shutdown()
+      }
+    }
+
     // Ticket "Must hold": the NOTIFY channel must not become a cross-tenant/cross-pipeline side
     // channel. A subscriber for pipeline X on instance B must see nothing for a different
     // pipeline Y published on instance A.

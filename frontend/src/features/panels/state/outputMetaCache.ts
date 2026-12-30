@@ -12,11 +12,14 @@ import { serverNowMs } from "../../dashboards/tabs/serverClock";
 import { getOutputById } from "../../pipelines/services/outputService";
 import type { DashboardChange } from "../../dashboards/tabs/tabTypes";
 import type { Output, PublicOutputMeta } from "../../pipelines/types/output";
+import { openRunReadWindow, waitsForRepeat } from "../../../services/runReadBatch";
 import {
   currentGeneration,
   currentInvalidationSequence,
+  invalidatePipeline,
   isRetained,
   onFreshnessReset,
+  pipelineIdOfOutput,
   registerOutputPipeline,
   subscribeOutputRefresh,
 } from "./outputFreshness";
@@ -34,9 +37,23 @@ interface Entry {
    *  saw the old row but finished after a save must still compare older than that save. It is the version of a scoped entry,
    *  which carries no `updatedAt` of its own. */
   fetchedAt: number;
+  /** HEL-2276 D12: this tab's clock when the read started (0 for a restored copy), for the 60 s a run leaves it usable. */
+  readAt: number;
+  /** A run has been announced since the read: from 60 s of age it is to be read again. */
+  afterRun?: boolean;
+  /** True while a dashboard card's joined read is in flight (leaving the dashboard may cancel it). */
+  joining?: boolean;
 }
 
+/** HEL-2276 D12: how long Output metadata stays usable across runs. */
+export const META_AFTER_RUN_MS = 60_000;
+/** A due entry nothing has re-read this long after its 60 s is re-read by the page's one timer. */
+const META_REREAD_WAIT_MS = 5_000;
+
 const cache = new Map<string, Entry>();
+let expiryTimer: ReturnType<typeof setTimeout> | null = null;
+const rereading = new Map<string, Promise<Output>>();
+const schemaListeners = new Map<string, Set<(output: Output) => void>>();
 
 /** HEL-1773 -- THE one seam that decides how an Output's metadata is read. A panel on a dashboard the caller does not
  *  own (a named grantee, editor or viewer) has no business at `GET /api/outputs/:id`: that route is gated only by RLS on
@@ -86,10 +103,13 @@ onFreshnessReset(() => {
   cache.clear();
   knownKinds.clear();
   panelScopes.clear();
+  rereading.clear();
+  if (expiryTimer !== null) clearTimeout(expiryTimer);
+  expiryTimer = null;
 });
 declareSessionResetCoverage(
   "features/panels/state/outputMetaCache.ts",
-  ["cache", "panelScopes", "knownKinds"],
+  ["cache", "panelScopes", "knownKinds", "rereading", "expiryTimer", "schemaListeners"],
   "outputFreshness",
 );
 
@@ -129,20 +149,35 @@ function isServable(outputId: string, entry: Entry): boolean {
   );
 }
 
+/** Read a run ago and 60 s old: still shown (`getOutputMetaCached`), and read again by the next `fetchOutputMeta`. */
+function isExpired(entry: Entry): boolean {
+  return entry.afterRun === true && Date.now() - entry.readAt >= META_AFTER_RUN_MS;
+}
+
 /** The held metadata for `outputId`, or `undefined` when none is held or it may be stale. */
 export function getOutputMetaCached(outputId: string): Output | undefined {
   const entry = cache.get(outputId);
   return entry?.value !== undefined && isServable(outputId, entry) ? entry.value : undefined;
 }
 
-/** Resolves `outputId`'s metadata, sharing one network request among concurrent callers. */
-export function fetchOutputMeta(outputId: string): Promise<Output> {
+/** Resolves `outputId`'s metadata, sharing one network request among concurrent callers. A dashboard card asks with
+ *  `join`; a caller that does not is never handed a joined read still in flight, which leaving that dashboard cancels. */
+export function fetchOutputMeta(
+  outputId: string,
+  { join = false }: { join?: boolean } = {},
+): Promise<Output> {
   const existing = cache.get(outputId);
-  if (
-    existing &&
+  const current =
+    existing !== undefined &&
     existing.scoped === panelScopes.has(outputId) &&
-    existing.generation === currentGeneration(outputId)
-  ) {
+    existing.generation === currentGeneration(outputId);
+  // A joined read still in flight is not handed to a caller it may not serve: one that did not ask to join, or a mount
+  // with nothing to show while that read waits out a refusal.
+  const notForThisCaller =
+    current &&
+    existing.joining === true &&
+    (!join || (existing.value === undefined && waitsForRepeat({ kind: "output", outputId })));
+  if (current && !isExpired(existing) && !notForThisCaller) {
     if (existing.value === undefined || isRetained(outputId)) return existing.promise;
   }
   const sequenceAtStart = currentInvalidationSequence();
@@ -153,10 +188,16 @@ export function fetchOutputMeta(outputId: string): Promise<Output> {
     promise: undefined as never,
     scoped: scope !== undefined,
     fetchedAt: serverNowMs(),
+    readAt: Date.now(),
+    // HEL-2276 D12: what a run left valid stays readable while its 60 s re-read is in flight.
+    value: current && (isExpired(existing) || notForThisCaller) ? existing.value : undefined,
+    joining: join && scope === undefined,
   };
   const request =
     scope === undefined
-      ? getOutputById(outputId)
+      ? join
+        ? getOutputById(outputId, { join })
+        : getOutputById(outputId)
       : fetchPublicOutputMeta(scope.dashboardId, scope.panelId).then((meta) =>
           outputFromPublicMeta(outputId, meta),
         );
@@ -176,6 +217,7 @@ export function fetchOutputMeta(outputId: string): Promise<Output> {
       // A superseded request (its scope changed while in flight) hands its result to its own callers only.
       if (cache.get(outputId) !== entry) return output;
       entry.value = output;
+      entry.joining = false;
       entry.generation = currentGeneration(outputId);
       return output;
     },
@@ -211,6 +253,7 @@ export function seedOutputMeta(outputId: string, meta: Output): void {
     generation: currentGeneration(outputId),
     scoped: false,
     fetchedAt: savedAtMs(meta),
+    readAt: 0,
   });
 }
 
@@ -259,6 +302,97 @@ function writeThroughSavedOutput(output: Output): void {
     generation: currentGeneration(output.id),
     scoped: false,
     fetchedAt: savedAtMs(output),
+    readAt: Date.now(),
   });
 }
 setOutputWriteThrough(writeThroughSavedOutput);
+
+/** HEL-2276 D12: invalidates the pipelines of runs about to be announced, carrying over the metadata that was valid just
+ *  before. All at once, and before any listener reads: a read that a later invalidation overtakes is dropped. Metadata a
+ *  write had invalidated is behind already and is not revived. */
+export function invalidateForRun(pipelineIds: readonly string[]): void {
+  const ran = new Set(pipelineIds);
+  const carried = [...cache].filter(
+    ([outputId, entry]) =>
+      entry.value !== undefined &&
+      !entry.scoped &&
+      ran.has(pipelineIdOfOutput(outputId) ?? "") &&
+      entry.generation === currentGeneration(outputId),
+  );
+  ran.forEach(invalidatePipeline);
+  for (const [outputId, entry] of carried) {
+    entry.generation = currentGeneration(outputId);
+    entry.afterRun = true;
+  }
+  scheduleExpiry();
+}
+
+/** The entries of mounted cards that a run has passed and that are still current. */
+function afterRunEntries(): [string, Entry][] {
+  return [...cache].filter(
+    ([outputId, entry]) =>
+      entry.afterRun === true && isRetained(outputId) && isServable(outputId, entry),
+  );
+}
+
+// One timer for the page: a mounted card whose pipeline stopped running is still read again once its 60 s are over.
+function scheduleExpiry(): void {
+  if (expiryTimer !== null) clearTimeout(expiryTimer);
+  expiryTimer = null;
+  const due = Math.min(
+    ...afterRunEntries().map(([, e]) => e.readAt + META_AFTER_RUN_MS + META_REREAD_WAIT_MS),
+  );
+  if (!Number.isFinite(due)) return;
+  const wait = Math.max(META_REREAD_WAIT_MS, due - Date.now());
+  expiryTimer = setTimeout(() => {
+    expiryTimer = null;
+    const stale = afterRunEntries().filter(([, entry]) => isExpired(entry));
+    // Joined into one request (D10).
+    if (stale.length > 0) openRunReadWindow();
+    for (const [id] of stale) void fetchOutputMeta(id, { join: true }).catch(() => undefined);
+    scheduleExpiry();
+  }, wait);
+}
+
+/** HEL-2276 D12: a mounted card is handed the new metadata when an Output's columns changed. */
+export function subscribeOutputSchema(
+  outputId: string,
+  listener: (output: Output) => void,
+): () => void {
+  const listeners = schemaListeners.get(outputId) ?? new Set();
+  schemaListeners.set(outputId, listeners.add(listener));
+  return () => {
+    listeners.delete(listener);
+    if (listeners.size === 0) schemaListeners.delete(outputId);
+  };
+}
+
+/** Reads `outputId`'s metadata again now, whatever its age, and hands it to the mounted cards. */
+export function rereadOutputSchema(outputId: string): Promise<Output> {
+  const running = rereading.get(outputId);
+  if (running) return running;
+  const held = cache.get(outputId);
+  if (held?.value !== undefined && !held.scoped) {
+    held.afterRun = true;
+    held.readAt = 0;
+  }
+  openRunReadWindow();
+  const read = fetchOutputMeta(outputId, { join: true })
+    .then((output) => {
+      schemaListeners.get(outputId)?.forEach((listener) => listener(output));
+      return output;
+    })
+    .finally(() => rereading.delete(outputId));
+  rereading.set(outputId, read);
+  return read;
+}
+
+/** `shown` with `schema`, and nothing else changed: its config is the same object (a table's unsaved settings live on
+ *  top of it), and it keeps its refresh number, so it is not adopted as a newly saved config. */
+export function withSchema(shown: Output, schema: Output["schema"]): Output {
+  if (JSON.stringify(shown.schema) === JSON.stringify(schema)) return shown;
+  const next = { ...shown, schema };
+  const seq = refreshDelivered.get(shown);
+  if (seq !== undefined) refreshDelivered.set(next, seq);
+  return next;
+}

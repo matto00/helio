@@ -1,0 +1,324 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=swap.test|otherReaders|PipelineOwnership.cancelled|runReadBatch.notice|pipelineRunMemory.test|openingJoin
+
+FAIL src/features/panels/services/pipelineRunFanout.swap.test.ts
+  ● a leave and a return in the same tick › keeps a run waiting at the gate
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      33 |
+      34 |     const again = await comeBack(id, gap);
+    > 35 |     expect(again.told).toHaveBeenCalledTimes(1);
+         |                        ^
+      36 |   });
+      37 |
+      38 |   it("keeps a success found in the snapshot, still waiting for its event", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.swap.test.ts:35:24)
+
+  ● a leave and a return in the same tick › keeps a success found in the snapshot, still waiting for its event
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      49 |
+      50 |     const again = await comeBack(id, gap);
+    > 51 |     expect(again.told).toHaveBeenCalledTimes(1);
+         |                        ^
+      52 |   });
+      53 |
+      54 |   it("keeps a failed run found in the snapshot, still waiting at the gate", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.swap.test.ts:51:24)
+
+  ● a leave and a return in the same tick › keeps a failed run found in the snapshot, still waiting at the gate
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      64 |
+      65 |     const again = await comeBack(id, gap);
+    > 66 |     expect(again.terminal).toHaveBeenCalledTimes(1);
+         |                            ^
+      67 |   });
+      68 | });
+      69 |
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.swap.test.ts:66:28)
+
+  ● a leave and a return after 100 ms › keeps a run waiting at the gate
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      33 |
+      34 |     const again = await comeBack(id, gap);
+    > 35 |     expect(again.told).toHaveBeenCalledTimes(1);
+         |                        ^
+      36 |   });
+      37 |
+      38 |   it("keeps a success found in the snapshot, still waiting for its event", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.swap.test.ts:35:24)
+
+  ● a leave and a return after 100 ms › keeps a success found in the snapshot, still waiting for its event
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      49 |
+      50 |     const again = await comeBack(id, gap);
+    > 51 |     expect(again.told).toHaveBeenCalledTimes(1);
+         |                        ^
+      52 |   });
+      53 |
+      54 |   it("keeps a failed run found in the snapshot, still waiting at the gate", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.swap.test.ts:51:24)
+
+  ● a leave and a return after 100 ms › keeps a failed run found in the snapshot, still waiting at the gate
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      64 |
+      65 |     const again = await comeBack(id, gap);
+    > 66 |     expect(again.terminal).toHaveBeenCalledTimes(1);
+         |                            ^
+      67 |   });
+      68 | });
+      69 |
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.swap.test.ts:66:28)
+
+FAIL src/features/panels/services/pipelineRunFanout.otherReaders.test.ts
+  ● leaving a dashboard just after a run › leaves the pipeline page's read alone
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "succeeded"
+    Received: "failed"
+
+      71 |     fetchOutputMeta("o-page").catch(() => undefined);
+      72 |     await h.advance(500);
+    > 73 |     expect(store.getState().pipelines.currentPipelineStatus).toBe("succeeded");
+         |                                                              ^
+      74 |     expect(jointReads()).toEqual([]);
+      75 |   });
+      76 |
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.otherReaders.test.ts:73:62)
+
+  ● leaving a dashboard just after a run › leaves the Home shelf's metadata and history reads alone
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    +   "CanceledError",
+        "history",
+    -   "meta",
+      ]
+
+      91 |     );
+      92 |     await h.advance(500);
+    > 93 |     expect(outcome.sort()).toEqual(["history", "meta"]);
+         |                            ^
+      94 |     expect(jointReads()).toEqual([]);
+      95 |   });
+      96 | });
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.otherReaders.test.ts:93:28)
+
+  ● leaving a dashboard while the dashboard is opening › leaves the pipeline page's read alone
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "succeeded"
+    Received: "failed"
+
+      71 |     fetchOutputMeta("o-page").catch(() => undefined);
+      72 |     await h.advance(500);
+    > 73 |     expect(store.getState().pipelines.currentPipelineStatus).toBe("succeeded");
+         |                                                              ^
+      74 |     expect(jointReads()).toEqual([]);
+      75 |   });
+      76 |
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.otherReaders.test.ts:73:62)
+
+  ● leaving a dashboard while the dashboard is opening › leaves the Home shelf's metadata and history reads alone
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    +   "CanceledError",
+        "history",
+    -   "meta",
+      ]
+
+      91 |     );
+      92 |     await h.advance(500);
+    > 93 |     expect(outcome.sort()).toEqual(["history", "meta"]);
+         |                            ^
+      94 |     expect(jointReads()).toEqual([]);
+      95 |   });
+      96 | });
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.otherReaders.test.ts:93:28)
+
+  ● gives a page that did not ask to join its own request, not a card's joined one still in flight
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+    -   "history",
+    -   "meta",
+    +   "CanceledError",
+    +   "CanceledError",
+      ]
+
+      115 |   card.leave();
+      116 |   await h.advance(500);
+    > 117 |   expect(outcome.sort()).toEqual(["history", "meta"]);
+          |                          ^
+      118 | });
+      119 |
+      120 | it("still joins the reads a card asks for", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.otherReaders.test.ts:117:26)
+
+FAIL src/services/runReadBatch.notice.test.ts
+  ● the words go when the reader leaves while the repeated batch is on its way
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      44 |   cancelRunReads(() => true);
+      45 |   await advance(60_000);
+    > 46 |   expect(areUpdatesDelayed()).toBe(false);
+         |                               ^
+      47 | });
+      48 |
+      49 | it("the words go when the repeated batch fails on the network", async () => {
+
+      at Object.<anonymous> (src/services/runReadBatch.notice.test.ts:46:31)
+
+  ● the words go when the repeated batch fails on the network
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      64 |   expect(areUpdatesDelayed()).toBe(true);
+      65 |   await advance(4_000);
+    > 66 |   expect(areUpdatesDelayed()).toBe(false);
+         |                               ^
+      67 | });
+      68 |
+
+      at Object.<anonymous> (src/services/runReadBatch.notice.test.ts:66:31)
+
+FAIL src/features/panels/services/pipelineRunMemory.test.ts
+  ● keeps only the newest few runs of a pipeline
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      10 |   expect(isRunKnown("r99")).toBe(true);
+      11 |   expect(isRunKnown("r92")).toBe(true);
+    > 12 |   expect(isRunKnown("r0")).toBe(false);
+         |                            ^
+      13 | });
+      14 |
+      15 | it("keeps the newest success however many runs fail after it, and each pipeline apart", () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunMemory.test.ts:12:28)
+
+  ● keeps the newest success however many runs fail after it, and each pipeline apart
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        true,
+        true,
+    -   false,
+    +   true,
+      ]
+
+      17 |   rememberObservedRun("q", "other");
+      18 |   for (let i = 0; i < 100; i++) rememberObservedRun("p", `f${i}`, "failed");
+    > 19 |   expect([isRunKnown("ok"), isRunKnown("other"), isRunKnown("f0")]).toEqual([true, true, false]);
+         |                                                                     ^
+      20 | });
+      21 |
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunMemory.test.ts:19:69)
+
+FAIL src/features/panels/insight/usePipelineOwnership.cancelled.test.tsx
+  ● asks again after a cancelled read, and remembers a refused one
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div />[39m
+        [36m<div />[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      37 |   read.mockResolvedValue({ ownerId: "me" } as never);
+      38 |   const second = render();
+    > 39 |   await waitFor(() => expect(second.result.current).toBe(true));
+         |                                                     ^
+      40 |   expect(read).toHaveBeenCalledTimes(2);
+      41 |
+      42 |   resetPipelineOwnership();
+
+      at src/features/panels/insight/usePipelineOwnership.cancelled.test.tsx:39:53
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+
+Test Suites: 5 failed, 2 passed, 7 total
+Tests:       16 failed, 5 passed, 21 total
+Snapshots:   0 total
+Time:        1.876 s, estimated 2 s
+Ran all test suites matching swap.test|otherReaders|PipelineOwnership.cancelled|runReadBatch.notice|pipelineRunMemory.test|openingJoin.

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/pipelines/run-reads-request.schema.json",
+  "title": "RunReadsRequest",
+  "description": "Body of POST /api/run-reads (HEL-2276), at most 256 KiB. Each read stands for one single GET and is answered as it: `rows` for /api/outputs/:outputId/rows (sort and filter are the strings that route takes), `output` for /api/outputs/:outputId, `history` and `insight` for its two sub-routes, `pipeline` for /api/pipelines/:pipelineId. A malformed read is a 400 for the whole request.",
+  "type": "object",
+  "required": ["reads"],
+  "properties": {
+    "reads": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["kind", "outputId", "offset", "limit"],
+            "properties": {
+              "kind": { "const": "rows" },
+              "outputId": { "type": "string", "pattern": "^[A-Za-z0-9-]{1,64}$" },
+              "offset": { "type": "integer" },
+              "limit": { "type": "integer", "maximum": 200 },
+              "sort": { "type": "string" },
+              "filter": { "type": "string" }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": ["kind", "outputId"],
+            "properties": {
+              "kind": { "enum": ["output", "history", "insight"] },
+              "outputId": { "type": "string", "pattern": "^[A-Za-z0-9-]{1,64}$" }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": ["kind", "pipelineId"],
+            "properties": {
+              "kind": { "const": "pipeline" },
+              "pipelineId": { "type": "string", "pattern": "^[A-Za-z0-9-]{1,64}$" }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

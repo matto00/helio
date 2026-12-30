@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/pipelines/run-events-frame.schema.json",
+  "title": "RunEventsFrame",
+  "description": "The `data:` of one server-sent event of POST /api/run-events (HEL-2276). `event: latest-runs` comes once, first: per accessible pipeline its newest succeeded and newest finished run by completion time (one entry when they are the same run, none when nothing has finished), with `ageMs` = server now minus completion. `event: run-status` follows for every finished run, never carrying error text. `event: reopen` asks the client to open a new stream before this one ends. Comment frames (`:`) are sent at once and after 15 s of silence.",
+  "oneOf": [
+    {
+      "title": "latest-runs",
+      "type": "object",
+      "required": ["pipelines"],
+      "properties": {
+        "pipelines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["pipelineId", "runs"],
+            "properties": {
+              "pipelineId": { "type": "string" },
+              "runs": {
+                "type": "array",
+                "maxItems": 2,
+                "items": {
+                  "type": "object",
+                  "required": ["runId", "status", "ageMs"],
+                  "properties": {
+                    "runId": { "type": "string" },
+                    "status": { "enum": ["succeeded", "failed", "dry_run"] },
+                    "ageMs": { "type": "integer", "minimum": 0 }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "title": "run-status",
+      "type": "object",
+      "required": ["pipelineId", "runId", "status"],
+      "properties": {
+        "pipelineId": { "type": "string" },
+        "runId": { "type": "string" },
+        "status": { "enum": ["succeeded", "failed", "dry_run"] }
+      },
+      "additionalProperties": false
+    },
+    {
+      "title": "reopen",
+      "type": "object",
+      "maxProperties": 0
+    }
+  ]
+}

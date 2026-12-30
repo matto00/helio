@@ -76,6 +76,10 @@ database path is cold (section 6), plus ~6-9 ms of evaluation for 500 rows, plus
   costs two requests; HEL-1438 item 2 and `openspec/changes/archive/2026-10-09-panel-remount-row-refetch/design.md`
   (lines 17-18, 156-158) record it as measured-not-fixed, and `probe-premise.md` shows the HEL-1392 burst exhausting the
   120/60 s budget ("Rate limit exceeded" on 3 of 8 panels).
+  _Since HEL-2276 (after this study) the dashboard no longer uses this route:_ the page holds one `POST /api/run-events`
+  stream for all its pipelines, which stays open across runs, and reads what a run changes through `POST /api/run-reads`
+  (`features/panels/services/runEventStream.ts`, `services/runReadBatch.ts`). The pipeline page still uses the
+  per-pipeline route.
 - **Patch-sets.** `POST /api/patch-sets/apply` applies edits sequentially and compensates in reverse order on failure
   (`PatchSetApplyService.scala:45-50,153`); it can create/update/delete pipeline steps
   (`PatchSetApplyForward.scala:92-102`); `PatchSetUndoService` undoes an application; each update/delete target carries

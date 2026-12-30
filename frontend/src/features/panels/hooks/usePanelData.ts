@@ -229,6 +229,8 @@ export function usePanelData(
             : undefined
           : replay?.filter,
         crossFilterEq: explicit ? crossFilterEq : (replay?.crossFilterEq ?? null),
+        // HEL-2276 D10: only the refresh path's read may be joined.
+        refresh: fullReplay,
       }),
     );
     // HEL-1738 D3 -- the queued refresh's request is now pending (`isLoadingMore` true), so the
@@ -260,6 +262,7 @@ export function usePanelData(
                 sort: replay?.sort,
                 filter: replay?.filter,
                 crossFilterEq: null,
+                refresh: fullReplay,
               }),
             );
             lastRequestId = retry.requestId;

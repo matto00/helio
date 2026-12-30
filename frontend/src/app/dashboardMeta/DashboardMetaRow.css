@@ -44,6 +44,24 @@
   flex-shrink: 0;
 }
 
+/* HEL-2276 D11: "Updates delayed", after the refresh time in the line's own muted mono. Empty, it is taken out of the
+   flex flow so its gap does not move anything. */
+.dashboard-meta-row__delayed:empty {
+  position: absolute;
+}
+
+/* The separator only where something precedes the words: the refresh time, or the phone's "View only". */
+.dashboard-meta-row__refresh .dashboard-meta-row__delayed:not(:empty)::before,
+.dashboard-refresh-line__view-only + .dashboard-meta-row__delayed:not(:empty)::before {
+  content: "· ";
+}
+
+/* With no refresh time held, the words take the empty placeholder's place and the button stays at the line's end. */
+.dashboard-refresh-line__text:empty + .dashboard-meta-row__delayed:not(:empty) {
+  flex: 1;
+  order: -1;
+}
+
 .dashboard-meta-row__dot {
   width: 6px;
   height: 6px;

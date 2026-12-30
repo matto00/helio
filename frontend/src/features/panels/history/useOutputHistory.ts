@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 
+import { useJoinsDashboardReads } from "../hooks/dashboardReads";
 import { subscribeToPipelineTerminal } from "../services/pipelineRunFanout";
 import {
   getCachedHistory,
@@ -42,12 +43,15 @@ export function useOutputHistory(
   const key = source ? publicHistoryKey(source.dashboardId, panelId) : outputHistoryKey(outputId);
   const publicDashboardId = source?.dashboardId;
   const publicToken = source?.token;
+  const join = useJoinsDashboardReads();
   const fetcher = useCallback(
     (): Promise<OutputHistory> =>
       publicDashboardId !== undefined
         ? fetchPublicOutputHistory(publicDashboardId, panelId, publicToken)
-        : fetchOutputHistory(outputId),
-    [publicDashboardId, publicToken, panelId, outputId],
+        : join
+          ? fetchOutputHistory(outputId, { join })
+          : fetchOutputHistory(outputId),
+    [publicDashboardId, publicToken, panelId, outputId, join],
   );
 
   const history = useSyncExternalStore(subscribeHistory, () => getCachedHistory(key));
@@ -55,8 +59,8 @@ export function useOutputHistory(
   const forgotten = useSyncExternalStore(subscribeHistory, getForgottenCount);
   useEffect(() => {
     if (!enabled || getCachedHistory(key)) return;
-    loadHistory(key, fetcher).catch(() => undefined);
-  }, [enabled, key, fetcher, forgotten]);
+    loadHistory(key, fetcher, join).catch(() => undefined);
+  }, [enabled, key, fetcher, forgotten, join]);
 
   const refetchedFor = useRef<{ key: string; compare: string | null } | null>(null);
   useEffect(() => {
@@ -65,13 +69,13 @@ export function useOutputHistory(
     if (done && done.key === key && done.compare === expectedCompare) return;
     refetchedFor.current = { key, compare: expectedCompare };
     invalidateHistory(key);
-    loadHistory(key, fetcher).catch(() => undefined);
-  }, [enabled, history, expectedCompare, key, fetcher]);
+    loadHistory(key, fetcher, join).catch(() => undefined);
+  }, [enabled, history, expectedCompare, key, fetcher, join]);
 
   useEffect(() => {
     if (!enabled || isPublic || !pipelineId) return;
-    return subscribeToPipelineTerminal(pipelineId, () => refreshHistory(key, fetcher));
-  }, [enabled, isPublic, pipelineId, key, fetcher]);
+    return subscribeToPipelineTerminal(pipelineId, () => refreshHistory(key, fetcher, join));
+  }, [enabled, isPublic, pipelineId, key, fetcher, join]);
 
   return enabled ? (history ?? null) : null;
 }

@@ -52,6 +52,9 @@ const SKIP = new Set([
   "DashboardLayoutItem", // matches *Payload/*Response variants
   "DashboardAppearance", // matches *Payload/*Response variants
   "PanelAppearance", // matches *Payload/*Response variants
+  "RunEventsFrame", // HEL-2276: a `oneOf` over the three server-sent event bodies of POST /api/run-events, and
+  "RunReadLine", // one NDJSON line of POST /api/run-reads whose `body` is another route's bytes: neither has a case class.
+  // SharedRunApiSpec and DashboardRunEventsAccessSpec validate the real frames and lines against them.
   "PanelAppearancePatch", // HEL-362: UpdatePanelRequest/PanelBatchItem.appearance is a raw
   // JsValue (mirroring `config`), decoded by PanelAppearance.Patch —
   // no matching case class to diff against.

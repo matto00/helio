@@ -128,6 +128,7 @@ function MobileStackPanelBody({ panel, compact }: { panel: Panel; compact?: bool
       neverMaterialized={panelData.neverMaterialized}
       rowsTruncated={panelData.rowsTruncated}
       refresh={panelData.refresh}
+      runRefresh={panelData.queueRefresh}
       mountOwnership={mountOwnership}
     />
   );

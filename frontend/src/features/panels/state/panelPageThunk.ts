@@ -3,6 +3,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { isAxiosError } from "axios";
 
+import { noteRowsColumns } from "./columnWatch";
 import { currentGeneration } from "./outputFreshness";
 import { getOutputMetaCached } from "./outputMetaCache";
 import { fetchPublicPanelRows } from "../../dashboards/services/publicDashboardService";
@@ -72,6 +73,8 @@ export const fetchPanelPage = createAsyncThunk<
      *  `filter.ops` HERE (the single compose point, via `composeOutputRowsFilter`) and never
      *  concatenated into a caller's control ops (C4). */
     crossFilterEq?: CrossFilterEq | null;
+    /** HEL-2276 D10: a refresh (run, poll or button) may join the page's joint read; a person's own query never does. */
+    refresh?: boolean;
   },
   {
     state: RootState;
@@ -86,7 +89,7 @@ export const fetchPanelPage = createAsyncThunk<
 >(
   "panels/fetchPanelPage",
   async (
-    { panelId, dashboardId, outputId, page, pageSize, sort, filter, crossFilterEq },
+    { panelId, dashboardId, outputId, page, pageSize, sort, filter, crossFilterEq, refresh },
     { rejectWithValue, getState },
   ) => {
     const generation = currentGeneration(outputId);
@@ -135,7 +138,16 @@ export const fetchPanelPage = createAsyncThunk<
             { column: crossFilterEq.column, op: "eq", value: crossFilterEq.value },
           ])
         : filter;
-      const result = await getOutputRows(outputId, offset, pageSize, sort, effectiveFilter);
+      const result = await getOutputRows(
+        outputId,
+        offset,
+        pageSize,
+        sort,
+        effectiveFilter,
+        ...(refresh === true ? [true] : []),
+      );
+      // HEL-2276 D12: changed columns re-read the metadata at once.
+      if (page === 0) noteRowsColumns(panelId, outputId, result.columns, refresh === true);
       const hasMore = offset + pageSize < result.total;
       return {
         panelId,

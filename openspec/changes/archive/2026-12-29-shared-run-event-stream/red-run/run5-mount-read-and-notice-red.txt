@@ -1,0 +1,603 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=mountRead|noFact
+
+FAIL src/services/runReadBatch.mountRead.test.ts
+  ● a metadata read made on mount › goes singly while the same read waits in a refused batch, which still repeats
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      53 |     const mount = ask(read);
+      54 |     await advance(0);
+    > 55 |     expect(mount.single).toHaveBeenCalledTimes(1);
+         |                          ^
+      56 |     expect(mount.outcome.value).toBe("single");
+      57 |     expect(refresh.outcome.value).toBeUndefined();
+      58 |
+
+      at Object.<anonymous> (src/services/runReadBatch.mountRead.test.ts:55:26)
+
+  ● a metadata read made on mount › is sent singly at once when the batch it was collected into is refused
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "single"
+    Received: undefined
+
+      72 |     server.requests[0].refuse(429, 20);
+      73 |     await advance(0);
+    > 74 |     expect(mount.outcome.value).toBe("single");
+         |                                 ^
+      75 |     await advance(60_000);
+      76 |     expect(server.requests).toHaveLength(1);
+      77 |   });
+
+      at Object.<anonymous> (src/services/runReadBatch.mountRead.test.ts:74:33)
+
+  ● a metadata read made on mount › does not join a refused batch from a later window either
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "single"
+    Received: undefined
+
+      87 |     const mount = ask(read);
+      88 |     await advance(0);
+    > 89 |     expect(mount.outcome.value).toBe("single");
+         |                                 ^
+      90 |   });
+      91 | });
+      92 |
+
+      at Object.<anonymous> (src/services/runReadBatch.mountRead.test.ts:89:33)
+
+  ● a history read made on mount › goes singly while the same read waits in a refused batch, which still repeats
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      53 |     const mount = ask(read);
+      54 |     await advance(0);
+    > 55 |     expect(mount.single).toHaveBeenCalledTimes(1);
+         |                          ^
+      56 |     expect(mount.outcome.value).toBe("single");
+      57 |     expect(refresh.outcome.value).toBeUndefined();
+      58 |
+
+      at Object.<anonymous> (src/services/runReadBatch.mountRead.test.ts:55:26)
+
+  ● a history read made on mount › is sent singly at once when the batch it was collected into is refused
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "single"
+    Received: undefined
+
+      72 |     server.requests[0].refuse(429, 20);
+      73 |     await advance(0);
+    > 74 |     expect(mount.outcome.value).toBe("single");
+         |                                 ^
+      75 |     await advance(60_000);
+      76 |     expect(server.requests).toHaveLength(1);
+      77 |   });
+
+      at Object.<anonymous> (src/services/runReadBatch.mountRead.test.ts:74:33)
+
+  ● a history read made on mount › does not join a refused batch from a later window either
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "single"
+    Received: undefined
+
+      87 |     const mount = ask(read);
+      88 |     await advance(0);
+    > 89 |     expect(mount.outcome.value).toBe("single");
+         |                                 ^
+      90 |   });
+      91 | });
+      92 |
+
+      at Object.<anonymous> (src/services/runReadBatch.mountRead.test.ts:89:33)
+
+  ● a insight read made on mount › goes singly while the same read waits in a refused batch, which still repeats
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      53 |     const mount = ask(read);
+      54 |     await advance(0);
+    > 55 |     expect(mount.single).toHaveBeenCalledTimes(1);
+         |                          ^
+      56 |     expect(mount.outcome.value).toBe("single");
+      57 |     expect(refresh.outcome.value).toBeUndefined();
+      58 |
+
+      at Object.<anonymous> (src/services/runReadBatch.mountRead.test.ts:55:26)
+
+  ● a insight read made on mount › is sent singly at once when the batch it was collected into is refused
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "single"
+    Received: undefined
+
+      72 |     server.requests[0].refuse(429, 20);
+      73 |     await advance(0);
+    > 74 |     expect(mount.outcome.value).toBe("single");
+         |                                 ^
+      75 |     await advance(60_000);
+      76 |     expect(server.requests).toHaveLength(1);
+      77 |   });
+
+      at Object.<anonymous> (src/services/runReadBatch.mountRead.test.ts:74:33)
+
+  ● a insight read made on mount › does not join a refused batch from a later window either
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "single"
+    Received: undefined
+
+      87 |     const mount = ask(read);
+      88 |     await advance(0);
+    > 89 |     expect(mount.outcome.value).toBe("single");
+         |                                 ^
+      90 |   });
+      91 | });
+      92 |
+
+      at Object.<anonymous> (src/services/runReadBatch.mountRead.test.ts:89:33)
+
+  ● a pipeline summary read made on mount › goes singly while the same read waits in a refused batch, which still repeats
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      53 |     const mount = ask(read);
+      54 |     await advance(0);
+    > 55 |     expect(mount.single).toHaveBeenCalledTimes(1);
+         |                          ^
+      56 |     expect(mount.outcome.value).toBe("single");
+      57 |     expect(refresh.outcome.value).toBeUndefined();
+      58 |
+
+      at Object.<anonymous> (src/services/runReadBatch.mountRead.test.ts:55:26)
+
+  ● a pipeline summary read made on mount › is sent singly at once when the batch it was collected into is refused
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "single"
+    Received: undefined
+
+      72 |     server.requests[0].refuse(429, 20);
+      73 |     await advance(0);
+    > 74 |     expect(mount.outcome.value).toBe("single");
+         |                                 ^
+      75 |     await advance(60_000);
+      76 |     expect(server.requests).toHaveLength(1);
+      77 |   });
+
+      at Object.<anonymous> (src/services/runReadBatch.mountRead.test.ts:74:33)
+
+  ● a pipeline summary read made on mount › does not join a refused batch from a later window either
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "single"
+    Received: undefined
+
+      87 |     const mount = ask(read);
+      88 |     await advance(0);
+    > 89 |     expect(mount.outcome.value).toBe("single");
+         |                                 ^
+      90 |   });
+      91 | });
+      92 |
+
+      at Object.<anonymous> (src/services/runReadBatch.mountRead.test.ts:89:33)
+
+FAIL src/features/panels/services/pipelineRunFanout.mountRead.test.tsx
+  ● Console
+
+    console.error
+      An update to TestComponent inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      45 |       (result) => {
+      46 |         if (request !== latest.current) return;
+    > 47 |         setData(result);
+         |         ^
+      48 |         setError(false);
+      49 |         setLoading(false);
+      50 |       },
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/insight/useInsight.ts:47:9
+
+    console.error
+      An update to TestComponent inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      46 |         if (request !== latest.current) return;
+      47 |         setData(result);
+    > 48 |         setError(false);
+         |         ^
+      49 |         setLoading(false);
+      50 |       },
+      51 |       () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/insight/useInsight.ts:48:9
+
+    console.error
+      An update to TestComponent inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      47 |         setData(result);
+      48 |         setError(false);
+    > 49 |         setLoading(false);
+         |         ^
+      50 |       },
+      51 |       () => {
+      52 |         if (request !== latest.current) return;
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/insight/useInsight.ts:49:9
+
+  ● metadata and history not held yet are not waited for in the refused batch
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 4
+    + Received  + 1
+
+    - Array [
+    -   "history",
+    -   "metadata",
+    - ]
+    + Array []
+
+      57 |   void loadHistory(key, read, true).then(() => answered.push("history"));
+      58 |   await h.advance(0);
+    > 59 |   expect(answered.sort()).toEqual(["history", "metadata"]);
+         |                           ^
+      60 | });
+      61 |
+      62 | const onDashboard = ({ children }: PropsWithChildren) => (
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.mountRead.test.tsx:59:27)
+
+  ● an insight re-read after a run still waits and is repeated, and a second card does not
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      80 |   const second = insight();
+      81 |   await h.advance(0);
+    > 82 |   expect(get).toHaveBeenCalledTimes(1);
+         |               ^
+      83 |   expect(second.result.current.loading).toBe(false);
+      84 |
+      85 |   await act(() => h.advance(20_000));
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.mountRead.test.tsx:82:15)
+
+  ● an insight re-read after a run still waits and is repeated, and a second card does not
+
+    CanceledError: canceled
+
+      20 |
+      21 | export function cancelledError(): Error {
+    > 22 |   return new CanceledError("canceled");
+         |          ^
+      23 | }
+      24 |
+
+      at cancelledError (src/services/runReadErrors.ts:22:10)
+      at drop (src/services/runReadBatch.ts:195:34)
+      at cancelRunReads (src/services/runReadBatch.ts:201:5)
+      at resetRunReadBatch (src/services/runReadBatch.ts:222:3)
+      at Object.<anonymous> (src/features/panels/test/runStreamHarness.ts:71:22)
+
+  ● an insight re-read after a run still waits and is repeated, and a second card does not
+
+    CanceledError: canceled
+
+      20 |
+      21 | export function cancelledError(): Error {
+    > 22 |   return new CanceledError("canceled");
+         |          ^
+      23 | }
+      24 |
+
+      at cancelledError (src/services/runReadErrors.ts:22:10)
+      at drop (src/services/runReadBatch.ts:195:34)
+      at cancelRunReads (src/services/runReadBatch.ts:201:5)
+      at resetRunReadBatch (src/services/runReadBatch.ts:222:3)
+      at Object.<anonymous> (src/features/panels/test/runStreamHarness.ts:71:22)
+
+  ● an insight re-read after a run still waits and is repeated, and a second card does not
+
+    CanceledError: canceled
+
+      20 |
+      21 | export function cancelledError(): Error {
+    > 22 |   return new CanceledError("canceled");
+         |          ^
+      23 | }
+      24 |
+
+      at cancelledError (src/services/runReadErrors.ts:22:10)
+      at drop (src/services/runReadBatch.ts:195:34)
+      at cancelRunReads (src/services/runReadBatch.ts:201:5)
+      at resetRunReadBatch (src/services/runReadBatch.ts:222:3)
+      at Object.<anonymous> (src/features/panels/test/runStreamHarness.ts:71:22)
+
+  ● an insight re-read after a run still waits and is repeated, and a second card does not
+
+    CanceledError: canceled
+
+      20 |
+      21 | export function cancelledError(): Error {
+    > 22 |   return new CanceledError("canceled");
+         |          ^
+      23 | }
+      24 |
+
+      at cancelledError (src/services/runReadErrors.ts:22:10)
+      at drop (src/services/runReadBatch.ts:195:34)
+      at cancelRunReads (src/services/runReadBatch.ts:201:5)
+      at resetRunReadBatch (src/services/runReadBatch.ts:222:3)
+      at Object.<anonymous> (src/features/panels/test/runStreamHarness.ts:71:22)
+
+  ● an insight re-read after a run still waits and is repeated, and a second card does not
+
+    CanceledError: canceled
+
+      20 |
+      21 | export function cancelledError(): Error {
+    > 22 |   return new CanceledError("canceled");
+         |          ^
+      23 | }
+      24 |
+
+      at cancelledError (src/services/runReadErrors.ts:22:10)
+      at drop (src/services/runReadBatch.ts:195:34)
+      at cancelRunReads (src/services/runReadBatch.ts:201:5)
+      at resetRunReadBatch (src/services/runReadBatch.ts:222:3)
+      at Object.<anonymous> (src/features/panels/test/runStreamHarness.ts:71:22)
+
+  ● an insight re-read after a run still waits and is repeated, and a second card does not
+
+    CanceledError: canceled
+
+      20 |
+      21 | export function cancelledError(): Error {
+    > 22 |   return new CanceledError("canceled");
+         |          ^
+      23 | }
+      24 |
+
+      at cancelledError (src/services/runReadErrors.ts:22:10)
+      at drop (src/services/runReadBatch.ts:195:34)
+      at cancelRunReads (src/services/runReadBatch.ts:201:5)
+      at resetRunReadBatch (src/services/runReadBatch.ts:222:3)
+      at Object.<anonymous> (src/features/panels/test/runStreamHarness.ts:71:22)
+
+  ● an insight re-read after a run still waits and is repeated, and a second card does not
+
+    CanceledError: canceled
+
+      20 |
+      21 | export function cancelledError(): Error {
+    > 22 |   return new CanceledError("canceled");
+         |          ^
+      23 | }
+      24 |
+
+      at cancelledError (src/services/runReadErrors.ts:22:10)
+      at drop (src/services/runReadBatch.ts:195:34)
+      at cancelRunReads (src/services/runReadBatch.ts:201:5)
+      at resetRunReadBatch (src/services/runReadBatch.ts:222:3)
+      at Object.<anonymous> (src/features/panels/test/runStreamHarness.ts:71:22)
+
+  ● an insight re-read after a run still waits and is repeated, and a second card does not
+
+    CanceledError: canceled
+
+      20 |
+      21 | export function cancelledError(): Error {
+    > 22 |   return new CanceledError("canceled");
+         |          ^
+      23 | }
+      24 |
+
+      at cancelledError (src/services/runReadErrors.ts:22:10)
+      at drop (src/services/runReadBatch.ts:195:34)
+      at cancelRunReads (src/services/runReadBatch.ts:201:5)
+      at resetRunReadBatch (src/services/runReadBatch.ts:222:3)
+      at Object.<anonymous> (src/features/panels/test/runStreamHarness.ts:71:22)
+
+FAIL src/app/dashboardMeta/UpdatesDelayedNotice.noFact.test.tsx
+  ● the desktop meta row shows it with room for every fact
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "status"
+
+    Here are the accessible roles:
+
+      paragraph:
+
+      Name "3 panels":
+      [36m<p[39m
+        [33mclass[39m=[32m"dashboard-meta-row__facts"[39m
+        [33mtitle[39m=[32m"3 panels"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"dashboard-meta-row__facts"[39m
+          [33mtitle[39m=[32m"3 panels"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"dashboard-meta-row__fact"[39m
+          [36m>[39m
+            [0m3 panels[0m
+          [36m</span>[39m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      46 |     />,
+      47 |   );
+    > 48 |   expect(screen.getByRole("status")).toBeEmptyDOMElement();
+         |                 ^
+      49 |   delay();
+      50 |   expect(screen.getByRole("status")).toHaveTextContent("Updates delayed");
+      51 | });
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at src/app/dashboardMeta/UpdatesDelayedNotice.noFact.test.tsx:48:17
+
+  ● the desktop meta row shows it at the panel-count-only tier
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "status"
+
+    Here are the accessible roles:
+
+      paragraph:
+
+      Name "3 panels":
+      [36m<p[39m
+        [33mclass[39m=[32m"dashboard-meta-row__facts"[39m
+        [33mtitle[39m=[32m"3 panels"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"dashboard-meta-row__facts"[39m
+          [33mtitle[39m=[32m"3 panels"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"dashboard-meta-row__fact"[39m
+          [36m>[39m
+            [0m3 panels[0m
+          [36m</span>[39m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      46 |     />,
+      47 |   );
+    > 48 |   expect(screen.getByRole("status")).toBeEmptyDOMElement();
+         |                 ^
+      49 |   delay();
+      50 |   expect(screen.getByRole("status")).toHaveTextContent("Updates delayed");
+      51 | });
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at src/app/dashboardMeta/UpdatesDelayedNotice.noFact.test.tsx:48:17
+
+  ● the phone line shows it in the reserved slot, outside anything hidden from a screen reader
+
+    TestingLibraryElementError: Unable to find an element with the text: Updates delayed. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"dashboard-refresh-line"[39m
+          [33mdata-reserved[39m=[32m"true"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"dashboard-refresh-line__text"[39m
+          [36m/>[39m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      65 |   );
+      66 |   delay();
+    > 67 |   const words = screen.getByText("Updates delayed");
+         |                        ^
+      68 |   expect(words).toHaveAttribute("role", "status");
+      69 |   expect(words.closest('[aria-hidden="true"]')).toBeNull();
+      70 | });
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/app/dashboardMeta/UpdatesDelayedNotice.noFact.test.tsx:67:24)
+
+Test Suites: 3 failed, 3 total
+Tests:       17 failed, 1 passed, 18 total
+Snapshots:   0 total
+Time:        0.975 s
+Ran all test suites matching mountRead|noFact.

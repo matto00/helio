@@ -1,0 +1,359 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=dashboardReads|useDashboardMeta|outputMetaCache.afterRun|runReadBatch|pipelineRunFanout.fallback|pipelineRunFanout.test|pipelineRunFanout.snapshot|readLines.test|runRefreshWiring
+
+FAIL src/features/panels/services/pipelineRunFanout.fallback.test.ts
+  ● an answer that is not an event stream › counts as a failure, as a page served in its place would
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   "html",
+    - ]
+    + Array []
+
+      65 |       await h.advance(wait);
+      66 |     }
+    > 67 |     expect(h.server.latestReads).toEqual(["html"]);
+         |                                  ^
+      68 |   });
+      69 | });
+      70 |
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.fallback.test.ts:67:34)
+
+FAIL src/features/panels/hooks/useDashboardMeta.test.tsx
+  ● useDashboardMeta › (a) the mount read wins: it reads getPipelineById on mount, never a held/stale summary
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: "o1", {"join": true}
+    Received: "o1"
+
+    Number of calls: 1
+
+      91 |     expect(getPipeline).toHaveBeenCalledTimes(1);
+      92 |     expect(getPipeline).toHaveBeenCalledWith("pl-o1", { join: true });
+    > 93 |     expect(fetchOutput).toHaveBeenCalledWith("o1", { join: true });
+         |                         ^
+      94 |     expect(result.current.sources).toEqual(["Orders"]);
+      95 |   });
+      96 |
+
+      at Object.<anonymous> (src/features/panels/hooks/useDashboardMeta.test.tsx:93:25)
+
+FAIL src/features/panels/hooks/dashboardReads.test.tsx
+  ● the metadata re-read after a run
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    - Expected
+    + Received
+
+      "o",
+      Object {
+    -   "join": true,
+    +   "join": false,
+      },
+
+    Number of calls: 1
+
+      46 |   renderHook(() => usePanelRunRefresh("o", jest.fn()), { wrapper: onDashboard });
+      47 |   act(() => jest.mocked(subscribeToPipelineSucceeded).mock.calls[0][1]());
+    > 48 |   expect(meta).toHaveBeenCalledWith("o", { join: true });
+         |                ^
+      49 |   expect(useOutputMeta).toHaveBeenCalledWith("o");
+      50 | });
+      51 |
+
+      at Object.<anonymous> (src/features/panels/hooks/dashboardReads.test.tsx:48:16)
+
+  ● a story's roles
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    - Expected
+    + Received
+
+      "o",
+      Object {
+    -   "join": true,
+    +   "join": false,
+      },
+
+    Number of calls: 1
+
+      53 |   const members = [makeOutputPanel({ id: "p", dashboardId: "d", config: { outputId: "o" } })];
+      54 |   renderHook(() => useStoryRoles(members), { wrapper: onDashboard });
+    > 55 |   expect(meta).toHaveBeenCalledWith("o", { join: true });
+         |                ^
+      56 | });
+      57 |
+      58 | it("a card's history, and not the same hook on another page", () => {
+
+      at Object.<anonymous> (src/features/panels/hooks/dashboardReads.test.tsx:55:16)
+
+  ● a card's history, and not the same hook on another page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 0
+
+      Array [
+        Array [
+          "o",
+    -     Object {
+    -       "join": true,
+    -     },
+        ],
+      ]
+
+      59 |   const read = () => useOutputHistory("o", "panel", undefined, undefined, true, null);
+      60 |   renderHook(read, { wrapper: onDashboard });
+    > 61 |   expect(history.mock.calls).toEqual([["o", { join: true }]]);
+         |                              ^
+      62 |   history.mockClear();
+      63 |   resetHistoryCache();
+      64 |   renderHook(read);
+
+      at Object.<anonymous> (src/features/panels/hooks/dashboardReads.test.tsx:61:30)
+
+FAIL src/features/panels/ui/runRefreshWiring.test.tsx
+  ● the desktop card queues the refresh a finished run asks for
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      91 |   });
+      92 |   await act(async () => mockRunCallbacks[mockRunCallbacks.length - 1]());
+    > 93 |   expect(mockQueueRefresh).toHaveBeenCalledTimes(1);
+         |                            ^
+      94 |   expect(mockRefresh).not.toHaveBeenCalled();
+      95 | });
+      96 |
+
+      at src/features/panels/ui/runRefreshWiring.test.tsx:93:28
+
+  ● the phone stack queues the refresh a finished run asks for
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      91 |   });
+      92 |   await act(async () => mockRunCallbacks[mockRunCallbacks.length - 1]());
+    > 93 |   expect(mockQueueRefresh).toHaveBeenCalledTimes(1);
+         |                            ^
+      94 |   expect(mockRefresh).not.toHaveBeenCalled();
+      95 | });
+      96 |
+
+      at src/features/panels/ui/runRefreshWiring.test.tsx:93:28
+
+  ● a story member queues the refresh a finished run asks for
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      91 |   });
+      92 |   await act(async () => mockRunCallbacks[mockRunCallbacks.length - 1]());
+    > 93 |   expect(mockQueueRefresh).toHaveBeenCalledTimes(1);
+         |                            ^
+      94 |   expect(mockRefresh).not.toHaveBeenCalled();
+      95 | });
+      96 |
+
+      at src/features/panels/ui/runRefreshWiring.test.tsx:93:28
+
+FAIL src/services/runReadBatch.test.ts
+  ● a refused batch (429) › adds up to 20 % of jitter to the time the server names, and waits 1 s when it names none
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 2
+    Received array:  [{"answer": [Function answer], "init": {"body": "{\"reads\":[{\"kind\":\"output\",\"outputId\":\"a\"}]}", "credentials": "include", "headers": {"Content-Type": "application/json", "X-Helio-Requested-With": "1"}, "method": "POST", "signal": {}}, "reads": [{"kind": "output", "outputId": "a"}], "refuse": [Function refuse], "signal": {}, "url": "/api/run-reads"}, {"answer": [Function answer], "init": {"body": "{\"reads\":[{\"kind\":\"output\",\"outputId\":\"a\"}]}", "credentials": "include", "headers": {"Content-Type": "application/json", "X-Helio-Requested-With": "1"}, "method": "POST", "signal": {}}, "reads": [{"kind": "output", "outputId": "a"}], "refuse": [Function refuse], "signal": {}, "url": "/api/run-reads"}]
+
+      229 |     await refusedOnce(5);
+      230 |     await advance(5_999);
+    > 231 |     expect(server.requests).toHaveLength(1);
+          |                             ^
+      232 |     await advance(1);
+      233 |     expect(server.requests).toHaveLength(2);
+      234 |     jest.mocked(Math.random).mockReturnValue(0);
+
+      at Object.<anonymous> (src/services/runReadBatch.test.ts:231:29)
+
+  ● a refused batch (429) › sends the reads singly when the request itself is refused as malformed, and joins the next again
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "single a"
+    Received: undefined
+
+      246 |     server.requests[0].refuse(400);
+      247 |     await advance(0);
+    > 248 |     expect(first.outcome.value).toBe("single a");
+          |                                 ^
+      249 |     openRunReadWindow();
+      250 |     ask("b");
+      251 |     await advance(50);
+
+      at Object.<anonymous> (src/services/runReadBatch.test.ts:248:33)
+
+  ● a refused batch (429) › answers both askers when two batches holding the same read are refused
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        "A",
+    -   "A",
+    +   undefined,
+      ]
+
+      266 |     server.requests[2].answer([[0, 200, "A"]]);
+      267 |     await advance(0);
+    > 268 |     expect([first.outcome.value, second.outcome.value]).toEqual(["A", "A"]);
+          |                                                         ^
+      269 |   });
+      270 |
+      271 |   it("is repeated once per Retry-After while refused for 12 s, and no more", async () => {
+
+      at Object.<anonymous> (src/services/runReadBatch.test.ts:268:57)
+
+FAIL src/features/panels/services/pipelineRunFanout.test.ts
+  ● a session reset with cards still mounted (HEL-2276) › closes the old stream and the one that was replacing it
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   true,
+    +   false,
+        true,
+      ]
+
+      90 |     expect(h.server.streams.map((s) => s.aborted())).toEqual([false, false]);
+      91 |     resetOutputFreshness();
+    > 92 |     expect(h.server.streams.map((s) => s.aborted())).toEqual([true, true]);
+         |                                                      ^
+      93 |   });
+      94 |
+      95 |   it("asks for a stream again for what is still watched", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.test.ts:92:54)
+
+  ● a session reset with cards still mounted (HEL-2276) › asks for a stream again for what is still watched
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 2
+    Received length: 1
+    Received array:  [{"aborted": [Function aborted], "accept": [Function accept], "close": [Function close], "drop": [Function drop], "ids": ["still-watched"], "push": [Function push], "raw": [Function raw], "refuse": [Function refuse], "signal": {}}]
+
+       97 |     resetOutputFreshness();
+       98 |     await h.settled();
+    >  99 |     expect(h.server.streams).toHaveLength(2);
+          |                              ^
+      100 |     expect(h.server.lastStream().ids).toEqual(["still-watched"]);
+      101 |   });
+      102 | });
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.test.ts:99:30)
+
+FAIL src/features/panels/services/pipelineRunFanout.snapshot.test.ts
+  ● the order of a snapshot's runs (D8) › leaves the newest run as the one known last, whatever order the server names them in
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "newer"
+    Received: "older"
+
+      114 |     );
+      115 |     await h.settle();
+    > 116 |     expect(getObservedRunId(id)).toBe("newer");
+          |                                  ^
+      117 |   });
+      118 | });
+      119 |
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.snapshot.test.ts:116:34)
+
+FAIL src/features/panels/state/outputMetaCache.afterRun.test.ts
+  ● hands a card a changed schema under the same refresh number and the same config
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      56 |   expect(next.schema).toEqual([{ name: "added", type: "string" }]);
+      57 |   expect(next.config).toBe(shown.config);
+    > 58 |   expect(refreshSeqOf(next)).toBe(refreshSeqOf(shown));
+         |                              ^
+      59 |   expect(withSchema(next, next.schema)).toBe(next);
+      60 | });
+      61 |
+
+      at Object.<anonymous> (src/features/panels/state/outputMetaCache.afterRun.test.ts:58:30)
+
+FAIL src/services/runReadBatch.mountRead.test.ts
+  ● splits one read two asked for when refused: the mount goes singly, the re-read is repeated
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "single"
+    Received: undefined
+
+      100 |   server.requests[0].refuse(429, 5);
+      101 |   await advance(0);
+    > 102 |   expect(mount.outcome.value).toBe("single");
+          |                               ^
+      103 |   expect(refresh.outcome.value).toBeUndefined();
+      104 |   await advance(5_000);
+      105 |   server.requests[1].answer([[0, 200, "joint"]]);
+
+      at Object.<anonymous> (src/services/runReadBatch.mountRead.test.ts:102:31)
+
+FAIL src/services/readLines.test.ts
+  ● joins a character split over two chunks
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "{\"name\":\"Zoë 中\"}",
+    +   "{\"name\":\"Zo�� ���\"}",
+      ]
+
+      14 |   const lines: string[] = [];
+      15 |   await readLines(body, (line) => lines.push(line));
+    > 16 |   expect(lines).toEqual(['{"name":"Zoë 中"}']);
+         |                 ^
+      17 | });
+      18 |
+
+      at Object.<anonymous> (src/services/readLines.test.ts:16:17)
+
+
+Test Suites: 10 failed, 3 passed, 13 total
+Tests:       17 failed, 87 passed, 104 total
+Snapshots:   0 total
+Time:        1.908 s, estimated 2 s
+Ran all test suites matching dashboardReads|useDashboardMeta|outputMetaCache.afterRun|runReadBatch|pipelineRunFanout.fallback|pipelineRunFanout.test|pipelineRunFanout.snapshot|readLines.test|runRefreshWiring.

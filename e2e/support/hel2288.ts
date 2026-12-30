@@ -52,7 +52,7 @@ export function record(page: Page): Recorder {
   let last = Date.now();
   page.on("request", (r) => {
     const url = new URL(r.url());
-    // The run-events stream reconnects on its own clock, so it is not part of a walk's count.
+    // The run streams (the pipeline page's own and the page-wide one) reconnect on their own clock: not part of a count.
     if (!COUNTED.test(url.pathname) || url.pathname.endsWith("/run-events")) return;
     last = Date.now();
     seen.push({ line: normalise(r.method(), url), method: r.method(), url });
@@ -216,7 +216,7 @@ export async function walk(page: Page, pipelineId: string, requests: Recorder): 
   // The desktop editor's only way to save a draft; the run it asks for is a read the user requested.
   // The page opens the run stream just before it sends the save. A fast run can finish before the stream is connected, and
   // then one of the two run-history reads never happens. The save is held until the stream has answered.
-  const streaming = page.waitForResponse(/\/run-events(\?|$)/);
+  const streaming = page.waitForResponse(/\/api\/pipelines\/[^/]+\/run-events(\?|$)/);
   await page.route(/\/draft\/save$/, async (route) => {
     await streaming;
     await route.continue();

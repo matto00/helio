@@ -4,6 +4,7 @@
 // to the same Output left behind, so an Output the caller owns is never read through the narrower route.
 
 import type { Panel } from "../types/panel";
+import { setDashboardOpening } from "../../../services/openingReads";
 import { scopeOutputToPanel, unscopeOutput } from "./outputMetaCache";
 import { getOutputId } from "./panelNarrowing";
 
@@ -12,6 +13,8 @@ export function applyPanelReadScopes(
   dashboardId: string,
   nonOwned: boolean,
 ): void {
+  // HEL-2276 D10: the cards of the user's own dashboard make their first reads in one request.
+  setDashboardOpening(!nonOwned);
   for (const panel of panels) {
     const outputId = getOutputId(panel);
     if (outputId === null) continue;

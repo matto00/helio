@@ -16,6 +16,7 @@ import {
 } from "@playwright/test";
 
 import { CSRF_HEADER, registerAndLogin } from "./auth";
+import { ageSeededRuns } from "./runRecords";
 
 export const VIEWPORT = { width: 1440, height: 900 };
 export const AUTH = { prefix: "hel1575", displayName: "HEL-1575", isolate: true } as const;
@@ -92,6 +93,7 @@ export async function seedWorkspace(
     sources[name] = source.id;
     panels[name] = { tableId: table.id, noteId: note.id };
   }
+  await ageSeededRuns(request);
   return { dashboards, pipelines, sources, panels };
 }
 
@@ -99,7 +101,15 @@ export function recorder(page: Page) {
   const log: string[] = [];
   page.on("request", (r) => {
     const url = new URL(r.url());
-    if (url.pathname.startsWith("/api/")) log.push(`${r.method()} ${url.pathname}`);
+    if (!url.pathname.startsWith("/api/")) return;
+    log.push(`${r.method()} ${url.pathname}`);
+    // A read carried by the joint request counts as that read, so "no rows request" still means none.
+    if (url.pathname === "/api/run-reads") {
+      const { reads } = r.postDataJSON() as { reads: { kind: string; outputId: string }[] };
+      for (const read of reads) {
+        if (read.kind === "rows") log.push(`GET /api/outputs/${read.outputId}/rows`);
+      }
+    }
   });
   return {
     mark: () => log.length,
@@ -284,14 +294,15 @@ export async function openOtherDevice(context: BrowserContext): Promise<Page> {
   return second;
 }
 
-/** Row windows are reused on a return only once the client knows the pipeline's latest run (the baseline a
- *  `runs/latest` read records, which a card that is unmounted first aborts). So a fixture that skims through
- *  tabs waits for that read before leaving each one; a user skimming faster than that simply refetches. */
+/** Row windows are reused on a return only once the client knows the pipeline's latest run (the baseline the run
+ *  stream's first `latest-runs` frame records; a stream left before it is accepted records none). So a fixture that
+ *  skims through tabs waits for that stream before leaving each one; a user skimming faster than that simply refetches. */
 export function trackRunBaselines(page: Page) {
   const seen = new Set<string>();
   page.on("response", (r) => {
-    const match = /\/api\/pipelines\/([^/]+)\/runs\/latest$/.exec(new URL(r.url()).pathname);
-    if (match) seen.add(match[1]);
+    if (new URL(r.url()).pathname !== "/api/run-events") return;
+    const body = r.request().postDataJSON() as { pipelineIds: string[] };
+    body.pipelineIds.forEach((id) => seen.add(id));
   });
   return async (pipelineId: string) => {
     await expect.poll(() => seen.has(pipelineId), { timeout: 15_000 }).toBe(true);

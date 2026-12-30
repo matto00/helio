@@ -2,6 +2,7 @@
 import { invalidateOutput, invalidatePipeline } from "../../panels/state/outputFreshness";
 import { noteOutputSettingsSaved } from "../../panels/state/outputSettingsSaved";
 import { httpClient } from "../../../services/httpClient";
+import { runReadGet } from "../../../services/runReadBatch";
 import type {
   AssertionStatus,
   CreateOutputPayload,
@@ -45,9 +46,17 @@ export async function createOutput(
   return normalizeOutput(response.data);
 }
 
-export async function getOutputById(outputId: string): Promise<Output> {
-  const response = await httpClient.get<Output>(`/api/outputs/${outputId}`);
-  return normalizeOutput(response.data);
+export function getOutputById(outputId: string, options: { join?: boolean } = {}): Promise<Output> {
+  // HEL-2276 D10: a dashboard card's read (`join`) goes in one request with the page's other reads.
+  return runReadGet(
+    { kind: "output", outputId },
+    async () => {
+      const response = await httpClient.get<Output>(`/api/outputs/${outputId}`);
+      return normalizeOutput(response.data);
+    },
+    (body) => normalizeOutput(body as Output),
+    options.join === true,
+  );
 }
 
 export async function updateOutput(
@@ -221,20 +230,37 @@ export async function getDistinctValues(
   return response.data;
 }
 
-export async function getOutputRows(
+export function getOutputRows(
   outputId: string,
   offset = 0,
   limit = 50,
   sort?: OutputRowsSort,
   filter?: OutputRowsFilter,
+  /** HEL-2276 D10: true only for a refresh, which may wait in a joined read; a read a person starts goes singly. */
+  joinable = false,
 ): Promise<FetchOutputRowsResult> {
   const params: Record<string, string | number> = { offset, limit };
   if (sort) params.sort = `${sort.column}:${sort.direction}`;
   if (isFilterActive(filter)) params.filter = JSON.stringify(filter);
-  const response = await httpClient.get<FetchOutputRowsResult>(`/api/outputs/${outputId}/rows`, {
-    params,
-  });
-  return response.data;
+  const single = async () => {
+    const response = await httpClient.get<FetchOutputRowsResult>(`/api/outputs/${outputId}/rows`, {
+      params,
+    });
+    return response.data;
+  };
+  return runReadGet(
+    {
+      kind: "rows",
+      outputId,
+      offset,
+      limit,
+      sort: params.sort as string | undefined,
+      filter: params.filter as string | undefined,
+    },
+    single,
+    (body) => body as FetchOutputRowsResult,
+    joinable,
+  );
 }
 
 export async function getNodeCapabilities(

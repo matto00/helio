@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/pipelines/run-reads-line.schema.json",
+  "title": "RunReadLine",
+  "description": "One NDJSON line of the POST /api/run-reads response (HEL-2276), one per read, in the order the reads complete. `index` is the read's place in the request. `status` and `body` are what the single GET answers this caller; a read that took 20 s is 503, and `body` is then {message}.",
+  "type": "object",
+  "required": ["index", "status", "body"],
+  "properties": {
+    "index": { "type": "integer", "minimum": 0, "maximum": 99 },
+    "status": { "type": "integer", "minimum": 200, "maximum": 599 },
+    "body": {}
+  },
+  "additionalProperties": false
+}

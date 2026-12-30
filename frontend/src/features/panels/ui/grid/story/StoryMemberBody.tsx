@@ -79,6 +79,7 @@ export const StoryMemberBody = React.memo(function StoryMemberBody({
         neverMaterialized={panelData.neverMaterialized}
         rowsTruncated={panelData.rowsTruncated}
         refresh={panelData.refresh}
+        runRefresh={panelData.queueRefresh}
         mountOwnership={mountOwnership}
         onDataPointSelect={inspect.handleDataPointSelect}
       />

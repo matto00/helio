@@ -1,3 +1,8 @@
+import {
+  isRunReadWindowOpen,
+  openRunReadWindow,
+  waitsForRepeat,
+} from "../../../services/runReadBatch";
 import { getSessionEpoch } from "../../../shared/session/sessionEpoch";
 import { registerSessionReset } from "../../../shared/session/sessionReset";
 import type { OutputHistory } from "./outputHistoryService";
@@ -18,8 +23,10 @@ let forgottenCount = 0;
  *  can read the pre-run head; one delayed retry covers that window. */
 export const HISTORY_RETRY_DELAY_MS = 1500;
 
+const OUTPUT_KEY = "output:";
+
 export function outputHistoryKey(outputId: string): string {
-  return `output:${outputId}`;
+  return `${OUTPUT_KEY}${outputId}`;
 }
 
 export function publicHistoryKey(dashboardId: string, panelId: string): string {
@@ -30,16 +37,28 @@ export function getCachedHistory(key: string): OutputHistory | undefined {
   return values.get(key);
 }
 
+/** Dashboard cards' joined loads still in flight: leaving the dashboard may cancel one. */
+const joinedInFlight = new WeakSet<Promise<OutputHistory>>();
+
+/** `join`: the fetcher's read may join the page's joint request (a dashboard card's). A caller that does not join is
+ *  never handed such a load still in flight. */
 export function loadHistory(
   key: string,
   fetcher: () => Promise<OutputHistory>,
+  join = false,
 ): Promise<OutputHistory> {
   const existing = promises.get(key);
-  if (existing) return existing;
+  // Nor is a mount with nothing to show handed one that waits out a refusal.
+  const waiting =
+    !values.has(key) &&
+    key.startsWith(OUTPUT_KEY) &&
+    waitsForRepeat({ kind: "history", outputId: key.slice(OUTPUT_KEY.length) });
+  if (existing && (!joinedInFlight.has(existing) || (join && !waiting))) return existing;
   const generation = generations.get(key) ?? 0;
   const epoch = getSessionEpoch();
   const promise = fetcher().then(
     (value) => {
+      joinedInFlight.delete(promise);
       // HEL-1634: a load that started in an earlier session never lands in this one.
       if ((generations.get(key) ?? 0) === generation && epoch === getSessionEpoch()) {
         values.set(key, value);
@@ -52,6 +71,7 @@ export function loadHistory(
       throw error;
     },
   );
+  if (join) joinedInFlight.add(promise);
   promises.set(key, promise);
   return promise;
 }
@@ -80,7 +100,11 @@ export function getForgottenCount(): number {
 
 /** A pipeline run just reached a terminal state: refetch, and if the head did not advance (the
  *  history write may land just after the event), retry once after `HISTORY_RETRY_DELAY_MS`. */
-export function refreshHistory(key: string, fetcher: () => Promise<OutputHistory>): void {
+export function refreshHistory(
+  key: string,
+  fetcher: () => Promise<OutputHistory>,
+  join = false,
+): void {
   const before = values.get(key)?.current?.capturedAt ?? null;
   invalidateHistory(key);
   const pending = retryTimers.get(key);
@@ -89,7 +113,9 @@ export function refreshHistory(key: string, fetcher: () => Promise<OutputHistory
     retryTimers.delete(key);
   }
   const epoch = getSessionEpoch();
-  loadHistory(key, fetcher).then(
+  // HEL-2276 D10: a dashboard's run refresh joins its reads, and so does its delayed retry.
+  const joined = isRunReadWindowOpen();
+  loadHistory(key, fetcher, join).then(
     (value) => {
       if (epoch !== getSessionEpoch()) return;
       if ((value.current?.capturedAt ?? null) !== before) return;
@@ -98,7 +124,8 @@ export function refreshHistory(key: string, fetcher: () => Promise<OutputHistory
         setTimeout(() => {
           retryTimers.delete(key);
           invalidateHistory(key);
-          loadHistory(key, fetcher).catch(() => undefined);
+          if (joined) openRunReadWindow();
+          loadHistory(key, fetcher, join).catch(() => undefined);
         }, HISTORY_RETRY_DELAY_MS),
       );
     },
@@ -130,6 +157,8 @@ registerSessionReset("outputHistoryCache", {
     "features/panels/history/outputHistoryCache.ts#values",
     "features/panels/history/outputHistoryCache.ts#generations",
     "features/panels/history/outputHistoryCache.ts#retryTimers",
+    // Weak: it holds only loads that `promises` (cleared here) or a caller still holds.
+    "features/panels/history/outputHistoryCache.ts#joinedInFlight",
   ],
   reset: clearForSessionEnd,
 });

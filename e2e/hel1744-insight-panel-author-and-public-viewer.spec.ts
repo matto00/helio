@@ -284,6 +284,9 @@ for (const theme of ["light", "dark"] as const) {
         let insightReads = 0;
         page.on("request", (r) => {
           if (r.url().includes(`/api/outputs/${insight.id}/insight`)) insightReads += 1;
+          // After a run the read is carried by the joint request.
+          const post = r.url().endsWith("/api/run-reads") ? (r.postData() ?? "") : "";
+          if (post.includes(`{"kind":"insight","outputId":"${insight.id}"}`)) insightReads += 1;
         });
         const rowsBeforeRun = rowsRequests;
         const readsBeforeRun = insightReads;

@@ -2,17 +2,16 @@ package com.helio.api.routes.pipelines
 
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
-import org.apache.pekko.actor.{ActorRef, Status => ActorStatus}
-import org.apache.pekko.stream.{CompletionStrategy, Materializer, OverflowStrategy}
+import org.apache.pekko.actor.{Status => ActorStatus}
+import org.apache.pekko.stream.{ActorAttributes, CompletionStrategy, Materializer, OverflowStrategy, StreamSubscriptionTimeoutTerminationMode}
 import org.apache.pekko.NotUsed
-import org.apache.pekko.stream.scaladsl.Source
+import org.apache.pekko.stream.scaladsl.{Keep, Sink, Source}
 import org.apache.pekko.util.ByteString
 import spray.json._
 
 import java.util.concurrent.ConcurrentHashMap
-import java.util.{Set => JSet}
-import scala.jdk.CollectionConverters._
 import scala.collection.mutable
+import scala.concurrent.duration.DurationInt
 
 
 /** HEL-913 R15: `nodeKind` is the explicit wire discriminator distinguishing a `nodeId` that
@@ -67,6 +66,14 @@ object RunStatusEvent {
 }
 
 
+/** HEL-2276: one subscription to many pipelines. `source` yields each finished run with its pipeline id and stays open
+ *  across runs. `remove` takes one pipeline out; `close` takes out all of them and completes the source. */
+final class SharedRunSubscription private[pipelines] (
+    val source: Source[(String, RunStatusEvent), NotUsed],
+    val remove: String => Unit,
+    val close: () => Unit
+)
+
 /**
  * In-memory publish/subscribe channel for pipeline run-status events, optionally fanned out
  * across backend instances via a [[PipelineRunNotifyBus]] (HEL-1168 design.md D5-D7).
@@ -74,13 +81,18 @@ object RunStatusEvent {
  * Every live subscriber for a pipelineId receives every event published for that pipeline id
  * -- HEL-1168 replaced the earlier single-`ActorRef`-per-pipeline map (an unconditional
  * `put` overwrite that silently starved every subscriber but the most recently registered one)
- * with a `Set[ActorRef]` per pipeline id.
+ * with a set of subscribers per pipeline id ([[RunSubscriberMap]]).
  */
 final class PipelineRunRegistry(eventBus: PipelineRunNotifyBus = null)(implicit system: ActorSystem[_]) {
   private implicit val mat: Materializer = Materializer(system.classicSystem)
 
-  // pipelineId -> the set of actor refs from every currently-subscribed Source.actorRef.
-  private val refs = new ConcurrentHashMap[String, JSet[ActorRef]]()
+  // pipelineId -> every subscriber of that pipeline, single-pipeline and shared. The only record of who is listening.
+  private val refs = new RunSubscriberMap
+
+  // HEL-2276: events a shared stream may hold for a slow reader before it is failed (never dropped silently).
+  private val SharedBufferSize = 256
+  // HEL-2276: a shared subscription nobody ever reads is cancelled after this; the route closes it sooner.
+  private val UnreadTimeout = 60.seconds
 
   // HEL-1168 design.md D6: registering here (rather than the bus polling the registry) keeps
   // PipelineRunNotifyBus ignorant of PipelineRunRegistry's existence -- the bus only knows how
@@ -91,35 +103,59 @@ final class PipelineRunRegistry(eventBus: PipelineRunNotifyBus = null)(implicit 
     eventBus.onReceive((pipelineId, event) => broadcastLocal(pipelineId, event))
   }
 
+  // `draining` (not `immediately`) so the final terminal RunStatusEvent
+  // ("succeeded"/"failed"/"dry_run") that was just enqueued before the
+  // Success completion signal still reaches the SSE subscriber. With
+  // `immediately`, the stream can close before its buffered messages emit.
+  private val completionMatcher: PartialFunction[Any, CompletionStrategy] = {
+    case ActorStatus.Success(_) => CompletionStrategy.draining
+  }
+  private val failureMatcher: PartialFunction[Any, Throwable] = PartialFunction.empty
+
   /**
    * Create a new SSE source for pipelineId and return it.
    * The source emits RunStatusEvent values published via publish and
    * completes when a terminal event is published.
    */
   def subscribe(pipelineId: String): Source[RunStatusEvent, NotUsed] = {
-    // `draining` (not `immediately`) so the final terminal RunStatusEvent
-    // ("succeeded"/"failed"/"dry_run") that was just enqueued before the
-    // Success completion signal still reaches the SSE subscriber. With
-    // `immediately`, the stream can close before its buffered messages emit.
-    val completionMatcher: PartialFunction[Any, CompletionStrategy] = {
-      case ActorStatus.Success(_) => CompletionStrategy.draining
-    }
-    val failureMatcher: PartialFunction[Any, Throwable] = PartialFunction.empty
-    val (ref, source) = Source
+    // HEL-1168 task 1.2: the subscriber leaves the map once its stream terminates (client disconnect, or normal
+    // completion). `done` fires exactly once however the stream ended.
+    val ((ref, done), source) = Source
       .actorRef[RunStatusEvent](completionMatcher, failureMatcher, 8, OverflowStrategy.dropHead)
+      .watchTermination()(Keep.both)
       .preMaterialize()
 
-    val subscribers = refs.computeIfAbsent(pipelineId, _ => ConcurrentHashMap.newKeySet[ActorRef]())
-    subscribers.add(ref)
+    val subscriber = new RunSubscriber(ref, lasting = false)
+    refs.add(pipelineId, subscriber)
+    done.onComplete(_ => refs.remove(pipelineId, subscriber))(system.executionContext)
+    source
+  }
 
-    // HEL-1168 task 1.2: remove this specific ref from the pipeline's subscriber set once its
-    // stream terminates (client disconnect, or normal completion) -- closes the ticket's "no
-    // cleanup on disconnect" gap. watchTermination's callback fires exactly once regardless of
-    // whether the stream completed normally or failed.
-    source.watchTermination() { (mat2, doneF) =>
-      doneF.onComplete(_ => subscribers.remove(ref))(system.executionContext)
-      mat2
-    }
+  /** HEL-2276 D2: one lasting subscriber on each of `pipelineIds`. It is told terminal statuses only and stays
+   *  registered when a run ends. A reader that falls `SharedBufferSize` events behind has its stream failed. */
+  def subscribeMany(pipelineIds: Seq[String]): SharedRunSubscription = {
+    val ((ref, done), publisher) = Source
+      .actorRef[(String, RunStatusEvent)](completionMatcher, failureMatcher, SharedBufferSize, OverflowStrategy.fail)
+      .watchTermination()(Keep.both)
+      .toMat(Sink.asPublisher[(String, RunStatusEvent)](fanout = false).addAttributes(
+        ActorAttributes.streamSubscriptionTimeout(UnreadTimeout, StreamSubscriptionTimeoutTerminationMode.cancel)))(Keep.both)
+      .run()
+
+    val subscriber = new RunSubscriber(ref, lasting = true)
+    val held       = ConcurrentHashMap.newKeySet[String]()
+    pipelineIds.foreach { id => held.add(id); refs.add(id, subscriber) }
+
+    def remove(pipelineId: String): Unit =
+      if (held.remove(pipelineId)) refs.remove(pipelineId, subscriber)
+    def removeAll(): Unit = held.forEach(id => remove(id))
+
+    done.onComplete(_ => removeAll())(system.executionContext)
+    new SharedRunSubscription(
+      Source.fromPublisher(publisher),
+      remove,
+      // A stream that has already ended has no actor left to tell.
+      () => { removeAll(); if (!done.isCompleted) subscriber.complete() }
+    )
   }
 
   /**
@@ -129,17 +165,15 @@ final class PipelineRunRegistry(eventBus: PipelineRunNotifyBus = null)(implicit 
    * that originated on a different instance).
    */
   private def broadcastLocal(pipelineId: String, event: RunStatusEvent): Unit =
-    Option(refs.get(pipelineId)).foreach { subscribers =>
-      subscribers.asScala.foreach(_ ! event)
-      if (RunStatusEvent.isTerminal(event.status)) {
-        subscribers.asScala.foreach(_ ! ActorStatus.Success(()))
-        refs.remove(pipelineId)
-      }
-    }
+    if (RunStatusEvent.isTerminal(event.status)) {
+      val told = refs.takeForTerminal(pipelineId)
+      told.foreach(_.tell(pipelineId, event))
+      told.filterNot(_.lasting).foreach(_.complete())
+    } else refs.singles(pipelineId).foreach(_.tell(pipelineId, event))
 
   /**
    * Publish event to every current subscriber for pipelineId, on every backend instance.
-   * On terminal events the streams are completed and the entry removed from the local map.
+   * On terminal events the single-pipeline streams are completed and leave the local map; shared ones stay.
    *
    * Always broadcasts to this instance's own local subscribers first (synchronously), THEN --
    * only when an eventBus is wired (HEL-1168 design.md D6, nullable-optional collaborator; a
@@ -154,8 +188,7 @@ final class PipelineRunRegistry(eventBus: PipelineRunNotifyBus = null)(implicit 
 
   /** Test-only accessor: the number of live local subscribers currently registered for
    *  pipelineId. Lets a disconnect-cleanup test (HEL-1168 task 1.2) wait deterministically for
-   *  watchTermination's async removal callback to have actually run, instead of racing it with a
+   *  the async removal callback to have actually run, instead of racing it with a
    *  fixed sleep. */
-  private[pipelines] def subscriberCountForTest(pipelineId: String): Int =
-    Option(refs.get(pipelineId)).map(_.size()).getOrElse(0)
+  private[pipelines] def subscriberCountForTest(pipelineId: String): Int = refs.count(pipelineId)
 }
