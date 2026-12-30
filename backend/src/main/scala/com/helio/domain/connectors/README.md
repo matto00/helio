@@ -130,7 +130,8 @@ With `objectMatch: "prefix" | "glob"` a `gcs` or `s3` source reads every matchin
 
 **Preview columns** (HEL-2268, HEL-2284, HEL-2285). A preview shows at most 10 rows, flattened. REST (Google Sheets included) goes through the same
 `ObjectPreviewRows` over the one reply it reads, which is the rows schema detection reads, so no further request is made; an element that is not an
-object stays in place and adds no column. A webhook preview takes its column names from the stored schema in both sync modes (the newest deliveries
+object stays in place and adds no column. A `null` item is one row with no value: the preview answers `null`, the source
+page shows empty cells (`fetchRestPreview`) and a run counts the row `{"value": null}`. A webhook preview takes its column names from the stored schema in both sync modes (the newest deliveries
 need not hold every column, and a column stays listed after its rows are dropped, which a run's rows then lack). In these two and in a one-object
 file preview, each row's keys are in the schema's order and the first object row holds every column.
 
@@ -319,6 +320,9 @@ preview call `RestRootSelector.read(json, config)`, which picks the source's row
 `toRowsEither`) and the ephemeral infer use `rows`, the form with no row limit. A row-shape option has to go through
 `bounded`, so its bounds are checked before a row is built (see "Row shape" in `GOOGLE-SHEETS.md`).
 Nested-JSON flattening is not here: it is `domain/engine/JsonFlattener`.
+
+Every SQL read (`SqlRowReader`) reads a float or numeric value that is not a finite double (NaN, an infinity, `1e400`) as
+null, as JSON cannot hold it.
 
 ## Parsing object bytes (HEL-578)
 

@@ -120,9 +120,14 @@ export async function fetchCsvPreview(
   return response.data;
 }
 
+type RestPreviewWire = Omit<RestPreviewResponse, "rows"> & {
+  rows: (Record<string, unknown> | null)[];
+};
+
 export async function fetchRestPreview(sourceId: string): Promise<RestPreviewResponse> {
-  const response = await httpClient.get<RestPreviewResponse>(`/api/sources/${sourceId}/preview`);
-  return response.data;
+  const response = await httpClient.get<RestPreviewWire>(`/api/sources/${sourceId}/preview`);
+  // HEL-2329: a `null` item of the reply arrives as `null`; it is a row with no values.
+  return { ...response.data, rows: response.data.rows.map((row) => row ?? {}) };
 }
 
 /** HEL-1628: the 1,000-row engine-loaded sample. Counts against the source-fetch limiter (30/min per user), so

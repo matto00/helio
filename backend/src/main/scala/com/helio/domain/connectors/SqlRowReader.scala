@@ -112,7 +112,8 @@ private[connectors] object SqlRowReader {
             if (rs.wasNull()) { valueBytes += SourceReadLimits.SqlValueOverheadBytes; JsNull } else { valueBytes += SourceReadLimits.SqlNumberBytes; JsNumber(v) }
           case Types.FLOAT | Types.DOUBLE | Types.REAL | Types.DECIMAL | Types.NUMERIC =>
             val v = rs.getDouble(i)
-            if (rs.wasNull()) { valueBytes += SourceReadLimits.SqlValueOverheadBytes; JsNull } else { valueBytes += SourceReadLimits.SqlNumberBytes; JsNumber(BigDecimal(v)) }
+            // HEL-2328: spray's `Double` form is null for NaN and infinity, which JSON cannot hold; `JsNumber(BigDecimal(v))` throws on them.
+            if (rs.wasNull()) { valueBytes += SourceReadLimits.SqlValueOverheadBytes; JsNull } else { valueBytes += SourceReadLimits.SqlNumberBytes; JsNumber(v) }
           case Types.BOOLEAN | Types.BIT =>
             val v = rs.getBoolean(i)
             valueBytes += SourceReadLimits.SqlValueOverheadBytes
