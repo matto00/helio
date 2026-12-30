@@ -7,9 +7,15 @@ import { pathToFileURL } from "node:url";
 import { createClient } from "../ci-main-reuse/github.mjs";
 import annotation from "./annotation.cjs";
 import { findFlaky, paged } from "./flaky.mjs";
-import { commitResult, latestJobs, nightlyRuns, RESULT_JOB, runResult } from "./results.mjs";
+import {
+  BROWSER_JOB,
+  commitResult,
+  latestJobs,
+  nightlyRuns,
+  RESULT_JOB,
+  runResult,
+} from "./results.mjs";
 
-const LEG = /^sweep \(\d+\)$/;
 const COMMITS_SHOWN = 40;
 const GREEN_PAGES = 3;
 /** Time each step may spend reading GitHub. The job's `timeout-minutes` in e2e-slow.yml is above their sum. */
@@ -34,7 +40,7 @@ async function failedTests(client, jobs) {
   const tests = new Map();
   const unnamed = [];
   let failed = 0;
-  const legs = jobs.filter((j) => LEG.test(j.name) && j.conclusion !== "success");
+  const legs = jobs.filter((j) => BROWSER_JOB.test(j.name) && j.conclusion !== "success");
   for (const job of legs) {
     const read = annotation.parseAnnotations(
       await paged(client, `check-runs/${job.id}/annotations?`),

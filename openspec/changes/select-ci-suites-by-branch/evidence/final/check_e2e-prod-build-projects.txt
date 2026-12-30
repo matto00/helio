@@ -1,0 +1,5 @@
+
+> helio@0.7.4 check:e2e-prod-build-projects
+> node scripts/check-e2e-prod-build-projects.mjs
+
+e2e prod-build partition check: clean (env unset -> dev only; env set -> guard + tagged prod-build only)

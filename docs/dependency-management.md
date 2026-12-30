@@ -132,7 +132,8 @@ says why.
 
 A security update for a held version still arrives, as a PR of its own, and
 follows the auto-merge policy below: a `react-grid-layout` fix in a new minor
-would merge on green CI, although CI catches the drag fault only partly.
+would merge on green CI, and that CI runs no browser test for it, so a drag fault
+like that one may show only in the night run or on the next `rc/` pull request.
 
 **Take a held major:** remove its rule. Dependabot then opens a PR for that major
 (for a family package, in the family's PR). While that major is on offer, the
@@ -201,6 +202,12 @@ that action resolves the PR it inspects exclusively from
 `context.payload.pull_request`, which does not exist on a `workflow_run`
 payload.
 
+**Patch and minor updates merge without a browser test** (HEL-2334): a Dependabot
+pull request runs the frontend and backend suites, and browser tests only when it
+changes files under `e2e/` ([which tests CI runs](ci-suites.md)). A fault that only
+a browser sees is found later, by the nightly run or by the `rc/` pull request
+before a release.
+
 1. **`dependabot-metadata.yml`** — triggers on `pull_request:
 [opened, synchronize, reopened]`, gated to `github.actor ==
 'dependabot[bot]'` (skips cleanly, not failed, for human PRs). Runs
@@ -219,11 +226,11 @@ types: [completed]`, gated to `conclusion == 'success' && event ==
    patch/minor merge via `gh pr merge --squash --delete-branch`; major gets
    labeled `major-update` for manual review instead.
 
-**Why not native `gh pr merge --auto` / GitHub's auto-merge toggle:** this
-repo has no branch protection / required status checks configured, so both of
-those merge immediately on request rather than waiting for CI — a real safety
-hazard. Reacting to the `CI` workflow's own `workflow_run` completion is what
-makes the gating real here.
+**Why not native `gh pr merge --auto` / GitHub's auto-merge toggle:** `main`
+requires the `ci-complete` check, so those would now wait for CI. This workflow
+was built when nothing was required, and it still does more than wait: it
+re-checks who opened the pull request and merges exactly the commit that CI
+tested, and only for patch and minor updates.
 
 ### Silent-abort conditions
 
@@ -268,7 +275,7 @@ from the visible failure count.
 
 The audit reads the locked versions, not `overrides`. Whether each lock file
 follows its `package.json` is checked by `npm run check:npm-lock` in the
-`frontend` job. It relies on the npm version CI installs with: npm 11 does not
+`hygiene` job. It relies on the npm version CI installs with: npm 11 does not
 report an ignored override.
 
 Source: `.github/workflows/ci.yml` (`security` job), `backend/osv-scanner.toml`,

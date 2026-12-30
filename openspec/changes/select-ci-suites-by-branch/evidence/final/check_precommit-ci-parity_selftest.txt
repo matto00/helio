@@ -1,0 +1,39 @@
+
+> helio@0.7.4 check:precommit-ci-parity:selftest
+> node scripts/check-precommit-ci-parity.selftest.mjs
+
+check-precommit-ci-parity.selftest: running fixture cases
+
+  PASS  (a) every hook script covered by an npm-run-name step in ci-complete's scope
+  PASS  (b) bare-alias `npm test` line in the hook is recognized and matched by CI's `npm test`
+  PASS  (c) CI invoking the underlying `node <path>` directly (not the npm-script name) still counts
+  PASS  (d) a hook script absent from ci-complete's scope fails, naming it
+  PASS  (e) a check running only in a job NOT in ci-complete's needs does not count as coverage
+  PASS  (f) a comment decoy listing the full needs above a real list dropping the hook-covering job fails
+  PASS  (g) a block-scalar run string containing `needs: [...]` cannot stand in for the real list
+  PASS  (h) unparseable ci.yml fails closed with a parse error
+  PASS  (i) ci.yml without a ci-complete job fails closed
+  PASS  (j) a scalar ci-complete.needs fails closed
+  PASS  (k) an `npm run` that appears only in a comment of a needed job does not count as coverage
+  PASS  (l) a hook script run only by a step of ci-complete itself counts as covered
+  PASS  (m) a needed job with an empty (null) `steps:` is valid and contributes no commands
+  PASS  (n) a scanned job whose steps is neither null nor a list fails closed
+  PASS  (o) the report-only exit after the five always-run checks passes
+  PASS  (p) an always-run check standing after the exit fails, naming it
+  PASS  (p) check:test-rules standing after the exit fails, naming it
+  PASS  (q) a second exit fails
+  PASS  (q) an inline exit fails
+  PASS  (q) another condition fails
+  PASS  (q) a condition widened fails
+  PASS  (q) a command in the block fails
+  PASS  (q) the block twice fails
+  PASS  (q) the code checks wrapped in a condition fails
+  PASS  (q) jest behind || fails
+  PASS  (q) jest behind a second staged-files test fails
+  PASS  (q) an always-run check wrapped in a condition fails
+  PASS  (q) a check made non-fatal with || true fails
+  PASS  (q) set +e later in the hook fails
+  PASS  (r) a hook without `set -e` fails
+  PASS  (r) `set -e` after the first check fails
+
+31 passed, 0 failed, 31 total

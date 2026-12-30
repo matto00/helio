@@ -1,0 +1,5 @@
+
+> helio@0.7.4 check:openspec
+> node scripts/check-openspec-hygiene.mjs
+
+openspec/ is clean

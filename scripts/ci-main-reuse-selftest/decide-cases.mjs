@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { decide, RULES } from "../ci-main-reuse/decide.mjs";
-import { clientFor, P, RUN_ID, world, job } from "./fixture.mjs";
-import { DOUBT_CASES, RULE_CASES } from "./rule-cases.mjs";
+import { BOTH_JOBS, clientFor, jobList, P, RUN_ID, world, job } from "./fixture.mjs";
+import { backendOnly, DOUBT_CASES, RULE_CASES } from "./rule-cases.mjs";
 import { test } from "./harness.mjs";
 
 export async function answer(mutate, rules = RULES) {
@@ -86,10 +86,31 @@ export function decideTests() {
     }
   });
 
-  test("every rule R1-R10 has a case", () => {
+  test("every rule R1-R11 has a case", () => {
     const ids = RULES.map((r) => r.id).sort();
     assert.deepEqual(ids, [...new Set(RULE_CASES.map((c) => c[0]))].sort());
-    assert.equal(ids.length, 10);
+    assert.equal(ids.length, 11);
+  });
+
+  test("a partial run on a green previous tip is reused", async () => {
+    const r = await answer((w) => backendOnly(w));
+    assert.equal(r.reuse, true, r.reason);
+  });
+
+  test("a full-test run, every browser leg green, is reused", async () => {
+    const r = await answer((w) => {
+      const branch = "task/full-test/some-work/HEL-606";
+      w.branch = w.pulls[0].head.ref = w.runs[0].head_branch = branch;
+      w.jobs = jobList([...BOTH_JOBS, "e2e", "e2e-prod-build"]);
+    });
+    assert.equal(r.reuse, true, r.reason);
+  });
+
+  test("a run with a browser part is reused whatever its groups", async () => {
+    const r = await answer((w) => {
+      w.jobs = [...w.jobs.filter((j) => j.name !== "e2e-part"), job("e2e-part (1)")];
+    });
+    assert.equal(r.reuse, true, r.reason);
   });
 
   for (const [title, mutate, reason] of DOUBT_CASES) {

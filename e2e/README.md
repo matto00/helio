@@ -143,6 +143,11 @@ with `node e2e/fixtures/web-fonts/refresh.mjs`. Details: `e2e/fixtures/web-fonts
 
 ## CI runtime: sharding and parallel-mode files (HEL-1288)
 
+Not every pull request runs the whole suite ([`docs/ci-suites.md`](../docs/ci-suites.md), HEL-2334): a `full-test` or
+`rc/` pull request and the nightly run do, in the `e2e` job; other pull requests run a part in `e2e-part` (the files they
+touch and their areas, or a `browser:<area>` label), and a push to `main` runs no browser test. A new spec file needs
+its row in `e2e/areas.tsv`.
+
 The CI `e2e` job runs `node scripts/e2e-shard.mjs run <i> <N>` (the legs run only `--project=dev`; `@prod-build` tests run in `e2e-prod-build`) on a matrix of runners (`strategy.job-total` is N,
 so the matrix is the single source). Discovery is still Playwright's own (HEL-951): the script calls
 `playwright test --list` over this config's glob + `testIgnore`, then partitions the discovered **spec files** with a
@@ -153,7 +158,9 @@ recomputes all legs, fails naming files unless each discovered spec is in exactl
 selection it will run and fails unless it equals the assignment, and refuses to run (never falls back to the whole
 suite) on an empty leg. Inspect an assignment without running tests with `DEV_PORT=<port> node scripts/e2e-shard.mjs plan` (default: the `e2e` job's matrix in `.github/workflows/ci.yml`).
 Regenerate the table from fresh CI artifacts (never a local run, never by hand): download the `playwright-json-shard-*`
-artifacts of several recent green `ci.yml` runs into one directory per run (`gh run download <runId> -p
+artifacts of several recent green runs that ran the whole suite (the nightly `e2e-slow.yml` runs, or `full-test` and
+`rc/` runs of `ci.yml`; an `e2e-part` run has too few legs and is refused) into one
+directory per run (`gh run download <runId> -p
 'playwright-json-shard-*' -D <dir>/<runId>`), then `node scripts/e2e-shard.mjs weights <dir>/<runId>... >
 e2e/shard-weights.tsv` (per file: durations summed across all of a run's shard reports, median across runs). When specs were split or moved since those runs, add `--list <list.json>` (`npx playwright test --list --reporter=json --project=dev > <list.json>` on the tree being weighted): each result is then weighted to the file that now contains its test, matched by title path (describe chain plus title, no file and no project), so a split file is weighted from CI evidence instead of defaulting; every result moved away from the file the report names is listed on stderr, an ambiguous move fails naming the test, and a test is dropped and named only when its file is deleted too: a result whose title is gone stays on the file that still exists (HEL-1778). Acceptance bar for any change to shard assignment (e2e-ci-sharding spec, SHALL; HEL-1361 itself measured 20.5 s, meeting the before-25 line but missing <= 15 s and the same-window control, and the owner accepted the partial result on 2026-10-08 with the remaining drift in HEL-1368): from >= 5 sequential counting CI runs (all legs green, one JSON report per leg present; for runs from before the current leg count pass `--legs <n>` to `weights`), the balance line is on the PLAN (HEL-2093 owner ruling, 2026-12-12): the largest minus the smallest per-leg weighted seconds printed by `node scripts/e2e-shard.mjs plan <legs>` for the checked-in weight table must be <= 15 s. The measured imbalance (the slowest leg's median `Run e2e` step minus the mean of the legs' medians) is reported next to the before value, with a per-CPU-class leg-time table, but is not bounded, because it follows which CPU class each leg drew (`openspec/changes/archive/2026-10-08-weighted-e2e-shard-assignment/profile.md` has the earlier method). Each shard
 has its own Postgres, backend and Vite, so shards share no state; `ci-complete` still gates on every leg (a matrix
@@ -161,9 +168,8 @@ job's result is `failure` if any leg fails). `workers` is pinned to 2 on CI (the
 additionally writes `test-results/results.json` (uploaded per shard as `playwright-json-shard-<i>`); `node
 scripts/e2e-profile.mjs json|list|steps ...` ranks specs/steps from those CI artefacts. A bare local run is unchanged.
 
-A `main` run that reused a PR result (HEL-2294, [`docs/ci-main-reuse.md`](../docs/ci-main-reuse.md)) ran no e2e leg and
-has no reports. Take the run that its `ci-complete` links: same artifact names, same 14 days. Where the acceptance bar
-above asks for counting runs, only full `main` runs and PR runs count.
+A run of `main` has no browser reports. Where the acceptance bar above asks for counting runs, nightly, `full-test` and
+`rc/` runs count.
 
 Within a leg, Playwright schedules by test group, and a default-mode file is ONE group, so a file only spreads
 across that leg's workers if its tests are independent (a file is never split across legs by the weighted assignment). Files that are, declare
@@ -324,8 +330,9 @@ environment exactly like `support/historySeed.ts`, see the section above; nothin
 Pull requests run one theme and one size where they can. The other copies, and the slow phone sweeps, run nightly in
 `.github/workflows/e2e-slow.yml`: every test tagged `@nightly`, with `HELIO_E2E_SLOW=1`. In a loop,
 `cells(usual, wide)` or `cellsWhere(all, onPr)` (`support/nightly.ts`) picks the cells; tag the test or `describe`
-`@nightly`, and never tag one that would skip itself. The run fails if a selected test was skipped or none ran.
-Locally: `HELIO_E2E_SLOW=1 npx playwright test --grep @nightly`. Schedule, tickets and the release check:
+`@nightly`, and never tag one that would skip itself. The run fails if a selected test was skipped or none ran. An
+`rc/` pull request runs these copies too (the `e2e-sweep` job).
+Locally: `HELIO_E2E_SLOW=1 npx playwright test --grep @nightly`. Schedule and tickets:
 [`docs/nightly-browser-checks.md`](../docs/nightly-browser-checks.md).
 
 ## Device-plan runner: Android Chrome emulation (HEL-450)

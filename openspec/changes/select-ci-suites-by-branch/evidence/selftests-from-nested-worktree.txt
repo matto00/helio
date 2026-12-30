@@ -1,0 +1,13 @@
+cwd: /home/matt/Development/helio/.concertino/scratch/HEL-2334/wt/task/frontend/backend/docs/e2e/x
+commit: fadd2088d1f81668eb7eb53588d2d01501fb6cf1
+selftest:ci-select exit 0
+ok   areas: the whole-list check names missing rows, extra rows, order and the area count
+ci-select selftest: 188 passed, 0 failed, 188 total
+selftest:ci-main-reuse exit 0
+ci-main-reuse selftest: 249 passed, 0 failed, 249 total
+selftest:nightly exit 0
+nightly selftest: 137 passed, 0 failed, 137 total
+check:e2e-areas exit 0
+check:e2e-areas: 364 spec files, one area each
+check:e2e-shard:selftest exit 0
+36 e2e-shard selftest cases passed

@@ -1,0 +1,8 @@
+
+> helio@0.7.4 check:ci-complete-needs
+> node scripts/check-ci-complete-needs.mjs
+
+check-ci-complete-needs: jobs (16): reuse, select, main-caches, hygiene, docs-checks, frontend, frontend-jest, backend-compile, backend, security, e2e, e2e-part, e2e-sweep, e2e-prod-build, docker-image, ci-complete
+check-ci-complete-needs: ci-complete.needs (15): select, reuse, main-caches, hygiene, docs-checks, frontend, frontend-jest, backend-compile, backend, security, e2e, e2e-part, e2e-sweep, e2e-prod-build, docker-image
+
+check-ci-complete-needs: OK -- every job is in ci-complete.needs.

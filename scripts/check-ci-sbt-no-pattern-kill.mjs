@@ -4,7 +4,7 @@
 // `ps ... | ... grep` pipeline in the CI sbt helper scripts and in ci.yml. Comment lines are not scanned. Matching runs over LOGICAL lines (HEL-1362):
 // backslash / trailing-`|` / `&&` / `||` continuations are joined, so a pipeline split across lines is still caught.
 // Blank lines after an operator are skipped (HEL-1425).
-// JDK-free, node built-ins only: runs in the CI `frontend` job (CI-only, like the other check:* guards there).
+// JDK-free, node built-ins only: runs in the CI `hygiene` job (CI-only, like the other check:* guards there).
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";

@@ -39,6 +39,25 @@ async function gathered(world, runId = 5, partial = []) {
 }
 
 export function gatherTests() {
+  test("gather: a red browser leg of the normal suite or the prod-build job is named", async () => {
+    const night = run(
+      5,
+      [
+        [
+          job(101, "sweep (1)", "success"),
+          job(105, "e2e (4)", "failure"),
+          job(106, "e2e-prod-build", "failure"),
+          job(104, "nightly-result", "failure"),
+        ],
+      ],
+      { status: "in_progress" },
+    );
+    const red = await gathered(
+      data({ runs: [night, green], annotations: { 105: [annotation([T], 1)] } }),
+    );
+    assert.deepEqual(red.tests, [T]);
+    assert.deepEqual(red.unnamed, ["e2e-prod-build"]);
+  });
   test("gather: a red run names its tests, the legs without a name, and the commits", async () => {
     const red = await gathered(data());
     assert.equal(red.runId, 5);

@@ -1,10 +1,9 @@
 // Tests that failed and then passed on a rerun of the same commit, over 14 days of CI runs (HEL-2306). Read only.
 // Anything that cannot be read completely throws: "no such tests" must never come from a gap.
 import annotation from "./annotation.cjs";
-import { WORKFLOW_FILE } from "./results.mjs";
+import { BROWSER_JOB, WORKFLOW_FILE } from "./results.mjs";
 
 const WORKFLOWS = ["ci.yml", WORKFLOW_FILE];
-const BROWSER_JOB = /^(e2e \(\d+\)|e2e-prod-build|sweep \(\d+\))$/;
 const FAILED = ["failure", "timed_out", "cancelled"];
 const DAYS = 14;
 // A job with more failed tests than this broke as a whole.

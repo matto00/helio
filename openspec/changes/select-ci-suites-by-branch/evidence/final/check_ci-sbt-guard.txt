@@ -1,0 +1,10 @@
+
+> helio@0.7.4 check:ci-sbt-guard
+> node scripts/check-ci-sbt-no-pattern-kill.mjs && npm run check:ci-backend-selftest-leg
+
+check-ci-sbt-no-pattern-kill: ok (6 files scanned)
+
+> helio@0.7.4 check:ci-backend-selftest-leg
+> node scripts/check-ci-backend-selftest-leg.mjs
+
+check-ci-backend-selftest-leg: ok

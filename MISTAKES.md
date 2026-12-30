@@ -202,6 +202,12 @@ means "the linked PR run passed on these files", not "the tests ran on this run"
 count a reused run as a flake sample or a timing sample. A step added to a gated job must not depend on the event, the ref
 or `origin/main`, or `main` silently stops running it. Rules and off switch: `docs/ci-main-reuse.md`.
 
+### A green pull request may not have run every test
+
+Since HEL-2334 the branch name and the changed files pick the suites. No browser test runs on a push to `main`, and most
+pull requests run none or a part. Check which jobs ran before you count a green run as proof that a test passed. Table:
+`docs/ci-suites.md`.
+
 ### Poll CI by the exact head SHA, never "the newest run"
 
 The newest run on `main` may belong to a different commit. After a rebase, poll

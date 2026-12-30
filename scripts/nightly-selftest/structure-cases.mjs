@@ -1,11 +1,14 @@
 // The workflow's structure: where the key is, who can reach it, what the jobs depend on.
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import yaml from "js-yaml";
 import { test } from "../ci-main-reuse-selftest/harness.mjs";
+import { FIXED, JOB_FLAG } from "../ci-select/plan.mjs";
 import { at, load } from "./subject.mjs";
 
 const SECRET = "LINEAR_CI_API_KEY";
+const TEST_JOBS = ["sweep", "e2e", "e2e-prod-build"];
 const source = () => readFileSync(at(".github/workflows/e2e-slow.yml"), "utf8");
 const workflow = () => yaml.load(source());
 const steps = (job) => job.steps ?? [];
@@ -73,10 +76,73 @@ export function structureTests() {
     const job = workflow().jobs[RESULT_JOB];
     assert.ok(job, RESULT_JOB);
     assert.equal(job.name, undefined);
-    assert.deepEqual([job.needs].flat(), ["decide", "sweep"]);
+    assert.deepEqual([job.needs].flat(), ["decide", ...TEST_JOBS]);
     assert.equal(job.if, workflow().jobs.sweep.if);
-    assert.equal(steps(job)[0].env.SWEEP, "${{ needs.sweep.result }}");
-    assert.equal(steps(job)[0].run, 'test "$SWEEP" = success');
+    assert.deepEqual(steps(job)[0].env, {
+      SWEEP: "${{ needs.sweep.result }}",
+      E2E: "${{ needs.e2e.result }}",
+      PROD_BUILD: "${{ needs.e2e-prod-build.result }}",
+    });
+  });
+  // HEL-2334 D11: the night row of the suite table. The step's own script is run with each job's result.
+  test("structure: the night is green only when the sweeps, the suite and the prod-build tests are", () => {
+    const script = steps(workflow().jobs["nightly-result"])[0].run;
+    const night = (results) =>
+      spawnSync("bash", ["-ec", script], {
+        env: { PATH: process.env.PATH, ...results },
+      }).status;
+    const green = { SWEEP: "success", E2E: "success", PROD_BUILD: "success" };
+    assert.equal(night(green), 0);
+    for (const name of Object.keys(green))
+      for (const result of ["failure", "cancelled", "skipped", ""])
+        assert.notEqual(night({ ...green, [name]: result }), 0, `${name}=${result}`);
+  });
+  // A forgiven job counts as `success` for the jobs that need it, so a red leg would pass as a green night.
+  test("structure: no job forgives its own failure", () => {
+    for (const [id, job] of Object.entries(workflow().jobs))
+      assert.equal(job["continue-on-error"], undefined, id);
+  });
+  test("structure: a night runs those test jobs and no other", () => {
+    const jobs = workflow().jobs;
+    assert.deepEqual(Object.keys(jobs).sort(), [
+      ...["decide", "gather", "nightly-result", "tickets", ...TEST_JOBS].sort(),
+    ]);
+    for (const id of TEST_JOBS) {
+      assert.equal(jobs[id].needs, "decide", id);
+      assert.equal(jobs[id].if, jobs.sweep.if, id);
+    }
+    assert.deepEqual(
+      jobs.e2e.strategy.matrix.shard,
+      Array.from({ length: 17 }, (_, i) => i + 1),
+    );
+  });
+  // HEL-2334 D10: an `rc/` pull request covers every test behind the nightly result.
+  test("structure: every job behind nightly-result has a ci.yml job with the same steps that rc runs", () => {
+    const ci = yaml.load(readFileSync(at(".github/workflows/ci.yml"), "utf8")).jobs;
+    const night = workflow().jobs;
+    // `ci.yml` alone passes the chosen part's files to the shared step; `rc` leaves them empty.
+    const testSteps = (job) =>
+      steps(job).map((step) => {
+        if (step.env?.E2E_PART_FILES === undefined) return step;
+        const { env, ...rest } = step;
+        const others = Object.entries(env).filter(([key]) => key !== "E2E_PART_FILES");
+        return others.length ? { ...rest, env: Object.fromEntries(others) } : rest;
+      });
+    const behind = [night["nightly-result"].needs].flat().filter((id) => id !== "decide");
+    assert.ok(behind.length >= 3);
+    for (const id of behind) {
+      const ciId = id === "sweep" ? "e2e-sweep" : id;
+      assert.equal(FIXED.rc[JOB_FLAG[ciId]], true, `rc does not select ${ciId}`);
+      assert.deepEqual(testSteps(ci[ciId]), testSteps(night[id]), id);
+      for (const key of ["runs-on", "services", "env", "timeout-minutes"])
+        assert.deepEqual(ci[ciId][key], night[id][key], `${id}: ${key}`);
+      assert.deepEqual(ci[ciId].strategy?.matrix, night[id].strategy?.matrix, `${id}: matrix`);
+    }
+    // A test job left out of nightly-result would not count.
+    const tests = Object.entries(night).filter(([, j]) =>
+      steps(j).some((s) => s.uses === "./.github/actions/e2e-setup"),
+    );
+    assert.deepEqual(tests.map(([id]) => id).sort(), [...behind].sort());
   });
   test("structure: a failed decide runs the tests, and the legs are named sweep (n)", () => {
     const sweep = workflow().jobs.sweep;

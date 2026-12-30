@@ -101,6 +101,12 @@ export function flakyTests() {
     const b = flaked(2, [T], { name: "sweep (2)", workflow: "e2e-slow.yml", event: "schedule" });
     assert.equal((await count(world(a, b))).findings.length, 1);
   });
+  for (const name of ["e2e-part (2)", "e2e-sweep (1)", "e2e (17)"]) {
+    test(`flaky: the job ${name} counts`, async () => {
+      const cases = [1, 2].map((id) => flaked(id, [T], { name }));
+      assert.equal((await count(world(...cases))).findings.length, 1);
+    });
+  }
   test("flaky: a job with more than 8 failed tests is counted and gives no event", async () => {
     const many = Array.from({ length: 9 }, (_, i) => ({ file: "a.spec.ts", title: `case ${i}` }));
     const out = await count(world(flaked(1, many), flaked(2, many)));

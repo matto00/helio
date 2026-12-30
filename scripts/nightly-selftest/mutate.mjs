@@ -10,9 +10,11 @@ import { REPO_ROOT } from "./subject.mjs";
 
 const COPIED = [
   "scripts/nightly",
-  "scripts/release/require-nightly.mjs",
+  "scripts/release/require-rc.mjs",
   "scripts/release/cut-release.sh",
-  "scripts/ci-main-reuse/github.mjs",
+  "scripts/ci-main-reuse",
+  "scripts/ci-select",
+  "scripts/e2e-shard/partition.mjs",
   ".github/workflows",
   "e2e/support/failedTestsReporter.ts",
   "playwright.config.ts",

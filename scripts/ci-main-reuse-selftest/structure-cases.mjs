@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { load } from "js-yaml";
-import { expectedJobNames } from "../ci-main-reuse/workflow.mjs";
+import { workflowJobs } from "../ci-main-reuse/workflow.mjs";
 import { structureProblems, PROBE_STEP } from "./structure.mjs";
 import { test } from "./harness.mjs";
 
@@ -42,16 +42,98 @@ const WIRING_MUTATIONS = [
   ],
 ];
 
+const selectStep = (ci) => stepWith(ci, "select", "ci-select.mjs select");
+const SELECT = /select step differs/;
+
 // [title, mutate(ci, action), problem it must raise]
 const MUTATIONS = [
-  ["a gated job drops needs: reuse", (ci) => delete ci.jobs.e2e.needs, /e2e: does not need reuse/],
-  ["a gated condition changes", (ci) => (ci.jobs.frontend.if = "always()"), /frontend: wrong/],
+  [
+    "a reusable job drops needs: reuse",
+    (ci) => (ci.jobs.frontend.needs = ["select"]),
+    /frontend: does not need reuse/,
+  ],
+  ["a job drops needs: select", (ci) => delete ci.jobs.e2e.needs, /e2e: does not need select/],
+  ["a browser job waits for reuse", (ci) => (ci.jobs.e2e.needs = ["select", "reuse"]), /must not/],
+  ["a condition changes", (ci) => (ci.jobs.frontend.if = "always()"), /frontend: wrong/],
   [
     "backend drops the compile result",
-    (ci) => (ci.jobs.backend.if = ci.jobs.e2e.if),
+    (ci) => (ci.jobs.backend.if = ci.jobs["docker-image"].if),
     /backend: wrong/,
   ],
-  ["security waits for reuse", (ci) => (ci.jobs.security.needs = "reuse"), /security: must run/],
+  ["a job under another output", (ci) => (ci.jobs.e2e.if = ci.jobs["e2e-part"].if), /e2e: wrong/],
+  ["security waits for select", (ci) => (ci.jobs.security.needs = "select"), /security: must run/],
+  ["select can be skipped", (ci) => (ci.jobs.select.if = "false"), /select: must run/],
+  ["select is forgiven", (ci) => (ci.jobs.select["continue-on-error"] = true), /forgiven/],
+  ...["hygiene", "docs-checks", "backend", "e2e", "e2e-part", "e2e-sweep", "e2e-prod-build"].map(
+    (id) => [
+      `a failure of ${id} is forgiven`,
+      (ci) => (ci.jobs[id]["continue-on-error"] = true),
+      new RegExp(`${id}: job-level continue-on-error`),
+    ],
+  ),
+  [
+    "docs-checks loses a check",
+    (ci) =>
+      (ci.jobs["docs-checks"].steps = ci.jobs["docs-checks"].steps.filter(
+        (s) => s.run !== "npm run check:no-credential-leak",
+      )),
+    /docs-checks: does not run "npm run check:no-credential-leak"/,
+  ],
+  ["an output is hardwired", (ci) => (ci.jobs.select.outputs.backend = "false"), /outputs are not/],
+  ["an output is dropped", (ci) => delete ci.jobs.select.outputs.part_files, /outputs are not/],
+  ["select without depth 2", (ci) => delete ci.jobs.select.steps[0].with, /needs depth 2/],
+  ["select with a fixed branch", (ci) => (selectStep(ci).env.CI_HEAD_REF = "bug/x/HEL-1"), SELECT],
+  ["select || true", (ci) => (selectStep(ci).run += " || true"), SELECT],
+  [
+    "e2e-part gets its own steps",
+    (ci) => (ci.jobs["e2e-part"].steps = [...ci.jobs.e2e.steps, { run: "x" }]),
+    /e2e-part: steps differ/,
+  ],
+  [
+    "e2e-part gets its own env",
+    (ci) => (ci.jobs["e2e-part"].env = { ...ci.jobs.e2e.env, X: "1" }),
+    /e2e-part: env differ/,
+  ],
+  [
+    "e2e-part runs a fixed matrix",
+    (ci) => (ci.jobs["e2e-part"].strategy.matrix.shard = [1]),
+    /groups are not select's/,
+  ],
+  [
+    "the shard step is not given the files",
+    (ci) => delete stepWith(ci, "e2e", "e2e-shard.mjs run").env,
+    /not given the part's files/,
+  ],
+  [
+    "a docs check that hygiene lacks",
+    withStep("docs-checks", { run: "npm run only-in-docs" }),
+    /only-in-docs" is not a hygiene step/,
+  ],
+  [
+    "hygiene loses a check docs-checks has",
+    (ci) =>
+      (ci.jobs.hygiene.steps = ci.jobs.hygiene.steps.filter(
+        (s) => s.run !== "npm run format:check",
+      )),
+    /format:check" is not a hygiene step/,
+  ],
+  [
+    "the area check is dropped",
+    (ci) =>
+      (ci.jobs.frontend.steps = ci.jobs.frontend.steps.filter((s) => !/e2e-areas/.test(s.run))),
+    /check:e2e-areas is not run/,
+  ],
+  [
+    "another job saves a browser cache",
+    withStep("e2e-sweep", { uses: "./x", with: { "save-apt-cache": "true" } }),
+    /e2e-sweep: only main-caches/,
+  ],
+  ["main-caches waits", (ci) => (ci.jobs["main-caches"].needs = "reuse"), /must not wait/],
+  [
+    "main-caches only under reuse",
+    (ci) => (ci.jobs["main-caches"].if = "needs.reuse.outputs.reuse == 'true'"),
+    /main-caches: wrong condition/,
+  ],
   ["a new job", (ci) => (ci.jobs.extra = { steps: [] }), /jobs differ/],
   ["permissions widen", (ci) => (ci.permissions.actions = "read"), /permissions changed/],
   [
@@ -127,17 +209,12 @@ export function structureTests() {
     });
   }
 
-  test("job names: the real ci.yml parses, and larger matrices need no edit", () => {
-    const ci = load(CI);
-    const now = expectedJobNames(CI);
-    assert.ok(now.includes("ci-complete") && now.includes("frontend"));
-    assert.ok(!now.includes("reuse") && !now.includes("main-caches"));
-    ci.jobs.backend.strategy.matrix.shard = [0, 1, 2, 3, 4, 5];
-    ci.jobs.e2e.strategy.matrix.shard = Array.from({ length: 17 }, (_, i) => i + 1);
-    const names = expectedJobNames(JSON.stringify(ci));
-    assert.equal(names.filter((n) => n.startsWith("backend (")).length, 6);
-    assert.equal(names.filter((n) => n.startsWith("e2e (")).length, 17);
-    assert.ok(names.includes("e2e (17)") && names.includes("backend (5)"));
+  test("job names: the real ci.yml parses, the part's matrix included", () => {
+    const now = workflowJobs(CI);
+    assert.ok(now.has("ci-complete") && now.has("frontend"));
+    assert.ok(!now.has("reuse") && !now.has("main-caches"));
+    assert.equal(now.get("e2e-part"), null);
+    assert.ok(now.get("e2e").includes("e2e (17)") && now.get("backend").includes("backend (5)"));
   });
 
   test("job names: shapes the parser does not know throw", () => {
@@ -150,7 +227,8 @@ export function structureTests() {
       { strategy: { matrix: "${{ x }}" } },
       { strategy: { matrix: { a: [] } } },
     ]) {
-      assert.throws(() => expectedJobNames(JSON.stringify({ jobs: { a: job } })), /job a/);
+      assert.throws(() => workflowJobs(JSON.stringify({ jobs: { hygiene: job } })), /job hygiene/);
     }
+    assert.throws(() => workflowJobs(JSON.stringify({ jobs: { lint: {} } })), /no selection/);
   });
 }

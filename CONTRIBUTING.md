@@ -10,10 +10,57 @@ Before starting work on anything non-trivial, open an issue or comment on an exi
 
 ## Workflow
 
-1. Fork the repo and create a branch: `[feature|task|bug]/short-description`
+1. Fork the repo and create a branch (see **Branch names and test suites** below)
 2. Make your changes, keeping commits focused and descriptive
 3. Ensure all pre-commit checks pass (see below)
 4. Open a pull request against `main` and fill out the PR template
+
+## Branch names and test suites
+
+The branch name picks which tests CI runs on your pull request (HEL-2334).
+
+| Branch name                                          | CI runs                                             |
+| ---------------------------------------------------- | --------------------------------------------------- |
+| `[feature\|task\|bug]/frontend/<description>/HEL-N`  | frontend checks and jest                            |
+| `[feature\|task\|bug]/backend/<description>/HEL-N`   | backend compile, tests and image build              |
+| `[feature\|task\|bug]/<description>/HEL-N`           | frontend and backend                                |
+| `[feature\|task\|bug]/full-test/<description>/HEL-N` | everything, the browser tests included              |
+| `docs/<description>/HEL-N`                           | documentation checks only; other files fail the run |
+| `rc/<x.y.z>/HEL-N`                                   | everything; this is how a release is made           |
+
+Security checks run on every branch, and the repository-wide checks on every branch but `docs/`. An unknown suite (a
+typo, for example) fails with the list of valid forms. The full table of jobs is in
+[`docs/ci-suites.md`](docs/ci-suites.md).
+
+### How to choose
+
+- Choose from the files you expect to change. If in doubt between two, take the **narrower** one: CI adds a suite by
+  itself when the changed files need it, so a narrow choice is safe.
+- `full-test` is the exception, not the careful default. Use it only when there is a risk that only the browser tests can
+  catch: a change to the CI or test setup, to sign-in or routing, or to what the server ships with (a removed or replaced
+  library). "To be safe" is not a reason.
+- A `full-test` pull request must say why, in one line of its description. CI fails without it:
+
+  ```
+  Full-test reason: <which fault only the browser tests can catch>
+  ```
+
+- To check one area in the browser, ask for that part instead of `full-test`.
+- A reviewer who asks for more coverage names the fault the narrower run would miss.
+
+### Browser tests on a pull request
+
+A pull request that is not `full-test` or `rc/` runs browser tests only in part:
+
+- the browser tests it adds or changes, with the rest of their area;
+- the tests that use a helper it changes;
+- the area of each `browser:<area>` label. The areas are listed in [`docs/ci-suites.md`](docs/ci-suites.md#areas).
+
+Set the label when you open the pull request. A label added later starts nothing by itself: use "Re-run all jobs", or
+push again.
+
+A **new browser test file needs a row** in `e2e/areas.tsv` (`<file>`, a tab, `<area>`, sorted by file name). CI fails
+without it.
 
 ## Code Standards
 
@@ -144,7 +191,7 @@ table owner silently sees all rows even on the non-privileged connection.
 5. If a column of the table references `users`, add a seed row for it in
    `everything()` in `scripts/dev-data/selftest/seeds.mjs` (not needed for a
    reference declared `ON DELETE SET NULL`). Without one the dev-data teardown
-   self-test (`npm run selftest:dev-data`) fails CI's `frontend` job.
+   self-test (`npm run selftest:dev-data`) fails CI's `hygiene` job.
 
 ### API Contracts
 
@@ -260,7 +307,8 @@ allows the hook only these lines, comments aside: `set -e` before the first chec
 the one report-only block. A condition, `|| true` or any other line fails it.
 
 **sbt hang-diagnostics selftest (HEL-2298).** CI runs `selftest:ci-sbt` in `backend-compile`: on every push to `main`,
-and on a pull request only when it changes a file listed in `scripts/ci-sbt-selftest-needed.mjs` (`COVERED`). A new
+and on a pull request (which runs the backend suite) only when it changes a file listed in
+`scripts/ci-sbt-selftest-needed.mjs` (`COVERED`). A new
 script that the selftest starts or sources must be added there.
 
 The `check:scala-quality` script enforces the **Imports & Qualifiers** rule mechanically — any inline `com.helio.X`, `spray.json.X`, `java.sql.X`, `java.time.X`, `java.util.X` (e.g. `java.util.UUID`), any `scala.X` (e.g. `scala.util.Try`, `scala.collection.mutable.X`), `org.apache.pekko.X`, etc. that isn't a top-of-file `import` or a `package` declaration will fail the commit. The file-size warnings (~250 lines per source, ~80 for aggregators) are informational for the script, not for you: the ~400-line limit still binds (see **Follow-ups**, rule 1).
@@ -415,9 +463,10 @@ The owner's six rules (2026-12-27). They are stated only here.
 
 ### Notes on the check (not rules)
 
-`npm run check:test-rules` runs in the commit hook and in CI's `frontend` job. It judges only what a change adds or
-removes: locally the staged files against the merge base with `origin/main`, in CI the commit against its first parent.
-Existing files are left alone. To compare two commits: `node scripts/check-test-rules.mjs --base <ref> --head <ref>`.
+`npm run check:test-rules` runs in the commit hook and in CI's `hygiene` job (`docs-checks` on a `docs/` branch). It
+judges only what a change adds or removes: locally the staged files against the merge base with `origin/main`, in CI the
+commit against its first parent. Existing files are left alone. To compare two commits:
+`node scripts/check-test-rules.mjs --base <ref> --head <ref>`.
 The numbers and labels are in `test-rules.json`, and the check fails if this section states others.
 
 - A test is **new** or **removed** only if it can't be paired with one on the other side, so a moved, split or reworded
@@ -429,7 +478,8 @@ The numbers and labels are in `test-rules.json`, and the check fails if this sec
 - The labels: `@flow` several pages through the real backend, `@layout` real sizes, `@colour` colour, `@focus` focus,
   `@browser` storage, timing or network.
 - Proof that doesn't become a test (rule 5) is saved with the ticket.
-- The nightly run of rule 2 is `e2e-slow.yml` (`docs/nightly-browser-checks.md`): use `cells` or `cellsWhere` from
+- The nightly run of rule 2 is `e2e-slow.yml` (`docs/nightly-browser-checks.md`; an `rc/` pull request runs the same
+  copies): use `cells` or `cellsWhere` from
   `e2e/support/nightly.ts` and tag the test `@nightly`. No check of the two time limits is built yet (HEL-2307).
 
 **Answering a finding**

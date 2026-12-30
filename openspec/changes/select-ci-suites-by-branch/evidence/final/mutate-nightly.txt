@@ -1,0 +1,345 @@
+only main counts (scripts/nightly/results.mjs): 1 red
+   - " && r.head_branch === \"main\")"
+   + ")"
+   FAIL results: a pull request run and another branch do not count: Expected values to be strictly equal:
+only schedule and manual runs count (scripts/nightly/results.mjs): 1 red
+   - "[\"schedule\", \"workflow_dispatch\"]"
+   + "[\"schedule\", \"workflow_dispatch\", \"pull_request\"]"
+   FAIL results: a pull request run and another branch do not count: Expected values to be strictly equal:
+a skipped result job is no result (scripts/nightly/results.mjs): 2 red
+   - "if (job?.conclusion) return \"none\";"
+   + "if (job?.conclusion) return \"green\";"
+   FAIL results: a skipped night is no result: Expected values to be strictly equal:
+a finished result beats a newer running one (scripts/nightly/results.mjs): 1 red
+   - "if (state === \"running\") running ??= run;"
+   + "if (state === \"running\") return { state, run };"
+   FAIL results: the newest finished result wins, also over a newer run still going: Expected values to be strictly equal:
+the asking run is left out (scripts/nightly/decide.mjs): 1 red
+   - ".filter((r) => String(r.id) !== runId)"
+   + ""
+   FAIL decide: the asking run is left out, so a new commit runs: Expected values to be strictly equal:
+a running run skips (scripts/nightly/decide.mjs): 1 red
+   - "if (state === \"none\") return"
+   + "if (state !== \"green\" && state !== \"red\") return"
+   FAIL decide: another run still going skips, however old: Expected values to be strictly equal:
+unreadable runs the tests (scripts/nightly/decide.mjs): 1 red
+   - "return { run: true, reason: `could not"
+   + "return { run: false, reason: `could not"
+   FAIL decide: unreadable records run the tests: Expected values to be strictly equal:
+a manual start always runs (scripts/nightly/decide.mjs): 1 red
+   - "if (event === \"schedule\") return"
+   + "if (event) return"
+   FAIL decide: a manual start and a pull request always run, and print the schedule answer: Expected values to be strictly equal:
+a later pass is needed (scripts/nightly/flaky.mjs): 1 red
+   - "if (!failedJobs.has(key) && passedLater(job.name, attempt))"
+   + "if (!failedJobs.has(key))"
+   FAIL flaky: a job that never passed on the commit gives no event: Expected values to be strictly equal:
+one event per run (scripts/nightly/flaky.mjs): 1 red
+   - "if (!events.has(key))\n          events.set(key, {"
+   + "if (!events.has(key + job.started_at))\n          events.set(key + job.started_at, {"
+   FAIL flaky: a test counts once per run however many attempts: Expected values to be strictly equal:
+forks are left out (scripts/nightly/flaky.mjs): 1 red
+   - " && r.head_repository?.full_name === repository,"
+   + ","
+   FAIL flaky: a fork's run is left out: Expected values to be strictly equal:
+14 days (scripts/nightly/flaky.mjs): 1 red
+   - "const DAYS = 14;"
+   + "const DAYS = 40;"
+   FAIL flaky: a run older than 14 days is left out: Expected values to be strictly equal:
+browser jobs only (scripts/nightly/flaky.mjs): 1 red
+   - "!BROWSER_JOB.test(job.name) || "
+   + ""
+   FAIL flaky: a job that is not a browser job is left out: Expected values to be strictly equal:
+more than 8 broke as a whole (scripts/nightly/flaky.mjs): 1 red
+   - "const WHOLE_JOB = 8;"
+   + "const WHOLE_JOB = 80;"
+   FAIL flaky: a job with more than 8 failed tests is counted and gives no event: Expected values to be strictly equal:
+a nameless failure is counted (scripts/nightly/flaky.mjs): 1 red
+   - "if (!read || read.failed === 0) unnamed.push(record);"
+   + "if (!read || read.failed === 0) continue;"
+   FAIL flaky: a job that failed without naming a test is counted and gives no event: Expected values to be strictly equal:
+two runs make a finding (scripts/nightly/flaky.mjs): 5 red
+   - "const EVENTS_NEEDED = 2;"
+   + "const EVENTS_NEEDED = 1;"
+   FAIL flaky: one run is not enough: Expected values to be strictly equal:
+at most 1000 results (scripts/nightly/flaky.mjs): 1 red
+   - "if (body.total_count > 1000)"
+   + "if (body.total_count > 100000)"
+   FAIL flaky: more than 1000 runs cannot be paged and fails: Missing expected rejection.
+unknown run shape fails (scripts/nightly/flaky.mjs): 1 red
+   - "runs.forEach(checkRun);"
+   + ""
+   FAIL flaky: a run of an unknown shape fails: Missing expected rejection.
+a skipped night reports the earlier red (scripts/nightly/gather.mjs): 1 red
+   - "if (result !== \"skipped\") return null;"
+   + "return null;"
+   FAIL gather: a skipped night reports the commit's earlier red run: Cannot read properties of null (reading 'runId')
+a green commit reports nothing (scripts/nightly/gather.mjs): 1 red
+   - "if (found.state !== \"red\") return null;"
+   + "if (!found.run) return null;"
+   FAIL gather: a skipped night after a green result reports nothing: Expected values to be strictly equal:
+a leg without a name is listed (scripts/nightly/gather.mjs): 2 red
+   - "unnamed.push(job.name);"
+   + ""
+   FAIL gather: a red run names its tests, the legs without a name, and the commits: Expected values to be strictly deep-equal:
+a cancelled leg counts as failed (scripts/nightly/gather.mjs): 1 red
+   - "j.conclusion !== \"success\")"
+   + "j.conclusion === \"failure\")"
+   FAIL gather: a red run names its tests, the legs without a name, and the commits: Expected values to be strictly deep-equal:
+newest 40 commits (scripts/nightly/gather.mjs): 1 red
+   - "const COMMITS_SHOWN = 40;"
+   + "const COMMITS_SHOWN = 400;"
+   FAIL gather: the newest 40 commits, then how many more: Expected values to be strictly equal:
+partial red first (scripts/nightly/gather.mjs): 1 red
+   - "onPartial(red);"
+   + ""
+   FAIL gather: unreadable details still leave the run and the night: Cannot read properties of undefined (reading 'runId')
+comment on the open ticket (scripts/nightly/tickets.mjs): 3 red
+   - "if (!open.length) return create("
+   + "if (open) return create("
+   FAIL tickets: red again adds one comment to the open ticket: Expected values to be strictly equal:
+the marker is a line of its own (scripts/nightly/tickets.mjs): 1 red
+   - ".some((l) => l.trim() === line);"
+   + ".some((l) => l.includes(line));"
+   FAIL tickets: a ticket that only mentions the marker is not the red-night ticket: Expected values to be strictly equal:
+a failed run is reported without details (scripts/nightly/tickets.mjs): 1 red
+   - "if (env.NIGHTLY_RESULT !== \"failure\") return null;"
+   + "return null;"
+   FAIL tickets: missing details still open a ticket: Cannot read properties of undefined (reading 'description')
+Medium (scripts/nightly/tickets.mjs): 2 red
+   - "const MEDIUM = 3;"
+   + "const MEDIUM = 4;"
+   FAIL tickets: the first red night creates one bug, Medium, no parent, never parked: Expected values to be strictly equal:
+never parked (scripts/nightly/tickets.mjs): 1 red
+   - "name.toLowerCase() === \"parked\""
+   + "name === \"parked\""
+   FAIL tickets: the parked label is refused before anything is created: Missing expected exception.
+open marker ticket (scripts/nightly/tickets.mjs): 1 red
+   - "if (current) return log("
+   + "if (!held) return log("
+   FAIL tickets: an open ticket with the marker means nothing to do: Expected values to be strictly equal:
+a person's ticket by title (scripts/nightly/tickets.mjs): 2 red
+   - "if (named) return log("
+   + "if (!held) return log("
+   FAIL tickets: a person's open ticket holding the test's title means nothing to do, and is named: Expected values to be strictly equal:
+machine tickets do not suppress (scripts/nightly/tickets.mjs): 1 red
+   - "!hasLine(t, RED_MARKER) &&\n        !String(t.description ?? \"\").includes(FLAKY_PREFIX) &&"
+   + ""
+   FAIL tickets: the red-night ticket and other repair tickets do not suppress by title: Expected values to be strictly equal:
+short titles are not searched (scripts/nightly/tickets.mjs): 1 red
+   - "const TITLE_SEARCHED_FROM = 15;"
+   + "const TITLE_SEARCHED_FROM = 1;"
+   FAIL tickets: a title under 15 characters is not searched for: Expected values to be strictly equal:
+events after the close (scripts/nightly/tickets.mjs): 1 red
+   - "const events = closed ? finding.events.filter((e) => e.at > closed) : finding.events;"
+   + "const events = finding.events;"
+   FAIL tickets: only events after the closed ticket's close count: Expected values to be strictly equal:
+3 repair tickets a night (scripts/nightly/tickets.mjs): 1 red
+   - "const REPAIRS_A_NIGHT = 3;"
+   + "const REPAIRS_A_NIGHT = 30;"
+   FAIL tickets: at most 3 repair tickets a night, the rest named: Expected values to be strictly equal:
+a missing label fails the job (scripts/nightly/tickets.mjs): 1 red
+   - "if (missing.size) {"
+   + "if (!missing) {"
+   FAIL tickets: a missing label or project does not stop the ticket, then the job fails: Expected values to be strictly equal:
+nothing to do, no call (scripts/nightly/tickets.mjs): 1 red
+   - "if (!red && findings.length === 0) {"
+   + "if (!red && findings.length < 0) {"
+   FAIL tickets: a green night with nothing to do never calls Linear: LINEAR_CI_API_KEY is not set
+no backticks or brackets (scripts/nightly/text.mjs): 1 red
+   - ".replace(/[\\p{Cf}`\\\\[\\]()<>]/gu, \"\")"
+   + ".replace(/[\\p{Cf}]/gu, \"\")"
+   FAIL tickets: untrusted text is cleaned, cut and put in code spans: outside a code span
+cut at 200 (scripts/nightly/text.mjs): 1 red
+   - "const CAP = 200;"
+   + "const CAP = 2000;"
+   FAIL tickets: untrusted text is cleaned, cut and put in code spans: The expression evaluated to a falsy value:
+every open page is read (scripts/nightly/linear.mjs): 1 red
+   - "if (!issues.pageInfo.hasNextPage) return all;"
+   + "return all;"
+   FAIL tickets: a person's ticket on the second page is found: Expected values to be strictly equal:
+no retry of a refusal (scripts/nightly/linear.mjs): 2 red
+   - "if (!last.retry) break;"
+   + ""
+   FAIL linear: a refused key is said once, not retried: Expected values to be strictly equal:
+rate limit retried (scripts/nightly/linear.mjs): 1 red
+   - " || code === \"RATELIMITED\")"
+   + ")"
+   FAIL linear: a rate limit answered as 400 is retried: Expected values to be strictly equal:
+3 attempts (scripts/nightly/linear.mjs): 2 red
+   - "const ATTEMPTS = 3;"
+   + "const ATTEMPTS = 30;"
+   FAIL linear: a network error, 429 and 5xx get 3 attempts: Expected values to be strictly equal:
+a lost write is looked up (scripts/nightly/linear.mjs): 3 red
+   - "if (done && (await done())) return null;"
+   + ""
+   FAIL linear: a create whose answer was lost is looked up, not sent again: Expected values to be strictly equal:
+the error holds no reply text (scripts/nightly/linear.mjs): 2 red
+   - "const detail = [status && `HTTP ${status}`, code]"
+   + "const detail = [status && `HTTP ${status}`, code, body?.errors?.[0]?.message]"
+   FAIL linear: the key goes only in the Authorization header and is never printed: The expression evaluated to a falsy value:
+names stop under 3500 (scripts/nightly/annotation.cjs): 1 red
+   - "const MAX_COMMAND = 3500;"
+   + "const MAX_COMMAND = 35000;"
+   FAIL reporter: long lists stay under 3500, titles cut at 300, the count stays true: 13600
+titles cut at 300 (scripts/nightly/annotation.cjs): 1 red
+   - "const TITLE_CAP = 300;"
+   + "const TITLE_CAP = 3000;"
+   FAIL reporter: long lists stay under 3500, titles cut at 300, the count stays true: The expression evaluated to a falsy value:
+only failed tests (e2e/support/failedTestsReporter.ts): 1 red
+   - "t.outcome() === \"unexpected\""
+   + "t.outcome() !== \"expected\""
+   FAIL reporter: nothing when no test failed or tests are only listed: Expected values to be strictly deep-equal:
+a finished run is needed (scripts/release/require-rc.mjs): 1 red
+   - "if (found.status !== \"completed\")"
+   + "if (false)"
+   FAIL release: the newest run is unfinished -> refused, saying why and how to get there: The input did not match the regular expression /is in_progress/. Input:
+a green run is needed (scripts/release/require-rc.mjs): 3 red
+   - "if (found.conclusion !== \"success\")"
+   + "if (false)"
+   FAIL release: the newest run is red -> refused, saying why and how to get there: rc checks: green, https://github.com/o/r/actions/runs/70 (#5)
+unreadable refuses (scripts/release/require-rc.mjs): 2 red
+   - "return { ok: false, text: `the records could not"
+   + "return { ok: true, text: `the records could not"
+   FAIL release: GitHub cannot be read -> refused, saying why and how to get there: the records could not be read: gh api (repository): fake gh: HTTP 502
+the tree must be the tested one (scripts/release/require-rc.mjs): 1 red
+   - "if (found.head_commit?.tree_id !== (await facts.tree()))"
+   + "if (false)"
+   FAIL release: the tree differs from the tested tree -> refused, saying why and how to get there: rc checks: green, https://github.com/o/r/actions/runs/70 (#5)
+main must not have moved (scripts/release/require-rc.mjs): 1 red
+   - "if ((await facts.headCompare())?.behind_by !== 0)"
+   + "if (false)"
+   FAIL release: main moved between the last run and the merge -> refused, saying why and how to get there: rc checks: green, https://github.com/o/r/actions/runs/70 (#5)
+no retargeted PR (scripts/release/require-rc.mjs): 2 red
+   - "if (moved) return"
+   + "if (false) return"
+   FAIL release: the PR was retargeted -> refused, saying why and how to get there: rc checks: green, https://github.com/o/r/actions/runs/70 (#5)
+the branch is the next version's (scripts/release/require-rc.mjs): 2 red
+   - "if (!head.ref.startsWith(wanted))"
+   + "if (false)"
+   FAIL release: the rc branch is for another version -> refused, saying why and how to get there: The input did not match the regular expression /rc\/0\.2\.0\/HEL-9/. Input:
+every browser job ran (scripts/release/require-rc.mjs): 3 red
+   - "browserAsSelected: true,"
+   + "browserAsSelected: false,"
+   FAIL release: the whole browser suite was skipped -> refused, saying why and how to get there: rc checks: green, https://github.com/o/r/actions/runs/70 (#5)
+the old override is refused (scripts/release/require-rc.mjs): 1 red
+   - "if (env.SKIP_NIGHTLY_CHECK !== undefined) {"
+   + "if (false) {"
+   FAIL release: SKIP_NIGHTLY_CHECK is refused with a pointer, green or not: rc checks: green, https://github.com/o/r/actions/runs/70 (#5)
+a blank override refuses (scripts/release/require-rc.mjs): 1 red
+   - "if (reason === \"\") {"
+   + "if (reason === null) {"
+   FAIL release: an empty or blank override refuses: rc checks: green, https://github.com/o/r/actions/runs/70 (#5)
+cut-release asks (scripts/release/cut-release.sh): 1 red
+   - "if ! node \"$(dirname \"$0\")/require-rc.mjs\" \"$TARGET\" \"$NEXT\"; then"
+   + "if false; then"
+   FAIL release: cut-release.sh DRY_RUN prints the plan, then refuses and leaves nothing: 
+the notes come from the commit (scripts/release/cut-release.sh): 1 red
+   - "git show \"${TARGET}:docs/releases/${NEXT}.md\" 2>/dev/null"
+   + "cat \"docs/releases/${NEXT}.md\" 2>/dev/null"
+   FAIL release: cut-release.sh DRY_RUN goes on when green, with the notes from the commit: 
+the key job is limited to main (.github/workflows/e2e-slow.yml): 1 red
+   - "!cancelled() && github.ref == 'refs/heads/main' &&"
+   + "!cancelled() &&"
+   FAIL structure: the key job runs only on main, from the schedule or a manual start: Expected values to be strictly equal:
+the key is in one job (.github/workflows/e2e-slow.yml): 1 red
+   - "          GH_TOKEN: ${{ github.token }}\n        run: node scripts/nightly/decide.mjs"
+   + "          GH_TOKEN: ${{ secrets.LINEAR_CI_API_KEY }}\n        run: node scripts/nightly/dec"
+   FAIL structure: the secret is named in one job and one step's env only: Expected values to be strictly deep-equal:
+permissions (.github/workflows/e2e-slow.yml): 1 red
+   - "  contents: read\n"
+   + "  contents: read\n  issues: write\n"
+   FAIL structure: no pull_request_target, permissions are exactly contents: read: Expected values to be strictly deep-equal:
+sparse checkout (.github/workflows/e2e-slow.yml): 1 red
+   - "          sparse-checkout: scripts/nightly\n"
+   + "          sparse-checkout: scripts\n"
+   FAIL structure: the key job checks out scripts/nightly only and runs nothing else: Expected values to be strictly equal:
+missing files do not stop the key job (.github/workflows/e2e-slow.yml): 1 red
+   - "        continue-on-error: true\n        with:\n          name: nightly-findings"
+   + "        with:\n          name: nightly-findings"
+   FAIL structure: a missing result file does not stop the key job: Expected values to be strictly equal:
+no expression in run (.github/workflows/e2e-slow.yml): 1 red
+   - "run: node scripts/nightly/decide.mjs"
+   + "run: node scripts/nightly/decide.mjs \"${{ github.head_ref }}\""
+   FAIL structure: no expression inside a run block holds an untrusted value: decide: github.head_ref
+a red sweep makes the night red (.github/workflows/e2e-slow.yml): 1 red
+   - "test \"$SWEEP\" = success"
+   + "test \"$SWEEP\" != failure"
+   FAIL structure: the night is green only when the sweeps, the suite and the prod-build tests are: SWEEP=cancelled
+a red browser leg makes the night red (.github/workflows/e2e-slow.yml): 1 red
+   - " && test \"$E2E\" = success"
+   + ""
+   FAIL structure: the night is green only when the sweeps, the suite and the prod-build tests are: E2E=failure
+a red prod-build job makes the night red (.github/workflows/e2e-slow.yml): 1 red
+   - " && test \"$PROD_BUILD\" = success"
+   + ""
+   FAIL structure: the night is green only when the sweeps, the suite and the prod-build tests are: PROD_BUILD=failure
+the night runs ci.yml's browser steps (.github/workflows/e2e-slow.yml): 1 red
+   - "run: node scripts/e2e-shard.mjs run"
+   + "run: true node scripts/e2e-shard.mjs run"
+   FAIL structure: every job behind nightly-result has a ci.yml job with the same steps that rc runs: e2e
+the gather job outlives its budgets (scripts/nightly/gather.mjs): 1 red
+   - "flaky: 600000"
+   + "flaky: 1200000"
+   FAIL structure: gather's job limit is above the sum of both budgets: Expected values to be strictly equal:
+the gather job limit (.github/workflows/e2e-slow.yml): 2 red
+   - "timeout-minutes: 20"
+   + "timeout-minutes: 12"
+   FAIL structure: gather's job limit is above the sum of both budgets: 720000 ms
+a filed run is not filed again (scripts/nightly/tickets.mjs): 1 red
+   - "if (same) return"
+   + "if (same && !same) return"
+   FAIL tickets: a run already recorded adds nothing, even closed, however Linear wrote the link: The nightly browser checks failed.
+the date alone records nothing (scripts/nightly/tickets.mjs): 5 red
+   - "linear.holding(red.runUrl)).find(recorded)"
+   + "linear.holding(nightMark(red.night))).find(() => true)"
+   FAIL tickets: a closed ticket of the same date does not swallow another run: Expected values to be strictly deep-equal:
+the run number is exact (scripts/nightly/text.mjs): 1 red
+   - "(?![0-9])"
+   + ""
+   FAIL tickets: the link of a longer run number is another run: Expected values to be strictly deep-equal:
+only the Run line records a run (scripts/nightly/text.mjs): 1 red
+   - "`^Run: [<\\\\[]?"
+   + "`"
+   FAIL tickets: a run link in a repair ticket or as the last green run records nothing: Expected values to be strictly deep-equal:
+a rewritten link still counts (scripts/nightly/text.mjs): 1 red
+   - "[<\\\\[]?$"
+   + "$"
+   FAIL tickets: a run already recorded adds nothing, even closed, however Linear wrote the link: The nightly browser checks failed.
+one comment a date (scripts/nightly/tickets.mjs): 1 red
+   - "if (commented) return"
+   + "if (commented && !commented) return"
+   FAIL tickets: an open ticket gets at most one comment per date: The nightly browser checks failed.
+creation is not the day's comment (scripts/nightly/tickets.mjs): 1 red
+   - "t.id === ticket.id && t.comments.nodes.length > 0"
+   + "t.id === ticket.id"
+   FAIL tickets: an open ticket created on the same date for another run gets a comment: Expected values to be strictly deep-equal:
+a deleted ticket is not open (scripts/nightly/tickets.mjs): 1 red
+   - "!t.archivedAt && "
+   + ""
+   FAIL tickets: a deleted repair ticket (archived, state unchanged) does not count as open: Expected values to be strictly equal:
+the create lookup checks the run (scripts/nightly/linear.mjs): 1 red
+   - "isFresh(t, input) && matches(t)"
+   + "isFresh(t, input)"
+   FAIL linear: the lost-answer lookup of a create is not fooled by a longer run number: Expected values to be strictly equal:
+the comment lookup checks the run (scripts/nightly/linear.mjs): 1 red
+   - "t.id === issueId && matches(t)"
+   + "t.id === issueId"
+   FAIL linear: the lost-answer lookup of a comment is not fooled by a longer run number: Expected values to be strictly equal:
+each run once (scripts/nightly/flaky.mjs): 1 red
+   - "[...new Map(all.map((r) => [r.id, r])).values()]"
+   + "all"
+   FAIL flaky: a run listed twice because a new one pushed the pages counts once: Expected values to be strictly equal:
+a skipped run fails (scripts/nightly/flaky.mjs): 1 red
+   - "if (once.length < total)"
+   + "if (once.length < 0)"
+   FAIL flaky: a run skipped because one went away between pages fails: Missing expected rejection.
+a cut-off reply is not a refusal (scripts/nightly/linear.mjs): 2 red
+   - "if (res.ok && !body)"
+   + "if (res.ok && body === 0)"
+   FAIL linear: a cut-off reply is not a refusal, and gets 3 attempts: Cannot read properties of null (reading 'data')
+a cut-off create is looked up (scripts/nightly/linear.mjs): 2 red
+   - "return { retry: true, message: \"Linear could not be reached (the reply was cut off)\" };"
+   + "return { retry: false, message: \"Linear could not be reached (the reply was cut off)\" };"
+   FAIL linear: a create whose reply was cut off is looked up, not sent again: Linear could not be reached (the reply was cut off)
+mutation: 86 of 86 rules are shown red

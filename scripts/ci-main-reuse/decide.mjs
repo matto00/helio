@@ -1,7 +1,7 @@
 // Whether a push to main may reuse a PR run's result (HEL-2294, design D2). Each rule returns null when it holds and a
 // reason when it does not; a thrown error is doubt. Reuse needs every rule to hold.
 import { createFacts, isSha, need } from "./facts.mjs";
-import { expectedJobNames, MAIN_ONLY_JOBS } from "./workflow.mjs";
+import { jobListProblem } from "./workflow.mjs";
 
 const RETARGETS = ["base_ref_changed", "automatic_base_change_succeeded"];
 const CI_PATHS = /^(\.github\/|scripts\/|package\.json$)/;
@@ -81,19 +81,22 @@ async function r8(facts) {
 }
 
 async function r9(facts) {
-  const expected = new Set(expectedJobNames(facts.input.ciYaml));
-  const seen = new Set();
-  for (const job of await facts.jobs()) {
-    const mainOnly = MAIN_ONLY_JOBS.includes(job.name);
-    if (!mainOnly && !expected.has(job.name)) return `unexpected job ${job.name}`;
-    if (seen.has(job.name)) return `job ${job.name} is listed twice`;
-    seen.add(job.name);
-    const want = mainOnly ? "skipped" : "success";
-    if (job.status !== "completed" || job.conclusion !== want)
-      return `job ${job.name} is ${job.conclusion ?? job.status}, not ${want}`;
-  }
-  const missing = [...expected].find((name) => !seen.has(name));
-  return missing ? `missing job ${missing}` : null;
+  return jobListProblem(facts.input.ciYaml, await facts.selection(), await facts.jobs());
+}
+
+// HEL-2334 D7: a suite the PR run left out did not change, so its last result on main still stands. That chain holds
+// only while every tip was green; a tip that is not makes this push run everything, which starts a new chain.
+async function r11(facts) {
+  const { frontend, backend } = await facts.selection();
+  if (frontend && backend) return null;
+  const left = [!frontend && "frontend", !backend && "backend"].filter(Boolean).join(" and ");
+  const previous = await facts.previousRun();
+  const state = !previous
+    ? "has no CI run"
+    : previous.status !== "completed"
+      ? `is still ${previous.status}`
+      : previous.conclusion !== "success" && `concluded ${previous.conclusion}`;
+  return state ? `the PR run left out ${left} and main's previous tip ${state}` : null;
 }
 
 // Read from the pushed tree, not from the changed files: an unarchived change from an earlier merge must keep main's own
@@ -104,7 +107,7 @@ async function r10(facts) {
 }
 
 // Cheapest first; the decision is the first rule that does not hold.
-export const RULES = [r1, r2, r3, r4, r5, r7, r10, r8, r6, r9].map((check) => ({
+export const RULES = [r1, r2, r3, r4, r5, r7, r10, r8, r6, r9, r11].map((check) => ({
   id: check.name.toUpperCase(),
   check,
 }));

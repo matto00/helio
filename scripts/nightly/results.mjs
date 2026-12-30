@@ -1,8 +1,11 @@
-// What is the nightly result of a run, and of a commit (HEL-2306)? One answer for decide.mjs, gather.mjs and
-// scripts/release/require-nightly.mjs. No imports: the release script copies of this stay small.
+// What is the nightly result of a run, and of a commit (HEL-2306)? One answer for decide.mjs and gather.mjs. No
+// imports.
 export const WORKFLOW_FILE = "e2e-slow.yml";
 /** The workflow job whose conclusion IS the nightly result. The selftest pins e2e-slow.yml to this name. */
 export const RESULT_JOB = "nightly-result";
+/** Every job that runs browser tests, in ci.yml and in the nightly workflow, as GitHub lists it (HEL-2334). */
+export const BROWSER_JOB =
+  /^(e2e \(\d+\)|e2e-part \(\d+\)|e2e-sweep \(\d+\)|sweep \(\d+\)|e2e-prod-build)$/;
 const EVENTS = ["schedule", "workflow_dispatch"];
 const MAX_PAGES = 10;
 
