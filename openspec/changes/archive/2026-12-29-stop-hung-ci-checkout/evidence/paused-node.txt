@@ -1,0 +1,92 @@
+=== BEFORE: self-test at 988524372, its node process paused 3 s while git runs
+run 1 hold 3000 exit 1
+FAIL - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:43525/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+FAIL - ci.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:33785/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+run 2 hold 3000 exit 1
+FAIL - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:37439/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+FAIL - ci.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:45065/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+run 3 hold 3000 exit 1
+FAIL - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:37741/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+FAIL - ci.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:37669/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+run 4 hold 3000 exit 1
+FAIL - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:34867/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+FAIL - ci.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:40819/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+run 5 hold 3000 exit 0
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:36199/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:42863/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+run 6 hold 3000 exit 0
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:37343/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 1, stderr "fatal: unable to access 'http://127.0.0.1:42975/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+probe exit=0
+
+=== AFTER: request count no longer part of the verdict, same probe
+run 1 hold 3000 exit 0
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:33975/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:38323/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+run 2 hold 3000 exit 0
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:38389/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:39463/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+run 3 hold 3000 exit 0
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:32945/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:46523/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+run 4 hold 3000 exit 0
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:41869/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:45209/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+run 5 hold 3000 exit 0
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:36117/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:41241/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+run 6 hold 3000 exit 0
+ok   - e2e-slow.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:38967/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+ok   - ci.yml: git ends a transfer from a silent server (exit 128, requests 0, stderr "fatal: unable to access 'http://127.0.0.1:46293/r.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 1 seconds")
+probe exit=0
+
+=== MUTATIONS on the new code: limit key misspelled in ci.yml, setting removed from e2e-slow.yml
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index a8f1104f8..2e5550f49 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -23 +23 @@ env:
+-  GIT_HTTP_LOW_SPEED_LIMIT: 1000
++  GIT_HTTP_LOW_SPEEDLIMIT: 1000
+diff --git a/.github/workflows/e2e-slow.yml b/.github/workflows/e2e-slow.yml
+index 89c61088d..214b15790 100644
+--- a/.github/workflows/e2e-slow.yml
++++ b/.github/workflows/e2e-slow.yml
+@@ -30,4 +29,0 @@ concurrency:
+-env:
+-  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+-  GIT_HTTP_LOW_SPEED_TIME: 20
+-
+$ node scripts/check-ci-checkout-stall.mjs
+check-ci-checkout-stall: FAILED
+
+  - ci.yml: workflow `env.GIT_HTTP_LOW_SPEED_LIMIT` must be a whole number of at least 100
+  - e2e-slow.yml: workflow `env.GIT_HTTP_LOW_SPEED_LIMIT` must be a whole number of at least 100
+  - e2e-slow.yml: workflow `env.GIT_HTTP_LOW_SPEED_TIME` must be a whole number from 10 to 60
+
+Set GIT_HTTP_LOW_SPEED_LIMIT and GIT_HTTP_LOW_SPEED_TIME in the workflow-level `env:` only.
+exit=1
+$ node scripts/check-ci-checkout-stall.selftest.mjs
+ok   - valid fixture passes
+ok   - no env (expects "env.GIT_HTTP_LOW_SPEED_LIMIT"; got ["fixture: workflow `env.GIT_HTTP_LOW_SPEED_LIMIT` must be a whole number of at least 100","fixture: workflow `env.GIT_HTTP_LOW_SPEED_TIME` must be a whole number from 10 to 60"])
+ok   - limit too low (expects "env.GIT_HTTP_LOW_SPEED_LIMIT"; got ["fixture: workflow `env.GIT_HTTP_LOW_SPEED_LIMIT` must be a whole number of at least 100"])
+ok   - no time (expects "env.GIT_HTTP_LOW_SPEED_TIME"; got ["fixture: workflow `env.GIT_HTTP_LOW_SPEED_TIME` must be a whole number from 10 to 60"])
+ok   - time too short (expects "env.GIT_HTTP_LOW_SPEED_TIME"; got ["fixture: workflow `env.GIT_HTTP_LOW_SPEED_TIME` must be a whole number from 10 to 60"])
+ok   - time too long (expects "env.GIT_HTTP_LOW_SPEED_TIME"; got ["fixture: workflow `env.GIT_HTTP_LOW_SPEED_TIME` must be a whole number from 10 to 60"])
+ok   - time not whole (expects "env.GIT_HTTP_LOW_SPEED_TIME"; got ["fixture: workflow `env.GIT_HTTP_LOW_SPEED_TIME` must be a whole number from 10 to 60"])
+ok   - job env override (expects "job \"b\" mentions"; got ["fixture: job \"b\" mentions GIT_HTTP_LOW_SPEED*, which would override the workflow setting"])
+ok   - step env override (expects "job \"a\" mentions"; got ["fixture: job \"a\" mentions GIT_HTTP_LOW_SPEED*, which would override the workflow setting"])
+ok   - run line override (expects "job \"a\" mentions"; got ["fixture: job \"a\" mentions GIT_HTTP_LOW_SPEED*, which would override the workflow setting"])
+ok   - no checkout (expects "no `actions/checkout@` step"; got ["fixture: no `actions/checkout@` step found"])
+ok   - ssh checkout (expects "`ssh-key`"; got ["fixture: job \"a\" checks out with `ssh-key`; the limit works over HTTP only"])
+ok   - reusable call (expects "job \"b\" calls a reusable"; got ["fixture: job \"b\" calls a reusable workflow, which does not receive this workflow's env"])
+ok   - steps not a list (expects "not a list"; got ["fixture: job \"b\" has a `steps:` that is not a list"])
+ok   - no jobs (expects "no `jobs:` mapping"; got ["fixture: no `jobs:` mapping with at least one job"])
+ok   - broken YAML is an error
+FAIL - real ci.yml passes (got ["ci.yml: workflow `env.GIT_HTTP_LOW_SPEED_LIMIT` must be a whole number of at least 100"])
+FAIL - real e2e-slow.yml passes (got ["e2e-slow.yml: workflow `env.GIT_HTTP_LOW_SPEED_LIMIT` must be a whole number of at least 100","e2e-slow.yml: workflow `env.GIT_HTTP_LOW_SPEED_TIME` must be a whole number from 10 to 60"])
+FAIL - e2e-slow.yml: git ends a transfer from a silent server (exit null, requests 1, killed at the 120 s cap, stderr "")
+FAIL - ci.yml: git ends a transfer from a silent server (exit null, requests 1, killed at the 120 s cap, stderr "")
+
+check-ci-checkout-stall selftest: 4 failure(s)
+exit=1
