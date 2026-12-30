@@ -1,7 +1,7 @@
 package com.helio.domain.connectors
 
 import com.helio.domain.model.SqlSourceConfig
-import com.helio.testsupport.{AcceptRecordingListener, SqlTestTls}
+import com.helio.testsupport.{AcceptRecordingListener, SamePortPair, SqlTestTls}
 import com.helio.services.sources.ContentSourceSupport
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
@@ -36,15 +36,14 @@ class SqlConnectorRebindingSpec extends AnyWordSpec with Matchers with BeforeAnd
     SqlTestTls.insecure(SqlSourceConfig(dialect, "localhost", port, "postgres", "postgres", "postgres", "SELECT 1"))
 
   /** HEL-2088 D7: the old cases fed a "public" literal and let the driver's own lookup of `localhost` land on loopback. With no driver lookup
-   *  left, the same rebind is expressed with two loopback addresses on one port: 127.0.0.2 is the "public" first answer (admitted by the
-   *  predicate), 127.0.0.1 the "internal" address every later lookup would return (blocked by the predicate). The refusal assertion
-   *  became "connected only to the pinned address, zero accepts on the internal listener" because pinning removes the second lookup. */
+   *  left, the same rebind is expressed with two loopback addresses on one port: `SamePortPair.WantedAddress` is the "public" first answer
+   *  (admitted by the predicate), 127.0.0.1 the "internal" address every later lookup would return (blocked by the predicate). The refusal
+   *  assertion became "connected only to the pinned address, zero accepts on the internal listener" because pinning removes the second lookup. */
   private def rebindingScenario(dialect: String): Unit = {
-    val pinned   = AcceptRecordingListener.start(InetAddress.getByName("127.0.0.2"), 0)
-    val internal = AcceptRecordingListener.start(InetAddress.getByName("127.0.0.1"), pinned.port)
+    val (pinned, internal) = SamePortPair.start()
     try {
       val calls    = new AtomicInteger(0)
-      val resolver = (_: String) => Success(Array(InetAddress.getByName(if (calls.getAndIncrement() == 0) "127.0.0.2" else "127.0.0.1")))
+      val resolver = (_: String) => Success(Array(InetAddress.getByName(if (calls.getAndIncrement() == 0) SamePortPair.WantedAddress else "127.0.0.1")))
       val result   = Try(SqlConnectorDriver.connect(config(dialect, pinned.port), resolver, (_, a) => a == InetAddress.getByName("127.0.0.1")))
       result.foreach(_.close())
       pinned.awaitAccepted(1) shouldBe true

@@ -1,0 +1,48 @@
+TRIMMED from the raw log: only ScalaTest's [info]/[error]/[warn] lines and the sbt exit line are kept; generated test secrets are masked.
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/)
+[info] compiling 9 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[warn] 1 deprecation (since Akka HTTP 10.1.7); re-run with -deprecation for details
+[warn] one warning found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] WebhookSigningSecretSpec:
+[info] creating a secret
+[info] - should answer GitHub's once, with no-store, and never a pasted Stripe one
+[info] - should be refused to a token, another user, the wrong kind of source, a user with the flag off and an ended session
+[info] - should refuse an unknown service at create, and keep the service on the source
+[info] - should answer a bad Stripe body with fixed text that never holds the value
+[info] - should answer 503 and store nothing when the value cannot be encrypted
+[info] a stored secret
+[info] - should be encrypted, under the source's name, and appear in no other answer, audit row or log line
+[info] - should hold only ciphertext
+[info] - should be readable under row-level security by its owner only
+[info] - should still verify after the master key is rotated and the rewrap job has run
+[info] - should be replaced at once, clearing the last result, and keeping one encrypted row
+[info] a delivery whose secret changes while its body is being sent
+[info] - should be answered 401 and keep the rows, whether replaced or removed
+[info] a delivery whose secret is replaced after it was verified
+[info] - should be answered 401 by the write, and keep the rows
+[info] removing what a secret signs
+[info] - should leave no encrypted copy after a revoke, which answers 204 also when there is none
+[info] - should leave none after the source is deleted
+[info] - should leave none after a tagged teardown
+[info] - should leave none after the user is deleted
+[info] the whole spec
+[info] - should never have logged either secret of the no-other-answer test, however late the line *** FAILED ***
+[info]   Vector("MUTATION D3 late helio_whs_<masked test value>", "MUTATION D3 late whsec_<masked test value>", "MUTATION D3 late helio_whs_<masked test value>", "MUTATION D3 late whsec_<masked test value>", "MUTATION D3 late helio_whs_<masked test value>", "MUTATION D3 late whsec_<masked test value>") was not empty (WebhookSigningSecretSpec.scala:304)
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 13 seconds, 742 milliseconds.
+[info] Total number of tests run: 17
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 16, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.sources.WebhookSigningSecretSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 16 s, cache 92%, 26 disk cache hits, 2 onsite tasks
+sbt exit=1

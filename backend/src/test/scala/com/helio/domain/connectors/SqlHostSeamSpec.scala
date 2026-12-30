@@ -1,7 +1,7 @@
 package com.helio.domain.connectors
 
 import com.helio.domain.model.SqlSourceConfig
-import com.helio.testsupport.{AcceptRecordingListener, SqlTestTls}
+import com.helio.testsupport.{AcceptRecordingListener, SamePortPair, SqlTestTls}
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
@@ -22,12 +22,7 @@ class SqlHostSeamSpec extends AnyWordSpec with Matchers {
   private def cfg(dialect: String, host: String, port: Int): SqlSourceConfig =
     SqlTestTls.insecure(SqlSourceConfig(dialect, host, port, "appdb", "someuser", "somepassword", "SELECT 1"))
 
-  /** Two listeners on the SAME port: the wanted address and a decoy on 127.0.0.1. */
-  private def sameportPair(wanted: String): (AcceptRecordingListener, AcceptRecordingListener) = {
-    val a = AcceptRecordingListener.start(addr(wanted), 0)
-    val b = Try(AcceptRecordingListener.start(addr("127.0.0.1"), a.port))
-    b.fold(e => { a.close(); throw e }, decoy => (a, decoy))
-  }
+  private val Wanted = SamePortPair.WantedAddress
 
   private def refusedByEgress(r: Try[_]): Boolean =
     r.failed.toOption.exists(_.isInstanceOf[SqlEgressRefusedException])
@@ -36,10 +31,10 @@ class SqlHostSeamSpec extends AnyWordSpec with Matchers {
     s"$dialect through the injected resolver" should {
 
       "reach the loopback address the fake resolver returned for a .invalid host, and not the same-port 127.0.0.1 listener (a)" in {
-        val (wanted, decoy) = sameportPair("127.0.0.2")
+        val (wanted, decoy) = SamePortPair.start()
         try {
           val calls    = new AtomicInteger(0)
-          val resolver = (h: String) => { calls.incrementAndGet(); Success(Array(addr("127.0.0.2"))) }
+          val resolver = (h: String) => { calls.incrementAndGet(); Success(Array(addr(Wanted))) }
           val result   = Try(SqlConnectorDriver.connect(cfg(dialect, "db.seam-a.invalid", wanted.port), resolver, (_, _) => false))
           result.foreach(_.close())
           wanted.awaitAccepted(1) shouldBe true
@@ -50,11 +45,11 @@ class SqlHostSeamSpec extends AnyWordSpec with Matchers {
       }
 
       "call a rebinding resolver once per connect and never reach the internal listener (c)" in {
-        val (wanted, internal) = sameportPair("127.0.0.2")
+        val (wanted, internal) = SamePortPair.start()
         try {
           val calls = new AtomicInteger(0)
-          // First answer: the "public" 127.0.0.2; every later answer: the internal 127.0.0.1.
-          val resolver  = (h: String) => Success(Array(addr(if (calls.getAndIncrement() == 0) "127.0.0.2" else "127.0.0.1")))
+          // First answer: the "public" wanted address; every later answer: the internal 127.0.0.1.
+          val resolver  = (h: String) => Success(Array(addr(if (calls.getAndIncrement() == 0) Wanted else "127.0.0.1")))
           val isBlocked = (_: String, a: InetAddress) => a == addr("127.0.0.1")
           val result    = Try(SqlConnectorDriver.connect(cfg(dialect, "db.seam-c.invalid", wanted.port), resolver, isBlocked))
           result.foreach(_.close())
@@ -66,9 +61,9 @@ class SqlHostSeamSpec extends AnyWordSpec with Matchers {
       }
 
       "still connect to an IPv4 literal host (e)" in {
-        val (wanted, decoy) = sameportPair("127.0.0.2")
+        val (wanted, decoy) = SamePortPair.start()
         try {
-          val result = Try(SqlConnectorDriver.connect(cfg(dialect, "127.0.0.2", wanted.port), h => Success(Array(addr(h))), (_, _) => false))
+          val result = Try(SqlConnectorDriver.connect(cfg(dialect, Wanted, wanted.port), h => Success(Array(addr(h))), (_, _) => false))
           result.foreach(_.close())
           wanted.awaitAccepted(1) shouldBe true
           val (decoyAccepted, sentinel) = decoy.acceptedThroughSentinel()
@@ -103,12 +98,12 @@ class SqlHostSeamSpec extends AnyWordSpec with Matchers {
 
   "mysql failover through the injected resolver" should {
     "try the next validated address, in the resolver's order, when the first refuses the connection (g)" in {
-      val (second, decoy) = sameportPair("127.0.0.2")
+      val (second, decoy) = SamePortPair.start()
       try {
         // Two hostname-bearing addresses (as InetAddress.getAllByName would hand the driver); 127.0.0.3 has no listener on this port.
         val host     = "db.seam-g.invalid"
         val first    = InetAddress.getByAddress(host, Array[Byte](127, 0, 0, 3))
-        val next     = InetAddress.getByAddress(host, Array[Byte](127, 0, 0, 2))
+        val next     = InetAddress.getByAddress(host, addr(Wanted).getAddress)
         val result   = Try(SqlConnectorDriver.connect(cfg("mysql", host, second.port), _ => Success(Array(first, next)), (_, _) => false))
         result.foreach(_.close())
         second.awaitAccepted(1) shouldBe true

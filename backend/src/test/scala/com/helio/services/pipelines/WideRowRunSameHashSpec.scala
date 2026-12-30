@@ -48,11 +48,15 @@ class WideRowRunSameHashSpec extends AnyWordSpec with Matchers with RunServiceHa
     }
     "R2: be read back in a fraction of a hashed map of its column names" in {
       val (warmPid, warmOutput) = pivotPipeline(same) // crowded warm-up, run and read
-      runSucceeds(warmPid)
-      readSucceeds(warmOutput)
-      val (pid, outputId) = pivotPipeline(same)
-      runSucceeds(pid)
-      RequestCpu.belowHashedMap("R2 Output rows read, 16,000 same-hash columns", colNames, 0.5)(readSucceeds(outputId))
+      val (warmTwin, warmTwinOutput) = pivotPipeline(plain)
+      runSucceeds(warmPid); runSucceeds(warmTwin)
+      readSucceeds(warmOutput); readSucceeds(warmTwinOutput)
+      val (pid, outputId)          = pivotPipeline(same)
+      val (twinPid, twinOutputId)  = pivotPipeline(plain)
+      runSucceeds(pid); runSucceeds(twinPid)
+      // The read has a fixed cost of its own, which is not what is under test: the same read over ordinary names pays it too, so the probe asserts the
+      // EXCESS over that twin. A map built over the names adds a whole map or more.
+      RequestCpu.excessBelowHashedMap("R2 Output rows read, 16,000 same-hash columns", colNames, 0.5)(readSucceeds(twinOutputId))(readSucceeds(outputId))
     }
     "control: the same run and read over ordinary values" in {
       val (warmPid, warmOutput) = pivotPipeline(plain) // its own warm-up: the control no longer relies on the earlier tests having run

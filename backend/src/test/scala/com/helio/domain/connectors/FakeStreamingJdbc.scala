@@ -20,6 +20,8 @@ final class FakeStreamingJdbc(
     onAbort: () => Unit = () => (),
     /** true: `ResultSet.close()` blocks until the connection is aborted, like Connector/J draining the rest of a streaming result. */
     closeBlocksUntilAbort: Boolean = false,
+    /** Runs inside `ResultSet.close()`, after it is recorded (a hook that holds the reader between its finish and the end of the read). */
+    onClose: () => Unit = () => (),
     /** The column labels of the result (one string column each). */
     labels: Vector[String] = Vector("t")
 ) {
@@ -73,6 +75,7 @@ final class FakeStreamingJdbc(
         case "close" =>
           log.add("rs.close")
           if (closeBlocksUntilAbort) abortLatch.await(15, TimeUnit.SECONDS)
+          onClose()
           null
         case _             => default(m.getReturnType)
       }

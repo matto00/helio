@@ -1,0 +1,318 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+21:12:09,602 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+21:12:09,603 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1d018bcb - No custom configurators were discovered as a service.
+21:12:09,603 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1d018bcb - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+21:12:09,603 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1d018bcb - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.21:12:09,605 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+
+21:12:09,606 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay21:12:09,665 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+
+21:12:09,667 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3fd18dd - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+21:12:09,667 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+21:12:09,670 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+21:12:09,671 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3fd18dd - value "plain" substituted for "${LOG_APPENDER}"
+21:12:09,672 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+21:12:09,672 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+21:12:09,672 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+21:12:09,677 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+21:12:09,690 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+21:12:09,690 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+21:12:09,690 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+21:12:09,691 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3fd18dd - value "INFO" substituted for "${LOG_LEVEL}"
+21:12:09,691 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+21:12:09,691 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3fd18dd - value "plain" substituted for "${LOG_APPENDER}"
+21:12:09,691 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+21:12:09,691 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@4cfee57c - End of configuration.
+21:12:09,691 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@33889a76 - Registering current configuration as safe fallback point
+21:12:09,694 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1d018bcb - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 89 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+21:12:09.697 INFO  [schema-hold-spec-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] SchemaHoldSpec:
+[info] a response that carries a column list
+PLANT D2 server: chunk 1 pulled at 552834498124687
+PLANT D2 server: chunk 2 pulled at 552834499664833
+PLANT D2 server: chunk 3 pulled at 552834501136942
+PLANT D2 server: chunk 4 pulled at 552834502545582
+PLANT D2 server: chunk 5 pulled at 552834503931239
+PLANT D2 server: chunk 6 pulled at 552834505428385
+PLANT D2 server: chunk 7 pulled at 552834506696773
+PLANT D2 server: chunk 8 pulled at 552834507858309
+PLANT D2 server: chunk 9 pulled at 552834508708513
+PLANT D2 server: chunk 10 pulled at 552834510102716
+PLANT D2 server: chunk 11 pulled at 552834511588581
+PLANT D2 server: chunk 12 pulled at 552834512919886
+PLANT D2 server: chunk 13 pulled at 552834514558196
+PLANT D2 server: chunk 14 pulled at 552834516248284
+PLANT D2 server: chunk 15 pulled at 552834517859964
+PLANT D2 server: chunk 16 pulled at 552834519855444
+PLANT D2 server: chunk 17 pulled at 552834521512430
+PLANT D2 server: chunk 18 pulled at 552834523079437
+PLANT D2 server: chunk 19 pulled at 552834524860395
+PLANT D2 server: chunk 20 pulled at 552834526032531
+PLANT D2 server: chunk 21 pulled at 552834527087228
+PLANT D2 server: chunk 22 pulled at 552834528211685
+PLANT D2 server: chunk 23 pulled at 552834529628812
+PLANT D2 server: chunk 24 pulled at 552834531031611
+PLANT D2 server: chunk 25 pulled at 552834532399885
+PLANT D2 server: chunk 26 pulled at 552834533893705
+PLANT D2 server: chunk 27 pulled at 552834535413072
+PLANT D2 server: chunk 28 pulled at 552834536824387
+PLANT D2 server: chunk 29 pulled at 552834538391014
+PLANT D2 server: chunk 30 pulled at 552834539879994
+PLANT D2 server: chunk 31 pulled at 552834541519657
+PLANT D2 server: chunk 32 pulled at 552834551306019
+PLANT D2 server: chunk 33 pulled at 552834553496714
+PLANT D2 server: chunk 34 pulled at 552834555512312
+PLANT D2 server: chunk 35 pulled at 552834557274715
+PLANT D2 server: chunk 36 pulled at 552834558834799
+PLANT D2 server: chunk 37 pulled at 552834560431952
+PLANT D2 server: chunk 38 pulled at 552834561872142
+PLANT D2 server: chunk 39 pulled at 552834563395697
+PLANT D2 server: chunk 40 pulled at 552834564574346
+PLANT D2 server: chunk 41 pulled at 552834565652877
+PLANT D2 server: chunk 42 pulled at 552834566802903
+PLANT D2 server: chunk 43 pulled at 552834567928102
+PLANT D2 server: chunk 44 pulled at 552834568567670
+PLANT D2 server: chunk 45 pulled at 552834569192301
+PLANT D2 server: chunk 46 pulled at 552834570512114
+PLANT D2 server: chunk 47 pulled at 552834570987405
+PLANT D2 server: chunk 48 pulled at 552834571417391
+PLANT D2 server: chunk 49 pulled at 552834571811390
+PLANT D2 server: chunk 50 pulled at 552834572231667
+PLANT D2 server: chunk 51 pulled at 552834572625626
+PLANT D2 server: chunk 52 pulled at 552834573132956
+PLANT D2 server: chunk 53 pulled at 552834573588670
+PLANT D2 server: chunk 54 pulled at 552834574369163
+PLANT D2 server: stream ended (Success(Done)) after 54 chunks, unit closes at 552834574592001
+[info] - should reach a client that reads steadily whole and byte-identical, with the status, content type and Content-Length of today, and return the pool afterwards
+PLANT D2 server: chunk 1 pulled at 552834780355360
+PLANT D2 server: chunk 2 pulled at 552834780976494
+PLANT D2 server: chunk 3 pulled at 552834781729586
+PLANT D2 server: chunk 4 pulled at 552834782467429
+PLANT D2 server: chunk 5 pulled at 552834783188961
+PLANT D2 server: chunk 6 pulled at 552834783905404
+PLANT D2 server: chunk 7 pulled at 552834784899246
+PLANT D2 server: chunk 8 pulled at 552834785513207
+PLANT D2 server: chunk 9 pulled at 552834786149149
+PLANT D2 server: chunk 10 pulled at 552834786779480
+PLANT D2 server: chunk 11 pulled at 552834787502646
+PLANT D2 server: chunk 12 pulled at 552834788037969
+PLANT D2 server: chunk 13 pulled at 552834788626141
+PLANT D2 server: chunk 14 pulled at 552834789103175
+PLANT D2 server: chunk 15 pulled at 552834789577404
+PLANT D2 server: chunk 16 pulled at 552834789980269
+PLANT D2 server: chunk 17 pulled at 552834791445505
+PLANT D2 server: chunk 18 pulled at 552834791883075
+PLANT D2 server: chunk 19 pulled at 552834792375378
+PLANT D2 server: chunk 20 pulled at 552834792821534
+PLANT D2 server: chunk 21 pulled at 552834793250168
+PLANT D2 server: chunk 22 pulled at 552834793882883
+PLANT D2 server: chunk 23 pulled at 552834794402988
+PLANT D2 server: chunk 24 pulled at 552834794867399
+PLANT D2 server: chunk 25 pulled at 552834795289470
+PLANT D2 server: chunk 26 pulled at 552834795697454
+PLANT D2 server: chunk 27 pulled at 552834796185158
+PLANT D2 server: chunk 28 pulled at 552834796657313
+PLANT D2 server: chunk 29 pulled at 552834797092208
+PLANT D2 server: chunk 30 pulled at 552834797477080
+PLANT D2 server: chunk 31 pulled at 552834797803001
+PLANT D2 server: chunk 32 pulled at 552834798169738
+PLANT D2 server: chunk 33 pulled at 552834798466524
+PLANT D2 server: chunk 34 pulled at 552834798757660
+PLANT D2 server: stream ended (Failure(org.apache.pekko.stream.CompletionTimeoutException: The stream has not been completed in 2 seconds.)) after 34 chunks, unit closes at 552836797938441
+21:12:12.516 ERROR [schema-hold-spec-pekko.actor.default-dispatcher-6] o.apache.pekko.actor.ActorSystemImpl - Response stream for [GET /hold] failed with 'The stream has not been completed in 2 seconds.'. Aborting connection.
+org.apache.pekko.stream.CompletionTimeoutException: The stream has not been completed in 2 seconds.
+[info] - should stay charged while the client does not read, then drop the client at the send deadline and return the pool
+[info] - should be released at once by a variant that answers with Source.single: the check above is what separates the two
+21:12:12.654 INFO  [schema-hold-spec-pekko.actor.default-dispatcher-7] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.Tcp$ResumeAccepting] from Actor[pekko://schema-hold-spec/system/Materializers/StreamSupervisor-0/$$f#1562268858] to Actor[pekko://schema-hold-spec/system/IO-TCP/selectors/$a/5#1073809058] was not delivered. [1] dead letters encountered. If this is not an expected behavior then Actor[pekko://schema-hold-spec/system/IO-TCP/selectors/$a/5#1073809058] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+PLANT D2 server: chunk 1 pulled at 552838051786759
+PLANT D2 server: stream ended (Success(Done)) after 1 chunks, unit closes at 552839126468715
+[info] - should return the pool when the client goes away before the response, at the latest by the backstop
+[info] - should return the pool at the backstop even when the route itself outlives it
+[info] a response without a column list, a rejection and an exception
+21:12:16.429 ERROR [schema-hold-spec-pekko.actor.default-dispatcher-16] o.apache.pekko.actor.ActorSystemImpl - Error during processing of request: 'boom'. Completing with 500 Internal Server Error response. To change default exception handling behavior, provide a custom ExceptionHandler.
+java.lang.IllegalStateException: boom
+	at com.helio.api.routes.SchemaHoldSpec.$anonfun$new$63(SchemaHoldSpec.scala:214)
+	at org.apache.pekko.http.scaladsl.server.util.ApplyConverterInstances$$anon$1.$anonfun$apply$1(ApplyConverterInstances.scala:23)
+	at org.apache.pekko.http.scaladsl.server.directives.OnSuccessMagnet$$anon$1.$anonfun$directive$3(FutureDirectives.scala:107)
+	at org.apache.pekko.http.scaladsl.util.FastFuture$.strictTransform$1(FastFuture.scala:49)
+	at org.apache.pekko.http.scaladsl.util.FastFuture$.$anonfun$transformWith$3(FastFuture.scala:59)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+21:12:16.430 ERROR [schema-hold-spec-pekko.actor.default-dispatcher-16] o.apache.pekko.actor.ActorSystemImpl - Error during processing of request: 'failed future'. Completing with 500 Internal Server Error response. To change default exception handling behavior, provide a custom ExceptionHandler.
+java.lang.IllegalStateException: failed future
+	at com.helio.api.routes.SchemaHoldSpec.$anonfun$new$68(SchemaHoldSpec.scala:220)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should close the unit at once
+[info] one user's open units
+[info] - should refuse a 5th at once as busy while another user proceeds
+[info] the two apply routes' chunked responses
+PLANT D2 server: chunk 1 pulled at 552840765013706
+PLANT D2 server: chunk 2 pulled at 552840766168520
+PLANT D2 server: chunk 3 pulled at 552840766924407
+PLANT D2 server: chunk 4 pulled at 552840767652181
+PLANT D2 server: chunk 5 pulled at 552840768378632
+PLANT D2 server: chunk 6 pulled at 552840769179153
+PLANT D2 server: chunk 7 pulled at 552840769923237
+PLANT D2 server: chunk 8 pulled at 552840771550928
+PLANT D2 server: chunk 9 pulled at 552840772288009
+PLANT D2 server: chunk 10 pulled at 552840772968665
+PLANT D2 server: chunk 11 pulled at 552840773629864
+PLANT D2 server: chunk 12 pulled at 552840774388416
+PLANT D2 server: chunk 13 pulled at 552840775136187
+PLANT D2 server: chunk 14 pulled at 552840775856006
+PLANT D2 server: chunk 15 pulled at 552840776595552
+PLANT D2 server: chunk 16 pulled at 552840777282730
+PLANT D2 server: chunk 17 pulled at 552840777974226
+PLANT D2 server: chunk 18 pulled at 552840778666193
+PLANT D2 server: chunk 19 pulled at 552840779374120
+PLANT D2 server: chunk 20 pulled at 552840779945601
+PLANT D2 server: chunk 21 pulled at 552840780408308
+PLANT D2 server: chunk 22 pulled at 552840780990569
+PLANT D2 server: chunk 23 pulled at 552840781533878
+PLANT D2 server: chunk 24 pulled at 552840782064342
+PLANT D2 server: chunk 25 pulled at 552840782546756
+PLANT D2 server: chunk 26 pulled at 552840783008181
+PLANT D2 server: chunk 27 pulled at 552840783456341
+PLANT D2 server: chunk 28 pulled at 552840783937823
+PLANT D2 server: chunk 29 pulled at 552840784393497
+PLANT D2 server: chunk 30 pulled at 552840784851525
+PLANT D2 server: chunk 31 pulled at 552840785288595
+PLANT D2 server: chunk 32 pulled at 552840785722518
+PLANT D2 server: chunk 33 pulled at 552840786182891
+PLANT D2 server: chunk 34 pulled at 552840786601856
+PLANT D2 server: chunk 35 pulled at 552840787042402
+PLANT D2 server: chunk 36 pulled at 552840787476675
+PLANT D2 server: chunk 37 pulled at 552840787948279
+PLANT D2 server: chunk 38 pulled at 552840788452053
+PLANT D2 server: chunk 39 pulled at 552840788940749
+PLANT D2 server: chunk 40 pulled at 552840789458149
+PLANT D2 server: chunk 41 pulled at 552840790069355
+PLANT D2 server: chunk 42 pulled at 552840790430441
+PLANT D2 server: chunk 43 pulled at 552840790801357
+PLANT D2 server: chunk 44 pulled at 552840791201557
+PLANT D2 server: chunk 45 pulled at 552840791600244
+PLANT D2 server: chunk 46 pulled at 552840791959567
+PLANT D2 server: chunk 47 pulled at 552840792379364
+PLANT D2 server: chunk 48 pulled at 552840792706497
+PLANT D2 server: chunk 49 pulled at 552840793042387
+PLANT D2 server: chunk 50 pulled at 552840793372846
+PLANT D2 server: chunk 51 pulled at 552840793675353
+PLANT D2 server: chunk 52 pulled at 552840793984593
+PLANT D2 server: chunk 53 pulled at 552840794306305
+PLANT D2 server: chunk 54 pulled at 552840794611517
+PLANT D2 server: chunk 55 pulled at 552840795035332
+PLANT D2 server: chunk 56 pulled at 552840795376431
+PLANT D2 server: chunk 57 pulled at 552840795766312
+PLANT D2 server: chunk 58 pulled at 552840796105107
+PLANT D2 server: chunk 59 pulled at 552840796426780
+PLANT D2 server: chunk 60 pulled at 552840796734837
+PLANT D2 server: chunk 61 pulled at 552840797052993
+PLANT D2 server: chunk 62 pulled at 552840797355210
+PLANT D2 server: chunk 63 pulled at 552840797656444
+PLANT D2 server: chunk 64 pulled at 552840797963169
+PLANT D2 server: chunk 65 pulled at 552840798419404
+PLANT D2 server: chunk 66 pulled at 552840798834001
+PLANT D2 server: chunk 67 pulled at 552840799194948
+PLANT D2 server: chunk 68 pulled at 552840799508255
+PLANT D2 server: chunk 69 pulled at 552840799811834
+PLANT D2 server: chunk 70 pulled at 552840800121755
+PLANT D2 server: chunk 71 pulled at 552841700491566
+PLANT D2 server: chunk 72 pulled at 552841700972498
+PLANT D2 server: chunk 73 pulled at 552841701401802
+PLANT D2 server: chunk 74 pulled at 552841702229093
+PLANT D2 server: chunk 75 pulled at 552841702550705
+PLANT D2 server: chunk 76 pulled at 552841702844666
+PLANT D2 server: chunk 77 pulled at 552841703129781
+PLANT D2 server: chunk 78 pulled at 552841703414404
+PLANT D2 server: chunk 79 pulled at 552841703691985
+PLANT D2 server: chunk 80 pulled at 552841703965668
+PLANT D2 server: chunk 81 pulled at 552841704248397
+PLANT D2 server: chunk 82 pulled at 552841704409229
+PLANT D2 server: stream ended (Success(Done)) after 82 chunks, unit closes at 552841704510849
+PLANT D2 client: consumed 2492527 of 5318237 bytes in 39 chunks, pool.inUse=0 at 552842319386892
+[info] - should stay Chunked, keep the charge until the last chunk, and be byte-identical to the compact printing *** FAILED ***
+[info]   0 was not greater than or equal to 52428800 (SchemaHoldSpec.scala:304)
+PLANT D2 server: chunk 1 pulled at 552842342076537
+PLANT D2 server: chunk 2 pulled at 552842342828286
+PLANT D2 server: chunk 3 pulled at 552842343566800
+PLANT D2 server: chunk 4 pulled at 552842344073640
+PLANT D2 server: chunk 5 pulled at 552842344582042
+PLANT D2 server: chunk 6 pulled at 552842345148123
+PLANT D2 server: chunk 7 pulled at 552842345658159
+PLANT D2 server: chunk 8 pulled at 552842346451446
+PLANT D2 server: chunk 9 pulled at 552842346806020
+PLANT D2 server: chunk 10 pulled at 552842347147961
+PLANT D2 server: chunk 11 pulled at 552842347575633
+PLANT D2 server: chunk 12 pulled at 552842347908818
+PLANT D2 server: chunk 13 pulled at 552842348308296
+PLANT D2 server: chunk 14 pulled at 552842348656619
+PLANT D2 server: chunk 15 pulled at 552842348966299
+PLANT D2 server: chunk 16 pulled at 552842349271782
+PLANT D2 server: chunk 17 pulled at 552842349560563
+PLANT D2 server: chunk 18 pulled at 552842349847481
+PLANT D2 server: chunk 19 pulled at 552842350315097
+PLANT D2 server: chunk 20 pulled at 552842350630088
+PLANT D2 server: chunk 21 pulled at 552842351025018
+PLANT D2 server: chunk 22 pulled at 552842351376306
+PLANT D2 server: chunk 23 pulled at 552842351823324
+PLANT D2 server: chunk 24 pulled at 552842352189360
+PLANT D2 server: chunk 25 pulled at 552842352528626
+PLANT D2 server: chunk 26 pulled at 552842352990912
+PLANT D2 server: chunk 27 pulled at 552842353502832
+PLANT D2 server: chunk 28 pulled at 552842353943507
+PLANT D2 server: chunk 29 pulled at 552842354273696
+PLANT D2 server: chunk 30 pulled at 552842354716266
+PLANT D2 server: chunk 31 pulled at 552842355168263
+PLANT D2 server: chunk 32 pulled at 552842355621352
+PLANT D2 server: chunk 33 pulled at 552842356066487
+PLANT D2 server: chunk 34 pulled at 552842356385715
+PLANT D2 server: stream ended (Failure(org.apache.pekko.stream.CompletionTimeoutException: The stream has not been completed in 2 seconds.)) after 34 chunks, unit closes at 552844356415804
+21:12:20.073 ERROR [schema-hold-spec-pekko.actor.default-dispatcher-19] o.apache.pekko.actor.ActorSystemImpl - Response stream for [GET /hold] failed with 'The stream has not been completed in 2 seconds.'. Aborting connection.
+org.apache.pekko.stream.CompletionTimeoutException: The stream has not been completed in 2 seconds.
+[info] - should drop a client that does not read at the deadline and return the pool
+21:12:20.128 INFO  [schema-hold-spec-pekko.actor.default-dispatcher-19] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 11 seconds, 786 milliseconds.
+[info] Total number of tests run: 9
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 8, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.SchemaHoldSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 14 s, cache 92%, 26 disk cache hits, 2 onsite tasks
+sbt exit=1

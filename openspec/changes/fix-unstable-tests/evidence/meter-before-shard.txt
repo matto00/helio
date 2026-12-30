@@ -1,0 +1,105 @@
+One backend shard (HELIO_TEST_SHARD_INDEX=0 COUNT=14, HEL924_TEST_GROUP_COUNT=1, -Xmx2g, one test JVM), WideRowRunSameHashSpec appended last. Meter before the change. Temporary edits below.
+METER R1 pivot run, 16,000 same-hash values, hashed map of the names (fast path): process 870 ms, app threads 833 ms, gc threads 1 ms, jit threads 16 ms, vm thread 0 ms, collector wall 0 ms, compile time 56 ms, java threads 53, ended 1, heap used 418 MB of 2048
+METER R1 pivot run, 16,000 same-hash values, ordinary-names twin (fast path 1): process 460 ms, app threads 208 ms, gc threads 23 ms, jit threads 156 ms, vm thread 0 ms, collector wall 4 ms, compile time 263 ms, java threads 53, ended 0, heap used 375 MB of 2048
+METER R1 pivot run, 16,000 same-hash values, ordinary-names twin (fast path 2): process 690 ms, app threads 194 ms, gc threads 453 ms, jit threads 42 ms, vm thread 3 ms, collector wall 46 ms, compile time 52 ms, java threads 53, ended 0, heap used 175 MB of 2048
+METER R1 pivot run, 16,000 same-hash values, ordinary-names twin (fast path 3): process 1180 ms, app threads 229 ms, gc threads 942 ms, jit threads 37 ms, vm thread 5 ms, collector wall 98 ms, compile time 119 ms, java threads 53, ended 0, heap used 176 MB of 2048
+METER R1 pivot run, 16,000 same-hash values (fast path 1): process 1500 ms, app threads 280 ms, gc threads 1189 ms, jit threads 46 ms, vm thread 6 ms, collector wall 99 ms, compile time 81 ms, java threads 53, ended 0, heap used 176 MB of 2048
+METER R1 pivot run, 16,000 same-hash values (fast path 2): process 1480 ms, app threads 282 ms, gc threads 1140 ms, jit threads 62 ms, vm thread 5 ms, collector wall 74 ms, compile time 85 ms, java threads 53, ended 0, heap used 177 MB of 2048
+METER R1 pivot run, 16,000 same-hash values (fast path 3): process 1450 ms, app threads 276 ms, gc threads 1176 ms, jit threads 6 ms, vm thread 4 ms, collector wall 71 ms, compile time 7 ms, java threads 53, ended 0, heap used 175 MB of 2048
+METER R1 pivot run, 16,000 same-hash values, hashed map of the names (run 1): process 990 ms, app threads 818 ms, gc threads 165 ms, jit threads 12 ms, vm thread 1 ms, collector wall 17 ms, compile time 31 ms, java threads 53, ended 0, heap used 181 MB of 2048
+METER R1 pivot run, 16,000 same-hash values, ordinary-names twin (run 1): process 990 ms, app threads 219 ms, gc threads 719 ms, jit threads 58 ms, vm thread 3 ms, collector wall 39 ms, compile time 63 ms, java threads 53, ended 0, heap used 176 MB of 2048
+METER R1 pivot run, 16,000 same-hash values (run 1): process 1450 ms, app threads 277 ms, gc threads 1155 ms, jit threads 10 ms, vm thread 4 ms, collector wall 82 ms, compile time 13 ms, java threads 53, ended 0, heap used 176 MB of 2048
+METER R1 pivot run, 16,000 same-hash values, hashed map of the names (run 2): process 980 ms, app threads 823 ms, gc threads 158 ms, jit threads 0 ms, vm thread 1 ms, collector wall 15 ms, compile time 0 ms, java threads 53, ended 0, heap used 182 MB of 2048
+METER R1 pivot run, 16,000 same-hash values, ordinary-names twin (run 2): process 1040 ms, app threads 216 ms, gc threads 730 ms, jit threads 103 ms, vm thread 3 ms, collector wall 131 ms, compile time 123 ms, java threads 53, ended 0, heap used 176 MB of 2048
+METER R1 pivot run, 16,000 same-hash values (run 2): process 1170 ms, app threads 263 ms, gc threads 893 ms, jit threads 18 ms, vm thread 3 ms, collector wall 55 ms, compile time 29 ms, java threads 53, ended 0, heap used 176 MB of 2048
+METER R1 pivot run, 16,000 same-hash values, hashed map of the names (run 3): process 950 ms, app threads 780 ms, gc threads 165 ms, jit threads 2 ms, vm thread 1 ms, collector wall 18 ms, compile time 5 ms, java threads 53, ended 0, heap used 182 MB of 2048
+METER R1 pivot run, 16,000 same-hash values, ordinary-names twin (run 3): process 960 ms, app threads 219 ms, gc threads 751 ms, jit threads 1 ms, vm thread 4 ms, collector wall 48 ms, compile time 0 ms, java threads 53, ended 0, heap used 175 MB of 2048
+METER R1 pivot run, 16,000 same-hash values (run 3): process 1610 ms, app threads 286 ms, gc threads 1207 ms, jit threads 116 ms, vm thread 5 ms, collector wall 105 ms, compile time 151 ms, java threads 52, ended 1, heap used 176 MB of 2048
+METER R2 Output rows read, 16,000 same-hash columns, hashed map of the names (fast path): process 840 ms, app threads 825 ms, gc threads 0 ms, jit threads 11 ms, vm thread 0 ms, collector wall 0 ms, compile time 12 ms, java threads 52, ended 0, heap used 406 MB of 2048
+METER R2 Output rows read, 16,000 same-hash columns, ordinary-names twin (fast path 1): process 50 ms, app threads 48 ms, gc threads 5 ms, jit threads 5 ms, vm thread 0 ms, collector wall 2 ms, compile time 5 ms, java threads 52, ended 0, heap used 195 MB of 2048
+METER R2 Output rows read, 16,000 same-hash columns, ordinary-names twin (fast path 2): process 40 ms, app threads 43 ms, gc threads 0 ms, jit threads 6 ms, vm thread 0 ms, collector wall 0 ms, compile time 6 ms, java threads 52, ended 0, heap used 238 MB of 2048
+METER R2 Output rows read, 16,000 same-hash columns, ordinary-names twin (fast path 3): process 40 ms, app threads 41 ms, gc threads 0 ms, jit threads 4 ms, vm thread 0 ms, collector wall 0 ms, compile time 4 ms, java threads 52, ended 0, heap used 281 MB of 2048
+METER R2 Output rows read, 16,000 same-hash columns (fast path 1): process 90 ms, app threads 95 ms, gc threads 0 ms, jit threads 3 ms, vm thread 0 ms, collector wall 0 ms, compile time 3 ms, java threads 52, ended 0, heap used 327 MB of 2048
+METER R2 Output rows read, 16,000 same-hash columns (fast path 2): process 90 ms, app threads 89 ms, gc threads 0 ms, jit threads 0 ms, vm thread 0 ms, collector wall 0 ms, compile time 0 ms, java threads 52, ended 0, heap used 371 MB of 2048
+METER R2 Output rows read, 16,000 same-hash columns (fast path 3): process 90 ms, app threads 90 ms, gc threads 5 ms, jit threads 0 ms, vm thread 0 ms, collector wall 2 ms, compile time 1 ms, java threads 52, ended 0, heap used 198 MB of 2048
+METER R1 control, pivot run over 16,000 ordinary values, hashed map of the names (fast path): process 990 ms, app threads 836 ms, gc threads 1 ms, jit threads 147 ms, vm thread 0 ms, collector wall 0 ms, compile time 183 ms, java threads 52, ended 0, heap used 503 MB of 2048
+METER R1 control, pivot run over 16,000 ordinary values (fast path 1): process 220 ms, app threads 185 ms, gc threads 9 ms, jit threads 24 ms, vm thread 0 ms, collector wall 8 ms, compile time 27 ms, java threads 52, ended 0, heap used 388 MB of 2048
+METER R1 control, pivot run over 16,000 ordinary values (fast path 2): process 300 ms, app threads 184 ms, gc threads 30 ms, jit threads 89 ms, vm thread 0 ms, collector wall 6 ms, compile time 2 ms, java threads 52, ended 0, heap used 289 MB of 2048
+METER R1 control, pivot run over 16,000 ordinary values (fast path 3): process 370 ms, app threads 198 ms, gc threads 18 ms, jit threads 166 ms, vm thread 0 ms, collector wall 5 ms, compile time 258 ms, java threads 52, ended 0, heap used 172 MB of 2048
+METER R2 control, Output rows read over 16,000 ordinary columns, hashed map of the names (fast path): process 870 ms, app threads 844 ms, gc threads 0 ms, jit threads 30 ms, vm thread 0 ms, collector wall 0 ms, compile time 33 ms, java threads 52, ended 0, heap used 178 MB of 2048
+METER R2 control, Output rows read over 16,000 ordinary columns (fast path 1): process 50 ms, app threads 46 ms, gc threads 0 ms, jit threads 11 ms, vm thread 0 ms, collector wall 0 ms, compile time 14 ms, java threads 52, ended 0, heap used 221 MB of 2048
+METER R2 control, Output rows read over 16,000 ordinary columns (fast path 2): process 40 ms, app threads 44 ms, gc threads 0 ms, jit threads 5 ms, vm thread 0 ms, collector wall 0 ms, compile time 5 ms, java threads 52, ended 0, heap used 264 MB of 2048
+METER R2 control, Output rows read over 16,000 ordinary columns (fast path 3): process 60 ms, app threads 43 ms, gc threads 0 ms, jit threads 20 ms, vm thread 0 ms, collector wall 0 ms, compile time 22 ms, java threads 52, ended 0, heap used 306 MB of 2048
+[info] Run completed in 2 minutes, 50 seconds.
+[info] Total number of tests run: 899
+[info] Suites: completed 102, aborted 0
+[info] Tests: succeeded 899, failed 0, canceled 0, ignored 0, pending 0
+sbt exit=0
+
+--- temporary edits ---
+diff --git a/backend/build.sbt b/backend/build.sbt
+index 6c52ffdc5..3734b97e5 100644
+--- a/backend/build.sbt
++++ b/backend/build.sbt
+@@ -219,8 +219,9 @@ lazy val root = (project in file("."))
+             .select(defined.map(_.name), weights, shardIndex, shardCount)
+             .fold(msg => sys.error(msg), identity)
+           val byName = defined.map(t => t.name -> t).toMap
+-          TestShards.groupWithinShard(mine, weights, groupCount).zipWithIndex.map { case (names, idx) =>
+-            idx -> names.map(byName)
++          val late = "com.helio.services.pipelines.WideRowRunSameHashSpec" // TEMPORARY
++          TestShards.groupWithinShard(mine.filterNot(_ == late), weights, groupCount).zipWithIndex.map { case (names, idx) =>
++            idx -> (names :+ late).map(byName)
+           }
+       }
+       groups.map { case (idx, tests) =>
+diff --git a/backend/src/test/scala/com/helio/testsupport/RequestCpu.scala b/backend/src/test/scala/com/helio/testsupport/RequestCpu.scala
+index b8d6a9473..68239ce37 100644
+--- a/backend/src/test/scala/com/helio/testsupport/RequestCpu.scala
++++ b/backend/src/test/scala/com/helio/testsupport/RequestCpu.scala
+@@ -117,11 +117,45 @@ object RequestCpu {
+   }
+ 
+   /** Process CPU of `work`, in ms, with the outcome; the figure is printed whether `work` returns or throws. */
++  // TEMPORARY measurement, not committed.
++  private val threads = ManagementFactory.getThreadMXBean.asInstanceOf[com.sun.management.ThreadMXBean]
++
++  private def appTimes(): Map[Long, Long] = {
++    val ids = threads.getAllThreadIds
++    ids.zip(threads.getThreadCpuTime(ids)).filter(_._2 >= 0).toMap
++  }
++
++  private def jvmTimes(): Map[(String, String), Long] =
++    Option(new java.io.File("/proc/self/task").list()).getOrElse(Array.empty[String]).toSeq.flatMap { tid =>
++      Try {
++        def read(f: String) = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("/proc/self/task", tid, f))).trim
++        val name = read("comm")
++        val kind =
++          if (name.startsWith("GC Thread") || name.startsWith("G1 ")) Some("gc")
++          else if (name.contains("CompilerThre")) Some("jit")
++          else if (name == "VM Thread") Some("vm")
++          else None
++        kind.map(k => (k, tid) -> read("schedstat").split(" ")(0).toLong)
++      }.toOption.flatten
++    }.toMap
++
+   private def cpuOf[A](label: String)(work: => A): (Double, Try[A]) = {
++    import scala.jdk.CollectionConverters._
++    def collectorWall = ManagementFactory.getGarbageCollectorMXBeans.asScala.map(_.getCollectionTime).sum
++    def compileWall   = ManagementFactory.getCompilationMXBean.getTotalCompilationTime
++    val (gc0, jit0)   = (collectorWall, compileWall)
++    val app0          = appTimes()
++    val jvm0          = jvmTimes()
+     val before  = bean.getProcessCpuTime
+     val outcome = try Success(work) catch { case NonFatal(e) => Failure(e) }
+     val ms      = (bean.getProcessCpuTime - before) / 1e6
++    val jvm1    = jvmTimes()
++    val app1    = appTimes()
++    val app     = app1.map { case (id, t) => t - app0.getOrElse(id, 0L) }.sum / 1e6
++    def jvm(kind: String) = jvm1.collect { case (k @ (`kind`, _), t) => t - jvm0.getOrElse(k, 0L) }.sum / 1e6
++    val ended = app0.keySet -- app1.keySet
+     println(f"MEASURED $label: $ms%.0f ms CPU")
++    println(f"METER $label: process $ms%.0f ms, app threads $app%.0f ms, gc threads ${jvm("gc")}%.0f ms, jit threads ${jvm("jit")}%.0f ms, vm thread ${jvm("vm")}%.0f ms, collector wall ${collectorWall - gc0} ms, compile time ${compileWall - jit0} ms, java threads ${app1.size}, ended ${ended.size}, heap used ${ManagementFactory.getMemoryMXBean.getHeapMemoryUsage.getUsed >> 20} MB of ${Runtime.getRuntime.maxMemory >> 20}")
+     (ms, outcome)
+   }
+ }

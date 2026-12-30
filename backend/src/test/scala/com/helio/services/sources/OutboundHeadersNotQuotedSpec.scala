@@ -55,10 +55,20 @@ class OutboundHeadersNotQuotedSpec extends AnyWordSpec with Matchers with HelioR
   private def ec: ExecutionContext                       = typedSystem.executionContext
 
   private lazy val server = new RawReplyServer()
-  private val Marker      = "reply-only-marker-93f1"
   private val user        = AuthenticatedUser(UserId("00000000-0000-0000-0000-00000000000b"))
 
-  override def afterAll(): Unit = { server.stop(); super.afterAll() }
+  // Each test has its own marker, so a warning that arrives late cannot be taken for the next test's reply. They differ within their first
+  // eight characters, which is all that the tests of an unreadable reply compare.
+  private var markers                                = 0
+  private def newMarker(): String                    = { markers += 1; f"m$markers%02d-reply-only-93f1" }
+  private var neverQuoted                            = Vector.empty[String]
+  private def newNeverQuotedMarker(): String         = { val marker = newMarker(); neverQuoted :+= marker; marker }
+  private var wholeSpec: RootLogCapture.Capture      = _
+  private var lastGuardedCall                        = System.nanoTime()
+
+  override def beforeAll(): Unit = { super.beforeAll(); wholeSpec = RootLogCapture.open(Level.INFO) }
+
+  override def afterAll(): Unit = { wholeSpec.close(); server.stop(); super.afterAll() }
 
   private def withHeader(status: String, header: String): String = {
     val own = Vector("Content-Type" -> "application/json", "Content-Length" -> "2").collect {
@@ -67,23 +77,24 @@ class OutboundHeadersNotQuotedSpec extends AnyWordSpec with Matchers with HelioR
     s"HTTP/1.1 $status\r\n$header\r\n${own.mkString}Connection: close\r\n\r\n{}"
   }
 
-  private val replyHeaders: Vector[(String, String)] = Vector(
-    "a malformed WWW-Authenticate"       -> s"""WWW-Authenticate: Basic realm="x" bad client $Marker""",
-    "a malformed Set-Cookie"             -> s"Set-Cookie: $Marker",
-    "a malformed Server"                 -> s"Server: @@ $Marker",
-    "a malformed Date"                   -> s"Date: $Marker",
-    "a header folded over two lines"     -> s"""WWW-Authenticate: Basic realm="x"\r\n bad $Marker""",
-    "a header with an unusual name"      -> s"X-Od.d~Name!: $Marker",
-    "a header with an illegal name"      -> s"X Bad Name $Marker: v",
-    "a header with a control character"  -> s"X-Ctl: a\u0001$Marker",
-    "a malformed Content-Type"           -> s"Content-Type: @@ $Marker",
-    "a malformed Content-Length"         -> s"Content-Length: $Marker",
-    "a malformed Location"               -> s"Location: http://[ $Marker"
+  private def replyHeaders(marker: String): Vector[(String, String)] = Vector(
+    "a malformed WWW-Authenticate"       -> s"""WWW-Authenticate: Basic realm="x" bad client $marker""",
+    "a malformed Set-Cookie"             -> s"Set-Cookie: $marker",
+    "a malformed Server"                 -> s"Server: @@ $marker",
+    "a malformed Date"                   -> s"Date: $marker",
+    "a header folded over two lines"     -> s"""WWW-Authenticate: Basic realm="x"\r\n bad $marker""",
+    "a header with an unusual name"      -> s"X-Od.d~Name!: $marker",
+    "a header with an illegal name"      -> s"X Bad Name $marker: v",
+    "a header with a control character"  -> s"X-Ctl: a\u0001$marker",
+    "a malformed Content-Type"           -> s"Content-Type: @@ $marker",
+    "a malformed Content-Length"         -> s"Content-Length: $marker",
+    "a malformed Location"               -> s"Location: http://[ $marker"
   )
 
   /** Everything logged while `body` runs, at the production level; Pekko's own lines arrive on another thread, so they are waited for. */
   private def logged[T](body: => T): (T, Vector[String]) =
-    RootLogCapture.during({ val result = body; Thread.sleep(300); result }, Level.INFO)
+    try RootLogCapture.during({ val result = body; Thread.sleep(300); result }, Level.INFO)
+    finally lastGuardedCall = System.nanoTime()
 
   private def url(host: String): String = s"http://$host:${server.port}/x"
 
@@ -121,21 +132,25 @@ class OutboundHeadersNotQuotedSpec extends AnyWordSpec with Matchers with HelioR
   }
 
   "outbound reply headers" should {
-    replyHeaders.foreach { case (label, header) =>
+    replyHeaders("").map(_._1).zipWithIndex.foreach { case (label, i) =>
+      val (fromToken, fromApi, asBefore) = (newNeverQuotedMarker(), newNeverQuotedMarker(), newMarker())
+      def header(marker: String): String = replyHeaders(marker)(i)._2
+
       s"never be quoted in the log, from the token URL: $label" in {
-        server.reply.set(withHeader("401 Unauthorized", header))
+        server.reply.set(withHeader("401 Unauthorized", header(fromToken)))
         val (_, lines) = logged(token())
-        lines.filter(_.contains(Marker)) shouldBe empty
+        lines.filter(_.contains(fromToken)) shouldBe empty
       }
 
       s"never be quoted in the log, from an API: $label" in {
-        server.reply.set(withHeader("403 Forbidden", header))
+        server.reply.set(withHeader("403 Forbidden", header(fromApi)))
         val (_, lines) = logged(apiRead())
-        lines.filter(_.contains(Marker)) shouldBe empty
+        lines.filter(_.contains(fromApi)) shouldBe empty
       }
 
+      // The default settings here do warn, and quote the reply: this marker is in no log check.
       s"read as it did before: $label" in {
-        server.reply.set(withHeader("403 Forbidden", header))
+        server.reply.set(withHeader("403 Forbidden", header(asBefore)))
         val before = ConnectionPoolSettings(typedSystem.classicSystem)
           .withTransport(ContentSourceSupport.pinnedTransport(InetAddress.getByName("127.0.0.1")))
         reading(pinned) shouldBe reading(before)
@@ -161,10 +176,11 @@ class OutboundHeadersNotQuotedSpec extends AnyWordSpec with Matchers with HelioR
   "the outbound clients with a connection of their own" should {
     for ((label, call) <- Vector[(String, () => Either[String, Any])]("the Google sign-in exchange" -> (() => googleSignIn()),
            "the Sheets token client" -> (() => sheetsToken()))) {
+      val marker = newNeverQuotedMarker()
       s"never quote a reply header in the log: $label" in {
-        server.reply.set(withHeader("401 Unauthorized", s"""WWW-Authenticate: Basic realm="x" bad client $Marker"""))
+        server.reply.set(withHeader("401 Unauthorized", s"""WWW-Authenticate: Basic realm="x" bad client $marker"""))
         val (_, lines) = logged(call())
-        lines.filter(_.contains(Marker)) shouldBe empty
+        lines.filter(_.contains(marker)) shouldBe empty
       }
     }
 
@@ -191,23 +207,26 @@ class OutboundHeadersNotQuotedSpec extends AnyWordSpec with Matchers with HelioR
   }
 
   "a reply that cannot be read at all" should {
+    val pairMarker = newMarker()
     "read as it did before, with an unknown transfer coding" in {
-      server.reply.set(withHeader("403 Forbidden", s"Transfer-Encoding: $Marker"))
+      server.reply.set(withHeader("403 Forbidden", s"Transfer-Encoding: $pairMarker"))
       val before = ConnectionPoolSettings(typedSystem.classicSystem)
         .withTransport(ContentSourceSupport.pinnedTransport(InetAddress.getByName("127.0.0.1")))
       reading(pinned) shouldBe reading(before)
     }
 
-    Vector("an unknown transfer coding" -> withHeader("403 Forbidden", s"Transfer-Encoding: $Marker"),
-      "bytes that are not HTTP" -> s"$Marker is not a reply\r\n\r\n").foreach { case (label, reply) =>
+    // The raw log event does carry this text, and the console appender's filter drops it: what is PRINTED is checked here, not the raw capture.
+    Vector[(String, String => String)]("an unknown transfer coding" -> (m => withHeader("403 Forbidden", s"Transfer-Encoding: $m")),
+      "bytes that are not HTTP" -> (m => s"$m is not a reply\r\n\r\n")).foreach { case (label, reply) =>
+      val marker = newMarker()
       s"never be quoted in the log, and still show as a failure: $label" in {
-        server.reply.set(reply)
+        server.reply.set(reply(marker))
         val (tokenResult, tokenLog) = printed(token())
         val (apiResult, apiLog)     = printed(apiRead())
         tokenResult.isLeft shouldBe true
         apiResult.isLeft shouldBe true
         for (log <- Vector(tokenLog, apiLog)) {
-          log should not include Marker.take(8)
+          log should not include marker.take(8)
           log should not include "start of response"
           log should include("org.apache.pekko.http.scaladsl.model.IllegalResponseException")
         }
@@ -230,6 +249,16 @@ class OutboundHeadersNotQuotedSpec extends AnyWordSpec with Matchers with HelioR
       server.ignoreIllegalHeaderFor should contain allOf ("x-forwarded-for", "authorization")
       server.illegalHeaderWarnings shouldBe true
       pinned.connectionSettings.parserSettings.illegalHeaderWarnings shouldBe false
+    }
+  }
+
+  // Keep this test LAST in the file (ScalaTest runs them in order): it reads what every test above wrote, late lines included.
+  "the whole spec" should {
+    "never have quoted a reply in the log that was not to be quoted, however late the line" in {
+      RootLogCapture.awaitLateLines(lastGuardedCall)
+      val lines = wholeSpec.lines
+      lines.filter(_.contains("Illegal header")) should not be empty // the capture did see warnings, from the reads with the default settings
+      lines.filter(line => neverQuoted.exists(line.contains)) shouldBe empty
     }
   }
 }

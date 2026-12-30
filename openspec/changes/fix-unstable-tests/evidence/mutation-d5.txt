@@ -1,0 +1,219 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+22:06:35,919 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+22:06:35,920 |-INFO in ch.qos.logback.classic.util.ContextInitializer@696b1e8f - No custom configurators were discovered as a service.
+22:06:35,920 |-INFO in ch.qos.logback.classic.util.ContextInitializer@696b1e8f - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:06:35,920 |-INFO in ch.qos.logback.classic.util.ContextInitializer@696b1e8f - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:06:35,922 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+22:06:35,923 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+22:06:35,960 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+22:06:35,961 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2ff433b5 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+22:06:35,962 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+22:06:35,964 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+22:06:35,965 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2ff433b5 - value "plain" substituted for "${LOG_APPENDER}"
+22:06:35,965 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+22:06:35,965 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+22:06:35,965 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+22:06:35,969 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+22:06:35,980 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+22:06:35,980 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+22:06:35,980 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+22:06:35,980 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2ff433b5 - value "INFO" substituted for "${LOG_LEVEL}"
+22:06:35,981 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+22:06:35,981 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2ff433b5 - value "plain" substituted for "${LOG_APPENDER}"
+22:06:35,981 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+22:06:35,981 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@5216239d - End of configuration.
+22:06:35,981 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4c8ee8e2 - Registering current configuration as safe fallback point
+22:06:35,983 |-INFO in ch.qos.logback.classic.util.ContextInitializer@696b1e8f - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 61 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+22:06:35.985 INFO  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] OutboundHeadersNotQuotedSpec:
+[info] outbound reply headers
+22:06:36.421 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-4] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad client m01-reply-only-93f1
+                ^
+22:06:36.433 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-4] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=c host=token.fake.test status=401
+[info] - should never be quoted in the log, from the token URL: a malformed WWW-Authenticate *** FAILED ***
+[info]   Vector("Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad client m01-reply-only-93f1
+[info]                   ^") was not empty (OutboundHeadersNotQuotedSpec.scala:142)
+22:06:36.820 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-15] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad client m02-reply-only-93f1
+                ^
+[info] - should never be quoted in the log, from an API: a malformed WWW-Authenticate *** FAILED ***
+[info]   Vector("Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad client m02-reply-only-93f1
+[info]                   ^") was not empty (OutboundHeadersNotQuotedSpec.scala:148)
+22:06:37.137 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-19] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad client m03-reply-only-93f1
+                ^
+22:06:37.146 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-19] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad client m03-reply-only-93f1
+                ^
+[info] - should read as it did before: a malformed WWW-Authenticate
+22:06:37.155 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-13] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'set-cookie' header: Invalid input 'EOI', expected tchar, OWS or ws (line 1, column 20): m04-reply-only-93f1
+                   ^
+22:06:37.156 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-19] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=c host=token.fake.test status=401
+[info] - should never be quoted in the log, from the token URL: a malformed Set-Cookie *** FAILED ***
+[info]   Vector("Illegal header: Illegal 'set-cookie' header: Invalid input 'EOI', expected tchar, OWS or ws (line 1, column 20): m04-reply-only-93f1
+[info]                      ^") was not empty (OutboundHeadersNotQuotedSpec.scala:142)
+22:06:37.463 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-15] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'set-cookie' header: Invalid input 'EOI', expected tchar, OWS or ws (line 1, column 20): m05-reply-only-93f1
+                   ^
+[info] - should never be quoted in the log, from an API: a malformed Set-Cookie *** FAILED ***
+[info]   Vector("Illegal header: Illegal 'set-cookie' header: Invalid input 'EOI', expected tchar, OWS or ws (line 1, column 20): m05-reply-only-93f1
+[info]                      ^") was not empty (OutboundHeadersNotQuotedSpec.scala:148)
+22:06:37.771 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-13] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'set-cookie' header: Invalid input 'EOI', expected tchar, OWS or ws (line 1, column 20): m06-reply-only-93f1
+                   ^
+22:06:37.777 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-7] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'set-cookie' header: Invalid input 'EOI', expected tchar, OWS or ws (line 1, column 20): m06-reply-only-93f1
+                   ^
+[info] - should read as it did before: a malformed Set-Cookie
+22:06:37.783 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-13] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'server' header: Invalid input '@', expected product or comment (line 1, column 1): @@ m07-reply-only-93f1
+^
+22:06:37.784 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-14] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=c host=token.fake.test status=401
+[info] - should never be quoted in the log, from the token URL: a malformed Server *** FAILED ***
+[info]   Vector("Illegal header: Illegal 'server' header: Invalid input '@', expected product or comment (line 1, column 1): @@ m07-reply-only-93f1
+[info]   ^") was not empty (OutboundHeadersNotQuotedSpec.scala:142)
+22:06:38.091 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-15] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'server' header: Invalid input '@', expected product or comment (line 1, column 1): @@ m08-reply-only-93f1
+^
+[info] - should never be quoted in the log, from an API: a malformed Server *** FAILED ***
+[info]   Vector("Illegal header: Illegal 'server' header: Invalid input '@', expected product or comment (line 1, column 1): @@ m08-reply-only-93f1
+[info]   ^") was not empty (OutboundHeadersNotQuotedSpec.scala:148)
+22:06:38.398 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-11] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'server' header: Invalid input '@', expected product or comment (line 1, column 1): @@ m09-reply-only-93f1
+^
+22:06:38.402 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-12] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'server' header: Invalid input '@', expected product or comment (line 1, column 1): @@ m09-reply-only-93f1
+^
+[info] - should read as it did before: a malformed Server
+22:06:38.408 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-10] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'date' header: Invalid input 'm', expected IMF-fixdate, asctime-date or '0' (line 1, column 1): m10-reply-only-93f1
+^
+22:06:38.409 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-10] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=c host=token.fake.test status=401
+[info] - should never be quoted in the log, from the token URL: a malformed Date *** FAILED ***
+[info]   Vector("Illegal header: Illegal 'date' header: Invalid input 'm', expected IMF-fixdate, asctime-date or '0' (line 1, column 1): m10-reply-only-93f1
+[info]   ^") was not empty (OutboundHeadersNotQuotedSpec.scala:142)
+22:06:38.716 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-12] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'date' header: Invalid input 'm', expected IMF-fixdate, asctime-date or '0' (line 1, column 1): m11-reply-only-93f1
+^
+[info] - should never be quoted in the log, from an API: a malformed Date *** FAILED ***
+[info]   Vector("Illegal header: Illegal 'date' header: Invalid input 'm', expected IMF-fixdate, asctime-date or '0' (line 1, column 1): m11-reply-only-93f1
+[info]   ^") was not empty (OutboundHeadersNotQuotedSpec.scala:148)
+22:06:39.023 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-11] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'date' header: Invalid input 'm', expected IMF-fixdate, asctime-date or '0' (line 1, column 1): m12-reply-only-93f1
+^
+22:06:39.028 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-5] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'date' header: Invalid input 'm', expected IMF-fixdate, asctime-date or '0' (line 1, column 1): m12-reply-only-93f1
+^
+[info] - should read as it did before: a malformed Date
+22:06:39.034 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-5] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad m13-reply-only-93f1
+                ^
+22:06:39.034 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-7] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=c host=token.fake.test status=401
+[info] - should never be quoted in the log, from the token URL: a header folded over two lines *** FAILED ***
+[info]   Vector("Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad m13-reply-only-93f1
+[info]                   ^") was not empty (OutboundHeadersNotQuotedSpec.scala:142)
+22:06:39.341 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-15] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad m14-reply-only-93f1
+                ^
+[info] - should never be quoted in the log, from an API: a header folded over two lines *** FAILED ***
+[info]   Vector("Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad m14-reply-only-93f1
+[info]                   ^") was not empty (OutboundHeadersNotQuotedSpec.scala:148)
+22:06:39.647 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-19] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad m15-reply-only-93f1
+                ^
+22:06:39.651 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-19] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad m15-reply-only-93f1
+                ^
+[info] - should read as it did before: a header folded over two lines
+22:06:39.656 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-12] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=c host=token.fake.test status=401
+[info] - should never be quoted in the log, from the token URL: a header with an unusual name
+[info] - should never be quoted in the log, from an API: a header with an unusual name
+[info] - should read as it did before: a header with an unusual name
+22:06:40.278 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-12] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=c host=token.fake.test exception=org.apache.pekko.http.scaladsl.model.IllegalResponseException
+[info] - should never be quoted in the log, from the token URL: a header with an illegal name
+22:06:40.595 ERROR [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-19] c.h.d.c.RestApiConnectorDriver - REST source request failed: host=api.fake.test exception=org.apache.pekko.http.scaladsl.model.IllegalResponseException
+[info] - should never be quoted in the log, from an API: a header with an illegal name
+[info] - should read as it did before: a header with an illegal name
+22:06:40.919 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-16] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=c host=token.fake.test exception=org.apache.pekko.http.scaladsl.model.IllegalResponseException
+[info] - should never be quoted in the log, from the token URL: a header with a control character
+22:06:41.236 ERROR [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - REST source request failed: host=api.fake.test exception=org.apache.pekko.http.scaladsl.model.IllegalResponseException
+[info] - should never be quoted in the log, from an API: a header with a control character
+[info] - should read as it did before: a header with a control character
+22:06:41.563 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-16] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'content-type' header: Invalid input '@', expected content-type (line 1, column 1): @@ m25-reply-only-93f1
+^
+22:06:41.563 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-16] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=c host=token.fake.test status=401
+[info] - should never be quoted in the log, from the token URL: a malformed Content-Type *** FAILED ***
+[info]   Vector("Illegal header: Illegal 'content-type' header: Invalid input '@', expected content-type (line 1, column 1): @@ m25-reply-only-93f1
+[info]   ^") was not empty (OutboundHeadersNotQuotedSpec.scala:142)
+22:06:41.870 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-19] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'content-type' header: Invalid input '@', expected content-type (line 1, column 1): @@ m26-reply-only-93f1
+^
+[info] - should never be quoted in the log, from an API: a malformed Content-Type *** FAILED ***
+[info]   Vector("Illegal header: Illegal 'content-type' header: Invalid input '@', expected content-type (line 1, column 1): @@ m26-reply-only-93f1
+[info]   ^") was not empty (OutboundHeadersNotQuotedSpec.scala:148)
+22:06:42.175 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-14] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'content-type' header: Invalid input '@', expected content-type (line 1, column 1): @@ m27-reply-only-93f1
+^
+22:06:42.178 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-17] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'content-type' header: Invalid input '@', expected content-type (line 1, column 1): @@ m27-reply-only-93f1
+^
+[info] - should read as it did before: a malformed Content-Type
+22:06:42.182 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-17] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=c host=token.fake.test exception=org.apache.pekko.http.scaladsl.model.IllegalResponseException
+[info] - should never be quoted in the log, from the token URL: a malformed Content-Length
+22:06:42.496 ERROR [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-10] c.h.d.c.RestApiConnectorDriver - REST source request failed: host=api.fake.test exception=org.apache.pekko.http.scaladsl.model.IllegalResponseException
+[info] - should never be quoted in the log, from an API: a malformed Content-Length
+[info] - should read as it did before: a malformed Content-Length
+22:06:42.820 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-15] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'location' header: Invalid input ' ', expected h16c, cc or ch16o (line 1, column 9): http://[ m31-reply-only-93f1
+        ^
+22:06:42.820 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-13] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=c host=token.fake.test status=401
+[info] - should never be quoted in the log, from the token URL: a malformed Location *** FAILED ***
+[info]   Vector("Illegal header: Illegal 'location' header: Invalid input ' ', expected h16c, cc or ch16o (line 1, column 9): http://[ m31-reply-only-93f1
+[info]           ^") was not empty (OutboundHeadersNotQuotedSpec.scala:142)
+22:06:43.127 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-13] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'location' header: Invalid input ' ', expected h16c, cc or ch16o (line 1, column 9): http://[ m32-reply-only-93f1
+        ^
+[info] - should never be quoted in the log, from an API: a malformed Location *** FAILED ***
+[info]   Vector("Illegal header: Illegal 'location' header: Invalid input ' ', expected h16c, cc or ch16o (line 1, column 9): http://[ m32-reply-only-93f1
+[info]           ^") was not empty (OutboundHeadersNotQuotedSpec.scala:148)
+22:06:43.433 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-4] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'location' header: Invalid input ' ', expected h16c, cc or ch16o (line 1, column 9): http://[ m33-reply-only-93f1
+        ^
+22:06:43.438 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-4] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'location' header: Invalid input ' ', expected h16c, cc or ch16o (line 1, column 9): http://[ m33-reply-only-93f1
+        ^
+[info] - should read as it did before: a malformed Location
+[info] the outbound clients with a connection of their own
+22:06:43.975 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-5] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad client m34-reply-only-93f1
+                ^
+[info] - should never quote a reply header in the log: the Google sign-in exchange *** FAILED ***
+[info]   Vector("Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad client m34-reply-only-93f1
+[info]                   ^") was not empty (OutboundHeadersNotQuotedSpec.scala:183)
+22:06:44.285 WARN  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-19] o.apache.pekko.actor.ActorSystemImpl - Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad client m35-reply-only-93f1
+                ^
+[info] - should never quote a reply header in the log: the Sheets token client *** FAILED ***
+[info]   Vector("Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad client m35-reply-only-93f1
+[info]                   ^") was not empty (OutboundHeadersNotQuotedSpec.scala:183)
+[info] - should never quote a reply header in the log: the Claude and Resend transports' settings *** FAILED ***
+[info]   true was not equal to false (OutboundHeadersNotQuotedSpec.scala:189)
+[info] a reply that cannot be read at all
+[info] - should read as it did before, with an unknown transfer coding
+[info] - should never be quoted in the log, and still show as a failure: an unknown transfer coding
+[info] - should never be quoted in the log, and still show as a failure: bytes that are not HTTP
+[info] - should leave another stage failure in the log
+[info] the server's own request parsing
+[info] - should keep its settings, and the outbound connection keep its own *** FAILED ***
+[info]   true was not equal to false (OutboundHeadersNotQuotedSpec.scala:251)
+[info] the whole spec
+[info] - should never have quoted a reply in the log that was not to be quoted, however late the line *** FAILED ***
+[info]   Vector("Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad client m01-reply-only-93f1
+[info]                   ^", "Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad client m02-reply-only-93f1
+[info]                   ^", "Illegal header: Illegal 'set-cookie' header: Invalid input 'EOI', expected tchar, OWS or ws (line 1, column 20): m04-reply-only-93f1
+[info]                      ^", "Illegal header: Illegal 'set-cookie' header: Invalid input 'EOI', expected tchar, OWS or ws (line 1, column 20): m05-reply-only-93f1
+[info]                      ^", "Illegal header: Illegal 'server' header: Invalid input '@', expected product or comment (line 1, column 1): @@ m07-reply-only-93f1
+[info]   ^", "Illegal header: Illegal 'server' header: Invalid input '@', expected product or comment (line 1, column 1): @@ m08-reply-only-93f1
+[info]   ^", "Illegal header: Illegal 'date' header: Invalid input 'm', expected IMF-fixdate, asctime-date or '0' (line 1, column 1): m10-reply-only-93f1
+[info]   ^", "Illegal header: Illegal 'date' header: Invalid input 'm', expected IMF-fixdate, asctime-date or '0' (line 1, column 1): m11-reply-only-93f1
+[info]   ^", "Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad m13-reply-only-93f1
+[info]                   ^", "Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad m14-reply-only-93f1
+[info]                   ^", "Illegal header: Illegal 'content-type' header: Invalid input '@', expected content-type (line 1, column 1): @@ m25-reply-only-93f1
+[info]   ^", "Illegal header: Illegal 'content-type' header: Invalid input '@', expected content-type (line 1, column 1): @@ m26-reply-only-93f1
+[info]   ^", "Illegal header: Illegal 'location' header: Invalid input ' ', expected h16c, cc or ch16o (line 1, column 9): http://[ m31-reply-only-93f1
+[info]           ^", "Illegal header: Illegal 'location' header: Invalid input ' ', expected h16c, cc or ch16o (line 1, column 9): http://[ m32-reply-only-93f1
+[info]           ^", "Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad client m34-reply-only-93f1
+[info]                   ^", "Illegal header: Illegal 'www-authenticate' header: Invalid input 'b', expected WSP, CRLF, listSep or 'EOI' (line 1, column 17): Basic realm="x" bad client m35-reply-only-93f1
+[info]                   ^") was not empty (OutboundHeadersNotQuotedSpec.scala:261)
+22:06:46.170 INFO  [com-helio-services-sources-OutboundHeadersNotQuotedSpec-pekko.actor.default-dispatcher-13] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=19 aborted=0 unreadable=0
+[info] Run completed in 11 seconds, 48 milliseconds.
+[info] Total number of tests run: 42
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 23, failed 19, canceled 0, ignored 0, pending 0
+[info] *** 19 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.OutboundHeadersNotQuotedSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 12 s, cache 100%, 28 disk cache hits
+sbt exit=1

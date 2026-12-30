@@ -8,8 +8,9 @@ import scala.collection.immutable.HashMap
 import scala.util.{Failure, Success, Try}
 import scala.util.control.NonFatal
 
-/** HEL-2221 / HEL-2248: CPU time of the WHOLE process around one request (a route spec's request is decoded and run on pool threads, not on the calling thread, so
- *  [[CpuTime]]'s per-thread figure would miss it). The specs run one request at a time; a warm-up request first keeps JIT and class loading out of the figure.
+/** HEL-2221 / HEL-2248: CPU time of the WHOLE process around one request, less the JVM's collector and compiler threads (HEL-2326). A route spec's request is decoded and
+ *  run on pool threads, not on the calling thread, so [[CpuTime]]'s per-thread figure would miss it. The specs run one request at a time; a warm-up request first keeps
+ *  JIT and class loading out of the figure.
  *
  *  The bar is relative, never a number of milliseconds: a request over names that share one hash code must cost less than building ONE hashed map of those same names,
  *  measured in the same test, back to back, with the same meter, so a slower or busier machine slows both sides alike. */
@@ -116,12 +117,21 @@ object RequestCpu {
     if (excess > fraction * base) fail(f"$label: the request cost $excess%.0f ms of CPU more than its ordinary twin, ratio $ratio%.2f of one hashed map of its names ($base%.0f ms); allowed $fraction%.2f")
   }
 
-  /** Process CPU of `work`, in ms, with the outcome; the figure is printed whether `work` returns or throws. */
+  /** CPU of `work`, in ms: the process CPU less that of the JVM's collector and compiler threads, with the outcome; the figures are printed whether `work` returns or throws.
+   *
+   *  HEL-2326: late in a long test process an allocating request pays the collector's threads several times its own CPU (measured: 1040 ms of process CPU for a run of
+   *  215 ms), while the hashed map it is compared with does not, so those threads are taken out. The figure is a subtraction from the process and not a sum over
+   *  `ThreadMXBean`'s live threads on purpose: an application thread that ends inside the window stays in the process figure, where a sum would lose its work unseen.
+   *  A collector or compiler thread that starts or ends inside the window, and any such thread where `/proc` cannot be read, is not subtracted: the figure reads high. */
   private def cpuOf[A](label: String)(work: => A): (Double, Try[A]) = {
-    val before  = bean.getProcessCpuTime
-    val outcome = try Success(work) catch { case NonFatal(e) => Failure(e) }
-    val ms      = (bean.getProcessCpuTime - before) / 1e6
-    println(f"MEASURED $label: $ms%.0f ms CPU")
+    val before      = bean.getProcessCpuTime
+    // Both readings of the JVM's threads lie INSIDE the process window, so what is subtracted was also counted.
+    val jvmBefore   = JvmThreadCpu.read()
+    val outcome     = try Success(work) catch { case NonFatal(e) => Failure(e) }
+    val jvm         = JvmThreadCpu.since(jvmBefore) / 1e6
+    val process     = (bean.getProcessCpuTime - before) / 1e6
+    val ms          = math.max(process - jvm, 0.0)
+    println(f"MEASURED $label: $ms%.0f ms CPU (process $process%.0f ms, collector and compiler threads $jvm%.0f ms)")
     (ms, outcome)
   }
 }

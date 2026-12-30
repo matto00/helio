@@ -1,0 +1,129 @@
+20 runs of WideRowRunSameHashSpec with the new meter under two load processes: the runner's output, then per run the four ratio lines and ScalaTest's summary.
+load processes: 3528456 3528458
+== widerow-meter batch 1 (10 runs) 23:54:33 load: 11.54 11.82 13.57
+widerow-meter batch 1: sbt exit=0 completed=10
+== widerow-meter batch 2 (10 runs) 23:57:46 load: 12.95 12.31 13.42
+widerow-meter batch 2: sbt exit=0 completed=10
+ALL DONE 00:00:55
+load processes 3528456 3528458 stopped
+rc=0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio 0.03 (request 259 ms - ordinary twin 232 ms, hashed map 962 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.05 (request 85 ms - ordinary twin 38 ms, hashed map 968 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.21 (request 175 ms, hashed map 834 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.05 (request 49 ms, hashed map 966 ms, fast allowance 0.40)
+[info] Run completed in 17 seconds, 86 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio -0.06 (request 229 ms - ordinary twin 292 ms, hashed map 1091 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.06 (request 85 ms - ordinary twin 44 ms, hashed map 736 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.23 (request 174 ms, hashed map 771 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.05 (request 48 ms, hashed map 877 ms, fast allowance 0.40)
+[info] Run completed in 16 seconds, 806 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio -0.11 (request 210 ms - ordinary twin 308 ms, hashed map 872 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.05 (request 67 ms - ordinary twin 34 ms, hashed map 660 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.20 (request 140 ms, hashed map 691 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.04 (request 28 ms, hashed map 698 ms, fast allowance 0.40)
+[info] Run completed in 15 seconds, 65 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio 0.12 (request 247 ms - ordinary twin 163 ms, hashed map 692 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.05 (request 83 ms - ordinary twin 45 ms, hashed map 829 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.23 (request 188 ms, hashed map 826 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.04 (request 36 ms, hashed map 1009 ms, fast allowance 0.40)
+[info] Run completed in 14 seconds, 335 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio 0.03 (request 245 ms - ordinary twin 213 ms, hashed map 975 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.05 (request 95 ms - ordinary twin 48 ms, hashed map 899 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.24 (request 185 ms, hashed map 763 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.06 (request 49 ms, hashed map 813 ms, fast allowance 0.40)
+[info] Run completed in 16 seconds, 181 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio 0.01 (request 250 ms - ordinary twin 241 ms, hashed map 1185 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.04 (request 83 ms - ordinary twin 52 ms, hashed map 778 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.23 (request 183 ms, hashed map 782 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.04 (request 36 ms, hashed map 829 ms, fast allowance 0.40)
+[info] Run completed in 16 seconds, 244 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio 0.00 (request 229 ms - ordinary twin 227 ms, hashed map 912 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.04 (request 80 ms - ordinary twin 48 ms, hashed map 825 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.21 (request 179 ms, hashed map 864 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.06 (request 50 ms, hashed map 875 ms, fast allowance 0.40)
+[info] Run completed in 15 seconds, 962 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio 0.07 (request 284 ms - ordinary twin 227 ms, hashed map 820 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.04 (request 84 ms - ordinary twin 47 ms, hashed map 896 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.22 (request 193 ms, hashed map 893 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.05 (request 47 ms, hashed map 916 ms, fast allowance 0.40)
+[info] Run completed in 17 seconds, 31 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio 0.04 (request 280 ms - ordinary twin 247 ms, hashed map 907 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.04 (request 82 ms - ordinary twin 50 ms, hashed map 877 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.21 (request 174 ms, hashed map 829 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.05 (request 45 ms, hashed map 877 ms, fast allowance 0.40)
+[info] Run completed in 16 seconds, 266 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio -0.08 (request 223 ms - ordinary twin 284 ms, hashed map 783 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.03 (request 76 ms - ordinary twin 48 ms, hashed map 839 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.23 (request 171 ms, hashed map 744 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.06 (request 43 ms, hashed map 737 ms, fast allowance 0.40)
+[info] Run completed in 15 seconds, 651 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio 0.00 (request 251 ms - ordinary twin 247 ms, hashed map 1069 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.03 (request 81 ms - ordinary twin 51 ms, hashed map 918 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.22 (request 178 ms, hashed map 816 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.05 (request 37 ms, hashed map 788 ms, fast allowance 0.40)
+[info] Run completed in 15 seconds, 841 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio -0.06 (request 200 ms - ordinary twin 244 ms, hashed map 766 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.03 (request 82 ms - ordinary twin 55 ms, hashed map 789 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.21 (request 184 ms, hashed map 860 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.04 (request 35 ms, hashed map 789 ms, fast allowance 0.40)
+[info] Run completed in 15 seconds, 341 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio -0.02 (request 233 ms - ordinary twin 249 ms, hashed map 1005 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.05 (request 83 ms - ordinary twin 42 ms, hashed map 890 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.19 (request 163 ms, hashed map 846 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.04 (request 34 ms, hashed map 802 ms, fast allowance 0.40)
+[info] Run completed in 16 seconds, 182 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio -0.00 (request 228 ms - ordinary twin 230 ms, hashed map 919 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.04 (request 70 ms - ordinary twin 41 ms, hashed map 750 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.20 (request 169 ms, hashed map 842 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.05 (request 39 ms, hashed map 778 ms, fast allowance 0.40)
+[info] Run completed in 15 seconds, 972 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio 0.02 (request 277 ms - ordinary twin 259 ms, hashed map 855 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.05 (request 92 ms - ordinary twin 53 ms, hashed map 806 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.20 (request 185 ms, hashed map 949 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.06 (request 51 ms, hashed map 847 ms, fast allowance 0.40)
+[info] Run completed in 16 seconds, 590 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio 0.03 (request 250 ms - ordinary twin 225 ms, hashed map 823 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.04 (request 83 ms - ordinary twin 49 ms, hashed map 767 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.21 (request 162 ms, hashed map 790 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.05 (request 39 ms, hashed map 740 ms, fast allowance 0.40)
+[info] Run completed in 15 seconds, 574 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio -0.01 (request 226 ms - ordinary twin 232 ms, hashed map 1072 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.03 (request 80 ms - ordinary twin 53 ms, hashed map 813 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.23 (request 181 ms, hashed map 787 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.05 (request 45 ms, hashed map 864 ms, fast allowance 0.40)
+[info] Run completed in 16 seconds, 153 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio -0.03 (request 222 ms - ordinary twin 245 ms, hashed map 886 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.07 (request 89 ms - ordinary twin 32 ms, hashed map 799 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.23 (request 178 ms, hashed map 788 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.05 (request 44 ms, hashed map 799 ms, fast allowance 0.40)
+[info] Run completed in 15 seconds, 287 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio 0.02 (request 236 ms - ordinary twin 218 ms, hashed map 892 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.03 (request 72 ms - ordinary twin 48 ms, hashed map 850 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.21 (request 192 ms, hashed map 917 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.05 (request 41 ms, hashed map 778 ms, fast allowance 0.40)
+[info] Run completed in 16 seconds, 805 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio -0.13 (request 204 ms - ordinary twin 305 ms, hashed map 788 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.05 (request 81 ms - ordinary twin 42 ms, hashed map 725 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.19 (request 155 ms, hashed map 799 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.05 (request 38 ms, hashed map 760 ms, fast allowance 0.40)
+[info] Run completed in 15 seconds, 464 milliseconds.
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0

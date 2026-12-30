@@ -1,0 +1,53 @@
+TRIMMED from the raw log (128 MB of logger output): only ScalaTest's [info]/[error]/[warn] lines and the sbt exit line are kept.
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] WebhookSigningSecretSpec:
+[info] creating a secret
+[info] - should answer GitHub's once, with no-store, and never a pasted Stripe one
+[info] - should be refused to a token, another user, the wrong kind of source, a user with the flag off and an ended session
+[info] - should refuse an unknown service at create, and keep the service on the source
+[info] - should answer a bad Stripe body with fixed text that never holds the value
+[info] - should answer 503 and store nothing when the value cannot be encrypted
+[info] a stored secret
+[info] - should be encrypted, under the source's name, and appear in no other answer, audit row or log line *** FAILED ***
+[info]   java.util.ConcurrentModificationException:
+[info]   at java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1095)
+[info]   at java.base/java.util.ArrayList$Itr.next(ArrayList.java:1049)
+[info]   at scala.collection.convert.JavaCollectionWrappers$JIteratorWrapper.next(JavaCollectionWrappers.scala:47)
+[info]   at scala.collection.mutable.Growable.addAll(Growable.scala:62)
+[info]   at scala.collection.mutable.Growable.addAll$(Growable.scala:57)
+[info]   at scala.collection.immutable.VectorBuilder.addAll(Vector.scala:1825)
+[info]   at scala.collection.immutable.Vector$.from(Vector.scala:1397)
+[info]   at scala.collection.IterableOnceOps.toVector(IterableOnce.scala:1452)
+[info]   at scala.collection.IterableOnceOps.toVector$(IterableOnce.scala:1452)
+[info]   at scala.collection.AbstractIterable.toVector(Iterable.scala:935)
+[info]   ...
+[info] - should hold only ciphertext
+[info] - should be readable under row-level security by its owner only
+[info] - should still verify after the master key is rotated and the rewrap job has run
+[info] - should be replaced at once, clearing the last result, and keeping one encrypted row
+[info] a delivery whose secret changes while its body is being sent
+[info] - should be answered 401 and keep the rows, whether replaced or removed
+[info] a delivery whose secret is replaced after it was verified
+[info] - should be answered 401 by the write, and keep the rows
+[info] removing what a secret signs
+[info] - should leave no encrypted copy after a revoke, which answers 204 also when there is none
+[info] - should leave none after the source is deleted
+[info] - should leave none after a tagged teardown
+[info] - should leave none after the user is deleted
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 14 seconds, 372 milliseconds.
+[info] Total number of tests run: 16
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 15, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.sources.WebhookSigningSecretSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 16 s, cache 100%, 28 disk cache hits
+sbt exit=1

@@ -1,0 +1,161 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] SqlHostSeamSpec:
+[info] postgresql through the injected resolver
+[info] - should reach the loopback address the fake resolver returned for a .invalid host, and not the same-port 127.0.0.1 listener (a) *** FAILED ***
+[info]   java.net.BindException: Address already in use
+[info]   at java.base/sun.nio.ch.Net.bind0(Native Method)
+[info]   at java.base/sun.nio.ch.Net.bind(Net.java:577)
+[info]   at java.base/sun.nio.ch.Net.bind(Net.java:566)
+[info]   at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:636)
+[info]   at java.base/java.net.ServerSocket.bind(ServerSocket.java:391)
+[info]   at java.base/java.net.ServerSocket.<init>(ServerSocket.java:278)
+[info]   at com.helio.testsupport.AcceptRecordingListener.<init>(AcceptRecordingListener.scala:20)
+[info]   at com.helio.testsupport.AcceptRecordingListener$.start(AcceptRecordingListener.scala:68)
+[info]   at com.helio.domain.connectors.SqlHostSeamSpec.$anonfun$sameportPair$1(SqlHostSeamSpec.scala:29)
+[info]   at scala.util.Try$.apply(Try.scala:217)
+[info]   ...
+[info] - should call a rebinding resolver once per connect and never reach the internal listener (c) *** FAILED ***
+[info]   java.net.BindException: Address already in use
+[info]   at java.base/sun.nio.ch.Net.bind0(Native Method)
+[info]   at java.base/sun.nio.ch.Net.bind(Net.java:577)
+[info]   at java.base/sun.nio.ch.Net.bind(Net.java:566)
+[info]   at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:636)
+[info]   at java.base/java.net.ServerSocket.bind(ServerSocket.java:391)
+[info]   at java.base/java.net.ServerSocket.<init>(ServerSocket.java:278)
+[info]   at com.helio.testsupport.AcceptRecordingListener.<init>(AcceptRecordingListener.scala:20)
+[info]   at com.helio.testsupport.AcceptRecordingListener$.start(AcceptRecordingListener.scala:68)
+[info]   at com.helio.domain.connectors.SqlHostSeamSpec.$anonfun$sameportPair$1(SqlHostSeamSpec.scala:29)
+[info]   at scala.util.Try$.apply(Try.scala:217)
+[info]   ...
+[info] - should still connect to an IPv4 literal host (e) *** FAILED ***
+[info]   java.net.BindException: Address already in use
+[info]   at java.base/sun.nio.ch.Net.bind0(Native Method)
+[info]   at java.base/sun.nio.ch.Net.bind(Net.java:577)
+[info]   at java.base/sun.nio.ch.Net.bind(Net.java:566)
+[info]   at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:636)
+[info]   at java.base/java.net.ServerSocket.bind(ServerSocket.java:391)
+[info]   at java.base/java.net.ServerSocket.<init>(ServerSocket.java:278)
+[info]   at com.helio.testsupport.AcceptRecordingListener.<init>(AcceptRecordingListener.scala:20)
+[info]   at com.helio.testsupport.AcceptRecordingListener$.start(AcceptRecordingListener.scala:68)
+[info]   at com.helio.domain.connectors.SqlHostSeamSpec.$anonfun$sameportPair$1(SqlHostSeamSpec.scala:29)
+[info]   at scala.util.Try$.apply(Try.scala:217)
+[info]   ...
+21:11:30,168 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+21:11:30,168 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4e59afce - No custom configurators were discovered as a service.
+21:11:30,168 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4e59afce - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+21:11:30,169 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4e59afce - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+21:11:30,171 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+21:11:30,172 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+21:11:30,212 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+21:11:30,214 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@310aa846 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+21:11:30,214 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+21:11:30,221 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+21:11:30,222 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@310aa846 - value "plain" substituted for "${LOG_APPENDER}"
+21:11:30,222 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+21:11:30,222 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+21:11:30,222 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+21:11:30,226 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+21:11:30,247 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+21:11:30,247 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+21:11:30,247 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+21:11:30,247 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@310aa846 - value "INFO" substituted for "${LOG_LEVEL}"
+21:11:30,248 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+21:11:30,248 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@310aa846 - value "plain" substituted for "${LOG_APPENDER}"
+21:11:30,248 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+21:11:30,248 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@2f843d17 - End of configuration.
+21:11:30,248 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@263d7313 - Registering current configuration as safe fallback point
+21:11:30,251 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4e59afce - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 80 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+21:11:30.264 WARN  [pool-1-thread-1-ScalaTest-running-SqlHostSeamSpec] c.h.s.sources.ContentSourceSupport$ - Could not resolve host 'db.seam-none.invalid'
+java.net.UnknownHostException: fake
+	at com.helio.domain.connectors.SqlHostSeamSpec.$anonfun$new$20(SqlHostSeamSpec.scala:83)
+	at com.helio.domain.connectors.SqlConnectDeadline.$anonfun$lookup$2(SqlConnectDeadline.scala:27)
+	at com.helio.domain.connectors.SqlHelperPool.$anonfun$within$1(SqlHelperPool.scala:38)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[info] - should refuse an unresolvable fake name without any connection
+[info] mysql through the injected resolver
+[info] - should reach the loopback address the fake resolver returned for a .invalid host, and not the same-port 127.0.0.1 listener (a) *** FAILED ***
+[info]   java.net.BindException: Address already in use
+[info]   at java.base/sun.nio.ch.Net.bind0(Native Method)
+[info]   at java.base/sun.nio.ch.Net.bind(Net.java:577)
+[info]   at java.base/sun.nio.ch.Net.bind(Net.java:566)
+[info]   at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:636)
+[info]   at java.base/java.net.ServerSocket.bind(ServerSocket.java:391)
+[info]   at java.base/java.net.ServerSocket.<init>(ServerSocket.java:278)
+[info]   at com.helio.testsupport.AcceptRecordingListener.<init>(AcceptRecordingListener.scala:20)
+[info]   at com.helio.testsupport.AcceptRecordingListener$.start(AcceptRecordingListener.scala:68)
+[info]   at com.helio.domain.connectors.SqlHostSeamSpec.$anonfun$sameportPair$1(SqlHostSeamSpec.scala:29)
+[info]   at scala.util.Try$.apply(Try.scala:217)
+[info]   ...
+[info] - should call a rebinding resolver once per connect and never reach the internal listener (c) *** FAILED ***
+[info]   java.net.BindException: Address already in use
+[info]   at java.base/sun.nio.ch.Net.bind0(Native Method)
+[info]   at java.base/sun.nio.ch.Net.bind(Net.java:577)
+[info]   at java.base/sun.nio.ch.Net.bind(Net.java:566)
+[info]   at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:636)
+[info]   at java.base/java.net.ServerSocket.bind(ServerSocket.java:391)
+[info]   at java.base/java.net.ServerSocket.<init>(ServerSocket.java:278)
+[info]   at com.helio.testsupport.AcceptRecordingListener.<init>(AcceptRecordingListener.scala:20)
+[info]   at com.helio.testsupport.AcceptRecordingListener$.start(AcceptRecordingListener.scala:68)
+[info]   at com.helio.domain.connectors.SqlHostSeamSpec.$anonfun$sameportPair$1(SqlHostSeamSpec.scala:29)
+[info]   at scala.util.Try$.apply(Try.scala:217)
+[info]   ...
+[info] - should still connect to an IPv4 literal host (e) *** FAILED ***
+[info]   java.net.BindException: Address already in use
+[info]   at java.base/sun.nio.ch.Net.bind0(Native Method)
+[info]   at java.base/sun.nio.ch.Net.bind(Net.java:577)
+[info]   at java.base/sun.nio.ch.Net.bind(Net.java:566)
+[info]   at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:636)
+[info]   at java.base/java.net.ServerSocket.bind(ServerSocket.java:391)
+[info]   at java.base/java.net.ServerSocket.<init>(ServerSocket.java:278)
+[info]   at com.helio.testsupport.AcceptRecordingListener.<init>(AcceptRecordingListener.scala:20)
+[info]   at com.helio.testsupport.AcceptRecordingListener$.start(AcceptRecordingListener.scala:68)
+[info]   at com.helio.domain.connectors.SqlHostSeamSpec.$anonfun$sameportPair$1(SqlHostSeamSpec.scala:29)
+[info]   at scala.util.Try$.apply(Try.scala:217)
+[info]   ...
+21:11:30.284 WARN  [pool-1-thread-1-ScalaTest-running-SqlHostSeamSpec] c.h.s.sources.ContentSourceSupport$ - Could not resolve host 'db.seam-none.invalid'
+java.net.UnknownHostException: fake
+	at com.helio.domain.connectors.SqlHostSeamSpec.$anonfun$new$20(SqlHostSeamSpec.scala:83)
+	at com.helio.domain.connectors.SqlConnectDeadline.$anonfun$lookup$2(SqlConnectDeadline.scala:27)
+	at com.helio.domain.connectors.SqlHelperPool.$anonfun$within$1(SqlHelperPool.scala:38)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[info] - should refuse an unresolvable fake name without any connection
+[info] postgresql through the injected resolver
+[info] - should still connect to a bracketed IPv6 literal host (e)
+[info] mysql failover through the injected resolver
+[info] - should try the next validated address, in the resolver's order, when the first refuses the connection (g) *** FAILED ***
+[info]   java.net.BindException: Address already in use
+[info]   at java.base/sun.nio.ch.Net.bind0(Native Method)
+[info]   at java.base/sun.nio.ch.Net.bind(Net.java:577)
+[info]   at java.base/sun.nio.ch.Net.bind(Net.java:566)
+[info]   at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:636)
+[info]   at java.base/java.net.ServerSocket.bind(ServerSocket.java:391)
+[info]   at java.base/java.net.ServerSocket.<init>(ServerSocket.java:278)
+[info]   at com.helio.testsupport.AcceptRecordingListener.<init>(AcceptRecordingListener.scala:20)
+[info]   at com.helio.testsupport.AcceptRecordingListener$.start(AcceptRecordingListener.scala:68)
+[info]   at com.helio.domain.connectors.SqlHostSeamSpec.$anonfun$sameportPair$1(SqlHostSeamSpec.scala:29)
+[info]   at scala.util.Try$.apply(Try.scala:217)
+[info]   ...
+[info] [hel1468-guard] ScalaTest summary: failed=7 aborted=0 unreadable=0
+[info] Run completed in 666 milliseconds.
+[info] Total number of tests run: 10
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 3, failed 7, canceled 0, ignored 0, pending 0
+[info] *** 7 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.SqlHostSeamSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 100%, 28 disk cache hits
+sbt exit=1

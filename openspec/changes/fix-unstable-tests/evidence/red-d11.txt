@@ -1,0 +1,45 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798609208567-35991@example.test
+PLANT D11 request at 3230 ms
+PLANT D11 preview answered at 4859 ms (draft open), Discard clicked at 5377 ms
+PLANT D11 request at 5430 ms
+  ✘  1 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (13.3s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "GET /api/pipelines/238c09d6-11b7-45c3-bcdc-3a9c7d0f898b/steps/2ebb887c-14e7-4d3b-9360-d708b1cff77b/preview",[39m
+    [31m+ ][39m
+
+      128 |           await expect.poll(() => titles(page)).toEqual(saved);
+      129 |           await page.waitForTimeout(1200);
+    > 130 |           expect(recording.stop()).toEqual([]);
+          |                                    ^
+      131 |         });
+      132 |       }
+      133 |     }
+        at /home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/e2e/support/hel1684-draft-structural/mode.ts:130:36
+
+    Error Context: test-results/hel1684-draft-structural-d-02f67-ed-pipeline-with-no-request-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1684-draft-structural-d-02f67-ed-pipeline-with-no-request-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1684-draft-structural-d-02f67-ed-pipeline-with-no-request-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request 

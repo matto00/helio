@@ -1,0 +1,85 @@
+
+Running 6 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-addstep-1798611246911-68715@example.test
+  ✓  1 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › add step: Discard restores the saved pipeline with no request (6.9s)
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-insertstep-1798611253443-35531@example.test
+  ✓  2 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › insert step: Discard restores the saved pipeline with no request (6.8s)
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-duplicatestep-1798611260223-52783@example.test
+  ✓  3 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › duplicate step: Discard restores the saved pipeline with no request (6.3s)
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798611266558-55003@example.test
+  ✓  4 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (7.4s)
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-Movedown-1798611273946-60744@example.test
+  ✘  5 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › Move down: Discard restores the saved pipeline with no request (6.7s)
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-Moveup-1798611281523-75942@example.test
+  ✘  6 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › Move up: Discard restores the saved pipeline with no request (7.0s)
+userCleanup: removed 0 of 6 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 6 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › Move down: Discard restores the saved pipeline with no request 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "GET /api/pipelines/2e197213-eddf-4458-8d74-b6d59fcf2b0c/steps/a42d66f8-ec03-4451-92f1-bc3d880e4915/preview",[39m
+    [31m+ ][39m
+
+      113 |           await expect.poll(() => titles(page)).toEqual(saved);
+      114 |           await page.waitForTimeout(1200);
+    > 115 |           expect(recording.stop()).toEqual([]);
+          |                                    ^
+      116 |         });
+      117 |       }
+      118 |     }
+        at /home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/e2e/support/hel1684-draft-structural/mode.ts:115:36
+
+    Error Context: test-results/hel1684-draft-structural-d-7452e-ed-pipeline-with-no-request-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1684-draft-structural-d-7452e-ed-pipeline-with-no-request-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1684-draft-structural-d-7452e-ed-pipeline-with-no-request-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › Move up: Discard restores the saved pipeline with no request 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "GET /api/pipelines/ac7b36fd-de4c-46f0-9ee4-15f02357f4d7/steps/1143325f-2a1f-4284-b45f-bd17050ccd3d/preview",[39m
+    [31m+ ][39m
+
+      113 |           await expect.poll(() => titles(page)).toEqual(saved);
+      114 |           await page.waitForTimeout(1200);
+    > 115 |           expect(recording.stop()).toEqual([]);
+          |                                    ^
+      116 |         });
+      117 |       }
+      118 |     }
+        at /home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/e2e/support/hel1684-draft-structural/mode.ts:115:36
+
+    Error Context: test-results/hel1684-draft-structural-d-4fbb8-ed-pipeline-with-no-request-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1684-draft-structural-d-4fbb8-ed-pipeline-with-no-request-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1684-draft-structural-d-4fbb8-ed-pipeline-with-no-request-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › Move down: Discard restores the saved pipeline with no request 
+    [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › Move up: Discard restores the saved pipeline with no request 
+  4 passed (42.4s)
