@@ -110,6 +110,6 @@ it("shows the owned dashboard's facts after switching from a shared dashboard bo
     ctx.store.dispatch(fetchPanels.fulfilled([ownedPanel], "r2", "DA"));
   });
 
-  await waitFor(() => expect(getPipelineById).toHaveBeenCalledWith("P"));
+  await waitFor(() => expect(getPipelineById).toHaveBeenCalledWith("P", { join: true }));
   expect(await screen.findByText(/source · orders|sources? · orders/)).toBeInTheDocument();
 });

@@ -81,6 +81,22 @@ private[pipelines] trait PipelineLookupOps { self: PipelineRepository =>
         }
     }
 
+  /** HEL-2276 D4: which of `ids` the user may see now, in one query, with the predicate of [[findByIdShared]] (owner, or a
+   *  named grant of any role) written out on the system context. An id that does not exist is absent, like a forbidden one.
+   *  `DashboardRunEventsAccessSpec` holds the two predicates together. */
+  def accessibleIds(ids: Set[PipelineId], user: AuthenticatedUser): Future[Set[PipelineId]] =
+    if (ids.isEmpty) Future.successful(Set.empty)
+    else {
+      val caller = UUID.fromString(user.id.value)
+      ctx.withSystemContext(
+        pipelinesTable
+          .filter(r => r.id.inSet(ids.map(_.value)) && (r.ownerId === caller || permTable.filter(p =>
+            p.resourceType === "pipeline" && p.resourceId === r.id && p.granteeId === caller).exists))
+          .map(_.id)
+          .result
+      ).map(_.map(PipelineId(_)).toSet)
+    }
+
   /** HEL-1882: what `user` may do to the pipeline's definition RIGHT NOW (owner, editor, viewer, no access, or the pipeline is
    *  gone), read on the system context with explicit predicates: the start-of-work check of a background write that acts for a
    *  user (an Output backfill, an insight refresh). Separate from [[findByIdShared]], which only says the user can SEE it. */

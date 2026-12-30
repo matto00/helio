@@ -7,8 +7,11 @@ import {
   fetchOutputMeta,
   getOutputMetaCached,
   markRefreshDelivered,
+  subscribeOutputSchema,
+  withSchema,
 } from "../state/outputMetaCache";
 import type { Output } from "../../pipelines/types/output";
+import { useJoinsDashboardReads } from "./dashboardReads";
 
 export interface OutputMetaResult {
   output: Output | null;
@@ -44,6 +47,7 @@ export function useOutputMeta(outputId: string | null): OutputMetaResult {
   // HEL-2043 (evaluation-8 CR3): EVERY read of this panel is numbered, the mount read included, so only the newest may set the
   // state (a slow first read landing after a refresh read can no longer put the old config back), failure paths too.
   const latestRead = useRef(0);
+  const join = useJoinsDashboardReads();
   useEffect(() => {
     let cancelled = false;
     latestRead.current += 1;
@@ -72,7 +76,7 @@ export function useOutputMeta(outputId: string | null): OutputMetaResult {
         if (!cancelled) setIsLoading(true);
       });
     }
-    void fetchOutputMeta(outputId)
+    void fetchOutputMeta(outputId, { join })
       .then((result) => {
         if (!cancelled && mount === latestRead.current) {
           setOutput(result);
@@ -88,7 +92,7 @@ export function useOutputMeta(outputId: string | null): OutputMetaResult {
     return () => {
       cancelled = true;
     };
-  }, [outputId]);
+  }, [outputId, join]);
 
   // HEL-2043 (skeptic-final-2 CR1): an apply or an Undo changed Outputs; re-read this one without a loading state, keeping what is
   // shown until the answer arrives. Only the newest read may update the panel (an older answer that lands later is dropped), and
@@ -99,7 +103,7 @@ export function useOutputMeta(outputId: string | null): OutputMetaResult {
     const unsubscribe = subscribeOutputRefresh(() => {
       latestRead.current += 1;
       const mine = latestRead.current;
-      void fetchOutputMeta(outputId)
+      void fetchOutputMeta(outputId, { join })
         .then((result) => {
           if (cancelled || mine !== latestRead.current) return;
           markRefreshDelivered(result);
@@ -118,6 +122,14 @@ export function useOutputMeta(outputId: string | null): OutputMetaResult {
       cancelled = true;
       unsubscribe();
     };
+  }, [outputId, join]);
+
+  // HEL-2276 D12: a run changed this Output's columns: take the new schema, and only the schema.
+  useEffect(() => {
+    if (!outputId) return undefined;
+    return subscribeOutputSchema(outputId, (fresh) =>
+      setOutput((shown) => (shown?.id === outputId ? withSchema(shown, fresh.schema) : shown)),
+    );
   }, [outputId]);
 
   return { output, isLoading };

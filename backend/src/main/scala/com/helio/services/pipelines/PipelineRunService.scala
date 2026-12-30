@@ -14,7 +14,7 @@ import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.services.sources.{ContentSourceSupport, SourceUrlFetch}
 import org.apache.pekko.actor.typed.ActorSystem
 import com.helio.domain.history.PayloadHistoryConfig
-import com.helio.infrastructure.persistence.pipelines.{BinaryRefRepository, NodeSnapshotRepository, NodePayloadHistoryRepository, OutputHistoryRepository, OutputRepository, PipelineAutoRunDebounceRepository, PipelineRepository, PipelineRunGuardRepository, PipelineRunRepository, PipelineStepRepository}
+import com.helio.infrastructure.persistence.pipelines.{BinaryRefRepository, FinishedRun, NodeSnapshotRepository, NodePayloadHistoryRepository, OutputHistoryRepository, OutputRepository, PipelineAutoRunDebounceRepository, PipelineRepository, PipelineRunGuardRepository, PipelineRunRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.FileSystem
 import com.helio.spark.PipelineRunCache
@@ -285,6 +285,12 @@ final class PipelineRunService(
   /** Delegates to [[PipelineRunQueries.latestRun]], where the method and its documentation live. */
   def latestRun(pipelineId: PipelineId, user: AuthenticatedUser): Future[Either[ServiceError, LatestRunResponse]] =
     queries.latestRun(pipelineId, user)
+
+  /** HEL-2276: see `PipelineRunRepository.latestFinishedInternalBatch`; the caller has already checked access. Empty when
+   *  no run repository is wired. */
+  def latestFinishedInternal(pipelineIds: Set[PipelineId]): Future[Map[PipelineId, Vector[FinishedRun]]] =
+    if (pipelineRunRepo == null) Future.successful(Map.empty)
+    else pipelineRunRepo.latestFinishedInternalBatch(pipelineIds)
 
   /** Delegates to [[PipelineRunQueries.runStatus]], where the method and its documentation live. */
   def runStatus(pipelineId: PipelineId, runId: String, user: AuthenticatedUser): Future[Either[ServiceError, CachedRunStatus]] =

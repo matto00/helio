@@ -1,95 +1,10 @@
+import { resetOutputFreshness } from "../state/outputFreshness";
 import { computeRetryDelayMs, subscribeToPipelineSucceeded } from "./pipelineRunFanout";
-import { flushMicrotasks } from "../test/pipelineRunFanoutHelpers";
-import type { MockConnection, LatestRunFixture } from "../test/pipelineRunFanoutHelpers";
+import { runStreamHarness } from "../test/runStreamHarness";
 
-/** Mirrors `usePipelineRunEvents.test.ts`'s SSE mock, generalized to record every `/run-events`
- *  `fetch` call as its own connection (this manager may open several over a test — one per
- *  pipeline, plus reconnects/retries) rather than assuming exactly one.
- *
- *  HEL-1174: also routes `/runs/latest` calls (the reconcile-on-connect fetch every `connect()`
- *  now issues BEFORE its `/run-events` call) to a SEPARATE, configurable responder driven by
- *  `latestRuns` — defaulting to "no runs yet" (404) so every pre-existing test's SSE-only
- *  assertions keep working unchanged aside from the doubled total call count (one reconcile call
- *  plus one SSE call per `connect()` attempt now, not one). */
-function createFetchMock(
-  options: { ok?: boolean; contentType?: string; latestRuns?: Array<LatestRunFixture | null> } = {},
-): {
-  fetchMock: jest.Mock;
-  connections: MockConnection[];
-} {
-  const { ok = true, contentType = "text/event-stream; charset=UTF-8", latestRuns = [] } = options;
-  const connections: MockConnection[] = [];
-  const encoder = new TextEncoder();
-  let latestRunCallIndex = 0;
+// HEL-1094 / HEL-2276: one stream carries every watched pipeline. When it is opened, kept, closed and retried.
 
-  const fetchMock = jest.fn((url: unknown) => {
-    if (typeof url === "string" && url.includes("/runs/latest")) {
-      const fixture = latestRuns[latestRunCallIndex] ?? undefined;
-      latestRunCallIndex += 1;
-      if (!fixture) {
-        return Promise.resolve({
-          ok: false,
-          status: 404,
-          json: () => Promise.resolve({}),
-        } as unknown as Response);
-      }
-      return Promise.resolve({
-        ok: true,
-        status: 200,
-        json: () =>
-          Promise.resolve({ id: fixture.id, status: fixture.status, rowCount: fixture.rowCount }),
-      } as unknown as Response);
-    }
-
-    let enqueue: (chunk: Uint8Array) => void = () => undefined;
-    let closeStream: () => void = () => undefined;
-    const stream = new ReadableStream<Uint8Array>({
-      start(ctrl) {
-        enqueue = (chunk) => ctrl.enqueue(chunk);
-        closeStream = () => ctrl.close();
-      },
-    });
-
-    // Plain object instead of `new Response(...)` — jsdom doesn't expose the global
-    // Response constructor in the test environment (same workaround as the sibling hook test).
-    const response = {
-      ok,
-      status: ok ? 200 : 401,
-      headers: {
-        get: (name: string) => (name.toLowerCase() === "content-type" ? contentType : null),
-      },
-      body: stream,
-    } as unknown as Response;
-
-    connections.push({
-      push(eventName: string, data: string) {
-        enqueue(encoder.encode(`event: ${eventName}\ndata: ${data}\n\n`));
-      },
-      close() {
-        try {
-          closeStream();
-        } catch {
-          /* already closed by the manager on a terminal event */
-        }
-      },
-    });
-
-    return Promise.resolve(response);
-  });
-
-  return { fetchMock, connections };
-}
-
-let originalFetch: typeof global.fetch;
-
-beforeEach(() => {
-  originalFetch = global.fetch;
-});
-
-afterEach(() => {
-  global.fetch = originalFetch;
-  jest.useRealTimers();
-});
+const h = runStreamHarness();
 
 describe("computeRetryDelayMs", () => {
   it("doubles from 1s and caps at 30s", () => {
@@ -105,208 +20,211 @@ describe("computeRetryDelayMs", () => {
 
 describe("subscribeToPipelineSucceeded — one connection per pipelineId (task 1.1)", () => {
   it("opens exactly one fetch for two concurrent subscribers to the same pipelineId", async () => {
-    const { fetchMock } = createFetchMock();
-    global.fetch = fetchMock;
+    h.watch("pipe-1-1");
+    h.watch("pipe-1-1");
+    await h.settled();
 
-    const listener1 = jest.fn();
-    const listener2 = jest.fn();
-    const unsubscribe1 = subscribeToPipelineSucceeded("pipe-1-1", listener1);
-    const unsubscribe2 = subscribeToPipelineSucceeded("pipe-1-1", listener2);
-
-    await flushMicrotasks();
-
-    // HEL-2269: a first connect reads runs/latest, opens run-events, then reads runs/latest again.
-    expect(fetchMock).toHaveBeenCalledTimes(3);
-    expect(fetchMock).toHaveBeenCalledWith(
-      "/api/pipelines/pipe-1-1/run-events",
-      expect.objectContaining({ credentials: "include" }),
+    expect(h.server.fetch).toHaveBeenCalledTimes(1);
+    expect(h.server.fetch).toHaveBeenCalledWith(
+      "/api/run-events",
+      expect.objectContaining({
+        method: "POST",
+        credentials: "include",
+        body: JSON.stringify({ pipelineIds: ["pipe-1-1"] }),
+      }),
     );
-    expect(fetchMock).toHaveBeenCalledWith(
-      "/api/pipelines/pipe-1-1/runs/latest",
-      expect.objectContaining({ credentials: "include" }),
-    );
+  });
 
-    unsubscribe1();
-    unsubscribe2();
+  it("carries every watched pipeline on one stream, at most 100 ids each", async () => {
+    for (let i = 0; i < 101; i++) h.watch(`many-${String(i).padStart(3, "0")}`);
+    await h.settled();
+    expect(h.server.streams.map((s) => s.ids.length)).toEqual([100, 1]);
+  });
+});
+
+describe("the watched set settles before the stream is renewed (HEL-2276 D8)", () => {
+  it("waits 150 ms without a change, at most 500 ms, and opens once", async () => {
+    h.watch("settle-a");
+    await h.advance(100);
+    h.watch("settle-b");
+    await h.advance(149);
+    expect(h.server.streams).toHaveLength(0);
+    await h.advance(1);
+    expect(h.server.streams.map((s) => s.ids)).toEqual([["settle-a", "settle-b"]]);
+    for (let i = 0; i < 6; i++) {
+      h.watch(`settle-more-${i}`);
+      await h.advance(100);
+    }
+    expect(h.server.streams).toHaveLength(2); // at 500 ms, though the set was still changing
+  });
+
+  it("closes the old stream only once the new one is accepted, and hears both until then", async () => {
+    const a = await h.open("renew-a");
+    const first = h.server.lastStream();
+    h.watch("renew-b");
+    await h.settled();
+    expect(first.aborted()).toBe(false);
+    first.push("renew-a", "succeeded", "a1");
+    await h.settle();
+    expect(a.told).toHaveBeenCalledTimes(1);
+
+    await h.accept();
+    expect(first.aborted()).toBe(true);
+  });
+
+  it("keeps the stream over a leave and return in one go, as a phone and desktop swap", async () => {
+    const first = await h.open("swap");
+    first.leave();
+    h.watch("swap");
+    await h.advance(10_000);
+    expect(h.server.streams).toHaveLength(1);
+    expect(h.server.lastStream().aborted()).toBe(false);
+  });
+});
+
+describe("a session reset with cards still mounted (HEL-2276)", () => {
+  it("closes the old stream and the one that was replacing it", async () => {
+    await h.open("kept");
+    h.watch("added");
+    await h.settled(); // the next stream is asked for; the old one is still heard
+    expect(h.server.streams.map((s) => s.aborted())).toEqual([false, false]);
+    resetOutputFreshness();
+    expect(h.server.streams.map((s) => s.aborted())).toEqual([true, true]);
+  });
+
+  it("asks for a stream again for what is still watched", async () => {
+    await h.open("still-watched");
+    resetOutputFreshness();
+    await h.settled();
+    expect(h.server.streams).toHaveLength(2);
+    expect(h.server.lastStream().ids).toEqual(["still-watched"]);
   });
 });
 
 describe("subscribeToPipelineSucceeded — closes on last unsubscribe (task 1.2)", () => {
   it("aborts the connection and stops fetching once the last listener unsubscribes", async () => {
-    const { fetchMock } = createFetchMock();
-    global.fetch = fetchMock;
+    const offOne = subscribeToPipelineSucceeded("pipe-1-2", jest.fn());
+    const offTwo = subscribeToPipelineSucceeded("pipe-1-2", jest.fn());
+    await h.settled();
+    await h.accept();
+    const stream = h.server.lastStream();
 
-    const listener1 = jest.fn();
-    const listener2 = jest.fn();
-    const unsubscribe1 = subscribeToPipelineSucceeded("pipe-1-2", listener1);
-    const unsubscribe2 = subscribeToPipelineSucceeded("pipe-1-2", listener2);
+    offOne();
+    await h.advance(1_000);
+    expect(stream.aborted()).toBe(false);
 
-    await flushMicrotasks();
-
-    // HEL-1174: calls[0] is the reconcile call — it shares the SAME AbortController/signal as
-    // the SSE call that follows it, so asserting against it still proves the whole connect()
-    // attempt (both fetches) is aborted together.
-    const signal = (fetchMock.mock.calls[0] as [string, { signal: AbortSignal }])[1].signal;
-    expect(signal.aborted).toBe(false);
-
-    unsubscribe1();
-    // One listener remains — connection must stay open.
-    expect(signal.aborted).toBe(false);
-
-    unsubscribe2();
-    expect(signal.aborted).toBe(true);
-
-    await Promise.resolve();
-    expect(fetchMock).toHaveBeenCalledTimes(3);
+    offTwo();
+    await h.advance(150);
+    expect(stream.aborted()).toBe(true);
+    await h.advance(60_000);
+    expect(h.server.fetch).toHaveBeenCalledTimes(1);
   });
 });
 
-describe("subscribeToPipelineSucceeded — reconnect after terminal status (task 1.3)", () => {
-  it("reconnects after a succeeded event while a listener remains subscribed", async () => {
-    jest.useFakeTimers();
-    const { fetchMock, connections } = createFetchMock();
-    global.fetch = fetchMock;
-
-    const listener = jest.fn();
-    const unsubscribe = subscribeToPipelineSucceeded("pipe-1-3", listener);
-
-    await flushMicrotasks();
-    expect(fetchMock).toHaveBeenCalledTimes(3);
-
-    connections[0].push("run-status", JSON.stringify({ status: "succeeded", rowCount: 1 }));
-
-    await flushMicrotasks();
-
-    // A second connect() attempt (SSE + reconcile) fires on reconnect, 500 ms later (HEL-2269 D6).
-    expect(fetchMock).toHaveBeenCalledTimes(3);
-    await jest.advanceTimersByTimeAsync(500);
-    expect(fetchMock).toHaveBeenCalledTimes(5);
-    expect(listener).toHaveBeenCalledTimes(1);
-
-    unsubscribe();
+describe("the stream stays open across runs (task 1.3)", () => {
+  it("keeps listening after a succeeded event while a listener remains subscribed", async () => {
+    const { told } = await h.open("pipe-1-3");
+    await h.run("pipe-1-3", "r1");
+    await h.pastTheGap();
+    await h.run("pipe-1-3", "r2");
+    expect(told).toHaveBeenCalledTimes(2);
+    expect(h.server.streams).toHaveLength(1);
   });
 
   it("stops reconnecting once all listeners have unsubscribed", async () => {
-    const { fetchMock, connections } = createFetchMock();
-    global.fetch = fetchMock;
-
-    const listener = jest.fn();
-    const unsubscribe = subscribeToPipelineSucceeded("pipe-1-3b", listener);
-
-    await flushMicrotasks();
-    expect(fetchMock).toHaveBeenCalledTimes(3);
-
-    unsubscribe();
-    connections[0].push("run-status", JSON.stringify({ status: "succeeded", rowCount: 1 }));
-
-    await flushMicrotasks();
-
-    // No reconnect — the last listener unsubscribed before the terminal event arrived.
-    expect(fetchMock).toHaveBeenCalledTimes(3);
-    expect(listener).not.toHaveBeenCalled();
+    const watched = await h.open("pipe-1-3b");
+    watched.leave();
+    await h.run("pipe-1-3b", "r1");
+    await h.advance(60_000);
+    expect(watched.told).not.toHaveBeenCalled();
+    expect(h.server.streams).toHaveLength(1);
   });
 });
 
 describe("subscribeToPipelineSucceeded — bounded backoff retry (task 1.4, design.md D6)", () => {
   it("retries once after the computed delay on a non-2xx connect failure, then resets on success", async () => {
-    jest.useFakeTimers();
+    h.watch("pipe-1-4");
+    await h.settled();
+    h.server.lastStream().refuse(500);
+    await h.settle();
 
-    const failing = createFetchMock({ ok: false, contentType: "application/json" });
-    global.fetch = failing.fetchMock;
-
-    const listener = jest.fn();
-    const unsubscribe = subscribeToPipelineSucceeded("pipe-1-4", listener);
-
-    await jest.advanceTimersByTimeAsync(0);
-    // One reconcile call (no-op 404) plus one failing SSE call.
-    expect(failing.fetchMock).toHaveBeenCalledTimes(2);
-
-    // computeRetryDelayMs(0) === 1000ms — no retry before that.
-    await jest.advanceTimersByTimeAsync(999);
-    expect(failing.fetchMock).toHaveBeenCalledTimes(2);
-
-    await jest.advanceTimersByTimeAsync(1);
-    expect(failing.fetchMock).toHaveBeenCalledTimes(4);
-
-    unsubscribe();
+    await h.advance(999);
+    expect(h.server.streams).toHaveLength(1);
+    await h.advance(1);
+    expect(h.server.streams).toHaveLength(2);
+    h.server.lastStream().refuse(500);
+    await h.settle();
+    await h.advance(1_999);
+    expect(h.server.streams).toHaveLength(2);
+    await h.advance(1);
+    expect(h.server.streams).toHaveLength(3);
   });
 
   it("resets the attempt counter to 0 once a connection succeeds", async () => {
-    jest.useFakeTimers();
+    h.watch("pipe-1-4b");
+    await h.settled();
+    h.server.lastStream().refuse(500);
+    await h.advance(1_000);
+    expect(h.server.streams).toHaveLength(2);
+    await h.accept();
 
-    let sseCallCount = 0;
-    const succeeding = createFetchMock();
-    global.fetch = jest.fn((...args: Parameters<typeof fetch>) => {
-      const [url] = args;
-      if (typeof url === "string" && url.includes("/runs/latest")) {
-        return Promise.resolve({
-          ok: false,
-          status: 404,
-          json: () => Promise.resolve({}),
-        } as unknown as Response);
-      }
-      sseCallCount += 1;
-      if (sseCallCount === 1) {
-        // First SSE attempt: non-2xx connect failure.
-        return Promise.resolve({
-          ok: false,
-          status: 500,
-          headers: { get: () => "application/json" },
-          body: null,
-        } as unknown as Response);
-      }
-      return succeeding.fetchMock(...args) as ReturnType<typeof fetch>;
-    });
+    h.server.lastStream().close();
+    await h.advance(999);
+    expect(h.server.streams).toHaveLength(2);
+    await h.advance(1);
+    expect(h.server.streams).toHaveLength(3);
+  });
 
-    const listener = jest.fn();
-    const unsubscribe = subscribeToPipelineSucceeded("pipe-1-4b", listener);
+  it("adds up to 20 % of jitter to a wait", async () => {
+    jest.spyOn(Math, "random").mockReturnValue(1);
+    h.watch("pipe-jitter");
+    await h.settled();
+    h.server.lastStream().refuse(500);
+    await h.advance(1_199);
+    expect(h.server.streams).toHaveLength(1);
+    await h.advance(1);
+    expect(h.server.streams).toHaveLength(2);
+  });
 
-    await jest.advanceTimersByTimeAsync(0);
-    expect(sseCallCount).toBe(1);
+  it("opens again after 40 s without a byte, and not before", async () => {
+    await h.open("pipe-silent");
+    await h.advance(30_000);
+    h.server.lastStream().raw(":\n\n"); // the server's 15 s comment keeps it alive
+    await h.advance(39_999);
+    expect(h.server.streams).toHaveLength(1);
+    await h.advance(1 + 1_000);
+    expect(h.server.streams).toHaveLength(2);
+    expect(h.server.streams[0].aborted()).toBe(true);
+  });
 
-    // computeRetryDelayMs(0) === 1000ms for the first retry.
-    await jest.advanceTimersByTimeAsync(1000);
-    expect(sseCallCount).toBe(2);
-    expect(succeeding.connections).toHaveLength(1);
+  it("opens the next stream on `reopen` and closes the old one once the new one is accepted", async () => {
+    const { told } = await h.open("pipe-reopen");
+    const first = h.server.lastStream();
+    first.raw("event: reopen\ndata: {}\n\n");
+    await h.settle();
+    expect(h.server.streams).toHaveLength(2);
+    expect(first.aborted()).toBe(false);
 
-    // Simulate a second, later connection failure on the now-open connection ending
-    // without a terminal event — if the attempt counter had NOT reset to 0 after the
-    // success above, this retry would be scheduled at computeRetryDelayMs(1) = 2000ms
-    // rather than computeRetryDelayMs(0) = 1000ms.
-    succeeding.connections[0].close();
-    await jest.advanceTimersByTimeAsync(999);
-    expect(sseCallCount).toBe(2);
-    await jest.advanceTimersByTimeAsync(1);
-    expect(sseCallCount).toBe(3);
+    h.server.record("pipe-reopen", "r1");
+    first.push("pipe-reopen", "succeeded", "r1"); // on the old stream, and in the new one's snapshot
+    await h.accept();
+    await h.advance(5_000);
 
-    unsubscribe();
+    expect(told).toHaveBeenCalledTimes(1);
+    expect(first.aborted()).toBe(true);
   });
 });
 
 describe("subscribeToPipelineSucceeded — fan-out to multiple listeners (task 3.1, C5)", () => {
   it("delivers succeeded to two panels bound to the SAME pipeline from one connection", async () => {
-    const { fetchMock, connections } = createFetchMock();
-    global.fetch = fetchMock;
+    const panelA = h.watch("pipe-3-1");
+    const panelB = h.watch("pipe-3-1");
+    await h.settled();
+    await h.accept();
+    await h.run("pipe-3-1", "r1");
 
-    const panelAListener = jest.fn();
-    const panelBListener = jest.fn();
-    const unsubscribeA = subscribeToPipelineSucceeded("pipe-3-1", panelAListener);
-    const unsubscribeB = subscribeToPipelineSucceeded("pipe-3-1", panelBListener);
-
-    await flushMicrotasks();
-
-    // At no point were two concurrent SSE connections open for this pipeline (two reads, one stream).
-    expect(fetchMock).toHaveBeenCalledTimes(3);
-    expect(connections).toHaveLength(1);
-
-    connections[0].push("run-status", JSON.stringify({ status: "succeeded", rowCount: 3 }));
-
-    await flushMicrotasks();
-
-    expect(panelAListener).toHaveBeenCalledTimes(1);
-    expect(panelBListener).toHaveBeenCalledTimes(1);
-
-    unsubscribeA();
-    unsubscribeB();
+    expect(h.server.streams).toHaveLength(1);
+    expect(panelA.told).toHaveBeenCalledTimes(1);
+    expect(panelB.told).toHaveBeenCalledTimes(1);
   });
 });

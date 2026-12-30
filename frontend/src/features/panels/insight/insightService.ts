@@ -1,4 +1,5 @@
 import { httpClient } from "../../../services/httpClient";
+import { runReadGet } from "../../../services/runReadBatch";
 import { dashboardApiPath } from "../../dashboards/services/dashboardApiPath";
 import { shareTokenHeaders } from "../../dashboards/services/shareTokenHeaders";
 
@@ -88,13 +89,28 @@ function mapAttempt(raw: unknown): InsightAttempt | null {
   return id === undefined ? { status, createdAt } : { id, status, createdAt };
 }
 
-export async function fetchOutputInsight(outputId: string): Promise<InsightData> {
-  const response = await httpClient.get<Raw>(`/api/outputs/${outputId}/insight`);
+function ownerInsight(data: Raw): InsightData {
   return {
-    render: mapRender(response.data.render, "createdAt"),
-    lastAttempt: mapAttempt(response.data.lastAttempt),
-    canRefresh: response.data.canRefresh === true,
+    render: mapRender(data.render, "createdAt"),
+    lastAttempt: mapAttempt(data.lastAttempt),
+    canRefresh: data.canRefresh === true,
   };
+}
+
+export function fetchOutputInsight(
+  outputId: string,
+  options: { join?: boolean } = {},
+): Promise<InsightData> {
+  // HEL-2276 D10: a dashboard card's read (`join`) goes in one request with the page's other reads.
+  return runReadGet(
+    { kind: "insight", outputId },
+    async () => {
+      const response = await httpClient.get<Raw>(`/api/outputs/${outputId}/insight`);
+      return ownerInsight(response.data);
+    },
+    (body) => ownerInsight(body as Raw),
+    options.join === true,
+  );
 }
 
 /** HEL-1743 -- `POST /api/outputs/:id/insight/refresh`: starts a render and answers 202 without waiting for the model; the

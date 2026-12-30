@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/pipelines/run-events-request.schema.json",
+  "title": "RunEventsRequest",
+  "description": "Body of POST /api/run-events (HEL-2276): the pipelines a page shows, at most 16 KiB. An id the caller may not see, or that does not exist, is silently absent from the stream.",
+  "type": "object",
+  "required": ["pipelineIds"],
+  "properties": {
+    "pipelineIds": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Za-z0-9-]{1,64}$" }
+    }
+  },
+  "additionalProperties": false
+}

@@ -61,6 +61,7 @@ export function fullPipeline(seed, owner) {
     timezone: "UTC",
   });
   seed.add("pipeline_auto_run_debounce", { pipeline_id: pipeline.id, fire_at: now });
+  seed.add("node_snapshot_versions", { pipeline_id: pipeline.id, root_id: root, version: id() });
   seed.add("binary_refs", {
     id: id(),
     row_index: 0,

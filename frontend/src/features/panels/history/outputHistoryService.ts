@@ -1,4 +1,5 @@
 import { httpClient } from "../../../services/httpClient";
+import { runReadGet } from "../../../services/runReadBatch";
 import { dashboardApiPath } from "../../dashboards/services/dashboardApiPath";
 import { shareTokenHeaders } from "../../dashboards/services/shareTokenHeaders";
 
@@ -76,14 +77,23 @@ export interface OutputHistory {
   points: HistoryPoint[];
 }
 
-export async function fetchOutputHistory(
+export function fetchOutputHistory(
   outputId: string,
-  options: { limit?: number } = {},
+  options: { limit?: number; join?: boolean } = {},
 ): Promise<OutputHistory> {
-  const response = await httpClient.get<OutputHistory>(`/api/outputs/${outputId}/history`, {
-    params: options.limit === undefined ? undefined : { limit: options.limit },
-  });
-  return response.data;
+  const single = async () => {
+    const response = await httpClient.get<OutputHistory>(`/api/outputs/${outputId}/history`, {
+      params: options.limit === undefined ? undefined : { limit: options.limit },
+    });
+    return response.data;
+  };
+  // HEL-2276 D10: a dashboard card's read (`join`) goes with the page's other reads. A joint read has no `limit`.
+  return runReadGet(
+    { kind: "history", outputId },
+    single,
+    (body) => body as OutputHistory,
+    options.join === true && options.limit === undefined,
+  );
 }
 
 /** HEL-1277 — `GET /api/outputs/:id/history/:pointId/rows`: a point's stored row payload

@@ -1,5 +1,6 @@
 import { formatRelativeTime } from "../../utils/formatRelativeTime";
 import type { DashboardMeta } from "../../features/panels/state/dashboardMeta";
+import { UpdatesDelayedNotice } from "./UpdatesDelayedNotice";
 
 /** The refresh fact's text and ISO time (HEL-1576), or `null` when there is nothing to say: "refreshed 9h ago",
  *  "last run failed 9h ago" or "not refreshed yet"; nothing for an unknown refresh state. The one source of this copy,
@@ -42,6 +43,7 @@ export function RefreshFact({ fact, intent }: RefreshFactProps) {
       ) : (
         fact.text
       )}
+      <UpdatesDelayedNotice />
     </span>
   );
 }

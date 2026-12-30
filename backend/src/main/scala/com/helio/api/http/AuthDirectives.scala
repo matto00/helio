@@ -158,6 +158,24 @@ class AuthDirectives(
         }
     }
 
+  /** HEL-2276 D4: the credential this request carries, as a question that can be asked again while a stream it opened
+   *  is still running: does it still resolve to `user`? Same precedence as [[resolveIdentity]]. A session is read, never
+   *  extended; a PAT is looked up by its hash, without the last-used write, and only the hash is kept. Nothing is logged.
+   *  A lookup that FAILS is a failed Future, not `false`: the caller must end the stream either way. */
+  def credentialRecheck(user: AuthenticatedUser): Directive1[() => Future[Boolean]] =
+    optionalCookie(SessionCookies.Name).flatMap { cookie =>
+      optionalHeaderValueByType(Authorization).map(auth => recheck(user, cookie.map(_.value), auth))
+    }
+
+  private def recheck(user: AuthenticatedUser, cookie: Option[String], auth: Option[Authorization]): () => Future[Boolean] =
+    (cookie, auth, apiTokenRepo) match {
+      case (Some(token), _, _) => () => userSessionRepo.findValidSession(token).map(_.exists(_.id == user.id))
+      case (None, Some(Authorization(OAuth2BearerToken(token))), Some(repo)) if token.startsWith(ApiTokenService.TokenPrefix) =>
+        val hash = ApiTokenService.sha256Hex(token)
+        () => repo.findUserByTokenHash(hash).map(_.exists { case (found, _) => found.id == user.id })
+      case _ => () => Future.successful(false)
+    }
+
   /** Single chokepoint (HEL-369 design.md Decision 2) wrapping the ENTIRE
    *  three-way `pathPrefix("auth")` / `optionalAuthenticate` / `authenticate`
    *  `concat(...)` in `ApiRoutes.scala`, between `requireCsrfHeader` and that

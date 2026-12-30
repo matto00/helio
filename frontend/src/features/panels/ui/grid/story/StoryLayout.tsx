@@ -5,6 +5,7 @@
 
 import React, { useEffect, useReducer } from "react";
 
+import { useJoinsDashboardReads } from "../../../hooks/dashboardReads";
 import { fetchOutputMeta, getOutputMetaCached } from "../../../state/outputMetaCache";
 import { getOutputId } from "../../../state/panelNarrowing";
 import { panelDisplayTitle } from "../../../panelDisplayTitle";
@@ -18,19 +19,20 @@ import { storyRole, type StoryArrangement, type StoryRole, type StorySection } f
  *  (deduped by the cache) for any member not loaded yet, re-rendering once they arrive. */
 export function useStoryRoles(members: Panel[]): Map<string, StoryRole> {
   const [, bump] = useReducer((n: number) => n + 1, 0);
+  const join = useJoinsDashboardReads();
   useEffect(() => {
     const missing = members
       .map(getOutputId)
       .filter((id): id is string => id !== null && getOutputMetaCached(id) === undefined);
     if (missing.length === 0) return;
     let cancelled = false;
-    void Promise.allSettled(missing.map(fetchOutputMeta)).then(() => {
+    void Promise.allSettled(missing.map((id) => fetchOutputMeta(id, { join }))).then(() => {
       if (!cancelled) bump();
     });
     return () => {
       cancelled = true;
     };
-  }, [members]);
+  }, [members, join]);
   return storyRolesFrom(members, (m) => {
     const outputId = getOutputId(m);
     return outputId ? getOutputMetaCached(outputId)?.kind : undefined;

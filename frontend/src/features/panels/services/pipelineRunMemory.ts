@@ -9,24 +9,47 @@ import { onFreshnessReset } from "../state/outputFreshness";
 const lastObservedRunIdByPipeline = new Map<string, string>();
 // Pipelines for which a `runs/latest` read was answered (a run, or none): later answers are comparisons (HEL-2269).
 const answeredPipelines = new Set<string>();
-// Runs that listeners were told about, by what told them: a live event, or the persisted record (HEL-2269).
-const announcedRuns = new Map<string, "record" | "event">();
+type ToldBy = "record" | "event";
+
+// HEL-2276 D8: every run the page has taken as known, so a snapshot naming it again is not news; and, for one that
+// listeners were told about, what told them (HEL-2269).
+const knownRuns = new Map<string, ToldBy | null>();
+// The order they were learned in, per pipeline and apart for successes, to keep only the newest few of each: a snapshot
+// names the newest succeeded and the newest finished run, so neither can be pushed out by the other outcomes.
+const knownOrder = new Map<string, string[]>();
+const KEPT_PER_OUTCOME = 8;
+
+function know(pipelineId: string, runId: string, status: string, by: ToldBy | null): void {
+  knownRuns.set(runId, by ?? knownRuns.get(runId) ?? null);
+  const key = `${pipelineId} ${status === "succeeded" ? "succeeded" : "other"}`;
+  const order = (knownOrder.get(key) ?? []).filter((id) => id !== runId);
+  order.push(runId);
+  if (order.length > KEPT_PER_OUTCOME) knownRuns.delete(order.shift() as string);
+  knownOrder.set(key, order);
+}
 
 function forgetRuns(): void {
   lastObservedRunIdByPipeline.clear();
   answeredPipelines.clear();
-  announcedRuns.clear();
+  knownRuns.clear();
+  knownOrder.clear();
 }
 // Logout (and every test) forgets them with the rest of the freshness state.
 onFreshnessReset(forgetRuns);
 declareSessionResetCoverage(
   "features/panels/services/pipelineRunMemory.ts",
-  ["lastObservedRunIdByPipeline", "answeredPipelines", "announcedRuns"],
+  ["lastObservedRunIdByPipeline", "answeredPipelines", "knownRuns", "knownOrder"],
   "outputFreshness",
 );
 
-export function rememberObservedRun(pipelineId: string, runId: string): void {
+export function rememberObservedRun(pipelineId: string, runId: string, status = "succeeded"): void {
   lastObservedRunIdByPipeline.set(pipelineId, runId);
+  know(pipelineId, runId, status, null);
+}
+
+/** True when the page has adopted or announced `runId`. */
+export function isRunKnown(runId: string): boolean {
+  return knownRuns.has(runId);
 }
 
 export function markRunsAnswered(pipelineId: string): void {
@@ -37,12 +60,12 @@ export function wereRunsAnswered(pipelineId: string): boolean {
   return answeredPipelines.has(pipelineId);
 }
 
-export function announcedBy(runId: string): "record" | "event" | undefined {
-  return announcedRuns.get(runId);
+export function announcedBy(runId: string): ToldBy | undefined {
+  return knownRuns.get(runId) ?? undefined;
 }
 
-export function markAnnounced(runId: string, by: "record" | "event"): void {
-  announcedRuns.set(runId, by);
+export function markAnnounced(pipelineId: string, runId: string, status: string, by: ToldBy): void {
+  know(pipelineId, runId, status, by);
 }
 
 /** True once a terminal run id has been recorded for `pipelineId` in this page's lifetime. */
@@ -60,7 +83,7 @@ export function getObservedRunId(pipelineId: string): string | undefined {
  *  observation. Never overwrites an id already observed in this page's lifetime. */
 export function seedObservedRun(pipelineId: string, runId: string): void {
   if (!lastObservedRunIdByPipeline.has(pipelineId)) {
-    lastObservedRunIdByPipeline.set(pipelineId, runId);
+    rememberObservedRun(pipelineId, runId);
   }
 }
 

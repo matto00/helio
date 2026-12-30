@@ -257,6 +257,7 @@ export const PanelCard = React.memo(function PanelCard({
         neverMaterialized={panelData.neverMaterialized}
         rowsTruncated={panelData.rowsTruncated}
         refresh={panelData.refresh}
+        runRefresh={panelData.queueRefresh}
         mountOwnership={mountOwnership}
         onDataPointSelect={handleDataPointSelect}
       />

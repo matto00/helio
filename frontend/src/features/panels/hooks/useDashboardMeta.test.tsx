@@ -89,7 +89,8 @@ describe("useDashboardMeta", () => {
     const { result } = renderHook(() => useDashboardMeta("d1", panels));
     await waitFor(() => expect(result.current.refreshedAt).toBe("2026-10-15T09:00:00Z"));
     expect(getPipeline).toHaveBeenCalledTimes(1);
-    expect(getPipeline).toHaveBeenCalledWith("pl-o1");
+    expect(getPipeline).toHaveBeenCalledWith("pl-o1", { join: true });
+    expect(fetchOutput).toHaveBeenCalledWith("o1", { join: true });
     expect(result.current.sources).toEqual(["Orders"]);
   });
 

@@ -1,3 +1,8 @@
+import {
+  isRunReadWindowOpen,
+  openRunReadWindow,
+  resetRunReadBatch,
+} from "../../../services/runReadBatch";
 import { makeHistory } from "./historyFixtures";
 import {
   HISTORY_RETRY_DELAY_MS,
@@ -66,5 +71,25 @@ describe("outputHistoryCache", () => {
     jest.advanceTimersByTime(HISTORY_RETRY_DELAY_MS * 3);
     await flush();
     expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+
+  // HEL-2276 D10: the retry of a run's refresh joins reads too; a retry outside one (the pipeline editor) does not.
+  it.each([
+    ["inside a run refresh", true],
+    ["outside one", false],
+  ])("retries in a joint-read window when refreshed %s", async (_name, inRefresh) => {
+    resetRunReadBatch();
+    await loadHistory("output:1", () => Promise.resolve(makeHistory()));
+    const windows: boolean[] = [];
+    const fetcher = jest.fn(() => {
+      windows.push(isRunReadWindowOpen());
+      return Promise.resolve(makeHistory());
+    });
+    if (inRefresh) openRunReadWindow();
+    refreshHistory("output:1", fetcher);
+    await flush();
+    jest.advanceTimersByTime(HISTORY_RETRY_DELAY_MS);
+    await flush();
+    expect(windows).toEqual([inRefresh, inRefresh]);
   });
 });

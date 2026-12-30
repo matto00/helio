@@ -1,0 +1,22 @@
+clean | Tests:       7 passed, 7 total | 
+04-words-stay-on-empty-set | Tests:       1 failed, 6 passed, 7 total |   ● stops saying so when the pipelines of a refused stream are left
+06-reads-no-credentials | Tests:       1 failed, 6 passed, 7 total |   ● both requests send the session cookie to another origin, and the CSRF header
+07-stream-no-csrf | Tests:       1 failed, 6 passed, 7 total |   ● both requests send the session cookie to another origin, and the CSRF header
+08-reads-no-csrf | Tests:       1 failed, 6 passed, 7 total |   ● both requests send the session cookie to another origin, and the CSRF header
+16-partial-cancel-aborts-all | Tests:       1 failed, 6 passed, 7 total |   ● cancelling one pipeline's read leaves the others of the same request under way
+21-one-delay-clears-both | Tests:       1 failed, 6 passed, 7 total |   ● keeps saying so while the stream is refused, though the reads get through
+24-failed-schema-reread-never-again | Tests:       1 failed, 6 passed, 7 total |   ● asks for changed columns again at the next refresh when the re-read failed
+31-timer-window-not-joined | Tests:       1 failed, 6 passed, 7 total |   ● the metadata re-reads at 60 s and after changed columns are made in a window, so they join
+32-schema-reread-not-joined | Tests:       1 failed, 6 passed, 7 total |   ● the metadata re-reads at 60 s and after changed columns are made in a window, so they join
+34-refused-word-resets-3s | Tests:       1 failed, 6 passed, 7 total |   ● says updates are delayed after 3 s in total, though the refresh is refused again every second
+be clean
+[info] Run completed in 1 second, 594 milliseconds.
+[info] Tests: succeeded 2, failed 0, canceled 0, ignored 0, pending 0
+be A5+B3
+[info] - should hold no more than its burst after a long rest *** FAILED ***
+[info] - should be refused past its limit also when it names no length *** FAILED ***
+[info] Run completed in 1 second, 579 milliseconds.
+[info] Tests: succeeded 0, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+?? backend/src/test/scala/com/helio/api/routes/pipelines/JointReadBoundsSpec.scala
+?? frontend/src/services/runSharing.rules.test.ts

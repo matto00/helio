@@ -16,6 +16,7 @@ import { ICON_SIZE } from "../../shared/ui/iconSize";
 import { Spinner } from "../../shared/ui/Spinner";
 import { VIEW_ONLY_TEXT } from "./DashboardMetaFacts";
 import { RefreshFact, refreshFactOf } from "./RefreshFact";
+import { UpdatesDelayedNotice } from "./UpdatesDelayedNotice";
 import "./DashboardMetaRow.css";
 
 const NO_PANELS: Panel[] = [];
@@ -103,7 +104,10 @@ export function DashboardRefreshLine() {
       // The "View only" text is real, visible and never `aria-hidden`; the reserved fact space after it is empty.
       return (
         <p className="dashboard-refresh-line" data-reserved={pipelineFed ? "true" : undefined}>
-          <span className="dashboard-refresh-line__text">{viewOnly}</span>
+          <span className="dashboard-refresh-line__text">
+            {viewOnly}
+            <UpdatesDelayedNotice />
+          </span>
           <RefreshButton />
         </p>
       );
@@ -112,6 +116,8 @@ export function DashboardRefreshLine() {
     return pipelineFed ? (
       <p className="dashboard-refresh-line" data-reserved="true">
         <span className="dashboard-refresh-line__text" aria-hidden="true" />
+        {/* HEL-2276: beside the hidden placeholder, not in it, so it is heard. */}
+        <UpdatesDelayedNotice />
         <RefreshButton />
       </p>
     ) : null;

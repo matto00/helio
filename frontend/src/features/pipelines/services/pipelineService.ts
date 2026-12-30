@@ -8,6 +8,7 @@ import type {
   RemovePipelineRootResponse,
 } from "../types/pipelineStep";
 import { httpClient } from "../../../services/httpClient";
+import { runReadGet } from "../../../services/runReadBatch";
 
 // HEL-1966: the run/analyze/preview calls and the permission/schedule/catalog calls live in sibling modules
 // and are re-exported here, so every importer (and every `jest.mock` of this path) keeps this module.
@@ -63,9 +64,20 @@ export async function createPipeline(payload: CreatePipelinePayload): Promise<Pi
   return response.data;
 }
 
-export async function getPipelineById(id: string): Promise<PipelineSummary> {
-  const response = await httpClient.get<PipelineSummary>(`/api/pipelines/${id}`);
-  return response.data;
+export function getPipelineById(
+  id: string,
+  options: { join?: boolean } = {},
+): Promise<PipelineSummary> {
+  // HEL-2276 D10: the dashboard meta row's read (`join`) goes in one request with the page's other reads.
+  return runReadGet(
+    { kind: "pipeline", pipelineId: id },
+    async () => {
+      const response = await httpClient.get<PipelineSummary>(`/api/pipelines/${id}`);
+      return response.data;
+    },
+    (body) => body as PipelineSummary,
+    options.join === true,
+  );
 }
 
 /** HEL-412: `enabled` is always serialized by the backend, but this

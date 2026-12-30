@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 
 import { subscribeToPipelineSucceeded } from "../services/pipelineRunFanout";
 import { fetchOutputMeta } from "../state/outputMetaCache";
+import { useJoinsDashboardReads } from "./dashboardReads";
 import { useOutputMeta } from "./useOutputMeta";
 
 /**
@@ -15,6 +16,7 @@ import { useOutputMeta } from "./useOutputMeta";
 export function usePanelRunRefresh(outputId: string | null, refresh: () => void): void {
   const { output } = useOutputMeta(outputId);
   const pipelineId = output?.pipelineId ?? null;
+  const join = useJoinsDashboardReads();
 
   // Stable ref so the SSE listener always calls the latest `refresh` without needing to
   // resubscribe (and thus reopen the shared connection) when its identity changes.
@@ -30,7 +32,7 @@ export function usePanelRunRefresh(outputId: string | null, refresh: () => void)
       // HEL-1575: the run bumped this Output's freshness generation, which leaves the held metadata one
       // generation behind the rows this refresh fetches. Re-read it so a later remount (a return to this
       // dashboard's tab) can still reuse those rows instead of requesting metadata and rows again.
-      if (outputId) void fetchOutputMeta(outputId).catch(() => undefined);
+      if (outputId) void fetchOutputMeta(outputId, { join }).catch(() => undefined);
     });
-  }, [pipelineId, outputId]);
+  }, [pipelineId, outputId, join]);
 }

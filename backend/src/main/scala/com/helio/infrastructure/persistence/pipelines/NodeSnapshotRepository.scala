@@ -87,7 +87,8 @@ object NodeSnapshotRepository {
  *  compiling scaffolding only until then. No caller wires it in yet. */
 class NodeSnapshotRepository(private[pipelines] val ctx: DbContext)(implicit private[pipelines] val ec: ExecutionContext)
     extends NodeSnapshotOverwriteOps
-    with NodeSnapshotCardinalityOps {
+    with NodeSnapshotCardinalityOps
+    with NodeSnapshotSizeOps {
 
   import NodeSnapshotFilterSql.{filterWhereFragment, orderByFragment}
 
@@ -124,6 +125,9 @@ class NodeSnapshotRepository(private[pipelines] val ctx: DbContext)(implicit pri
       case (None, None)      => sql"SELECT id FROM pipeline_roots WHERE pipeline_id = $pipelineId ORDER BY position LIMIT 1".as[String].headOption
     }
     val action = rootIdAction.flatMap { rootIdOpt =>
+      // HEL-2276 D13: FIRST, in the rows' own transaction, so two writers of one node queue here and the new version
+      // commits with the new rows or not at all.
+      val newVersion = NodeSnapshotVersions.raise(pipelineId, nodeStepId, rootIdOpt)
       // HEL-1660: each batch's JSON text is built only when the batch runs, inside the same transaction, so the write holds one batch of
       // `compactPrint` strings at a time instead of a second full copy of the node's text (which the post-walk accounting cannot price).
       // HEL-2272 D4: ONE statement per batch, so a delete waiting on this transaction's pipeline-row lock waits for hundreds of
@@ -135,7 +139,7 @@ class NodeSnapshotRepository(private[pipelines] val ctx: DbContext)(implicit pri
                SELECT $pipelineId::text, $nodeStepId::text, $rootIdOpt::text, $firstIndex::int + t.ord::int - 1, t.data::jsonb
                FROM unnest($texts::text[]) WITH ORDINALITY AS t(data, ord)""".map(_ => ())
       }
-      batchesOf(rows, SnapshotBatchMaxChars).foldLeft(deleteAction.map(_ => ()): DBIO[Unit]) { (acc, batch) =>
+      batchesOf(rows, SnapshotBatchMaxChars).foldLeft(newVersion.andThen(deleteAction).map(_ => ()): DBIO[Unit]) { (acc, batch) =>
         acc.andThen(DBIO.successful(()).flatMap(_ => insertBatch(batch)))
       }
     }
@@ -287,6 +291,29 @@ class NodeSnapshotRepository(private[pipelines] val ctx: DbContext)(implicit pri
    *  this method's own callers (`OutputFilterCapability`) are what make that safe, since they only
    *  ever pass a column already drawn from the Output's own declared `schema`. */
   def distinctValueCountCapped(
+      pipelineId: String,
+      nodeStepId: Option[String],
+      explicitRootId: Option[String],
+      column: String,
+      capPlusOne: Int
+  ): Future[Int] = {
+    def count() = countDistinctValues(pipelineId, nodeStepId, explicitRootId, column, capPlusOne)
+    // HEL-2276 D13: the answer is remembered under the mark of the node's rows, read before they are counted, so a
+    // write in between can only cause another count. A call that names no node has no mark and always counts.
+    NodeSnapshotVersions.markOf(pipelineId, nodeStepId, explicitRootId) match {
+      case None => count()
+      case Some(mark) =>
+        ctx.withSystemContext(mark).flatMap { now =>
+          remembered((pipelineId, nodeStepId, explicitRootId, column, capPlusOne), now)(count())
+        }
+    }
+  }
+
+  private val remembered =
+    new RememberedCounts[(String, Option[String], Option[String], String, Int), NodeSnapshotVersions.Mark]()
+
+  /** The scan itself; a spec overrides it to count the scans and to write while one is under way. */
+  private[persistence] def countDistinctValues(
       pipelineId: String,
       nodeStepId: Option[String],
       explicitRootId: Option[String],

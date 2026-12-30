@@ -24,6 +24,7 @@ import { controlResultCountText } from "./controlResultCountText";
 import type { PanelDataResult } from "../hooks/usePanelData";
 import { usePanelPolling } from "../hooks/usePanelPolling";
 import { usePanelRunRefresh } from "../hooks/usePanelRunRefresh";
+import { useUpdatesDelayed } from "../../../services/updatesDelayed";
 import { usePanelStatusRefresh } from "../hooks/usePanelStatus";
 import { getCachedHistory, publicHistoryKey, refreshHistory } from "../history/outputHistoryCache";
 import { fetchPublicOutputHistory } from "../history/outputHistoryService";
@@ -55,6 +56,8 @@ interface PanelCardBodyProps extends Omit<
   /** `getOutputId(panel)`, computed once by the caller alongside its
    *  `usePanelData(panel)` call rather than re-derived here. */
   outputId: string | null;
+  /** HEL-2276 D9: what a finished run calls. It queues behind a read still loading, where `refresh` would drop it. */
+  runRefresh?: () => void;
   /** HEL-301: true when rendered in the phone stack — forwarded to
    *  `ChartRenderer` so ECharts hides the legend and shrinks axis labels
    *  instead of overflowing a narrow phone width (W5). No effect on other
@@ -88,6 +91,7 @@ export const PanelCardBody = React.memo(function PanelCardBody({
   neverMaterialized,
   rowsTruncated,
   refresh,
+  runRefresh,
   compact,
   mountOwnership,
   onDataPointSelect,
@@ -197,7 +201,13 @@ export const PanelCardBody = React.memo(function PanelCardBody({
     refresh();
     setRefreshAnnouncement((n) => n + 1);
   }, [refresh]);
-  usePanelRunRefresh(scope.kind === "output" ? outputId : null, handleFanoutRefresh);
+  const handleRunRefresh = useCallback(() => {
+    (runRefresh ?? refresh)();
+    setRefreshAnnouncement((n) => n + 1);
+  }, [runRefresh, refresh]);
+  usePanelRunRefresh(scope.kind === "output" ? outputId : null, handleRunRefresh);
+  // HEL-2276 D11: while refreshes are refused the card does not claim to be updated; the page says they are delayed.
+  const updatesDelayed = useUpdatesDelayed();
 
   // HEL-1786 D3/D4: a dashboard grantee cannot subscribe to the pipeline's run events (a pipeline route), so in `panel` scope
   // the panel re-reads its rows, through the per-panel rows route (`refresh`), when the dashboard panel-status route reports
@@ -291,7 +301,7 @@ export const PanelCardBody = React.memo(function PanelCardBody({
   const resultAnnouncementText =
     crossFilterAnnouncement !== ""
       ? crossFilterAnnouncement
-      : refreshAnnouncement > 0
+      : refreshAnnouncement > 0 && !updatesDelayed
         ? `${panelDisplayTitle(panel.title)} updated (refresh ${refreshAnnouncement}).`
         : hasVisibleControls && paginationEntry && !paginationEntry.isLoadingMore
           ? controlResultCountText(paginationEntry, crossFilterMode, activeCrossFilter)

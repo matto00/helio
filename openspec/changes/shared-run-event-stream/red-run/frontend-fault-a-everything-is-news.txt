@@ -1,0 +1,78 @@
+FAIL src/features/panels/services/pipelineRunFanout.compare.test.ts
+  ● what is not told › a plain page load tells nobody, with no read beside the stream
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 1
+
+    1: called with 0 arguments
+
+      33 |     const { told, terminal } = await open("plain", "r1");
+      34 |     await h.advance(10_000);
+    > 35 |     expect(told).not.toHaveBeenCalled();
+         |                      ^
+      36 |     expect(terminal).not.toHaveBeenCalled();
+      37 |     expect(h.server.fetch).toHaveBeenCalledTimes(1);
+      38 |   });
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:35:22)
+
+  ● what is not told › a failed run in the record is told at once to terminal listeners, and its event is dropped
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 2
+
+      73 |     await h.pastTheGap();
+      74 |     await event("failed", "failed", "r2");
+    > 75 |     expect(terminal).toHaveBeenCalledTimes(1);
+         |                      ^
+      76 |     expect(told).not.toHaveBeenCalled();
+      77 |   });
+      78 |
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:75:22)
+
+  ● what is not told › a dry run tells nobody
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 1
+
+    1: called with 0 arguments
+
+      82 |     await h.reconnect();
+      83 |     await h.advance(5_000);
+    > 84 |     expect(told).not.toHaveBeenCalled();
+         |                      ^
+      85 |     expect(terminal).not.toHaveBeenCalled();
+      86 |     expect(getObservedRunId("dry")).toBe("r2");
+      87 |   });
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:84:22)
+
+  ● reconnects and leaving › a run found while the stream is refused is told
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 2
+
+       98 |     await h.accept();
+       99 |     await h.advance(2_000);
+    > 100 |     expect(told).toHaveBeenCalledTimes(1);
+          |                  ^
+      101 |   });
+      102 |
+      103 |   it("a reconnect needs no read beside the stream", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:100:18)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 24 passed, 28 total
+Snapshots:   0 total
+Time:        1.196 s
+Ran all test suites matching pipelineRunFanout.compare.

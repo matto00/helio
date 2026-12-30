@@ -33,7 +33,8 @@ function countRequests(page: Page) {
       urls.push(req.url());
       inFlight.add(req);
     }
-    if (/\/runs?\b/.test(req.url()) && req.method() === "POST") runs.push(req.url());
+    if (/\/pipelines\/[^/]+\/runs?\b/.test(req.url()) && req.method() === "POST")
+      runs.push(req.url());
   });
   page.on("requestfinished", (req) => inFlight.delete(req));
   page.on("requestfailed", (req) => inFlight.delete(req));

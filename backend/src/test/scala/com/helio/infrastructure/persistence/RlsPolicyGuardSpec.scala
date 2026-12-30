@@ -84,6 +84,9 @@ class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     // V94 — outputs, node_snapshots, sharing-aware (mirrors pipelines) (HEL-904)
     "outputs" -> None,
     "node_snapshots" -> None,
+    // HEL-2276 (V178): the version of one saved table; the same four policies as its rows.
+    "node_snapshot_versions" -> Some(Set("node_snapshot_versions_select", "node_snapshot_versions_insert",
+      "node_snapshot_versions_update", "node_snapshot_versions_delete")),
     // V115 — output_snapshot_history, sharing-aware via helio_can_access_pipeline (HEL-1271)
     "output_snapshot_history" -> None,
     // V145 — output_insights, sharing-aware via helio_can_access_pipeline (HEL-1742)

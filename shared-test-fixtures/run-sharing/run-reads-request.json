@@ -1,0 +1,16 @@
+{
+  "reads": [
+    {
+      "kind": "rows",
+      "outputId": "out-1",
+      "offset": 0,
+      "limit": 200,
+      "sort": "score:desc",
+      "filter": "{\"ops\":[{\"column\":\"name\",\"op\":\"eq\",\"value\":\"b\"}]}"
+    },
+    { "kind": "output", "outputId": "out-1" },
+    { "kind": "history", "outputId": "out-1" },
+    { "kind": "insight", "outputId": "out-1" },
+    { "kind": "pipeline", "pipelineId": "pipe-1" }
+  ]
+}
