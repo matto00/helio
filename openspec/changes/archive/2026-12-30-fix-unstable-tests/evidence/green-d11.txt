@@ -1,0 +1,12 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798610604358-15533@example.test
+PLANT D11 request at 2155 ms
+PLANT D11 preview answered at 6155 ms
+PLANT D11 Discard clicked at 8065 ms
+  ✓  1 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (12.5s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+  1 passed (13.3s)

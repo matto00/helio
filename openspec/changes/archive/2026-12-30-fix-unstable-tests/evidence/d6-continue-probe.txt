@@ -1,0 +1,40 @@
+Probe (uncommitted code, removed): the cut-off and misframed cases as on main and the same three after waiting for the server's 100.
+1) 30 fresh test JVMs under two load processes. The runner's 'sbt exit' column is wrong (it is the exit of the run count), not sbt's.
+load processes: 534461 534462
+== batch 1 part 1 00:12:29 load: 6.33 6.50 9.13
+batch 1 part 1: sbt exit=0 runs=6
+== batch 1 part 2 00:13:38 load: 8.73 7.15 9.17
+batch 1 part 2: sbt exit=0 runs=4
+== batch 2 part 1 00:14:25 load: 9.92 7.71 9.26
+batch 2 part 1: sbt exit=0 runs=10
+== batch 3 part 1 00:16:14 load: 7.87 7.69 9.08
+batch 3 part 1: sbt exit=0 runs=10
+ALL DONE 00:18:02
+load processes 534461 534462 stopped
+runs completed: 30
+     30 [info] - should answer 400 for a chunked body badly framed, after the 100, with no error logged and nothing of the body repeated or stored
+     30 [info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored
+     30 [info] - should answer 400 for a chunked body cut off, after the 100, with no error logged and nothing of the body repeated or stored
+     30 [info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored
+     30 [info] - should answer 400 for a declared body cut off, after the 100, with no error logged and nothing of the body repeated or stored
+     29 [info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored
+      1 [info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   java.net.SocketException: Connection reset
+--
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+
+2) One run: the data_sources lock is taken only after the 100 arrived, then the body is sent.
+[info] PROBE held
+PROBE held declared cut off, held after the 100 for 0ms -> 320 bytes, first line 'HTTP/1.1 400 Bad Request'
+PROBE held declared cut off, held after the 100 for 1500ms -> java.net.SocketException: Connection reset
+PROBE held chunked cut off, held after the 100 for 0ms -> 320 bytes, first line 'HTTP/1.1 400 Bad Request'
+PROBE held chunked cut off, held after the 100 for 1500ms -> java.net.SocketException: Connection reset
+PROBE held chunked badly framed, held after the 100 for 0ms -> 320 bytes, first line 'HTTP/1.1 400 Bad Request'
+PROBE held chunked badly framed, held after the 100 for 1500ms -> java.net.SocketException: Connection reset
+[info] Run completed in 11 seconds, 22 milliseconds.
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+sbt exit=0
+
+3) Pekko HTTP 1.1.0, javap of HttpExt: the server's Tcp.bind is called with halfClose = iconst_0 (false).

@@ -38,6 +38,7 @@ class SqlTlsPostgresSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
 
     "be refused with SqlTlsRefusedException and send no StartupMessage" in withServer(new FakePgTlsServer(Some(selfSignedLocalhost.serverContext))) { fake =>
       intercept[SqlTlsRefusedException](connect(cfg(fake.port, SqlTlsMode.Verify)))
+      fake.settle()
       fake.startupReceived.get shouldBe false
     }
 
@@ -51,6 +52,7 @@ class SqlTlsPostgresSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
 
     "be refused with SqlTlsRefusedException and send no StartupMessage" in withServer(new FakePgTlsServer(None)) { fake =>
       intercept[SqlTlsRefusedException](connect(cfg(fake.port, SqlTlsMode.Verify)))
+      fake.settle()
       fake.startupReceived.get shouldBe false
     }
   }
@@ -59,6 +61,7 @@ class SqlTlsPostgresSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
 
     "be refused with SqlTlsRefusedException (host mismatch)" in withServer(new FakePgTlsServer(Some(otherHost.serverContext))) { fake =>
       intercept[SqlTlsRefusedException](connect(cfg(fake.port, SqlTlsMode.Verify), Some(otherHost.testTrust)))
+      fake.settle()
       fake.tlsCompleted.get shouldBe true
       fake.startupReceived.get shouldBe false
     }
@@ -69,6 +72,7 @@ class SqlTlsPostgresSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     "get past TLS: the StartupMessage arrives and the failure is not a TLS refusal" in withServer(new FakePgTlsServer(Some(selfSignedLocalhost.serverContext))) { fake =>
       val ex = intercept[Exception](connect(cfg(fake.port, SqlTlsMode.Verify), Some(selfSignedLocalhost.testTrust)))
       ex should not be a[SqlTlsRefusedException]
+      fake.settle()
       fake.tlsCompleted.get shouldBe true
       fake.startupReceived.get shouldBe true
     }
@@ -79,6 +83,7 @@ class SqlTlsPostgresSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     "complete the TLS handshake with a self-signed server" in withServer(new FakePgTlsServer(Some(selfSignedLocalhost.serverContext))) { fake =>
       val ex = intercept[Exception](connect(cfg(fake.port, SqlTlsMode.Insecure)))
       ex should not be a[SqlTlsRefusedException]
+      fake.settle()
       fake.tlsCompleted.get shouldBe true
     }
 

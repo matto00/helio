@@ -12,7 +12,10 @@ import org.apache.pekko.actor.typed.scaladsl.Behaviors
 import org.apache.pekko.http.scaladsl.Http
 import org.apache.pekko.http.scaladsl.model.{ContentTypes, HttpEntity, HttpRequest, HttpResponse, StatusCodes}
 import org.apache.pekko.http.scaladsl.server.{Directives, Route}
-import org.apache.pekko.stream.scaladsl.Source
+import org.apache.pekko.http.scaladsl.settings.{ClientConnectionSettings, ConnectionPoolSettings}
+import org.apache.pekko.io.Inet
+import org.apache.pekko.stream.Attributes
+import org.apache.pekko.stream.scaladsl.{Sink, Source}
 import org.apache.pekko.util.ByteString
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.concurrent.{Eventually, ScalaFutures}
@@ -24,7 +27,6 @@ import spray.json._
 import java.net.Socket
 import java.nio.charset.StandardCharsets.UTF_8
 import java.util.concurrent.Executors
-import scala.collection.mutable.ArrayBuffer
 import scala.concurrent.duration._
 import scala.concurrent.{Await, ExecutionContext, Future, Promise}
 
@@ -56,6 +58,12 @@ class SchemaHoldSpec extends AnyWordSpec with Matchers with ScalaFutures with Ev
   }
 
   private def get(port: Int, path: String = "/hold"): Future[HttpResponse] = Http().singleRequest(HttpRequest(uri = s"http://127.0.0.1:$port$path"))
+
+  /** As `get`, on a connection whose receive buffer is small and fixed, so a client that stops pulling stops the server. */
+  private def getWithSmallReceiveBuffer(port: Int): Future[HttpResponse] = {
+    val connection = ClientConnectionSettings(system).withSocketOptions(Vector(Inet.SO.ReceiveBufferSize(65536)))
+    Http().singleRequest(HttpRequest(uri = s"http://127.0.0.1:$port/hold"), settings = ConnectionPoolSettings(system).withConnectionSettings(connection))
+  }
 
   /** A route that behaves like an infer route: opens the unit, charges `held`, answers with the column list through the schema directive. */
   private def inferRoute(u: SchemaUnits, deadline: FiniteDuration, fields: Int, held: Long = 50 * MiB, user: String = "u1"): Route =
@@ -291,16 +299,21 @@ class SchemaHoldSpec extends AnyWordSpec with Matchers with ScalaFutures with Ev
 
     "stay Chunked, keep the charge until the last chunk, and be byte-identical to the compact printing" in {
       val (pool, u) = units()
-      val r         = wideApply(60000, 10)
+      // About 19 MB: far more than the socket buffers between the two ends can take (the server's send buffer grows to 4 MB at most, the
+      // client's receive buffer is fixed below), so the server cannot have handed over its last chunk while the client has pulled one.
+      val r = wideApply(250000, 10)
       server(applyRoute(u, 60.seconds, r)) { port =>
-        val response = get(port).futureValue
+        val response = getWithSmallReceiveBuffer(port).futureValue
         response.status shouldBe StatusCodes.Created
         response.entity.isChunked shouldBe true
-        val seen = ArrayBuffer.empty[Array[Byte]]
-        val done = response.entity.dataBytes.map { b => seen += b.toArray; Thread.sleep(2); b }.runFold(ByteString.empty)(_ ++ _)
-        eventually(seen should not be empty)
+        val chunks = response.entity.dataBytes.runWith(Sink.queue[ByteString]().withAttributes(Attributes.inputBuffer(1, 1)))
+        val first  = chunks.pull().futureValue.get
         pool.inUse should be >= 50 * MiB // not released while chunks are still being pulled
-        val body = done.futureValue
+        def rest(soFar: ByteString): Future[ByteString] = chunks.pull().flatMap {
+          case Some(chunk) => rest(soFar ++ chunk)
+          case None        => Future.successful(soFar)
+        }
+        val body = rest(first).futureValue
         body.utf8String shouldBe CompactPrinter(pipelineProposalApplyResponseFormat.write(r))
         eventually(pool.inUse shouldBe 0L)
       }

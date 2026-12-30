@@ -1,0 +1,50 @@
+From the raw log of one run of WebhookSigningSecretBodySpec with the temporary probe below: its PROBE D6 lines, the summary and the sbt exit line.
+PROBE D6 halfClose=true answerHeld=0ms Content-Length: 100 -> after 174 ms: 320 bytes, first line 'HTTP/1.1 400 Bad Request'
+PROBE D6 halfClose=true answerHeld=0ms Transfer-Encoding: chunked -> after 121 ms: 320 bytes, first line 'HTTP/1.1 400 Bad Request'
+PROBE D6 halfClose=true answerHeld=1500ms Content-Length: 100 -> after 293 ms: java.net.SocketException: Connection reset
+PROBE D6 halfClose=true answerHeld=1500ms Transfer-Encoding: chunked -> after 264 ms: java.net.SocketException: Connection reset
+PROBE D6 halfClose=false answerHeld=1500ms Content-Length: 100 -> after 1505 ms: 320 bytes, first line 'HTTP/1.1 400 Bad Request'
+PROBE D6 halfClose=false answerHeld=1500ms Transfer-Encoding: chunked -> after 230 ms: java.net.SocketException: Connection reset
+[info] Tests: succeeded 12, failed 0, canceled 0, ignored 0, pending 0
+sbt exit=0
+
+--- the temporary probe ---
+diff --git a/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretBodySpec.scala b/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretBodySpec.scala
+index 752240a37..ca707c521 100644
+--- a/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretBodySpec.scala
++++ b/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretBodySpec.scala
+@@ -127,6 +127,34 @@ class WebhookSigningSecretBodySpec extends WebhookSigningFixture {
+       })
+   }
+ 
++  "PROBE D6" should {
++    "show what a client gets when the answer is not ready when the server sees the end of its sending side" in {
++      val id = stripe
++      for ((halfClose, heldMs) <- Seq((true, 0), (true, 1500), (false, 1500)); framing <- Seq("Content-Length: 100", "Transfer-Encoding: chunked")) {
++        val pool   = newPool(None, size = 1)
++        val holder = pool.source.createConnection()
++        try {
++          holder.setAutoCommit(false)
++          // The route reads data_sources before it answers: this lock is how long the answer is not ready.
++          if (heldMs > 0) holder.createStatement().execute("LOCK TABLE data_sources IN ACCESS EXCLUSIVE MODE")
++          val release = new Thread(() => { Thread.sleep(heldMs.toLong); holder.commit() })
++          release.start()
++          val chunkedBody = framing.startsWith("Transfer")
++          val started = System.nanoTime()
++          // Without the half-close the same early answer is had from a body that is too long.
++          val result  = Try(onSocket(id, framing, halfClose) { out =>
++            val body = if (halfClose) Partial else long(5000)
++            out.write(if (chunkedBody) (if (halfClose) chunk(body) else chunk(body) ++ "0\r\n\r\n".getBytes(US_ASCII)) else body.getBytes(US_ASCII))
++          })
++          val ms = (System.nanoTime() - started) / 1000000
++          println(s"PROBE D6 halfClose=$halfClose answerHeld=${heldMs}ms $framing -> after $ms ms: " +
++            result.map(a => s"${a.length} bytes, first line '${a.linesIterator.nextOption().getOrElse("")}'").recover { case e => e.toString }.get)
++          release.join()
++        } finally { holder.close(); pool.close() }
++      }
++    }
++  }
++
+   "a GitHub secret request" should {
+     behave like refused("5,000 bytes it has no use for", 400, "could not be read", github)(declared(_, long(5000)))
+     behave like refused("a body that stalls", 408, "not received in time", github)(

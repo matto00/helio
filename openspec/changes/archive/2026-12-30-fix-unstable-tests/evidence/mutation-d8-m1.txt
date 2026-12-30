@@ -1,0 +1,78 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+22:07:01,223 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+22:07:01,223 |-INFO in ch.qos.logback.classic.util.ContextInitializer@22a93d87 - No custom configurators were discovered as a service.
+22:07:01,223 |-INFO in ch.qos.logback.classic.util.ContextInitializer@22a93d87 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:07:01,224 |-INFO in ch.qos.logback.classic.util.ContextInitializer@22a93d87 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:07:01,226 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+22:07:01,228 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+22:07:01,274 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+22:07:01,277 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@452482f5 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+22:07:01,277 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+22:07:01,284 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+22:07:01,285 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@452482f5 - value "plain" substituted for "${LOG_APPENDER}"
+22:07:01,285 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+22:07:01,285 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+22:07:01,285 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+22:07:01,289 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+22:07:01,307 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+22:07:01,307 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+22:07:01,307 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+22:07:01,308 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@452482f5 - value "INFO" substituted for "${LOG_LEVEL}"
+22:07:01,308 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+22:07:01,308 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@452482f5 - value "plain" substituted for "${LOG_APPENDER}"
+22:07:01,308 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+22:07:01,308 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@3607d03b - End of configuration.
+22:07:01,308 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@3de11d3d - Registering current configuration as safe fallback point
+22:07:01,311 |-INFO in ch.qos.logback.classic.util.ContextInitializer@22a93d87 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 85 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] SqlRowReaderSpec:
+[info] SqlRowReader budget (D4)
+[info] - should stop at the first row whose estimate passes the budget, pull no further row, and abort before it closes the result
+[info] - should admit a read whose estimate plus reserve equals the budget exactly and refuse one row more
+[info] - should charge the reserve of the dialect: the mysql reserve is one row, not a fetch batch
+[info] SqlRowReader fetch settings (D2, D3)
+[info] - should set the fixed PostgreSQL fetch size and the whole-read query timeout
+[info] - should stream mysql row by row with Integer.MIN_VALUE
+[info] - should carry maxResultBuffer on PostgreSQL and a maxAllowedPacket below 16 MiB - 1 on mysql
+[info] SqlRowReader refusal mapping (D5)
+[info] - should map the pgjdbc maxResultBuffer refusal (08S01 naming maxResultBuffer) to the PostgreSQL fetch message and abort first
+[info] - should NOT map a plain 08S01 communication failure to a limit message
+[info] - should map the real Connector/J packet-too-big exceptions to the mysql fetch message, abort first, and never drain
+[info] SqlRowReader whole-read deadline (D2a)
+[info] - should stop a steady slow stream promptly through the per-row check even when the driver keeps handing over buffered rows
+[info] - should end a later fetch that stalls past the deadline through the scheduled abort alone
+[info] - should report a deadline as SqlReadDeadlineException, never SqlReadLimitException, whatever the aborted driver throws
+[info] - should report a deadline, not a success, when the timer fires during the call that ends the result (the finish loses the compare-and-set) *** FAILED ***
+[info]   java.lang.UnsupportedOperationException: Success.failed
+[info]   at scala.util.Success.failed(Try.scala:285)
+[info]   at com.helio.domain.connectors.SqlRowReaderSpec.$anonfun$new$26(SqlRowReaderSpec.scala:140)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   at org.scalatest.TestSuite.withFixture$(TestSuite.scala:195)
+[info]   ...
+[info] - should abort from the reader thread, before the result is closed, when only the per-row check can reach the deadline
+[info] - should fire a second read's deadline on time while a first read's abort blocks (HEL-1987 D10: the timer thread never runs an abort)
+[info] - should keep the deadline armed while an ordinary failure's cleanup drains the result, so a drain cannot outlast the deadline
+[info] - should never both succeed and abort when the read finishes right at the deadline
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 11 seconds, 547 milliseconds.
+[info] Total number of tests run: 17
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 16, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.SqlRowReaderSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 13 s, cache 100%, 28 disk cache hits
+sbt exit=1

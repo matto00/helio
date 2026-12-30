@@ -53,7 +53,8 @@ trait ObjectSourceConfigEditBehaviours extends BeforeAndAfterAll { this: AnyWord
 
   private def fields(response: CreateSourceResponse): Set[String] = response.inferredSchema.get.fields.map(_.name).toSet
 
-  private def requests() = (requestCount, listRequestCount, statKeys, contentKeys)
+  /** The content keys are sorted: a group of objects is fetched concurrently, so they arrive in either order (the rows keep name order). */
+  private def requests() = (requestCount, listRequestCount, statKeys, contentKeys.sorted)
 
   /** What `op` asked of the bucket. `serveBucket` clears the recorded requests. */
   private def requestsOf(op: => Unit): (Int, Int, List[String], List[String]) = { serveBucket(); op; requests() }

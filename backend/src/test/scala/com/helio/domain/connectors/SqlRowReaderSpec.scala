@@ -188,10 +188,26 @@ class SqlRowReaderSpec extends AnyWordSpec with Matchers {
       (1 to 40).foreach { i =>
         val fake = new FakeStreamingJdbc(10, onNext = _ => Thread.sleep(5))
         val r    = read(fake, SqlReadCaps.default.copy(deadline = (20 + i).millis))
-        val aborts = fake.events.count(_ == "abort")
-        if (r.isSuccess) { aborts shouldBe 0; fake.events should not contain "conn.close" }
-        else { r.failed.get shouldBe a[SqlReadDeadlineException]; aborts should be >= 1 }
+        if (r.isSuccess) { fake.events.count(_ == "abort") shouldBe 0; fake.events should not contain "conn.close" }
+        else {
+          r.failed.get shouldBe a[SqlReadDeadlineException]
+          // The timer hands the abort to a kill thread, and the read can return before that thread has made it.
+          fake.abortLatch.await(15, TimeUnit.SECONDS) shouldBe true
+          fake.events.count(_ == "abort") should be >= 1
+        }
       }
+
+      // The loop above rarely ends near the line, so the success side is put there on purpose: the read has finished, and its result is closed
+      // only 500 ms after the deadline, with the timer still armed. An abort in that wait ends it.
+      val deadline = 2.seconds
+      val started  = System.nanoTime()
+      lazy val late: FakeStreamingJdbc = new FakeStreamingJdbc(10, onClose = () => {
+        late.abortLatch.await(started + (deadline + 500.millis).toNanos - System.nanoTime(), TimeUnit.NANOSECONDS)
+        ()
+      })
+      val r = read(late, SqlReadCaps.default.copy(deadline = deadline))
+      withClue(s"ten instant rows did not finish inside the $deadline deadline: ")(r.isSuccess shouldBe true)
+      late.events.count(_ == "abort") shouldBe 0
     }
   }
 }
