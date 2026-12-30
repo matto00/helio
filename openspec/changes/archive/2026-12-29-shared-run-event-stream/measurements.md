@@ -272,8 +272,9 @@ only a late run). "Switch": at 120 s the user opens a second dashboard, a run of
   until a stream works. A pipeline that is busy most of the time can stay hidden for good: with the page's code and a
   simulated clock, 30 minutes, every 60 s and busy for 50 s: 0 of 30 runs shown; every 30 s and busy for 20 s: 0 of 60.
   Seen in the app, body held: a run at 5 s and a dry run right after it, and a success with a run in progress after it:
-  neither shown in 200 s; nothing held: 0.6 and 0.4 s. Not measured on main. The owner accepted the gap as "a failed or
-  dry run follows" and the slower case below on 2026-12-29; both go to HEL-2333, before the next release.
+  neither shown in 200 s; nothing held: 0.6 and 0.4 s. Not measured on main. The owner accepted the gap, first
+  as "a failed or dry run follows", then in this wider form ("Still merge"), and the slower case below, on 2026-12-29;
+  both go to HEL-2333, before the next release.
 - **Where the branch is slower than main:** rows 1 to 5 and 8. Main opens one stream per pipeline and the server closes it
   when the run ends, so a proxy that holds an answer until it is complete releases it at once. The branch's stream stays
   open, so such a user waits for the fallback: up to about 80 s (1 pipeline) or 111 s (30), and again on every dashboard

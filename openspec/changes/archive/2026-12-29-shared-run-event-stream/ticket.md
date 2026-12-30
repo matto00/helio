@@ -33,7 +33,8 @@ Owner decisions, 2026-12-29 (form answers, relayed by the driver, who puts them 
 "Fix both, one more round" (a run found late by the fallback is shown; a stream counts only once its first message is whole). "Accept, add a
 follow-up": with few pipelines the new version is slower than today's there (up to about 80 s against 0.5 to 3 s, without words, on
 every dashboard opened). "Merge, fix before release": a succeeded run followed by a failed or dry run before the page looks again is
-missed there. Both go to HEL-2333, and no release goes out before it.
+missed there. "Still merge", asked again after the final review widened that gap: a run still in progress hides the success too, and the
+cards of a busy pipeline may not update until a reload. All of it goes to HEL-2333, and no release goes out before it.
 
 Driver ruling (comment 4): filters, controls and sort are kept; a table reads its first 200 rows again after a run, as today (HEL-2324).
 
