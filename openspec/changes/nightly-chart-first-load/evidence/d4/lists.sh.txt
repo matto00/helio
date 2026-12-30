@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# `jest --listTests` with the old and the new root config: in the main checkout's path (through a wrapper config with
+# rootDir set there; nothing in the main checkout is changed) and in throwaway worktrees under backend/ docs/ e2e/
+# frontend/. Lists are made relative to their root, sorted, and compared.
+set -u
+M=/home/matt/Development/helio
+W=$M/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335
+S=$M/.concertino/scratch/HEL-2335
+D=$S/d4
+OLD=85a680341
+NEW=6c669d65b
+
+rel() { grep . | sed "s|^$1/||" | LC_ALL=C sort; }
+count() { wc -l < "$1"; }
+
+echo "old config = $OLD:jest.config.cjs, new config = $NEW:jest.config.cjs"
+echo "main checkout at $(git -C "$M" rev-parse --short HEAD); its jest.config.cjs differs from $OLD's in $(diff <(git -C "$W" show $OLD:jest.config.cjs) "$M/jest.config.cjs" | grep -c '^[<>]') line(s)"
+
+for v in old new; do
+  src=$M/jest.config.cjs
+  [ $v = new ] && src=$W/jest.config.cjs
+  printf 'module.exports = { ...require("%s"), rootDir: "%s" };\n' "$src" "$M" > "$D/wrap-$v.config.cjs"
+  (cd "$M" && nice -n 19 npx jest --config "$D/wrap-$v.config.cjs" --listTests) | rel "$M" > "$D/list-main-$v.txt"
+  echo "main checkout, $v: exit ${PIPESTATUS[0]}, $(count "$D/list-main-$v.txt") files"
+done
+if diff "$D/list-main-old.txt" "$D/list-main-new.txt" > /dev/null; then echo "main checkout: old and new lists are the same"; else echo "main checkout: lists DIFFER"; fi
+
+(cd "$W" && nice -n 19 npx jest --listTests) | rel "$W" > "$D/list-this-new.txt"
+echo "this worktree, new: $(count "$D/list-this-new.txt") files"
+
+for p in backend docs e2e frontend; do
+  t=$S/paths/$p/wt
+  git -C "$W" worktree add --quiet --detach "$t" $NEW || exit 1
+  for v in new old; do
+    [ $v = old ] && git -C "$t" checkout --quiet $OLD -- jest.config.cjs
+    (cd "$t" && nice -n 19 npx jest --listTests) | rel "$t" > "$D/list-$p-$v.txt"
+    echo "$p/ path, $v: exit ${PIPESTATUS[0]}, $(count "$D/list-$p-$v.txt") files"
+  done
+  git -C "$t" checkout --quiet $NEW -- jest.config.cjs
+  if diff "$D/list-this-new.txt" "$D/list-$p-new.txt" > /dev/null; then echo "$p/ path, new: same list as this worktree's"; else echo "$p/ path, new: DIFFERS from this worktree's"; fi
+done

@@ -1,0 +1,18 @@
+old config = 85a680341:jest.config.cjs, new config = 6c669d65b:jest.config.cjs
+main checkout at 3cdbbe15c; its jest.config.cjs differs from 85a680341's in 0 line(s)
+main checkout, old: exit 0, 144 files
+main checkout, new: exit 0, 144 files
+main checkout: old and new lists are the same
+this worktree, new: 144 files
+backend/ path, new: exit 0, 144 files
+backend/ path, old: exit 0, 144 files
+backend/ path, new: same list as this worktree's
+docs/ path, new: exit 0, 144 files
+docs/ path, old: exit 0, 144 files
+docs/ path, new: same list as this worktree's
+e2e/ path, new: exit 0, 144 files
+e2e/ path, old: exit 0, 0 files
+e2e/ path, new: same list as this worktree's
+frontend/ path, new: exit 0, 144 files
+frontend/ path, old: exit 0, 0 files
+frontend/ path, new: same list as this worktree's

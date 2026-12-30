@@ -9,6 +9,8 @@ chart. The cause is a wait that starts too early, not the dark theme and not the
   chart's code has loaded, then the canvas is visible. The canvas keeps the 5 s limit it has today.
 - The two failing tests use it, and so do other tests that start the same 5 s wait before the chart's code has loaded: two more nightly copies (`hel1584` surface matrix, the Output editor case of
   `hel1774`) and three pull-request tests.
+- `jest.config.cjs`: the ignore patterns for `frontend/`, `e2e/` and `openspec/` are tied to the repo root. Without that, the root
+  suite finds no tests in a worktree whose branch name holds `frontend/`, and the commit hook refuses every code commit there.
 - HEL-2336 needs no change. HEL-2333 (`2f0bcba75`) removed its cause; the proof is saved with this change.
 
 ## Capabilities
@@ -23,7 +25,7 @@ None. No requirement of the product or of the nightly run changes (`skip_specs: 
 
 ## Impact
 
-`e2e/support/` (one new file, two edited) and four `e2e/hel1573-*` / `e2e/hel1584-*` spec files. No product code, no new test, no
+`e2e/support/` (one new file, two edited) and four `e2e/hel1573-*` / `e2e/hel1584-*` spec files. `jest.config.cjs`, ignore patterns only. No product code, no new test, no
 added browser time, no dependency, no workflow file.
 
 ## Non-goals

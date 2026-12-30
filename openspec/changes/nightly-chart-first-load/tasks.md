@@ -12,3 +12,6 @@
 - [x] 1.6 Nightly copies of the affected files (`hel1774-modal-scroll-pipeline-editor` included) at normal speed, 3 times, and their pull-request cells once: all green; save the output.
 - [x] 1.7 `npm run lint`, `npm run typecheck` (and the e2e type-check, if separate), format check, `check:test-rules`.
 - [x] 1.8 No probe file is left in `e2e/`; servers stopped.
+- [x] 1.9 Anchor the three ignore patterns of `jest.config.cjs` (design D4), in its own commit with the hooks on.
+- [x] 1.10 Prove D4 as the design's Proof section says: file lists old and new, for the main checkout's path and four worktree paths; save the output.
+- [x] 1.11 Run the hook's check steps from a `backend/`, a `docs/` and an `e2e/` path; repair a hit only if it blocks the hook and is as small, else report it; save the result; remove the throwaway worktrees.

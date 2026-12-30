@@ -32,6 +32,15 @@ requests until then.
 - Other nightly copies with the HEL-2335 cause are found and covered.
 - The affected nightly copies pass locally, several times, and under load.
 
+### Added while the run was under way (driver ruling, 2026-12-30)
+
+- The root jest suite collects every one of its test files in a worktree whose path holds `frontend/`, `backend/`, `docs/` or
+  `e2e/` (the branch naming rule puts these there), and the same files as before in the main checkout. Red before, green after.
+- Only the ignore patterns of `jest.config.cjs` change, in their own commit, named in the PR text.
+- The hook steps, check scripts and other configs are searched once for the same fault. A hit that blocks the hook and is as small
+  goes into this PR; anything bigger is reported.
+- The PR says which commits used `-n`, and why.
+
 ## Must not
 
 - No longer timeout, retry or skipped test without a named cause.

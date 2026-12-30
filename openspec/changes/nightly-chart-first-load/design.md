@@ -78,6 +78,17 @@ The other nightly tests that touch a chart, from every file that `--grep @nightl
 
 **D3. No permanent test for the helper.** It adds no behaviour to guard; the proof is saved with the change (test rule 5).
 
+**D4. `jest.config.cjs`: anchor three ignore patterns.** `"/frontend/"`, `"/e2e/"` and `"/openspec/"` in
+`testPathIgnorePatterns` are matched anywhere in a test's absolute path. The branch naming rule (`bug/frontend/<name>/<id>`) puts
+`/frontend/` in this worktree's path, so root jest finds 0 files and exits 1. They become `"<rootDir>/frontend/"`,
+`"<rootDir>/e2e/"` and `"<rootDir>/openspec/"`, as HEL-880 already did for the worktrees pattern beside them. All three mean the
+folder at the repo root: no tracked test file lies in another folder of that name. The other patterns name folders no
+branch name holds and stay. Comment: extend the existing HEL-880 one, do not add a second explanation.
+
+Search for the same fault: every script or config that tests an absolute path for a folder name a branch can hold (`frontend`,
+`backend`, `docs`, `e2e`, `full-test`, `rc`). The `git grep` done for this plan found none beside this file; the proof below runs
+the hook's own steps from such paths, which a search cannot replace.
+
 ## Proof
 
 - Red: `evidence/hel2335/forced.txt` and `one-core-before-table.txt`, both taken before any repair.
@@ -88,6 +99,10 @@ The other nightly tests that touch a chart, from every file that `--grep @nightl
 - How a red one-core run is read: a failure at `waitForChartCanvas` is a failure of this repair. A failure at any other wait is
   recorded with its own cause and compared with the same run on the old code; it is not repaired here and not hidden.
 - The helper can fail, one run each: rows never answered (step 1), chart code never answered (step 2), canvas hidden (step 3).
+- D4, red before and green after, with `jest --listTests`: in the main checkout's path the old and the new config list the same
+  files; in worktrees whose paths hold `frontend/`, `backend/`, `docs/` and `e2e/` the new config lists all of them and the old one
+  lists none for `frontend/` and `e2e/`. Then the hook's check steps run once from a `backend/`, a `docs/` and an `e2e/` path
+  (`frontend/` is this worktree's own), and the commit of this change goes through the full hook.
 
 ## Risks / Trade-offs
 
@@ -96,6 +111,8 @@ The other nightly tests that touch a chart, from every file that `--grep @nightl
   source file; no product change is made for a test.
 
 ## Planner Notes
+
+- D4 was added by driver ruling after the first evaluation, because the fault blocks this ticket's own commits.
 
 - Self-approved: the owner already chose a wait on state for this cause (HEL-1651, C3). Splitting off the code's load is new here.
 - The scheduled run of `6d65d76c9` on 2026-12-30 15:29 UTC was green, so the fault is intermittent.
