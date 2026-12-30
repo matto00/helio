@@ -2,8 +2,9 @@ package com.helio.services.dashboards
 
 import com.helio.api.http.RequestValidation
 import com.helio.api.protocols.dashboards.{DashboardAppearancePayload, DashboardLayoutItemPayload, DashboardLayoutPatchPayload, DashboardLayoutPayload, DashboardSnapshotPanelEntry, DashboardSnapshotPayload, UpdateDashboardRequest}
+import com.helio.domain.engine.RequestNameLimits
 import com.helio.domain.model._
-import com.helio.domain.panels.PanelConfigCodec
+import com.helio.domain.panels.{GroupPanel, GroupPanelConfig, PanelConfigCodec}
 import com.helio.services.panels.{LayoutBreakpointScaling, LayoutPolicy, LayoutReflow, LayoutValidator}
 import spray.json.{JsNull, JsValue}
 
@@ -21,8 +22,26 @@ object DashboardServiceValidation {
       _ <- validateName(payload.dashboard.name)
       _ <- decodeCanvas(payload.dashboard.appearance.canvas)
       _ <- validatePanelEntries(payload.panels)
+      _ <- validateImportIds(payload)
       _ <- validateLayoutReferences(payload)
     } yield ()
+
+  /** The name limit over every id the snapshot chooses, as one collection. It runs before any of the checks that build a
+   *  set of them. */
+  private def validateImportIds(payload: DashboardSnapshotPayload): Either[String, Unit] = {
+    val layout = payload.dashboard.layout
+    val ids    =
+      payload.panels.map(_.snapshotId) ++
+        (layout.lg ++ layout.md ++ layout.sm ++ layout.xs).map(_.panelId) ++
+        groupConfigs(payload.panels).flatMap(_.members.map(_.panelId))
+    RequestNameLimits.problem(ids).toLeft(())
+  }
+
+  /** The configs of the snapshot's group panels. */
+  private[services] def groupConfigs(panels: Vector[DashboardSnapshotPanelEntry]): Vector[GroupPanelConfig] =
+    panels.filter(_.`type` == GroupPanel.Kind).flatMap { e =>
+      PanelConfigCodec.decodeCreateConfig(e.`type`, Some(e.config)).toOption.collect { case PanelConfigCodec.GroupCreate(c) => c }
+    }
 
   /** CS2c-3c: prior versions are rejected (design.md D3) because the prior
    *  wire shape silently dropped Image / Divider config fields — a snapshot
@@ -180,6 +199,8 @@ object DashboardServiceValidation {
           xs <- one(p.xs)
           patch = LayoutPolicy.Patch(lg, md, sm, xs)
           _ <- Either.cond(!patch.isEmpty, (), "layout must include at least one of lg, md, sm, xs")
+          // The trimmed ids: they are the ones compared and stored.
+          _ <- RequestNameLimits.problem(Vector(lg, md, sm, xs).flatten.flatten.map(_.panelId.value)).toLeft(())
         } yield Some(patch)
     }
 

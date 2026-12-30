@@ -1,0 +1,13 @@
+- `backend/src/main/scala/com/helio/domain/connectors/ReadOnlySqlGuard.scala` - the column-label rule after `AS` is decided from the token position
+- `backend/src/main/scala/com/helio/domain/panels/OutputPanel.scala` - name limit and tree-backed de-duplication for output control ids
+- `backend/src/main/scala/com/helio/services/dashboards/DashboardServiceValidation.scala` - id limit for imports and for layout payloads
+- `backend/src/main/scala/com/helio/services/dashboards/DashboardSnapshotImport.scala` - shared group decoding and de-duplication of member ids
+- `backend/src/main/scala/com/helio/services/dashboards/DashboardLayoutRepair.scala` - lookups by panel id and bounded messages
+- `backend/src/main/scala/com/helio/services/panels/LayoutValidator.scala` - one ordered pass, bounded number of problems, short quoted ids
+- `backend/src/main/scala/com/helio/services/panels/LayoutPolicy.scala` - sorted item comparison and the shared bounded message list
+- `backend/src/test/scala/com/helio/domain/connectors/ReadOnlySqlGuardSpec.scala` - accepted and refused spellings
+- `backend/src/test/scala/com/helio/domain/panels/OutputPanelSpec.scala` - control id limit
+- `backend/src/test/scala/com/helio/services/panels/LayoutValidatorSpec.scala` - comparison with the pairwise check and the cap
+- `backend/src/test/scala/com/helio/services/panels/LayoutPolicySpec.scala` - message at the cap and with a long id
+- `backend/src/test/scala/com/helio/api/routes/dashboards/DashboardImportBoundsSpec.scala` - route bounds of import, layout write and repair, and an export round trip
+- `.claude/skills/helio-api-contract/SKILL.md` - documents the two routes' limits

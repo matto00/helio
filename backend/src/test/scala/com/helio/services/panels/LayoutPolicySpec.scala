@@ -85,6 +85,19 @@ class LayoutPolicySpec extends AnyWordSpec with Matchers {
     }
   }
 
+  "LayoutPolicy.message" should {
+    "say 'at least' when a breakpoint's check stopped at its cap" in {
+      val Left(msg) = LayoutPolicy(stored, Patch(lg = Some(Vector.tabulate(100)(i => item(s"p$i", 0, 0)))))
+      msg should endWith("; and at least 990 more")
+    }
+
+    "quote only the start of a long id" in {
+      val Left(msg) = LayoutPolicy(stored, Patch(xs = Some(Vector(item("z" * 5000, 1, 0, 2)))))
+      msg should include("panel '" + "z" * 100 + "...' is out of bounds")
+      msg.length should be < 500
+    }
+  }
+
   "LayoutPolicy.applyUnvalidated" should {
     "write a stored-bad prior value back (the rollback/undo restore path)" in {
       val prior  = DashboardLayout(Vector.empty, Vector.empty, Vector.empty, Vector(item("a", 1, 0, 2), item("b", 1, 0, 2)))

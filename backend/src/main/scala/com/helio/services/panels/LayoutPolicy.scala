@@ -48,11 +48,22 @@ object LayoutPolicy {
     case "xs" => layout.xs
   }
 
-  /** Order-insensitive multiset equality over `(panelId, x, y, w, h)`. */
+  private val itemOrder: Ordering[DashboardLayoutItem] = Ordering.by(i => (i.panelId.value, i.x, i.y, i.w, i.h))
+
+  /** Order-insensitive multiset equality over `(panelId, x, y, w, h)`. Compared sorted, not hashed: the caller chooses every
+   *  field, so also the items' hash codes. */
   def sameItems(a: Vector[DashboardLayoutItem], b: Vector[DashboardLayoutItem]): Boolean =
-    a.size == b.size && a.groupBy(identity).view.mapValues(_.size).toMap == b.groupBy(identity).view.mapValues(_.size).toMap
+    a.size == b.size && a.sorted(itemOrder) == b.sorted(itemOrder)
 
   private val MaxReported = 10
+
+  /** The first ten `entries`, joined by `separator`, then how many are left out ("at least" that many when `capped`: the
+   *  check that listed them stopped early). */
+  def firstReported(entries: Vector[String], separator: String, capped: Boolean = false): String = {
+    val left = entries.size - MaxReported
+    val more = if (left > 0) s"${separator}and ${if (capped) "at least " else ""}$left more" else ""
+    entries.take(MaxReported).mkString(separator) + more
+  }
 
   /** Violations of every breakpoint in `patch` that differs from `existing`. */
   def violations(existing: DashboardLayout, patch: Patch): Vector[(String, LayoutValidator.Violation)] =
@@ -63,9 +74,9 @@ object LayoutPolicy {
     }
 
   def message(vs: Vector[(String, LayoutValidator.Violation)]): String = {
-    val shown = vs.take(MaxReported).map { case (bp, v) => s"breakpoint '$bp': ${LayoutValidator.describe(v)}" }
-    val more  = if (vs.size > MaxReported) s"; and ${vs.size - MaxReported} more" else ""
-    "Layout rejected: " + shown.mkString("; ") + more
+    val entries = vs.map { case (bp, v) => s"breakpoint '$bp': ${LayoutValidator.describe(v)}" }
+    val capped  = Breakpoints.exists(bp => vs.count(_._1 == bp) >= LayoutValidator.MaxProblems)
+    "Layout rejected: " + firstReported(entries, "; ", capped)
   }
 
   /** `layout` without the items of any panel not in `panelIds`, stored order kept (HEL-1456 D5). A ghost

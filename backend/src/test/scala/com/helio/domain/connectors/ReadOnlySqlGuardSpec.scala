@@ -102,17 +102,36 @@ class ReadOnlySqlGuardSpec extends AnyWordSpec with Matchers with ReadOnlySqlGua
         ReadOnlySqlGuard.check("SELECT name INTO t FROM a", d) shouldBe Left(intoMessage)
       }
     }
-    evasion(Mysql, Seq("SELECT 1 INTO OUTFILE '/tmp/x'", "SELECT 1 INTO DUMPFILE '/tmp/x'", "SELECT 1 INTO @v"))
+    for (d <- Seq(Mysql, "bigquery", "oracle"))
+      rejectedWith(d, intoMessage, Seq(
+        "SELECT 1 INTO OUTFILE '/tmp/x'", "SELECT t.as INTO OUTFILE '/tmp/x' FROM t", "SELECT 1 INTO DUMPFILE '/tmp/x'",
+        "SELECT `t`.as INTO DUMPFILE '/tmp/x' FROM t", "SELECT p.t.as INTO @v FROM p.t", "SELECT a INTO @v FROM t",
+        "SELECT t . as INTO @v FROM t", "SELECT 1 INTO @v", "SELECT t./* c */as INTO OUTFILE '/tmp/x' FROM t",
+        "SELECT t.\nas\nINTO @v FROM t", "SELECT a, b INTO @a, @b FROM t", "SELECT 1 FROM .as INTO OUTFILE '/tmp/x'",
+        "SELECT 1 FROM t , .as INTO @v", "SELECT 1 FROM t WHERE t.as INTO @v", "SELECT 1 AS as INTO @v",
+        "SELECT 1 FROM t ORDER BY t.as -- c\nINTO @v", "SELECT @@as INTO @v"
+      ))
     evasion(Pg, Seq("WITH a AS (SELECT 1) MERGE INTO t USING a ON true WHEN MATCHED THEN DO NOTHING"))
+    rejectedWith(Pg, intoMessage, Seq(
+      "SELECT 1 INTO t9", "SELECT 1 AS as INTO t9", "SELECT * INTO TEMP t9 FROM t", "SELECT t.as INTO t9 FROM t",
+      "SELECT t.as AS as INTO t9 FROM t", "SELECT a, b INTO t9 FROM t", "SELECT \"t\".as INTO t9 FROM t",
+      "SELECT p.t.as INTO t9 FROM p.t", "SELECT (t).as INTO t9 FROM t", "SELECT 1 INTO UNLOGGED TABLE t9",
+      "SELECT t . as INTO t9 FROM t", "SELECT t./* c */as INTO t9 FROM t", "SELECT 1 AS /* c */ as\nINTO t9",
+      "SELECT 1 as as as as INTO t9"
+    ))
     // (a) AS
-    compat(Pg, Seq("SELECT 1 AS into"))
+    compat(Pg, Seq(
+      "SELECT t.as AS into FROM t", "SELECT 1 AS into", "SELECT t.as FROM t", "SELECT 1 AS as, 2 AS into",
+      "SELECT t.into AS into, t.as AS into FROM t"
+    ))
+    compat(Mysql, Seq("SELECT t.as AS into FROM t", "SELECT 1 AS into, t.as FROM t"))
     // (b) qualifier dot
     compat(Pg, Seq(
       "SELECT (r).into FROM t", "SELECT t.into FROM t", "SELECT arr[1].into FROM a", "SELECT copy.into FROM t AS copy",
       "SELECT name.into FROM t AS name", "SELECT public.into.into FROM public.into", "SELECT t .into FROM t",
       "SELECT 1 /*! note */"
     ))
-    compat(Mysql, Seq("SELECT t.into FROM t", "SELECT 1 AS into", "SELECT copy.into FROM t AS copy", "SELECT name.into FROM t AS name"))
+    compat(Mysql, Seq("SELECT t.into FROM t", "SELECT copy.into FROM t AS copy", "SELECT name.into FROM t AS name"))
     // (b) quoted-identifier qualifier
     compat(Pg, Seq("SELECT \"t\".into FROM (SELECT 1 AS into) AS \"t\""))
     compat(Mysql, Seq("SELECT `t`.into FROM t"))
