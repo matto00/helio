@@ -1,0 +1,4 @@
+
+> helio@0.7.4 check:e2e-types
+> tsc --noEmit -p e2e/tsconfig.json
+

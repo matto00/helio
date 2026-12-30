@@ -95,4 +95,4 @@ rows. An unrecorded row stays unreported.
 
 `npm run selftest:dev-data` creates a throwaway cluster on a free port, applies the migrations and runs the real
 commands against it. It needs `initdb` and `psql` 16 or later, and a non-loopback IPv4 address (for the tunnel
-case). It never connects to 5432. CI runs it in the `frontend` job.
+case). It never connects to 5432. CI runs it in the `hygiene` job.

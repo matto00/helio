@@ -1,0 +1,44 @@
+
+> helio@0.7.4 selftest:ci-e2e-compile-cache
+> bash scripts/ci-e2e-compile-cache.selftest.sh
+
+ok   decide: 15 main files changed -> restore=true
+ok   decide: 16 main files changed -> restore=false
+ok   decide: 8 renames count as 16 files -> restore=false
+ok   decide: test sources do not count -> restore=true
+ok   decide: build definition backend/build.sbt -> restore=false
+ok   decide: build definition backend/project/Extra.scala -> restore=false
+ok   decide: build definition backend/project/plugins.sbt -> restore=false
+ok   decide: build definition backend/project/build.properties -> restore=false
+ok   decide: test weights beside the build definition -> restore=true
+ok   decide: shallow checkout with no parent commit -> restore=false
+ok   check: a whole restore is kept and names the restored key
+ok   check: no key and no target/out -> nothing arrived, nothing deleted
+ok   check: no matched key but target/out exists (no dangling link) -> thrown away with a warning
+ok   check: failed restore step -> thrown away with a warning
+ok   check: key but no target/out -> thrown away with a warning
+ok   check: key but no store -> thrown away with a warning
+ok   check: a link that points nowhere -> thrown away with a warning
+ok   check: outside CI without explicit roots -> refused, nothing deleted
+ok   check: outside CI with only one root -> refused, nothing deleted
+ok   check: on the runner, roots default to the checkout and $HOME -> thrown away with a warning
+ok   wiring: decide, restore, check all run before the backend starts
+ok   wiring: restore key equals backend-compile's
+ok   wiring: restore restore-keys equals backend-compile's
+ok   wiring: restore path equals backend-compile's
+ok   wiring: decide is skipped under caches-only
+ok   wiring: restore is skipped under caches-only and when decide says no
+ok   wiring: check is skipped under caches-only and when decide says no
+ok   wiring: a failed restore does not fail the job
+ok   wiring: a stuck download is bounded
+ok   wiring: check gets the matched key and the restore step's outcome
+ok   wiring: the action saves no backend compile entry
+ok   wiring: ci.yml job e2e checks out with fetch-depth 2
+ok   wiring: ci.yml job e2e-part checks out with fetch-depth 2
+ok   wiring: ci.yml job e2e-sweep checks out with fetch-depth 2
+ok   wiring: ci.yml job e2e-prod-build checks out with fetch-depth 2
+ok   wiring: e2e-slow.yml job sweep checks out with fetch-depth 2
+ok   wiring: e2e-slow.yml job e2e checks out with fetch-depth 2
+ok   wiring: e2e-slow.yml job e2e-prod-build checks out with fetch-depth 2
+ok   wiring: the jobs that run a backend were found
+ci-e2e-compile-cache selftest: all passed

@@ -1,8 +1,21 @@
 // One or more cases per rule. Each changes ONE fact of the passing world, so that only the named rule can stop it: the
 // mutation mode removes that rule and the same case must then answer "reuse".
-import { H, M, job } from "./fixture.mjs";
+import { H, M, job, jobList } from "./fixture.mjs";
 
 const unarchived = { path: "hel-999-done-but-unarchived", type: "tree", sha: "4".repeat(40) };
+
+/** The passing world turned into a `backend` PR that ran no frontend test. */
+export function backendOnly(w, files = [{ filename: "backend/src/main/scala/A.scala" }]) {
+  const branch = "task/backend/some-work/HEL-606";
+  w.branch = w.pulls[0].head.ref = w.runs[0].head_branch = branch;
+  w.compareMerge.files = files;
+  w.jobs = jobList(["hygiene", "backend-compile", "backend", "docker-image"]);
+}
+
+const previous = (change) => (w) => {
+  backendOnly(w);
+  change(w.previousRuns);
+};
 
 export const RULE_CASES = [
   ["R1", "switch set to off", (w) => (w.input.switchValue = "off"), /switched off/],
@@ -129,8 +142,8 @@ export const RULE_CASES = [
   [
     "R9",
     "one leg skipped",
-    (w) => (w.jobs.find((j) => j.name === "e2e (3)").conclusion = "skipped"),
-    /e2e \(3\) is skipped/,
+    (w) => (w.jobs.find((j) => j.name === "backend (3)").conclusion = "skipped"),
+    /backend \(3\) is skipped/,
   ],
   [
     "R9",
@@ -138,7 +151,82 @@ export const RULE_CASES = [
     (w) => (w.jobs = w.jobs.filter((j) => j.name !== "backend (4)")),
     /missing job backend \(4\)/,
   ],
-  ["R9", "an extra job", (w) => w.jobs.push(job("e2e (15)")), /unexpected job e2e \(15\)/],
+  ["R9", "an extra job", (w) => w.jobs.push(job("backend (15)")), /unexpected job backend \(15\)/],
+  [
+    "R9",
+    "a moved file's new name needed the frontend suite the run left out",
+    (w) =>
+      backendOnly(w, [
+        { filename: "frontend/src/A.ts", previous_filename: "backend/src/main/scala/A.scala" },
+        { filename: "backend/src/main/scala/B.scala" },
+      ]),
+    /job frontend is skipped, not success/,
+  ],
+  [
+    "R9",
+    "a moved file's old name needed the backend suite the run left out",
+    (w) => {
+      w.branch = w.pulls[0].head.ref = w.runs[0].head_branch = "task/frontend/some-work/HEL-606";
+      w.compareMerge.files = [
+        { filename: "frontend/src/A.ts", previous_filename: "backend/src/main/scala/A.scala" },
+      ];
+      w.jobs = jobList(["hygiene", "frontend", "frontend-jest"]);
+    },
+    /job backend(-compile)? is skipped, not success/,
+  ],
+  [
+    "R9",
+    "a selected job that was left out",
+    (w) => (w.jobs = jobList(["hygiene", "frontend", "frontend-jest", "backend-compile"])),
+    /is skipped, not success/,
+  ],
+  [
+    "R9",
+    "a docs PR whose job list ran hygiene",
+    (w) => {
+      backendOnly(w, [{ filename: "docs/a.md" }]);
+      w.branch = w.pulls[0].head.ref = w.runs[0].head_branch = "docs/some-page/HEL-606";
+    },
+    /job hygiene is success, not skipped/,
+  ],
+  [
+    "R9",
+    "one browser leg skipped",
+    (w) => {
+      w.jobs = [...w.jobs.filter((j) => j.name !== "e2e"), job("e2e (1)"), job("e2e (2)")];
+    },
+    /missing job e2e \(3\)/,
+  ],
+  [
+    "R11",
+    "the previous tip is red",
+    previous((runs) => (runs[0].conclusion = "failure")),
+    /left out frontend and main's previous tip concluded failure/,
+  ],
+  [
+    "R11",
+    "the previous tip was cancelled",
+    previous((runs) => (runs[0].conclusion = "cancelled")),
+    /concluded cancelled/,
+  ],
+  [
+    "R11",
+    "the previous tip has no run",
+    previous((runs) => runs.splice(0)),
+    /previous tip has no CI run/,
+  ],
+  [
+    "R11",
+    "the previous tip is still running",
+    previous((runs) => Object.assign(runs[0], { status: "in_progress", conclusion: null })),
+    /still in_progress/,
+  ],
+  [
+    "R11",
+    "a newer run of the previous tip failed",
+    previous((runs) => runs.push({ ...runs[0], id: runs[0].id + 1, conclusion: "failure" })),
+    /concluded failure/,
+  ],
   [
     "R9",
     "a main-only job that ran",

@@ -2,8 +2,9 @@
 
 The production backend image is the repository's root `Dockerfile` (a two-stage build: an `sbt assembly` fat jar in a
 `builder` stage, copied into a slim JRE `runtime` stage). CD builds and pushes it on a release tag
-(`.github/workflows/cd-backend.yml`, see `deployment.md`); the CI `docker-image` job builds it on every PR so a Dockerfile
-break fails the PR instead of the release.
+(`.github/workflows/cd-backend.yml`, see `deployment.md`); the CI `docker-image` job builds it on every PR that runs
+the backend suite (a `Dockerfile` change always does; see `ci-suites.md`) so a Dockerfile break fails the PR instead of
+the release.
 
 ## Build it
 

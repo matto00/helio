@@ -6,13 +6,14 @@
 # any of the git push / git tag / gh release create commands, and without
 # prompting for confirmation.
 #
-# The commit needs a green nightly browser result (scripts/release/require-nightly.mjs, HEL-2306), also under
-# DRY_RUN. SKIP_NIGHTLY_CHECK="<reason>" goes on without one and says so.
+# The commit must be the merge of a green `rc/<next version>/HEL-N` pull request
+# (scripts/release/require-rc.mjs, HEL-2334), also under DRY_RUN.
+# SKIP_RC_CHECK="<reason>" goes on without one and says so.
 #
-# Set RELEASE_HEADLINE to prepend hand-written prose above the generated
-# changelog (a title line, then any explanatory paragraphs). Use this when a
-# release needs narrative -- a diagnostic build, an incident fix, a milestone.
-# It exists so there is never a reason to hand-roll `git tag -a -m`: doing that
+# The prose above the generated changelog (a title line, then any explanatory
+# paragraphs) is docs/releases/v<x.y.z>.md as committed in the released commit;
+# set RELEASE_HEADLINE to use other text instead. Either way there is never a
+# reason to hand-roll `git tag -a -m`: doing that
 # skips the release-branch fast-forward and the GitHub Release, which is how
 # v0.7.8-v0.7.11 ended up tagged and deployed but absent from the Releases
 # page with release/v0.7 left 26 commits behind main.
@@ -53,12 +54,19 @@ TARGET=$(git rev-parse origin/main)
 SHA8=$(git rev-parse --short=8 origin/main)
 RANGE=$([ -n "$BASE" ] && echo "${BASE}..${TARGET}" || echo "$TARGET")
 
+HEADLINE="${RELEASE_HEADLINE:-}"
+if [ -z "$HEADLINE" ]; then
+  # Read from the commit that is tagged, not from the working tree. A commit
+  # released under SKIP_RC_CHECK may have no such file.
+  HEADLINE=$(git show "${TARGET}:docs/releases/${NEXT}.md" 2>/dev/null || true)
+fi
+
 NOTES=$(mktemp)
 {
   echo "## ${NEXT}"
   echo
-  if [ -n "${RELEASE_HEADLINE:-}" ]; then
-    printf '%s\n' "$RELEASE_HEADLINE"
+  if [ -n "$HEADLINE" ]; then
+    printf '%s\n' "$HEADLINE"
     echo
   fi
   echo "Released from \`${SHA8}\`."
@@ -81,9 +89,10 @@ EOF
 cat "$NOTES"
 echo
 
-# HEL-2306: only a commit the nightly browser checks passed on is released. SKIP_NIGHTLY_CHECK="<reason>" overrides.
-step "checking the nightly browser result of $SHA8"
-if ! node "$(dirname "$0")/require-nightly.mjs" "$TARGET"; then
+# HEL-2334: only a commit that passed every test through a merged rc/ pull request is released.
+# SKIP_RC_CHECK="<reason>" overrides.
+step "checking the rc pull request of $SHA8"
+if ! node "$(dirname "$0")/require-rc.mjs" "$TARGET" "$NEXT"; then
   rm -f "$NOTES"
   exit 1
 fi

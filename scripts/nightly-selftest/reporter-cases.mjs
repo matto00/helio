@@ -5,13 +5,14 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "../ci-main-reuse-selftest/harness.mjs";
-import { at, load, REPO_ROOT } from "./subject.mjs";
+import { at, load, REPO_ROOT, resolvePackage } from "./subject.mjs";
 
 function planted(mode, list = false) {
   const output = mkdtempSync(join(tmpdir(), "nightly-planted-"));
   const done = spawnSync(
-    join(REPO_ROOT, "node_modules/.bin/playwright"),
+    process.execPath,
     [
+      resolvePackage("@playwright/test/cli"),
       "test",
       "-c",
       "scripts/nightly-selftest/reporter-fixture/playwright.config.mjs",

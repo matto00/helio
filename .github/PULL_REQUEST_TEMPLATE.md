@@ -2,6 +2,12 @@
 
 <!-- What does this PR do and why? Link the Linear ticket if applicable (e.g. HEL-N). -->
 
+<!--
+Which tests CI runs comes from the branch name (CONTRIBUTING.md, "Branch names and test suites").
+A `full-test` branch must say which fault only the browser tests can catch. Add this line outside the comment:
+Full-test reason: <which fault only the browser tests can catch>
+-->
+
 ## Changes
 
 <!-- Bullet list of what changed. -->

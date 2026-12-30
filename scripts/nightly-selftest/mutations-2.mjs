@@ -1,12 +1,112 @@
 // More rules, same shape as mutations.mjs: [rule, file, text in it, what replaces it, a case that must go red].
 const F = "scripts/nightly/flaky.mjs";
 const L = "scripts/nightly/linear.mjs";
-const Q = "scripts/release/require-nightly.mjs";
 const T = "scripts/nightly/tickets.mjs";
 const X = "scripts/nightly/text.mjs";
+const Q = "scripts/release/require-rc.mjs";
+const C = "scripts/release/cut-release.sh";
+const W = ".github/workflows/e2e-slow.yml";
 const RECORDED = "tickets: a run already recorded";
 
 export const MORE_MUTATIONS = [
+  [
+    "a forgiven browser job is found",
+    W,
+    `  e2e:\n    needs: decide\n`,
+    `  e2e:\n    continue-on-error: true\n    needs: decide\n`,
+    "structure: no job forgives",
+  ],
+  [
+    "a forgiven result job is found",
+    W,
+    `  nightly-result:\n`,
+    `  nightly-result:\n    continue-on-error: true\n`,
+    "structure: no job forgives",
+  ],
+  [
+    "a finished run is needed",
+    Q,
+    `if (found.status !== "completed")`,
+    `if (false)`,
+    "release: the newest run is unfinished",
+  ],
+  [
+    "a green run is needed",
+    Q,
+    `if (found.conclusion !== "success")`,
+    `if (false)`,
+    "release: the newest run is red",
+  ],
+  [
+    "unreadable refuses",
+    Q,
+    "return { ok: false, text: `the records could not",
+    "return { ok: true, text: `the records could not",
+    "release: GitHub cannot be read",
+  ],
+  [
+    "the tree must be the tested one",
+    Q,
+    `if (found.head_commit?.tree_id !== (await facts.tree()))`,
+    `if (false)`,
+    "release: the tree differs",
+  ],
+  [
+    "main must not have moved",
+    Q,
+    `if ((await facts.headCompare())?.behind_by !== 0)`,
+    `if (false)`,
+    "release: main moved",
+  ],
+  [
+    "no retargeted PR",
+    Q,
+    `if (moved) return`,
+    `if (false) return`,
+    "release: the PR was retargeted",
+  ],
+  [
+    "the branch is the next version's",
+    Q,
+    `if (!head.ref.startsWith(wanted))`,
+    `if (false)`,
+    "release: the rc branch is for another version",
+  ],
+  [
+    "every browser job ran",
+    Q,
+    `browserAsSelected: true,`,
+    `browserAsSelected: false,`,
+    "release: the whole browser suite",
+  ],
+  [
+    "the old override is refused",
+    Q,
+    `if (env.SKIP_NIGHTLY_CHECK !== undefined) {`,
+    `if (false) {`,
+    "release: SKIP_NIGHTLY_CHECK",
+  ],
+  [
+    "a blank override refuses",
+    Q,
+    `if (reason === "") {`,
+    `if (reason === null) {`,
+    "release: an empty or blank override",
+  ],
+  [
+    "cut-release asks",
+    C,
+    `if ! node "$(dirname "$0")/require-rc.mjs" "$TARGET" "$NEXT"; then`,
+    `if false; then`,
+    "release: cut-release.sh DRY_RUN prints",
+  ],
+  [
+    "the notes come from the commit",
+    C,
+    `git show "\${TARGET}:docs/releases/\${NEXT}.md" 2>/dev/null`,
+    `cat "docs/releases/\${NEXT}.md" 2>/dev/null`,
+    "release: cut-release.sh DRY_RUN goes on when green",
+  ],
   [
     "the gather job outlives its budgets",
     "scripts/nightly/gather.mjs",
@@ -21,7 +121,6 @@ export const MORE_MUTATIONS = [
     `timeout-minutes: 12`,
     "structure: gather's job limit",
   ],
-  ["the refusal says how long", Q, `about 20 minutes`, `about 30 minutes`, "release: red refuses"],
   ["a filed run is not filed again", T, `if (same) return`, `if (same && !same) return`, RECORDED],
   [
     "the date alone records nothing",
@@ -67,27 +166,6 @@ export const MORE_MUTATIONS = [
     `t.id === issueId && matches(t)`,
     `t.id === issueId`,
     "linear: the lost-answer lookup of a comment",
-  ],
-  [
-    "the workflow is looked up from the root",
-    Q,
-    `"ls-tree", "--full-tree", sha`,
-    `"ls-tree", sha`,
-    "release: started in a subfolder",
-  ],
-  [
-    "text after the job's name still counts",
-    Q,
-    "${RESULT_JOB}:(\\\\s|$)",
-    "${RESULT_JOB}:\\\\s*$",
-    "release: a comment after the job's name",
-  ],
-  [
-    "the pattern finds the real job line",
-    Q,
-    "`^  ${RESULT_JOB}:",
-    "`^ ${RESULT_JOB}:",
-    "release: the real workflow file",
   ],
   [
     "each run once",

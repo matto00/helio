@@ -1,0 +1,173 @@
+ok   branch: feature/frontend/some-description/HEL-123 is frontend
+ok   branch: task/frontend/some-description/HEL-123 is frontend
+ok   branch: bug/backend/some-description/HEL-1 is backend
+ok   branch: task/full-test/branch-suite-selection/HEL-2334 is full-test
+ok   branch: task/frontend/some-description/hel-123 is frontend
+ok   branch: bug/some-description/HEL-1 is both
+ok   branch: feature/incremental-source-sync/HEL-606 is both
+ok   branch: docs/update-some-doc/HEL-123 is docs
+ok   branch: rc/0.11.0/HEL-2400 is rc
+ok   branch: dependabot/npm_and_yarn/x is both
+ok   branch: dependabot/npm_and_yarn/frontend/react-19.2.0 is both
+ok   branch: stack/STACK-3/a1/HEL-1 is both
+ok   branch: revert-1622-task/x/HEL-1 is both
+ok   branch: task/x is both
+ok   branch: main-fix is both
+ok   branch: an rc name carries its version
+ok   branch: task/frontned/some-description/HEL-1 is red and lists the valid forms
+ok   branch: task/frontend/some-description/more/HEL-1 is red and lists the valid forms
+ok   branch: bug/some/description/HEL-1 is red and lists the valid forms
+ok   branch: task/frontend/HEL-1 is red and lists the valid forms
+ok   branch: task/full-test/HEL-1 is red and lists the valid forms
+ok   branch: task/frontend/some-description is red and lists the valid forms
+ok   branch: feature/backend/some-description/TICKET-1 is red and lists the valid forms
+ok   branch: docs/HEL-1 is red and lists the valid forms
+ok   branch: docs/frontend/some-description/HEL-1 is red and lists the valid forms
+ok   branch: docs/some-description is red and lists the valid forms
+ok   branch: rc/0.11/HEL-1 is red and lists the valid forms
+ok   branch: rc/v0.11.0/HEL-1 is red and lists the valid forms
+ok   branch: rc/0.11.0 is red and lists the valid forms
+ok   branch: rc/0.11.0/notes/HEL-1 is red and lists the valid forms
+ok   reason: found in "Full-test reason: it replaces the sign-in library"
+ok   reason: found in "## Notes\r\nFull-test reason: routing changes\r\nmore"
+ok   reason: found in "<!-- Full-test reason: x -->\nFull-test reason: new server jar"
+ok   reason: found in "full-test reason:  the CI setup changes "
+ok   reason: none in ""
+ok   reason: none in null
+ok   reason: none in "a body with no such line"
+ok   reason: none in "Full-test reason:"
+ok   reason: none in "Full-test reason:   "
+ok   reason: none in "Full-test reason: <which fault only the browser tests can catch>"
+ok   reason: none in "Full-test reason: none"
+ok   reason: none in "Full-test reason: N/A"
+ok   reason: none in "Full-test reason: to be safe"
+ok   reason: none in "Full-test reason: To be safe."
+ok   reason: none in "<!-- Full-test reason: the sign-in library -->"
+ok   reason: none in "<!--\nFull-test reason: the sign-in library\n-->"
+ok   reason: none in "<!-- unclosed\nFull-test reason: the sign-in library"
+ok   reason: none in "`Full-test reason: <text>`"
+ok   paths: docs/user-reference-inventory.md -> backend
+ok   paths: docs/helio-mcp-npm.md -> frontend
+ok   paths: docs/ci-suites.md -> documentation
+ok   paths: docs/releases/v0.11.0.md -> documentation
+ok   paths: CONTRIBUTING.md -> documentation
+ok   paths: CLAUDE.md -> documentation
+ok   paths: README.md -> documentation
+ok   paths: openspec/changes/x/design.md -> documentation
+ok   paths: openspec/changes/x/evidence/run.txt -> documentation
+ok   paths: backend/src/main/scala/com/helio/domain/panels/FormPanel.scala -> backend+frontend
+ok   paths: backend/src/main/scala/com/helio/domain/steps/CastStep.scala -> backend+frontend
+ok   paths: backend/src/main/scala/com/helio/domain/steps/ANewStep.scala -> backend+frontend
+ok   paths: backend/src/main/scala/com/helio/app/Main.scala -> backend
+ok   paths: backend/build.sbt -> backend
+ok   paths: backend/README.md -> backend
+ok   paths: Dockerfile -> backend
+ok   paths: .dockerignore -> backend
+ok   paths: frontend/src/app/App.tsx -> frontend
+ok   paths: frontend/src/README.md -> frontend
+ok   paths: e2e/hel503-palette-global-resource-search.spec.ts -> frontend
+ok   paths: playwright.config.ts -> frontend
+ok   paths: playwright.regression.config.ts -> frontend
+ok   paths: helio-mcp/src/server.ts -> backend+frontend
+ok   paths: helio-mcp/package.json -> frontend
+ok   paths: helio-mcp/README.md -> frontend
+ok   paths: .github/workflows/ci.yml -> backend+frontend
+ok   paths: scripts/e2e-shard.mjs -> backend+frontend
+ok   paths: schemas/panels/panel.schema.json -> backend+frontend
+ok   paths: shared-test-fixtures/layout-validity.json -> backend+frontend
+ok   paths: infra/deploy-backend.sh -> backend+frontend
+ok   paths: .claude/skills/helio-env-vars/SKILL.md -> backend+frontend
+ok   paths: .claude/commands/release.md -> backend+frontend
+ok   paths: .husky/pre-commit -> backend+frontend
+ok   paths: package.json -> backend+frontend
+ok   paths: tsconfig.json -> backend+frontend
+ok   paths: test-rules.json -> backend+frontend
+ok   paths: something-new/file.txt -> backend+frontend
+ok   paths: new-root-file -> backend+frontend
+ok   drift: every tracked top-level entry is named in the map
+ok   drift: every file or directory a test names maps to that test's suite
+ok   drift: dropping frontend from backend/src/main/scala/com/helio/domain/steps/ is found
+ok   drift: dropping backend from helio-mcp/src/ is found
+ok   drift: dropping backend from docs/user-reference-inventory.md is found
+ok   drift: dropping frontend from docs/helio-mcp-npm.md is found
+ok   drift: dropping backend from shared-test-fixtures/ is found
+ok   drift: a mention needs its entry on the reviewed list
+ok   part: an edited spec runs with its area
+ok   part: a label adds its area
+ok   part: other labels are ignored
+ok   part: a helper runs its users only
+ok   part: a helper reaches users through others
+ok   part: a suite helper runs its users and their areas
+ok   part: a fixture runs the files that name it
+ok   part: the config runs all files
+ok   part: a setup file the config loads runs all
+ok   part: a file the setup loads runs all
+ok   part: the fonts server runs all
+ok   part: a fonts fixture runs all
+ok   part: the build guard selects prod_build only
+ok   part: a DB guard selftest selects prod_build
+ok   part: the DB guard probe selects prod_build
+ok   part: the DB guard script selects prod_build
+ok   part: files on the short list add nothing
+ok   part: a helper only a device plan uses adds nothing
+ok   part: a deleted helper adds nothing
+ok   part: an unused support file is red and named
+ok   part: nothing outside e2e/ is read, however a helper names it
+ok   part: an unknown area label is red
+ok   part: a new spec file without a row is red
+ok   part: a removed spec file that keeps its row is red
+ok   part: a removed spec file without a row adds nothing
+ok   part: a missing row on an untouched file does not stop the PR
+ok   part: an asked part that needs a missing row is red
+ok   part: an asked part with no runnable file is red
+ok   part: groups are the weighted time over 1200 s, 1 to 17, never more than the files
+ok   part: the result carries its groups
+ok   areas: the list is read, and bad rows throw
+ok   areas: the whole-list check names missing rows, extra rows, order and the area count
+ok   plan: every path the sbt hang selftest covers adds the backend suite
+ok   plan: docs
+ok   plan: frontend
+ok   plan: frontend, backend files
+ok   plan: backend
+ok   plan: backend, frontend files
+ok   plan: backend with openspec files
+ok   plan: no suite
+ok   plan: dependabot
+ok   plan: stack
+ok   plan: full-test
+ok   plan: rc
+ok   plan: frontend with a part
+ok   plan: backend with a part that holds a prod-build test
+ok   plan: the build guard alone
+ok   plan: a push to main runs hygiene, frontend and backend, whatever changed
+ok   plan: no part leaves the part outputs empty
+ok   plan: a file moved out of backend/ on docs/x/HEL-1
+ok   plan: a file moved out of backend/ on task/frontend/x/HEL-1
+ok   plan: an empty file list is red
+ok   plan: no file list is red
+ok   plan: a README outside docs on docs/ is red
+ok   plan: a skill on docs/ is red
+ok   plan: a test-read page on docs/ is red
+ok   plan: a browser label on docs/ is red
+ok   plan: full-test without a reason is red
+ok   plan: rc without its notes is red
+ok   plan: rc whose notes are deleted is red
+ok   plan: an unknown label on full-test is red
+ok   plan: a new spec without a row on full-test is red
+ok   plan: a malformed name is red
+ok   inputs: a rename counts under both names, a deletion counts
+ok   inputs: a failed git read is an error
+ok   inputs: labels and body come from the pull request's own record
+ok   cli: a push writes every output
+ok   cli: a pull request whose files cannot be read is red and writes nothing
+ok   cli: plan prints the outputs for a list of files
+ok   cli: an unknown suite is red and lists the valid forms
+ok   cli: nothing select loads imports a package
+ok   reader: a browser-test file and the config are read
+ok   reader: a name that climbs out of e2e/ with `..` is refused
+ok   reader: a symlinked file that leads out of e2e/ is refused
+FAIL reader: a symlinked folder is neither walked nor read through: Expected values to be strictly deep-equal:
+ok   reader: an env file is refused by its name, an example is not
+ok   reader: the drift finder opens only the tracked test files
+ok   reader: a path a test names is only looked up, never opened
+ci-select selftest: 171 passed, 1 failed, 172 total

@@ -21,7 +21,7 @@ context: |
   ## Conventions
 
   - Commit prefix: `HEL-N Description`
-  - Branch format: `[feature|task|bug]/[3-5-word-description]/[ticket-id]`
+  - Branch names pick the CI suites: follow CONTRIBUTING.md, "Branch names and test suites"
   - Zero-warnings ESLint policy; Prettier formatting enforced by Husky pre-commit hook
   - No `any` in TypeScript without documented justification
   - Backend: no blocking operations in Akka execution context

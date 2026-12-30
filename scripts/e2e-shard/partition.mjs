@@ -49,6 +49,31 @@ export function resolveWeights(files, table) {
   return { weights, defaulted: defaulted.sort(), stale };
 }
 
+/** HEL-2334: the files a run shards. `part` is the chosen list, or null for the whole suite. */
+export function choosePart(discovered, part) {
+  if (part === null) return { files: discovered, undiscovered: [] };
+  const files = discovered.filter((f) => part.includes(f));
+  const undiscovered = part.filter((f) => !discovered.includes(f));
+  if (files.length === 0)
+    throw new Error(`no file of the part is a test Playwright discovers: ${part.join(", ")}`);
+  return { files, undiscovered };
+}
+
+/** The part from `E2E_PART_FILES` (a JSON list), or null. The `e2e-part` job must have one. */
+export function partFromEnv(env) {
+  const raw = env.E2E_PART_FILES ?? "";
+  if (raw === "" && env.GITHUB_JOB !== "e2e-part") return null;
+  let list;
+  try {
+    list = JSON.parse(raw);
+  } catch {
+    list = undefined;
+  }
+  if (!Array.isArray(list) || list.length === 0)
+    throw new Error(`E2E_PART_FILES is not a list of spec files: "${raw}"`);
+  return list;
+}
+
 /** LPT: sort by (-weight, path), give each to the least-loaded leg (ties: lowest index). */
 export function partition(files, weights, count) {
   const legs = Array.from({ length: count }, () => ({ files: [], load: 0 }));

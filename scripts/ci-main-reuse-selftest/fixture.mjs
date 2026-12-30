@@ -12,26 +12,59 @@ const OPENSPEC_TREE = "1111111111111111111111111111111111111111";
 const CHANGES_TREE = "2222222222222222222222222222222222222222";
 
 const range = (from, n) => Array.from({ length: n }, (_, i) => from + i);
-const MATRICES = { "frontend-jest": range(1, 3), backend: range(0, 5), e2e: range(1, 14) };
-const PLAIN = ["frontend", "backend-compile", "security", "e2e-prod-build", "docker-image"];
+const MATRICES = {
+  "frontend-jest": range(1, 3),
+  backend: range(0, 5),
+  e2e: range(1, 14),
+  "e2e-sweep": range(1, 3),
+};
+const ALWAYS = ["select", "security", "ci-complete"];
+const PLAIN = [
+  "hygiene",
+  "docs-checks",
+  "frontend",
+  "backend-compile",
+  "docker-image",
+  "e2e-prod-build",
+];
+const PART_MATRIX = "${{ fromJSON(needs.select.outputs.part_shards) }}";
 
 export const CI_YAML = [
   "jobs:",
-  ...[...PLAIN, "ci-complete"].map((id) => `  ${id}: {}`),
+  ...[...ALWAYS, ...PLAIN].map((id) => `  ${id}: {}`),
   ...Object.entries(MATRICES).map(
     ([id, legs]) => `  ${id}: { strategy: { matrix: { shard: [${legs.join(", ")}] } } }`,
   ),
+  `  e2e-part: { strategy: { matrix: { shard: "${PART_MATRIX}" } } }`,
   "  reuse: {}",
   "  main-caches: {}",
 ].join("\n");
 
-export const JOB_NAMES = [
-  ...PLAIN,
-  "ci-complete",
-  ...Object.entries(MATRICES).flatMap(([id, legs]) => legs.map((n) => `${id} (${n})`)),
-];
-
 const job = (name, conclusion = "success") => ({ name, status: "completed", conclusion });
+
+export const legsOf = (id) => MATRICES[id].map((n) => `${id} (${n})`);
+
+/** The job list of a PR run in which the jobs `ran` ran (all legs) and every other job was skipped. */
+export function jobList(ran) {
+  return [
+    ...[...ALWAYS, ...ran].flatMap((id) =>
+      MATRICES[id] ? legsOf(id).map((name) => job(name)) : [job(id)],
+    ),
+    ...[...PLAIN, ...Object.keys(MATRICES), "e2e-part"]
+      .filter((id) => !ran.includes(id))
+      .map((id) => job(id, "skipped")),
+  ];
+}
+
+// What the passing world's PR (frontend and backend, no browser test) runs.
+export const BOTH_JOBS = [
+  "hygiene",
+  "frontend",
+  "frontend-jest",
+  "backend-compile",
+  "backend",
+  "docker-image",
+];
 
 export function world() {
   return {
@@ -93,7 +126,20 @@ export function world() {
         head_repository: { full_name: REPO },
       },
     ],
-    jobs: JOB_NAMES.map((name) => job(name)),
+    jobs: jobList(BOTH_JOBS),
+    // The push run of main's previous tip.
+    previousRuns: [
+      {
+        id: RUN_ID - 100,
+        path: ".github/workflows/ci.yml",
+        event: "push",
+        status: "completed",
+        conclusion: "success",
+        head_branch: "main",
+        head_sha: P,
+        head_repository: { full_name: REPO },
+      },
+    ],
   };
 }
 
@@ -101,10 +147,16 @@ export { job };
 
 export function clientFor(w) {
   const calls = [];
+  // `w.branch` is the PR's head branch: not read from `w.pulls`, which a case may make lag.
+  const branch = w.branch ?? BRANCH;
   const routes = {
     [`commits/${M}/pulls?per_page=100`]: () => w.pulls,
-    [`pulls?head=${encodeURIComponent(`matto00:${BRANCH}`)}&state=all&per_page=100`]: () =>
+    [`pulls?head=${encodeURIComponent(`matto00:${branch}`)}&state=all&per_page=100`]: () =>
       w.branchPulls,
+    [`actions/workflows/ci.yml/runs?head_sha=${P}&event=push&per_page=100`]: () => ({
+      total_count: w.previousRuns.length,
+      workflow_runs: w.previousRuns,
+    }),
     "pulls/1595": () => w.record,
     "issues/1595/events?per_page=100": () => w.events,
     [`compare/${P}...${H}?per_page=1`]: () => w.compareHead,

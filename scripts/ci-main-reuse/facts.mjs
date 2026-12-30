@@ -1,5 +1,8 @@
 // The records the rules read, each fetched once. Only run, job, pull request, issue event, commit, tree and compare
 // records are used: GitHub writes them, a pull request cannot. Anything missing or possibly truncated throws.
+import { classifyBranch } from "../ci-select/branch.mjs";
+import { suiteFlags } from "../ci-select/plan.mjs";
+
 export const WORKFLOW_PATH = ".github/workflows/ci.yml";
 const PAGE = 100;
 const LAG_STEP_MS = 10000;
@@ -118,6 +121,36 @@ export function createFacts(input, client, sleep) {
     return newest;
   });
 
+  // What `select` asked of the PR run, worked out again from the branch name and the merged files. A cut file list is
+  // refused by R7. `select` and this read the same two trees' difference (R5, R6).
+  const selection = once(async () => {
+    const files = (await mergeCompare())?.files;
+    if (!Array.isArray(files) || files.length === 0) throw new Error("no file list to select from");
+    const { kind } = classifyBranch((await pr()).head.ref);
+    const names = files.flatMap((f) => [f.filename, f.previous_filename].filter(Boolean));
+    return suiteFlags(kind, names);
+  });
+
+  // The newest push run of ci.yml on main's previous tip.
+  const previousRun = once(async () => {
+    const before = P();
+    const answer = await client.get(
+      `actions/workflows/ci.yml/runs?head_sha=${before}&event=push&per_page=${PAGE}`,
+    );
+    const runs = list(answer?.workflow_runs, "workflow runs of the previous tip");
+    if (answer.total_count !== runs.length) throw new Error("truncated run list");
+    return runs
+      .filter(
+        (r) =>
+          r.path === WORKFLOW_PATH &&
+          r.event === "push" &&
+          r.head_sha === before &&
+          r.head_branch === "main" &&
+          r.head_repository?.full_name === input.repository,
+      )
+      .sort((a, b) => b.id - a.id)[0];
+  });
+
   const jobs = once(async () => {
     const { id } = await run();
     const answer = await client.get(`actions/runs/${id}/jobs?filter=latest&per_page=${PAGE}`);
@@ -138,6 +171,8 @@ export function createFacts(input, client, sleep) {
     tree,
     openspecChanges,
     run,
+    selection,
+    previousRun,
     jobs,
   };
 }

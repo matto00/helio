@@ -1,0 +1,156 @@
+FAIL branch: feature/frontend/some-description/HEL-123 is frontend: not implemented: classifyBranch
+FAIL branch: task/frontend/some-description/HEL-123 is frontend: not implemented: classifyBranch
+FAIL branch: bug/backend/some-description/HEL-1 is backend: not implemented: classifyBranch
+FAIL branch: task/full-test/branch-suite-selection/HEL-2334 is full-test: not implemented: classifyBranch
+FAIL branch: task/frontend/some-description/hel-123 is frontend: not implemented: classifyBranch
+FAIL branch: bug/some-description/HEL-1 is both: not implemented: classifyBranch
+FAIL branch: feature/incremental-source-sync/HEL-606 is both: not implemented: classifyBranch
+FAIL branch: docs/update-some-doc/HEL-123 is docs: not implemented: classifyBranch
+FAIL branch: rc/0.11.0/HEL-2400 is rc: not implemented: classifyBranch
+FAIL branch: dependabot/npm_and_yarn/x is both: not implemented: classifyBranch
+FAIL branch: dependabot/npm_and_yarn/frontend/react-19.2.0 is both: not implemented: classifyBranch
+FAIL branch: stack/STACK-3/a1/HEL-1 is both: not implemented: classifyBranch
+FAIL branch: revert-1622-task/x/HEL-1 is both: not implemented: classifyBranch
+FAIL branch: task/x is both: not implemented: classifyBranch
+FAIL branch: main-fix is both: not implemented: classifyBranch
+FAIL branch: an rc name carries its version: not implemented: classifyBranch
+FAIL branch: task/frontned/some-description/HEL-1 is red and lists the valid forms: The validation function is expected to return "true". Received false
+FAIL branch: task/frontend/some-description/more/HEL-1 is red and lists the valid forms: The validation function is expected to return "true". Received false
+FAIL branch: bug/some/description/HEL-1 is red and lists the valid forms: The validation function is expected to return "true". Received false
+FAIL branch: task/frontend/HEL-1 is red and lists the valid forms: The validation function is expected to return "true". Received false
+FAIL branch: task/full-test/HEL-1 is red and lists the valid forms: The validation function is expected to return "true". Received false
+FAIL branch: task/frontend/some-description is red and lists the valid forms: The validation function is expected to return "true". Received false
+FAIL branch: feature/backend/some-description/TICKET-1 is red and lists the valid forms: The validation function is expected to return "true". Received false
+FAIL branch: docs/HEL-1 is red and lists the valid forms: The validation function is expected to return "true". Received false
+FAIL branch: docs/frontend/some-description/HEL-1 is red and lists the valid forms: The validation function is expected to return "true". Received false
+FAIL branch: docs/some-description is red and lists the valid forms: The validation function is expected to return "true". Received false
+FAIL branch: rc/0.11/HEL-1 is red and lists the valid forms: The validation function is expected to return "true". Received false
+FAIL branch: rc/v0.11.0/HEL-1 is red and lists the valid forms: The validation function is expected to return "true". Received false
+FAIL branch: rc/0.11.0 is red and lists the valid forms: The validation function is expected to return "true". Received false
+FAIL branch: rc/0.11.0/notes/HEL-1 is red and lists the valid forms: The validation function is expected to return "true". Received false
+FAIL reason: found in "Full-test reason: it replaces the sign-in library": not implemented: fullTestReason
+FAIL reason: found in "## Notes\r\nFull-test reason: routing changes\r\nmore": not implemented: fullTestReason
+FAIL reason: found in "<!-- Full-test reason: x -->\nFull-test reason: new server jar": not implemented: fullTestReason
+FAIL reason: found in "full-test reason:  the CI setup changes ": not implemented: fullTestReason
+FAIL reason: none in "": not implemented: fullTestReason
+FAIL reason: none in null: not implemented: fullTestReason
+FAIL reason: none in "a body with no such line": not implemented: fullTestReason
+FAIL reason: none in "Full-test reason:": not implemented: fullTestReason
+FAIL reason: none in "Full-test reason:   ": not implemented: fullTestReason
+FAIL reason: none in "Full-test reason: <which fault only the browser tests can catch>": not implemented: fullTestReason
+FAIL reason: none in "Full-test reason: none": not implemented: fullTestReason
+FAIL reason: none in "Full-test reason: N/A": not implemented: fullTestReason
+FAIL reason: none in "Full-test reason: to be safe": not implemented: fullTestReason
+FAIL reason: none in "Full-test reason: To be safe.": not implemented: fullTestReason
+FAIL reason: none in "<!-- Full-test reason: the sign-in library -->": not implemented: fullTestReason
+FAIL reason: none in "<!--\nFull-test reason: the sign-in library\n-->": not implemented: fullTestReason
+FAIL reason: none in "<!-- unclosed\nFull-test reason: the sign-in library": not implemented: fullTestReason
+FAIL reason: none in "`Full-test reason: <text>`": not implemented: fullTestReason
+FAIL paths: docs/user-reference-inventory.md -> backend: not implemented: suitesFor
+FAIL paths: docs/helio-mcp-npm.md -> frontend: not implemented: suitesFor
+FAIL paths: docs/ci-suites.md -> documentation: not implemented: suitesFor
+FAIL paths: docs/releases/v0.11.0.md -> documentation: not implemented: suitesFor
+FAIL paths: CONTRIBUTING.md -> documentation: not implemented: suitesFor
+FAIL paths: CLAUDE.md -> documentation: not implemented: suitesFor
+FAIL paths: README.md -> documentation: not implemented: suitesFor
+FAIL paths: openspec/changes/x/design.md -> documentation: not implemented: suitesFor
+FAIL paths: openspec/changes/x/evidence/run.txt -> documentation: not implemented: suitesFor
+FAIL paths: backend/src/main/scala/com/helio/domain/panels/FormPanel.scala -> backend+frontend: not implemented: suitesFor
+FAIL paths: backend/src/main/scala/com/helio/domain/steps/CastStep.scala -> backend+frontend: not implemented: suitesFor
+FAIL paths: backend/src/main/scala/com/helio/domain/steps/ANewStep.scala -> backend+frontend: not implemented: suitesFor
+FAIL paths: backend/src/main/scala/com/helio/app/Main.scala -> backend: not implemented: suitesFor
+FAIL paths: backend/build.sbt -> backend: not implemented: suitesFor
+FAIL paths: backend/README.md -> backend: not implemented: suitesFor
+FAIL paths: Dockerfile -> backend: not implemented: suitesFor
+FAIL paths: .dockerignore -> backend: not implemented: suitesFor
+FAIL paths: frontend/src/app/App.tsx -> frontend: not implemented: suitesFor
+FAIL paths: frontend/src/README.md -> frontend: not implemented: suitesFor
+FAIL paths: e2e/hel503-palette-global-resource-search.spec.ts -> frontend: not implemented: suitesFor
+FAIL paths: playwright.config.ts -> frontend: not implemented: suitesFor
+FAIL paths: playwright.regression.config.ts -> frontend: not implemented: suitesFor
+FAIL paths: helio-mcp/src/server.ts -> backend+frontend: not implemented: suitesFor
+FAIL paths: helio-mcp/package.json -> frontend: not implemented: suitesFor
+FAIL paths: helio-mcp/README.md -> frontend: not implemented: suitesFor
+FAIL paths: .github/workflows/ci.yml -> backend+frontend: not implemented: suitesFor
+FAIL paths: scripts/e2e-shard.mjs -> backend+frontend: not implemented: suitesFor
+FAIL paths: schemas/panels/panel.schema.json -> backend+frontend: not implemented: suitesFor
+FAIL paths: shared-test-fixtures/layout-validity.json -> backend+frontend: not implemented: suitesFor
+FAIL paths: infra/deploy-backend.sh -> backend+frontend: not implemented: suitesFor
+FAIL paths: .claude/skills/helio-env-vars/SKILL.md -> backend+frontend: not implemented: suitesFor
+FAIL paths: .claude/commands/release.md -> backend+frontend: not implemented: suitesFor
+FAIL paths: .husky/pre-commit -> backend+frontend: not implemented: suitesFor
+FAIL paths: package.json -> backend+frontend: not implemented: suitesFor
+FAIL paths: tsconfig.json -> backend+frontend: not implemented: suitesFor
+FAIL paths: test-rules.json -> backend+frontend: not implemented: suitesFor
+FAIL paths: something-new/file.txt -> backend+frontend: not implemented: suitesFor
+FAIL paths: new-root-file -> backend+frontend: not implemented: suitesFor
+FAIL drift: every tracked top-level entry is named in the map: Expected values to be strictly deep-equal:
+FAIL drift: every file or directory a test names maps to that test's suite: not implemented: suitesFor
+FAIL drift: dropping frontend from backend/src/main/scala/com/helio/domain/steps/ is found: not implemented: suitesFor
+FAIL drift: dropping backend from helio-mcp/src/ is found: not implemented: suitesFor
+FAIL drift: dropping backend from docs/user-reference-inventory.md is found: not implemented: suitesFor
+FAIL drift: dropping frontend from docs/helio-mcp-npm.md is found: not implemented: suitesFor
+FAIL drift: dropping backend from shared-test-fixtures/ is found: not implemented: suitesFor
+FAIL drift: a mention needs its entry on the reviewed list: not implemented: suitesFor
+FAIL part: an edited spec runs with its area: not implemented: planPart
+FAIL part: a label adds its area: not implemented: planPart
+FAIL part: other labels are ignored: not implemented: planPart
+FAIL part: a helper runs its users only: not implemented: planPart
+FAIL part: a helper reaches users through others: not implemented: planPart
+FAIL part: a suite helper runs its users and their areas: not implemented: planPart
+FAIL part: a fixture runs the files that name it: not implemented: planPart
+FAIL part: the config runs all files: not implemented: planPart
+FAIL part: a setup file the config loads runs all: not implemented: planPart
+FAIL part: a file the setup loads runs all: not implemented: planPart
+FAIL part: the fonts server runs all: not implemented: planPart
+FAIL part: a fonts fixture runs all: not implemented: planPart
+FAIL part: the build guard selects prod_build only: not implemented: planPart
+FAIL part: a DB guard selftest selects prod_build: not implemented: planPart
+FAIL part: the DB guard probe selects prod_build: not implemented: planPart
+FAIL part: the DB guard script selects prod_build: not implemented: planPart
+FAIL part: files on the short list add nothing: not implemented: planPart
+FAIL part: a helper only a device plan uses adds nothing: not implemented: planPart
+FAIL part: a deleted helper adds nothing: not implemented: planPart
+FAIL part: an unused support file is red and named: The input did not match the regular expression /e2e\/support\/unused\.ts/. Input:
+FAIL part: an unknown area label is red: The input did not match the regular expression /unknown area.*pipelines/. Input:
+FAIL part: a new spec file without a row is red: The input did not match the regular expression /new\.spec\.ts/. Input:
+FAIL part: a removed spec file that keeps its row is red: The input did not match the regular expression /pipe-a\.spec\.ts/. Input:
+FAIL part: a removed spec file without a row adds nothing: not implemented: planPart
+FAIL part: a missing row on an untouched file does not stop the PR: not implemented: planPart
+FAIL part: an asked part that needs a missing row is red: The input did not match the regular expression /home-a\.spec\.ts/. Input:
+FAIL part: an asked part with no runnable file is red: The input did not match the regular expression /no .*test/i. Input:
+FAIL part: groups are the weighted time over 1200 s, 1 to 17, never more than the files: not implemented: groupsFor
+FAIL part: the result carries its groups: not implemented: planPart
+FAIL areas: the list is read, and bad rows throw: not implemented: parseAreas
+FAIL areas: the whole-list check names missing rows, extra rows, order and the area count: not implemented: listProblems
+FAIL plan: docs: not implemented: select
+FAIL plan: frontend: not implemented: select
+FAIL plan: frontend, backend files: not implemented: select
+FAIL plan: backend: not implemented: select
+FAIL plan: backend, frontend files: not implemented: select
+FAIL plan: backend with openspec files: not implemented: select
+FAIL plan: no suite: not implemented: select
+FAIL plan: dependabot: not implemented: select
+FAIL plan: stack: not implemented: select
+FAIL plan: full-test: not implemented: select
+FAIL plan: rc: not implemented: select
+FAIL plan: frontend with a part: not implemented: select
+FAIL plan: backend with a part that holds a prod-build test: not implemented: select
+FAIL plan: the build guard alone: not implemented: select
+FAIL plan: a push to main runs hygiene, frontend and backend, whatever changed: not implemented: select
+FAIL plan: no part leaves the part outputs empty: not implemented: select
+FAIL plan: a file moved out of backend/ on docs/x/HEL-1: The input did not match the regular expression /app\/Main\.scala/. Input:
+FAIL plan: a file moved out of backend/ on task/frontend/x/HEL-1: not implemented: select
+FAIL plan: an empty file list is red: The input did not match the regular expression /empty/. Input:
+FAIL plan: no file list is red: The input did not match the regular expression /empty|list/. Input:
+FAIL plan: a README outside docs on docs/ is red: The input did not match the regular expression /README/. Input:
+FAIL plan: a skill on docs/ is red: The input did not match the regular expression /SKILL\.md/. Input:
+FAIL plan: a test-read page on docs/ is red: The input did not match the regular expression /helio-mcp-npm/. Input:
+FAIL plan: a browser label on docs/ is red: The input did not match the regular expression /docs/. Input:
+FAIL plan: full-test without a reason is red: The input did not match the regular expression /Full-test reason:/. Input:
+FAIL plan: rc without its notes is red: The input did not match the regular expression /docs\/releases\/v1\.2\.3\.md/. Input:
+FAIL plan: rc whose notes are deleted is red: The input did not match the regular expression /docs\/releases\/v1\.2\.3\.md/. Input:
+FAIL plan: an unknown label on full-test is red: The input did not match the regular expression /unknown area/. Input:
+FAIL plan: a new spec without a row on full-test is red: The input did not match the regular expression /new\.spec\.ts/. Input:
+FAIL plan: a malformed name is red: The input did not match the regular expression /full-test/. Input:
+ci-select selftest: 0 passed, 155 failed, 155 total

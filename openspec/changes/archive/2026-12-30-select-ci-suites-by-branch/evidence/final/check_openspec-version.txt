@@ -1,0 +1,5 @@
+
+> helio@0.7.4 check:openspec-version
+> node scripts/check-openspec-version.mjs
+
+check:openspec-version OK — openspec 1.10.0
