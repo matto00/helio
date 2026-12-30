@@ -2,7 +2,15 @@
   "harnesses": ["claude-code"],
   "project": {
     "name": "helio",
-    "baseBranch": "main"
+    "baseBranch": "main",
+    "branchNaming": [
+      "Use one of these forms (HEL-N is the ticket id):",
+      "- [feature|task|bug]/<suite>/<description>/HEL-N, where <suite> is frontend, backend or full-test: changes that need one suite, or all of them",
+      "- [feature|task|bug]/<description>/HEL-N: changes to both frontend and backend",
+      "- docs/<description>/HEL-N: documentation only (CI fails it if other files change)",
+      "- rc/<version>/HEL-N: release tickets",
+      "When you pick full-test, give a one-line reason in the PR."
+    ]
   },
   "ticketProvider": {
     "kind": "linear",
@@ -30,7 +38,7 @@
       "backendBase": 8080
     },
     "envFiles": ["backend/.env"],
-    "linkModules": ["frontend/node_modules", "helio-mcp/node_modules"],
+    "linkModules": ["node_modules", "frontend/node_modules", "helio-mcp/node_modules"],
     "hooks": ["npx husky install"]
   },
   "devServers": {
