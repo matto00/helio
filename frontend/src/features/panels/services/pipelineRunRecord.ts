@@ -22,6 +22,8 @@ export const TERMINAL_STATUSES = new Set(["succeeded", "failed", "dry_run"]);
 const EVENT_WAIT_MS = 2_000;
 // HEL-2276 D8: `completed_at` is taken when a run STARTS storing its rows, and the stream settles before it opens.
 const FIRST_SIGHT_MARGIN_MS = 3_000;
+// Without a stream no event follows for a run whose rows were still being stored, so a first read looks further back.
+const UNSTREAMED_FIRST_SIGHT_MARGIN_MS = 30_000;
 
 export function hasSomethingToCompare(pipelineId: string, entry: FanoutEntry): boolean {
   return entry.lastObservedRunId !== undefined || wereRunsAnswered(pipelineId);
@@ -119,16 +121,22 @@ function applyRecordedRun(
   }
 }
 
-/** HEL-2276 D3/D8: the newest succeeded and newest finished run the stream opens with. On a pipeline the page knows,
- *  any run it does not know is news, whatever else it knows; on first sight, only a run younger than the watching. */
-export function applySnapshot(pipelineId: string, entry: FanoutEntry, runs: SnapshotRun[]): void {
+/** HEL-2276 D3/D8: the newest succeeded and newest finished run, which the stream opens with and `runs/latest` names.
+ *  On a pipeline the page knows, any run it does not know is news, whatever else it knows; on first sight, only a run
+ *  that ended since the watching began, or at most the margin before. */
+export function applySnapshot(
+  pipelineId: string,
+  entry: FanoutEntry,
+  runs: SnapshotRun[],
+  firstSightMargin = FIRST_SIGHT_MARGIN_MS,
+): void {
   const firstSight = !hasSomethingToCompare(pipelineId, entry);
   markRunsAnswered(pipelineId);
   const watchedFor = Date.now() - entry.watchedSince;
   // Older first, so the newest finished run ends up as the baseline.
   for (const run of [...runs].sort((a, b) => b.ageMs - a.ageMs)) {
     if (!TERMINAL_STATUSES.has(run.status)) continue;
-    const news = !firstSight || run.ageMs < watchedFor + FIRST_SIGHT_MARGIN_MS;
+    const news = !firstSight || run.ageMs < watchedFor + firstSightMargin;
     applyRecordedRun(pipelineId, entry, run.status, run.runId, news);
   }
 }
@@ -136,10 +144,24 @@ export function applySnapshot(pipelineId: string, entry: FanoutEntry, runs: Snap
 interface LatestRunSummary {
   id?: string;
   status?: string;
+  /** Absent from an older server, whose answer names the newest run only. */
+  finishedRuns?: SnapshotRun[];
 }
 
-/** Reads the latest persisted run, for a page without the stream. With nothing to compare it with, a terminal run is
- *  adopted silently: the cards' own first fetch covers it. Best-effort: a failed read changes nothing. */
+/** What a read's finished runs mean: the stream's own rules, and one repeat. A run is recorded as succeeded before its
+ *  rows are stored, and only the stream's event says when they are. So a success this page told from a record is told
+ *  once more, as if that event had come, when a read still names it as the newest one. */
+function applyReadRuns(pipelineId: string, entry: FanoutEntry, runs: SnapshotRun[]): void {
+  applySnapshot(pipelineId, entry, runs, UNSTREAMED_FIRST_SIGHT_MARGIN_MS);
+  const succeeded = runs.find((r) => r.status === "succeeded");
+  if (succeeded && announcedBy(succeeded.runId) === "record") {
+    handleLiveRun(pipelineId, entry, "succeeded", succeeded.runId);
+  }
+}
+
+/** Reads the latest persisted runs, for a page without the stream. With nothing to compare them with, a run that ended
+ *  well before the watching is adopted silently: the cards' own first fetch covers it. Best-effort: a failed read
+ *  changes nothing. */
 export async function reconcile(
   pipelineId: string,
   entry: FanoutEntry,
@@ -162,6 +184,7 @@ export async function reconcile(
   // 404 means "no runs yet" (or no access); any other failure or a malformed body is not an answer.
   if (response.status === 404) markRunsAnswered(pipelineId);
   if (!data?.id || !data.status) return;
+  if (Array.isArray(data.finishedRuns)) return applyReadRuns(pipelineId, entry, data.finishedRuns);
   markRunsAnswered(pipelineId);
 
   // HEL-1174: a queued or running run is never adopted, or its own terminal event would be dropped.

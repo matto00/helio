@@ -1,5 +1,6 @@
 package com.helio.services.oauth
 
+import ch.qos.logback.classic.Level
 import com.helio.domain.connectors.{ClientCredentialsSettings, OAuthTokenMessages}
 import com.helio.services.sources.ContentSourceSupport
 import com.helio.testkit.HelioRouteTest
@@ -31,13 +32,20 @@ class OAuthTokenClientSpec extends AnyWordSpec with Matchers with HelioRouteTest
   private val Both        = Set("http", "https")
   private lazy val client = new OAuthTokenClient(Loopback, Unblocked, Both)
 
-  override def afterAll(): Unit = { fakes.stop(); super.afterAll() }
+  /** Open for the whole spec, for the last test: a line can be written after its call was answered. */
+  private var wholeSpec: RootLogCapture.Capture = _
+  private var lastGuardedCall                   = System.nanoTime()
+
+  override def beforeAll(): Unit = { super.beforeAll(); wholeSpec = RootLogCapture.open(Level.INFO) }
+
+  override def afterAll(): Unit = { wholeSpec.close(); fakes.stop(); super.afterAll() }
 
   private def settings(clientAuth: String = "basic", scope: Option[String] = None, url: String = fakes.tokenUrl) =
     ClientCredentialsSettings(url, "my id:x", scope, clientAuth)
 
-  private def fetch(s: ClientCredentialsSettings = settings(), c: OAuthTokenClient = client): Either[String, FetchedToken] =
-    Await.result(c.fetch("conn-1", s, Secret), 20.seconds)
+  private def fetch(s: ClientCredentialsSettings = settings(), c: OAuthTokenClient = client, connectorId: String = "conn-1"): Either[String, FetchedToken] =
+    try Await.result(c.fetch(connectorId, s, Secret), 20.seconds)
+    finally lastGuardedCall = System.nanoTime()
 
   private def reply(body: String, status: Int = 200): Unit = fakes.tokenReply.set((_, _) => Future.successful(json(body, status)))
 
@@ -148,9 +156,10 @@ class OAuthTokenClientSpec extends AnyWordSpec with Matchers with HelioRouteTest
     "log the connector, host and status, and nothing of the request or the reply" in {
       fakes.reset()
       reply(JsObject("error" -> JsString("invalid_client"), "error_description" -> JsString(s"ECHO $Secret")).compactPrint, 401)
-      val (result, lines) = RootLogCapture.during(fetch(), ch.qos.logback.classic.Level.INFO)
+      // Its own connector: the deadline test's line, written after that caller was answered, can still arrive inside this capture.
+      val (result, lines) = RootLogCapture.during(fetch(connectorId = "conn-logged"), Level.INFO)
       result shouldBe Left(OAuthTokenMessages.Refused)
-      val own = lines.filter(_.contains("conn-1"))
+      val own = lines.filter(_.contains("conn-logged"))
       own should have size 1
       own.head should include("token.fake.test")
       own.head should include("401")
@@ -160,6 +169,14 @@ class OAuthTokenClientSpec extends AnyWordSpec with Matchers with HelioRouteTest
     "not show a token or secret from toString" in {
       FetchedToken("tok-xyz", 1.minute).toString should not include "tok-xyz"
       Success(FetchedToken("tok-xyz", 1.minute)).toString should not include "tok-xyz"
+    }
+
+    // Keep this test LAST in the file (ScalaTest runs them in order): it reads what every call above wrote, late lines included.
+    "never have logged the secret or the echoed reply, however late the line" in {
+      RootLogCapture.awaitLateLines(lastGuardedCall)
+      val lines = wholeSpec.lines
+      lines.filter(_.contains("OAuth token request failed")) should not be empty // the capture did see the client
+      lines.filter(l => l.contains(Secret) || l.contains("ECHO")) shouldBe empty
     }
   }
 }

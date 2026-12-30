@@ -1,0 +1,57 @@
+D8's plant (the kill thread records its abort 200 ms late) with D8's wait on the fake's abort added to the two other tests. NOT committed code: both waits and the plant were reverted. The abort is recorded AFTER rs.close, so the order check is what fails.
+[info] - should stop at the first row whose estimate passes the budget, pull no further row, and abort before it closes the result
+[info] - should admit a read whose estimate plus reserve equals the budget exactly and refuse one row more
+[info] - should charge the reserve of the dialect: the mysql reserve is one row, not a fetch batch
+[info] - should set the fixed PostgreSQL fetch size and the whole-read query timeout
+[info] - should stream mysql row by row with Integer.MIN_VALUE
+[info] - should carry maxResultBuffer on PostgreSQL and a maxAllowedPacket below 16 MiB - 1 on mysql
+[info] - should map the pgjdbc maxResultBuffer refusal (08S01 naming maxResultBuffer) to the PostgreSQL fetch message and abort first
+[info] - should NOT map a plain 08S01 communication failure to a limit message
+[info] - should map the real Connector/J packet-too-big exceptions to the mysql fetch message, abort first, and never drain
+[info] - should stop a steady slow stream promptly through the per-row check even when the driver keeps handing over buffered rows *** FAILED ***
+[info]   56 was greater than or equal to 0, but 56 was not less than 54 (SqlRowReaderSpec.scala:116)
+[info] - should end a later fetch that stalls past the deadline through the scheduled abort alone
+[info] - should report a deadline as SqlReadDeadlineException, never SqlReadLimitException, whatever the aborted driver throws
+[info] - should report a deadline, not a success, when the timer fires during the call that ends the result (the finish loses the compare-and-set)
+[info] - should abort from the reader thread, before the result is closed, when only the per-row check can reach the deadline *** FAILED ***
+[info]   65 was greater than or equal to 0, but 65 was not less than 63 (SqlRowReaderSpec.scala:158)
+[info] - should fire a second read's deadline on time while a first read's abort blocks (HEL-1987 D10: the timer thread never runs an abort)
+[info] - should keep the deadline armed while an ordinary failure's cleanup drains the result, so a drain cannot outlast the deadline
+[info] - should never both succeed and abort when the read finishes right at the deadline
+[info] Run completed in 20 seconds, 402 milliseconds.
+[info] Tests: succeeded 15, failed 2, canceled 0, ignored 0, pending 0
+sbt exit=1
+
+--- uncommitted edits of this run ---
+diff --git a/backend/src/test/scala/com/helio/domain/connectors/FakeStreamingJdbc.scala b/backend/src/test/scala/com/helio/domain/connectors/FakeStreamingJdbc.scala
+index 41df3d95b..fbb28f8b0 100644
+--- a/backend/src/test/scala/com/helio/domain/connectors/FakeStreamingJdbc.scala
++++ b/backend/src/test/scala/com/helio/domain/connectors/FakeStreamingJdbc.scala
+@@ -97,6 +97,7 @@ final class FakeStreamingJdbc(
+     m.getName match {
+       case "prepareStatement" => statement()
+       case "abort" =>
++        if (Thread.currentThread.getName == "sql-connection-kill") { println("PLANT D8 the kill thread records its abort 200 ms late"); Thread.sleep(200) } // PLANT
+         log.add("abort"); abortThreads.add(Thread.currentThread.getName); closed = true; abortLatch.countDown(); onAbort(); null
+       case "close"            => log.add("conn.close"); closed = true; null
+       case "isClosed"         => java.lang.Boolean.valueOf(closed)
+diff --git a/backend/src/test/scala/com/helio/domain/connectors/SqlRowReaderSpec.scala b/backend/src/test/scala/com/helio/domain/connectors/SqlRowReaderSpec.scala
+index 99f986ebd..689896667 100644
+--- a/backend/src/test/scala/com/helio/domain/connectors/SqlRowReaderSpec.scala
++++ b/backend/src/test/scala/com/helio/domain/connectors/SqlRowReaderSpec.scala
+@@ -112,6 +112,7 @@ class SqlRowReaderSpec extends AnyWordSpec with Matchers {
+       val took  = (System.nanoTime() - start) / 1e9
+       e shouldBe a[SqlReadDeadlineException]
+       took should be < 3.0
++      fake.abortLatch.await(15, TimeUnit.SECONDS) shouldBe true
+       indexOf(fake, "abort") should (be >= 0 and be < indexOf(fake, "rs.close"))
+     }
+ 
+@@ -151,6 +152,7 @@ class SqlRowReaderSpec extends AnyWordSpec with Matchers {
+         read(busy, SqlReadCaps.default.copy(deadline = 300.millis)).failed.get shouldBe a[SqlReadDeadlineException]
+         val fake = new FakeStreamingJdbc(1000, onNext = _ => Thread.sleep(5), failOnClosed = false)
+         read(fake, SqlReadCaps.default.copy(deadline = 300.millis)).failed.get shouldBe a[SqlReadDeadlineException]
++        fake.abortLatch.await(15, TimeUnit.SECONDS) shouldBe true
+         fake.abortThreads.size shouldBe 1
+         fake.abortThreads.get(0) should not be "sql-read-deadline"
+         indexOf(fake, "abort") should (be >= 0 and be < indexOf(fake, "rs.close"))

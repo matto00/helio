@@ -25,6 +25,15 @@ class WebhookSigningSecretSpec extends WebhookSigningFixture {
 
   private def string(o: JsObject, field: String): String = o.fields(field).asInstanceOf[JsString].value
 
+  /** The capture and the two secrets of the "appear in no other answer" test, kept for the last test of the spec. */
+  private var wholeSpec: Option[RootLogCapture.Capture] = None
+  private var loggedNever                               = Vector.empty[String]
+  private var lastGuardedCall                           = System.nanoTime()
+
+  private def holdsASecret(text: String): Boolean = loggedNever.exists(value => text.contains(value) || text.contains(value.drop(10)))
+
+  override def afterAll(): Unit = { wholeSpec.foreach(_.close()); super.afterAll() }
+
   "creating a secret" should {
     "answer GitHub's once, with no-store, and never a pasted Stripe one" in {
       val github = createSigned("github")
@@ -107,7 +116,8 @@ class WebhookSigningSecretSpec extends WebhookSigningFixture {
 
   "a stored secret" should {
     "be encrypted, under the source's name, and appear in no other answer, audit row or log line" in {
-      val (result, lines) = RootLogCapture.during {
+      wholeSpec = Some(RootLogCapture.open()) // stays open: the last test reads it again
+      val result = {
         val (github, secret) = newSigned("github")
         val (stripe, pasted) = newSigned("stripe")
         postSigned("github", github, secret, Body).status shouldBe 200
@@ -124,10 +134,11 @@ class WebhookSigningSecretSpec extends WebhookSigningFixture {
         }
         (Vector(github -> secret, stripe -> pasted), others.map(_.body) ++ auditRows())
       }
+      lastGuardedCall = System.nanoTime()
       val (secrets, texts) = result
-      secrets.foreach { case (_, value) =>
-        (texts ++ lines).filter(t => t.contains(value) || t.contains(value.drop(10))) shouldBe empty
-      }
+      loggedNever = secrets.map(_._2)
+      val lines = wholeSpec.get.lines
+      (texts ++ lines).filter(holdsASecret) shouldBe empty
       val audited = auditRows()
       secrets.foreach { case (id, _) =>
         audited.count(a => a.contains(id) && a.contains("data_source.signing_secret.create")) shouldBe 1
@@ -280,6 +291,17 @@ class WebhookSigningSecretSpec extends WebhookSigningFixture {
       privileged(sqlu"INSERT INTO webhook_signing_secrets (data_source_id, credential_id, created_at) VALUES ($source, $credential::uuid, now())")
       privileged(sqlu"DELETE FROM users WHERE id = $user::uuid")
       gone(source)
+    }
+  }
+
+  // Keep this test LAST in the file (ScalaTest runs them in order): a line about either secret can be written after the test that made them ended.
+  "the whole spec" should {
+    "never have logged either secret of the no-other-answer test, however late the line" in {
+      RootLogCapture.awaitLateLines(lastGuardedCall)
+      loggedNever should have size 2
+      val lines = wholeSpec.get.lines
+      lines should not be empty
+      lines.filter(holdsASecret) shouldBe empty
     }
   }
 }

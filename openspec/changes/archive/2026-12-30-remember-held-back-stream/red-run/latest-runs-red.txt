@@ -1,0 +1,142 @@
+FAIL src/features/panels/services/pipelineRunFanout.latestRuns.test.ts
+  ● a success followed by something else before the next look › is shown behind a failed run
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      32 |     follow(id);
+      33 |     await nextRead();
+    > 34 |     expect(told).toHaveBeenCalledTimes(1);
+         |                  ^
+      35 |   });
+      36 |
+      37 |   it("is shown when it started first and ended after a newer run had failed", async () => {
+
+      at src/features/panels/services/pipelineRunFanout.latestRuns.test.ts:34:18
+
+  ● a success followed by something else before the next look › is shown behind a dry run
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      32 |     follow(id);
+      33 |     await nextRead();
+    > 34 |     expect(told).toHaveBeenCalledTimes(1);
+         |                  ^
+      35 |   });
+      36 |
+      37 |   it("is shown when it started first and ended after a newer run had failed", async () => {
+
+      at src/features/panels/services/pipelineRunFanout.latestRuns.test.ts:34:18
+
+  ● a success followed by something else before the next look › is shown behind a run still in progress
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      32 |     follow(id);
+      33 |     await nextRead();
+    > 34 |     expect(told).toHaveBeenCalledTimes(1);
+         |                  ^
+      35 |   });
+      36 |
+      37 |   it("is shown when it started first and ended after a newer run had failed", async () => {
+
+      at src/features/panels/services/pipelineRunFanout.latestRuns.test.ts:34:18
+
+  ● a success followed by something else before the next look › is shown when it started first and ended after a newer run had failed
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      43 |     h.server.finish("overlap", "slow");
+      44 |     await nextRead();
+    > 45 |     expect(told).toHaveBeenCalledTimes(1);
+         |                  ^
+      46 |   });
+      47 |
+      48 |   it("is shown each time on a pipeline that runs every 60 s and is busy for 50", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.latestRuns.test.ts:45:18)
+
+  ● a success followed by something else before the next look › is shown each time on a pipeline that runs every 60 s and is busy for 50
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      58 |       h.server.record("busy", `run-${n + 1}`, "running");
+      59 |       await h.advance(25_000);
+    > 60 |       expect(told.mock.calls.length).toBeGreaterThan(before); // this run, within 35 s of ending
+         |                                      ^
+      61 |       await h.advance(25_000);
+      62 |     }
+      63 |   });
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.latestRuns.test.ts:60:38)
+
+  ● rows that are stored after the run says it succeeded › are asked for once more at the next look, and not again
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 2
+    Received number of calls: 1
+
+      72 |     expect(told).toHaveBeenCalledTimes(1);
+      73 |     await nextRead();
+    > 74 |     expect(told).toHaveBeenCalledTimes(2);
+         |                  ^
+      75 |     await h.advance(120_000);
+      76 |     expect(told).toHaveBeenCalledTimes(2);
+      77 |   });
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.latestRuns.test.ts:74:18)
+
+  ● rows that are stored after the run says it succeeded › are not asked for again once a newer run has succeeded
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 3
+    Received number of calls: 2
+
+      86 |     expect(told).toHaveBeenCalledTimes(2); // r1, then r2
+      87 |     await nextRead();
+    > 88 |     expect(told).toHaveBeenCalledTimes(3); // r2 once more
+         |                  ^
+      89 |     await h.advance(120_000);
+      90 |     expect(told).toHaveBeenCalledTimes(3);
+      91 |   });
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.latestRuns.test.ts:88:18)
+
+  ● the first look at a pipeline without a stream › a run that ended 20 s before the page began to watch it
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      113 |     const { told } = await unstreamed(name);
+      114 |     await h.advance(5_000);
+    > 115 |     expect(told).toHaveBeenCalledTimes(times);
+          |                  ^
+      116 |   });
+      117 | });
+      118 |
+
+      at src/features/panels/services/pipelineRunFanout.latestRuns.test.ts:115:18
+
+Test Suites: 1 failed, 1 total
+Tests:       8 failed, 3 passed, 11 total
+Snapshots:   0 total
+Time:        1.751 s, estimated 2 s
+Ran all test suites matching pipelineRunFanout.latestRuns.

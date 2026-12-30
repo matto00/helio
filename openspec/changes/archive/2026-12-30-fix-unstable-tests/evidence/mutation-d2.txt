@@ -1,0 +1,106 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+22:05:40,516 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+22:05:40,517 |-INFO in ch.qos.logback.classic.util.ContextInitializer@40457a67 - No custom configurators were discovered as a service.
+22:05:40,517 |-INFO in ch.qos.logback.classic.util.ContextInitializer@40457a67 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:05:40,517 |-INFO in ch.qos.logback.classic.util.ContextInitializer@40457a67 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:05:40,519 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+22:05:40,520 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+22:05:40,569 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+22:05:40,571 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3843ecac - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+22:05:40,572 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+22:05:40,576 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+22:05:40,577 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3843ecac - value "plain" substituted for "${LOG_APPENDER}"
+22:05:40,578 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+22:05:40,578 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+22:05:40,578 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+22:05:40,583 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+22:05:40,595 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+22:05:40,595 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+22:05:40,595 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+22:05:40,596 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3843ecac - value "INFO" substituted for "${LOG_LEVEL}"
+22:05:40,596 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+22:05:40,596 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3843ecac - value "plain" substituted for "${LOG_APPENDER}"
+22:05:40,596 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+22:05:40,596 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@5fcf9112 - End of configuration.
+22:05:40,597 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@60819f33 - Registering current configuration as safe fallback point
+22:05:40,599 |-INFO in ch.qos.logback.classic.util.ContextInitializer@40457a67 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 80 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+22:05:40.602 INFO  [schema-hold-spec-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] SchemaHoldSpec:
+[info] a response that carries a column list
+[info] - should reach a client that reads steadily whole and byte-identical, with the status, content type and Content-Length of today, and return the pool afterwards
+22:05:43.355 ERROR [schema-hold-spec-pekko.actor.default-dispatcher-7] o.apache.pekko.actor.ActorSystemImpl - Response stream for [GET /hold] failed with 'The stream has not been completed in 2 seconds.'. Aborting connection.
+org.apache.pekko.stream.CompletionTimeoutException: The stream has not been completed in 2 seconds.
+[info] - should stay charged while the client does not read, then drop the client at the send deadline and return the pool
+[info] - should be released at once by a variant that answers with Source.single: the check above is what separates the two
+[info] - should return the pool when the client goes away before the response, at the latest by the backstop
+[info] - should return the pool at the backstop even when the route itself outlives it
+[info] a response without a column list, a rejection and an exception
+22:05:47.253 ERROR [schema-hold-spec-pekko.actor.default-dispatcher-7] o.apache.pekko.actor.ActorSystemImpl - Error during processing of request: 'boom'. Completing with 500 Internal Server Error response. To change default exception handling behavior, provide a custom ExceptionHandler.
+java.lang.IllegalStateException: boom
+	at com.helio.api.routes.SchemaHoldSpec.$anonfun$new$63(SchemaHoldSpec.scala:222)
+	at org.apache.pekko.http.scaladsl.server.util.ApplyConverterInstances$$anon$1.$anonfun$apply$1(ApplyConverterInstances.scala:23)
+	at org.apache.pekko.http.scaladsl.server.directives.OnSuccessMagnet$$anon$1.$anonfun$directive$3(FutureDirectives.scala:107)
+	at org.apache.pekko.http.scaladsl.util.FastFuture$.strictTransform$1(FastFuture.scala:49)
+	at org.apache.pekko.http.scaladsl.util.FastFuture$.$anonfun$transformWith$3(FastFuture.scala:59)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+22:05:47.255 ERROR [schema-hold-spec-pekko.actor.default-dispatcher-6] o.apache.pekko.actor.ActorSystemImpl - Error during processing of request: 'failed future'. Completing with 500 Internal Server Error response. To change default exception handling behavior, provide a custom ExceptionHandler.
+java.lang.IllegalStateException: failed future
+	at com.helio.api.routes.SchemaHoldSpec.$anonfun$new$68(SchemaHoldSpec.scala:228)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should close the unit at once
+[info] one user's open units
+[info] - should refuse a 5th at once as busy while another user proceeds
+[info] the two apply routes' chunked responses
+[info] - should stay Chunked, keep the charge until the last chunk, and be byte-identical to the compact printing *** FAILED ***
+[info]   0 was not greater than or equal to 52428800 (SchemaHoldSpec.scala:311)
+22:05:49.353 ERROR [schema-hold-spec-pekko.actor.default-dispatcher-17] o.apache.pekko.actor.ActorSystemImpl - Response stream for [GET /hold] failed with 'The stream has not been completed in 2 seconds.'. Aborting connection.
+org.apache.pekko.stream.CompletionTimeoutException: The stream has not been completed in 2 seconds.
+[info] - should drop a client that does not read at the deadline and return the pool *** FAILED ***
+[info]   The code passed to eventually never returned normally. Attempted 309 times over 15.015509363 seconds. Last failure message: 0 was not greater than or equal to 52428800. (SchemaHoldSpec.scala:327)
+22:06:02.360 INFO  [schema-hold-spec-pekko.actor.default-dispatcher-22] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[WARN] [12/29/2026 22:06:02.372] [schema-hold-spec-pekko.actor.default-dispatcher-22] [schema-hold-spec/Pool(shared->http://127.0.0.1:43091)] [0 (WaitingForEndOfResponseEntity)]Ongoing request [GET /hold Empty] was dropped because pool is shutting down
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 23 seconds, 56 milliseconds.
+[info] Total number of tests run: 9
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 7, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.SchemaHoldSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 24 s, cache 100%, 28 disk cache hits
+sbt exit=1

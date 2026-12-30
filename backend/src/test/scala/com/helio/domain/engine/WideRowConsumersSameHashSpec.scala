@@ -12,7 +12,7 @@ import spray.json._
 import java.time.Instant
 import scala.collection.immutable.HashMap
 
-/** HEL-2234 probes P1, P2, P3, P5, P6, P7: each consumer of a wide pipeline row costs less process CPU, at 16,000 column names (or cell texts) that share one hash code,
+/** HEL-2234 probes P1, P2, P3, P5, P6, P7: each consumer of a wide pipeline row costs less CPU, at 16,000 column names (or cell texts) that share one hash code,
  *  than building one immutable `HashMap` of the same names in the same run (HEL-2248's measure, never a fixed number of milliseconds). Every probe has an ordinary-names control
  *  measured against the same baseline, so a red probe is the consumer's fault and not the harness's. P4 (`RowColumnOrder`) is in `RowColumnOrderSameHashSpec`. */
 class WideRowConsumersSameHashSpec extends AnyWordSpec with Matchers {

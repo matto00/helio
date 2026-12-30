@@ -1,0 +1,74 @@
+New meter, both mutations at once (reverted afterwards): a hashed map of the column names in the Output rows read (R2), and a hashed map of 16,000 same-hash names inside the control's ordinary run.
+MEASURED R1 pivot run, 16,000 same-hash values, hashed map of the names (fast path): 889 ms CPU (process 910 ms, collector and compiler threads 21 ms)
+MEASURED R1 pivot run, 16,000 same-hash values, ordinary-names twin (fast path 1): 556 ms CPU (process 760 ms, collector and compiler threads 204 ms)
+MEASURED R1 pivot run, 16,000 same-hash values, ordinary-names twin (fast path 2): 222 ms CPU (process 510 ms, collector and compiler threads 288 ms)
+MEASURED R1 pivot run, 16,000 same-hash values, ordinary-names twin (fast path 3): 229 ms CPU (process 550 ms, collector and compiler threads 321 ms)
+MEASURED R1 pivot run, 16,000 same-hash values (fast path 1): 304 ms CPU (process 450 ms, collector and compiler threads 146 ms)
+MEASURED R1 pivot run, 16,000 same-hash values (fast path 2): 230 ms CPU (process 370 ms, collector and compiler threads 140 ms)
+MEASURED R1 pivot run, 16,000 same-hash values (fast path 3): 249 ms CPU (process 340 ms, collector and compiler threads 91 ms)
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio 0.01 (request 230 ms - ordinary twin 222 ms, hashed map 889 ms, fast allowance 0.40)
+[info] - should R1: add less than one hashed map of its column names to the CPU of the same run over ordinary values
+MEASURED R2 Output rows read, 16,000 same-hash columns, hashed map of the names (fast path): 737 ms CPU (process 740 ms, collector and compiler threads 3 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns, ordinary-names twin (fast path 1): 63 ms CPU (process 110 ms, collector and compiler threads 47 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns, ordinary-names twin (fast path 2): 47 ms CPU (process 60 ms, collector and compiler threads 13 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns, ordinary-names twin (fast path 3): 71 ms CPU (process 80 ms, collector and compiler threads 9 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns (fast path 1): 1067 ms CPU (process 1090 ms, collector and compiler threads 23 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns (fast path 2): 1055 ms CPU (process 1120 ms, collector and compiler threads 65 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns (fast path 3): 1030 ms CPU (process 1060 ms, collector and compiler threads 30 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 1.33 (request 1030 ms - ordinary twin 47 ms, hashed map 737 ms, fast allowance 0.25)
+MEASURED R2 Output rows read, 16,000 same-hash columns, hashed map of the names (run 1): 718 ms CPU (process 720 ms, collector and compiler threads 2 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns, ordinary-names twin (run 1): 62 ms CPU (process 70 ms, collector and compiler threads 8 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns (run 1): 1042 ms CPU (process 1070 ms, collector and compiler threads 28 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns, hashed map of the names (run 2): 767 ms CPU (process 770 ms, collector and compiler threads 3 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns, ordinary-names twin (run 2): 50 ms CPU (process 50 ms, collector and compiler threads 0 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns (run 2): 1076 ms CPU (process 1130 ms, collector and compiler threads 54 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns, hashed map of the names (run 3): 770 ms CPU (process 770 ms, collector and compiler threads 0 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns, ordinary-names twin (run 3): 48 ms CPU (process 50 ms, collector and compiler threads 2 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns (run 3): 1054 ms CPU (process 1090 ms, collector and compiler threads 36 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns: excess ratio 1.38 (request 1042 ms - ordinary twin 48 ms = 994 ms, hashed map 718 ms, allowance 0.50)
+[info] - should R2: be read back in a fraction of a hashed map of its column names *** FAILED ***
+[info]   R2 Output rows read, 16,000 same-hash columns: the request cost 994 ms of CPU more than its ordinary twin, ratio 1.38 of one hashed map of its names (718 ms); allowed 0.50 (RequestCpu.scala:117)
+MEASURED R1 control, pivot run over 16,000 ordinary values, hashed map of the names (fast path): 786 ms CPU (process 800 ms, collector and compiler threads 14 ms)
+MEASURED R1 control, pivot run over 16,000 ordinary values (fast path 1): 883 ms CPU (process 950 ms, collector and compiler threads 67 ms)
+MEASURED R1 control, pivot run over 16,000 ordinary values (fast path 2): 880 ms CPU (process 940 ms, collector and compiler threads 60 ms)
+MEASURED R1 control, pivot run over 16,000 ordinary values (fast path 3): 953 ms CPU (process 1030 ms, collector and compiler threads 77 ms)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 1.12 (request 880 ms, hashed map 786 ms, fast allowance 0.40)
+MEASURED R1 control, pivot run over 16,000 ordinary values, hashed map of the names (run 1): 738 ms CPU (process 740 ms, collector and compiler threads 2 ms)
+MEASURED R1 control, pivot run over 16,000 ordinary values (run 1): 930 ms CPU (process 1020 ms, collector and compiler threads 90 ms)
+MEASURED R1 control, pivot run over 16,000 ordinary values, hashed map of the names (run 2): 752 ms CPU (process 760 ms, collector and compiler threads 8 ms)
+MEASURED R1 control, pivot run over 16,000 ordinary values (run 2): 953 ms CPU (process 1030 ms, collector and compiler threads 77 ms)
+MEASURED R1 control, pivot run over 16,000 ordinary values, hashed map of the names (run 3): 756 ms CPU (process 770 ms, collector and compiler threads 14 ms)
+MEASURED R1 control, pivot run over 16,000 ordinary values (run 3): 901 ms CPU (process 990 ms, collector and compiler threads 89 ms)
+MEASURED R1 control, pivot run over 16,000 ordinary values: ratio 1.22 (request 901 ms, hashed map 738 ms, allowance 0.80)
+[info] - should control: the same run and read over ordinary values *** FAILED ***
+[info]   R1 control, pivot run over 16,000 ordinary values: the request cost 901 ms of CPU, ratio 1.22 of one hashed map of its names (738 ms); allowed 0.80 (RequestCpu.scala:85)
+[info] Run completed in 31 seconds, 197 milliseconds.
+[info] Tests: succeeded 1, failed 2, canceled 0, ignored 0, pending 0
+sbt exit=1
+
+--- mutations ---
+diff --git a/backend/src/main/scala/com/helio/services/pipelines/OutputRowReads.scala b/backend/src/main/scala/com/helio/services/pipelines/OutputRowReads.scala
+index 7e7e536e2..5a4225326 100644
+--- a/backend/src/main/scala/com/helio/services/pipelines/OutputRowReads.scala
++++ b/backend/src/main/scala/com/helio/services/pipelines/OutputRowReads.scala
+@@ -64,6 +64,7 @@ private[pipelines] final class OutputRowReads(
+                     for {
+                       materialized <- materializedFor(output, paged, filterActive = resolvedFilter.isDefined)
+                       metric       <- OutputFilteredMetric.compute(output, resolvedFilter, page.offset, outputRepo, nodeSnapshotRepo)
++                      _             = if (scala.collection.immutable.HashMap.from(paged.items.headOption.toSeq.flatMap(_.fields.keys).map(_ -> 1)).size < 0) sys.error("MUTATION D9")
+                       (items, columns) = RowColumnOrder.order(output.schema.map(_.name), paged.items)
+                     } yield Right(OutputRowsResponse(items.map(identity[JsValue]), paged.total, paged.offset, paged.limit, materialized = materialized, metric = metric, columns = columns))
+                   }
+diff --git a/backend/src/test/scala/com/helio/services/pipelines/WideRowRunSameHashSpec.scala b/backend/src/test/scala/com/helio/services/pipelines/WideRowRunSameHashSpec.scala
+index 84bcac5a7..46661faa6 100644
+--- a/backend/src/test/scala/com/helio/services/pipelines/WideRowRunSameHashSpec.scala
++++ b/backend/src/test/scala/com/helio/services/pipelines/WideRowRunSameHashSpec.scala
+@@ -63,7 +63,7 @@ class WideRowRunSameHashSpec extends AnyWordSpec with Matchers with RunServiceHa
+       runSucceeds(warmPid)
+       readSucceeds(warmOutput)
+       val (pid, outputId) = pivotPipeline(plain)
+-      RequestCpu.belowHashedMap("R1 control, pivot run over 16,000 ordinary values", colNames)(runSucceeds(pid))
++      RequestCpu.belowHashedMap("R1 control, pivot run over 16,000 ordinary values", colNames) { if (scala.collection.immutable.HashMap.from(colNames.map(_ -> 1)).size < 0) sys.error("MUTATION control"); runSucceeds(pid) }
+       RequestCpu.belowHashedMap("R2 control, Output rows read over 16,000 ordinary columns", colNames)(readSucceeds(outputId))
+     }
+   }

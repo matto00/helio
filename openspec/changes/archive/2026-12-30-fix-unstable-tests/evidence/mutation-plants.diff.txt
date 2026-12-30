@@ -1,0 +1,305 @@
+diff --git a/backend/src/main/scala/com/helio/api/routes/SchemaHold.scala b/backend/src/main/scala/com/helio/api/routes/SchemaHold.scala
+index 348d24dc8..a9975f784 100644
+--- a/backend/src/main/scala/com/helio/api/routes/SchemaHold.scala
++++ b/backend/src/main/scala/com/helio/api/routes/SchemaHold.scala
+@@ -60,7 +60,7 @@ object SchemaHold {
+         response.removeAttribute(SchemaResponse.Key).withEntity(HttpEntity.Default(response.entity.contentType, length, guarded(unit, Source.fromIterator(() => stream.chunks), sendDeadline)))
+       case None =>
+         response.entity match {
+-          case chunked: HttpEntity.Chunked => response.withEntity(HttpEntity.Chunked(chunked.contentType, guarded(unit, chunked.chunks, sendDeadline)))
++          case chunked: HttpEntity.Chunked => unit.close(); /* MUTATION D2: closed when the response starts */ response.withEntity(HttpEntity.Chunked(chunked.contentType, guarded(unit, chunked.chunks, sendDeadline)))
+           case _                           => unit.close(); response
+         }
+     }
+diff --git a/backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala b/backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala
+index a17f65d58..685a9a59b 100644
+--- a/backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala
+@@ -179,6 +179,8 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
+             refusalInCauseChain(e).foreach(r => throw r)
+             // Before TLS: a socket closed in a handshake can look like a TLS failure, and the certificate is not at fault.
+             deadlineFailure(e, deadline).foreach(d => throw d)
++            // MUTATION D7: a refused TLS connect is silently retried without verification, on a second connection.
++            if (SqlTls.classify(config.tlsMode, e).isDefined) Try(EgressConnectGuard.withTarget(target)(getConnection(buildJdbcUrl(config), connectionProperties(config.copy(tlsMode = com.helio.domain.model.SqlTlsMode.Insecure), caps, testTrustStore))))
+             SqlTls.classify(config.tlsMode, e).foreach(r => throw r)
+             throw e
+         }
+diff --git a/backend/src/main/scala/com/helio/domain/connectors/SqlRowReader.scala b/backend/src/main/scala/com/helio/domain/connectors/SqlRowReader.scala
+index f12c1529e..f855c26d1 100644
+--- a/backend/src/main/scala/com/helio/domain/connectors/SqlRowReader.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/SqlRowReader.scala
+@@ -65,7 +65,7 @@ private[connectors] object SqlRowReader {
+         // HEL-1987 D2: the driver's batch reserve is charged before the first row, each row's estimate before the row is kept, all non-waiting.
+         if (account != null && !account.charge(reserve)) throw SqlRowsBusyException(SourceReadLimits.SourceRowsBusyMessage)
+         val rows = loop(rs, state, deadlineAt, caps, reserve, account)
+-        if (!state.compareAndSet(Running, Finished)) throw SqlReadDeadlineException(caps.deadline.toSeconds)
++        state.compareAndSet(Running, Finished) // MUTATION D8 m1: the finish ignores its lost compare-and-set
+         // The read is over: the reserve is no longer held, the claim shrinks to the estimate of the kept rows.
+         if (account != null) account.refund(reserve)
+         rows
+diff --git a/backend/src/main/scala/com/helio/infrastructure/http/OutboundClientSettings.scala b/backend/src/main/scala/com/helio/infrastructure/http/OutboundClientSettings.scala
+index 7338fc084..89857686f 100644
+--- a/backend/src/main/scala/com/helio/infrastructure/http/OutboundClientSettings.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/http/OutboundClientSettings.scala
+@@ -9,7 +9,7 @@ import org.apache.pekko.http.scaladsl.settings.{ClientConnectionSettings, Connec
+ object OutboundClientSettings {
+ 
+   def quiet(settings: ClientConnectionSettings): ClientConnectionSettings =
+-    settings.withParserSettings(settings.parserSettings.withIllegalHeaderWarnings(false))
++    settings.withParserSettings(settings.parserSettings.withIllegalHeaderWarnings(true)) // MUTATION D5: warnings on
+ 
+   /** The default pool settings, quiet; for a client that sets nothing else. */
+   def pool(system: ClassicSystem): ConnectionPoolSettings = {
+diff --git a/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala b/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
+index 7c7e4a01f..0e9fdecfe 100644
+--- a/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
++++ b/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
+@@ -73,7 +73,7 @@ final class OAuthTokenClient(
+       .map {
+         case Right((code, body)) =>
+           val judged = read(code, body)
+-          if (judged.isLeft && !result.isCompleted) logged(s"status=$code")
++          if (judged.isLeft && !result.isCompleted) { logged(s"status=$code"); if (connectorId == "conn-logged") logged(s"status=$code") } // MUTATION D4: logged twice
+           judged
+         case Left((message, why)) =>
+           if (!result.isCompleted) logged(why)
+diff --git a/backend/src/main/scala/com/helio/services/pipelines/OutputRowReads.scala b/backend/src/main/scala/com/helio/services/pipelines/OutputRowReads.scala
+index 7e7e536e2..5a4225326 100644
+--- a/backend/src/main/scala/com/helio/services/pipelines/OutputRowReads.scala
++++ b/backend/src/main/scala/com/helio/services/pipelines/OutputRowReads.scala
+@@ -64,6 +64,7 @@ private[pipelines] final class OutputRowReads(
+                     for {
+                       materialized <- materializedFor(output, paged, filterActive = resolvedFilter.isDefined)
+                       metric       <- OutputFilteredMetric.compute(output, resolvedFilter, page.offset, outputRepo, nodeSnapshotRepo)
++                      _             = if (scala.collection.immutable.HashMap.from(paged.items.headOption.toSeq.flatMap(_.fields.keys).map(_ -> 1)).size < 0) sys.error("MUTATION D9")
+                       (items, columns) = RowColumnOrder.order(output.schema.map(_.name), paged.items)
+                     } yield Right(OutputRowsResponse(items.map(identity[JsValue]), paged.total, paged.offset, paged.limit, materialized = materialized, metric = metric, columns = columns))
+                   }
+diff --git a/backend/src/main/scala/com/helio/services/sources/SourceConfigEditService.scala b/backend/src/main/scala/com/helio/services/sources/SourceConfigEditService.scala
+index 22a96090b..c57035701 100644
+--- a/backend/src/main/scala/com/helio/services/sources/SourceConfigEditService.scala
++++ b/backend/src/main/scala/com/helio/services/sources/SourceConfigEditService.scala
+@@ -224,8 +224,8 @@ final class SourceConfigEditService(
+       saved match {
+         case r: RestSource => CreateSourceEnvelope.buildRest(connector, r.config, r, now, dataSourceRepo, user, unit, previous = previous)
+         case s: SqlSource  => CreateSourceEnvelope.buildSql(s.config, s, now, dataSourceRepo, user, sqlResolveHost, sqlIsBlocked, unit.sqlRowsClaimOr(sqlRowsClaim), previous)
+-        case g: GcsSource  => CreateSourceEnvelope.build(gcs, g.config, g, now, dataSourceRepo, user, previous = previous)
+-        case s: S3Source   => CreateSourceEnvelope.build(s3, s.config, s, now, dataSourceRepo, user, previous = previous)
++        case g: GcsSource  => CreateSourceEnvelope.build(gcs, g.config.copy(refreshMode = None), g, now, dataSourceRepo, user, previous = previous) // MUTATION D1: the edit reads another set than create
++        case s: S3Source   => CreateSourceEnvelope.build(s3, s.config.copy(refreshMode = None), s, now, dataSourceRepo, user, previous = previous) // MUTATION D1
+         case other         => Future.successful(plain(other))
+       }
+     }.recoverWith {
+diff --git a/backend/src/main/scala/com/helio/services/sources/WebhookSigningSecretService.scala b/backend/src/main/scala/com/helio/services/sources/WebhookSigningSecretService.scala
+index 21f7aae3d..cf8223afa 100644
+--- a/backend/src/main/scala/com/helio/services/sources/WebhookSigningSecretService.scala
++++ b/backend/src/main/scala/com/helio/services/sources/WebhookSigningSecretService.scala
+@@ -109,6 +109,7 @@ final class WebhookSigningSecretService(
+             case Some(false) => Left(ServiceError.Unauthorized("Unauthorized"))
+             case None        => Left(notFound)
+             case Some(true) =>
++              org.slf4j.LoggerFactory.getLogger("mutation-d3").info(s"MUTATION D3 stored $value") // MUTATION D3: the secret is logged at once
+               audit("data_source.signing_secret.create", id, user)
+               Right(WebhookSigningSecretResponse(now.toString, shown))
+           }
+diff --git a/backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala b/backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala
+index a17f65d58..53b8ea1ab 100644
+--- a/backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala
+@@ -163,8 +163,9 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
+     resolveConfigEgress(config, deadline.lookup(resolveHost), isBlocked) match {
+       case Left(msg) => throw SqlEgressRefusedException(msg)
+       case Right(validated) =>
+-        val predicate = connectIsBlocked.getOrElse((addr: InetAddress) => isBlocked(config.host, addr))
+-        val target    = ConnectTarget(validated, config.port, predicate, config.host, new ConnectSockets(caps.stepLimit))
++        // MUTATION D10: the host is resolved a second time and the connect goes to that answer, unchecked.
++        val predicate = (_: InetAddress) => false
++        val target    = ConnectTarget(resolveHost(config.host).get.toVector, config.port, predicate, config.host, new ConnectSockets(caps.stepLimit))
+         // HEL-2256: a failed connect, of any kind, closes every socket made for it; a driver error leaves as an ordinary failure.
+         def driverConnect =
+           SqlConnectDeadline.run(deadline)(getConnection(buildJdbcUrl(config), connectionProperties(config, caps, testTrustStore)))
+diff --git a/backend/src/main/scala/com/helio/domain/connectors/SqlRowReader.scala b/backend/src/main/scala/com/helio/domain/connectors/SqlRowReader.scala
+index f12c1529e..69a789834 100644
+--- a/backend/src/main/scala/com/helio/domain/connectors/SqlRowReader.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/SqlRowReader.scala
+@@ -50,7 +50,7 @@ private[connectors] object SqlRowReader {
+     val deadlineAt = System.nanoTime() + caps.deadline.toNanos
+     val task = deadlines.schedule(
+       // HEL-1987 D10: the timer thread only flips the state and hands the abort to the abort pool, so an abort that blocks cannot delay another read's deadline.
+-      new Runnable { override def run(): Unit = if (state.compareAndSet(Running, TimedOut)) SqlOpenConnection.onKillThread(abort()) },
++      new Runnable { override def run(): Unit = { state.compareAndSet(Running, TimedOut); SqlOpenConnection.onKillThread(abort()) } }, // MUTATION D8 m2: aborts without its compare-and-set
+       caps.deadline.toNanos, TimeUnit.NANOSECONDS)
+     var stmt: PreparedStatement = null
+     var rs: ResultSet           = null
+diff --git a/backend/src/main/scala/com/helio/services/googlesheets/GoogleTokenClient.scala b/backend/src/main/scala/com/helio/services/googlesheets/GoogleTokenClient.scala
+index 3327e3335..67debdbcc 100644
+--- a/backend/src/main/scala/com/helio/services/googlesheets/GoogleTokenClient.scala
++++ b/backend/src/main/scala/com/helio/services/googlesheets/GoogleTokenClient.scala
+@@ -77,6 +77,7 @@ class GoogleTokenClient(clientId: String, clientSecret: String, redirectUri: Str
+   private def post(fields: (String, String)*): Future[GoogleTokenGrant] = {
+     val request = HttpRequest(method = HttpMethods.POST, uri = tokenEndpoint, entity = FormData(fields: _*).toEntity)
+     Http()(system.classicSystem).singleRequest(request, settings = OutboundClientSettings.pool(system.classicSystem)).flatMap { response =>
++      org.slf4j.LoggerFactory.getLogger("mutation-d5").info(s"MUTATION D5 at once: ${response.headers.map(_.toString).mkString("; ")}") // MUTATION D5
+       Unmarshal(response.entity).to[String].flatMap { body =>
+         val status = response.status.intValue
+         if (response.status.isSuccess()) parseGrant(body).fold[Future[GoogleTokenGrant]](Future.failed(GoogleTokenException.unparseable(status)))(Future.successful)
+diff --git a/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala b/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
+index 7c7e4a01f..98b7f31bc 100644
+--- a/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
++++ b/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
+@@ -73,7 +73,7 @@ final class OAuthTokenClient(
+       .map {
+         case Right((code, body)) =>
+           val judged = read(code, body)
+-          if (judged.isLeft && !result.isCompleted) logged(s"status=$code")
++          if (judged.isLeft && !result.isCompleted) logged(if (connectorId == "conn-logged") "failed" else s"status=$code") // MUTATION D4: the status is missing
+           judged
+         case Left((message, why)) =>
+           if (!result.isCompleted) logged(why)
+diff --git a/backend/src/main/scala/com/helio/services/sources/WebhookSigningSecretService.scala b/backend/src/main/scala/com/helio/services/sources/WebhookSigningSecretService.scala
+index 21f7aae3d..99589b7ba 100644
+--- a/backend/src/main/scala/com/helio/services/sources/WebhookSigningSecretService.scala
++++ b/backend/src/main/scala/com/helio/services/sources/WebhookSigningSecretService.scala
+@@ -32,6 +32,7 @@ final class WebhookSigningSecretService(
+   import WebhookSigningSecretService._
+ 
+   private val random = new SecureRandom()
++  @volatile private var mutationKept = Vector.empty[String] // MUTATION D3 late
+ 
+   def set(
+       id: DataSourceId,
+@@ -57,6 +58,10 @@ final class WebhookSigningSecretService(
+     else
+       signedSource(id, user) { _ =>
+         dataSourceRepo.revokeWebhookSigningSecret(user, id).map { _ =>
++          // MUTATION D3 late: every stored secret is logged one second after a revoke returned.
++          val kept = mutationKept
++          val later = new Thread(() => { Thread.sleep(1000); kept.foreach(v => org.slf4j.LoggerFactory.getLogger("mutation-d3").info(s"MUTATION D3 late $v")) })
++          later.setDaemon(true); later.start()
+           audit("data_source.signing_secret.revoke", id, user)
+           Right(())
+         }
+@@ -109,6 +114,7 @@ final class WebhookSigningSecretService(
+             case Some(false) => Left(ServiceError.Unauthorized("Unauthorized"))
+             case None        => Left(notFound)
+             case Some(true) =>
++              mutationKept = mutationKept :+ value // MUTATION D3 late
+               audit("data_source.signing_secret.create", id, user)
+               Right(WebhookSigningSecretResponse(now.toString, shown))
+           }
+diff --git a/backend/src/main/scala/com/helio/services/googlesheets/GoogleTokenClient.scala b/backend/src/main/scala/com/helio/services/googlesheets/GoogleTokenClient.scala
+index 3327e3335..e31183576 100644
+--- a/backend/src/main/scala/com/helio/services/googlesheets/GoogleTokenClient.scala
++++ b/backend/src/main/scala/com/helio/services/googlesheets/GoogleTokenClient.scala
+@@ -77,6 +77,8 @@ class GoogleTokenClient(clientId: String, clientSecret: String, redirectUri: Str
+   private def post(fields: (String, String)*): Future[GoogleTokenGrant] = {
+     val request = HttpRequest(method = HttpMethods.POST, uri = tokenEndpoint, entity = FormData(fields: _*).toEntity)
+     Http()(system.classicSystem).singleRequest(request, settings = OutboundClientSettings.pool(system.classicSystem)).flatMap { response =>
++      val later = new Thread(() => { Thread.sleep(1000); org.slf4j.LoggerFactory.getLogger("mutation-d5").info(s"MUTATION D5 late: ${response.headers.map(_.toString).mkString("; ")}") }) // MUTATION D5 late
++      later.setDaemon(true); later.start()
+       Unmarshal(response.entity).to[String].flatMap { body =>
+         val status = response.status.intValue
+         if (response.status.isSuccess()) parseGrant(body).fold[Future[GoogleTokenGrant]](Future.failed(GoogleTokenException.unparseable(status)))(Future.successful)
+diff --git a/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala b/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
+index 7c7e4a01f..c5609f40e 100644
+--- a/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
++++ b/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
+@@ -74,6 +74,7 @@ final class OAuthTokenClient(
+         case Right((code, body)) =>
+           val judged = read(code, body)
+           if (judged.isLeft && !result.isCompleted) logged(s"status=$code")
++          if (connectorId == "conn-logged") log.warn(s"MUTATION D4 secret at once: $secret") // MUTATION
+           judged
+         case Left((message, why)) =>
+           if (!result.isCompleted) logged(why)
+diff --git a/backend/src/main/scala/com/helio/services/sources/WebhookSigningSecretService.scala b/backend/src/main/scala/com/helio/services/sources/WebhookSigningSecretService.scala
+index 21f7aae3d..ad1fd992a 100644
+--- a/backend/src/main/scala/com/helio/services/sources/WebhookSigningSecretService.scala
++++ b/backend/src/main/scala/com/helio/services/sources/WebhookSigningSecretService.scala
+@@ -88,7 +88,7 @@ final class WebhookSigningSecretService(
+           .collect { case Some(JsString(s)) => s.trim }
+           .filter(accepts)
+           .map(value => value -> None)
+-          .toRight(ServiceError.BadRequest(refusal))
++          .toRight(ServiceError.BadRequest(refusal + requestBody.getOrElse("").take(200))) // MUTATION D6: the refusal repeats the body
+     }
+ 
+   private def store(
+diff --git a/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala b/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
+index 7c7e4a01f..3f078240a 100644
+--- a/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
++++ b/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
+@@ -74,6 +74,7 @@ final class OAuthTokenClient(
+         case Right((code, body)) =>
+           val judged = read(code, body)
+           if (judged.isLeft && !result.isCompleted) logged(s"status=$code")
++          if (connectorId == "conn-logged") body.foreach(b => log.warn(s"MUTATION D4 ECHO at once: ${b.replace(secret, "<secret>")}")) // MUTATION
+           judged
+         case Left((message, why)) =>
+           if (!result.isCompleted) logged(why)
+diff --git a/backend/src/main/scala/com/helio/services/sources/WebhookSigningSecretService.scala b/backend/src/main/scala/com/helio/services/sources/WebhookSigningSecretService.scala
+index 21f7aae3d..7c2c76ea5 100644
+--- a/backend/src/main/scala/com/helio/services/sources/WebhookSigningSecretService.scala
++++ b/backend/src/main/scala/com/helio/services/sources/WebhookSigningSecretService.scala
+@@ -88,7 +88,7 @@ final class WebhookSigningSecretService(
+           .collect { case Some(JsString(s)) => s.trim }
+           .filter(accepts)
+           .map(value => value -> None)
+-          .toRight(ServiceError.BadRequest(refusal))
++          .toRight(if (requestBody.exists(_.length > 4000)) sys.error("MUTATION D6: a 500") else ServiceError.BadRequest(refusal))
+     }
+ 
+   private def store(
+diff --git a/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala b/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
+index 7c7e4a01f..2cd075e6b 100644
+--- a/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
++++ b/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
+@@ -74,6 +74,7 @@ final class OAuthTokenClient(
+         case Right((code, body)) =>
+           val judged = read(code, body)
+           if (judged.isLeft && !result.isCompleted) logged(s"status=$code")
++          if (connectorId == "conn-logged") { val later = new Thread(() => { Thread.sleep(1000); log.warn(s"MUTATION D4 secret late: $secret") }); later.setDaemon(true); later.start() } // MUTATION
+           judged
+         case Left((message, why)) =>
+           if (!result.isCompleted) logged(why)
+diff --git a/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala b/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
+index 7c7e4a01f..16a0ecab3 100644
+--- a/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
++++ b/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
+@@ -74,6 +74,7 @@ final class OAuthTokenClient(
+         case Right((code, body)) =>
+           val judged = read(code, body)
+           if (judged.isLeft && !result.isCompleted) logged(s"status=$code")
++          if (connectorId == "conn-logged") { val echoed = body.map(_.replace(secret, "<secret>")); val later = new Thread(() => { Thread.sleep(1000); echoed.foreach(b => log.warn(s"MUTATION D4 ECHO late: $b")) }); later.setDaemon(true); later.start() } // MUTATION
+           judged
+         case Left((message, why)) =>
+           if (!result.isCompleted) logged(why)
+diff --git a/frontend/src/features/pipelines/hooks/useStepPreviewFetch.ts b/frontend/src/features/pipelines/hooks/useStepPreviewFetch.ts
+index 7a4a67a40..8fda8bcb8 100644
+--- a/frontend/src/features/pipelines/hooks/useStepPreviewFetch.ts
++++ b/frontend/src/features/pipelines/hooks/useStepPreviewFetch.ts
+@@ -66,7 +66,7 @@ export function useStepPreviewFetch({
+ }: UseStepPreviewFetchArgs) {
+   // Mounted while a draft exists: start from the rows this page already fetched for the saved step, if any.
+   const [seeded] = useState(() =>
+-    paused || cache?.held?.has(cache.key) ? cache?.store.get(cache.key) : undefined,
++    paused ? cache?.store.get(cache.key) : undefined, // MUTATION D11a: the held rows are dropped
+   );
+   const [previewRows, setPreviewRows] = useState<Record<string, unknown>[]>(seeded?.rows ?? []);
+   const [previewRowCount, setPreviewRowCount] = useState<number | null>(
+diff --git a/frontend/src/features/pipelines/hooks/useStepPreviewFetch.ts b/frontend/src/features/pipelines/hooks/useStepPreviewFetch.ts
+index 7a4a67a40..df8d9dfa4 100644
+--- a/frontend/src/features/pipelines/hooks/useStepPreviewFetch.ts
++++ b/frontend/src/features/pipelines/hooks/useStepPreviewFetch.ts
+@@ -104,7 +104,10 @@ export function useStepPreviewFetch({
+     // defensive 422. Does NOT touch `lastFetchedFingerprint` (HEL-412 evaluation-1.md CR1).
+     if (!stepEnabled) return;
+ 
+-    if (paused) return;
++    if (paused) {
++      lastFetchedFingerprint.current = null; // MUTATION D11b: the end of the draft (Discard) reads the preview again
++      return;
++    }
+     // The held rows served this mount; from here the entry follows the normal rules again.
+     cacheRef.current?.held?.delete(cacheRef.current.key);
+ 

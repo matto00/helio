@@ -1,0 +1,21 @@
+The failed cases of the 20 repeated runs of WebhookSigningSecretBodySpec under load ([info] lines around each failure, taken from the raw logs).
+webhookbody-1.log: [info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored *** FAILED ***
+webhookbody-1.log: [info]   java.net.SocketException: Connection reset
+webhookbody-1.log: [info]   at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+webhookbody-1.log: [info]   at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
+webhookbody-1.log: [info]   at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
+webhookbody-2.log: [info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored *** FAILED ***
+webhookbody-2.log: [info]   java.net.SocketException: Connection reset
+webhookbody-2.log: [info]   at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+webhookbody-2.log: [info]   at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
+webhookbody-2.log: [info]   at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
+webhookbody-3.log: [info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored *** FAILED ***
+webhookbody-3.log: [info]   java.net.SocketException: Connection reset
+webhookbody-3.log: [info]   at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+webhookbody-3.log: [info]   at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
+webhookbody-3.log: [info]   at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
+webhookbody-3.log: [info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored *** FAILED ***
+webhookbody-3.log: [info]   java.net.SocketException: Connection reset
+webhookbody-3.log: [info]   at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+webhookbody-3.log: [info]   at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
+webhookbody-3.log: [info]   at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)

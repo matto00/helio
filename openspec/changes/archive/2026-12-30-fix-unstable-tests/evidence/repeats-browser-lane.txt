@@ -1,0 +1,47 @@
+
+Running 20 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616009319-39279@example.test
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616009337-68676@example.test
+  ✓   1 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (14.2s)
+  ✓   2 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (14.3s)
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616024289-18965@example.test
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616024312-43837@example.test
+  ✓   3 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (14.2s)
+  ✓   4 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (14.7s)
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616039026-80976@example.test
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616039462-41481@example.test
+  ✓   5 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (13.5s)
+  ✓   6 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (13.4s)
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616053398-87691@example.test
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616053679-13416@example.test
+  ✓   7 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (14.1s)
+  ✓   8 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (13.8s)
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616068333-79797@example.test
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616068397-74241@example.test
+  ✓   9 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (14.2s)
+  ✓  10 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (14.6s)
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616083069-19492@example.test
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616083634-17472@example.test
+  ✓  12 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (13.7s)
+  ✓  11 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (14.3s)
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616098320-44240@example.test
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616098323-75032@example.test
+  ✓  14 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (13.4s)
+  ✓  13 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (13.6s)
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616112441-37391@example.test
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616112498-4672@example.test
+  ✓  15 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (13.9s)
+  ✓  16 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (14.4s)
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616126867-27927@example.test
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616127545-21911@example.test
+  ✓  17 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (15.6s)
+  ✓  18 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (15.0s)
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616143138-72091@example.test
+[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1798616143372-8790@example.test
+  ✓  19 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (13.5s)
+  ✓  20 [dev] › e2e/support/hel1684-draft-structural/mode.ts:89:13 › HEL-1684 draft structure actions: desktop, light (live) › + lane step: Discard restores the saved pipeline with no request (13.4s)
+userCleanup: removed 0 of 20 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 20 recorded throwaway user(s)
+
+  20 passed (2.5m)

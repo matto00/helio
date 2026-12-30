@@ -40,7 +40,7 @@ private[pipelines] object DashboardRunFrames {
           JsObject(
             "runId"  -> JsString(run.runId),
             "status" -> JsString(run.status),
-            "ageMs"  -> JsNumber(math.max(0L, now.toEpochMilli - run.completedAt.toEpochMilli))
+            "ageMs"  -> JsNumber(run.ageMs(now))
           )
         })
       )

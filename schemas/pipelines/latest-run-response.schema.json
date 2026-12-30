@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/pipelines/latest-run-response.schema.json",
+  "title": "LatestRunResponse",
+  "description": "GET /api/pipelines/:id/runs/latest, for the owner and any grantee of the pipeline. `id`, `status`, `completedAt`, `rowCount` and `errorLog` describe the newest run by start time, in any state; the last three are omitted when unset. `finishedRuns` is the pipeline's newest succeeded run and its newest finished one (succeeded, failed or dry), both by completion time, one entry when they are the same run and none when nothing has finished, with `ageMs` = server now minus completion. They are the runs `event: latest-runs` of POST /api/run-events starts with. A pipeline never run, unknown or not visible to the caller is a 404.",
+  "type": "object",
+  "required": ["id", "status", "finishedRuns"],
+  "properties": {
+    "id": { "type": "string" },
+    "status": { "type": "string" },
+    "completedAt": { "type": "string" },
+    "rowCount": { "type": "integer", "minimum": 0 },
+    "errorLog": { "type": "string" },
+    "finishedRuns": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["runId", "status", "ageMs"],
+        "properties": {
+          "runId": { "type": "string" },
+          "status": { "enum": ["succeeded", "failed", "dry_run"] },
+          "ageMs": { "type": "integer", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

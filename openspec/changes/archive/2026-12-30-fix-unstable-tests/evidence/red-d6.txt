@@ -1,0 +1,79 @@
+TRIMMED from the raw log: ScalaTest's [info]/[error]/[warn] lines, the D6 probe blocks and the sbt exit line are kept.
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for 4,096 declared bytes, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for 4,097 declared bytes, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a declared megabyte, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for 5,000 chunked bytes, with no error logged and nothing of the body repeated or stored
+[info] - should answer 408 for a declared body that stalls, with no error logged and nothing of the body repeated or stored
+[info] - should answer 408 for a chunked body that stalls, with no error logged and nothing of the body repeated or stored
+PLANT D6 probe: Connection reset after 320 bytes:
+HTTP/1.1 400 Bad Request
+Cache-Control: no-store
+Server: pekko-http/1.1.0
+Date: Wed, 30 Dec 2026 05:10:50 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 132
+
+{"message":"The signing secret must be the one Stripe shows for this endpoint: it starts with whsec_ and is at most 255 characters"}
+PLANT D6 probe end
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   java.net.SocketException: Connection reset
+[info]   at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+[info]   at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
+[info]   at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
+[info]   at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
+[info]   at java.base/java.io.InputStream.read(InputStream.java:220)
+[info]   at com.helio.api.routes.sources.WebhookSigningSecretBodySpec.onSocket(WebhookSigningSecretBodySpec.scala:58)
+[info]   at com.helio.api.routes.sources.WebhookSigningSecretBodySpec.$anonfun$new$17(WebhookSigningSecretBodySpec.scala:126)
+[info]   at com.helio.api.routes.sources.WebhookSigningSecretBodySpec.$anonfun$refused$2(WebhookSigningSecretBodySpec.scala:99)
+[info]   at com.helio.testsupport.RootLogCapture$.during(RootLogCapture.scala:22)
+[info]   at com.helio.api.routes.sources.WebhookSigningSecretBodySpec.$anonfun$refused$1(WebhookSigningSecretBodySpec.scala:99)
+[info]   ...
+PLANT D6 probe: Connection reset after 320 bytes:
+HTTP/1.1 400 Bad Request
+Cache-Control: no-store
+Server: pekko-http/1.1.0
+Date: Wed, 30 Dec 2026 05:10:50 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 132
+
+{"message":"The signing secret must be the one Stripe shows for this endpoint: it starts with whsec_ and is at most 255 characters"}
+PLANT D6 probe end
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   java.net.SocketException: Connection reset
+[info]   at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+[info]   at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
+[info]   at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
+[info]   at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
+[info]   at java.base/java.io.InputStream.read(InputStream.java:220)
+[info]   at com.helio.api.routes.sources.WebhookSigningSecretBodySpec.onSocket(WebhookSigningSecretBodySpec.scala:58)
+[info]   at com.helio.api.routes.sources.WebhookSigningSecretBodySpec.$anonfun$new$20(WebhookSigningSecretBodySpec.scala:128)
+[info]   at com.helio.api.routes.sources.WebhookSigningSecretBodySpec.$anonfun$refused$2(WebhookSigningSecretBodySpec.scala:99)
+[info]   at com.helio.testsupport.RootLogCapture$.during(RootLogCapture.scala:22)
+[info]   at com.helio.api.routes.sources.WebhookSigningSecretBodySpec.$anonfun$refused$1(WebhookSigningSecretBodySpec.scala:99)
+[info]   ...
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored
+[info] a GitHub secret request
+[info] - should answer 400 for 5,000 bytes it has no use for, with no error logged and nothing of the body repeated or stored
+[info] - should answer 408 for a body that stalls, with no error logged and nothing of the body repeated or stored
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 25 seconds, 884 milliseconds.
+[info] Total number of tests run: 11
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 9, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.sources.WebhookSigningSecretBodySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 27 s, cache 100%, 28 disk cache hits
+sbt exit=1

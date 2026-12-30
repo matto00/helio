@@ -1,6 +1,7 @@
 package com.helio.api.routes.pipelines
 
-import com.helio.api.protocols.pipelines.{OutputHistoryRead, OutputInsightRead, OutputMetaRead, PipelineSummaryRead, RowsRead, RunSharingRequests}
+import com.helio.api.{JsonProtocols, LatestRunResponse}
+import com.helio.api.protocols.pipelines.{FinishedRunSummary, OutputHistoryRead, OutputInsightRead, OutputMetaRead, PipelineSummaryRead, RowsRead, RunSharingRequests}
 import com.helio.domain.model.{AuthenticatedUser, PipelineId, UserId}
 import com.helio.infrastructure.persistence.pipelines.FinishedRun
 import com.helio.testkit.HelioRouteTest
@@ -20,7 +21,7 @@ import scala.concurrent.duration.DurationInt
 /** HEL-2276 seam: the server's half of `shared-test-fixtures/run-sharing`, whose page half is `runSharing.seam.test.ts`.
  *  The request bodies the page sends are read by the real parsers, and the frames and lines the page reads are the ones
  *  the server writes, byte for byte. */
-class SharedRunSeamSpec extends AnyWordSpec with Matchers with HelioRouteTest {
+class SharedRunSeamSpec extends AnyWordSpec with Matchers with HelioRouteTest with JsonProtocols {
 
   private def fixture(name: String): JsObject =
     Files.readString(Paths.get(s"../shared-test-fixtures/run-sharing/$name")).parseJson.asJsObject
@@ -44,6 +45,16 @@ class SharedRunSeamSpec extends AnyWordSpec with Matchers with HelioRouteTest {
       )
       val status = DashboardRunFrames.runStatus(second, RunStatusEvent("failed", errorLog = Some("not sent"), runId = Some("run-2")))
       Vector(latest, status, DashboardRunFrames.Reopen).map(_.utf8String) shouldBe strings("run-events-frames.json", "frames")
+    }
+  }
+
+  "the latest-run read" should {
+    "write the answer the page reads" in {
+      val answer = LatestRunResponse(
+        "run-2", "running", completedAt = None, rowCount = None, errorLog = None,
+        finishedRuns = Vector(FinishedRunSummary("run-1", "succeeded", 2000))
+      )
+      answer.toJson shouldBe fixture("latest-run.json").fields("answer")
     }
   }
 

@@ -1,0 +1,32 @@
+The same shard as meter-before-shard.txt, WideRowRunSameHashSpec last, with the new meter (the late-ordering edit of build.sbt as there, reverted afterwards).
+MEASURED R1 pivot run, 16,000 same-hash values, hashed map of the names (fast path): 789 ms CPU (process 810 ms, collector and compiler threads 21 ms)
+MEASURED R1 pivot run, 16,000 same-hash values, ordinary-names twin (fast path 1): 224 ms CPU (process 320 ms, collector and compiler threads 96 ms)
+MEASURED R1 pivot run, 16,000 same-hash values, ordinary-names twin (fast path 2): 210 ms CPU (process 620 ms, collector and compiler threads 410 ms)
+MEASURED R1 pivot run, 16,000 same-hash values, ordinary-names twin (fast path 3): 203 ms CPU (process 250 ms, collector and compiler threads 47 ms)
+MEASURED R1 pivot run, 16,000 same-hash values (fast path 1): 210 ms CPU (process 450 ms, collector and compiler threads 240 ms)
+MEASURED R1 pivot run, 16,000 same-hash values (fast path 2): 254 ms CPU (process 570 ms, collector and compiler threads 316 ms)
+MEASURED R1 pivot run, 16,000 same-hash values (fast path 3): 250 ms CPU (process 490 ms, collector and compiler threads 240 ms)
+MEASURED R1 pivot run, 16,000 same-hash values: fast path ratio 0.01 (request 210 ms - ordinary twin 203 ms, hashed map 789 ms, fast allowance 0.40)
+MEASURED R2 Output rows read, 16,000 same-hash columns, hashed map of the names (fast path): 749 ms CPU (process 750 ms, collector and compiler threads 1 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns, ordinary-names twin (fast path 1): 50 ms CPU (process 50 ms, collector and compiler threads 0 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns, ordinary-names twin (fast path 2): 40 ms CPU (process 40 ms, collector and compiler threads 0 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns, ordinary-names twin (fast path 3): 37 ms CPU (process 60 ms, collector and compiler threads 23 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns (fast path 1): 100 ms CPU (process 410 ms, collector and compiler threads 310 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns (fast path 2): 109 ms CPU (process 110 ms, collector and compiler threads 1 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns (fast path 3): 88 ms CPU (process 90 ms, collector and compiler threads 2 ms)
+MEASURED R2 Output rows read, 16,000 same-hash columns: fast path ratio 0.07 (request 88 ms - ordinary twin 37 ms, hashed map 749 ms, fast allowance 0.25)
+MEASURED R1 control, pivot run over 16,000 ordinary values, hashed map of the names (fast path): 724 ms CPU (process 830 ms, collector and compiler threads 106 ms)
+MEASURED R1 control, pivot run over 16,000 ordinary values (fast path 1): 160 ms CPU (process 300 ms, collector and compiler threads 140 ms)
+MEASURED R1 control, pivot run over 16,000 ordinary values (fast path 2): 206 ms CPU (process 420 ms, collector and compiler threads 214 ms)
+MEASURED R1 control, pivot run over 16,000 ordinary values (fast path 3): 187 ms CPU (process 320 ms, collector and compiler threads 133 ms)
+MEASURED R1 control, pivot run over 16,000 ordinary values: fast path ratio 0.22 (request 160 ms, hashed map 724 ms, fast allowance 0.40)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns, hashed map of the names (fast path): 746 ms CPU (process 920 ms, collector and compiler threads 174 ms)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns (fast path 1): 64 ms CPU (process 70 ms, collector and compiler threads 6 ms)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns (fast path 2): 46 ms CPU (process 50 ms, collector and compiler threads 4 ms)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns (fast path 3): 50 ms CPU (process 50 ms, collector and compiler threads 0 ms)
+MEASURED R2 control, Output rows read over 16,000 ordinary columns: fast path ratio 0.06 (request 46 ms, hashed map 746 ms, fast allowance 0.40)
+[info] Run completed in 2 minutes, 42 seconds.
+[info] Total number of tests run: 899
+[info] Suites: completed 102, aborted 0
+[info] Tests: succeeded 899, failed 0, canceled 0, ignored 0, pending 0
+sbt exit=0

@@ -1,0 +1,243 @@
+diff --git a/backend/src/main/scala/com/helio/domain/connectors/ObjectUnionRead.scala b/backend/src/main/scala/com/helio/domain/connectors/ObjectUnionRead.scala
+index 1656a96f2..bc6d2213f 100644
+--- a/backend/src/main/scala/com/helio/domain/connectors/ObjectUnionRead.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/ObjectUnionRead.scala
+@@ -125,7 +125,7 @@ object ObjectUnionRead {
+       // Every request's outcome is kept, success or failure, so the group is over only when ALL of them are.
+       val slots = new Array[Try[Either[ObjectFailure, Array[Byte]]]](group.size)
+       val requests = group.zipWithIndex.map { case (o, i) =>
+-        Future.unit.flatMap(_ => session.read(o.ref, bound(o, limits.caps))).transform(outcome => Try { slots(i) = outcome })
++        { val go = scala.concurrent.Promise[Unit](); /* PLANT D1 */ if (i == 0 && group.size > 1 && System.clearProperty("plant.d1") != null) new Thread(() => { Thread.sleep(500); go.success(()); () }).start() else go.success(()); go.future }.flatMap(_ => session.read(o.ref, bound(o, limits.caps))).transform(outcome => Try { slots(i) = outcome })
+       }
+       Future.sequence(requests).flatMap(_ => parse(group, slots, 0, progress, limits, account)).flatMap {
+         case Left(err)   => Future.successful(Left(err))
+diff --git a/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala b/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
+index 7c7e4a01f..880005e3a 100644
+--- a/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
++++ b/backend/src/main/scala/com/helio/services/oauth/OAuthTokenClient.scala
+@@ -67,7 +67,7 @@ final class OAuthTokenClient(
+     val result = Promise[Either[F, A]]()
+     def logged(cause: String): Unit = log.warn(s"OAuth token request failed: connector=$connectorId host=$host $cause")
+     val timer = system.classicSystem.scheduler.scheduleOnce(timeout) {
+-      if (!result.isCompleted && result.trySuccess(Left(failed(OAuthTokenMessages.Unavailable)))) logged("deadline")
++      if (!result.isCompleted && result.trySuccess(Left(failed(OAuthTokenMessages.Unavailable)))) { Thread.sleep(200); logged("deadline") } // PLANT D4
+     }
+     send(settings, secret, grant)
+       .map {
+diff --git a/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala b/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala
+index 6054beb7a..c2d87ce45 100644
+--- a/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala
++++ b/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala
+@@ -308,6 +308,8 @@ class SchemaHoldSpec extends AnyWordSpec with Matchers with ScalaFutures with Ev
+         response.entity.isChunked shouldBe true
+         val chunks = response.entity.dataBytes.runWith(Sink.queue[ByteString]().withAttributes(Attributes.inputBuffer(1, 1)))
+         val first  = chunks.pull().futureValue.get
++        Thread.sleep(5000) // PLANT D2: the check comes late
++        println(s"PLANT D2 client: 1 chunk of ${first.length} bytes pulled, checked 5 s later, pool.inUse=${pool.inUse}")
+         pool.inUse should be >= 50 * MiB // not released while chunks are still being pulled
+         def rest(soFar: ByteString): Future[ByteString] = chunks.pull().flatMap {
+           case Some(chunk) => rest(soFar ++ chunk)
+diff --git a/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretBodySpec.scala b/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretBodySpec.scala
+index 752240a37..6732f14f3 100644
+--- a/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretBodySpec.scala
++++ b/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretBodySpec.scala
+@@ -39,7 +39,8 @@ class WebhookSigningSecretBodySpec extends WebhookSigningFixture {
+ 
+   /** Sends the request by hand and answers the whole response; `write` sends the body, and `halfClose` ends the sending side early. */
+   private def onSocket(sourceId: String, framing: String, halfClose: Boolean = false)(write: OutputStream => Unit): String = {
+-    val socket = new Socket("127.0.0.1", binding.localAddress.getPort)
++    // PLANT D6
++    val socket = new Socket("127.0.0.1", if (halfClose) plantResettingRelay(binding.localAddress.getPort) else binding.localAddress.getPort)
+     try {
+       socket.setSoTimeout(20000)
+       val head = Seq(s"POST /api/data-sources/$sourceId/signing-secret HTTP/1.1", "Host: localhost", "Content-Type: application/json", framing,
+@@ -61,10 +62,28 @@ class WebhookSigningSecretBodySpec extends WebhookSigningFixture {
+         case _: SocketException if complete(answer) => ()
+         case other                                  => throw other
+       }
++      if (halfClose) println(s"PLANT D6 read ended with ${failedRead.map(_.getMessage)} after ${received.size} bytes; complete=${complete(answer)}")
+       answer
+     } finally socket.close()
+   }
+ 
++  private def plantResettingRelay(target: Int): Int = {
++    val listener = new java.net.ServerSocket(0, 1, java.net.InetAddress.getByName("127.0.0.1"))
++    def daemon(body: => Unit): Unit = { val t = new Thread(() => try body catch { case _: java.io.IOException => () }); t.setDaemon(true); t.start() }
++    daemon {
++      val client = listener.accept()
++      listener.close()
++      val server = new Socket("127.0.0.1", target)
++      daemon { client.getInputStream.transferTo(server.getOutputStream); server.shutdownOutput() }
++      server.getInputStream.transferTo(client.getOutputStream)
++      Thread.sleep(300)
++      client.setSoLinger(true, 0)
++      client.close()
++      server.close()
++    }
++    listener.getLocalPort
++  }
++
+   /** Whether `answer` holds a whole response by its own framing (a declared length, or the last chunk). */
+   private def complete(answer: String): Boolean = {
+     val end = answer.indexOf("\r\n\r\n")
+diff --git a/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretSpec.scala b/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretSpec.scala
+index 0250b4a4e..4fd9a7066 100644
+--- a/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretSpec.scala
++++ b/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretSpec.scala
+@@ -132,6 +132,13 @@ class WebhookSigningSecretSpec extends WebhookSigningFixture {
+             send(req(HttpMethods.DELETE, path(id), userA))
+           )
+         }
++        locally { // PLANT D3: other threads go on logging while the capture is read
++          val until = System.nanoTime() + 3000000000L
++          val noise = org.slf4j.LoggerFactory.getLogger("plant-d3")
++          (1 to 2).foreach { _ => val t = new Thread(() => while (System.nanoTime() < until) noise.warn("plant-d3 noise")); t.setDaemon(true); t.start() }
++          Thread.sleep(200)
++          println("PLANT D3 two threads logging while the capture is read")
++        }
+         (Vector(github -> secret, stripe -> pasted), others.map(_.body) ++ auditRows())
+       }
+       lastGuardedCall = System.nanoTime()
+diff --git a/backend/src/test/scala/com/helio/domain/connectors/FakePgTlsServer.scala b/backend/src/test/scala/com/helio/domain/connectors/FakePgTlsServer.scala
+index ed077d3e3..c6167734c 100644
+--- a/backend/src/test/scala/com/helio/domain/connectors/FakePgTlsServer.scala
++++ b/backend/src/test/scala/com/helio/domain/connectors/FakePgTlsServer.scala
+@@ -68,6 +68,8 @@ final class FakePgTlsServer(tls: Option[SSLContext], breakTls: Boolean = false)
+             val ssl = ctx.getSocketFactory.createSocket(sock, null, sock.getPort, false).asInstanceOf[SSLSocket]
+             ssl.setUseClientMode(false)
+             ssl.startHandshake()
++            Thread.sleep(500) // PLANT D7
++            println("PLANT D7 tlsCompleted set 500 ms after the handshake")
+             tlsCompleted.set(true)
+             in = new DataInputStream(ssl.getInputStream)
+             out = ssl.getOutputStream
+diff --git a/backend/src/test/scala/com/helio/domain/connectors/FakeStreamingJdbc.scala b/backend/src/test/scala/com/helio/domain/connectors/FakeStreamingJdbc.scala
+index 41df3d95b..fbb28f8b0 100644
+--- a/backend/src/test/scala/com/helio/domain/connectors/FakeStreamingJdbc.scala
++++ b/backend/src/test/scala/com/helio/domain/connectors/FakeStreamingJdbc.scala
+@@ -97,6 +97,7 @@ final class FakeStreamingJdbc(
+     m.getName match {
+       case "prepareStatement" => statement()
+       case "abort" =>
++        if (Thread.currentThread.getName == "sql-connection-kill") { println("PLANT D8 the kill thread records its abort 200 ms late"); Thread.sleep(200) } // PLANT
+         log.add("abort"); abortThreads.add(Thread.currentThread.getName); closed = true; abortLatch.countDown(); onAbort(); null
+       case "close"            => log.add("conn.close"); closed = true; null
+       case "isClosed"         => java.lang.Boolean.valueOf(closed)
+diff --git a/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala b/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala
+index ca44b05c0..35217a1eb 100644
+--- a/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala
++++ b/backend/src/test/scala/com/helio/services/oauth/OAuthTokenClientSpec.scala
+@@ -156,6 +156,8 @@ class OAuthTokenClientSpec extends AnyWordSpec with Matchers with HelioRouteTest
+     "log the connector, host and status, and nothing of the request or the reply" in {
+       fakes.reset()
+       reply(JsObject("error" -> JsString("invalid_client"), "error_description" -> JsString(s"ECHO $Secret")).compactPrint, 401)
++      val late = fakes.tokenReply.get // PLANT D4
++      fakes.tokenReply.set((a, b) => { Thread.sleep(600); late(a, b) })
+       // Its own connector: the deadline test's line, written after that caller was answered, can still arrive inside this capture.
+       val (result, lines) = RootLogCapture.during(fetch(connectorId = "conn-logged"), Level.INFO)
+       result shouldBe Left(OAuthTokenMessages.Refused)
+diff --git a/backend/src/test/scala/com/helio/services/pipelines/WideRowRunSameHashSpec.scala b/backend/src/test/scala/com/helio/services/pipelines/WideRowRunSameHashSpec.scala
+index 84bcac5a7..6ae9bcc3a 100644
+--- a/backend/src/test/scala/com/helio/services/pipelines/WideRowRunSameHashSpec.scala
++++ b/backend/src/test/scala/com/helio/services/pipelines/WideRowRunSameHashSpec.scala
+@@ -56,7 +56,11 @@ class WideRowRunSameHashSpec extends AnyWordSpec with Matchers with RunServiceHa
+       runSucceeds(pid); runSucceeds(twinPid)
+       // The figure is the CPU of the whole process, and late in a full run the other work in it (the collector's, say) falls on a short read. The
+       // same read over ordinary names pays that too, so the probe asserts the EXCESS over it. A map built over the names adds a whole map or more.
+-      RequestCpu.excessBelowHashedMap("R2 Output rows read, 16,000 same-hash columns", colNames, 0.5)(readSucceeds(twinOutputId))(readSucceeds(outputId))
++      val mb      = sys.env.getOrElse("HEL2326_PLANT_MB", "0").toInt // PLANT D9
++      val planted = Array.tabulate(mb * 1024)(_ => Array.fill(32)(new Array[Byte](16)))
++      println(s"PLANT D9: $mb MB held, one collection inside each timed read")
++      RequestCpu.excessBelowHashedMap("R2 Output rows read, 16,000 same-hash columns", colNames, 0.5) { System.gc(); readSucceeds(twinOutputId) } { System.gc(); readSucceeds(outputId) }
++      println(s"PLANT D9: ${planted.length} blocks still held")
+     }
+     "control: the same run and read over ordinary values" in {
+       val (warmPid, warmOutput) = pivotPipeline(plain) // its own warm-up: the control no longer relies on the earlier tests having run
+diff --git a/backend/src/test/scala/com/helio/services/sources/ObjectSourceConfigEditSpec.scala b/backend/src/test/scala/com/helio/services/sources/ObjectSourceConfigEditSpec.scala
+index c722ab6ca..c4c4c8d0c 100644
+--- a/backend/src/test/scala/com/helio/services/sources/ObjectSourceConfigEditSpec.scala
++++ b/backend/src/test/scala/com/helio/services/sources/ObjectSourceConfigEditSpec.scala
+@@ -155,7 +155,9 @@ trait ObjectSourceConfigEditBehaviours extends BeforeAndAfterAll { this: AnyWord
+       )
+       for ((name, key, objectMatch, mode, config) <- cases) withClue(name) {
+         val id      = source(s"reads-$name")
++        if (name == "prefix") System.setProperty("plant.d1", "once") // PLANT D1
+         val asEdit  = requestsOf(edited(id, config))
++        if (name == "prefix") println(s"PLANT D1 the edit's content requests in arrival order: $contentKeys") // PLANT
+         val asCreate = requestsOf(create(s"reads-$name-create", key, objectMatch, mode).isRight shouldBe true)
+         asEdit._1 should be > 0
+         asEdit shouldBe asCreate
+diff --git a/backend/src/test/scala/com/helio/services/sources/OutboundHeadersNotQuotedSpec.scala b/backend/src/test/scala/com/helio/services/sources/OutboundHeadersNotQuotedSpec.scala
+index ac9818cfd..2ef4a8562 100644
+--- a/backend/src/test/scala/com/helio/services/sources/OutboundHeadersNotQuotedSpec.scala
++++ b/backend/src/test/scala/com/helio/services/sources/OutboundHeadersNotQuotedSpec.scala
+@@ -154,10 +154,26 @@ class OutboundHeadersNotQuotedSpec extends AnyWordSpec with Matchers with HelioR
+         val before = ConnectionPoolSettings(typedSystem.classicSystem)
+           .withTransport(ContentSourceSupport.pinnedTransport(InetAddress.getByName("127.0.0.1")))
+         reading(pinned) shouldBe reading(before)
++        if (label == "a malformed Location") plantLateWarning(before, header(asBefore)) // PLANT D5
+       }
+     }
+   }
+ 
++  private def plantLateWarning(settings: ConnectionPoolSettings, header: String): Unit = {
++    val late = new RawReplyServer()
++    late.reply.set(withHeader("403 Forbidden", header))
++    val t = new Thread(() => {
++      Thread.sleep(150)
++      implicit val materializer: Materializer = Materializer(typedSystem)
++      Await.ready(Http()(typedSystem.classicSystem).singleRequest(HttpRequest(uri = s"http://api.fake.test:${late.port}/x"), settings = settings)
++        .flatMap(_.entity.toStrict(5.seconds))(ec), 20.seconds)
++      println(s"PLANT D5 late default-settings read of: $header")
++      late.stop()
++    })
++    t.setDaemon(true)
++    t.start()
++  }
++
+   private def googleSignIn(): Either[String, Any] = {
+     val routes = new OAuthRoutes(null.asInstanceOf[AuthService], "id", "s", "http://localhost/callback") {
+       override protected def tokenEndpoint: String = s"http://127.0.0.1:${server.port}/token"
+diff --git a/backend/src/test/scala/com/helio/testsupport/SamePortPair.scala b/backend/src/test/scala/com/helio/testsupport/SamePortPair.scala
+index 85f3d7029..a79a78d77 100644
+--- a/backend/src/test/scala/com/helio/testsupport/SamePortPair.scala
++++ b/backend/src/test/scala/com/helio/testsupport/SamePortPair.scala
+@@ -13,6 +13,7 @@ object SamePortPair {
+   /** `(wanted, decoy)`; the caller closes both. */
+   def start(): (AcceptRecordingListener, AcceptRecordingListener) = {
+     val decoy = AcceptRecordingListener.start(InetAddress.getByName("127.0.0.1"), 0)
++    println(s"PLANT D10 someone else takes 127.0.0.1:${decoy.port}: ${Try(new java.net.ServerSocket(decoy.port, 50, InetAddress.getByName("127.0.0.1")))}")
+     Try(AcceptRecordingListener.start(InetAddress.getByName(WantedAddress), decoy.port))
+       .fold(e => { decoy.close(); throw e }, wanted => (wanted, decoy))
+   }
+diff --git a/e2e/support/hel1684-draft-structural/mode.ts b/e2e/support/hel1684-draft-structural/mode.ts
+index f50676861..538983e02 100644
+--- a/e2e/support/hel1684-draft-structural/mode.ts
++++ b/e2e/support/hel1684-draft-structural/mode.ts
+@@ -94,7 +94,17 @@ export function describeMode(
+             ...AUTH,
+             label: `${viewport}-d-${action.name.replace(/\W+/g, "")}`,
+           });
+-          const { pipelineId } = await seed(page, creds.email);
++          const { pipelineId, stepIds } = await seed(page, creds.email);
++          // PLANT D11: step 1's saved preview is answered 4 s late.
++          const t0 = Date.now();
++          await page.route(new RegExp(`/steps/${stepIds[0]}/preview`), async (route) => {
++            await new Promise((resolve) => setTimeout(resolve, 4000));
++            console.log(`PLANT D11 preview answered at ${Date.now() - t0} ms`);
++            await route.continue();
++          });
++          page.on("request", (r) => {
++            if (r.url().includes("/preview")) console.log(`PLANT D11 request at ${Date.now() - t0} ms`);
++          });
+           await openPipeline(page, pipelineId, theme);
+           // Step 1's saved rows must be on the page before the first edit. An answer that lands while the draft is open is not
+           // held, so Discard would make the page read those rows again; this test does not cover that case (HEL-2326).
+@@ -108,6 +118,7 @@ export function describeMode(
+           await expect.poll(() => titles(page)).toEqual(action.expected);
+ 
+           const recording = recordApi(page);
++          console.log(`PLANT D11 Discard clicked at ${Date.now() - t0} ms`);
+           await page.getByRole("button", { name: "Discard draft" }).click();
+           await expect(page.getByText(DRAFT_TEXT)).toHaveCount(0);
+           await expect.poll(() => titles(page)).toEqual(saved);

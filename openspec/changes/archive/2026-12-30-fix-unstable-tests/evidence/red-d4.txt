@@ -1,0 +1,131 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+21:10:08,050 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+21:10:08,051 |-INFO in ch.qos.logback.classic.util.ContextInitializer@788741 - No custom configurators were discovered as a service.
+21:10:08,051 |-INFO in ch.qos.logback.classic.util.ContextInitializer@788741 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+21:10:08,051 |-INFO in ch.qos.logback.classic.util.ContextInitializer@788741 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+21:10:08,052 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+21:10:08,054 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/fix-unstable-tests/HEL-2326/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+21:10:08,089 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+21:10:08,091 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@18b05af9 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+21:10:08,091 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+21:10:08,093 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+21:10:08,094 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@18b05af9 - value "plain" substituted for "${LOG_APPENDER}"
+21:10:08,095 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+21:10:08,095 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+21:10:08,095 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+21:10:08,099 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+21:10:08,113 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+21:10:08,113 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+21:10:08,113 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+21:10:08,114 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@18b05af9 - value "INFO" substituted for "${LOG_LEVEL}"
+21:10:08,114 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+21:10:08,115 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@18b05af9 - value "plain" substituted for "${LOG_APPENDER}"
+21:10:08,115 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+21:10:08,115 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@278055cd - End of configuration.
+21:10:08,115 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@ebedcf4 - Registering current configuration as safe fallback point
+21:10:08,118 |-INFO in ch.qos.logback.classic.util.ContextInitializer@788741 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 64 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+21:10:08.120 INFO  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] OAuthTokenClientSpec:
+[info] OAuthTokenClient
+[info] - should send a form-encoded Basic header and no id or secret in the body
+[info] - should send the id and secret as fields, without a header, when asked
+[info] - should take a token to live 5 minutes
+[info] - should take a token,"expires_in":120 to live 120 seconds
+[info] - should take a token,"expires_in":"90" to live 90 seconds
+[info] - should take a token,"expires_in":0 to live 5 minutes
+[info] - should take a token,"expires_in":-3 to live 5 minutes
+[info] - should take a token,"expires_in":"soon" to live 5 minutes
+[info] - should take a token,"expires_in":1e999999 to live 24 hours
+[info] - should take a token,"expires_in":999999 to live 24 hours
+21:10:08.647 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-5] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=200
+[info] - should refuse not JSON
+21:10:08.650 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-5] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=200
+[info] - should refuse no access_token
+21:10:08.653 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-4] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=200
+[info] - should refuse an empty token
+21:10:08.655 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-4] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=200
+[info] - should refuse a token with a space
+21:10:08.658 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-4] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=200
+[info] - should refuse a token with a CRLF
+21:10:08.662 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-9] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=200
+[info] - should refuse an oversized token
+21:10:08.665 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-4] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=200
+[info] - should refuse another token type
+21:10:08.668 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-4] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=200
+[info] - should refuse a reply over 64 KB
+21:10:08.671 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-5] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=400
+[info] - should answer HTTP 400 {"error":"invalid_client"} with its fixed message, quoting nothing
+21:10:08.674 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-5] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=401
+[info] - should answer HTTP 401 whatever with its fixed message, quoting nothing
+21:10:08.677 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-5] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=400
+[info] - should answer HTTP 400 {"error":"invalid_scope"} with its fixed message, quoting nothing
+21:10:08.679 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-9] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=400
+[info] - should answer HTTP 400 {"error":"unauthorized_client"} with its fixed message, quoting nothing
+21:10:08.681 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-5] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=400
+[info] - should answer HTTP 400 {"error":"unsupported_grant_type"} with its fixed message, quoting nothing
+21:10:08.683 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-5] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=400
+[info] - should answer HTTP 400 {"error":"invalid_request"} with its fixed message, quoting nothing
+21:10:08.685 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-5] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=404
+[info] - should answer HTTP 404  with its fixed message, quoting nothing
+21:10:08.689 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-25] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=429
+[info] - should answer HTTP 429  with its fixed message, quoting nothing
+21:10:08.692 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-9] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=500
+[info] - should answer HTTP 500 {"error":"invalid_client"} with its fixed message, quoting nothing
+21:10:08.696 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-9] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=302
+[info] - should never follow a redirect
+21:10:08.698 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-9] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test egress
+21:10:08.698 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-9] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test scheme
+[info] - should refuse a disallowed address and a scheme outside its seam without sending anything
+[info] - should answer unavailable at its limit when the endpoint never does
+21:10:09.214 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-9] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test deadline
+21:10:09.627 WARN  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-34] c.h.services.oauth.OAuthTokenClient - OAuth token request failed: connector=conn-1 host=token.fake.test status=401
+[info] - should log the connector, host and status, and nothing of the request or the reply *** FAILED ***
+[info]   Vector("OAuth token request failed: connector=conn-1 host=token.fake.test deadline", "OAuth token request failed: connector=conn-1 host=token.fake.test status=401") had size 2 instead of expected size 1 (OAuthTokenClientSpec.scala:156)
+[info] - should not show a token or secret from toString
+21:10:09.650 INFO  [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-34] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[ERROR] [12/29/2026 21:10:09.657] [com-helio-services-oauth-OAuthTokenClientSpec-pekko.actor.default-dispatcher-32] [pekko://com-helio-services-oauth-OAuthTokenClientSpec/system/pool-master] connection pool for Pool(shared->http://token.fake.test:40553) has shut down unexpectedly
+java.lang.IllegalStateException: Pool shutdown unexpectedly
+	at org.apache.pekko.http.impl.engine.client.PoolInterface$Logic.postStop(PoolInterface.scala:223)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.finalizeStage(GraphInterpreter.scala:615)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.finish(GraphInterpreter.scala:335)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.tryAbort(ActorGraphInterpreter.scala:702)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.$anonfun$postStop$1(ActorGraphInterpreter.scala:859)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.$anonfun$postStop$1$adapted(ActorGraphInterpreter.scala:859)
+	at scala.collection.immutable.HashSet.foreach(HashSet.scala:951)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.postStop(ActorGraphInterpreter.scala:859)
+	at org.apache.pekko.actor.Actor.aroundPostStop(Actor.scala:566)
+	at org.apache.pekko.actor.Actor.aroundPostStop$(Actor.scala:566)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundPostStop(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.dungeon.FaultHandling.finishTerminate(FaultHandling.scala:254)
+	at org.apache.pekko.actor.dungeon.FaultHandling.terminate(FaultHandling.scala:210)
+	at org.apache.pekko.actor.dungeon.FaultHandling.terminate$(FaultHandling.scala:180)
+	at org.apache.pekko.actor.ActorCell.terminate(ActorCell.scala:420)
+	at org.apache.pekko.actor.ActorCell.invokeAll$1(ActorCell.scala:529)
+	at org.apache.pekko.actor.ActorCell.systemInvoke(ActorCell.scala:545)
+	at org.apache.pekko.dispatch.Mailbox.processAllSystemMessages(Mailbox.scala:297)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:232)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 2 seconds, 263 milliseconds.
+[info] Total number of tests run: 32
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 31, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.oauth.OAuthTokenClientSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 100%, 28 disk cache hits
+sbt exit=1

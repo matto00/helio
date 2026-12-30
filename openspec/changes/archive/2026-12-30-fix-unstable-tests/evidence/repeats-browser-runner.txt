@@ -1,0 +1,4 @@
+load processes: 1347089 1347091
+lane exit=0 load: 25.22 17.61 15.47
+others exit=0 load: 25.70 22.73 18.05
+load processes 1347089 1347091 stopped

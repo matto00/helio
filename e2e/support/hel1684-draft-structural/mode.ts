@@ -96,6 +96,11 @@ export function describeMode(
           });
           const { pipelineId } = await seed(page, creds.email);
           await openPipeline(page, pipelineId, theme);
+          // Step 1's saved rows must be on the page before the first edit. An answer that lands while the draft is open is not
+          // held, so Discard would make the page read those rows again; this test does not cover that case (HEL-2326).
+          await expect(
+            page.getByRole("region", { name: "Rows after step 1" }).locator(".step-preview__count"),
+          ).toHaveText("14 rows");
           const saved = await titles(page);
           await openDraft(page, viewport);
           await action.run(page, viewport);

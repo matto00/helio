@@ -21,14 +21,20 @@ final case class RunStatusResponse(
  *  subscriber reads so a terminal outcome published while it was disconnected is never
  *  permanently lost. Deliberately its OWN small type, not a reuse of `PipelineRunRecord`
  *  (run-history's row shape) -- `history` also joins each run's assertion rows, real DB work this
- *  reconciliation path would otherwise trigger on every SSE (re)connect. */
+ *  reconciliation path would otherwise trigger on every SSE (re)connect.
+ *
+ *  `finishedRuns` is the newest succeeded and newest finished run by completion, once when they are the same, empty
+ *  when none has finished: the newest run alone (by start) can be a failed, dry or running one that hides a success. */
 final case class LatestRunResponse(
     id: String,
     status: String,
     completedAt: Option[String],
     rowCount: Option[Int],
-    errorLog: Option[String]
+    errorLog: Option[String],
+    finishedRuns: Vector[FinishedRunSummary]
 )
+/** One entry of `LatestRunResponse.finishedRuns`, the shape `event: latest-runs` of the run stream uses. */
+final case class FinishedRunSummary(runId: String, status: String, ageMs: Long)
 /** One failing assertion rule's detail (HEL-576, design.md Decision 1) --
  *  `AssertionSummary.failures` carries only the FAILED results; a passing
  *  result is just a count, never a detail. Mirrors

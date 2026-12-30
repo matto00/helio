@@ -2,6 +2,7 @@ package com.helio.domain.connectors
 
 import java.io.{DataInputStream, OutputStream}
 import java.net.{InetAddress, ServerSocket, Socket}
+import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.net.ssl.{SSLContext, SSLSocket}
 
@@ -18,6 +19,9 @@ final class FakePgTlsServer(tls: Option[SSLContext], breakTls: Boolean = false) 
   /** The server side of a TLS handshake completed. */
   val tlsCompleted = new AtomicBoolean(false)
 
+  /** The client ports of the connections whose serving is over. */
+  private val served = new ConcurrentLinkedQueue[Int]()
+
   private val thread = new Thread(() => acceptLoop(), "fake-pg-tls")
   thread.setDaemon(true)
   thread.start()
@@ -27,9 +31,25 @@ final class FakePgTlsServer(tls: Option[SSLContext], breakTls: Boolean = false) 
       val s = server.accept()
       try serve(s)
       catch { case _: Exception => () }
-      finally try s.close() catch { case _: Exception => () }
+      finally { served.add(s.getPort); try s.close() catch { case _: Exception => () } }
     }
     catch { case _: Exception => () }
+
+  /** Returns once every connection made before this call has been served, so the flags are final. The flags are set on this fake's thread, which
+   *  can be behind the client. Connections are served one at a time in the order they arrived, so a sentinel that sends nothing (and so sets
+   *  no flag) is served after all of them. */
+  def settle(): Unit = {
+    val sentinel = new Socket("127.0.0.1", port)
+    try {
+      val own = sentinel.getLocalPort
+      sentinel.shutdownOutput()
+      val giveUp = System.nanoTime() + 30000000000L
+      while (!served.contains(own)) {
+        if (System.nanoTime() > giveUp) throw new AssertionError("the fake server did not get to the sentinel connection within 30 s")
+        Thread.sleep(5)
+      }
+    } finally sentinel.close()
+  }
 
   private def serve(sock: Socket): Unit = {
     sock.setSoTimeout(10000)
