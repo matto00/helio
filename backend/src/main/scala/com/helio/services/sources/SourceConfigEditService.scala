@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceProtocol, DataSourceResponse, GcsSourceConfigPayload, PatchDataSourceRequest, RestApiConfigPayload, S3SourceConfigPayload, SqlSourceConfigPayload, UpdateDataSourceRequest}
-import com.helio.domain.connectors.{GcsConnectorDriver, RestApiConnectorDriver, S3ConnectorDriver, SchemaUnit, SqlRowsClaim, WeightedReadPool}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, RestApiConnectorDriver, S3ConnectorDriver, SchemaUnit, SqlRowsClaim, WeightedReadPool}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.{DataSourceRepository, DataSourceUpdateRefusal, SchemaScope}
 import com.helio.services.ServiceError
@@ -19,7 +19,8 @@ import scala.concurrent.{ExecutionContext, Future}
 import scala.util.control.NonFatal
 import scala.util.Try
 
-/** HEL-1907 (design.md D2-D5): the owner's config merge-patch of a REST, SQL, `gcs` or `s3` source.
+/** HEL-1907 (design.md D2-D5): the owner's config merge-patch of a REST, SQL, `gcs`, `s3`, `bigquery` or `snowflake` source (the last two
+ *  are billed per read, so their edit never reads them: HEL-2321, [[WarehouseSourceConfigEdit]]).
  *
  *  The patch is overlaid on the STORED config (never on a client-supplied or redacted copy, so an unnamed key, a missing `pagination`
  *  and the SQL password all keep their stored values), decoded, and validated by the same rules create applies
@@ -43,7 +44,9 @@ final class SourceConfigEditService(
     webhookBeforeModeWrite: DataSourceId => Unit = _ => (),
     // HEL-2316: the reads an edit of a `gcs` or `s3` source re-infers with; `null` answers such an edit as create does, "not configured".
     gcs: GcsConnectorDriver = null,
-    s3: S3ConnectorDriver = null
+    s3: S3ConnectorDriver = null,
+    // HEL-2321: what a `bigquery` edit describes the source with. A `snowflake` edit needs no driver: it sends nothing.
+    bigQuery: BigQueryConnectorDriver = null
 )(implicit ec: ExecutionContext) {
   import SourceConfigEditService._
 
@@ -62,11 +65,11 @@ final class SourceConfigEditService(
           case Right(()) =>
             dataSourceRepo.findByIdOwned(id, user).flatMap {
               case None => Future.successful(Left(ServiceError.NotFound("Data source not found")))
-              // HEL-2252: a BigQuery source the same way: its flag first, then "create a new source".
-              case Some(_: BigQuerySource) =>
-                featureGate.require(FeatureFlags.BigQuerySource, user.id, AuthRefusal.BigQuerySourceOff).map {
-                  case Left(refusal) => Left(refusal)
-                  case Right(())     => Left(ServiceError.BadRequest("A BigQuery source's config cannot be edited; create a new source"))
+              // HEL-2252 / HEL-2321: a BigQuery source the same way: its flag first, then the edit.
+              case Some(b: BigQuerySource) =>
+                featureGate.require(FeatureFlags.BigQuerySource, user.id, AuthRefusal.BigQuerySourceOff).flatMap {
+                  case Left(refusal) => Future.successful(Left(refusal))
+                  case Right(())     => edited(b, req, cfg, user, unit)
                 }
               // HEL-564 / HEL-568: the flag first, then the edit itself.
               case Some(g: GcsSource) =>
@@ -79,11 +82,11 @@ final class SourceConfigEditService(
                   case Left(refusal) => Future.successful(Left(refusal))
                   case Right(())     => edited(s, req, cfg, user, unit)
                 }
-              // HEL-542: no edit, so the account never changes under the stored key.
-              case Some(_: SnowflakeSource) =>
-                featureGate.require(FeatureFlags.SnowflakeSource, user.id, AuthRefusal.SnowflakeSourceOff).map {
-                  case Left(refusal) => Left(refusal)
-                  case Right(())     => Left(ServiceError.BadRequest("A Snowflake source's config cannot be edited; create a new source"))
+              // HEL-542 / HEL-2321: the account, user, role and warehouse never change under the stored key.
+              case Some(s: SnowflakeSource) =>
+                featureGate.require(FeatureFlags.SnowflakeSource, user.id, AuthRefusal.SnowflakeSourceOff).flatMap {
+                  case Left(refusal) => Future.successful(Left(refusal))
+                  case Right(())     => edited(s, req, cfg, user, unit)
                 }
               case Some(w: WebhookSource) => webhookEdit.patch(w, req.name.map(_.trim), cfg, user, unit)
               // HEL-2257: the flag first, then "create a new source": the channel is pinned at create.
@@ -121,18 +124,28 @@ final class SourceConfigEditService(
           }
         })
       case g: GcsSource =>
-        Future.successful(ObjectSourceConfigEdit[GcsSourceConfigPayload, GcsSourceConfig](patch, g.config, GcsSourceConfigPayload.fromDomain, SourceConfigValidation.gcs,
+        Future.successful(ObjectSourceConfigEdit[GcsSourceConfigPayload, GcsSourceConfig](patch, ObjectSourceConfigEdit.Keys, g.config, GcsSourceConfigPayload.fromDomain, SourceConfigValidation.gcs,
           _.copy(credentialId = g.config.credentialId, clientEmail = g.config.clientEmail)).flatMap { case (config, changed) =>
           objectPlan(gcs, "Google Cloud Storage", g.copy(name = newName, config = config, updatedAt = now), changed)
         })
       case s: S3Source =>
-        Future.successful(ObjectSourceConfigEdit[S3SourceConfigPayload, S3SourceConfig](patch, s.config, S3SourceConfigPayload.fromDomain, SourceConfigValidation.s3,
+        Future.successful(ObjectSourceConfigEdit[S3SourceConfigPayload, S3SourceConfig](patch, ObjectSourceConfigEdit.Keys, s.config, S3SourceConfigPayload.fromDomain, SourceConfigValidation.s3,
           _.copy(credentialId = s.config.credentialId)).flatMap { case (config, changed) =>
           objectPlan(s3, "Amazon S3", s.copy(name = newName, config = config, updatedAt = now), changed)
         })
-      case _ => Future.successful(Left(ServiceError.BadRequest("config can only be edited on rest_api, sql, gcs, s3 and webhook sources")))
+      case b: BigQuerySource    => Future.successful(warehousePlan(WarehouseSourceConfigEdit.bigQuery(b.copy(updatedAt = now), newName, patch), user))
+      case s: SnowflakeSource   => Future.successful(warehousePlan(WarehouseSourceConfigEdit.snowflake(s.copy(updatedAt = now), newName, patch), user))
+      case _ => Future.successful(Left(ServiceError.BadRequest("config can only be edited on rest_api, sql, gcs, s3, bigquery, snowflake and webhook sources")))
     }
   }
+
+  /** HEL-2321 D2: the one plan step of both billed kinds, with the caller and the changed keys in hand. Today an access token may make every
+   *  edit a session may (as on a saved SQL query, HEL-1907). */
+  private def warehousePlan(edit: Either[ServiceError, WarehouseSourceConfigEdit.Planned], user: AuthenticatedUser): Either[ServiceError, Plan] =
+    edit.flatMap { planned =>
+      if (planned.describe && bigQuery == null) Left(ServiceError.InternalError("The BigQuery connector is not configured on this server"))
+      else Right(Plan(planned.updated, planned.changed, shaping = planned.describe, clearsWarning = false))
+    }
 
   /** Every change of a `gcs` or `s3` config re-reads, `rowCap` included: the columns come from exactly the rows up to the cap. */
   private def objectPlan(driver: AnyRef, vendor: String, updated: DataSource, changed: Vector[String]): Either[ServiceError, Plan] =
@@ -226,7 +239,9 @@ final class SourceConfigEditService(
         case s: SqlSource  => CreateSourceEnvelope.buildSql(s.config, s, now, dataSourceRepo, user, sqlResolveHost, sqlIsBlocked, unit.sqlRowsClaimOr(sqlRowsClaim), previous)
         case g: GcsSource  => CreateSourceEnvelope.build(gcs, g.config, g, now, dataSourceRepo, user, previous = previous)
         case s: S3Source   => CreateSourceEnvelope.build(s3, s.config, s, now, dataSourceRepo, user, previous = previous)
-        case other         => Future.successful(plain(other))
+        // HEL-2321: not create's inference, which runs the query and is billed.
+        case b: BigQuerySource => CreateSourceEnvelope.buildFrom(bigQuery.describeFor(b.config, b.ownerId), b, now, dataSourceRepo, user, previous)
+        case other        => Future.successful(plain(other))
       }
     }.recoverWith {
       case NonFatal(e) if !e.isInstanceOf[PreviousListRefused] =>

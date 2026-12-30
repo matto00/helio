@@ -1,0 +1,49 @@
+src/features/sources/ui/EditSourceSettingsWarehouse.reread.test.tsx 69ms (unchanged)
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=EditSourceSettingsWarehouse.reread
+
+FAIL src/features/sources/ui/EditSourceSettingsWarehouse.reread.test.tsx
+  ● one column read at a time › says in a form opened again how a save with a 5xx ended
+
+    expect(element).toHaveValue(SELECT 99)
+
+    Expected the element to have value:
+      SELECT 99
+    Received:
+      SELECT 2
+
+      303 |     await act(async () => reply.reject(failure));
+      304 |     expect(await screen.findByText(text)).toBeInTheDocument();
+    > 305 |     expect(screen.getByLabelText("Query")).toHaveValue("SELECT 99");
+          |                                            ^
+      306 |     expect(screen.queryByText(/were not saved/)).not.toBeInTheDocument();
+      307 |   });
+      308 |
+
+      at src/features/sources/ui/EditSourceSettingsWarehouse.reread.test.tsx:305:44
+
+  ● one column read at a time › says in a form opened again how a save with no answer ended
+
+    expect(element).toHaveValue(SELECT 99)
+
+    Expected the element to have value:
+      SELECT 99
+    Received:
+      SELECT 2
+
+      303 |     await act(async () => reply.reject(failure));
+      304 |     expect(await screen.findByText(text)).toBeInTheDocument();
+    > 305 |     expect(screen.getByLabelText("Query")).toHaveValue("SELECT 99");
+          |                                            ^
+      306 |     expect(screen.queryByText(/were not saved/)).not.toBeInTheDocument();
+      307 |   });
+      308 |
+
+      at src/features/sources/ui/EditSourceSettingsWarehouse.reread.test.tsx:305:44
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 21 passed, 23 total
+Snapshots:   0 total
+Time:        1.419 s, estimated 2 s
+Ran all test suites matching EditSourceSettingsWarehouse.reread.

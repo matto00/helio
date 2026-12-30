@@ -113,7 +113,10 @@ private[connectors] final class BigQueryReader(
       config.location.map(l => "location" -> JsString(l)) ++ extra)
 
   /** The dry run: BigQuery must report the statement type `SELECT` (the authoritative read-only check) and an estimate within 1 GiB. */
-  def dryRun(config: BigQuerySourceConfig): Future[Either[String, Unit]] =
+  def dryRun(config: BigQuerySourceConfig): Future[Either[String, Unit]] = dryRunReply(config).map(_.map(_ => ()))
+
+  /** [[dryRun]], handing back the accepted reply. */
+  private def dryRunReply(config: BigQuerySourceConfig): Future[Either[String, JsObject]] =
     send(HttpMethods.POST, url(s"projects/${enc(config.projectId)}/queries"), Some(queryBody(config, "dryRun" -> JsTrue))).map(_.flatMap { v =>
       val o = obj(v)
       if (!str(o, "statementType").contains("SELECT")) Left(NotSelectMessage)
@@ -122,10 +125,23 @@ private[connectors] final class BigQueryReader(
         str(o, "totalBytesProcessed").flatMap(s => Try(s.toLong).toOption) match {
           case None                                => Left(NoEstimateMessage)
           case Some(bytes) if bytes > BillingCapBytes => Left(overCapMessage(bytes))
-          case Some(_)                             => Right(())
+          case Some(_)                             => Right(o)
         }
       }
     })
+
+  /** HEL-2321: the source's columns without running a query or reading a row: a query's dry run (BigQuery does not charge for it), a table's
+   *  `tables.get`, whose `numRows` is the total. A reply without columns is that mode's "no columns" text. */
+  def describe(config: BigQuerySourceConfig): Future[Either[String, BqResult]] = {
+    val isQuery   = config.query.exists(_.trim.nonEmpty)
+    val noColumns = if (isQuery) NoQueryColumnsMessage else NoTableColumnsMessage
+    val reply =
+      if (isQuery) dryRunReply(config).map(_.map(o => o -> None))
+      else tableInfo(tableBase(config)).map(_.map(o => o -> str(o, "numRows").flatMap(s => Try(s.toLong).toOption)))
+    reply.map(_.flatMap { case (o, total) =>
+      keep(o.fields.get("schema"), Vector.empty).flatMap(_ => Either.cond(held.schema.nonEmpty, BqResult(held.schema, Vector.empty, total), noColumns))
+    })
+  }
 
   /** The real query (capped at 1 GiB billed), then `getQueryResults` pages until `want` rows are held or no token remains. */
   def query(config: BigQuerySourceConfig, want: Int): Future[Either[String, BqResult]] =
@@ -219,5 +235,5 @@ private[connectors] final class BigQueryReader(
 }
 
 private[connectors] object BigQueryReader {
-  val UseQueryMode: String = "create a new source that uses query mode (a saved source can't be changed)"
+  val UseQueryMode: String = "create a new source that uses query mode (a saved source can't switch from a table to a query)"
 }

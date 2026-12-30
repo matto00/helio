@@ -1,0 +1,26 @@
+FAIL helio-mcp/src/tools/updateDataSource.test.ts
+  ● update_data_source description › says what an edit of a billed source reads and how to get new columns
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "with \"Re-read columns\" in the source's settings"
+    Received string:    "Rename a data source and/or edit a REST, SQL, Cloud Storage, S3, BigQuery or Snowflake source's settings in place (PATCH /api/data-sources/:id), without the delete-and-recreate round trip (a source a pipeline reads cannot be deleted). At least one of `name` or `config` is required.
+    `config` is a merge-patch: an omitted key keeps its stored value; `null` on an optional key resets it to its default. REST keys: `endpoint`, `method`, `queryParams`, `headers`, `body`, `bodyContentType`, `rootSelector`, `parameters` (data-shaping), `pagination`, `rateLimit`, `rowCap`, `maxResponseBytes` (tuning). SQL keys: `query` (data-shaping), `rowCap`, `tlsMode` (\"verify\", the default, or the owner-only opt-out \"insecure\"; tuning-only, null resets to verify; the result carries `tlsWarning` while the source is insecure). Cloud Storage and S3 keys: `objectKey` (path, prefix or pattern), `objectMatch` (\"prefix\", \"glob\"; null = one file), `refreshMode` (\"same\", \"newest\"), `format`, `rowCap`. Every change re-reads; their bucket, region, endpoint and key are fixed (create a new source). BigQuery keys: `rowCap`, and `query` or `table` (whichever the source reads). Snowflake keys: `rowCap`, `query`, `database`, `schema`. Their project, location, dataset, account, user, role, warehouse and key are fixed. An edit of a BigQuery source runs no billed query: its columns come from a free dry run or the table's description. A Snowflake source keeps its old columns after an edit until it is refreshed, which can start the warehouse and which this server has no tool for: the user can do it in the app, in the source's settings, by changing the query (typing something and taking it out again is enough), saving and confirming. Bounds are the create tools' (`rowCap` 1..25000, `maxResponseBytes` 1..16777216, `pagination` and `rateLimit` as in create_rest_data_source); an out-of-range value is refused before any request, never clamped. The connector (`connectorId`), a bare `url`, auth secrets and the SQL connection fields (dialect, host, port, database, user, password) cannot be changed after create and are refused by name; `tlsMode` is the one SQL connection setting that can. This tool can turn verification on but NOT off: on a source that keeps a password, changing \"verify\" to \"insecure\" is refused (403) and must be done by the user in the app, in the source's settings; so after turning it on here you cannot undo it.
+    A data-shaping change of a REST, SQL, Cloud Storage or S3 source re-reads it and RE-DETECTS every column type (a type picked at create is not kept); a pipeline that reads the source uses the new config on its next run (nothing auto-runs; `analyze` reports schema drift). A tuning-only edit of a REST or SQL source never reads it. A `pagination` or `rowCap` change clears the source's stored paging warning.
+    Returns the updated data source for a name-only call; with `config`, the create envelope `{source, inferredSchema, rowCapNotice, pagingNotice, fetchError}` (`inferredSchema` only when the source was re-read; `fetchError` when that read failed, in which case the edit is still saved and the previous schema kept)."
+
+      108 |     expect(UPDATE_DATA_SOURCE_DESCRIPTION).toContain("runs no billed query");
+      109 |     expect(UPDATE_DATA_SOURCE_DESCRIPTION).toContain("keeps its old columns");
+    > 110 |     expect(UPDATE_DATA_SOURCE_DESCRIPTION).toContain(
+          |                                            ^
+      111 |       'with "Re-read columns" in the source\'s settings',
+      112 |     );
+      113 |   });
+
+      at Object.<anonymous> (helio-mcp/src/tools/updateDataSource.test.ts:110:44)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 46 passed, 47 total
+Snapshots:   0 total
+Time:        1.312 s
+Ran all test suites matching helio-mcp/src/tools/updateDataSource.test.ts.

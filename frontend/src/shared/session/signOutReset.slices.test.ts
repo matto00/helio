@@ -16,6 +16,7 @@ import { fetchPipelines } from "../../features/pipelines/state/pipelinesSlice";
 import { applyCombinedProposal } from "../../features/proposals/state/combinedProposalsSlice";
 import { fetchApiTokens, redeemInviteCodeThunk } from "../../features/settings/state/settingsSlice";
 import { fetchDatasetSchemaThunk } from "../../features/sources/state/datasetRowsSlice";
+import { columnReadStarted } from "../../features/sources/state/columnReadsSlice";
 import { fetchSources } from "../../features/sources/state/sourcesSlice";
 import { pushToast } from "../../features/toasts/state/toastsSlice";
 import { clearAuth, setAuth, updateUserPreferences } from "../../features/auth/state/authSlice";
@@ -99,6 +100,7 @@ const SEEDS: Record<string, () => unknown> = {
     fetchDatasetSchemaThunk.fulfilled({ sourceId: "src-A", schema: { fields: [] } as never }, ID, {
       sourceId: "src-A",
     } as never),
+  columnReads: () => columnReadStarted({ sourceId: "src-A", by: "reread", requestId: ID }),
   toasts: () => pushToast({ message: "Applied. Undo", duration: 0, variant: "success" }),
 };
 

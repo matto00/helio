@@ -141,11 +141,11 @@ object SourceReadLimits {
   val BigQueryTotalPrefix: String = "The BigQuery result is larger than the "
 
   lazy val BigQueryTotalMessage: String =
-    s"$BigQueryTotalPrefix${SqlReadBudgetMb} MB one BigQuery read may hold; a saved BigQuery source can't be changed, so create a new one with a lower row cap or a query that selects fewer or narrower columns"
+    s"$BigQueryTotalPrefix${SqlReadBudgetMb} MB one BigQuery read may hold; lower the source's row cap, or read a query or table with fewer or narrower columns"
 
   /** A page over the 8 MiB page limit; starts with [[BodyTooLargePrefix]] and, unlike [[bodyTooLargeMessage]], gives advice that fits a BigQuery source. */
   lazy val BigQueryPageMessage: String =
-    s"${BodyTooLargePrefix}8 MiB limit on one BigQuery page; a saved BigQuery source can't be changed, so create a new one with a lower row cap or a query that selects fewer or narrower columns"
+    s"${BodyTooLargePrefix}8 MiB limit on one BigQuery page; lower the source's row cap, or read a query or table with fewer or narrower columns"
 
   /** The opening claim of a BigQuery read of up to `maxRows` rows: the REST per-row rate, never past the read's own limit. */
   def bigQueryClaimBytes(maxRows: Int, budgetBytes: Long = BigQueryReadBudgetBytes): Long = math.min(budgetBytes, restClaimBytes(maxRows))

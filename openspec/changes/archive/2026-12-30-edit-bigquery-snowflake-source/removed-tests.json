@@ -1,0 +1,41 @@
+[
+  {
+    "removed": [
+      {
+        "file": "backend/src/test/scala/com/helio/api/routes/sources/BilledSourceConfigEditRoutesSpec.scala",
+        "title": "refuse an edit of a source's query"
+      }
+    ],
+    "survivor": {
+      "file": "backend/src/test/scala/com/helio/api/routes/sources/BilledSourceConfigEditRoutesSpec.scala",
+      "title": "send no billed request for an edit of a source's query"
+    },
+    "fault": "A BigQuery edit re-read with create's inference (a real query) turns it red: evidence/mutation-billed-read.txt"
+  },
+  {
+    "removed": [
+      {
+        "file": "backend/src/test/scala/com/helio/services/sources/BigQueryFlagServiceSpec.scala",
+        "title": "answer the create-a-new-source 400 while it is on (guard)"
+      }
+    ],
+    "survivor": {
+      "file": "backend/src/test/scala/com/helio/services/sources/BigQueryFlagServiceSpec.scala",
+      "title": "refuse another project by name while it is on, sending nothing"
+    },
+    "fault": "projectId and warehouse made editable turns it red: evidence/mutation-fixed-key.txt"
+  },
+  {
+    "removed": [
+      {
+        "file": "backend/src/test/scala/com/helio/domain/engine/SourceReadLimitClassificationSpec.scala",
+        "title": "still classify the BigQuery, Snowflake and query-source texts that say a saved source can't be changed"
+      }
+    ],
+    "survivor": {
+      "file": "backend/src/test/scala/com/helio/domain/engine/SourceReadLimitClassificationSpec.scala",
+      "title": "still classify the BigQuery, Snowflake and query-source texts, which advise editing the source"
+    },
+    "fault": "QueryTooManyColumnsMessage left out of isMessage turns it red: evidence/mutation-read-only.txt"
+  }
+]

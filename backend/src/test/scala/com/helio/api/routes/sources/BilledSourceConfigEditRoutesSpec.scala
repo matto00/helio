@@ -1,52 +1,35 @@
 package com.helio.api.routes.sources
 
-import com.helio.api.routes.googlesheets.GoogleSheetsGrantFixture
 import com.helio.domain.connectors.ConnectorRegistry
 import com.helio.domain.model._
-import com.helio.infrastructure.persistence.sources.DataSourceRepository
-import com.helio.testsupport.FeatureFlagTestSupport
-import org.apache.pekko.http.scaladsl.model.StatusCodes
-import org.apache.pekko.http.scaladsl.server.Route
+import com.helio.testsupport.BilledReadsFixture
+import org.apache.pekko.http.scaladsl.model.HttpMethods
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
+import spray.json._
 
-import java.time.Instant
-import java.util.UUID
+/** HEL-2288 / HEL-2321: a billed kind may accept a config edit (the app drops the loaded sample), but the edit itself reads nothing billed.
+ *  Every request the billed source's stub receives is counted, the free ones apart from the billed ones. */
+class BilledSourceConfigEditRoutesSpec extends AnyWordSpec with Matchers with BilledReadsFixture {
 
-/** HEL-2288: a sample of a billed source is kept across every edit, which holds only while no billed kind accepts a config edit. */
-class BilledSourceConfigEditRoutesSpec extends AnyWordSpec with Matchers with GoogleSheetsGrantFixture {
-
-  // `sheetsOn` turns every source flag on, so each billed kind's edit is refused for itself, not for its flag.
-  private lazy val onRoutes: Route = buildRoutes(flags = FeatureFlagTestSupport.sheetsOn)
-
-  /** One stored source and an edit of its query, per billed kind. A new billed kind has to add its row here. */
-  private val editsByKind: Map[String, (DataSourceId => DataSource, String)] = Map(
-    DataSourceKind.BigQuery -> (
-      ((id: DataSourceId) => BigQuerySource(id, "events", UserId(userIdA), Instant.now(), Instant.now(),
-        BigQuerySourceConfig("my-project", None, None, Some("SELECT 1"), None, None, ConnectorCredentialId(UUID.randomUUID().toString), "sa@my-project.iam.gserviceaccount.com"))),
-      """{"config":{"projectId":"my-project","query":"SELECT 2"}}"""
-    ),
-    DataSourceKind.Snowflake -> (
-      ((id: DataSourceId) => SnowflakeSource(id, "orders", UserId(userIdA), Instant.now(), Instant.now(),
-        SnowflakeSourceConfig("myorg-account1", "helio_svc", "WH", "READER", "SELECT 1", credentialId = ConnectorCredentialId(UUID.randomUUID().toString)))),
-      """{"config":{"query":"SELECT 2"}}"""
-    )
+  /** An edit of the query, and the free requests it sends, per billed kind. A new billed kind has to add its row here. */
+  private val editsByKind: Map[String, Int] = Map(
+    DataSourceKind.BigQuery  -> 1, // the dry run that finds the columns
+    DataSourceKind.Snowflake -> 0
   )
 
   "every kind that is billed per read" should {
-    "refuse an edit of a source's query" in {
+    "send no billed request for an edit of a source's query" in {
       withClue("a billed kind without a row here: ") {
         ConnectorRegistry.all.filter(_.billedPerRead).map(_.kind).toSet shouldBe editsByKind.keySet
       }
-      for ((kind, (source, edit)) <- editsByKind) {
-        val id = DataSourceId(UUID.randomUUID().toString)
-        await(new DataSourceRepository(ctx)(typedSystem.executionContext).insert(source(id), AuthenticatedUser(UserId(userIdA))))
-        Patch(s"/api/data-sources/${id.value}", json(edit)).addHeader(sessionCookie(sessionA)).addHeader(csrfHeader) ~> onRoutes ~> check {
-          withClue(s"$kind became editable: an editable billed kind must drop its loaded samples when its config changes. ${responseAs[String]}: ") {
-            status shouldBe StatusCodes.BadRequest
-            responseAs[String] should include("cannot be edited")
-          }
-        }
+      for ((kind, requests) <- editsByKind) withClue(s"$kind: ") {
+        val id = billedSource(kind, s"edit-$kind")
+        resetReads()
+        val (status, body) = send(HttpMethods.PATCH, s"/api/data-sources/$id", Some(JsObject("config" -> JsObject("query" -> JsString("SELECT 2 AS name")))))
+        withClue(body)(status shouldBe 200)
+        billedReads shouldBe 0
+        billedRequests shouldBe requests
       }
     }
   }

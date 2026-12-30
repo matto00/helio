@@ -27,6 +27,7 @@ import { shareTokensReducer } from "../features/dashboards/state/shareTokensSlic
 import { scheduledItemsReducer } from "../features/pipelines/state/scheduledItemsSlice";
 import { settingsReducer } from "../features/settings/state/settingsSlice";
 import { sourcesReducer } from "../features/sources/state/sourcesSlice";
+import { columnReadsReducer } from "../features/sources/state/columnReadsSlice";
 import { sourceSamplesReducer } from "../features/sources/state/sourceSamplesSlice";
 import { datasetRowsReducer } from "../features/sources/state/datasetRowsSlice";
 import { declaredOwnedDashboardIds } from "./seedOwnedDashboard";
@@ -247,6 +248,7 @@ export function renderWithStore(
     sources: sourcesReducer,
     datasetRows: datasetRowsReducer,
     sourceSamples: sourceSamplesReducer,
+    columnReads: columnReadsReducer,
     toasts: toastsReducer,
   };
 

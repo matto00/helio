@@ -21,6 +21,7 @@ import { panelsReducer } from "../../features/panels/state/panelsSlice";
 import { outputsReducer } from "../../features/pipelines/state/outputsSlice";
 import { pipelinesReducer } from "../../features/pipelines/state/pipelinesSlice";
 import { scheduledItemsReducer } from "../../features/pipelines/state/scheduledItemsSlice";
+import { columnReadsReducer } from "../../features/sources/state/columnReadsSlice";
 import { datasetRowsReducer } from "../../features/sources/state/datasetRowsSlice";
 import { sourcesReducer } from "../../features/sources/state/sourcesSlice";
 import { toastsReducer } from "../../features/toasts/state/toastsSlice";
@@ -118,6 +119,7 @@ export function renderApp(options: RenderAppOptions = {}) {
       resourceFolders: resourceFoldersReducer,
       dashboards: dashboardsReducer,
       datasetRows: datasetRowsReducer,
+      columnReads: columnReadsReducer,
       dashboardTabs: dashboardTabsReducer,
       layoutHistory: layoutHistoryReducer,
       onboarding: onboardingReducer,

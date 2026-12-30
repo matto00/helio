@@ -45,7 +45,13 @@ object BigQueryConnectorDriver {
   val NotSelectMessage: String = "BigQuery did not confirm a read-only SELECT; only SELECT queries are read"
   val NoEstimateMessage: String = "BigQuery did not report a byte estimate for this query, so it was not run"
   def overCapMessage(bytes: Long): String =
-    f"BigQuery estimates this query would process ${bytes / 1073741824.0}%.1f GiB, over the 1 GiB limit; narrow the query (a saved source's query can't be changed, so create a new source)"
+    f"BigQuery estimates this query would process ${bytes / 1073741824.0}%.1f GiB, over the 1 GiB limit; narrow the query"
+  /** HEL-2321: a description after a config edit that held no columns. Saving again asks BigQuery the same thing, so it says not to: a
+   *  query's columns come from running it ("Re-read columns"), a table without any has none to give. */
+  private val NoColumnsKept = "BigQuery did not return the columns. The edit is saved and the old columns stay; "
+  val NoQueryColumnsMessage: String =
+    NoColumnsKept + "saving again does not help. \"Re-read columns\" in the source's settings, or a refresh over the API, runs the query, which is billed"
+  val NoTableColumnsMessage: String = NoColumnsKept + "the table has none to give, so choose another table"
   def refusedMessage(guard: String): String = s"BigQuery sources are read-only: $guard"
   val AuthMessage: String = "BigQuery authentication failed: Google refused the service-account key"
   val UnavailableMessage: String = "Google BigQuery is not available for this source right now"
@@ -207,6 +213,10 @@ class BigQueryConnectorDriver(
    *  slots are taken under `caller`, the user who sent the key. */
   def testWithKey(config: BigQuerySourceConfig, keySource: () => Future[Either[String, ServiceAccountKey]], caller: UserId): Future[Either[String, Unit]] =
     withReader(config, keySource, caller, null, 0)(reader => if (config.query.exists(_.trim.nonEmpty)) reader.dryRun(config) else reader.tableCheck(config))
+
+  /** HEL-2321: the columns of a stored source after a config edit, found without a billed read ([[BigQueryReader.describe]]). */
+  def describeFor(config: BigQuerySourceConfig, ownerId: UserId): Future[Either[String, InferredSchema]] =
+    withReader(config, () => loadKey(config, ownerId), ownerId, null, 0)(_.describe(config).map(_.map(r => BigQueryTypes.inferredSchema(r.schema, r.total))))
 
   /** Schema inference before a source exists (the `/infer` route), the key from the request. Its rows are a unit of their own on the rows pool
    *  (the same claim a 100-row read takes), and its slots are taken under `caller`. */

@@ -12,7 +12,11 @@ import { HelioApi } from "../helioApi.js";
 import { HelioHttpClient } from "../httpClient.js";
 import type { HelioConfig } from "../config.js";
 import { registerWriteEditTools } from "./writeEdits.js";
-import { buildUpdateDataSourceBody, updateDataSourceConfigSchema } from "./updateDataSource.js";
+import {
+  buildUpdateDataSourceBody,
+  UPDATE_DATA_SOURCE_DESCRIPTION,
+  updateDataSourceConfigSchema,
+} from "./updateDataSource.js";
 
 const FIXTURES = path.resolve(__dirname, "../../../shared-test-fixtures/source-config-edit");
 const fixture = (name: string): Record<string, unknown> =>
@@ -98,6 +102,17 @@ describe("updateDataSourceConfigSchema bounds", () => {
   });
 });
 
+describe("update_data_source description", () => {
+  it("says what an edit of a billed source reads and how to get new columns", () => {
+    expect(UPDATE_DATA_SOURCE_DESCRIPTION.length).toBeLessThanOrEqual(4096);
+    expect(UPDATE_DATA_SOURCE_DESCRIPTION).toContain("runs no billed query");
+    expect(UPDATE_DATA_SOURCE_DESCRIPTION).toContain("keeps its old columns");
+    expect(UPDATE_DATA_SOURCE_DESCRIPTION).toContain(
+      'with "Re-read columns" in the source\'s settings',
+    );
+  });
+});
+
 describe("buildUpdateDataSourceBody", () => {
   it("includes only what was supplied", () => {
     expect(buildUpdateDataSourceBody({ name: "n" })).toEqual({ name: "n" });
@@ -164,6 +179,44 @@ describe("update_data_source — real HTTP server", () => {
       inferredSchema: { fields: Array<{ name: string }> };
     };
     expect(out.inferredSchema.fields.map((f) => f.name)).toEqual(["id", "name"]);
+  });
+
+  it("sends a BigQuery or Snowflake edit's keys as given", async () => {
+    harness = await startHarness({ source: { id: "src-1" } });
+    for (const config of [
+      { query: "SELECT 1", schema: "PUBLIC" },
+      { database: null, schema: null, rowCap: 50 },
+      { table: "events" },
+    ]) {
+      await handler(harness.api)({ dataSourceId: "src-1", config });
+      expect(harness.bodies.at(-1)).toEqual({
+        method: "PATCH",
+        url: "/api/data-sources/src-1",
+        body: { config },
+      });
+    }
+  });
+
+  it("refuses a warehouse source's fixed settings before any request, naming the field", async () => {
+    harness = await startHarness({});
+    for (const field of [
+      "warehouse",
+      "projectId",
+      "location",
+      "dataset",
+      "account",
+      "role",
+      "serviceAccountKey",
+      "privateKey",
+    ]) {
+      const result = await handler(harness.api)({
+        dataSourceId: "src-1",
+        config: { [field]: "other" },
+      });
+      expect(result.isError).toBe(true);
+      expect(result.content[0]!.text).toContain(field);
+    }
+    expect(harness.bodies).toEqual([]);
   });
 
   it("refuses out-of-bounds and create-only config before any request, naming the field", async () => {

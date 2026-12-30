@@ -16,14 +16,19 @@ object FileSourceMessages {
   val TooWideMessage: String =
     "The source's fields would take more than 352 MB to list as columns; use data with fewer fields, or edit fewer sources at once"
 
-  /** A `bigquery` or `snowflake` source has no root selector either, and its saved query and row cap can't be changed. */
+  /** A `bigquery` or `snowflake` source has no root selector either; what it can change is its row cap and its query or table (HEL-2321). */
   val QueryNamesTooLongMessage: String =
     "The nested field names in the source's data are too long to flatten (a parent's name is repeated for every field under it); " +
-      "use shorter names or less nesting in the data, or create a new source whose query selects fewer of them"
+      "use shorter names or less nesting in the data, lower the source's row cap, or read a query or table with fewer of them"
+
+  val QueryTooManyColumnsMessage: String =
+    s"The source's data has more than ${SchemaReadLimits.MaxReplyColumns} different fields to make columns from; " +
+      "read a query or table with fewer fields, or lower the source's row cap"
 
   private val queryWording: Map[String, String] = Map(
     SourceReadLimits.FlattenSameHashMessage    -> SourceReadLimits.HeaderSameHashMessage,
-    SourceReadLimits.NestedNamesTooLongMessage -> QueryNamesTooLongMessage
+    SourceReadLimits.NestedNamesTooLongMessage -> QueryNamesTooLongMessage,
+    SchemaReadLimits.TooManyColumnsMessage     -> QueryTooManyColumnsMessage
   )
 
   /** [[of]] for a query source. */
@@ -40,5 +45,5 @@ object FileSourceMessages {
   def of(err: String): String = wording.getOrElse(err, err)
 
   def isMessage(err: String): Boolean =
-    err == NamesTooLongMessage || err == TooManyColumnsMessage || err == TooWideMessage || err == QueryNamesTooLongMessage
+    err == NamesTooLongMessage || err == TooManyColumnsMessage || err == TooWideMessage || err == QueryNamesTooLongMessage || err == QueryTooManyColumnsMessage
 }

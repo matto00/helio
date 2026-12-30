@@ -27,6 +27,15 @@ import {
   isObjectSourceType,
   type ObjectEditState,
 } from "./editObjectSettings";
+import {
+  buildWarehousePatch,
+  EMPTY_WAREHOUSE_STATE,
+  initWarehouseState,
+  isWarehouseSource,
+  isWarehouseSourceType,
+  type WarehouseEditState,
+  type WarehouseSource,
+} from "./editWarehouseSettings";
 import type {
   RestConfigRead,
   RestRateLimitBody,
@@ -41,7 +50,7 @@ export interface RateLimitState {
   minIntervalMs: string;
 }
 
-export interface EditFormState extends ObjectEditState {
+export interface EditFormState extends ObjectEditState, WarehouseEditState {
   endpoint: string;
   method: string;
   queryParams: KeyValueEntry[];
@@ -122,10 +131,15 @@ function pairsOf(stored: RestConfigRead["queryParams"]): KeyValueEntry[] {
 const text = (n: number | undefined): string => (n === undefined ? "" : String(n));
 
 /** The source kinds whose settings can be edited in place. */
-export type EditableSource = RestSource | SqlSource | GcsSource | S3Source;
+export type EditableSource = RestSource | SqlSource | GcsSource | S3Source | WarehouseSource;
 
 export function isEditableSource(source: DataSource): source is EditableSource {
-  return source.type === "rest_api" || source.type === "sql" || isObjectSourceType(source.type);
+  return (
+    source.type === "rest_api" ||
+    source.type === "sql" ||
+    isObjectSourceType(source.type) ||
+    isWarehouseSource(source)
+  );
 }
 
 export function initEditState(source: EditableSource): EditFormState {
@@ -145,7 +159,11 @@ export function initEditState(source: EditableSource): EditFormState {
     query: "",
     tlsMode: "verify",
     ...EMPTY_OBJECT_STATE,
+    ...EMPTY_WAREHOUSE_STATE,
   };
+  if (isWarehouseSource(source)) {
+    return { ...base, ...initWarehouseState(source), rowCap: text(source.config.rowCap) };
+  }
   if (source.type === "gcs" || source.type === "s3") {
     return { ...base, ...initObjectState(source), rowCap: text(source.config.rowCap) };
   }
@@ -251,6 +269,11 @@ export function buildConfigPatch(
     const object = buildObjectPatch(source, state, touched);
     Object.assign(patch, object.patch);
     Object.assign(errors, object.errors);
+  } else if (isWarehouseSource(source)) {
+    allowed = ["rowCap"];
+    const warehouse = buildWarehousePatch(state, touched);
+    Object.assign(patch, warehouse.patch);
+    Object.assign(errors, warehouse.errors);
   }
   for (const key of allowed.filter((k) => touched.has(k))) {
     switch (key) {
@@ -321,10 +344,12 @@ export function buildConfigPatch(
   return { patch, errors };
 }
 
-/** True when saving `patch` makes the server re-read the source and re-detect its column types. Every change of a `gcs` or `s3` source
- *  does, the row cap included: its columns come from exactly the rows up to the cap. */
+/** True when saving `patch` makes the source's columns be found again. Every change of a `gcs` or `s3` source does, the row cap
+ *  included: its columns come from exactly the rows up to the cap. Any change but the row cap of a BigQuery or Snowflake source does. */
 export function isShapingPatch(patch: SourceConfigPatch, sourceType?: string): boolean {
   const keys = Object.keys(patch);
   if (sourceType !== undefined && isObjectSourceType(sourceType)) return keys.length > 0;
+  if (sourceType !== undefined && isWarehouseSourceType(sourceType))
+    return keys.some((k) => k !== "rowCap");
   return keys.some((k) => SHAPING_KEYS.includes(k));
 }

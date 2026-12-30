@@ -1,0 +1,45 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=EditSourceSettings.test|rowCapNotice
+
+FAIL src/features/sources/ui/EditSourceSettings.test.tsx
+  ● SourceDetailPanel entry point › leaves no SQL form with the old query open when a save ends after the form was opened again
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <section aria-label="Edit settings" class="edit-source-settings"><h4 class="eyebrow edit-source-settings__title">Edit settings</h4><div class="edit-source-settings__readonly"><span class="edit-source-settings__readonly-label">Connection</span><dl class="edit-source-settings__connection"><div class="edit-source-settings__connection-row"><dt>Dialect</dt><dd>postgresql</dd></div><div class="edit-source-settings__connection-row"><dt>Host</dt><dd>db.internal</dd></div><div class="edit-source-settings__connection-row"><dt>Port</dt><dd>5432</dd></div><div class="edit-source-settings__connection-row"><dt>Database</dt><dd>d</dd></div><div class="edit-source-settings__connection-row"><dt>User</dt><dd>u</dd></div></dl><span class="edit-source-settings__readonly-hint">Fixed when the source is created. The password is never shown or changed here.</span></div><div class="ui-form-field"><label class="ui-form-field__label" for="edit-source-query">Query</label><textarea aria-label="Query" class="ui-textarea ui-input--mono" id="edit-source-query" rows="6">SELECT 1</textarea></div><div class="edit-source-settings__tls"><label class="ui-toggle" for="edit-source-verify-tls"><input aria-label="Verify TLS certificate (recommended)" checked="" class="ui-toggle__input" id="edit-source-verify-tls" role="switch" type="checkbox" /><span aria-hidden="true" class="ui-toggle__track"><span class="ui-toggle__thumb" /></span><span class="ui-toggle__label">Verify TLS certificate (recommended)</span></label></div><div class="ui-form-field"><label class="ui-form-field__label" for="_r_a8_">Row cap<span class="ui-form-field__optional"> (optional)</span></label><input aria-describedby="_r_a8_-hint" aria-label="Row cap" class="ui-input" id="_r_a8_" inputmode="numeric" placeholder="1000" type="text" value="2500" /><p class="ui-form-field__hint" id="_r_a8_-hint">Most rows a run reads from this source (1 to 25000). Leave empty for the default.</p></div><div class="edit-source-settings__actions"><button class="edit-source-settings__save" type="button">Save settings</button><button class="edit-source-settings__cancel" type="button">Cancel</button></div></section> instead
+
+      294 |     toggle();
+      295 |     await act(async () => answer({ source: sqlSource as DataSource }));
+    > 296 |     expect(screen.queryByRole("region", { name: "Edit settings" })).not.toBeInTheDocument();
+          |                                                                         ^
+      297 |   });
+      298 |
+      299 |   it("offers no Edit settings for a CSV source", () => {
+
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettings.test.tsx:296:73)
+
+FAIL src/features/sources/ui/EditSourceSettings.rowCapNotice.test.tsx
+  ● EditSourceSettings row cap notice › shows the notice when the form was left while the save was in flight
+
+    expect(jest.fn()).toHaveBeenCalled()
+
+    Expected number of calls: >= 1
+    Received number of calls:    0
+
+      125 |     expect(toasts()).toEqual([]);
+      126 |     await act(async () => answer({ source: restSource as DataSource, rowCapNotice: NOTICE }));
+    > 127 |     expect(onClose).toHaveBeenCalled();
+          |                     ^
+      128 |     expect(toasts()).toEqual([expect.objectContaining(stickyWarning)]);
+      129 |   });
+      130 |
+
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettings.rowCapNotice.test.tsx:127:21)
+
+
+Test Suites: 2 failed, 3 passed, 5 total
+Tests:       2 failed, 74 passed, 76 total
+Snapshots:   0 total
+Time:        2.001 s
+Ran all test suites matching EditSourceSettings.test|rowCapNotice.

@@ -116,11 +116,12 @@ class BigQueryFlagServiceSpec extends AnyWordSpec with Matchers with BigQueryStu
       edit(FeatureFlagTestSupport.bigQueryOffGate, id).left.toOption shouldBe Some(refusal)
     }
 
-    // A guard: the same 400 as before the flag existed.
-    "answer the create-a-new-source 400 while it is on (guard)" in {
+    "refuse another project by name while it is on, sending nothing" in {
       val id = create()
+      answer()
       edit(FeatureFlagTestSupport.bigQueryOnGate, id).left.toOption shouldBe
-        Some(ServiceError.BadRequest("A BigQuery source's config cannot be edited; create a new source"))
+        Some(ServiceError.BadRequest("projectId cannot be changed after the source is created; create a new source"))
+      seenList shouldBe empty
     }
   }
 }

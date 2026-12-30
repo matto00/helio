@@ -1,0 +1,262 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=columnReadsSlice
+
+FAIL src/features/sources/state/columnReadsSlice.test.ts
+  ● a column read whose list fetch fails › puts the refresh's answer into the list after a re-read
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  0
+    + Received  + 26
+
+    @@ -45,6 +45,32 @@
+          ],
+          "name": "Events table",
+          "type": "bigquery",
+          "updatedAt": "2026-05-01T00:00:00Z",
+        },
+    +   Object {
+    +     "config": Object {
+    +       "account": "myorg-account1",
+    +       "authMethod": "key_pair",
+    +       "database": "SALES",
+    +       "hasPrivateKey": true,
+    +       "keyFingerprint": "SHA256:abc",
+    +       "query": "SELECT 2",
+    +       "role": "READER",
+    +       "user": "helio_svc",
+    +       "warehouse": "WH",
+    +     },
+    +     "createdAt": "2026-05-01T00:00:00Z",
+    +     "id": "src-sf",
+    +     "inferredSchema": Array [
+    +       Object {
+    +         "dataType": "string",
+    +         "displayName": "read",
+    +         "name": "read",
+    +         "nullable": true,
+    +       },
+    +     ],
+    +     "name": "Orders",
+    +     "type": "snowflake",
+    +     "updatedAt": "2026-05-01T00:00:00Z",
+    +   },
+      ]
+
+      46 |     load(snowflake);
+      47 |     await store.dispatch(readColumns(snowflake, "reread"));
+    > 48 |     expect(list().items).toEqual([read, other]);
+         |                          ^
+      49 |     expect(list().status).toBe("succeeded");
+      50 |   });
+      51 |
+
+      at Object.<anonymous> (src/features/sources/state/columnReadsSlice.test.ts:48:26)
+
+  ● a column read whose list fetch fails › puts the refresh's columns in after a Snowflake save
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  0
+    + Received  + 26
+
+    @@ -45,6 +45,32 @@
+          ],
+          "name": "Events table",
+          "type": "bigquery",
+          "updatedAt": "2026-05-01T00:00:00Z",
+        },
+    +   Object {
+    +     "config": Object {
+    +       "account": "myorg-account1",
+    +       "authMethod": "key_pair",
+    +       "database": "SALES",
+    +       "hasPrivateKey": true,
+    +       "keyFingerprint": "SHA256:abc",
+    +       "query": "SELECT 2",
+    +       "role": "READER",
+    +       "user": "helio_svc",
+    +       "warehouse": "WH",
+    +     },
+    +     "createdAt": "2026-05-01T00:00:00Z",
+    +     "id": "src-sf",
+    +     "inferredSchema": Array [
+    +       Object {
+    +         "dataType": "string",
+    +         "displayName": "read",
+    +         "name": "read",
+    +         "nullable": true,
+    +       },
+    +     ],
+    +     "name": "Orders",
+    +     "type": "snowflake",
+    +     "updatedAt": "2026-05-01T00:00:00Z",
+    +   },
+      ]
+
+      56 |     load(snowflake);
+      57 |     await store.dispatch(saveAndReadColumns(snowflake, { query: "SELECT 3" }));
+    > 58 |     expect(list().items).toEqual([read, other]);
+         |                          ^
+      59 |   });
+      60 |
+      61 |   it("puts in the columns a BigQuery save answers beside its source", async () => {
+
+      at Object.<anonymous> (src/features/sources/state/columnReadsSlice.test.ts:58:26)
+
+  ● a column read whose list fetch fails › puts in the columns a BigQuery save answers beside its source
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  0
+    + Received  + 23
+
+    @@ -42,6 +42,29 @@
+          ],
+          "name": "Events table",
+          "type": "bigquery",
+          "updatedAt": "2026-05-01T00:00:00Z",
+        },
+    +   Object {
+    +     "config": Object {
+    +       "clientEmail": "sa@my-project.iam.gserviceaccount.com",
+    +       "hasServiceAccountKey": true,
+    +       "location": "EU",
+    +       "projectId": "my-project",
+    +       "query": "S",
+    +       "rowCap": 100,
+    +     },
+    +     "createdAt": "2026-05-01T00:00:00Z",
+    +     "id": "src-bq",
+    +     "inferredSchema": Array [
+    +       Object {
+    +         "dataType": "string",
+    +         "displayName": "new",
+    +         "name": "new",
+    +         "nullable": true,
+    +       },
+    +     ],
+    +     "name": "Events",
+    +     "type": "bigquery",
+    +     "updatedAt": "2026-05-01T00:00:00Z",
+    +   },
+      ]
+
+      66 |     load(bqQuery);
+      67 |     await store.dispatch(saveAndReadColumns(bqQuery, { query: "S" }));
+    > 68 |     expect(list().items).toEqual([withColumns(saved, "new"), other]);
+         |                          ^
+      69 |   });
+      70 |
+      71 |   it("puts in the saved source when the read after the save failed", async () => {
+
+      at Object.<anonymous> (src/features/sources/state/columnReadsSlice.test.ts:68:26)
+
+  ● a column read whose list fetch fails › puts in the saved source when the read after the save failed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  0
+    + Received  + 26
+
+    @@ -45,6 +45,32 @@
+          ],
+          "name": "Events table",
+          "type": "bigquery",
+          "updatedAt": "2026-05-01T00:00:00Z",
+        },
+    +   Object {
+    +     "config": Object {
+    +       "account": "myorg-account1",
+    +       "authMethod": "key_pair",
+    +       "database": "SALES",
+    +       "hasPrivateKey": true,
+    +       "keyFingerprint": "SHA256:abc",
+    +       "query": "SELECT 3",
+    +       "role": "READER",
+    +       "user": "helio_svc",
+    +       "warehouse": "WH",
+    +     },
+    +     "createdAt": "2026-05-01T00:00:00Z",
+    +     "id": "src-sf",
+    +     "inferredSchema": Array [
+    +       Object {
+    +         "dataType": "string",
+    +         "displayName": "name",
+    +         "name": "name",
+    +         "nullable": true,
+    +       },
+    +     ],
+    +     "name": "Orders",
+    +     "type": "snowflake",
+    +     "updatedAt": "2026-05-01T00:00:00Z",
+    +   },
+      ]
+
+      75 |     load(snowflake);
+      76 |     await store.dispatch(saveAndReadColumns(snowflake, { query: "SELECT 3" }));
+    > 77 |     expect(list().items).toEqual([saved, other]);
+         |                          ^
+      78 |   });
+      79 |
+      80 |   it("GUARD: writes nothing without a successful answer", async () => {
+
+      at Object.<anonymous> (src/features/sources/state/columnReadsSlice.test.ts:77:26)
+
+  ● a column read whose list fetch fails › GUARD: does not bring back a source that left the list
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  0
+    + Received  + 26
+
+    @@ -19,6 +19,32 @@
+          ],
+          "name": "Events table",
+          "type": "bigquery",
+          "updatedAt": "2026-05-01T00:00:00Z",
+        },
+    +   Object {
+    +     "config": Object {
+    +       "account": "myorg-account1",
+    +       "authMethod": "key_pair",
+    +       "database": "SALES",
+    +       "hasPrivateKey": true,
+    +       "keyFingerprint": "SHA256:abc",
+    +       "query": "SELECT 2",
+    +       "role": "READER",
+    +       "user": "helio_svc",
+    +       "warehouse": "WH",
+    +     },
+    +     "createdAt": "2026-05-01T00:00:00Z",
+    +     "id": "src-sf",
+    +     "inferredSchema": Array [
+    +       Object {
+    +         "dataType": "string",
+    +         "displayName": "name",
+    +         "name": "name",
+    +         "nullable": true,
+    +       },
+    +     ],
+    +     "name": "Orders",
+    +     "type": "snowflake",
+    +     "updatedAt": "2026-05-01T00:00:00Z",
+    +   },
+      ]
+
+       95 |     load(snowflake);
+       96 |     await store.dispatch(readColumns(snowflake, "reread"));
+    >  97 |     expect(list().items).toEqual([other]);
+          |                          ^
+       98 |   });
+       99 | });
+      100 |
+
+      at Object.<anonymous> (src/features/sources/state/columnReadsSlice.test.ts:97:26)
+
+Test Suites: 1 failed, 1 total
+Tests:       5 failed, 2 passed, 7 total
+Snapshots:   0 total
+Time:        0.751 s, estimated 1 s
+Ran all test suites matching columnReadsSlice.

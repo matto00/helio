@@ -35,7 +35,7 @@ class StoredSchemaReadSiteSpec extends AnyWordSpec with Matchers {
     "api/routes/sources/DataSourcePreviewRoutes.scala"               -> (1 -> s"$Held: the refresh's answer"),
     "api/routes/sources/DataSourceRoutes.scala"                      -> (9 -> Written),
     "api/routes/sources/SourcePreviewRoutes.scala"                   -> (1 -> Written),
-    "domain/connectors/BigQueryConnectorDriver.scala"                -> (1 -> "a function of that name on BigQueryTypes"),
+    "domain/connectors/BigQueryConnectorDriver.scala"                -> (2 -> "a function of that name on BigQueryTypes"),
     "domain/connectors/SnowflakeConnectorDriver.scala"               -> (1 -> "a function of that name on SnowflakeTypes"),
     "infrastructure/persistence/pipelines/PipelineDriftOps.scala"    -> (1 -> Sql),
     "infrastructure/persistence/pipelines/PipelineLastRunOps.scala"  -> (1 -> Sql),
