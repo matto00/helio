@@ -7,9 +7,9 @@ proof that every suite runs in exactly one shard and with local `npm test` behav
 ## Requirements
 
 ### Requirement: CI jest runs as parallel shards covering both suites
-The CI workflow SHALL run `npm test` in a dedicated `frontend-jest` job as a matrix of N legs (N = 3), each leg
+The CI workflow SHALL run `npm test` in a dedicated `frontend-jest` job, whenever the frontend suite is selected (see `ci-suite-selection`), as a matrix of N legs (N = 3), each leg
 setting `HELIO_JEST_SHARD=<i>/<N>`, so that every leg runs shard `<i>` of the root jest suite and shard `<i>` of the
-frontend jest suite. The `frontend` job SHALL no longer run `npm test` and SHALL keep every other step it ran before.
+frontend jest suite. The `frontend` job SHALL NOT run `npm test`.
 `frontend-jest` SHALL be listed in `ci-complete`'s `needs`, so a failing or cancelled leg fails `ci-complete`.
 
 #### Scenario: A failing test in one shard fails the required check

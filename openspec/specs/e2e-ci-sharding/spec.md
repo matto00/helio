@@ -10,7 +10,8 @@ once and leg durations stay balanced against the CI time target.
 The e2e CI legs SHALL partition the set of spec files that Playwright discovers under its own configuration (test
 directory glob and `testIgnore`) so that each discovered spec file is assigned to exactly one leg. Each leg SHALL
 verify the partition before running tests and SHALL fail, naming the offending spec files, if any discovered spec is
-assigned to no leg or to more than one, or if the set of specs a leg is about to run differs from its assignment.
+assigned to no leg or to more than one, or if the set of specs a leg is about to run differs from its assignment. When CI
+runs a chosen part of the suite, the same SHALL hold for the chosen files that Playwright discovers.
 
 #### Scenario: A newly added spec is picked up without configuration
 - **WHEN** a new e2e spec file is added that no weighting data mentions
@@ -24,6 +25,10 @@ assigned to no leg or to more than one, or if the set of specs a leg is about to
 - **WHEN** the assignment would leave a discovered spec unassigned or assign it twice, or a leg's effective test
   selection differs from its assigned spec files
 - **THEN** the leg fails before executing tests, and its output names each such spec file
+
+#### Scenario: A chosen part is sharded
+- **WHEN** a pull request runs a part of the suite
+- **THEN** every chosen and discovered file runs in exactly one group, and no other file runs
 
 #### Scenario: An empty shard does not run the whole suite
 - **WHEN** a leg is assigned no spec files
@@ -101,9 +106,9 @@ the planned spread being bounded and the measured imbalance only being reported,
 - **THEN** the run is recorded with its logs but excluded from weight generation and from every measured set
 
 ### Requirement: e2e CI legs keep headroom under the job timeout
-The e2e CI matrix SHALL have enough legs that, across 5 consecutive main-branch CI runs in which every e2e leg
+The e2e CI matrix SHALL have enough legs that, across 5 consecutive nightly runs on main in which every e2e leg
 succeeded, the slowest e2e leg's wall time (job `completedAt - startedAt` from the GitHub API) is at most 20 minutes.
-A `main` run that reused a PR result (`ci-main-result-reuse`) runs no e2e leg and is not one of them.
+No push to `main` runs an e2e leg; `full-test` and `rc/` pull requests and the nightly run do.
 The leg count is an owner decision recorded with the change that sets it (17 legs since the HEL-2263 owner ruling of
 2026-12-25, up from 14 under HEL-2093). It SHALL be set by the e2e job's matrix list in the CI workflow; the planning
 command SHALL take its default from that list, and a check SHALL fail when `max-parallel` differs from the list's length; the job `timeout-minutes` SHALL NOT be raised to meet this requirement. A change to the leg count SHALL
@@ -136,7 +141,7 @@ it as measured.
 > the five counting runs of this change and the five consecutive main runs after it are still to come.
 
 #### Scenario: Headroom measured on main
-- **WHEN** 5 consecutive all-green main runs complete after a change to the leg count
+- **WHEN** 5 consecutive all-green nightly runs complete after a change to the leg count
 - **THEN** the slowest e2e leg in each of them is at most 20 minutes, reported as a before/after table with run ids
 
 #### Scenario: Leg-count change measured on its own runs

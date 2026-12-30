@@ -82,7 +82,8 @@ before it exits, whether the run succeeds or fails, and SHALL NOT drop a table t
 
 ### Requirement: CI runs the guard and probe self-tests with every case executed
 
-CI SHALL run `npm run check:e2e-db-guard:selftest` on every pull request, in a job that has a Postgres database and a
+CI SHALL run `npm run check:e2e-db-guard:selftest` in every nightly run and on every pull request that runs the whole browser suite
+or changes the guard, its probe or their self-tests, in a job that has a Postgres database and a
 running backend, with `E2E_DB_GUARD_SELFTEST_STRICT=1`. In strict mode each self-test SHALL fail, naming what was
 missing, instead of skipping any case; the probe self-test SHALL run against a throwaway "other" database that the CI
 step creates before the run and drops after it, on success and on failure.

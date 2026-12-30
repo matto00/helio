@@ -13,8 +13,10 @@ non-forced push, first run attempt; exactly one merged pull request from this re
 the pushed commit; that pull request being the only one opened from its branch, never retargeted and not part of a stack; the previous tip of
 `main` being an ancestor of the PR head; the pushed tree equalling the tree of the run's head commit; no changed path under
 `.github/`, `scripts/` or root `package.json`; the pushed tree holding no unarchived OpenSpec change; and the newest such
-run being completed and successful. In every other case,
-including an error, a timeout, a missing or possibly truncated record, CI SHALL run every test job.
+run being completed and successful. When that run left out the frontend or the backend suite, the proof SHALL also require
+that the CI run of `main`'s previous tip is completed and successful. In every other case,
+including an error, a timeout, a missing or possibly truncated record, CI SHALL run the frontend and backend
+test jobs. A push to `main` SHALL NOT run browser test jobs; the nightly run and the `rc/` pull request do.
 
 #### Scenario: identical tree
 - **WHEN** a PR whose branch contained main's tip is merged, its run is complete and green, and the trees are equal
@@ -22,35 +24,49 @@ including an error, a timeout, a missing or possibly truncated record, CI SHALL 
 
 #### Scenario: two merges close together
 - **WHEN** a second PR is merged whose branch does not contain the first merge
-- **THEN** its push to main runs every test job
+- **THEN** its push to main runs the frontend and backend test jobs
 
 #### Scenario: direct push
 - **WHEN** a commit reaches main without a merged pull request
-- **THEN** every test job runs
+- **THEN** the frontend and backend test jobs run
 
 #### Scenario: CI files changed
 - **WHEN** the merged change touches `.github/`, `scripts/` or root `package.json`
-- **THEN** every test job runs
+- **THEN** the frontend and backend test jobs run
 
 #### Scenario: unarchived OpenSpec change on main
 - **WHEN** the pushed tree holds a directory under `openspec/changes/` other than `archive`, from this merge or an earlier one
-- **THEN** every test job runs, so the archival check still sees main
+- **THEN** the frontend and backend test jobs run, so the archival check still sees main
+
+#### Scenario: a partial run on a green main
+- **WHEN** a merged `frontend` pull request left out the backend suite and the CI run of `main`'s previous tip is green
+- **THEN** the test jobs are skipped on main
+
+#### Scenario: a partial run on a red main
+- **WHEN** a merged pull request left out a suite and the CI run of `main`'s previous tip is red, unfinished or missing
+- **THEN** the frontend and backend test jobs run on main
+
+#### Scenario: a merge after a pull request without browser tests
+- **WHEN** a pull request that ran no browser test is merged
+- **THEN** its push to main starts no browser test job
 
 #### Scenario: records unavailable
 - **WHEN** the GitHub API fails, times out or omits a needed field
-- **THEN** the decision job succeeds, states the reason, and every test job runs
+- **THEN** the decision job succeeds, states the reason, and the frontend and backend test jobs run
 
 #### Scenario: main run repeated
 - **WHEN** someone re-runs all jobs of a main run
-- **THEN** every test job runs
+- **THEN** the frontend and backend test jobs run
 
 ### Requirement: Only a run in which every job passed counts
-The reused run's latest-attempt jobs SHALL be exactly the jobs and matrix legs that the pushed `ci.yml` defines, each
-concluded `success`; only the jobs that exist for main pushes alone MAY be `skipped`.
+The reused run's latest-attempt jobs SHALL be the jobs and matrix legs that the pushed `ci.yml` defines. Every job that the
+selection asks for, recomputed on `main` from the pull request's branch name and the merged file list, SHALL be concluded
+`success`; every frontend, backend, hygiene or docs job it leaves out, and the jobs that exist for main pushes alone, SHALL be
+`skipped`. Browser test jobs MAY be either.
 
 #### Scenario: a job was skipped or is missing
-- **WHEN** the PR run is green but one test job or leg is skipped, absent or unexpected
-- **THEN** every test job runs on main
+- **WHEN** the PR run is green but one selected job or leg is skipped, absent or unexpected
+- **THEN** the frontend and backend test jobs run on main
 
 #### Scenario: a failed leg passed on a rerun
 - **WHEN** the run's latest attempt shows every job and leg as successful
@@ -70,8 +86,8 @@ right beyond `contents: read`.
 - **THEN** every test job runs on main
 
 ### Requirement: Jobs that do more than test still run on main
-When a result is reused, the security scan, the backend compile job with its cache saves, and one job that saves the e2e
-`node_modules` and apt archive caches SHALL still run on main.
+On every push to main, with or without reuse, the security scan, the hygiene checks, the backend compile job with its cache
+saves, and one job that saves the e2e `node_modules` and apt archive caches SHALL run.
 
 #### Scenario: lockfile change under reuse
 - **WHEN** a push to main reuses a result and no e2e `node_modules` cache entry exists for its lockfiles
@@ -79,8 +95,8 @@ When a result is reused, the security scan, the backend compile job with its cac
 
 ### Requirement: ci-complete reports the reuse
 `ci-complete` SHALL run on every push to main. On reuse it SHALL succeed only if every test job was skipped and every other
-job succeeded, and SHALL name the pull request and link its run. Without reuse it SHALL fail when any test job did not
-succeed, a skipped one included.
+job the push runs succeeded, and SHALL name the pull request and link its run. Without reuse it SHALL fail when any frontend or backend
+test job did not succeed, a skipped one included.
 
 #### Scenario: reused result
 - **WHEN** a push to main reuses a result and the kept jobs succeed
@@ -91,7 +107,7 @@ succeed, a skipped one included.
 - **THEN** `ci-complete` is red
 
 #### Scenario: skipped without reuse
-- **WHEN** a test job is skipped and no result was reused
+- **WHEN** a frontend or backend test job is skipped and no result was reused
 - **THEN** `ci-complete` is red
 
 ### Requirement: Reuse can be switched off without a merge
@@ -99,4 +115,4 @@ Reuse SHALL be off whenever the repository variable `HELIO_CI_REUSE` is set to a
 
 #### Scenario: switched off
 - **WHEN** the variable is `off`
-- **THEN** every push to main runs every test job
+- **THEN** every push to main runs the frontend and backend test jobs
