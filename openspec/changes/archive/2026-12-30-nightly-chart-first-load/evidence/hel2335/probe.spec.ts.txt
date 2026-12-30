@@ -1,0 +1,59 @@
+import { expect, test } from "@playwright/test";
+
+import { registerAndLogin } from "./support/auth";
+import type { Theme } from "./support/motionRecorder";
+import { seedWorld, setMotion, setTheme } from "./support/motionPrimitivesSeed";
+import { waitForPanelGrid } from "./support/panelGridReady";
+
+// HEL-2335 throwaway probe, never committed. The first load of drivePrimitives with the two stages of the chart's chain
+// slowed by fixed amounts, each well under 5 s: the rows answers, then the chart's code.
+test.use({ viewport: { width: 1900, height: 1000 } });
+const ROWS_MS = Number(process.env.PROBE_ROWS_MS ?? 3000);
+const CODE_MS = Number(process.env.PROBE_CODE_MS ?? 3000);
+
+for (const theme of ["light", "dark"] as Theme[]) {
+  for (const wait of ["as written", "data first"] as const) {
+    test(`${theme}, ${wait}`, async ({ page, request }) => {
+      test.setTimeout(90_000);
+      await registerAndLogin(page, request, {
+        prefix: "hel1573",
+        displayName: "HEL-1573",
+        label: "probe",
+        isolate: true,
+      });
+      await setMotion(request, "full");
+      await seedWorld(request, "M-probe");
+      await setTheme(page, theme);
+      await page.route(/\/api\/outputs\/[^/]+\/rows/, async (route) => {
+        await new Promise((r) => setTimeout(r, ROWS_MS));
+        await route.continue();
+      });
+      await page.route(/\/ui\/ChartPanel\.tsx/, async (route) => {
+        await new Promise((r) => setTimeout(r, CODE_MS));
+        await route.continue();
+      });
+      await page.goto("/dashboards");
+      await waitForPanelGrid(page, 3);
+      if (wait === "data first") {
+        await expect(page.getByRole("cell", { name: "500", exact: true }).first()).toBeVisible({
+          timeout: 15_000,
+        });
+      }
+      const from = Date.now();
+      const canvas = page.locator(".chart-panel__canvas canvas").first();
+      let error: unknown = null;
+      await expect(canvas)
+        .toBeVisible()
+        .catch((e: unknown) => (error = e));
+      const waited = Date.now() - from;
+      await expect(canvas, "the chart does appear").toBeVisible({ timeout: 20_000 });
+      console.log(
+        `[probe] ${theme}, ${wait}: 5 s wait ${error ? "FAILED" : "passed"} (${waited} ms); chart shown after ${Date.now() - from} ms`,
+      );
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      await page.waitForTimeout(1500);
+      await page.screenshot({ path: `${process.env.PROBE_OUT}/forced-${theme}-${wait.replace(" ", "-")}.png` });
+      if (error) throw error;
+    });
+  }
+}

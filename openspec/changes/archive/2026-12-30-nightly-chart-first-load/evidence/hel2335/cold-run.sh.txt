@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# cold-run.sh <name> <cores> <cold|warm> <light|dark|both-lib> [extra playwright args...]
+set -u
+S=/home/matt/Development/helio/.concertino/scratch/HEL-2335
+W=/home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335
+name=$1 cores=$2 cold=$3 theme=$4; shift 4
+export DATABASE_URL="jdbc:postgresql://localhost:5432/helio_hel2335?user=$USER" DB_USER=$USER HELIO_TEST_JVM_XMX=2g DEV_PORT=7767 BACKEND_PORT=10674
+export HELIO_EVIDENCE_DIR=$S/evidence-shots
+if [ "$cold" = cold ]; then
+  "$W/scripts/concertino/stop-servers.sh" "$W" 7767 10674
+  rm -rf "$W/frontend/node_modules/.vite"
+  JAVA_TOOL_OPTIONS=-Xmx6g nice -n 19 taskset -c "$cores" "$W/scripts/concertino/start-servers.sh" "$W" 7767 10674 HEL-2335 | tail -3
+fi
+cd "$W" || exit 1
+[ "$theme" = dark ] && export HELIO_E2E_SLOW=1
+export PLAYWRIGHT_JSON_OUTPUT_NAME=$S/probe/$name.json
+nice -n 19 taskset -c "$cores" npx playwright test --workers=2 --trace on --output "$S/probe/$name-out" --reporter=json "$@" > "$S/probe/$name.stdout" 2>&1
+echo "exit $?"
+for z in "$S/probe/$name-out"/*/trace.zip; do d=$(dirname "$z"); mkdir -p "$d/t"; unzip -qo "$z" -d "$d/t"; echo "-- $(basename "$d")"; node "$S/canvas.cjs" "$d/t"; done

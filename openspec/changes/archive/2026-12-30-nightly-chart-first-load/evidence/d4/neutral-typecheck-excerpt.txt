@@ -1,0 +1,56 @@
+# first 40 lines and the TS2307 (missing module) count of the neutral path's two failing steps; whole output: run evidence d4/neutral-typecheck-failures.txt
+TS2307 lines: 2218
+##### typecheck
+
+> helio@0.7.4 typecheck
+> npm --prefix frontend run typecheck
+
+
+> helio-frontend@0.0.0 typecheck
+> tsc --noEmit
+
+pwa-assets.config.ts(1,49): error TS2307: Cannot find module '@vite-pwa/assets-generator/config' or its corresponding type declarations.
+src/app/App.googleSheetsReturn.test.tsx(5,44): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/App.googleSheetsReturn.test.tsx(99,38): error TS7006: Parameter 't' implicitly has an 'any' type.
+src/app/App.googleSheetsReturn.test.tsx(123,5): error TS2339: Property 'toHaveAttribute' does not exist on type 'JestMatchers<any>'.
+src/app/App.googleSheetsReturn.test.tsx(130,73): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<Element | null>'.
+src/app/App.googleSheetsReturn.test.tsx(131,66): error TS2339: Property 'toHaveAttribute' does not exist on type 'JestMatchers<any>'.
+src/app/App.googleSheetsReturn.test.tsx(140,69): error TS2339: Property 'toBeEnabled' does not exist on type 'JestMatchers<any>'.
+src/app/App.googleSheetsReturn.test.tsx(150,66): error TS2339: Property 'toHaveAttribute' does not exist on type 'JestMatchers<any>'.
+src/app/App.googleSheetsReturn.test.tsx(155,57): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Matchers<void, Element | null>'.
+src/app/App.googleSheetsReturn.test.tsx(161,73): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<Element | null>'.
+src/app/App.googleSheetsReturn.test.tsx(165,25): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Matchers<void, any>'.
+src/app/App.googleSheetsReturn.test.tsx(171,73): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<Element | null>'.
+src/app/App.googleSheetsReturn.test.tsx(174,25): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Matchers<void, any>'.
+src/app/App.googleSheetsReturn.test.tsx(187,25): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Matchers<void, any>'.
+src/app/App.googleSheetsReturn.test.tsx(188,57): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Matchers<void, Element | null>'.
+src/app/App.googleSheetsReturn.test.tsx(195,25): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Matchers<void, any>'.
+src/app/App.googleSheetsReturn.test.tsx(203,25): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Matchers<void, any>'.
+src/app/App.googleSheetsReturn.test.tsx(211,7): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<any>'.
+src/app/App.googleSheetsReturn.test.tsx(220,62): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<any>'.
+src/app/App.googleSheetsReturn.test.tsx(222,40): error TS2339: Property 'toBeEnabled' does not exist on type 'JestMatchers<any>'.
+src/app/App.googleSheetsReturn.test.tsx(225,68): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Matchers<void, any>'.
+src/app/App.googleSheetsReturn.test.tsx(230,68): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Matchers<void, any>'.
+src/app/App.googleSheetsReturn.test.tsx(242,40): error TS2339: Property 'toBeEnabled' does not exist on type 'JestMatchers<any>'.
+src/app/App.googleSheetsReturn.test.tsx(247,7): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<any>'.
+src/app/App.googleSheetsReturn.test.tsx(251,16): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/app/App.googleSheetsReturn.test.tsx(253,77): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<any>'.
+src/app/App.googleSheetsReturn.test.tsx(254,73): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Matchers<void, any>'.
+src/app/App.googleSheetsReturn.test.tsx(256,50): error TS2339: Property 'toBeDisabled' does not exist on type 'JestMatchers<any>'.
+src/app/App.googleSheetsReturn.test.tsx(257,21): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<any>'.
+src/app/App.googleSheetsReturn.test.tsx(263,16): error TS7006: Parameter 'b' implicitly has an 'any' type.
+src/app/App.googleSheetsReturn.test.tsx(265,45): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Matchers<void, any>'.
+...
+##### check:helio-mcp-types
+
+> helio@0.7.4 check:helio-mcp-types
+> npm --prefix helio-mcp run typecheck
+
+
+> helio-mcp@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.typecheck.json
+
+e2e/connector-authoring.ts(51,24): error TS2307: Cannot find module '@modelcontextprotocol/sdk/client/index.js' or its corresponding type declarations.
+e2e/connector-authoring.ts(52,38): error TS2307: Cannot find module '@modelcontextprotocol/sdk/client/stdio.js' or its corresponding type declarations.
+e2e/connector-authoring.ts(73,26): error TS7006: Parameter 'c' implicitly has an 'any' type.
+e2e/connector-authoring.ts(228,31): error TS7006: Parameter 'c' implicitly has an 'any' type.

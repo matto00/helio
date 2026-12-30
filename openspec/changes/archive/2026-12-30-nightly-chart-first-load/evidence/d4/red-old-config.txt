@@ -1,0 +1,15 @@
+# root jest, old config (HEAD 85a680341), run from /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335
+$ npx jest --listTests
+
+exit 0
+files listed: 1
+$ npx jest
+No tests found, exiting with code 1
+Run with `--passWithNoTests` to exit with code 0
+In /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335
+  4772 files checked.
+  testMatch: **/?(*.)+(spec|test).[tj]s?(x) - 1980 matches
+  testPathIgnorePatterns: /node_modules/, /openspec/, /.cursor/, /frontend/, /e2e/, /helio-mcp/dist/, /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/.claude/worktrees/, /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/.concertino/ - 0 matches
+  testRegex:  - 0 matches
+Pattern:  - 0 matches
+exit 1

@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# hook-steps.sh <path name>... : every `npm run` step of .husky/pre-commit, in order, except `npm test`, in the
+# throwaway worktree paths/<name>/wt. One line per step with its exit code; full output in hook-<name>.log.
+set -u
+M=/home/matt/Development/helio
+W=$M/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335
+S=$M/.concertino/scratch/HEL-2335
+D=$S/d4
+export TMPDIR=/tmp/claude-1000/s/557565933350/scratchpad/HEL-2335
+export DATABASE_URL="jdbc:postgresql://localhost:5432/helio_hel2335?user=$USER" DB_USER=$USER
+for p in "$@"; do
+  t=$S/paths/$p/wt
+  [ -d "$t" ] || git -C "$W" worktree add --quiet --detach "$t" 6c669d65b || exit 1
+  : > "$D/hook-$p.log"
+  echo "=== $p: $t (HEAD $(git -C "$t" rev-parse --short HEAD)) ==="
+  total=0
+  bad=0
+  for step in $(grep -oE '^npm run [^ ]+' "$t/.husky/pre-commit" | awk '{print $3}'); do
+    echo "##### $step" >> "$D/hook-$p.log"
+    (cd "$t" && nice -n 19 npm run "$step") >> "$D/hook-$p.log" 2>&1
+    code=$?
+    echo "$p | $step | exit $code"
+    total=$((total + 1))
+    [ $code -eq 0 ] || bad=$((bad + 1))
+  done
+  echo "$p: $total steps run, $bad not zero"
+done

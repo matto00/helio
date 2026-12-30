@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
+import { waitForChartCanvas } from "../chartReady";
 import { spineRows } from "../pipelineSpine";
 import { OUTPUT_NAME, PANEL_TITLE, type Seed, type Theme, gotoThemed } from "./seed";
 
@@ -51,8 +52,8 @@ export const CASES: ModalCase[] = [
       const d = page.getByRole("dialog", { name: /^(New output|Edit )/ });
       await expect(d.getByLabel("Name")).toBeVisible();
       await expect(d.getByText("Checking column types")).toHaveCount(0);
+      await waitForChartCanvas(d);
       const canvas = d.locator(".output-preview-pane__chart canvas").first();
-      await expect(canvas).toBeVisible();
       await expect.poll(async () => (await canvas.boundingBox())?.height ?? 0).toBeGreaterThan(20);
       return d;
     },

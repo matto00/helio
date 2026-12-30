@@ -1,0 +1,27 @@
+// node inferred.cjs <run name>...  Per primitives test: status, how many of the dashboard rows' load-time stagger
+// records were rebuilt (`inferred`: the animation had ended before the in-page handler ran), and the error's first line.
+const path = require("path");
+const probe = path.join(__dirname, "probe");
+
+for (const name of process.argv.slice(2)) {
+  const report = require(path.join(probe, `${name}.json`));
+  const walk = (suite) => {
+    for (const s of suite.suites || []) walk(s);
+    for (const spec of suite.specs || [])
+      for (const t of spec.tests) {
+        const r = t.results.at(-1);
+        const log = r.attachments.find((a) => a.body && /motion-log/.test(a.name));
+        let rows = "no motion log (failed before it)";
+        if (log) {
+          const load = JSON.parse(Buffer.from(log.body, "base64")).load;
+          const enter = load.filter(
+            (x) => x.name === "motion-enter" && x.target.includes("dashboard-list__item"),
+          );
+          rows = `${enter.filter((x) => x.inferred).length}/${enter.length} rows inferred`;
+        }
+        const error = (r.error?.message || "").split("\n")[0];
+        console.log(`${name} | ${spec.title} | ${r.status} | ${rows} | ${error}`);
+      }
+  };
+  report.suites.forEach(walk);
+}

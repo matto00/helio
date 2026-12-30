@@ -1,0 +1,5 @@
+/home/matt/Development/helio/.concertino/scratch/HEL-2335/paths/backend/wt: 4073 files linted by eslint
+/home/matt/Development/helio/.concertino/scratch/HEL-2335/paths/docs/wt: 4073 files linted by eslint
+/home/matt/Development/helio/.concertino/scratch/HEL-2335/paths/e2e/wt: 4073 files linted by eslint
+/home/matt/Development/helio/.concertino/scratch/HEL-2335/paths/neutral/wt: 4073 files linted by eslint
+/home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335: 4096 files linted by eslint

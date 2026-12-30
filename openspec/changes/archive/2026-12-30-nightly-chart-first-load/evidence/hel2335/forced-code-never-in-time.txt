@@ -1,0 +1,82 @@
+
+Running 2 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1573-probe-1798650902796-37472@example.test
+[probe] light, data first: 5 s wait FAILED (5007 ms); chart shown after 11914 ms
+  ✘  1 [dev] › e2e/zz-probe-2335.spec.ts:16:9 › light, data first (18.8s)
+[HEL-1300 e2e] throwaway user: hel1573-probe-1798650922063-83389@example.test
+[probe] dark, data first: 5 s wait FAILED (5007 ms); chart shown after 11909 ms
+  ✘  2 [dev] › e2e/zz-probe-2335.spec.ts:16:9 › dark, data first (18.9s)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/zz-probe-2335.spec.ts:16:9 › light, data first ────────────────────────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  locator('.chart-panel__canvas canvas').first()
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for locator('.chart-panel__canvas canvas').first()[22m
+
+
+      44 |       let error: unknown = null;
+      45 |       await expect(canvas)
+    > 46 |         .toBeVisible()
+         |          ^
+      47 |         .catch((e: unknown) => (error = e));
+      48 |       const waited = Date.now() - from;
+      49 |       await expect(canvas, "the chart does appear").toBeVisible({ timeout: 20_000 });
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/zz-probe-2335.spec.ts:46:10
+
+    Error Context: ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2335-light-data-first-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2335-light-data-first-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2335-light-data-first-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/zz-probe-2335.spec.ts:16:9 › dark, data first ─────────────────────────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  locator('.chart-panel__canvas canvas').first()
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for locator('.chart-panel__canvas canvas').first()[22m
+
+
+      44 |       let error: unknown = null;
+      45 |       await expect(canvas)
+    > 46 |         .toBeVisible()
+         |          ^
+      47 |         .catch((e: unknown) => (error = e));
+      48 |       const waited = Date.now() - from;
+      49 |       await expect(canvas, "the chart does appear").toBeVisible({ timeout: 20_000 });
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/zz-probe-2335.spec.ts:46:10
+
+    Error Context: ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2335-dark-data-first-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2335-dark-data-first-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2335-dark-data-first-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [dev] › e2e/zz-probe-2335.spec.ts:16:9 › light, data first ─────────────────────────────────────
+    [dev] › e2e/zz-probe-2335.spec.ts:16:9 › dark, data first ──────────────────────────────────────

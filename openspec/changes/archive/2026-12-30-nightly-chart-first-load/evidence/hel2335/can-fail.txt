@@ -1,0 +1,159 @@
+=== PROBE_CASE=rows-never ===
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1573-probe-1798652341626-86102@example.test
+[probe] rows-never, light: rows delay 0 ms (3 held), code delay 0 ms (1 held), helper ran 15008 ms
+  ✘  1 [dev] › e2e/zz-probe-2335.spec.ts:18:7 › rows-never, light (20.5s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/zz-probe-2335.spec.ts:18:7 › rows-never, light ────────────────────────────────────
+
+    Error: chart step 1: the panel's data has arrived
+
+    [2mexpect([22m[31mlocator[39m[2m).[22mtoBeAttached[2m()[22m failed
+
+    Locator:  locator('.chart-panel__canvas').first()
+    Expected: attached
+    Received: <element(s) not found>
+    Timeout:  15000ms
+
+    Call log:
+    [2m  - chart step 1: the panel's data has arrived with timeout 15000ms[22m
+    [2m  - waiting for locator('.chart-panel__canvas').first()[22m
+
+
+       at support/chartReady.ts:13
+
+      11 | export async function waitForChartCanvas(scope: Page | Locator): Promise<void> {
+      12 |   const holder = scope.locator(".chart-panel__canvas");
+    > 13 |   await expect(holder.first(), "chart step 1: the panel's data has arrived").toBeAttached({
+         |                                                                              ^
+      14 |     timeout: 15_000,
+      15 |   });
+      16 |   await expect(
+        at waitForChartCanvas (/home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/support/chartReady.ts:13:78)
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/zz-probe-2335.spec.ts:56:31
+
+    Error Context: ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2335-rows-never-light-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2335-rows-never-light-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2335-rows-never-light-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/zz-probe-2335.spec.ts:18:7 › rows-never, light ─────────────────────────────────────
+exit 1
+=== PROBE_CASE=code-never ===
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1573-probe-1798652363307-37753@example.test
+[probe] code-never, light: rows delay 0 ms (3 held), code delay 0 ms (1 held), helper ran 15018 ms
+  ✘  1 [dev] › e2e/zz-probe-2335.spec.ts:18:7 › code-never, light (20.5s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/zz-probe-2335.spec.ts:18:7 › code-never, light ────────────────────────────────────
+
+    Error: chart step 2: the chart's code has loaded
+
+    [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  locator('.chart-panel__canvas').first().locator('.suspense-fallback--panel')
+    Expected: [32m0[39m
+    Received: [31m1[39m
+    Timeout:  15000ms
+
+    Call log:
+    [2m  - chart step 2: the chart's code has loaded with timeout 15000ms[22m
+    [2m  - waiting for locator('.chart-panel__canvas').first().locator('.suspense-fallback--panel')[22m
+    [2m    19 × locator resolved to 1 element[22m
+    [2m       - unexpected value "1"[22m
+
+
+       at support/chartReady.ts:19
+
+      17 |     holder.first().locator(".suspense-fallback--panel"),
+      18 |     "chart step 2: the chart's code has loaded",
+    > 19 |   ).toHaveCount(0, { timeout: 15_000 });
+         |     ^
+      20 |   await expect(holder.locator("canvas").first(), "chart step 3: the canvas is drawn").toBeVisible();
+      21 | }
+      22 |
+        at waitForChartCanvas (/home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/support/chartReady.ts:19:5)
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/zz-probe-2335.spec.ts:56:7
+
+    Error Context: ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2335-code-never-light-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2335-code-never-light-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2335-code-never-light-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/zz-probe-2335.spec.ts:18:7 › code-never, light ─────────────────────────────────────
+exit 1
+=== PROBE_CASE=canvas-hidden ===
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1573-probe-1798652384942-95970@example.test
+[probe] canvas-hidden, light: rows delay 0 ms (3 held), code delay 0 ms (1 held), helper ran 5139 ms
+  ✘  1 [dev] › e2e/zz-probe-2335.spec.ts:18:7 › canvas-hidden, light (10.6s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/zz-probe-2335.spec.ts:18:7 › canvas-hidden, light ─────────────────────────────────
+
+    Error: chart step 3: the canvas is drawn
+
+    [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  locator('.chart-panel__canvas').locator('canvas').first()
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - chart step 3: the canvas is drawn with timeout 5000ms[22m
+    [2m  - waiting for locator('.chart-panel__canvas').locator('canvas').first()[22m
+    [2m    9 × locator resolved to <canvas width="1116" height="258" data-zr-dom-id="zr_0.0"></canvas>[22m
+    [2m      - unexpected value "hidden"[22m
+
+
+       at support/chartReady.ts:20
+
+      18 |     "chart step 2: the chart's code has loaded",
+      19 |   ).toHaveCount(0, { timeout: 15_000 });
+    > 20 |   await expect(holder.locator("canvas").first(), "chart step 3: the canvas is drawn").toBeVisible();
+         |                                                                                       ^
+      21 | }
+      22 |
+        at waitForChartCanvas (/home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/support/chartReady.ts:20:87)
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/zz-probe-2335.spec.ts:56:7
+
+    Error Context: ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2335-canvas-hidden-light-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2335-canvas-hidden-light-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2335-canvas-hidden-light-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/zz-probe-2335.spec.ts:18:7 › canvas-hidden, light ──────────────────────────────────
+exit 1

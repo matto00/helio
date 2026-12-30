@@ -1,0 +1,9 @@
+// prints, per canvas wait: how long it waited, and when each chart module / rows answer landed after the wait began
+const fs=require("fs");const d=process.argv[2];const reqs=[];
+for(const f of fs.readdirSync(d).filter(x=>x.endsWith(".network")))for(const l of fs.readFileSync(d+"/"+f,"utf8").split("\n")){if(!l)continue;const o=JSON.parse(l);if(o.type!=="resource-snapshot")continue;const s=o.snapshot;reqs.push({t:Date.parse(s.startedDateTime),d:s.time,u:s.request.url.replace(/^https?:..[^/]*/,"")})}
+let navs=[];
+for(const f of fs.readdirSync(d).filter(x=>/^\d.*\.trace$/.test(x))){let off=0;const m={};for(const l of fs.readFileSync(d+"/"+f,"utf8").split("\n")){if(!l)continue;const o=JSON.parse(l);if(o.type==="context-options")off=o.wallTime-o.monotonicTime;
+if(o.type==="before")m[o.callId]=o;if(o.type==="after"&&m[o.callId]){const b=m[o.callId];if(b.method==="goto"){navs.push(b.startTime+off);console.log("goto",b.params.url,Math.round(o.endTime-b.startTime)+"ms")}
+if(/canvas/.test(b.params?.selector||"")){const s=b.startTime+off,e=o.endTime+off;console.log("canvas wait",Math.round(e-s)+"ms",o.error?"FAILED":"ok"," since goto:",Math.round(s-navs.at(-1)));
+const w=reqs.filter(r=>r.t>navs.at(-1)&&r.t<e);const g=(n,p)=>{const x=w.filter(r=>p.test(r.u));if(x.length)console.log("   ",n,"n="+x.length,"first start",Math.round(Math.min(...x.map(r=>r.t))-s),"last end",Math.round(Math.max(...x.map(r=>r.t+r.d))-s))};
+g("rows",/\/rows/);g("ChartPanel.tsx",/\/ChartPanel\.tsx/);g("chart code",/echarts|panels\/ui\/(chart|useChart|buildChart|barCat|categoryLabel)|parseGeo|graphic-/);g("other api",/\/api\/(?!outputs.*rows)/)}}}}

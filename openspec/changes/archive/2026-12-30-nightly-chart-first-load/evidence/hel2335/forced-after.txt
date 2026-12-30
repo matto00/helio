@@ -1,0 +1,30 @@
+=== PROBE_ROWS_MS=6500 PROBE_CODE_MS=6500 ===
+
+Running 2 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1573-probe-1798652270779-97043@example.test
+[probe] forced, light: rows delay 6500 ms (3 held), code delay 6500 ms (1 held), helper ran 6888 ms
+  ✓  1 [dev] › e2e/zz-probe-2335.spec.ts:18:7 › forced, light (15.7s)
+[HEL-1300 e2e] throwaway user: hel1573-probe-1798652286143-33108@example.test
+[probe] forced, dark: rows delay 6500 ms (3 held), code delay 6500 ms (1 held), helper ran 6883 ms
+  ✓  2 [dev] › e2e/zz-probe-2335.spec.ts:18:7 › forced, dark (13.6s)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+  2 passed (29.9s)
+exit 0
+=== PROBE_ROWS_MS=0 PROBE_CODE_MS=12000 ===
+
+Running 2 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1573-probe-1798652301130-16005@example.test
+[probe] forced, light: rows delay 0 ms (3 held), code delay 12000 ms (1 held), helper ran 12960 ms
+  ✓  1 [dev] › e2e/zz-probe-2335.spec.ts:18:7 › forced, light (20.0s)
+[HEL-1300 e2e] throwaway user: hel1573-probe-1798652320725-60563@example.test
+[probe] forced, dark: rows delay 0 ms (3 held), code delay 12000 ms (1 held), helper ran 12913 ms
+  ✓  2 [dev] › e2e/zz-probe-2335.spec.ts:18:7 › forced, dark (19.5s)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+  2 passed (40.0s)
+exit 0

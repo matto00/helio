@@ -1,0 +1,40 @@
+a-dark-1: 2 test(s)
+  a-dark-1 | HEL-1573 primitives under Motion = full, dark theme | passed | data 2132 ms ok | code 2645 ms ok | drawn 10 ms ok
+  a-dark-1 | HEL-1573 primitives under Motion = subtle, dark theme | passed | data 1797 ms ok | code 2792 ms ok | drawn 12 ms ok
+a-light-1: 2 test(s)
+  a-light-1 | HEL-1573 primitives under Motion = full, light theme | passed | data 1063 ms ok | code 420 ms ok | drawn 8 ms ok
+  a-light-1 | HEL-1573 primitives under Motion = subtle, light theme | passed | data 2769 ms ok | code 1748 ms ok | drawn 298 ms ok
+a-dark-2: 2 test(s)
+  a-dark-2 | HEL-1573 primitives under Motion = full, dark theme | passed | data 3630 ms ok | code 1464 ms ok | drawn 411 ms ok
+  a-dark-2 | HEL-1573 primitives under Motion = subtle, dark theme | failed | data 3278 ms ok | code 2521 ms ok | drawn 4 ms ok
+    error: Error: at least one real (not inferred) record /  / [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+a-light-2: 2 test(s)
+  a-light-2 | HEL-1573 primitives under Motion = full, light theme | passed | data 2052 ms ok | code 2878 ms ok | drawn 4 ms ok
+  a-light-2 | HEL-1573 primitives under Motion = subtle, light theme | passed | data 2357 ms ok | code 2534 ms ok | drawn 21 ms ok
+a-dark-3: 2 test(s)
+  a-dark-3 | HEL-1573 primitives under Motion = full, dark theme | passed | data 2080 ms ok | code 2354 ms ok | drawn 86 ms ok
+  a-dark-3 | HEL-1573 primitives under Motion = subtle, dark theme | passed | data 310 ms ok | code 1190 ms ok | drawn 5 ms ok
+a-light-3: 2 test(s)
+  a-light-3 | HEL-1573 primitives under Motion = full, light theme | passed | data 2516 ms ok | code 2451 ms ok | drawn 4 ms ok
+  a-light-3 | HEL-1573 primitives under Motion = subtle, light theme | passed | data 31 ms ok | code 3291 ms ok | drawn 15 ms ok
+a-sm-1: 4 test(s)
+  a-sm-1 | HEL-1584 grid, modal and palette: full / dark | passed | data 696 ms ok | code 2182 ms ok | drawn 9 ms ok
+  a-sm-1 | HEL-1584 grid, modal and palette: subtle / dark | passed | data 2747 ms ok | code 2192 ms ok | drawn 6 ms ok
+  a-sm-1 | HEL-1584 grid, modal and palette: off / dark | passed | data 2223 ms ok | code 1247 ms ok | drawn 4 ms ok
+  a-sm-1 | HEL-1584 grid, modal and palette: os-reduce / dark | passed | data 2025 ms ok | code 391 ms ok | drawn 11 ms ok
+a-sm-2: 4 test(s)
+  a-sm-2 | HEL-1584 grid, modal and palette: full / dark | passed | data 2330 ms ok | code 761 ms ok | drawn 39 ms ok
+  a-sm-2 | HEL-1584 grid, modal and palette: subtle / dark | passed | data 2420 ms ok | code 509 ms ok | drawn 11 ms ok
+  a-sm-2 | HEL-1584 grid, modal and palette: off / dark | passed | data 1501 ms ok | code 354 ms ok | drawn 15 ms ok
+  a-sm-2 | HEL-1584 grid, modal and palette: os-reduce / dark | passed | data 927 ms ok | code 1159 ms ok | drawn 21 ms ok
+a-me-1: 4 test(s)
+  a-me-1 | HEL-1774 modal scroll extent (pipeline-editor): 375x812, light | every modal in the group ends at its content, natural and with an injected hidden element | passed | data 981 ms ok | code 357 ms ok | drawn 10 ms ok
+  a-me-1 | HEL-1774 modal scroll extent (pipeline-editor): 390x844, light | every modal in the group ends at its content, natural and with an injected hidden element | passed | data 1015 ms ok | code 119 ms ok | drawn 19 ms ok
+  a-me-1 | HEL-1774 modal scroll extent (pipeline-editor): 390x844, dark | every modal in the group ends at its content, natural and with an injected hidden element | passed | data 957 ms ok | code 50 ms ok | drawn 7 ms ok
+  a-me-1 | HEL-1774 modal scroll extent (pipeline-editor): 1280x800, dark | every modal in the group ends at its content, natural and with an injected hidden element | passed | data 552 ms ok | code 1129 ms ok | drawn 9 ms ok
+a-me-2: 4 test(s)
+  a-me-2 | HEL-1774 modal scroll extent (pipeline-editor): 375x812, light | every modal in the group ends at its content, natural and with an injected hidden element | passed | data 976 ms ok | code 292 ms ok | drawn 8 ms ok
+  a-me-2 | HEL-1774 modal scroll extent (pipeline-editor): 390x844, light | every modal in the group ends at its content, natural and with an injected hidden element | passed | data 981 ms ok | code 112 ms ok | drawn 21 ms ok
+  a-me-2 | HEL-1774 modal scroll extent (pipeline-editor): 390x844, dark | every modal in the group ends at its content, natural and with an injected hidden element | passed | data 532 ms ok | code 572 ms ok | drawn 14 ms ok
+  a-me-2 | HEL-1774 modal scroll extent (pipeline-editor): 1280x800, dark | every modal in the group ends at its content, natural and with an injected hidden element | passed | data 2056 ms ok | code 6 ms ok | drawn 5 ms ok
+runs 10, tests 28, not passed 1

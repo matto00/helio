@@ -1,0 +1,37 @@
+
+Running 10 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650730982-452@example.com
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650730982-18347@example.com
+[probe] before Enter: {"sameButton":true,"focusOn":"Refresh dashboard","rowsRequests":3}
+  ✓   2 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter (7.6s)
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650738046-83833@example.com
+[probe] before Enter: {"sameButton":true,"focusOn":"Refresh dashboard","rowsRequests":3}
+  ✓   1 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter (7.7s)
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650738168-29115@example.com
+[probe] after Enter: {"sameButton":true,"focusOn":"Refresh dashboard","rowsRequests":3}
+  ✓   3 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter (6.7s)
+[probe] after Enter: {"sameButton":true,"focusOn":"Refresh dashboard","rowsRequests":3}
+  ✓   4 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter (6.6s)
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650745665-76549@example.com
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650745711-56985@example.com
+[probe] before Enter: {"sameButton":true,"focusOn":"Refresh dashboard","rowsRequests":3}
+  ✓   6 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter (7.4s)
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650752620-92645@example.com
+[probe] before Enter: {"sameButton":true,"focusOn":"Refresh dashboard","rowsRequests":3}
+  ✓   5 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter (7.6s)
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650752698-32618@example.com
+[probe] after Enter: {"sameButton":true,"focusOn":"Refresh dashboard","rowsRequests":3}
+  ✓   8 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter (6.6s)
+[probe] after Enter: {"sameButton":true,"focusOn":"Refresh dashboard","rowsRequests":3}
+  ✓   7 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter (6.7s)
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650760091-68098@example.com
+[probe] before Enter: {"sameButton":true,"focusOn":"Refresh dashboard","rowsRequests":3}
+  ✓   9 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter (6.7s)
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650766394-30042@example.com
+[probe] after Enter: {"sameButton":true,"focusOn":"Refresh dashboard","rowsRequests":3}
+  ✓  10 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter (6.2s)
+userCleanup: removed 0 of 10 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 10 recorded throwaway user(s)
+
+  10 passed (42.9s)

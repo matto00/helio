@@ -1,0 +1,16 @@
+r-dark-1 | Motion-full-dark | canvas wait 4546 ms ok | rows answered at 65 ms | rows to canvas 4481 ms
+r-dark-1 | Motion-subtle-dark | canvas wait 4190 ms ok | rows answered at 691 ms | rows to canvas 3499 ms
+r-dark-2 | Motion-full-dark | canvas wait 5015 ms FAILED | rows answered at 391 ms | rows to canvas 4624 ms
+r-dark-2 | Motion-subtle-dark | canvas wait 4747 ms ok | rows answered at 383 ms | rows to canvas 4364 ms
+r-dark-3 | Motion-full-dark | canvas wait 3212 ms ok | rows answered at -1165 ms | rows to canvas 4377 ms
+r-dark-3 | Motion-subtle-dark | canvas wait 4067 ms ok | rows answered at 984 ms | rows to canvas 3083 ms
+r-light-1 | Motion-full-light | canvas wait 2572 ms ok | rows answered at 65 ms | rows to canvas 2507 ms
+r-light-1 | Motion-subtle-light | canvas wait 3768 ms ok | rows answered at 301 ms | rows to canvas 3467 ms
+r-light-2 | Motion-full-light | canvas wait 2644 ms ok | rows answered at 304 ms | rows to canvas 2340 ms
+r-light-2 | Motion-subtle-light | canvas wait 5022 ms FAILED | rows answered at 696 ms | rows to canvas 4326 ms
+r-light-3 | Motion-full-light | canvas wait 5321 ms FAILED | rows answered at 2423 ms | rows to canvas 2898 ms
+r-light-3 | Motion-subtle-light | canvas wait 5029 ms FAILED | rows answered at 4483 ms | rows to canvas 546 ms
+light0 | Motion-full-light | canvas wait 3611 ms ok | rows answered at 972 ms | rows to canvas 2639 ms
+light0 | Motion-subtle-light | canvas wait 5022 ms FAILED | rows answered at 1926 ms | rows to canvas 3096 ms
+dark0 | Motion-full-dark | canvas wait 3132 ms ok | rows answered at 717 ms | rows to canvas 2415 ms
+dark0 | Motion-subtle-dark | canvas wait 4571 ms ok | rows answered at 816 ms | rows to canvas 3755 ms
