@@ -1,0 +1,40 @@
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 200 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 200 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-details unusable (500 500: boom); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-details unusable (500 500: boom); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-details unusable (omitted 1 of 55 pipelines); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-details unusable (omitted 1 of 55 pipelines); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (500 500: boom); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (500 500: boom); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 2 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 2 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (response has no items array); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (response has no items array); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-details unusable (response has no items array); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (response has no items array); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-details unusable (response has no items array); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (response has no items array); analyzing each pipeline separately
+
+Test Suites: 144 passed, 144 total
+Tests:       1448 passed, 1448 total
+Snapshots:   0 total
+Time:        9.333 s
+Ran all test suites.

@@ -1,0 +1,7 @@
+
+> helio@0.7.4 check:test-rules
+> node scripts/check-test-rules.mjs
+
+check-test-rules: local, base 6d65d76c953970936f6f061c8db75a6f64c62273, head the index, 0 test file(s) compared
+Not checked here (see CONTRIBUTING.md, Test rules): whether a label, reason, survivor or note is true; protected subjects; the two time limits.
+check-test-rules: OK

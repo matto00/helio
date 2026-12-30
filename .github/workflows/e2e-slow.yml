@@ -1,8 +1,8 @@
-# HEL-1667, HEL-2306: the nightly browser checks: the sweeps and the second-theme and extra-size copies that pull
-# requests do not run (tests tagged `@nightly`, gated on HELIO_E2E_SLOW=1). Deliberately NOT a job in ci.yml: that
-# would put it in ci-complete's needs and on every PR. A red night opens a Linear ticket; `nightly-result` of a commit
-# is what scripts/release/cut-release.sh asks for. Setup steps are the shared .github/actions/e2e-setup composite
-# action, the same one ci.yml's `e2e` job uses; the postgres service and env block below mirror that job's (a composite
+# HEL-1667, HEL-2306, HEL-2334: the nightly browser checks: the whole normal browser suite (`e2e`, `e2e-prod-build`;
+# `main` runs neither on a push) and the sweeps and second-theme and extra-size copies (tests tagged `@nightly`, gated
+# on HELIO_E2E_SLOW=1). A red night opens a Linear ticket. Releases are gated by an `rc/` pull request instead
+# (scripts/release/require-rc.mjs), which runs the same jobs through ci.yml. Setup steps are the shared
+# .github/actions/e2e-setup composite action; the postgres service and env block below mirror ci.yml's (a composite
 # action cannot hold them). Triggers: two nightly crons (the second is a spare for a dropped first one), manual
 # dispatch, and a PR that edits this file or that action (proves the workflow before merge).
 name: e2e-slow
@@ -57,7 +57,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [1, 2, 3]
-    services:
+    services: &night-services
       postgres:
         image: mirror.gcr.io/library/postgres:16
         env:
@@ -71,7 +71,7 @@ jobs:
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
-    env:
+    env: &night-env
       DATABASE_URL: jdbc:postgresql://localhost:5432/helio
       DB_USER: helio
       DB_PASSWORD: helio
@@ -120,10 +120,161 @@ jobs:
             /tmp/frontend.log
           retention-days: 7
 
+  # HEL-2334 D11: the whole normal browser suite, which `main` no longer runs on a push. Job name, matrix, steps and
+  # artifact names are ci.yml's `e2e` (a selftest compares them), so shard weights can be made from a nightly run.
+  e2e:
+    needs: decide
+    if: "!cancelled() && needs.decide.outputs.run != 'false'"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 17
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    services: *night-services
+    env: *night-env
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Start runner record sampler
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/e2e-runner"
+          nohup node scripts/ci-load-sampler.cjs "$RUNNER_TEMP/e2e-runner/load.ndjson" 1400 > "$RUNNER_TEMP/e2e-runner/sampler.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/e2e-runner-sampler.pid"
+      - name: Record runner identity
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/e2e-runner"
+          {
+            echo "shard: ${{ matrix.shard }}"
+            echo "started_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "cpu_model: $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ *//')"
+            echo "vcpus: $(nproc)"
+            echo "mem_total_kb: $(awk '/^MemTotal:/ {print $2}' /proc/meminfo)"
+            echo "hypervisor_flag: $(grep -m1 -c ' hypervisor' /proc/cpuinfo)"
+            echo "kernel: $(uname -r)"
+          } > "$RUNNER_TEMP/e2e-runner/identity.txt"
+          {
+            echo "### e2e runner record, leg ${{ matrix.shard }}"
+            echo '```'
+            cat "$RUNNER_TEMP/e2e-runner/identity.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: ./.github/actions/e2e-setup
+      - name: Run e2e suite (Playwright discovery via config glob + testIgnore, weighted shard)
+        run: node scripts/e2e-shard.mjs run ${{ matrix.shard }} ${{ strategy.job-total }}
+      - name: Stop runner record sampler
+        if: always()
+        continue-on-error: true
+        run: |
+          if [ -f "$RUNNER_TEMP/e2e-runner-sampler.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/e2e-runner-sampler.pid")" || true
+          fi
+      - name: Upload runner record
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-runner-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/e2e-runner
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Upload Playwright JSON report (per-test durations)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-json-shard-${{ matrix.shard }}
+          path: test-results/results.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Upload sbt hang diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: sbt-diagnostics-e2e-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/sbt-diagnostics
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-shard-${{ matrix.shard }}
+          path: |
+            test-results/
+            /tmp/backend.log
+            /tmp/frontend.log
+          retention-days: 7
+
+  # HEL-2334 D11: the `@prod-build` tests and the DB guard self-tests, as ci.yml's `e2e-prod-build`.
+  e2e-prod-build:
+    needs: decide
+    if: "!cancelled() && needs.decide.outputs.run != 'false'"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services: *night-services
+    env: *night-env
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - uses: ./.github/actions/e2e-setup
+        with:
+          start-dev-frontend: "false"
+      - name: e2e DB guard self-tests (strict)
+        env:
+          PGUSER: helio
+          PGPASSWORD: helio
+        run: scripts/ci-e2e-db-guard-selftest.sh
+      - name: Build frontend (production)
+        run: npm --prefix frontend run build
+      - name: Start frontend (vite preview)
+        working-directory: frontend
+        run: |
+          nohup npx vite preview --port 5173 --strictPort > /tmp/frontend.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:5173/ && exit 0
+            sleep 2
+          done
+          echo "frontend preview did not become healthy" >&2
+          cat /tmp/frontend.log
+          exit 1
+      - name: Run @prod-build e2e tests (production build)
+        run: HELIO_E2E_PROD_BUILD=1 npx playwright test --project=prod-build
+      - name: Upload Playwright JSON report (per-test durations)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-json-prod-build
+          path: test-results/results.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Upload sbt hang diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: sbt-diagnostics-e2e-prod-build
+          path: ${{ runner.temp }}/sbt-diagnostics
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-prod-build
+          path: |
+            test-results/
+            /tmp/backend.log
+            /tmp/frontend.log
+          retention-days: 7
+
   # THIS job's conclusion is the nightly result of the commit (scripts/nightly/results.mjs reads it by name). Red
   # unless every leg succeeded; skipped on a skipped night, so no result can be read from that.
   nightly-result:
-    needs: [decide, sweep]
+    needs: [decide, sweep, e2e, e2e-prod-build]
     if: "!cancelled() && needs.decide.outputs.run != 'false'"
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -131,7 +282,9 @@ jobs:
       - name: Red unless every leg passed
         env:
           SWEEP: ${{ needs.sweep.result }}
-        run: test "$SWEEP" = success
+          E2E: ${{ needs.e2e.result }}
+          PROD_BUILD: ${{ needs.e2e-prod-build.result }}
+        run: test "$SWEEP" = success && test "$E2E" = success && test "$PROD_BUILD" = success
 
   # Reads GitHub only, holds no key. On a pull request it only prints.
   gather:

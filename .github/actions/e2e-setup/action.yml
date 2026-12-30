@@ -1,16 +1,16 @@
-# HEL-1698: the e2e setup steps shared by ci.yml `e2e`, ci.yml `e2e-prod-build` and e2e-slow.yml (previously three
-# copies that had to be "kept in step"). Each calling job keeps what a composite action cannot hold: `services`
+# HEL-1698: the e2e setup steps shared by ci.yml `e2e` / `e2e-part`, `e2e-sweep`, `e2e-prod-build` and e2e-slow.yml
+# (previously three copies that had to be "kept in step"). Each calling job keeps what a composite action cannot hold: `services`
 # (postgres), `env`, `timeout-minutes`, the checkout (a local action must be checked out first), its test steps
 # and uploads. Dependabot scans this directory (directories glob in .github/dependabot.yml). Commands and step order are identical to the former inline steps.
+#
 # HEL-1699: `node_modules` + `frontend/node_modules` are cached under an exact lockfile/Node-major-keyed entry (no restore-keys);
 # on a hit both `npm ci` steps are skipped, because the `~/.npm` download cache alone did not bound `npm ci` (run
 # 39711300255: cache hit, then a 7 min install). Per ci-actions-cache-budget the entry is saved only on a main push, by
-# the one job that passes `save-node-modules-cache: true` (ci.yml `e2e` leg 1, or `main-caches` when a main run reuses a
-# PR result, HEL-2294); every other job only restores.
+# the one job that passes `save-node-modules-cache: true` (ci.yml `main-caches`; `main` runs no browser leg, HEL-2334);
+# every other job only restores.
 # HEL-1700: chromium's apt dependencies come from scripts/e2e-apt-deps.sh (cached .debs, Ubuntu-only sources, bounded retried
 # fetch), not `playwright install --with-deps`. The .deb cache follows the same rule: saved only on a main push by the one
-# job that passes `save-apt-cache: true` (ci.yml `e2e` leg 1, or `main-caches` under reuse), and only when a package was
-# actually downloaded.
+# job that passes `save-apt-cache: true` (`main-caches`), and only when a package was actually downloaded.
 name: e2e-setup
 description: Java, sbt cache, background backend, Node, npm ci, Playwright chromium and its apt deps, backend health wait, optional Vite dev server.
 
@@ -20,11 +20,11 @@ inputs:
     required: false
     default: "true"
   save-node-modules-cache:
-    description: 'Save the node_modules cache after install ("true" for exactly one job per run: e2e leg 1, or main-caches under reuse; it still saves only on a main push with a restore miss).'
+    description: 'Save the node_modules cache after install ("true" for exactly one job per run, main-caches; it still saves only on a main push with a restore miss).'
     required: false
     default: "false"
   save-apt-cache:
-    description: 'Save the apt .deb archive cache after install ("true" for exactly one job per run, the one that saves node_modules (e2e leg 1, or main-caches under reuse); it still saves only on a main push and only when a .deb was downloaded).'
+    description: 'Save the apt .deb archive cache after install ("true" for exactly one job per run, main-caches; it still saves only on a main push and only when a .deb was downloaded).'
     required: false
     default: "false"
   caches-only:

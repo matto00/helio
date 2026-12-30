@@ -1,0 +1,7 @@
+
+> helio@0.7.4 check:jest-shards
+> node scripts/check-jest-shards.mjs
+
+root: 144 suites, per shard 48 / 48 / 48
+frontend: 1465 suites, per shard 489 / 488 / 488
+check:jest-shards: every jest suite runs in exactly one shard

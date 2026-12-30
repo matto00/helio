@@ -89,7 +89,21 @@ The endpoint-by-endpoint reference (access rules, status codes, limits) is in [`
 
 Commit messages are prefixed with the Linear ticket: `HEL-N Description`.
 
-Branch naming: `[feature|task|bug]/[3-5-word-description]/[ticket-id]`
+Branch naming picks the test suites CI runs. Choose the narrowest that fits the files you expect to change; CI adds a
+suite by itself when the files need it. Full rule: `CONTRIBUTING.md` ("Branch names and test suites").
+
+| Branch                                               | Runs                               |
+| ---------------------------------------------------- | ---------------------------------- |
+| `[feature\|task\|bug]/frontend/<description>/HEL-N`  | frontend                           |
+| `[feature\|task\|bug]/backend/<description>/HEL-N`   | backend                            |
+| `[feature\|task\|bug]/<description>/HEL-N`           | both (no browser tests)            |
+| `[feature\|task\|bug]/full-test/<description>/HEL-N` | everything, browser tests included |
+| `docs/<description>/HEL-N`                           | documentation checks only          |
+| `rc/<x.y.z>/HEL-N`                                   | everything; releases only          |
+
+`full-test` is the exception. The PR description must hold the line
+`Full-test reason: <which fault only the browser tests can catch>`. To check one area in the browser, use the
+`browser:<area>` label instead.
 
 ## Slash Commands
 

@@ -9,6 +9,9 @@
 // one slow file (state-surface-contrast-guard) landed wholly on one leg. This script partitions the
 // spec FILES by weight (longest-processing-time-first, mirroring backend/project/TestShards.scala).
 //
+// HEL-2334: with E2E_PART_FILES set (a JSON list; the `e2e-part` job) `run` and `plan` shard only those of its files
+// that Playwright discovers, and fail when it discovers none.
+//
 // Discovery is still Playwright's own (HEL-951): `playwright test --list` honours the config's
 // `testDir` glob and `testIgnore`. The weight table only orders/weighs files; it never adds one.
 // Every leg recomputes ALL legs, verifies the partition is exact, and re-lists the exact selection
@@ -26,6 +29,7 @@
 import { fileURLToPath } from "node:url";
 
 import { SHARD_PROJECT_ARG, plan, printPlan, run, weightsMode } from "./e2e-shard/commands.mjs";
+import { partFromEnv } from "./e2e-shard/partition.mjs";
 import { defaultE2eLegs } from "./e2e-shard/reports.mjs";
 
 // The selftest and any importer keep the entry's original export surface.
@@ -36,6 +40,8 @@ export {
   weightsFromRuns,
 } from "./e2e-shard/attribute.mjs";
 export {
+  choosePart,
+  partFromEnv,
   escapeRegExp,
   exitCodeOf,
   fileArg,
@@ -57,7 +63,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     else if (mode === "plan") {
       const n = Number(rest[0] ?? defaultE2eLegs());
       if (!Number.isInteger(n) || n < 1) throw new Error("usage: plan <count >= 1>");
-      printPlan(plan(n));
+      printPlan(plan(n, partFromEnv(process.env)));
     } else if (mode === "weights") weightsMode(rest);
     else
       throw new Error(

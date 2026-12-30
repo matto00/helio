@@ -1,0 +1,24 @@
+
+> helio@0.7.4 selftest:ci-sbt-selftest-needed
+> node scripts/ci-sbt-selftest-needed.selftest.mjs
+
+ok   pull request without a covered file: skipped
+ok   push to main: runs
+ok   unknown event: runs
+ok   pull request changing scripts/ci-sbt.sh: runs
+ok   pull request changing scripts/ci-sbt.selftest.mjs: runs
+ok   pull request changing scripts/ci-sbt-selftest/deadline.mjs: runs
+ok   pull request changing scripts/lib/ci-sbt-diag.sh: runs
+ok   pull request changing scripts/e2e-backend.sh: runs
+ok   pull request changing scripts/ci-sbt-selftest-needed.mjs: runs
+ok   pull request changing package.json: runs
+ok   pull request changing .github/workflows/ci.yml: runs
+ok   a covered file renamed away: runs
+ok   empty list: runs
+ok   first parent not fetched (fetch-depth 1): runs
+ok   CLI writes run=false to GITHUB_OUTPUT
+ok   the scan finds scripts/ci-sbt.sh
+ok   the scan finds scripts/e2e-backend.sh
+ok   the scan finds scripts/lib/ci-sbt-diag.sh
+ok   every script the self-test reaches is covered
+all ci-sbt-selftest-needed checks passed

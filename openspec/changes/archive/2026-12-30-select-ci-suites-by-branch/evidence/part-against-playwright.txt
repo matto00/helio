@@ -1,0 +1,172 @@
+=== area sources
+leg 1/2: 17 files, 1057s weighted
+    66s  hel1628-source-sample-label.spec.ts
+    47s  hel1648-pipeline-scoped-source-sample.spec.ts
+    12s  hel1907-edit-source-settings.spec.ts
+    47s  hel2034-add-source-spacing.phone.spec.ts
+    30s  hel2181-add-source-brand-tiles.spec.ts
+    50s  hel2213-rest-connector-list-failure.spec.ts
+    87s  hel2225-add-source-row-cap-notice.spec.ts
+     9s  hel2227-sheets-edit-range.spec.ts
+    85s  hel2235-edit-source-row-cap-notice.spec.ts
+    63s  hel2271-signed-webhook.spec.ts
+   236s  hel2283-twitch-reconnect-disconnect.spec.ts
+    96s  hel514-google-sheets-connector-list.spec.ts
+    50s  hel527-bigquery-source.spec.ts
+    79s  hel542-snowflake-source.spec.ts  (defaulted)
+    15s  hel564-gcs-source.spec.ts
+    20s  hel568-s3-source.spec.ts
+    65s  hel604-webhook-source.spec.ts
+leg 2/2: 17 files, 1055s weighted
+    55s  hel1079-dataset-management-ui-live.spec.ts
+    49s  hel1080-dataset-row-grid-live.spec.ts
+    45s  hel1717-connector-custom-headers.spec.ts
+    17s  hel1899-rest-form-pagination.spec.ts
+   110s  hel2010-source-warning-spacing.spec.ts
+    50s  hel2034-add-source-spacing.desktop.spec.ts
+    11s  hel2216-feature-flag-sheets-tile.spec.ts
+    50s  hel2257-twitch-source.spec.ts
+    79s  hel2274-connector-address.spec.ts
+    45s  hel2286-dataset-rows-load-error.spec.ts
+    79s  hel2288-billed-samples-on-request.spec.ts  (defaulted)
+    87s  hel514-google-sheets-form.spec.ts
+   121s  hel514-google-sheets-return.spec.ts
+    74s  hel583-multi-object-source.spec.ts
+   105s  hel587-newest-object-source.spec.ts
+    13s  hel595-oauth-client-credentials.spec.ts
+    65s  hel606-incremental-sync.spec.ts
+defaulted (no weight row): hel2288-billed-samples-on-request.spec.ts, hel542-snowflake-source.spec.ts
+exit 0
+=== area accounts
+not discovered by Playwright, not run: hel1716-password-reset-csp.spec.ts, hel1859-security-headers-app.spec.ts, hel1859-security-headers.spec.ts
+leg 1/1: 19 files, 621s weighted
+    35s  auth-cookie-migration.spec.ts
+    16s  hel1010-completion-token-transport.spec.ts
+    22s  hel1562-landing-page.spec.ts
+    46s  hel1577-session-check-failure.spec.ts
+    20s  hel1591-landing-hotspots.spec.ts
+     2s  hel1591-landing-rects.spec.ts
+    16s  hel1634-logout-user-switch.spec.ts
+    74s  hel1715-email-verification-states.spec.ts
+    86s  hel1715-email-verification.spec.ts
+     1s  hel1716-api-counter.spec.ts
+    24s  hel1716-password-reset-request.spec.ts
+    58s  hel1716-password-reset.spec.ts
+    11s  hel1757-web-fonts-local.spec.ts
+     4s  hel1859-font-promote.spec.ts
+    52s  hel1875-ai-disclosure.spec.ts
+     6s  hel1923-completion-stale-session.spec.ts
+    52s  hel2047-audit-server-sort.spec.ts
+    36s  hel2125-audit-id-focus-ring.spec.ts
+    60s  hel2161-google-signin-button.spec.ts
+exit 0
+=== area pipelines
+not discovered by Playwright, not run: hel1683-regex-main-thread-catastrophic-pattern.spec.ts, hel1683-regex-main-thread-long-cells.spec.ts, hel908-full-flow.spec.ts, hel912-lanes-rejoin.spec.ts, hel968-multi-root-editor-flow.spec.ts
+leg 1/2: 11 files, 570s weighted
+     9s  hel1521-lane-picker-dependents.spec.ts
+   108s  hel1579-pipeline-spine-layout-layout-and-accent.spec.ts
+    27s  hel1608-spine-count-overlap-compact-row-and-mode.spec.ts
+    72s  hel1608-spine-count-overlap-menu-and-markers.spec.ts
+    18s  hel1822-auto-run-trigger-badge.spec.ts
+   219s  hel2033-pipeline-resizable-panes-handles.spec.ts
+    35s  hel2034-steps-lane-clearance.spec.ts
+    41s  hel2269-run-while-stream-opens.spec.ts
+     8s  hel908-step-card-split.spec.ts
+    25s  hel910-pipeline-to-dashboard-flow.spec.ts
+     8s  hel958-join-step-editor.spec.ts
+leg 2/2: 12 files, 574s weighted
+    16s  hel1007-multi-root-reorder.spec.ts
+    33s  hel1096-run-to-update-affordance.spec.ts
+    11s  hel1345-rootid-step-placement.spec.ts
+    37s  hel1579-pipeline-spine-layout-selection-and-sweep.spec.ts
+     6s  hel1643-run-events-reconnect.spec.ts
+   108s  hel1668-header-meta.spec.ts
+   147s  hel1668-schema-panel-copy.spec.ts
+    26s  hel1704-narrow-preview-title.spec.ts
+   124s  hel2033-pipeline-resizable-panes-fit-and-chart.spec.ts
+    52s  hel908-tail-attach.spec.ts
+     8s  hel908-trunk-reorder-drag.spec.ts
+     6s  hel908-trunk-reorder-order.spec.ts
+exit 0
+=== area phone
+leg 1/2: 12 files, 1181s weighted
+   117s  hel1582-mobile-pipeline-fit-and-touch-touch-floor-and-states.spec.ts
+    42s  hel1582-mobile-pipeline-motion-and-states-state-contrast.spec.ts
+   267s  hel1582-sweep-375-maximal.spec.ts
+    41s  hel1583-refresh-line-no-shift.spec.ts
+   152s  hel1656-pull-to-refresh-per-size-pull.spec.ts
+    34s  hel1668-editor-phone-refresh.spec.ts
+   117s  hel1675-shared-hover.spec.ts
+   153s  hel1681-refresh-control.spec.ts
+    83s  hel1735-feature-hover-desktop-hover.spec.ts
+    22s  hel1735-feature-hover-row-actions-reveal.spec.ts
+    74s  hel1735-feature-hover-touch-tap.spec.ts
+    79s  hel1738-refresh-during-first-load.spec.ts
+leg 2/2: 12 files, 1184s weighted
+    69s  hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts
+    94s  hel1582-mobile-pipeline-motion-and-states-sheet-motion-and-probes.spec.ts
+   117s  hel1582-sweep-390.spec.ts
+    99s  hel1582-sweep-768.spec.ts
+   136s  hel1583-mobile-dashboard.spec.ts
+    81s  hel1646-skeleton-refresh-slot.spec.ts
+    34s  hel1656-pull-to-refresh-motion-levels-and-screenshots.spec.ts
+   234s  hel1668-phone-sheet.spec.ts
+    18s  hel1790-hover-probe.spec.ts
+    34s  hel773-top-anchored-mobile-nav-sheet-anchor-and-tap-targets.spec.ts
+    61s  hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts
+   207s  hel813-mobile-touch-target-floor.spec.ts
+exit 0
+=== changed e2e/support/cspViolations.ts
+not discovered by Playwright, not run: hel1716-password-reset-csp.spec.ts, hel1859-security-headers-app.spec.ts, hel1859-security-headers.spec.ts
+leg 1/1: 19 files, 621s weighted
+    35s  auth-cookie-migration.spec.ts
+    16s  hel1010-completion-token-transport.spec.ts
+    22s  hel1562-landing-page.spec.ts
+    46s  hel1577-session-check-failure.spec.ts
+    20s  hel1591-landing-hotspots.spec.ts
+     2s  hel1591-landing-rects.spec.ts
+    16s  hel1634-logout-user-switch.spec.ts
+    74s  hel1715-email-verification-states.spec.ts
+    86s  hel1715-email-verification.spec.ts
+     1s  hel1716-api-counter.spec.ts
+    24s  hel1716-password-reset-request.spec.ts
+    58s  hel1716-password-reset.spec.ts
+    11s  hel1757-web-fonts-local.spec.ts
+     4s  hel1859-font-promote.spec.ts
+    52s  hel1875-ai-disclosure.spec.ts
+     6s  hel1923-completion-stale-session.spec.ts
+    52s  hel2047-audit-server-sort.spec.ts
+    36s  hel2125-audit-id-focus-ring.spec.ts
+    60s  hel2161-google-signin-button.spec.ts
+exit 0
+=== changed e2e/support/hel1683-regex-main-thread.ts
+not discovered by Playwright, not run: hel1683-regex-main-thread-catastrophic-pattern.spec.ts, hel1683-regex-main-thread-long-cells.spec.ts, hel908-full-flow.spec.ts, hel912-lanes-rejoin.spec.ts, hel968-multi-root-editor-flow.spec.ts
+leg 1/2: 11 files, 570s weighted
+     9s  hel1521-lane-picker-dependents.spec.ts
+   108s  hel1579-pipeline-spine-layout-layout-and-accent.spec.ts
+    27s  hel1608-spine-count-overlap-compact-row-and-mode.spec.ts
+    72s  hel1608-spine-count-overlap-menu-and-markers.spec.ts
+    18s  hel1822-auto-run-trigger-badge.spec.ts
+   219s  hel2033-pipeline-resizable-panes-handles.spec.ts
+    35s  hel2034-steps-lane-clearance.spec.ts
+    41s  hel2269-run-while-stream-opens.spec.ts
+     8s  hel908-step-card-split.spec.ts
+    25s  hel910-pipeline-to-dashboard-flow.spec.ts
+     8s  hel958-join-step-editor.spec.ts
+leg 2/2: 12 files, 574s weighted
+    16s  hel1007-multi-root-reorder.spec.ts
+    33s  hel1096-run-to-update-affordance.spec.ts
+    11s  hel1345-rootid-step-placement.spec.ts
+    37s  hel1579-pipeline-spine-layout-selection-and-sweep.spec.ts
+     6s  hel1643-run-events-reconnect.spec.ts
+   108s  hel1668-header-meta.spec.ts
+   147s  hel1668-schema-panel-copy.spec.ts
+    26s  hel1704-narrow-preview-title.spec.ts
+   124s  hel2033-pipeline-resizable-panes-fit-and-chart.spec.ts
+    52s  hel908-tail-attach.spec.ts
+     8s  hel908-trunk-reorder-drag.spec.ts
+     6s  hel908-trunk-reorder-order.spec.ts
+exit 0
+=== one prod-build-only spec
+e2e-shard: no file of the part is a test Playwright discovers: hel1716-password-reset-csp.spec.ts
+exit 1

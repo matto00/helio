@@ -113,8 +113,8 @@ rec(
 one(
   "job given a condition: fails",
   inCompile(
-    "  backend-compile:\n    runs-on: ubuntu-latest\n",
-    "  backend-compile:\n    runs-on: ubuntu-latest\n    if: github.event_name == 'pull_request'\n",
+    "    if: ${{ !cancelled() && needs.select.outputs.backend == 'true' }}\n",
+    "    if: github.event_name == 'pull_request'\n",
   ),
   /job has a condition/,
 );

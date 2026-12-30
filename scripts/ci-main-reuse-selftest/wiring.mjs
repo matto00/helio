@@ -1,6 +1,7 @@
 // The wiring the rules rest on: what reaches the decision and the verdict, and that neither step can be skipped, forgiven
 // or cut off by the job timeout. Values are compared whole, so a removed or hardwired line is found.
 import { isDeepStrictEqual } from "node:util";
+import { FLAGS } from "../ci-select/plan.mjs";
 
 const expr = (value) => "${{ " + value + " }}";
 
@@ -35,6 +36,37 @@ const OUTPUTS = Object.fromEntries(
   ["reuse", "pr", "run_id"].map((name) => [name, expr(`steps.decide.outputs.${name}`)]),
 );
 
+const SELECT_STEP = {
+  id: "select",
+  run: "node scripts/ci-select.mjs select",
+  env: {
+    GH_TOKEN: expr("github.token"),
+    CI_EVENT_NAME: expr("github.event_name"),
+    CI_HEAD_REF: expr("github.head_ref"),
+    CI_PR_NUMBER: expr("github.event.pull_request.number"),
+    CI_REPOSITORY: expr("github.repository"),
+  },
+};
+
+const SELECT_OUTPUTS = Object.fromEntries(
+  ["kind", ...FLAGS, "part_shards", "part_files"].map((name) => [
+    name,
+    expr(`steps.select.outputs.${name}`),
+  ]),
+);
+
+function selectProblems(job) {
+  const problems = [];
+  if (!isDeepStrictEqual(job?.outputs, SELECT_OUTPUTS))
+    problems.push("select: outputs are not the select step's outputs");
+  if (!isDeepStrictEqual(stepRunning(job, "ci-select.mjs select"), SELECT_STEP))
+    problems.push("select: the select step differs from the expected one");
+  const checkout = job?.steps?.find((s) => String(s.uses).startsWith("actions/checkout@"));
+  if (checkout?.with?.["fetch-depth"] !== 2) problems.push("select: the checkout needs depth 2");
+  if (job?.["continue-on-error"] !== undefined) problems.push("select: a failure is forgiven");
+  return problems;
+}
+
 // The one step of `job` whose command names `command`, without its name and timeout.
 function stepRunning(job, command) {
   const found = (job?.steps ?? []).filter((s) => String(s.run ?? "").includes(command));
@@ -58,7 +90,7 @@ function timeoutProblems(reuse) {
 }
 
 export function wiringProblems(jobs) {
-  const problems = timeoutProblems(jobs.reuse);
+  const problems = [...timeoutProblems(jobs.reuse), ...selectProblems(jobs.select)];
   if (!isDeepStrictEqual(jobs.reuse?.outputs, OUTPUTS))
     problems.push("reuse: outputs are not the decide step's outputs");
   if (!isDeepStrictEqual(stepRunning(jobs.reuse, "ci-main-reuse.mjs decide"), DECIDE_STEP))

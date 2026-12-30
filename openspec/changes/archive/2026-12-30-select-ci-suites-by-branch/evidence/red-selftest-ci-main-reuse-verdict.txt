@@ -1,0 +1,208 @@
+ok   R1: switch set to off -> full
+ok   R1: switch set to an unknown value -> full
+ok   R2: not a push -> full
+ok   R2: not main -> full
+ok   R2: forced push -> full
+ok   R2: forced is unknown -> full
+ok   R2: re-run of all jobs -> full
+ok   R3: base in another repository -> full
+ok   R3: the PR was never merged -> full
+ok   R3: head in a fork -> full
+ok   R3: base is not main -> full
+ok   R3: two merged PRs claim the commit -> full
+ok   R4: the PR is part of a stack -> full
+ok   R4: a second PR from the same branch -> full
+ok   R4: base_ref_changed -> full
+ok   R4: automatic_base_change_succeeded -> full
+ok   R4: a full page of issue events -> full
+ok   R4: an issue event without a name -> full
+ok   R5: main moved past the PR head -> full
+ok   R5: compare without behind_by -> full
+ok   R6: tree differs from the tested tree -> full
+ok   R7: workflow changed -> full
+ok   R7: a composite action changed -> full
+ok   R7: file renamed out of scripts/ -> full
+ok   R7: root package.json changed -> full
+ok   R7: 300 changed files -> full
+ok   R8: a newer run is still in progress -> full
+ok   R8: a newer run failed -> full
+ok   R8: a newer run was cancelled -> full
+ok   R9: one leg skipped -> full
+ok   R9: one leg missing -> full
+ok   R9: an extra job -> full
+ok   R9: a main-only job that ran -> full
+ok   R9: a job listed twice -> full
+ok   R9: a job not completed -> full
+ok   R10: an unarchived change from an earlier merge -> full
+ok   the passing world answers reuse with the PR and run
+ok   a `stack` of null is no stack
+ok   a push of several commits is compared with `before`, not with the parent
+ok   main-only jobs listed as skipped are accepted
+ok   a PR list that lags is read again, then accepted
+ok   an empty PR list is given up after 60 s
+ok   the switch stops before any request
+ok   every rule case is stopped by its own rule only
+ok   every rule R1-R10 has a case
+ok   doubt: the PR list stays empty -> full
+ok   doubt: only another PR is listed -> full
+ok   doubt: no run for the head -> full
+ok   doubt: the run is of another workflow file -> full
+ok   doubt: the run is from another repository -> full
+ok   doubt: the run is of another branch -> full
+ok   doubt: the run is of another commit -> full
+ok   doubt: the run is of another event -> full
+ok   doubt: a truncated run list -> full
+ok   doubt: a run record without a tree -> full
+ok   doubt: a full page of jobs -> full
+ok   doubt: a truncated tree -> full
+ok   doubt: no openspec directory -> full
+ok   doubt: no tree on the commit -> full
+ok   doubt: compare without files -> full
+ok   doubt: an HTTP error -> full
+ok   doubt: jobs unavailable -> full
+ok   doubt: a matrix the parser does not know -> full
+ok   doubt: the PR's own record is of another PR -> full
+ok   doubt: no before commit -> full
+ok   doubt: a malformed pushed sha -> full
+ok   client: a GET answers with the token
+ok   client: 403 is retried once without the token and reported
+ok   client: 403 twice is an error
+ok   client: server errors and timeouts are retried a bounded number of times
+ok   client: 404 is not retried
+ok   client: the overall time budget ends the requests
+FAIL verdict: docs [docs] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; frontend is skipped, not success; frontend-jest is skipped, not success; backend is skipped, not success; e2e is skipped, not success; e2e-prod-build is skipped, not success; docker-image is skipped, not success; backend-compile is skipped, not success
+FAIL verdict: frontend [hygiene frontend] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; backend is skipped, not success; e2e is skipped, not success; e2e-prod-build is skipped, not success; docker-image is skipped, not success; backend-compile is skipped, not success
+FAIL verdict: frontend [hygiene frontend prod_build] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; backend is skipped, not success; e2e is skipped, not success; docker-image is skipped, not success; backend-compile is skipped, not success
+FAIL verdict: frontend [hygiene frontend part] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; backend is skipped, not success; e2e is skipped, not success; e2e-prod-build is skipped, not success; docker-image is skipped, not success; backend-compile is skipped, not success
+FAIL verdict: frontend [hygiene frontend prod_build part] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; backend is skipped, not success; e2e is skipped, not success; docker-image is skipped, not success; backend-compile is skipped, not success
+FAIL verdict: frontend [hygiene frontend backend] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; e2e is skipped, not success; e2e-prod-build is skipped, not success
+FAIL verdict: frontend [hygiene frontend backend prod_build] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; e2e is skipped, not success
+FAIL verdict: frontend [hygiene frontend backend part] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; e2e is skipped, not success; e2e-prod-build is skipped, not success
+FAIL verdict: frontend [hygiene frontend backend prod_build part] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; e2e is skipped, not success
+FAIL verdict: backend [hygiene backend] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; frontend is skipped, not success; frontend-jest is skipped, not success; e2e is skipped, not success; e2e-prod-build is skipped, not success
+FAIL verdict: backend [hygiene backend prod_build] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; frontend is skipped, not success; frontend-jest is skipped, not success; e2e is skipped, not success
+FAIL verdict: backend [hygiene backend part] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; frontend is skipped, not success; frontend-jest is skipped, not success; e2e is skipped, not success; e2e-prod-build is skipped, not success
+FAIL verdict: backend [hygiene backend prod_build part] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; frontend is skipped, not success; frontend-jest is skipped, not success; e2e is skipped, not success
+FAIL verdict: backend [hygiene frontend backend] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; e2e is skipped, not success; e2e-prod-build is skipped, not success
+FAIL verdict: backend [hygiene frontend backend prod_build] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; e2e is skipped, not success
+FAIL verdict: backend [hygiene frontend backend part] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; e2e is skipped, not success; e2e-prod-build is skipped, not success
+FAIL verdict: backend [hygiene frontend backend prod_build part] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; e2e is skipped, not success
+FAIL verdict: both [hygiene frontend backend] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; e2e is skipped, not success; e2e-prod-build is skipped, not success
+FAIL verdict: both [hygiene frontend backend prod_build] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; e2e is skipped, not success
+FAIL verdict: both [hygiene frontend backend part] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; e2e is skipped, not success; e2e-prod-build is skipped, not success
+FAIL verdict: both [hygiene frontend backend prod_build part] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; e2e is skipped, not success
+FAIL verdict: full-test [hygiene frontend backend browser prod_build] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep
+FAIL verdict: rc [hygiene frontend backend browser prod_build sweep] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep
+FAIL verdict: main [hygiene frontend backend] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep; e2e is skipped, not success; e2e-prod-build is skipped, not success; main-caches is success, not skipped
+FAIL verdict: main reused [hygiene frontend backend] is green, and red for any one other result: unknown job select; unknown job hygiene; unknown job docs-checks; unknown job e2e-part; unknown job e2e-sweep
+FAIL verdict: a reused main run links the PR run: The input did not match the regular expression /PR #1595.*actions\/runs\/52128448128/. Input:
+ok   verdict: select gave no outputs -> red
+ok   verdict: no kind -> red
+ok   verdict: an unknown kind -> red
+ok   verdict: output hygiene is missing -> red
+ok   verdict: output hygiene is empty -> red
+ok   verdict: output hygiene is not true or false -> red
+ok   verdict: output docs is missing -> red
+ok   verdict: output docs is empty -> red
+ok   verdict: output docs is not true or false -> red
+ok   verdict: output frontend is missing -> red
+ok   verdict: output frontend is empty -> red
+ok   verdict: output frontend is not true or false -> red
+ok   verdict: output backend is missing -> red
+ok   verdict: output backend is empty -> red
+ok   verdict: output backend is not true or false -> red
+ok   verdict: output browser is missing -> red
+ok   verdict: output browser is empty -> red
+ok   verdict: output browser is not true or false -> red
+ok   verdict: output prod_build is missing -> red
+ok   verdict: output prod_build is empty -> red
+ok   verdict: output prod_build is not true or false -> red
+ok   verdict: output part is missing -> red
+ok   verdict: output part is empty -> red
+ok   verdict: output part is not true or false -> red
+ok   verdict: output sweep is missing -> red
+ok   verdict: output sweep is empty -> red
+ok   verdict: output sweep is not true or false -> red
+ok   verdict: kind main on a pull request -> red
+ok   verdict: a missing job -> red
+ok   verdict: an unknown job -> red
+ok   verdict: docs with docs=false -> red
+ok   verdict: docs with hygiene=true -> red
+ok   verdict: docs with frontend=true -> red
+ok   verdict: docs with backend=true -> red
+ok   verdict: docs with browser=true -> red
+ok   verdict: docs with prod_build=true -> red
+ok   verdict: docs with part=true -> red
+ok   verdict: docs with sweep=true -> red
+ok   verdict: frontend with frontend=false -> red
+ok   verdict: frontend with hygiene=false -> red
+ok   verdict: frontend with docs=true -> red
+ok   verdict: frontend with browser=true -> red
+ok   verdict: frontend with sweep=true -> red
+ok   verdict: backend with backend=false -> red
+ok   verdict: backend with browser=true -> red
+ok   verdict: both with frontend=false -> red
+ok   verdict: both with backend=false -> red
+ok   verdict: both with sweep=true -> red
+ok   verdict: full-test with browser=false -> red
+ok   verdict: full-test with prod_build=false -> red
+ok   verdict: full-test with frontend=false -> red
+ok   verdict: full-test with backend=false -> red
+ok   verdict: full-test with part=true -> red
+ok   verdict: full-test with sweep=true -> red
+ok   verdict: rc with sweep=false -> red
+ok   verdict: rc with browser=false -> red
+ok   verdict: rc with part=true -> red
+ok   verdict: main with frontend=false -> red
+ok   verdict: main with backend=false -> red
+ok   verdict: main with browser=true -> red
+ok   verdict: main with prod_build=true -> red
+ok   verdict: main with part=true -> red
+ok   verdict: main with sweep=true -> red
+ok   verdict: kind and event that disagree -> red
+ok   verdict: a part without files or groups -> red
+ok   verdict: reuse claimed off a main push, or without its ids -> red
+ok   real ci.yml and e2e-setup action have the reuse structure
+ok   structure: a gated job drops needs: reuse -> found
+ok   structure: a gated condition changes -> found
+ok   structure: backend drops the compile result -> found
+ok   structure: security waits for reuse -> found
+ok   structure: a new job -> found
+ok   structure: permissions widen -> found
+ok   structure: a ref condition in a gated job -> found
+ok   structure: a ref in with: -> found
+ok   structure: GITHUB_REF in run -> found
+ok   structure: GITHUB_BASE_REF -> found
+ok   structure: GITHUB_HEAD_REF -> found
+ok   structure: GITHUB_EVENT_NAME in env -> found
+ok   structure: a second probe-like step without its condition -> found
+ok   structure: a reuse step that can fail -> found
+ok   structure: main-caches forgets the apt save -> found
+ok   structure: main-caches on another image -> found
+ok   structure: the backend starts under caches-only -> found
+ok   structure: the health wait runs under caches-only -> found
+ok   structure: a save is off under caches-only -> found
+ok   structure: the action reads the ref -> found
+ok   structure: verdict continue-on-error -> found
+ok   structure: verdict with an if: -> found
+ok   structure: verdict || true -> found
+ok   structure: verdict with a second command -> found
+ok   structure: verdict without needs -> found
+ok   structure: verdict with a fixed event -> found
+ok   structure: ci-complete can be skipped -> found
+ok   structure: a hardwired reuse output -> found
+ok   structure: the run id output dropped -> found
+ok   structure: the off switch dropped -> found
+ok   structure: a hardwired run attempt -> found
+ok   structure: before set to the pushed sha -> found
+ok   structure: a hardwired forced flag -> found
+ok   structure: a reuse step without a timeout -> found
+ok   structure: the job timeout within the steps' sum -> found
+ok   job names: the real ci.yml parses, and larger matrices need no edit
+ok   job names: shapes the parser does not know throw
+ok   cli: decide with the switch off exits 0 and writes reuse=false
+ok   cli: decide with nothing set exits 0 with a reason
+ok   cli: probe without a commit exits 0 with a reason
+ok   cli: verdict exits non-zero on a red answer and on unreadable input
+ok   cli: an unknown command exits non-zero
+ci-main-reuse selftest: 181 passed, 26 failed, 207 total

@@ -3,7 +3,7 @@
 // diverging again (HEL-1123): a check that lives ONLY in the hook is
 // bypassable with `--no-verify`/`HUSKY=0`/a worktree whose hooks don't fire,
 // while `ci-complete` still goes green -- exactly the class of gap this
-// ticket exists to close. Runs in CI only (`frontend` job), never inside the
+// ticket exists to close. Runs in CI only (`hygiene` job), never inside the
 // hook itself -- wiring it into `.husky/pre-commit` would let the same `-n`
 // bypass defeat the guard meant to catch that bypass (same reasoning already
 // applied to check:no-credential-leak/check:tokens/check:node-root-encoding

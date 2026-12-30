@@ -8,8 +8,6 @@ const L = "scripts/nightly/linear.mjs";
 const T = "scripts/nightly/tickets.mjs";
 const X = "scripts/nightly/text.mjs";
 const A = "scripts/nightly/annotation.cjs";
-const Q = "scripts/release/require-nightly.mjs";
-const C = "scripts/release/cut-release.sh";
 const W = ".github/workflows/e2e-slow.yml";
 const P = "e2e/support/failedTestsReporter.ts";
 
@@ -315,35 +313,6 @@ export const MUTATIONS = [
     "reporter: nothing when no test failed",
   ],
   [
-    "a green result is needed",
-    Q,
-    `if (state === "green") return`,
-    `if (state !== "red") return`,
-    "release: running refuses",
-  ],
-  [
-    "unreadable refuses",
-    Q,
-    "ok: false,\n      text: `the nightly results could not",
-    "ok: true,\n      text: `the nightly results could not",
-    "release: unreadable refuses",
-  ],
-  ["older commits pass", Q, `if (isOlder(sha))`, `if (false)`, "release: a commit from before"],
-  [
-    "a blank override refuses",
-    Q,
-    `if (reason === "") {`,
-    `if (reason === null) {`,
-    "release: an empty or blank override",
-  ],
-  [
-    "cut-release asks",
-    C,
-    `if ! node "$(dirname "$0")/require-nightly.mjs" "$TARGET"; then`,
-    `if false; then`,
-    "release: cut-release.sh DRY_RUN prints",
-  ],
-  [
     "the key job is limited to main",
     W,
     `!cancelled() && github.ref == 'refs/heads/main' &&`,
@@ -386,10 +355,31 @@ export const MUTATIONS = [
     "structure: no expression inside a run",
   ],
   [
-    "red unless every leg passed",
+    "a red sweep makes the night red",
     W,
-    `run: test "$SWEEP" = success`,
-    `run: test "$SWEEP" != failure`,
-    "structure: the result job",
+    `test "$SWEEP" = success`,
+    `test "$SWEEP" != failure`,
+    "structure: the night is green only",
+  ],
+  [
+    "a red browser leg makes the night red",
+    W,
+    ` && test "$E2E" = success`,
+    ``,
+    "structure: the night is green only",
+  ],
+  [
+    "a red prod-build job makes the night red",
+    W,
+    ` && test "$PROD_BUILD" = success`,
+    ``,
+    "structure: the night is green only",
+  ],
+  [
+    "the night runs ci.yml's browser steps",
+    W,
+    `run: node scripts/e2e-shard.mjs run`,
+    `run: true node scripts/e2e-shard.mjs run`,
+    "structure: every job behind nightly-result",
   ],
 ];

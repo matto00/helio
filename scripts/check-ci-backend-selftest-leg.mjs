@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // HEL-1936 / HEL-2298 static guard over two pieces of ci.yml's backend wiring:
 // - the sbt hang-diagnostics selftest must not be able to drop out of CI unnoticed: its step sits in a job that also
-//   runs when `main` reuses a PR's result (KEPT_JOBS, no job condition), and only an explicit "not needed" answer of
+//   runs when `main` reuses a PR's result (KEPT_JOBS, no job condition but the backend suite's selection, HEL-2334,
+//   which is always on for a push), and only an explicit "not needed" answer of
 //   scripts/ci-sbt-selftest-needed.mjs skips it;
 // - (HEL-2267) the backend job's `max-parallel`, when present, equals the number of matrix legs.
-// Runs in the CI `frontend` job next to the other ci-sbt guards (CI-only, no hook).
+// Runs in the CI `hygiene` job next to the other ci-sbt guards (CI-only, no hook).
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,6 +15,8 @@ import { KEPT_JOBS } from "./ci-main-reuse/verdict.mjs";
 export const STEP_NAME = "Selftest sbt hang diagnostics";
 export const DECIDE_ID = "sbt-selftest";
 export const STEP_IF = `steps.${DECIDE_ID}.outputs.run != 'false'`;
+// The only condition the selftest's job may have.
+export const JOB_IF = "${{ !cancelled() && needs.select.outputs.backend == 'true' }}";
 const STEP_RUN = "time npm run selftest:ci-sbt";
 const DECIDE_RUN = "node scripts/ci-sbt-selftest-needed.mjs";
 
@@ -52,7 +55,8 @@ function selftestProblems(jobs) {
   const bad = (msg) => problems.push(`${id}: ${msg}`);
   if (!KEPT_JOBS.includes(id))
     bad(`the selftest sits in a job a reused main run skips (not one of ${KEPT_JOBS.join(", ")})`);
-  if (job.if !== undefined) bad(`the selftest's job has a condition (${job.if})`);
+  if (job.if !== undefined && job.if !== JOB_IF)
+    bad(`the selftest's job has a condition (${job.if})`);
   if (step.name !== STEP_NAME || step.run !== STEP_RUN)
     bad(`the selftest step must be named \`${STEP_NAME}\` and run \`${STEP_RUN}\``);
   if (step.if !== STEP_IF)
