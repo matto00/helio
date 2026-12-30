@@ -7,10 +7,10 @@ module.exports = {
   testMatch: ["**/?(*.)+(spec|test).[tj]s?(x)"],
   testPathIgnorePatterns: [
     "/node_modules/",
-    "/openspec/",
+    "<rootDir>/openspec/",
     "/.cursor/",
-    "/frontend/",
-    "/e2e/",
+    "<rootDir>/frontend/",
+    "<rootDir>/e2e/",
     "/helio-mcp/dist/",
     // Concertino delivery worktrees live under `.claude/worktrees/`. Each is a
     // full checkout, so without this the root suite (run from the MAIN
@@ -27,7 +27,8 @@ module.exports = {
     // only ever match a worktrees directory nested below wherever jest was
     // actually invoked from, so it excludes worktrees from the main
     // checkout's run without excluding a worktree's own tests from its own
-    // run.
+    // run. The same holds for the folders at the repo root above: a branch
+    // name can put `/frontend/` or `/e2e/` in a worktree's own path.
     "<rootDir>/.claude/worktrees/",
     // `.concertino/runs/*/evidence/` (gitignored) keeps the probe and mutant
     // specs that evaluators and skeptics leave behind. They import from
