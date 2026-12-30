@@ -16,6 +16,25 @@ export async function ageSeededRuns(request: APIRequestContext): Promise<void> {
   );
 }
 
+/** Gives a source's one row a new value straight in the database. A write through the API also arms an automatic run of
+ *  every pipeline on the source 5 s later, which a manual run of that pipeline cancels only if it succeeds first. With
+ *  many pipelines, those still waiting at that moment run by themselves and take slots of the run limit from the spec. */
+export async function writeSourceRow(
+  request: APIRequestContext,
+  sourceId: string,
+  value: string,
+): Promise<void> {
+  const userId = await currentUserId(request);
+  const written = psql(
+    `UPDATE dataset_rows SET data = jsonb_build_array('${value}'), updated_at = now()
+      WHERE data_source_id = '${sourceId}' AND seq = 0
+        AND data_source_id IN (SELECT id FROM data_sources WHERE owner_id = '${userId}'::uuid)
+      RETURNING seq`,
+    { label: "write source row", anchorUserId: userId },
+  );
+  if (written.length !== 1) throw new Error(`write source row: ${written.length} rows written`);
+}
+
 /** Empties the user's window of the pipeline-run limit (10 runs a minute), for a spec that must run more pipelines than
  *  that. The general request limit has its own test hook (`rateWindowReset.ts`), which does not touch this one. */
 export async function clearRunRateWindow(request: APIRequestContext): Promise<void> {

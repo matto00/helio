@@ -3,7 +3,7 @@ import { expect, test, type APIRequestContext, type Page } from "@playwright/tes
 import { attachApiRequestCounter, MAX_WINDOW_TARGET } from "./support/apiRequestCounter";
 import { CSRF_HEADER, registerAndLogin } from "./support/auth";
 import { resetRateWindow } from "./support/rateWindowReset";
-import { clearRunRateWindow } from "./support/runRecords";
+import { clearRunRateWindow, writeSourceRow } from "./support/runRecords";
 
 // HEL-2269 / HEL-2276 -- run events are not replayed. These tests HOLD the page's run stream (`POST /api/run-events`) until
 // a run has ended, so the run can only be found in the record the stream starts with. jsdom cannot show this: it needs the
@@ -176,7 +176,7 @@ test(
 
     await resetRateWindow(page);
     const counter = attachApiRequestCounter(page);
-    await post(page.request, `/api/data-sources/${source.id}/rows`, { rows: [["North"]] });
+    await writeSourceRow(page.request, source.id, "North");
     await runAll();
 
     for (const card of cards) {
