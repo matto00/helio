@@ -1,8 +1,8 @@
 package com.helio.services.sources
 
-import com.helio.api.protocols.sources.{GcsSourceConfigPayload, RestApiConfigPayload, S3SourceConfigPayload, SqlSourceConfigPayload}
-import com.helio.domain.connectors.{GcsConnectorDriver, ReadOnlySqlGuard, S3ConnectorDriver, SqlConnectorDriver}
-import com.helio.domain.model.{GcsSourceConfig, RestApiConfig, S3SourceConfig, SqlSourceConfig}
+import com.helio.api.protocols.sources.{BigQuerySourceConfigPayload, GcsSourceConfigPayload, RestApiConfigPayload, S3SourceConfigPayload, SnowflakeSourceConfigPayload, SqlSourceConfigPayload}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, ReadOnlySqlGuard, S3ConnectorDriver, SnowflakeConnectorDriver, SqlConnectorDriver}
+import com.helio.domain.model.{BigQuerySourceConfig, GcsSourceConfig, RestApiConfig, S3SourceConfig, SnowflakeSourceConfig, SqlSourceConfig}
 import com.helio.services.ServiceError
 
 import java.net.InetAddress
@@ -32,6 +32,19 @@ object SourceConfigValidation {
       config     = draft.copy(endpoint = canonical)
       _         <- S3ConnectorDriver.validateConfig(config)
     } yield config
+
+  /** A `bigquery` config's rules that need no key: row cap, exactly one of a query or a table, identifiers and the read-only query guard. */
+  def bigQuery(payload: BigQuerySourceConfigPayload): Either[String, BigQuerySourceConfig] =
+    BigQuerySourceConfigPayload.draftConfig(payload).flatMap(c => BigQueryConnectorDriver.validateConfig(c).map(_ => c))
+
+  /** [[bigQuery]] for `snowflake`: required fields and row cap, then `beforeRules` (create's missing-key refusal comes before a bad value's),
+   *  then the account, the names and the read-only query guard. */
+  def snowflake[A](payload: SnowflakeSourceConfigPayload, beforeRules: => Either[String, A]): Either[String, (SnowflakeSourceConfig, A)] =
+    for {
+      draft  <- SnowflakeSourceConfigPayload.draftConfig(payload)
+      before <- beforeRules
+      _      <- SnowflakeConnectorDriver.validateConfig(draft)
+    } yield (draft, before)
 
   /** HEL-1638 / HEL-952: a SQL config's pre-write checks (row cap, read-only query, config shape, create-time egress). Disallowed/Invalid
    *  are fatal, Unresolvable is tolerated (HEL-952 design.md Decision 3); the connect-time guard remains the actual security boundary. */

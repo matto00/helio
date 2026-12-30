@@ -10,10 +10,21 @@ import {
   type EditFormState,
   type EditKey,
 } from "./editSourceSettings";
+import { isWarehouseSource } from "./editWarehouseSettings";
 
 export function useEditSourceSettings(source: EditableSource) {
-  const [state, setState] = useState<EditFormState>(() => initEditState(source));
+  const [typed, setState] = useState<EditFormState>(() => initEditState(source));
   const [touched, setTouched] = useState<ReadonlySet<EditKey>>(new Set());
+
+  // HEL-2321: a BigQuery or Snowflake form can stay open while its source is read again, and the list then holds settings saved
+  // elsewhere. Its untouched controls follow the stored values; touched ones keep what was typed.
+  let state = typed;
+  let unsaved = false;
+  if (isWarehouseSource(source)) {
+    const stored = initEditState(source);
+    state = { ...stored, ...Object.fromEntries([...touched].map((key) => [key, typed[key]])) };
+    unsaved = [...touched].some((key) => String(typed[key]).trim() !== String(stored[key]).trim());
+  }
 
   function set<K extends EditKey>(key: K, value: EditFormState[K]) {
     setState((prev) => ({ ...prev, [key]: value }));
@@ -29,6 +40,8 @@ export function useEditSourceSettings(source: EditableSource) {
 
   return {
     state,
+    /** BigQuery and Snowflake only: a typed value differs from the stored one. */
+    unsaved,
     touched,
     set,
     rebase,

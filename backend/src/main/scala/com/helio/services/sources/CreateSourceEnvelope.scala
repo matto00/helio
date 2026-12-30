@@ -49,6 +49,17 @@ object CreateSourceEnvelope {
     envelope(connector.inferSchema(config, ConnectorResolveContext.Owned(user), resolveHost, isBlocked), source, now, dataSourceRepo, user, overrides, previous = previous)
       .map(_.response)
 
+  /** HEL-2321: [[build]] over an inference the caller already started (a BigQuery edit's description, which is not the create's read). */
+  def buildFrom(
+      inference:      Future[Either[String, InferredSchema]],
+      source:         DataSource,
+      now:            Instant,
+      dataSourceRepo: DataSourceRepository,
+      user:           AuthenticatedUser,
+      previous:       Option[() => Future[DataSource]]
+  )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
+    envelope(inference, source, now, dataSourceRepo, user, Map.empty, previous = previous).map(_.response)
+
   /** HEL-2215 D3: [[build]] for a REST source, its column list charged to the request's `unit` (mirrors [[buildSql]]; no trait change). */
   def buildRest(
       connector:      RestApiConnectorDriver,

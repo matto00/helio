@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { ConfirmInline } from "../../../shared/ui/ConfirmInline";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
+import { isWarehouseSource, type WarehouseSource } from "../editSettings/editWarehouseSettings";
 import { reportSourceReadCleared, reportSourceReadFailed } from "../hooks/sourceReadFailures";
 import { refreshSource } from "../services/dataSourceService";
+import { readColumns } from "../state/columnReadsSlice";
 import {
   deleteSource,
   fetchSourceReferences,
@@ -45,7 +47,23 @@ export function EmptySchemaAffordance({ source }: EmptySchemaAffordanceProps) {
     void dispatch(fetchSourceReferences());
   }, [dispatch]);
 
+  // HEL-2321: a BigQuery or Snowflake read can cost money, so it shares one running state per source with the edit form's reads.
+  const warehouse = isWarehouseSource(source) ? source : null;
+  const running = useAppSelector((state) => state.columnReads.entries[source.id]?.running?.by);
+  const refreshing = warehouse ? running === "refresh" : isRefreshing;
+  const readBusy = warehouse ? running !== undefined : isRefreshing;
+
+  async function handleBilledRefresh(billed: WarehouseSource) {
+    setError(null);
+    const outcome = await dispatch(readColumns(billed, "refresh"));
+    if (!outcome) return;
+    if (outcome.kind !== "failed") return reportSourceReadCleared(billed.id);
+    reportSourceReadFailed(billed.id, outcome.reason);
+    setError(outcome.reason ?? "Failed to refresh source.");
+  }
+
   async function handleRefresh() {
+    if (warehouse) return handleBilledRefresh(warehouse);
     setIsRefreshing(true);
     setError(null);
     try {
@@ -99,9 +117,9 @@ export function EmptySchemaAffordance({ source }: EmptySchemaAffordanceProps) {
           type="button"
           className="source-detail-panel__preview-btn"
           onClick={() => void handleRefresh()}
-          disabled={isRefreshing}
+          disabled={readBusy}
         >
-          {isRefreshing ? "Refreshing…" : "Refresh source"}
+          {refreshing ? "Refreshing…" : "Refresh source"}
         </button>
         {confirmDelete ? (
           <ConfirmInline
@@ -120,7 +138,7 @@ export function EmptySchemaAffordance({ source }: EmptySchemaAffordanceProps) {
             type="button"
             className="source-detail-panel__delete-btn"
             onClick={() => setConfirmDelete(true)}
-            disabled={isRefreshing}
+            disabled={refreshing}
             title="Delete this source so you can re-upload it."
           >
             Delete and re-upload

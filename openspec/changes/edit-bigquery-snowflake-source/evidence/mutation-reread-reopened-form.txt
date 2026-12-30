@@ -1,0 +1,299 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=EditSourceSettingsWarehouse|rowCapNotice
+
+FAIL src/features/sources/ui/EditSourceSettingsWarehouse.reread.test.tsx
+  ● Console
+
+    console.error
+      An update to EmptySchemaAffordance inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to EditSourceSettings inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to EditSourceSettings inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to EmptySchemaAffordance inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to EditSourceSettings inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to EditSourceSettings inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  ● one column read at a time › holds both buttons in a form opened again, which then says how the read ended
+
+    expect(element).toHaveAttribute("aria-disabled", "true") // element.getAttribute("aria-disabled") === "true"
+
+    Expected the element to have attribute:
+      aria-disabled="true"
+    Received:
+      null
+
+      225 |     press();
+      226 |     reopen();
+    > 227 |     expect(rereadButton()).toHaveAttribute("aria-disabled", "true");
+          |                            ^
+      228 |     expect(rereadButton()).toHaveTextContent("Re-reading…");
+      229 |     expect(saveButton()).toBeDisabled();
+      230 |     press();
+
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettingsWarehouse.reread.test.tsx:227:28)
+
+  ● one column read at a time › covers a confirmed BigQuery save while its dry run is still out
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      Saving…
+    Received:
+      Save settings
+
+      244 |     confirm();
+      245 |     reopen();
+    > 246 |     expect(saveButton()).toHaveTextContent("Saving…");
+          |                          ^
+      247 |     expect(saveButton()).toBeDisabled();
+      248 |     expect(rereadButton()).toHaveAttribute("aria-disabled", "true");
+      249 |     press();
+
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettingsWarehouse.reread.test.tsx:246:26)
+
+  ● one column read at a time › holds the other button of a source without columns while Refresh source reads
+
+    expect(element).toHaveAttribute("aria-disabled", "true") // element.getAttribute("aria-disabled") === "true"
+
+    Expected the element to have attribute:
+      aria-disabled="true"
+    Received:
+      null
+
+      302 |     const affordance = screen.getByRole("button", { name: /^(Refresh source|Refreshing…)$/ });
+      303 |     expect(affordance).toBeDisabled();
+    > 304 |     expect(rereadButton()).toHaveAttribute("aria-disabled", "true");
+          |                            ^
+      305 |     fireEvent.click(affordance);
+      306 |     press();
+      307 |     expect(screen.queryByText(SF_COST)).not.toBeInTheDocument();
+
+      at src/features/sources/ui/EditSourceSettingsWarehouse.reread.test.tsx:304:28
+
+  ● one column read at a time › holds the other button of a source without columns while Re-read columns reads
+
+    expect(element).toHaveAttribute("aria-disabled", "true") // element.getAttribute("aria-disabled") === "true"
+
+    Expected the element to have attribute:
+      aria-disabled="true"
+    Received:
+      null
+
+      302 |     const affordance = screen.getByRole("button", { name: /^(Refresh source|Refreshing…)$/ });
+      303 |     expect(affordance).toBeDisabled();
+    > 304 |     expect(rereadButton()).toHaveAttribute("aria-disabled", "true");
+          |                            ^
+      305 |     fireEvent.click(affordance);
+      306 |     press();
+      307 |     expect(screen.queryByText(SF_COST)).not.toBeInTheDocument();
+
+      at src/features/sources/ui/EditSourceSettingsWarehouse.reread.test.tsx:304:28
+
+
+Test Suites: 1 failed, 5 passed, 6 total
+Tests:       4 failed, 54 passed, 58 total
+Snapshots:   0 total
+Time:        3.507 s
+Ran all test suites matching EditSourceSettingsWarehouse|rowCapNotice.

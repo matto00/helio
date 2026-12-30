@@ -195,7 +195,7 @@ class SnowflakeSourceServiceSpec extends AnyWordSpec with Matchers with Snowflak
       seenList shouldBe empty
     }
 
-    "refuse any config edit: 403 while off, 400 asking for a new source while on, the row unchanged" in {
+    "refuse a config edit while off (403), and another account while on, the row unchanged" in {
       reset(standard())
       val id     = created("edit-me")
       val before = await(sources.findByIdOwned(id, user)).get
@@ -205,7 +205,7 @@ class SnowflakeSourceServiceSpec extends AnyWordSpec with Matchers with Snowflak
       edit(gate(None)).left.toOption.get shouldBe ServiceError.AuthRefused(AuthRefusal.SnowflakeSourceOff)
       val refused = edit(gate(Some("snowflakeSource=owner"))).left.toOption.get
       refused shouldBe a[ServiceError.BadRequest]
-      refused.message.toLowerCase should include("new source")
+      refused.message shouldBe "account cannot be changed after the source is created; create a new source"
       await(sources.findByIdOwned(id, user)).get shouldBe before
     }
 

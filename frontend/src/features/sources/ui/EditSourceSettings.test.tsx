@@ -2,7 +2,7 @@
 // network is mocked, so what is asserted is the PATCH the form really sends.
 
 import { AxiosError, type AxiosResponse } from "axios";
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 
 import { renderWithStore } from "../../../test/renderWithStore";
 import { fetchConnectors as fetchConnectorsRequest } from "../../connectors/services/connectorEntityService";
@@ -277,6 +277,23 @@ describe("SourceDetailPanel entry point", () => {
       expect(screen.getByRole("button", { name: "Save settings" })).toBeInTheDocument();
       unmount();
     }
+  });
+
+  // A form of these kinds does not follow the stored values, so one left open by the save would still hold the old query.
+  it("leaves no SQL form with the old query open when a save ends after the form was opened again", async () => {
+    let answer: (result: { source: DataSource }) => void = () => {};
+    patchMock.mockReset();
+    patchMock.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    renderWithStore(<SourceDetailPanel source={sqlSource as DataSource} />);
+    const toggle = () => fireEvent.click(screen.getByRole("button", { name: "Edit settings" }));
+    toggle();
+    type("Query", "SELECT 9");
+    save();
+    fireEvent.click(screen.getByRole("button", { name: "Save and re-read" }));
+    toggle();
+    toggle();
+    await act(async () => answer({ source: sqlSource as DataSource }));
+    expect(screen.queryByRole("region", { name: "Edit settings" })).not.toBeInTheDocument();
   });
 
   it("offers no Edit settings for a CSV source", () => {

@@ -13,6 +13,9 @@ const NOT_A_READ = new Set([
   "sources/ui/SourceListTable.tsx",
   "sources/ui/SourceLocationLine.tsx",
   "sources/utils/labelForKind.ts",
+  // HEL-2321 (design D9): these shape the edit form of a saved source; their one read follows the user's confirmation.
+  "sources/editSettings/editWarehouseSettings.ts",
+  "sources/ui/EditSourceSettingsWarehouse.tsx",
 ]);
 
 function files(dir: string): string[] {

@@ -44,12 +44,24 @@ class SourceReadLimitClassificationSpec extends AnyWordSpec with Matchers {
         .left.toOption.exists(SourceReadLimits.isLimitError) shouldBe true
     }
 
-    "still classify the BigQuery, Snowflake and query-source texts that say a saved source can't be changed" in {
-      for (m <- Seq(SourceReadLimits.BigQueryTotalMessage, SourceReadLimits.BigQueryPageMessage, SnowflakeMessages.TotalMessage,
-          SnowflakeMessages.ValueMessage, SnowflakeMessages.ReplyMessage, SnowflakeMessages.IncompleteMessage, FileSourceMessages.QueryNamesTooLongMessage)) {
-        m should include regex "(?i)saved .*can't be changed|new source whose query"
+    "still classify the BigQuery, Snowflake and query-source texts, which advise editing the source" in {
+      val advice = Seq(
+        SourceReadLimits.BigQueryTotalMessage         -> "; lower the source's row cap, or read a query or table with fewer or narrower columns",
+        SourceReadLimits.BigQueryPageMessage          -> "; lower the source's row cap, or read a query or table with fewer or narrower columns",
+        SnowflakeMessages.TotalMessage                -> "; lower the source's row cap, or change the query to select fewer or narrower columns",
+        SnowflakeMessages.ValueMessage                -> "; change the query to select a shorter value (for example with LEFT())",
+        SnowflakeMessages.ReplyMessage                -> "; lower the source's row cap, or change the query to select fewer or narrower columns",
+        SnowflakeMessages.IncompleteMessage           -> "; try again, or narrow the query",
+        FileSourceMessages.QueryNamesTooLongMessage   -> "lower the source's row cap, or read a query or table with fewer of them",
+        FileSourceMessages.QueryTooManyColumnsMessage -> "; read a query or table with fewer fields, or lower the source's row cap"
+      )
+      for ((m, ending) <- advice) {
+        m should endWith(ending)
+        m should not include "new source"
+        m should not include "root selector"
         SourceReadLimits.isLimitError(m) shouldBe true
       }
+      FileSourceMessages.ofQuery(SchemaReadLimits.TooManyColumnsMessage) shouldBe FileSourceMessages.QueryTooManyColumnsMessage
       FileSourceMessages.ofQuery(SourceReadLimits.NestedNamesTooLongMessage) shouldBe FileSourceMessages.QueryNamesTooLongMessage
       FileSourceMessages.ofQuery(SourceReadLimits.FlattenSameHashMessage) shouldBe SourceReadLimits.HeaderSameHashMessage
     }

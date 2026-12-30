@@ -34,8 +34,7 @@ private[sources] trait SourceBigQueryOps { self: SourceService =>
   /** The pre-store checks: the config shape (read mode, identifiers, the read-only guard) then the key. */
   private[services] def validateBigQueryCreate(payload: BigQuerySourceConfigPayload): Either[ServiceError, (BigQuerySourceConfig, ServiceAccountKey, String)] =
     (for {
-      draft <- BigQuerySourceConfigPayload.draftConfig(payload)
-      _     <- BigQueryConnectorDriver.validateConfig(draft)
+      draft <- SourceConfigValidation.bigQuery(payload)
       raw   <- payload.serviceAccountKey.filter(_.trim.nonEmpty).toRight("serviceAccountKey is required")
       key   <- ServiceAccountKey.parse(raw)
     } yield (draft, key, raw)).left.map(ServiceError.BadRequest(_))

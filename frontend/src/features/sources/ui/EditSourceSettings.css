@@ -72,8 +72,20 @@
   overflow-wrap: anywhere;
 }
 
+/* HEL-2321: the column read's "done" line. Empty it takes no room, but stays in the accessibility tree. */
+.edit-source-settings__read-done {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--app-text);
+}
+
+.edit-source-settings__read-done:empty {
+  margin-top: calc(-1 * var(--space-4));
+}
+
 .edit-source-settings__actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
 }
@@ -111,7 +123,7 @@
     background: var(--app-accent-strong);
   }
 
-  .edit-source-settings__cancel:hover:not(:disabled) {
+  .edit-source-settings__cancel:hover:not(:disabled, [aria-disabled="true"]) {
     border-color: var(--app-border-strong);
     background: var(--app-surface-soft);
     color: var(--app-text);
@@ -119,7 +131,8 @@
 }
 
 .edit-source-settings__save:disabled,
-.edit-source-settings__cancel:disabled {
+.edit-source-settings__cancel:disabled,
+.edit-source-settings__cancel[aria-disabled="true"] {
   opacity: 0.6;
   cursor: not-allowed;
 }

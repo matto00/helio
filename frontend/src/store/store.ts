@@ -24,6 +24,7 @@ import { settingsReducer } from "../features/settings/state/settingsSlice";
 import { shareTokensReducer } from "../features/dashboards/state/shareTokensSlice";
 import { sourcesReducer } from "../features/sources/state/sourcesSlice";
 import { datasetRowsReducer } from "../features/sources/state/datasetRowsSlice";
+import { columnReadsReducer } from "../features/sources/state/columnReadsSlice";
 import { sourceSamplesReducer } from "../features/sources/state/sourceSamplesSlice";
 import { toastsReducer } from "../features/toasts/state/toastsSlice";
 import { createSessionEpochMiddleware } from "../shared/session/sessionEpochMiddleware";
@@ -99,6 +100,7 @@ const sliceReducers = {
   sources: sourcesReducer,
   datasetRows: datasetRowsReducer,
   sourceSamples: sourceSamplesReducer,
+  columnReads: columnReadsReducer,
   toasts: toastsReducer,
 };
 

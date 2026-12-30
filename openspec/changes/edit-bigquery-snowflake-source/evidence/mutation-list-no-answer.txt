@@ -1,0 +1,29 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=columnReadsSlice
+
+FAIL src/features/sources/state/columnReadsSlice.test.ts
+  ● a column read whose list fetch fails › GUARD: writes nothing without a successful answer
+
+    expect(received).toBe(expected) // Object.is equality
+
+    If it should pass with deep equality, replace "toBe" with "toStrictEqual"
+
+    Expected: [{"config": {"account": "myorg-account1", "authMethod": "key_pair", "database": "SALES", "hasPrivateKey": true, "keyFingerprint": "SHA256:abc", "query": "SELECT 2", "role": "READER", "user": "helio_svc", "warehouse": "WH"}, "createdAt": "2026-05-01T00:00:00Z", "id": "src-sf", "inferredSchema": [{"dataType": "string", "displayName": "name", "name": "name", "nullable": true}], "name": "Orders", "type": "snowflake", "updatedAt": "2026-05-01T00:00:00Z"}, {"config": {"clientEmail": "sa@my-project.iam.gserviceaccount.com", "dataset": "ds", "hasServiceAccountKey": true, "projectId": "my-project", "table": "events"}, "createdAt": "2026-05-01T00:00:00Z", "id": "src-bqt", "inferredSchema": [{"dataType": "string", "displayName": "name", "name": "name", "nullable": true}], "name": "Events table", "type": "bigquery", "updatedAt": "2026-05-01T00:00:00Z"}]
+    Received: serializes to the same string
+
+      85 |     await store.dispatch(readColumns(snowflake, "reread"));
+      86 |     await expect(store.dispatch(saveAndReadColumns(snowflake, { query: "S" }))).rejects.toThrow();
+    > 87 |     expect(list().items).toBe(before);
+         |                          ^
+      88 |   });
+      89 |
+      90 |   it("GUARD: does not bring back a source that left the list", async () => {
+
+      at Object.<anonymous> (src/features/sources/state/columnReadsSlice.test.ts:87:26)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 6 passed, 7 total
+Snapshots:   0 total
+Time:        0.742 s, estimated 1 s
+Ran all test suites matching columnReadsSlice.

@@ -290,10 +290,10 @@ it is for (`expectedBaseUrl`, `baseUrl`, or both), or when the address cannot ha
 Both writes lock the row and decide on it
 (`ConnectorAddressWrites`); any new write of `connectors.base_url` belongs there.
 
-A secret a SOURCE holds stays with its address another way. A `bigquery` or `snowflake` config cannot be edited, so a new account means a new
-source and the secret again. A `gcs` or `s3` config edit (HEL-2316) changes only what is read inside the bucket (path, match, mode, format, row
-cap); naming the bucket, region, endpoint or a key field is refused (`ObjectSourceConfigEdit`), because an edit has no way to take the secret
-again. Making any of those editable needs the Connector rule above.
+A secret a SOURCE holds stays with its address another way: a config edit has no way to take it again, so what decides where it is used is refused.
+A `gcs`/`s3` edit (HEL-2316, `ObjectSourceConfigEdit`) changes what is read inside the bucket; a `bigquery`/`snowflake` edit (HEL-2321,
+`WarehouseSourceConfigEdit`) the query or table, database, schema and row cap, with no billed read (BigQuery: a dry run or `tables.get`,
+`describeFor`; Snowflake: nothing). Making a refused field editable needs the Connector rule above.
 
 ### Custom request headers (`defaultHeaders`, HEL-1717)
 

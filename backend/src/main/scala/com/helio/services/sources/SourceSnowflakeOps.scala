@@ -39,10 +39,9 @@ private[sources] trait SourceSnowflakeOps { self: SourceService =>
    *  the key's public fingerprint and no credential link yet. */
   private[services] def validateSnowflakeCreate(payload: SnowflakeSourceConfigPayload): Either[ServiceError, (SnowflakeSourceConfig, String, SnowflakePrivateKey)] =
     (for {
-      draft <- SnowflakeSourceConfigPayload.draftConfig(payload)
-      pem   <- payload.privateKey.map(_.trim).filter(_.nonEmpty).toRight("privateKey is required")
-      _     <- SnowflakeConnectorDriver.validateConfig(draft)
-      key   <- SnowflakePrivateKey.parse(pem)
+      checked <- SourceConfigValidation.snowflake(payload, payload.privateKey.map(_.trim).filter(_.nonEmpty).toRight("privateKey is required"))
+      (draft, pem) = checked
+      key <- SnowflakePrivateKey.parse(pem)
     } yield (draft.copy(keyFingerprint = key.fingerprint), pem, key)).left.map(ServiceError.BadRequest(_))
 
   def createSnowflake(request: SnowflakeCreateSourceRequest, user: AuthenticatedUser): Future[Either[ServiceError, CreateSourceResponse]] =

@@ -1,0 +1,103 @@
+- `backend/src/main/scala/com/helio/services/sources/WarehouseSourceConfigEdit.scala` - new: the keys and merged config of a BigQuery or Snowflake edit
+- `backend/src/main/scala/com/helio/services/sources/SourceConfigEditService.scala` - both kinds edit; one plan step; BigQuery re-infers by description
+- `backend/src/main/scala/com/helio/services/sources/SourceConfigValidation.scala` - `bigQuery` and `snowflake`, shared with create
+- `backend/src/main/scala/com/helio/services/sources/SourceBigQueryOps.scala` - create uses the shared rules
+- `backend/src/main/scala/com/helio/services/sources/SourceSnowflakeOps.scala` - create uses the shared rules, order of checks kept
+- `backend/src/main/scala/com/helio/services/sources/ObjectSourceConfigEdit.scala` - the keys are a parameter
+- `backend/src/main/scala/com/helio/services/sources/CreateSourceEnvelope.scala` - `buildFrom` over a started inference
+- `backend/src/main/scala/com/helio/services/sources/SourceService.scala` - hands the BigQuery driver to the edit service
+- `backend/src/main/scala/com/helio/domain/connectors/BigQueryConnectorDriver.scala` - `describeFor`, `NoColumnsMessage`, over-cap text
+- `backend/src/main/scala/com/helio/domain/connectors/BigQueryReader.scala` - `describe` by dry run or `tables.get`
+- `backend/src/main/scala/com/helio/domain/connectors/SnowflakeMessages.scala` - texts advise the edit
+- `backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala` - the two BigQuery texts advise the edit
+- `backend/src/main/scala/com/helio/domain/engine/FileSourceMessages.scala` - query-source wording, too many columns
+- `backend/src/main/scala/com/helio/domain/connectors/README.md`, `docs/snowflake-sources.md`, `.claude/skills/helio-api-contract/SKILL.md`, `schemas/sources/patch-data-source-request.schema.json` - contracts
+- `frontend/src/features/sources/editSettings/editWarehouseSettings.ts` - new: patch, confirmation and re-read rules
+- `frontend/src/features/sources/editSettings/editSourceSettings.ts` - the two kinds are editable
+- `frontend/src/features/sources/ui/EditSourceSettingsWarehouse.tsx` - new: the form body
+- `frontend/src/features/sources/ui/EditSourceSettings.tsx` - form body, confirmation, refresh after a confirmed Snowflake save
+- `frontend/src/features/sources/types/sourceConfigEdit.ts` - comment names the keys
+- `frontend/src/features/sources/test/warehouseFixtures.ts`, `editSettingsActions.ts` - test support
+- `frontend/src/features/pipelines/billedKindGuard.test.ts` - exempts the two new files
+- `helio-mcp/src/tools/updateDataSource.ts`, `helio-mcp/README.md` - new keys, note and description
+- Tests: `BigQuerySourceConfigEditSpec`, `SnowflakeSourceConfigEditSpec`, `WarehouseSourceConfigEditRoutesSpec`, `BilledSourceConfigEditRoutesSpec`,
+  `BilledReadsFixture`, `BigQueryFlagServiceSpec`, `SnowflakeSourceServiceSpec`, `BigQueryConnectorDriverSpec`, `SourceReadLimitClassificationSpec`,
+  `editWarehouseSettings.test.ts`, `EditSourceSettingsWarehouse.test.tsx`, `EditSourceSettingsWarehouse.sample.test.tsx`, `updateDataSource.test.ts`
+- A patch set can't carry these keys: the existing `PatchSetDataSourceNameOnlySpec` (and `PatchSetProtocol`'s refusal of
+  `config`) holds it. Pipeline proposals only create sources.
+- "Re-read columns" (section 6):
+  - `frontend/src/features/sources/state/columnReadsSlice.ts` - new: one column read per source, its outcome, the two thunks
+  - `frontend/src/features/sources/hooks/useColumnReadState.ts` - new: what a form shows of it, and for how long
+  - `frontend/src/features/sources/ui/ColumnReadNotice.tsx` - new: the outcome texts
+  - `frontend/src/features/sources/utils/requestMessage.ts` - new: the server's reason, moved out of the form
+  - `frontend/src/features/sources/ui/EditSourceSettings.tsx`, `EditSourceSettings.css` - the button, its confirmation, the closed-form guard
+  - `frontend/src/features/sources/ui/EmptySchemaAffordance.tsx` - "Refresh source" of the two kinds shares the running state
+  - `frontend/src/features/sources/editSettings/editWarehouseSettings.ts`, `useEditSourceSettings.ts` - cost sentences; untouched
+    controls follow the list
+  - `frontend/src/store/store.ts`, `test/renderWithStore.tsx`, `app/test/AppFixtures.tsx`, `shared/session/signOutReset.slices.test.ts` -
+    the new slice
+  - `BigQueryConnectorDriver.scala`, `BigQueryReader.scala` - one "no columns" text for a query, one for a table
+  - `helio-mcp/src/tools/updateDataSource.ts`, the API contract skill, `docs/snowflake-sources.md` - name the button
+  - Tests: `EditSourceSettingsWarehouse.reread.test.tsx` (new), `BigQuerySourceConfigEditSpec`, `updateDataSource.test.ts`
+- `frontend/src/features/sources/state/columnReadsSlice.test.ts` - new: what the list holds after a read whose list fetch fails, or
+  that ends after sign-out; `test/warehouseFixtures.ts` gains `described`, the answer of a BigQuery describe
+- `evidence/red-*.txt` are the red runs, `evidence/mutation-*.txt` the deliberate faults, each byte copies of the runner's
+  redirected output.
+
+## Every file outside this folder, by full path
+
+- `.claude/skills/helio-api-contract/SKILL.md`
+- `backend/src/main/scala/com/helio/domain/connectors/BigQueryConnectorDriver.scala`
+- `backend/src/main/scala/com/helio/domain/connectors/BigQueryReader.scala`
+- `backend/src/main/scala/com/helio/domain/connectors/README.md`
+- `backend/src/main/scala/com/helio/domain/connectors/SnowflakeMessages.scala`
+- `backend/src/main/scala/com/helio/domain/engine/FileSourceMessages.scala`
+- `backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala`
+- `backend/src/main/scala/com/helio/services/sources/CreateSourceEnvelope.scala`
+- `backend/src/main/scala/com/helio/services/sources/ObjectSourceConfigEdit.scala`
+- `backend/src/main/scala/com/helio/services/sources/SourceBigQueryOps.scala`
+- `backend/src/main/scala/com/helio/services/sources/SourceConfigEditService.scala`
+- `backend/src/main/scala/com/helio/services/sources/SourceConfigValidation.scala`
+- `backend/src/main/scala/com/helio/services/sources/SourceService.scala`
+- `backend/src/main/scala/com/helio/services/sources/SourceSnowflakeOps.scala`
+- `backend/src/main/scala/com/helio/services/sources/WarehouseSourceConfigEdit.scala`
+- `backend/src/test/scala/com/helio/api/routes/sources/BilledSourceConfigEditRoutesSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/sources/WarehouseSourceConfigEditRoutesSpec.scala`
+- `backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala`
+- `backend/src/test/scala/com/helio/domain/engine/SourceReadLimitClassificationSpec.scala`
+- `backend/src/test/scala/com/helio/services/sources/BigQueryFlagServiceSpec.scala`
+- `backend/src/test/scala/com/helio/services/sources/BigQuerySourceConfigEditSpec.scala`
+- `backend/src/test/scala/com/helio/services/sources/SnowflakeSourceConfigEditSpec.scala`
+- `backend/src/test/scala/com/helio/services/sources/SnowflakeSourceServiceSpec.scala`
+- `backend/src/test/scala/com/helio/services/sources/StoredSchemaReadSiteSpec.scala`
+- `backend/src/test/scala/com/helio/testsupport/BilledReadsFixture.scala`
+- `docs/snowflake-sources.md`
+- `frontend/src/app/test/AppFixtures.tsx`
+- `frontend/src/features/pipelines/billedKindGuard.test.ts`
+- `frontend/src/features/sources/editSettings/editSourceSettings.ts`
+- `frontend/src/features/sources/editSettings/editWarehouseSettings.test.ts`
+- `frontend/src/features/sources/editSettings/editWarehouseSettings.ts`
+- `frontend/src/features/sources/editSettings/useEditSourceSettings.ts`
+- `frontend/src/features/sources/hooks/useColumnReadState.ts`
+- `frontend/src/features/sources/state/columnReadsSlice.test.ts`
+- `frontend/src/features/sources/state/columnReadsSlice.ts`
+- `frontend/src/features/sources/test/editSettingsActions.ts`
+- `frontend/src/features/sources/test/warehouseFixtures.ts`
+- `frontend/src/features/sources/types/sourceConfigEdit.ts`
+- `frontend/src/features/sources/ui/ColumnReadNotice.tsx`
+- `frontend/src/features/sources/ui/EditSourceSettings.css`
+- `frontend/src/features/sources/ui/EditSourceSettings.test.tsx`
+- `frontend/src/features/sources/ui/EditSourceSettings.tsx`
+- `frontend/src/features/sources/ui/EditSourceSettingsWarehouse.reread.test.tsx`
+- `frontend/src/features/sources/ui/EditSourceSettingsWarehouse.sample.test.tsx`
+- `frontend/src/features/sources/ui/EditSourceSettingsWarehouse.test.tsx`
+- `frontend/src/features/sources/ui/EditSourceSettingsWarehouse.tsx`
+- `frontend/src/features/sources/ui/EmptySchemaAffordance.tsx`
+- `frontend/src/features/sources/utils/requestMessage.ts`
+- `frontend/src/shared/session/signOutReset.slices.test.ts`
+- `frontend/src/store/store.ts`
+- `frontend/src/test/renderWithStore.tsx`
+- `helio-mcp/README.md`
+- `helio-mcp/src/tools/updateDataSource.test.ts`
+- `helio-mcp/src/tools/updateDataSource.ts`
+- `schemas/sources/patch-data-source-request.schema.json`

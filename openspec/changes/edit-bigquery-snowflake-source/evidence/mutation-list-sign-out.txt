@@ -1,0 +1,78 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=columnReadsSlice
+
+FAIL src/features/sources/state/columnReadsSlice.test.ts
+  ● GUARD: a list that arrives after sign-out is not written
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 50
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "config": Object {
+    +       "account": "myorg-account1",
+    +       "authMethod": "key_pair",
+    +       "database": "SALES",
+    +       "hasPrivateKey": true,
+    +       "keyFingerprint": "SHA256:abc",
+    +       "query": "SELECT 2",
+    +       "role": "READER",
+    +       "user": "helio_svc",
+    +       "warehouse": "WH",
+    +     },
+    +     "createdAt": "2026-05-01T00:00:00Z",
+    +     "id": "src-sf",
+    +     "inferredSchema": Array [
+    +       Object {
+    +         "dataType": "string",
+    +         "displayName": "name",
+    +         "name": "name",
+    +         "nullable": true,
+    +       },
+    +     ],
+    +     "name": "Orders",
+    +     "type": "snowflake",
+    +     "updatedAt": "2026-05-01T00:00:00Z",
+    +   },
+    +   Object {
+    +     "config": Object {
+    +       "clientEmail": "sa@my-project.iam.gserviceaccount.com",
+    +       "dataset": "ds",
+    +       "hasServiceAccountKey": true,
+    +       "projectId": "my-project",
+    +       "table": "events",
+    +     },
+    +     "createdAt": "2026-05-01T00:00:00Z",
+    +     "id": "src-bqt",
+    +     "inferredSchema": Array [
+    +       Object {
+    +         "dataType": "string",
+    +         "displayName": "name",
+    +         "name": "name",
+    +         "nullable": true,
+    +       },
+    +     ],
+    +     "name": "Events table",
+    +     "type": "bigquery",
+    +     "updatedAt": "2026-05-01T00:00:00Z",
+    +   },
+    + ]
+
+      107 |   load(snowflake);
+      108 |   await store.dispatch(readColumns(snowflake, "reread"));
+    > 109 |   expect(list().items).toEqual([]);
+          |                        ^
+      110 | });
+      111 |
+
+      at Object.<anonymous> (src/features/sources/state/columnReadsSlice.test.ts:109:24)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 6 passed, 7 total
+Snapshots:   0 total
+Time:        0.774 s, estimated 1 s
+Ran all test suites matching columnReadsSlice.

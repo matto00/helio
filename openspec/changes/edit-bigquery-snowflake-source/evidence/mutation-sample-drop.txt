@@ -1,0 +1,103 @@
+FAIL src/features/sources/ui/EditSourceSettingsWarehouse.sample.test.tsx
+  ● the pipeline editor's sample of a bigquery source › is dropped by a saved edit, and reading it again waits for the user
+
+    expect(received).toBeUndefined()
+
+    Received: {"requestedAt": 1798546476033, "sample": {"capturedAt": "2026-10-16T12:00:00Z", "live": false, "rows": [{"id": {"$int": 1}, "name": "a"}], "sourceRowCount": 1, "truncated": false}, "status": "ready"}
+
+      68 |     expect(store.getState().sourceSamples.entries[source.id]?.sample).toBeDefined();
+      69 |     await editQuery();
+    > 70 |     expect(store.getState().sourceSamples.entries[source.id]).toBeUndefined();
+         |                                                               ^
+      71 |     sampleMock.mockClear();
+      72 |     await act(async () => {
+      73 |       await store.dispatch(keepSample({ sourceId: source.id }));
+
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettingsWarehouse.sample.test.tsx:70:63)
+
+  ● the pipeline editor's sample of a bigquery source › does not come back from an answer still on its way
+
+    expect(received).toBeUndefined()
+
+    Received: {"requestedAt": 1798546476104, "sample": {"capturedAt": "2026-10-16T12:00:00Z", "live": false, "rows": [{"id": {"$int": 1}, "name": "a"}], "sourceRowCount": 1, "truncated": false}, "status": "ready"}
+
+      89 |       await reading;
+      90 |     });
+    > 91 |     expect(store.getState().sourceSamples.entries[source.id]).toBeUndefined();
+         |                                                               ^
+      92 |   });
+      93 | });
+      94 |
+
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettingsWarehouse.sample.test.tsx:91:63)
+
+  ● the pipeline editor's sample of a snowflake source › is dropped by a saved edit, and reading it again waits for the user
+
+    expect(received).toBeUndefined()
+
+    Received: {"requestedAt": 1798546476139, "sample": {"capturedAt": "2026-10-16T12:00:00Z", "live": false, "rows": [{"id": {"$int": 1}, "name": "a"}], "sourceRowCount": 1, "truncated": false}, "status": "ready"}
+
+      68 |     expect(store.getState().sourceSamples.entries[source.id]?.sample).toBeDefined();
+      69 |     await editQuery();
+    > 70 |     expect(store.getState().sourceSamples.entries[source.id]).toBeUndefined();
+         |                                                               ^
+      71 |     sampleMock.mockClear();
+      72 |     await act(async () => {
+      73 |       await store.dispatch(keepSample({ sourceId: source.id }));
+
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettingsWarehouse.sample.test.tsx:70:63)
+
+  ● the pipeline editor's sample of a snowflake source › does not come back from an answer still on its way
+
+    expect(received).toBeUndefined()
+
+    Received: {"requestedAt": 1798546476170, "sample": {"capturedAt": "2026-10-16T12:00:00Z", "live": false, "rows": [{"id": {"$int": 1}, "name": "a"}], "sourceRowCount": 1, "truncated": false}, "status": "ready"}
+
+      89 |       await reading;
+      90 |     });
+    > 91 |     expect(store.getState().sourceSamples.entries[source.id]).toBeUndefined();
+         |                                                               ^
+      92 |   });
+      93 | });
+      94 |
+
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettingsWarehouse.sample.test.tsx:91:63)
+
+  ● the Snowflake page's preview › is dropped after an edit when shown
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <th title="old_column">old_column</th> instead
+
+      109 |     await closed();
+      110 |     if (state !== "shown") await arrive();
+    > 111 |     expect(column()).not.toBeInTheDocument();
+          |                          ^
+      112 |   });
+      113 | });
+      114 |
+
+      at src/features/sources/ui/EditSourceSettingsWarehouse.sample.test.tsx:111:26
+
+  ● the Snowflake page's preview › is dropped after an edit when on its way
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <th title="old_column">old_column</th> instead
+
+      109 |     await closed();
+      110 |     if (state !== "shown") await arrive();
+    > 111 |     expect(column()).not.toBeInTheDocument();
+          |                          ^
+      112 |   });
+      113 | });
+      114 |
+
+      at src/features/sources/ui/EditSourceSettingsWarehouse.sample.test.tsx:111:26
+
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       6 failed, 19 passed, 25 total
+Snapshots:   0 total
+Time:        1.489 s
+Ran all test suites matching src/features/sources/ui/EditSourceSettingsWarehouse.

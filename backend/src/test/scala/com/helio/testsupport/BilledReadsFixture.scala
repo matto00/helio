@@ -20,7 +20,7 @@ import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.pipelines.{AutoRunTriggerService, OutputService, PipelineRunService, PipelineSchedulerService, PipelineService}
 import com.helio.services.pipelines.draft.DraftSaveService
-import com.helio.services.sources.{DataSourceService, SourceSampleService}
+import com.helio.services.sources.{DataSourceService, SourceSampleService, SourceService}
 import com.helio.spark.PipelineRunCache
 import com.helio.testkit.{TempDirectorySupport, VerifiedEmbeddedPostgres}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
@@ -130,6 +130,9 @@ trait BilledReadsFixture extends BigQueryStub with TempDirectorySupport with Jso
     val trigger     = new AutoRunTriggerService(roots, pipelines, steps, sourceRepo, debounceRepo, debounceSeconds = 0L)
     autoRun         = trigger
     val sources     = new DataSourceService(sourceRepo, fs, autoRunTriggerService = trigger)(bqEc, mat, bqSystem)
+    // HEL-2321: the config edit of a billed source, over the same counting drivers.
+    val configEdit  = new SourceService(sourceRepo, rest, bigQuery = driver, snowflake = snowflake.driver,
+      featureGate = FeatureFlagTestSupport.sheetsOnGate)(bqEc)
     val sample      = new SourceSampleService(sourceRepo, fs, rest, bqSystem, resolveHost, (_, _) => false, pipelines, steps, bigQuery = driver, snowflake = snowflake.driver)
     scheduler = new PipelineSchedulerService(
       new PipelineScheduleRepository(ctx), pipelines, steps, runRepo, runs, SystemClock,
@@ -164,7 +167,7 @@ trait BilledReadsFixture extends BigQueryStub with TempDirectorySupport with Jso
           new PipelineStepRoutes(pipelineService, user).routes,
           new PipelineRoutes(pipelineService, user, Some(draftSave)).routes,
           new DataSourcePreviewRoutes(sources, user, sampleService = sample)(bqSystem).routes,
-          new DataSourceRoutes(sources, user)(bqSystem).routes
+          new DataSourceRoutes(sources, user, configEdit = Some(configEdit.configEdit))(bqSystem).routes
         )
       }
   }

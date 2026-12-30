@@ -41,10 +41,23 @@ ALTER USER HELIO_SVC SET RSA_PUBLIC_KEY = 'MIIBIjANBg...';
 Give Helio the contents of `rsa_key.p8`. It must be an unencrypted PKCS#8 RSA key of at least 2048 bits. Helio stores it encrypted,
 never shows it again and never sends it to Snowflake: each request carries a token signed with it, valid for five minutes.
 
-The app does not show the key's public fingerprint. The API does: the create response and `GET /api/data-sources` carry it as
-`config.keyFingerprint`. It equals `RSA_PUBLIC_KEY_FP` in `DESC USER HELIO_SVC`.
+The key's public fingerprint is shown in the source's settings ("Edit settings"), and the create response and
+`GET /api/data-sources` carry it as `config.keyFingerprint`. It equals `RSA_PUBLIC_KEY_FP` in `DESC USER HELIO_SVC`.
 
-To change the key, the account or the query, create a new source. A Snowflake source's settings cannot be edited.
+## Change a saved source
+
+The source's owner can change its query, database, schema and row cap: in the app under "Edit settings", with
+`PATCH /api/data-sources/:id` and a `config`, or with helio-mcp's `update_data_source`. The account, user, warehouse, role and key
+are fixed. To change one of them, create a new source. Another query can read anything the role (with the user's default secondary
+roles) can read, and an access token with full access can change the query as a signed-in session can.
+
+Saving a change does not contact Snowflake, so the source keeps its old columns until they are read again. Reading them runs the
+query with `LIMIT 0`, which can start the warehouse.
+
+- In the app, "Save and re-read" saves the change and then reads the columns. A row cap change alone reads nothing.
+- Over the API, call `POST /api/sources/:id/refresh` after the `PATCH`. helio-mcp has no tool for this.
+- If the columns are old (the source was edited over the API or by an agent, or reading them failed), open "Edit settings" and
+  press "Re-read columns". It says the cost first, then reads with the saved settings.
 
 ## The source's fields
 

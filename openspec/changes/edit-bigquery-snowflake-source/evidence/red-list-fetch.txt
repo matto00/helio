@@ -1,0 +1,181 @@
+src/features/sources/ui/EditSourceSettingsWarehouse.reread.test.tsx 113ms (unchanged)
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=EditSourceSettingsWarehouse.reread
+
+FAIL src/features/sources/ui/EditSourceSettingsWarehouse.reread.test.tsx
+  ● keeps the page's form and typed query when a confirmed save finds no network
+
+    TestingLibraryElementError: Unable to find a label with the text of: Query
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"page-shell sources-page"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-empty-state ui-empty-state--main ui-empty-state--error"[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-empty-state__icon-wrap"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-empty-state__icon"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 9v4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 17h.01"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__title"[39m
+            [36m>[39m
+              [0mCouldn't load sources[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__description"[39m
+            [36m>[39m
+              [0mFailed to load sources.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-empty-state__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"ui-empty-state__cta"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRetry[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      385 |   start();
+      386 |   await act(async () => {});
+    > 387 |   expect(screen.getByLabelText("Query")).toHaveValue("SELECT a_typed_query");
+          |                 ^
+      388 |   expect(screen.getByText(message)).toBeInTheDocument();
+      389 | });
+      390 |
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at getAllByLabelText (node_modules/@testing-library/dom/dist/queries/label-text.js:111:38)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at src/features/sources/ui/EditSourceSettingsWarehouse.reread.test.tsx:387:17
+
+  ● keeps the page's form and typed query when a re-read finds no network
+
+    TestingLibraryElementError: Unable to find a label with the text of: Query
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"page-shell sources-page"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-empty-state ui-empty-state--main ui-empty-state--error"[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-empty-state__icon-wrap"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-empty-state__icon"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 9v4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 17h.01"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__title"[39m
+            [36m>[39m
+              [0mCouldn't load sources[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__description"[39m
+            [36m>[39m
+              [0mFailed to load sources.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-empty-state__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"ui-empty-state__cta"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRetry[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      385 |   start();
+      386 |   await act(async () => {});
+    > 387 |   expect(screen.getByLabelText("Query")).toHaveValue("SELECT a_typed_query");
+          |                 ^
+      388 |   expect(screen.getByText(message)).toBeInTheDocument();
+      389 | });
+      390 |
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at getAllByLabelText (node_modules/@testing-library/dom/dist/queries/label-text.js:111:38)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at src/features/sources/ui/EditSourceSettingsWarehouse.reread.test.tsx:387:17
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 22 passed, 24 total
+Snapshots:   0 total
+Time:        2.455 s
+Ran all test suites matching EditSourceSettingsWarehouse.reread.

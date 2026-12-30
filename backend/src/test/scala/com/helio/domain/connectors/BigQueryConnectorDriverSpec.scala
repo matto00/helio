@@ -141,6 +141,22 @@ class BigQueryConnectorDriverSpec extends AnyWordSpec with Matchers with BigQuer
       }
     }
 
+    // HEL-2321: what a config edit asks for. One request: a dry run, or `tables.get`; never a real query, never a row.
+    "describe a stored source by one dry run or one tables.get" in {
+      reset(s => jsonOk(s"""{"jobComplete":true,"statementType":"SELECT","totalBytesProcessed":"10","schema":$nameN}"""))
+      val d = new TestDriver()
+      await(d.describeFor(cfg(), caller.id)).toOption.get.fields.map(_.name) shouldBe Seq("name", "n")
+      seenList.map(s => s.method -> s.isDryRun) shouldBe List("POST" -> true)
+
+      reset(_ => jsonOk(s"""{"type":"TABLE","numRows":"42","schema":$nameN}"""))
+      val table = await(d.describeFor(cfg(query = None, dataset = Some("ds"), table = Some("t")), caller.id)).toOption.get
+      table.observedRowCount shouldBe Some(42L)
+      seenList.map(s => s.method -> s.path) shouldBe List("GET" -> "projects/my-project/datasets/ds/tables/t")
+
+      reset(_ => jsonOk("""{"type":"VIEW"}"""))
+      await(d.describeFor(cfg(query = None, dataset = Some("ds"), table = Some("v")), caller.id)).left.toOption.get should include("base tables only")
+    }
+
     "accept an estimate of exactly 1 GiB" in {
       reset(selectScript(bytes = GiB))
       fetch(new TestDriver(), cfg()).isRight shouldBe true
