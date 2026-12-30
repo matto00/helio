@@ -29,10 +29,12 @@ class RestPreviewColumnsSpec extends AnyWordSpec with Matchers with HelioRouteTe
     def preview(): Vector[JsValue] = await(svc.preview(id, user)).fold(err => fail(s"preview failed: ${err.message}"), _.rows)
 
     /** The names over all the rows a run reads, not the sample its reply holds. */
-    def runColumns(): Set[String] = {
+    def runColumns(): Set[String] = run()._1.flatMap(_.keySet).toSet
+
+    def run() = {
       val engine = new InProcessPipelineEngine(fileSystem = null, connector = driver)
       val source = await(dataSourceRepo.findByIdInternal(id)).getOrElse(fail("no source"))
-      await(engine.loadRowsWithStats(source, dataSourceRepo))._1.flatMap(_.keySet).toSet
+      await(engine.loadRowsWithStats(source, dataSourceRepo))
     }
   }
 
@@ -90,6 +92,23 @@ class RestPreviewColumnsSpec extends AnyWordSpec with Matchers with HelioRouteTe
     "add no column when no shown element is an object" in {
       val source = sourceOver("all-scalars", JsArray((Vector.fill[JsValue](10)(JsNumber(7)) :+ nested(11))))
       source.preview() shouldBe Vector.fill(10)(JsNumber(7))
+    }
+
+    // Guards (HEL-2329): a run counts a null item as a row and the preview answers it, so neither may drop it.
+    Seq[(String, String, Vector[Map[String, Any]])](
+      ("among objects", """[{"id":1},null,{"id":3}]""", Vector(Map("id" -> 1.0), Map("value" -> null), Map("id" -> 3.0))),
+      ("among plain values", "[1,null,2]", Vector(Map("value" -> 1.0), Map("value" -> null), Map("value" -> 2.0))),
+      ("alone", "[null,null]", Vector(Map("value" -> null), Map("value" -> null)))
+    ).foreach { case (name, reply, rows) =>
+      s"count a null item $name as a row, as a run does" in {
+        val source        = sourceOver("nulls", reply.parseJson)
+        val (ran, stats) = source.run()
+
+        ran shouldBe rows
+        stats.availableRowCount shouldBe Some(rows.size.toLong)
+        source.preview() should have size rows.size.toLong
+        source.preview()(1) shouldBe JsNull
+      }
     }
 
     "have the columns of a header row, a blank cell being null" in {

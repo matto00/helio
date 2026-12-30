@@ -1,0 +1,10 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=dataSourceService.test|SourceDetailPanel.nullItem
+
+
+Test Suites: 2 passed, 2 total
+Tests:       12 passed, 12 total
+Snapshots:   0 total
+Time:        0.865 s, estimated 3 s
+Ran all test suites matching dataSourceService.test|SourceDetailPanel.nullItem.

@@ -1,0 +1,125 @@
+FAIL src/features/sources/ui/ProbeHel2328.test.tsx
+  ● a null item
+
+    TypeError: Cannot convert undefined or null to object
+        at Function.keys (<anonymous>)
+
+      123 |     if (headers !== undefined || rows === null || rows.length === 0) return headers;
+      124 |     const names = new Set<string>();
+    > 125 |     for (const row of rows) for (const name of Object.keys(row)) names.add(name);
+          |                                                       ^
+      126 |     return orderColumns(
+      127 |       names,
+      128 |       inferredSchema.map((field) => field.name),
+
+      at src/features/sources/hooks/useSourcePreview.ts:125:55
+      at updateMemo (node_modules/react-dom/cjs/react-dom-client.development.js:9179:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom-client.development.js:29154:18)
+      at process.env.NODE_ENV.exports.useMemo (node_modules/react/cjs/react.development.js:1297:34)
+      at useSourcePreview (src/features/sources/hooks/useSourcePreview.ts:122:29)
+      at SourceDetailPanel (src/features/sources/ui/SourceDetailPanel.tsx:47:23)
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28571:20)
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom-client.development.js:8030:22)
+      at updateFunctionComponent (node_modules/react-dom/cjs/react-dom-client.development.js:10569:19)
+      at beginWork (node_modules/react-dom/cjs/react-dom-client.development.js:12205:18)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:19176:22)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:19004:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:18985:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18094:35)
+      at performWorkOnRootViaSchedulerTask (node_modules/react-dom/cjs/react-dom-client.development.js:20665:7)
+      at flushActQueue (node_modules/react/cjs/react.development.js:664:34)
+      at node_modules/react/cjs/react.development.js:923:21
+
+  ● null only
+
+    TypeError: Cannot convert undefined or null to object
+        at Function.keys (<anonymous>)
+
+      123 |     if (headers !== undefined || rows === null || rows.length === 0) return headers;
+      124 |     const names = new Set<string>();
+    > 125 |     for (const row of rows) for (const name of Object.keys(row)) names.add(name);
+          |                                                       ^
+      126 |     return orderColumns(
+      127 |       names,
+      128 |       inferredSchema.map((field) => field.name),
+
+      at src/features/sources/hooks/useSourcePreview.ts:125:55
+      at updateMemo (node_modules/react-dom/cjs/react-dom-client.development.js:9179:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom-client.development.js:29154:18)
+      at process.env.NODE_ENV.exports.useMemo (node_modules/react/cjs/react.development.js:1297:34)
+      at useSourcePreview (src/features/sources/hooks/useSourcePreview.ts:122:29)
+      at SourceDetailPanel (src/features/sources/ui/SourceDetailPanel.tsx:47:23)
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28571:20)
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom-client.development.js:8030:22)
+      at updateFunctionComponent (node_modules/react-dom/cjs/react-dom-client.development.js:10569:19)
+      at beginWork (node_modules/react-dom/cjs/react-dom-client.development.js:12205:18)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:19176:22)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:19004:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:18985:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18094:35)
+      at performWorkOnRootViaSchedulerTask (node_modules/react-dom/cjs/react-dom-client.development.js:20665:7)
+      at flushActQueue (node_modules/react/cjs/react.development.js:664:34)
+      at node_modules/react/cjs/react.development.js:923:21
+
+  ● strings
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "region" and name "Preview"
+
+    There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div />[39m
+    [36m</body>[39m
+
+      18 |   await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Preview" })); });
+      19 |   await act(async () => {});
+    > 20 |   const s = within(screen.getByRole("region", { name: "Preview" }));
+         |                           ^
+      21 |   expect(s.queryAllByRole("row").map((r) => r.textContent)).toEqual("PRINT");
+      22 | });
+      23 |
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at src/features/sources/ui/ProbeHel2328.test.tsx:20:27
+
+  ● no null
+
+    TypeError: Cannot read properties of undefined (reading 'find')
+
+      24 |   if (status === "idle" || status === "loading") return "loading";
+      25 |   const connectorId = (source.config as unknown as { connectorId?: string }).connectorId;
+    > 26 |   const connector = connectors.find((c) => c.id === connectorId);
+         |                                ^
+      27 |   return connector && isSheetsConnector(connector) ? "sheets" : "rest";
+      28 | }
+      29 |
+
+      at useRestSourceKind (src/features/sources/editSettings/useRestSourceKind.ts:26:32)
+      at GoogleSheetsConnectionNotice (src/features/sources/googleSheets/GoogleSheetsConnectionNotice.tsx:55:24)
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28571:20)
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom-client.development.js:8030:22)
+      at updateFunctionComponent (node_modules/react-dom/cjs/react-dom-client.development.js:10569:19)
+      at beginWork (node_modules/react-dom/cjs/react-dom-client.development.js:12205:18)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:19176:22)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:19004:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:18985:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18094:35)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20680:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+      at processRootScheduleInMicrotask (node_modules/react-dom/cjs/react-dom-client.development.js:20561:9)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20699:13
+      at invokeTheCallbackFunction (node_modules/jsdom/lib/jsdom/living/generated/Function.js:19:26)
+      at node_modules/jsdom/lib/jsdom/browser/Window.js:613:9
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 4 total
+Snapshots:   0 total
+Time:        2.35 s
+Ran all test suites matching src/features/sources/ui/ProbeHel2328.test.tsx.

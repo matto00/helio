@@ -11,7 +11,7 @@
 // test that mocks the service module would not catch a regression here.
 
 import { httpClient } from "../../../services/httpClient";
-import { fetchFieldAggregate, testConnection } from "./dataSourceService";
+import { fetchFieldAggregate, fetchRestPreview, testConnection } from "./dataSourceService";
 import type { SqlSourceConfig } from "./dataSourceService";
 
 jest.mock("../../../services/httpClient", () => ({
@@ -94,6 +94,20 @@ describe("dataSourceService.fetchFieldAggregate", () => {
       params: { field: "delta", op: "sum" },
     });
     expect(result).toEqual({ field: "delta", op: "sum", value: 12 });
+  });
+});
+
+describe("dataSourceService.fetchRestPreview", () => {
+  it("gives a null item as a row with no values and keeps the reply's other fields", async () => {
+    const newestObject = { key: "exports/a.json", writtenAt: "2026-12-24T06:00:00Z" };
+    mockedHttpClient.get.mockResolvedValueOnce({
+      data: { rows: [{ id: 1 }, null, 7], newestObject },
+    });
+
+    await expect(fetchRestPreview("src-1")).resolves.toEqual({
+      rows: [{ id: 1 }, {}, 7],
+      newestObject,
+    });
   });
 });
 

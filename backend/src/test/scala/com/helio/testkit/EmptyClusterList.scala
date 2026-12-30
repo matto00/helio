@@ -27,6 +27,7 @@ object EmptyClusterList {
     connectors("SqlDriverErrorCancelSpec") -> Entry(NoHelioSchema),
     connectors("SqlDriverErrorGuardSpec") -> Entry(NoHelioSchema),
     connectors("SqlHostSeamCancelSpec") -> Entry(NoHelioSchema),
+    connectors("SqlNonFiniteNumberSpec") -> Entry(NoHelioSchema),
     connectors("SqlReadHeapSpec") -> Entry(NoHelioSchema),
     connectors("SqlReadLimitSpec") -> Entry(NoHelioSchema),
     connectors("SqlReadShapesSpec") -> Entry(NoHelioSchema),
