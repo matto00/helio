@@ -1,0 +1,353 @@
+
+Running 10 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650777264-80759@example.com
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650777265-43362@example.com
+[probe] before Enter: {"sameButton":false,"focusOn":"BODY","rowsRequests":0}
+[probe] before Enter: {"sameButton":false,"focusOn":"BODY","rowsRequests":0}
+  ✘   1 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter (7.2s)
+  ✘   2 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter (7.3s)
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650784806-86794@example.com
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650784843-28863@example.com
+[probe] after Enter: {"sameButton":false,"focusOn":"BODY","rowsRequests":3}
+[probe] after Enter: {"sameButton":false,"focusOn":"BODY","rowsRequests":3}
+  ✘   3 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter (12.1s)
+  ✘   4 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter (12.1s)
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650797428-56006@example.com
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650797473-93278@example.com
+[probe] before Enter: {"sameButton":false,"focusOn":"BODY","rowsRequests":0}
+[probe] before Enter: {"sameButton":false,"focusOn":"BODY","rowsRequests":0}
+  ✘   6 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter (7.2s)
+  ✘   5 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter (7.3s)
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650805054-70308@example.com
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650805096-1959@example.com
+[probe] after Enter: {"sameButton":false,"focusOn":"BODY","rowsRequests":3}
+[probe] after Enter: {"sameButton":false,"focusOn":"BODY","rowsRequests":3}
+  ✘   7 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter (12.2s)
+  ✘   8 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter (12.2s)
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650817608-21429@example.com
+[probe] before Enter: {"sameButton":false,"focusOn":"BODY","rowsRequests":0}
+  ✘   9 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter (6.7s)
+[HEL-1300 e2e] throwaway user: hel1681-probe-1798650824683-6662@example.com
+[probe] after Enter: {"sameButton":false,"focusOn":"BODY","rowsRequests":3}
+  ✘  10 [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter (11.7s)
+userCleanup: removed 0 of 10 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 10 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter ────────────────────────────
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m3[39m
+    Received: [31m0[39m
+
+      84 |     }));
+      85 |     console.log(`[probe] ${when}: ${JSON.stringify({ ...state, rowsRequests: rows - before })}`);
+    > 86 |     expect(rows - before).toBe(3);
+         |                           ^
+      87 |     await expect(button).toBeFocused();
+      88 |   });
+      89 | }
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/zz-probe-2336.spec.ts:86:27
+
+    Error Context: ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-before-Enter-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-before-Enter-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-before-Enter-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter ─────────────────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeFocused[2m()[22m failed
+
+    Locator:  getByRole('button', { name: 'Refresh dashboard' })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeFocused" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('button', { name: 'Refresh dashboard' })[22m
+    [2m    9 × locator resolved to <button type="button" title="Refresh dashboard" aria-label="Refresh dashboard" class="dashboard-refresh-line__button">…</button>[22m
+    [2m      - unexpected value "inactive"[22m
+
+
+      85 |     console.log(`[probe] ${when}: ${JSON.stringify({ ...state, rowsRequests: rows - before })}`);
+      86 |     expect(rows - before).toBe(3);
+    > 87 |     await expect(button).toBeFocused();
+         |                          ^
+      88 |   });
+      89 | }
+      90 |
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/zz-probe-2336.spec.ts:87:26
+
+    Error Context: ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-after-Enter-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-after-Enter-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-after-Enter-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter ────────────────────────────
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m3[39m
+    Received: [31m0[39m
+
+      84 |     }));
+      85 |     console.log(`[probe] ${when}: ${JSON.stringify({ ...state, rowsRequests: rows - before })}`);
+    > 86 |     expect(rows - before).toBe(3);
+         |                           ^
+      87 |     await expect(button).toBeFocused();
+      88 |   });
+      89 | }
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/zz-probe-2336.spec.ts:86:27
+
+    Error Context: ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-before-Enter-dev-repeat1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-before-Enter-dev-repeat1/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-before-Enter-dev-repeat1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter ─────────────────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeFocused[2m()[22m failed
+
+    Locator:  getByRole('button', { name: 'Refresh dashboard' })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeFocused" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('button', { name: 'Refresh dashboard' })[22m
+    [2m    9 × locator resolved to <button type="button" title="Refresh dashboard" aria-label="Refresh dashboard" class="dashboard-refresh-line__button">…</button>[22m
+    [2m      - unexpected value "inactive"[22m
+
+
+      85 |     console.log(`[probe] ${when}: ${JSON.stringify({ ...state, rowsRequests: rows - before })}`);
+      86 |     expect(rows - before).toBe(3);
+    > 87 |     await expect(button).toBeFocused();
+         |                          ^
+      88 |   });
+      89 | }
+      90 |
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/zz-probe-2336.spec.ts:87:26
+
+    Error Context: ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-after-Enter-dev-repeat1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-after-Enter-dev-repeat1/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-after-Enter-dev-repeat1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter ────────────────────────────
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m3[39m
+    Received: [31m0[39m
+
+      84 |     }));
+      85 |     console.log(`[probe] ${when}: ${JSON.stringify({ ...state, rowsRequests: rows - before })}`);
+    > 86 |     expect(rows - before).toBe(3);
+         |                           ^
+      87 |     await expect(button).toBeFocused();
+      88 |   });
+      89 | }
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/zz-probe-2336.spec.ts:86:27
+
+    Error Context: ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-before-Enter-dev-repeat2/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-before-Enter-dev-repeat2/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-before-Enter-dev-repeat2/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter ─────────────────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeFocused[2m()[22m failed
+
+    Locator:  getByRole('button', { name: 'Refresh dashboard' })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeFocused" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('button', { name: 'Refresh dashboard' })[22m
+    [2m    9 × locator resolved to <button type="button" title="Refresh dashboard" aria-label="Refresh dashboard" class="dashboard-refresh-line__button">…</button>[22m
+    [2m      - unexpected value "inactive"[22m
+
+
+      85 |     console.log(`[probe] ${when}: ${JSON.stringify({ ...state, rowsRequests: rows - before })}`);
+      86 |     expect(rows - before).toBe(3);
+    > 87 |     await expect(button).toBeFocused();
+         |                          ^
+      88 |   });
+      89 | }
+      90 |
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/zz-probe-2336.spec.ts:87:26
+
+    Error Context: ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-after-Enter-dev-repeat2/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-after-Enter-dev-repeat2/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-after-Enter-dev-repeat2/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter ────────────────────────────
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m3[39m
+    Received: [31m0[39m
+
+      84 |     }));
+      85 |     console.log(`[probe] ${when}: ${JSON.stringify({ ...state, rowsRequests: rows - before })}`);
+    > 86 |     expect(rows - before).toBe(3);
+         |                           ^
+      87 |     await expect(button).toBeFocused();
+      88 |   });
+      89 | }
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/zz-probe-2336.spec.ts:86:27
+
+    Error Context: ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-before-Enter-dev-repeat3/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-before-Enter-dev-repeat3/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-before-Enter-dev-repeat3/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter ─────────────────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeFocused[2m()[22m failed
+
+    Locator:  getByRole('button', { name: 'Refresh dashboard' })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeFocused" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('button', { name: 'Refresh dashboard' })[22m
+    [2m    9 × locator resolved to <button type="button" title="Refresh dashboard" aria-label="Refresh dashboard" class="dashboard-refresh-line__button">…</button>[22m
+    [2m      - unexpected value "inactive"[22m
+
+
+      85 |     console.log(`[probe] ${when}: ${JSON.stringify({ ...state, rowsRequests: rows - before })}`);
+      86 |     expect(rows - before).toBe(3);
+    > 87 |     await expect(button).toBeFocused();
+         |                          ^
+      88 |   });
+      89 | }
+      90 |
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/zz-probe-2336.spec.ts:87:26
+
+    Error Context: ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-after-Enter-dev-repeat3/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-after-Enter-dev-repeat3/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-after-Enter-dev-repeat3/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter ────────────────────────────
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m3[39m
+    Received: [31m0[39m
+
+      84 |     }));
+      85 |     console.log(`[probe] ${when}: ${JSON.stringify({ ...state, rowsRequests: rows - before })}`);
+    > 86 |     expect(rows - before).toBe(3);
+         |                           ^
+      87 |     await expect(button).toBeFocused();
+      88 |   });
+      89 | }
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/zz-probe-2336.spec.ts:86:27
+
+    Error Context: ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-before-Enter-dev-repeat4/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-before-Enter-dev-repeat4/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-before-Enter-dev-repeat4/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter ────────────────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeFocused[2m()[22m failed
+
+    Locator:  getByRole('button', { name: 'Refresh dashboard' })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeFocused" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('button', { name: 'Refresh dashboard' })[22m
+    [2m    9 × locator resolved to <button type="button" title="Refresh dashboard" aria-label="Refresh dashboard" class="dashboard-refresh-line__button">…</button>[22m
+    [2m      - unexpected value "inactive"[22m
+
+
+      85 |     console.log(`[probe] ${when}: ${JSON.stringify({ ...state, rowsRequests: rows - before })}`);
+      86 |     expect(rows - before).toBe(3);
+    > 87 |     await expect(button).toBeFocused();
+         |                          ^
+      88 |   });
+      89 | }
+      90 |
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/nightly-chart-first-load/HEL-2335/e2e/zz-probe-2336.spec.ts:87:26
+
+    Error Context: ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-after-Enter-dev-repeat4/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-after-Enter-dev-repeat4/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../.concertino/scratch/HEL-2335/probe/out/zz-probe-2336-text-arrives-after-Enter-dev-repeat4/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10 failed
+    [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter ─────────────────────────────
+    [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter ──────────────────────────────
+    [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter ─────────────────────────────
+    [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter ──────────────────────────────
+    [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter ─────────────────────────────
+    [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter ──────────────────────────────
+    [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter ─────────────────────────────
+    [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter ──────────────────────────────
+    [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives before Enter ─────────────────────────────
+    [dev] › e2e/zz-probe-2336.spec.ts:15:7 › text arrives after Enter ──────────────────────────────

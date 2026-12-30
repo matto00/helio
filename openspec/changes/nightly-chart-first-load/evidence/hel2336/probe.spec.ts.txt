@@ -1,0 +1,89 @@
+import { expect, test, type Request } from "@playwright/test";
+
+import { registerAndLogin } from "./support/auth";
+import { post, seedWorld, setMotion } from "./support/motionPrimitivesSeed";
+import { waitForPanelStack } from "./support/panelGridReady";
+
+// HEL-2336 throwaway probe, never committed. The steps and assertions of hel1681's keyboard test at 375, with the answer
+// that carries the pipeline summary held and let go at one of two moments: after the button has focus and before Enter
+// (as in run 52664716500), or right after Enter (as in run 52706114036).
+test.use({ isMobile: true, hasTouch: true });
+const ROWS = /\/api\/outputs\/[^/]+\/rows/;
+const BUTTON = ".dashboard-refresh-line__button";
+
+for (const when of ["before Enter", "after Enter"] as const) {
+  test(`text arrives ${when}`, async ({ page, request }) => {
+    let release: () => void = () => undefined;
+    const released = new Promise<void>((resolve) => (release = resolve));
+    let held = 0;
+    await page.route(/\/api\/(run-reads|pipelines\/)/, async (route) => {
+      const req = route.request();
+      if (
+        (req.method() === "GET" && /\/api\/pipelines\/[^/?]+$/.test(req.url())) ||
+        (req.method() === "POST" && (req.postData() ?? "").includes('"kind":"pipeline"'))
+      ) {
+        held += 1;
+        await released;
+      }
+      await route.continue();
+    });
+    await page.setViewportSize({ width: 375, height: 812 });
+    await registerAndLogin(page, request, {
+      prefix: "hel1681",
+      displayName: "HEL-1681",
+      domain: "example.com",
+      label: "probe",
+      isolate: true,
+    });
+    await setMotion(page.request, "full");
+    const world = await seedWorld(page.request, "Pprobe");
+    await post(page.request, "/api/panels", {
+      dashboardId: world.dashboardId,
+      title: "Notes",
+      type: "markdown",
+      config: { content: "Lorem ipsum dolor sit amet." },
+    });
+    let rows = 0;
+    const inFlight = new Set<Request>();
+    page.on("request", (req) => {
+      if (ROWS.test(req.url()) && req.method() === "GET") {
+        rows += 1;
+        inFlight.add(req);
+      }
+    });
+    page.on("requestfinished", (req) => inFlight.delete(req));
+    page.on("requestfailed", (req) => inFlight.delete(req));
+    await page.goto(`/dashboards/${world.dashboardId}`);
+    await waitForPanelStack(page, 4);
+    await expect.poll(() => rows).toBeGreaterThanOrEqual(3);
+    await expect.poll(() => inFlight.size).toBe(0);
+    await expect.poll(() => held).toBeGreaterThan(0);
+    await page.route(ROWS, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      await route.continue();
+    });
+    const before = rows;
+    const button = page.getByRole("button", { name: "Refresh dashboard" });
+    const arrive = async () => {
+      release();
+      await expect(page.locator(".dashboard-refresh-line time")).toBeVisible({ timeout: 15_000 });
+    };
+    await button.focus();
+    await expect(button).toBeFocused();
+    await page.evaluate((s) => {
+      (window as unknown as { __b: Element | null }).__b = document.querySelector(s);
+    }, BUTTON);
+    if (when === "before Enter") await arrive();
+    await page.keyboard.press("Enter");
+    if (when === "after Enter") await arrive();
+    await page.waitForTimeout(2500);
+    const state = await page.evaluate(() => ({
+      sameButton: (window as unknown as { __b: Element | null }).__b?.isConnected,
+      focusOn:
+        document.activeElement?.getAttribute("aria-label") ?? document.activeElement?.tagName,
+    }));
+    console.log(`[probe] ${when}: ${JSON.stringify({ ...state, rowsRequests: rows - before })}`);
+    expect(rows - before).toBe(3);
+    await expect(button).toBeFocused();
+  });
+}
