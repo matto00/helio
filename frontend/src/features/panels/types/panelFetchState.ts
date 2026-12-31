@@ -76,6 +76,14 @@ export interface PanelPaginationState {
    *  request (`fetchPanelPage.pending`). A warm tab's window is invalidated only when its Output's
    *  `dataUpdatedAt` is later than this, so a run observed while the tab was active leaves it warm. */
   capturedAt?: number;
+  /** HEL-2258: the saved table the rows came from (the rows read's `version`). */
+  rowsVersion?: string;
+  /** HEL-2258: while a request is under way, how many rows the window will hold once it is answered. */
+  pendingRows?: number;
+  /** HEL-2258: true while the request under way is one nobody asked for (a run, a poll): it shows no busy state. */
+  background?: boolean;
+  /** HEL-2258: `background`, over a window that was last read successfully: an empty table stays on screen too. */
+  quiet?: boolean;
 }
 
 export interface PanelFetchError {

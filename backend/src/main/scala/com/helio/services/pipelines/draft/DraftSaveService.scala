@@ -9,7 +9,7 @@ import com.helio.infrastructure.persistence.pipelines.{OutputRepository, Pipelin
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.ServiceError
 import com.helio.services.patchsets.{PatchSetApplyContext, PatchSetPipelineDefinition, PatchSetTargetFingerprint, PipelineDefinitionGone}
-import com.helio.services.pipelines.{BilledNodeReads, PipelineRunService, PipelineService, PipelineServiceSupport, StepReferenceChecks}
+import com.helio.services.pipelines.{BilledNodeReads, LiveScheduleGuard, PipelineRunService, PipelineService, PipelineServiceSupport, StepReferenceChecks}
 import org.slf4j.LoggerFactory
 import slick.dbio.DBIO
 
@@ -50,6 +50,7 @@ final class DraftSaveService(
     writes, pipelineStepRepo, pipelineRootRepo, outputRepo, panelRepo, applicationRepo, auditRepo, definitionCtx, reads, hooks
   )
   private val support = new PipelineServiceSupport(pipelineStepRepo, dataSourceRepo, null)
+  private val liveGuard = new LiveScheduleGuard(pipelineRepo, pipelineStepRepo, dataSourceRepo)
 
   /** The pipeline when `user` may edit it: owner or editor grantee. Invisible is 404, a viewer 403 (never the reverse). */
   private[services] def editable(pipelineId: PipelineId, user: AuthenticatedUser): Future[Either[ServiceError, Pipeline]] =
@@ -99,6 +100,9 @@ final class DraftSaveService(
                 case Left(err)   => staleBeforeInvalid(pipelineId, req, err)
                 case Right(plan) =>
                   checkReferences(plan, pipeline, user, mode).flatMap {
+                    case Right(()) => liveGuard.check(pipeline, user, DraftLiveAddition(rows, plan))
+                    case refused   => Future.successful(refused)
+                  }.flatMap {
                     case Left(err) => staleBeforeInvalid(pipelineId, req, err)
                     case Right(()) =>
                       pipelineRepo

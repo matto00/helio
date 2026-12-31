@@ -6,7 +6,7 @@ import com.helio.api.protocols.pipelines.{CreatePipelineRootRequest, PipelineRoo
 import com.helio.api.protocols.sources.{CreateSourceRequest, SqlCreateSourceRequest, StaticDataSourceRequest}
 import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.engine.SchemaField
-import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind, PipelineId, PipelineRootId}
+import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind, Pipeline, PipelineId, PipelineRootId}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.persistence.pipelines.{OutputRepository, PipelineCycleGuard, PipelineRepository, PipelineRootRepository, PipelineStepRepository}
 
@@ -28,6 +28,21 @@ private[pipelines] final class PipelineRootWrites(
 )(implicit ec: ExecutionContext) {
 
   import support.audit
+
+  private val liveGuard = new LiveScheduleGuard(pipelineRepo, pipelineStepRepo, dataSourceRepo)
+
+  /** HEL-2258 D9: an existing source added as a root is judged by its kind, only when the caller owns it (otherwise the
+   *  normal 404 answers). An inline root can only be SQL, REST or a dataset ([[PipelineRootWrites.inlineShapeProblem]]),
+   *  all allowed, so it is not judged. */
+  private def liveRootCheck(pipeline: Pipeline, req: CreatePipelineRootRequest, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =
+    req.sourceId.map(_.trim).filter(_.nonEmpty) match {
+      case None => Future.successful(Right(()))
+      case Some(sourceId) =>
+        dataSourceRepo.findByIdOwned(DataSourceId(sourceId), user).flatMap {
+          case None     => Future.successful(Right(()))
+          case Some(ds) => liveGuard.check(pipeline, user, LiveAddition(rootKinds = Seq(ds.kind)))
+        }
+    }
 
   /** HEL-913 task 7.1a (R6 "one shape, not two"): resolves ONE `CreatePipelineRootRequest` --
    *  either branch -- down to a `DataSourceId` the caller now owns. Shared by the transactional
@@ -92,6 +107,9 @@ private[pipelines] final class PipelineRootWrites(
             if (pipeline.ownerId.value == user.id.value) Future.successful(Right(()))
             else requireEditorAccess(pipelineId, user)
           editorCheckF.flatMap {
+            case Left(err) => Future.successful(Left(err))
+            case Right(_) => liveRootCheck(pipeline, req, user)
+          }.flatMap {
             case Left(err) => Future.successful(Left(err))
             case Right(_) =>
               resolveOneRootSourceId(req, user, unit).flatMap {

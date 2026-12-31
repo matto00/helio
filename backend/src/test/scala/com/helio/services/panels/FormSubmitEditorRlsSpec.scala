@@ -212,7 +212,7 @@ class FormSubmitEditorRlsSpec extends AnyWordSpec with Matchers with BeforeAndAf
       await(ctx.withSystemContext(sql"SELECT triggered_by_user_id::text FROM pipeline_auto_run_debounce WHERE pipeline_id = ${s.pipelineId}".as[Option[String]].head)) shouldBe Some(editor.value)
 
       Thread.sleep(100)
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
 
       val runs = await(ctx.withSystemContext(
         sql"""SELECT triggered_by_user_id::text, trigger_source FROM pipeline_runs WHERE pipeline_id = ${s.pipelineId}""".as[(Option[String], String)]

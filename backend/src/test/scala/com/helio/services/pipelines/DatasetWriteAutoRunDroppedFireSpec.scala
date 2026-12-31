@@ -192,7 +192,7 @@ class DatasetWriteAutoRunDroppedFireSpec extends AnyWordSpec with Matchers with 
       await(newTriggerService(debounceSeconds = 2L).triggerAutoRun(dsId, AuthenticatedUser(owner), t0))
 
       clock.set(t0.plusSeconds(3))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 1
       debounceRowExists(pid) shouldBe true
       // Kept pending untouched: un-claimed, still due, no retry consumed.
@@ -200,19 +200,19 @@ class DatasetWriteAutoRunDroppedFireSpec extends AnyWordSpec with Matchers with 
 
       // A later tick still finds the run in flight: still pending, still no second run.
       clock.set(t0.plusSeconds(10))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 1
       debounceRowExists(pid) shouldBe true
 
       completeRun(active, t0.plusSeconds(11))
       clock.set(t0.plusSeconds(12))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 2
       debounceRowExists(pid) shouldBe false
 
       // Nothing left to fire.
       clock.set(t0.plusSeconds(20))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 2
     }
 
@@ -231,7 +231,7 @@ class DatasetWriteAutoRunDroppedFireSpec extends AnyWordSpec with Matchers with 
       await(newTriggerService(debounceSeconds = 2L).triggerAutoRun(dsId, AuthenticatedUser(owner), t0))
 
       clock.set(t0.plusSeconds(3))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 0
       debounceRowExists(pid) shouldBe true
       // Re-armed for the rejection's Retry-After (the window remainder: 57 s from t0+3).
@@ -239,13 +239,13 @@ class DatasetWriteAutoRunDroppedFireSpec extends AnyWordSpec with Matchers with 
 
       // Still inside the saturated window, before the Retry-After elapsed: no attempt, row kept.
       clock.set(t0.plusSeconds(30))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 0
       debounceRowExists(pid) shouldBe true
 
       // The window has reset: exactly one run.
       clock.set(t0.plusSeconds(61))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 1
       debounceRowExists(pid) shouldBe false
     }
@@ -266,7 +266,7 @@ class DatasetWriteAutoRunDroppedFireSpec extends AnyWordSpec with Matchers with 
       rateCount(owner) shouldBe 0
 
       clock.set(t0.plusSeconds(3))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 0
       debounceRowExists(pid) shouldBe true
       // The rejected attempt must not have consumed one of the owner's rate slots.
@@ -276,7 +276,7 @@ class DatasetWriteAutoRunDroppedFireSpec extends AnyWordSpec with Matchers with 
 
       completeRun(run1, t0.plusSeconds(4))
       clock.set(t0.plusSeconds(20))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 1
       debounceRowExists(pid) shouldBe false
     }
@@ -295,7 +295,7 @@ class DatasetWriteAutoRunDroppedFireSpec extends AnyWordSpec with Matchers with 
       // Attempts 1..3 are re-armed; each fire lands >= Retry-After after the previous rejection.
       for (attempt <- 1 to 3) {
         clock.set(t0.plusSeconds(100L * attempt))
-        await(scheduler.tick())
+        await(scheduler.tickAndAwaitRuns())
         withClue(s"after attempt $attempt: ") {
           runCount(pid) shouldBe 0
           debounceRowExists(pid) shouldBe true
@@ -305,20 +305,20 @@ class DatasetWriteAutoRunDroppedFireSpec extends AnyWordSpec with Matchers with 
 
       // The 4th rejection finds the allowance spent: the row is gone.
       clock.set(t0.plusSeconds(400))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 0
       debounceRowExists(pid) shouldBe false
 
       // Later ticks do nothing.
       clock.set(t0.plusSeconds(500))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 0
       debounceRowExists(pid) shouldBe false
 
       // A FRESH write after the drop starts a new row; one attempt later it is re-armed at count 1 ...
       await(triggerService.triggerAutoRun(dsId, AuthenticatedUser(owner), t0.plusSeconds(600)))
       clock.set(t0.plusSeconds(700))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       debounceState(pid)._3 shouldBe 1
 
       // ... and a further fresh write landing while the row is STILL re-armed at count 1 resets the allowance to 0
@@ -342,11 +342,11 @@ class DatasetWriteAutoRunDroppedFireSpec extends AnyWordSpec with Matchers with 
       await(newTriggerService(debounceSeconds = 2L).triggerAutoRun(dsId, AuthenticatedUser(owner), t0))
 
       clock.set(t0.plusSeconds(3))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       debounceState(pid) shouldBe ((t0.plusSeconds(4), None, 1))
 
       // A second tick at the SAME instant must not claim it again (the row is not due until t0+4).
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 0
       debounceState(pid) shouldBe ((t0.plusSeconds(4), None, 1))
     }
@@ -365,19 +365,19 @@ class DatasetWriteAutoRunDroppedFireSpec extends AnyWordSpec with Matchers with 
 
       for (sec <- Seq(5L, 10L, 15L)) {
         clock.set(t0.plusSeconds(sec))
-        await(scheduler.tick())
+        await(scheduler.tickAndAwaitRuns())
         withClue(s"tick at +${sec}s, run still in flight: ") { runCount(pid) shouldBe 1 }
       }
       debounceRowExists(pid) shouldBe true
 
       completeRun(active, t0.plusSeconds(16))
       clock.set(t0.plusSeconds(20))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 2
       debounceRowExists(pid) shouldBe false
 
       clock.set(t0.plusSeconds(40))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 2
     }
   }

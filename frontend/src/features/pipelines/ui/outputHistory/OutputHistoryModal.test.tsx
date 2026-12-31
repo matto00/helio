@@ -156,6 +156,28 @@ describe("OutputHistoryModal (HEL-1277)", () => {
       expect(screen.queryByText(/no longer present/)).toBeNull();
     });
 
+    it("says why a live run's point has no rows (HEL-2258)", async () => {
+      render([point("a", NEW_AT, { triggerSource: "live" }), point("b", OLD_AT)]);
+      expect(
+        await screen.findByText("Live runs keep only their numbers, not their rows."),
+      ).toBeInTheDocument();
+      expect(screen.queryByText(/Rows weren.t stored for this run/)).toBeNull();
+      expect(fetchRows).not.toHaveBeenCalled();
+    });
+
+    it("says why rows can't be compared with a live run's point (HEL-2258)", async () => {
+      fetchRows.mockResolvedValue({ rows: [{ a: 1 }], rowCount: 1 });
+      render([
+        point("a", NEW_AT, { hasPayload: true }),
+        point("b", OLD_AT, { triggerSource: "live" }),
+      ]);
+      expect(
+        await screen.findByText(
+          "Row comparison unavailable — live runs keep only their numbers, not their rows.",
+        ),
+      ).toBeInTheDocument();
+    });
+
     it("highlights new-or-changed rows, counts rows no longer present, and survives a sort", async () => {
       fetchRows.mockImplementation(async (_o, pointId) =>
         pointId === "a"

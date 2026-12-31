@@ -91,19 +91,21 @@ class NodeSnapshotVersionsSpec extends AnyWordSpec with Matchers with OptionValu
     sqlu"""UPDATE node_snapshots SET data = '{"team":"brand-new"}' WHERE pipeline_id = ${s.pipeline} AND row_index = 3"""
 
   "the write of saved rows" should {
-    "give them a new version every time, and roll it back with them" in {
+    "give them a new version when they change, keep it when they do not, and roll it back with them" in {
       val repo = new Instance()
       val s    = seed()
       version(s) shouldBe None
       await(write(repo, s, rows(2)))
       val first = version(s).value
       await(write(repo, s, rows(2)))
+      version(s) shouldBe Some(first) // HEL-2258 D14: equal rows write nothing
+      await(write(repo, s, rows(4)))
       val second = version(s).value
       second should not be first
 
       an[IllegalStateException] shouldBe thrownBy(await(write(repo, s, rows(5), DBIO.failed(new IllegalStateException("boom")))))
       version(s) shouldBe Some(second)
-      distinct(repo, s) shouldBe 2
+      distinct(repo, s) shouldBe 4
     }
   }
 
@@ -130,6 +132,21 @@ class NodeSnapshotVersionsSpec extends AnyWordSpec with Matchers with OptionValu
       distinct(repo, s) shouldBe 2 // stale: nothing says the rows changed
       await(db.run(changeOneRow(s).andThen(NodeSnapshotVersions.raise(s.pipeline, None, Some(s.root))).transactionally))
       distinct(repo, s) shouldBe 3
+    }
+
+    "be worked out again after a write that changes one row of a step node in place" in {
+      val repo = new Instance()
+      val s    = seed()
+      val step = UUID.randomUUID().toString
+      def ids  = await(db.run(sql"SELECT id FROM node_snapshots WHERE node_step_id = $step ORDER BY row_index".as[Long]))
+      def put(values: Seq[JsObject]) = await(repo.overwriteRows(s.pipeline, Some(step), values, None))
+      def count = await(repo.distinctValueCountCapped(s.pipeline, Some(step), None, "team", 51))
+      put(rows(2))
+      val before = ids
+      count shouldBe 2
+      put(rows(2).updated(3, JsObject("team" -> JsString("brand-new"))))
+      ids shouldBe before
+      count shouldBe 3
     }
 
     "see a write made on another instance" in {

@@ -235,9 +235,9 @@ export interface PagingStopRecord {
   path?: string;
 }
 
-/** Every value the backend writes as a run's trigger source (`TriggerSource` in `PipelineRunService.scala`); the run-record
- *  schema's `triggerSource` enum lists the same four (held by `runHistory.contract.test.ts`). */
-export const TRIGGER_SOURCES = ["manual", "scheduled", "external", "auto-run"] as const;
+/** Every value the backend writes as a run's trigger source (`TriggerSource.scala`); the run-record
+ *  schema's `triggerSource` enum lists the same five (held by `runHistory.contract.test.ts`). */
+export const TRIGGER_SOURCES = ["manual", "scheduled", "external", "auto-run", "live"] as const;
 export type TriggerSource = (typeof TRIGGER_SOURCES)[number];
 
 export interface PipelineRunRecord {

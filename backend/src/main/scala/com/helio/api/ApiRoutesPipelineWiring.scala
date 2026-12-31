@@ -34,7 +34,7 @@ import com.helio.domain.history.PayloadHistoryConfig
 import com.helio.domain.util.SystemClock
 import com.helio.infrastructure.persistence.auth.{ConnectorCredentialRepository, UserRepository}
 import com.helio.infrastructure.persistence.assistant.AssistantDailyUsageRepository
-import com.helio.infrastructure.persistence.pipelines.{BinaryRefRepository, OutputHistoryRepository, OutputInsightRepository, PipelineAutoRunDebounceRepository, PipelineRepository, PipelineRunGuardRepository, PipelineRunRepository, PipelineStepRepository}
+import com.helio.infrastructure.persistence.pipelines.{BinaryRefRepository, OutputHistoryRepository, OutputInsightRepository, PipelineAutoRunDebounceRepository, PipelineRepository, PipelineRunGuardRepository, PipelineRunRepository, PipelineScheduleRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.sources.{DataSourceRepository, StoredObjectDeletionRepository}
 import com.helio.infrastructure.persistence.DbContext
@@ -83,7 +83,9 @@ private[api] final class ApiRoutesPipelineWiring(
     draftPreviewEngine: Option[InProcessPipelineEngine],
     webhookSettings: WebhookIngestSettings,
     twitchSettings: TwitchSettings,
-    log: Logger
+    log: Logger,
+    // HEL-2258: nullable like `ApiRoutes`'s; the panel status and Output reads mark live pipelines with it.
+    pipelineScheduleRepo: PipelineScheduleRepository
 )(implicit system: ActorSystem[_]) {
 
   import core._
@@ -278,7 +280,8 @@ private[api] final class ApiRoutesPipelineWiring(
     // HEL-1739: a successful real run cancels the pending dataset-write auto-run of the writes it read.
     autoRunDebounceRepo = autoRunDebounceRepo,
     // HEL-1743 D1: renders a pipeline's `on_run` insights after a real run's `succeeded` event, outside the writes chain.
-    insightTrigger = insightRenderService
+    insightTrigger = insightRenderService,
+    liveSchedules = pipelineScheduleRepo // HEL-2258 D16
   )
   // HEL-906: /api/pipelines/:id/outputs and /api/outputs/:id.
   // HEL-947: moved below `pipelineRunService`'s own definition (was previously constructed
@@ -307,8 +310,11 @@ private[api] final class ApiRoutesPipelineWiring(
       new ProvenanceService(outputRepo, pipelineRepo, pipelineStepRepo, pipelineRootRepo, dataSourceRepo, runRepo, nodeSnapshotRepo)
     )
   // HEL-1786: dashboard-scoped panel status (freshness, run-finish trigger, data-invalid) for dashboard grantees.
+  // HEL-2258 D10/D12: absent in fixtures without a schedule repository. Declared BEFORE its first reader (a later val
+  // would still be null).
+  private[api] val liveSchedulesOpt: Option[PipelineScheduleRepository] = Option(pipelineScheduleRepo)
   private[api] val dashboardPanelStatusService =
-    new DashboardPanelStatusService(panelRepo, outputRepo, pipelineRepo, pipelineRunRepo, resolvedOutputHistoryRepo, provenanceServiceOpt)
+    new DashboardPanelStatusService(panelRepo, outputRepo, pipelineRepo, pipelineRunRepo, resolvedOutputHistoryRepo, provenanceServiceOpt, liveSchedulesOpt)
   // HEL-383: atomic pipeline-proposal apply — composes sourceService/
   // dataSourceService/pipelineService/pipelineRunService/dataTypeService,
   // all already constructed above, plus dataSourceRepo/dataTypeRepo for the

@@ -212,3 +212,12 @@
 .run-history-modal__paging-stop .truncated-row-count-badge {
   margin-left: 0;
 }
+
+/* HEL-2258: full-strength text on the success tint in a solid success outline: apart from the muted manual badge, and
+   from the run-status chip beside it, which has coloured text and no outline. (At the end of the file: the token audit's
+   baseline is keyed by line.) */
+.run-history-modal__trigger--live {
+  color: var(--app-text);
+  border-color: var(--app-success);
+  background: var(--app-success-surface);
+}

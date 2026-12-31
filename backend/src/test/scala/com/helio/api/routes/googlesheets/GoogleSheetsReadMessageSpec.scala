@@ -97,9 +97,9 @@ class GoogleSheetsReadMessageSpec extends AnyWordSpec with Matchers with GoogleS
         new PipelineRunRepository(ctx)(ec), api.pipelineRunService, later
       )(ec)
       // The first pass arms a new schedule's next fire time; the second, two hours on, is past it and runs the pipeline.
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       later.set(later.now().plusSeconds(7200))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       storedErrors(r.pipelineId) shouldBe Seq(s"""Source "${r.sourceName}": $Reconnect""")
     }
 

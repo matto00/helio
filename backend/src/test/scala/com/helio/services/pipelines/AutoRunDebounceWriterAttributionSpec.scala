@@ -155,7 +155,7 @@ class AutoRunDebounceWriterAttributionSpec extends AnyWordSpec with Matchers wit
       val owner = seedUser(); val editor = seedUser()
       val pid = seedPipeline(owner)
       await(debounceRepo.upsertDebounce(pid, Instant.now().minusSeconds(1), editor))
-      await(newScheduler().tick())
+      await(newScheduler().tickAndAwaitRuns())
       autoRunRows(pid) shouldBe Vector((Some(editor.value), true))
       await(db.run(sql"SELECT owner_id::text FROM pipelines WHERE id = ${pid.value}".as[String].head)) shouldBe owner.value
     }
@@ -165,7 +165,7 @@ class AutoRunDebounceWriterAttributionSpec extends AnyWordSpec with Matchers wit
       val owner = seedUser()
       val pid = seedPipeline(owner)
       await(db.run(sqlu"INSERT INTO pipeline_auto_run_debounce (pipeline_id, fire_at) VALUES (${pid.value}, now() - interval '1 second')"))
-      await(newScheduler().tick())
+      await(newScheduler().tickAndAwaitRuns())
       autoRunRows(pid) shouldBe Vector((Some(owner.value), true))
     }
   }

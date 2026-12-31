@@ -28,7 +28,7 @@ const EMPTY_CONTROLS: OutputControlSpec[] = [];
 
 export interface PanelFullscreenOverlayProps extends Omit<
   PanelDataResult,
-  "isRefreshing" | "queueRefresh"
+  "isRefreshing" | "isSlowRefresh" | "backgroundRefresh" | "queueRefresh"
 > {
   panel: Panel;
   open: boolean;

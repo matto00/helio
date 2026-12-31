@@ -7,6 +7,26 @@
       "warnFailed": 0
     },
     "completedAt": "{{TIMESTAMP}}",
+    "id": "{{RUN_live}}",
+    "pipelineId": "{{PIPELINE_1}}",
+    "rowCount": 1,
+    "startedAt": "{{TIMESTAMP}}",
+    "status": "succeeded",
+    "triggerSource": "live",
+    "truncation": {
+      "pagingStops": [],
+      "reads": [],
+      "truncated": false
+    }
+  },
+  {
+    "assertions": {
+      "errorFailed": 0,
+      "failures": [],
+      "passed": 0,
+      "warnFailed": 0
+    },
+    "completedAt": "{{TIMESTAMP}}",
     "id": "{{RUN_auto-run}}",
     "pipelineId": "{{PIPELINE_1}}",
     "rowCount": 3,

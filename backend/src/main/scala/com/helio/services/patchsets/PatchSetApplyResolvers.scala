@@ -256,6 +256,7 @@ private[patchsets] object PatchSetResolverSupport {
     case ServiceError.BadRequest(msg)          => ServiceError.BadRequest(s"edit $index: $msg")
     case ServiceError.NotFound(msg)            => ServiceError.NotFound(s"edit $index: $msg")
     case ServiceError.Forbidden(msg)           => ServiceError.Forbidden(s"edit $index: $msg")
+    case ServiceError.LiveScheduleRefused(msg) => ServiceError.LiveScheduleRefused(s"edit $index: $msg")
     case other                                 => other
   }
 

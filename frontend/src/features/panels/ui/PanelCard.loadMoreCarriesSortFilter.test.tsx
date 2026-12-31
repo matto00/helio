@@ -162,9 +162,10 @@ describe("PanelCard — 'Load more' carries the active sort/filter (HEL-1027 AC 
 
     // The "Load more" (page 1) request must carry the SAME sort the page-0 window used —
     // never a bare unsorted/unfiltered request.
+    // HEL-2258: it starts after the 200 loaded rows (it asked for offset 50 and repeated rows).
     expect(mockGetOutputRows).toHaveBeenCalledWith(
       "output-1",
-      50,
+      200,
       50,
       { column: "revenue", direction: "asc" },
       undefined,

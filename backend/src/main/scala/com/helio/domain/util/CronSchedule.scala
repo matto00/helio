@@ -73,6 +73,14 @@ object CronSchedule {
       matchesField(fields(3), zdt.getMonthValue, fieldBounds(3)) &&
       matchesField(fields(4), zdt.getDayOfWeek.getValue % 7, fieldBounds(4))
 
+  /** Whether all five fields match every value they can take, so the expression fires every minute. */
+  def matchesEveryMinute(expression: String): Boolean = {
+    val fields = expression.trim.split("\\s+")
+    fields.length == 5 && fields.zip(fieldBounds).forall { case (field, bounds) =>
+      (bounds._1 to bounds._2).forall(matchesField(field, _, bounds))
+    }
+  }
+
   private def matchesField(field: String, value: Int, bounds: (Int, Int)): Boolean =
     field.split(",").exists(matchesToken(_, value, bounds))
 

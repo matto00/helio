@@ -3,7 +3,7 @@ package com.helio.api.routes.pipelines
 import com.helio.api.JsonProtocols
 import com.helio.domain.model.{AuthenticatedUser, UserId}
 import com.helio.infrastructure.persistence.pipelines.PipelineScheduleRepository
-import com.helio.services.pipelines.PipelineScheduleService
+import com.helio.testsupport.LiveScheduleServices
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.testkit.HelioRouteTest
 import com.helio.testsupport.{SharedPipelineSeeds => Seeds}
@@ -38,7 +38,7 @@ class PipelineScheduleSharedListBypassRlsSpec
     val ec  = routeEc
     val ctx = new DbContext(db, db)(ec)
     new PipelineScheduleRoutes(
-      new PipelineScheduleService(new PipelineScheduleRepository(ctx)(ec), pipelineRepo)(ec), user)(ec).routes
+      LiveScheduleServices(ctx, new PipelineScheduleRepository(ctx)(ec), pipelineRepo)(ec), user)(ec).routes
   }
 
   private def names(user: AuthenticatedUser, query: String): Set[String] =

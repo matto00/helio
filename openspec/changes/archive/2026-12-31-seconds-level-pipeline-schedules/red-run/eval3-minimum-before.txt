@@ -1,0 +1,192 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=PipelineScheduleDialog.live --maxWorkers=2
+
+FAIL src/features/pipelines/ui/schedule/PipelineScheduleDialog.live.test.tsx
+  ● PipelineScheduleDialog live schedules › names the server's minimum, not the built-in one, for a former interval below it
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      To run it faster again, save an interval of 10 seconds or more.
+    Received:
+      Slowed to every 1m. It was every 7s.It was too fast.To run it faster again, fix that, then save the interval you want.
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<dialog[39m
+            [33maria-label[39m=[32m"Pipeline schedule"[39m
+            [33mclass[39m=[32m"ui-modal ui-modal--sm"[39m
+            [33mopen[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-modal__inner"[39m
+            [36m>[39m
+              [36m<header[39m
+                [33mclass[39m=[32m"ui-modal__header"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ui-modal__header-text"[39m
+                [36m>[39m
+                  [36m<h2[39m
+                    [33maria-live[39m=[32m"polite"[39m
+                    [33mclass[39m=[32m"ui-modal__title"[39m
+                    [33mtabindex[39m=[32m"-1"[39m
+                  [36m>[39m
+                    [0mEdit schedule[0m
+                  [36m</h2>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"ui-modal__description"[39m
+                  [36m>[39m
+                    [0mChoose when this pipeline should run automatically.[0m
+                  [36m</p>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Close"[39m
+                  [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+                  [33mtitle[39m=[32m"Close"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-x"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"16"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"16"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M18 6 6 18"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m6 6 12 12"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</span>[39m
+                [36m</button>[39m
+              [36m</header>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-modal__body"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"pipeline-schedule-dialog"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"pipeline-schedule-dialog__field"[39m
+                  [36m>[39m
+                    [36m<label[39m
+                      [33mclass[39m=[32m"pipeline-schedule-dialog__label"[39m
+                      [33mfor[39m=[32m"_r_17_"[39m
+                    [36m>[39m
+                      [0mSchedule kind[0m
+                    [36m</label>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"ui-select"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        [33maria-controls[39m=[32m"_r_18_-listbox"[39m
+                        [33maria-expanded[39m=[32m"false"[39m
+                        [33maria-haspopup[39m=[32m"listbox"[39m
+                        [33maria-label[39m=[32m"Schedule kind"[39m
+                        [33mclass[39m=[32m"ui-select__trigger"[39m
+                        [33mid[39m=[32m"_r_17_"[39m
+                        [33mrole[39m=[32m"combobox"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                        [36m>[39m
+                          [0mInterval[0m
+                        [36m</span>[39m
+                        [36m<svg[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                          [33mfill[39m=[32m"none"[39m
+                          [33mheight[39m=[32m"14"[39m
+                          [33mstroke[39m=[32m"currentColor"[39m
+                          [33mstroke-linecap[39m=[32m"round"[39m
+                          [33mstroke-linejoin[39m=[32m"round"[39m
+                          [33mstroke-width[39m=[32m"2"[39m
+                          [33mviewBox[39m=[32m"0 0 24 24"[39m
+                          [33mwidth[39m=[32m"14"[39m
+                          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                        [36m>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                          [36m/>[39m
+                        [36m</svg>[39m
+                      [36m</button>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"pipeline-schedule-dialog__notice"[39m
+                    [33mrole[39m=[32m"status"[39m
+                  [36m>[39m
+                    [36m<p>[39m
+                      [36m<strong>[39m
+                        [0mSlowed to every 1m.[0m
+                      [36m</strong>[39m
+                      [0m It was every 7s.[0m
+                    [36m</p>[39m
+                    [36m<p>[39m
+                      [0mIt was too fast.[0m
+                    [36m</p>[39m
+                    [36m<p>[39m
+                      [0mTo run it faster again, fix that, then save the interval you want.[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"pipeline-schedule-dialog__field"[39m
+                  [36m>[39m
+                    [36m<label[39m
+                      [33mclass[39m=[32m"pipeline-schedule-dialog__label"[39m
+                      [33mfor[39m=[32m"schedule-interval-value"[39m
+                    [36m>[39m
+                      [0mRun every[0m
+                    [36m</label>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"pipeline-schedule-dialog__interval-row"[39m
+                    [36m>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Interval number"[39m
+                        [33mclass[39m=[32m"ui-input"[39m
+                        [33mid[39m=[32m"schedule-interval-value"[39m
+                        [33mmin[39m=[32m"1"[39m
+                        [33mtype[39m=[32m"number"[39m
+                        [33mvalue[39m=[32m"1"[39m
+                      [36m/>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"ui-select"[39m
+                      [36m>...
+
+      172 |     );
+      173 |     await waitFor(() =>
+    > 174 |       expect(screen.getByRole("status")).toHaveTextContent(
+          |                                          ^
+      175 |         "To run it faster again, save an interval of 10 seconds or more.",
+      176 |       ),
+      177 |     );
+
+      at src/features/pipelines/ui/schedule/PipelineScheduleDialog.live.test.tsx:174:42
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 13 passed, 14 total
+Snapshots:   0 total
+Time:        2.09 s
+Ran all test suites matching PipelineScheduleDialog.live.

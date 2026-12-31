@@ -43,7 +43,10 @@ existing one, owner-scoped to the pipeline. When replacing an existing schedule,
 SHALL be reset to unset if `kind`, `expression`, or `timezone` differs from the existing row's
 value (so the scheduler runtime recomputes it from the new cadence on its next tick, without
 firing an extra run purely because of the edit); if none of those three fields changed, the
-existing `next_run_at` SHALL be preserved.
+existing `next_run_at` SHALL be preserved. A replace SHALL NOT undo a `next_run_at` the scheduler set after the request read the
+schedule. An enabled interval schedule under 60 seconds is a live schedule and SHALL also pass the rules of `live-pipeline-schedules`:
+faster than 5 seconds is `400`; a pipeline or account that may not have one is `409` with code `LIVE_SCHEDULE_NOT_ALLOWED`. The response
+of `GET` and `PUT` MAY carry `slowedFrom` and `slowedReason`, both absent unless the system set the schedule to one minute.
 
 #### Scenario: Successful create
 - **WHEN** `PUT /api/pipelines/:id/schedule` is called for a pipeline owned by the caller with a
@@ -92,6 +95,14 @@ existing `next_run_at` SHALL be preserved.
   with a computed `next_run_at`, and the request's `kind`, `expression`, and `timezone` all match
   the existing schedule's values (e.g. only `enabled` differs)
 - **THEN** the replaced schedule's `next_run_at` is unchanged from its prior value
+
+#### Scenario: Too fast
+- **WHEN** `PUT /api/pipelines/:id/schedule` is called with an enabled `2s` interval
+- **THEN** the response is 400, names 5 seconds as the fastest interval, and nothing is stored
+
+#### Scenario: Claim during an edit
+- **WHEN** the scheduler claims an occurrence between the read and the write of a `PUT` that keeps the cadence
+- **THEN** that occurrence does not run a second time
 
 ### Requirement: Delete pipeline schedule
 The backend SHALL expose `DELETE /api/pipelines/:id/schedule`, owner-scoped to the pipeline. An editor or viewer

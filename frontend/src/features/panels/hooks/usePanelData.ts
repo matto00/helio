@@ -5,7 +5,9 @@ import { fetchPanelPage } from "../state/panelsSlice";
 import { CROSS_FILTER_EQ_REJECTED } from "../state/panelThunks";
 import { getOutputId } from "../state/panelNarrowing";
 import { getKnownOutputKind } from "../state/outputMetaCache";
-import { isPendingFor, isReusable, type RowsQuery } from "../state/panelRowsReuse";
+import { isPendingFor, isReusable, normalizeQuery, type RowsQuery } from "../state/panelRowsReuse";
+import { MAX_KEPT_ROWS, ROWS_PAGE } from "../state/panelRowsWindow";
+import { useLasted } from "./useLasted";
 import {
   consumeRestoreMarker,
   hasRestoreMarker,
@@ -20,6 +22,9 @@ import { recordsToPanelRows } from "../ui/outputRenderInputs";
 import { replayableQuery } from "./panelQueryReplay";
 import type { PanelDataResult, UsePanelDataOptions } from "./usePanelDataTypes";
 import { useRefreshQueue } from "./useRefreshQueue";
+
+/** HEL-2258: how long a refresh nobody asked for runs before the card says it is waiting. */
+const SLOW_REFRESH_MS = 1_000;
 
 // The result and options types moved to `usePanelDataTypes.ts` (file-length split); still importable from here.
 export type { PanelDataResult, UsePanelDataOptions } from "./usePanelDataTypes";
@@ -63,9 +68,11 @@ export function usePanelData(
     ownershipSkippedKey,
     queuedRef,
     ownRequestIdRef,
+    backgroundRef,
     queued,
     setQueued,
     refresh,
+    backgroundRefresh,
     queueRefresh,
     drain,
     dropQueued,
@@ -215,27 +222,41 @@ export function usePanelData(
     // HEL-1783: this mount is fetching, so a restored window's one-shot reuse right is spent.
     if (mountOwnership !== undefined) consumeRestoreMarker(panel.id);
 
+    const sent: RowsQuery = {
+      outputId,
+      sort: replay?.sort,
+      filter: explicit
+        ? controlFilterOpsKey
+          ? { ops: controlFilterOps }
+          : undefined
+        : replay?.filter,
+      crossFilterEq: explicit ? crossFilterEq : (replay?.crossFilterEq ?? null),
+    };
+    const background = fullReplay && backgroundRef.current;
+    if (!fullReplay) backgroundRef.current = false;
+    // HEL-2258: a refresh reads as many rows as were loaded (up to 1,000); a changed query starts at the first page.
+    const loaded = (liveEntry?.isLoadingMore ? liveEntry.pendingRows : liveEntry?.rows.length) ?? 0;
+    const keep =
+      fullReplay &&
+      loaded > ROWS_PAGE &&
+      loaded <= MAX_KEPT_ROWS &&
+      normalizeQuery(liveEntry?.lastQuery) === normalizeQuery(sent);
     const request = dispatch(
       fetchPanelPage({
         panelId: panel.id,
         dashboardId: panel.dashboardId,
-        outputId,
+        ...sent,
         page: 0,
-        pageSize: 200,
-        sort: replay?.sort,
-        filter: explicit
-          ? controlFilterOpsKey
-            ? { ops: controlFilterOps }
-            : undefined
-          : replay?.filter,
-        crossFilterEq: explicit ? crossFilterEq : (replay?.crossFilterEq ?? null),
+        pageSize: ROWS_PAGE,
+        rowCount: keep ? loaded : undefined,
         // HEL-2276 D10: only the refresh path's read may be joined.
         refresh: fullReplay,
+        background,
       }),
     );
     // HEL-1738 D3 -- the queued refresh's request is now pending (`isLoadingMore` true), so the
     // `queued` bridge is no longer needed.
-    if (!queuedRef.current) setQueued(false);
+    if (!queuedRef.current) setQueued(null);
     // The request whose settlement may drain the queue: this one, or the CROSS_FILTER retry below.
     let lastRequestId = request.requestId;
     ownRequestIdRef.current = lastRequestId;
@@ -258,11 +279,12 @@ export function usePanelData(
                 dashboardId: panel.dashboardId,
                 outputId,
                 page: 0,
-                pageSize: 200,
+                pageSize: ROWS_PAGE,
                 sort: replay?.sort,
                 filter: replay?.filter,
                 crossFilterEq: null,
                 refresh: fullReplay,
+                background,
               }),
             );
             lastRequestId = retry.requestId;
@@ -306,6 +328,17 @@ export function usePanelData(
   const columns = paginationEntry?.columns;
   const { headers, rawRows } = useMemo(() => recordsToPanelRows(rows, columns), [rows, columns]);
 
+  // HEL-1738 D3 -- `queued` bridges the gap between the in-flight request settling and the queued one pending.
+  // HEL-2258: only a request a person is waiting for is busy; a run's or a poll's shows only once it is slow.
+  const pending = paginationEntry?.isLoadingMore ?? false;
+  const isRefreshing = (pending && !paginationEntry?.background) || queued === "person";
+  const isSlowRefresh = useLasted(
+    currentFetchKey !== null &&
+      !isRefreshing &&
+      (queued === "background" || (pending && paginationEntry?.background === true)),
+    SLOW_REFRESH_MS,
+  );
+
   if (!currentFetchKey) {
     return {
       data: null,
@@ -319,25 +352,24 @@ export function usePanelData(
       paginationRows: null,
       rowsTruncated: false,
       refresh,
+      backgroundRefresh,
       queueRefresh,
       isRefreshing: false,
+      isSlowRefresh: false,
     };
   }
 
   const error = errorForKey?.key === currentFetchKey ? errorForKey.message : null;
   const errorKind = errorForKey?.key === currentFetchKey ? errorForKey.kind : null;
-  const isLoading =
-    paginationEntry == null || (paginationEntry.isLoadingMore === true && rows.length === 0);
-  const noData =
-    paginationEntry != null && !paginationEntry.isLoadingMore && rows.length === 0 && !error;
+  // HEL-2258: a background refresh of an empty table keeps saying it is empty.
+  const loading = pending && !paginationEntry?.quiet;
+  const isLoading = paginationEntry == null || (loading && rows.length === 0);
+  const noData = paginationEntry != null && !loading && rows.length === 0 && !error;
   // HEL-946 Bug C(2) -- defaults to `true` (materialized) before the fetch
   // resolves, so `neverMaterialized` never fires spuriously while loading;
   // `paginationEntry.materialized` only becomes meaningful once `noData` is
   // also true.
   const neverMaterialized = noData && paginationEntry?.materialized === false;
-  // HEL-1738 D3 -- `queued` bridges the gap between the in-flight request settling and the queued one pending.
-  const isRefreshing = (paginationEntry?.isLoadingMore ?? false) || queued;
-
   return {
     data: null,
     rawRows,
@@ -351,7 +383,9 @@ export function usePanelData(
     columns,
     rowsTruncated: paginationEntry?.hasMore ?? false,
     refresh,
+    backgroundRefresh,
     queueRefresh,
     isRefreshing,
+    isSlowRefresh,
   };
 }

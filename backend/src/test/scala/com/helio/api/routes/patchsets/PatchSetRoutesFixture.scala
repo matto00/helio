@@ -25,6 +25,7 @@ import com.helio.services.patchsets.{PatchSetApplyService, PatchSetPreviewServic
 import com.helio.services.pipelines.{PipelineScheduleService, PipelineService}
 import com.helio.services.sources.DataSourceService
 import com.helio.testkit.{HelioRouteTest, TempDirectorySupport, VerifiedEmbeddedPostgres}
+import com.helio.testsupport.LiveScheduleServices
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
@@ -105,7 +106,7 @@ abstract class PatchSetRoutesFixture
     dataSourceService = new DataSourceService(dataSourceRepo, fileSystem)
     pipelineService   = new PipelineService(pipelineRepo, pipelineStepRepo, dataSourceRepo, outputRepo = outputRepo, pipelineRootRepo = new PipelineRootRepository(ctx))
     alertRuleService  = new AlertRuleService(new AlertRuleRepository(ctx), outputRepo)(routeEc)
-    scheduleService   = new PipelineScheduleService(new PipelineScheduleRepository(ctx)(routeEc), pipelineRepo)(routeEc)
+    scheduleService   = LiveScheduleServices(ctx, new PipelineScheduleRepository(ctx)(routeEc), pipelineRepo)(routeEc)
     patchSetApplyService = new PatchSetApplyService(
       panelService, dashboardService, dataSourceService, pipelineService,
       panelRepo, dashboardRepo, dataSourceRepo, pipelineRepo, pipelineStepRepo,

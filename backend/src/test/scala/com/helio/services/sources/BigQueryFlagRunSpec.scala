@@ -144,7 +144,7 @@ class BigQueryFlagRunSpec extends AnyWordSpec with Matchers with BigQueryStub {
       val past = Instant.now().minusSeconds(60)
       await(schedules.upsert(PipelineSchedule(PipelineScheduleId(UUID.randomUUID().toString), PipelineId(pid), ScheduleKind.Interval, "30m",
         enabled = true, timezone = "UTC", nextRunAt = Some(past), lastRunAt = None, createdAt = past, updatedAt = past), user))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runLog(pid) should have size 2
       assertRefusedAndKept(pid)
     }

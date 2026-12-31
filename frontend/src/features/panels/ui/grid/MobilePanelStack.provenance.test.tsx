@@ -5,6 +5,7 @@ import { makeMarkdownPanel, makeOutputPanel } from "../../../../test/panelFixtur
 import { defaultDashboardLayout } from "../../../dashboards/state/dashboardLayout";
 import { resetProvenanceCache } from "../../provenance/provenanceCache";
 import { fetchOutputProvenance } from "../../provenance/provenanceService";
+import { getOutputById } from "../../../pipelines/services/outputService";
 import { MobilePanelStack } from "./MobilePanelStack";
 import { ownDashboardsInThisFile } from "../../../../test/seedOwnedDashboard";
 
@@ -92,6 +93,31 @@ describe("MobilePanelStack provenance (HEL-1207)", () => {
     expect(triggers[0].closest(".mobile-panel-stack__header")).toBeInTheDocument();
     expect(container.querySelectorAll(".mobile-panel-stack__header")).toHaveLength(2);
     expect(fetchProvenance).not.toHaveBeenCalled();
+  });
+
+  it("shows Live in the header of a panel whose Output is live (HEL-2258)", async () => {
+    jest.mocked(getOutputById).mockResolvedValueOnce({
+      id: "output-live",
+      pipelineId: "pipe-1",
+      ownerId: "u1",
+      name: "Out",
+      kind: "table",
+      config: {},
+      schema: [],
+      createdAt: "",
+      updatedAt: "",
+      live: true,
+    });
+    const out = makeOutputPanel({
+      id: "p1",
+      title: "Viewers",
+      config: { outputId: "output-live" },
+    });
+    renderWithStore(<MobilePanelStack panels={[out]} layout={layout} containerWidth={390} />, {
+      panels: { items: [out] },
+    });
+    const badge = await screen.findByText("Live");
+    expect(badge.closest(".mobile-panel-stack__header")).toBeInTheDocument();
   });
 
   it("clicking the trigger or popover text never opens the detail modal", async () => {

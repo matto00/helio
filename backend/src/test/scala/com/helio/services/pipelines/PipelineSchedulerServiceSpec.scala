@@ -29,7 +29,7 @@ class PipelineSchedulerServiceSpec extends AnyWordSpec with Matchers with Pipeli
       fakeClock.set(Instant.parse("2026-03-01T00:00:00Z"))
       seedSchedule(pid, nextRunAt = Some(fakeClock.now().minusSeconds(60)), expression = "30m")
 
-      await(service.tick())
+      await(service.tickAndAwaitRuns())
 
       val runs = await(runRepo.listByPipelineInternal(pid))
       runs should have size 1
@@ -50,7 +50,7 @@ class PipelineSchedulerServiceSpec extends AnyWordSpec with Matchers with Pipeli
       fakeClock.set(Instant.parse("2026-03-01T00:00:00Z"))
       seedSchedule(pid, nextRunAt = Some(fakeClock.now().minusSeconds(60)), expression = "30m")
 
-      await(service.tick())
+      await(service.tickAndAwaitRuns())
 
       import PostgresProfile.api._
       val rows = await(db.run(
@@ -69,7 +69,7 @@ class PipelineSchedulerServiceSpec extends AnyWordSpec with Matchers with Pipeli
       val expression = "*/5 * * * *"
       seedSchedule(pid, nextRunAt = Some(fakeClock.now().minusSeconds(60)), kind = ScheduleKind.Cron, expression = expression)
 
-      await(service.tick())
+      await(service.tickAndAwaitRuns())
 
       val runs = await(runRepo.listByPipelineInternal(pid))
       runs should have size 1
@@ -84,7 +84,7 @@ class PipelineSchedulerServiceSpec extends AnyWordSpec with Matchers with Pipeli
       cleanDb(); seedUser()
       val pid = seedStaticPipeline()
 
-      await(service.tick())
+      await(service.tickAndAwaitRuns())
 
       await(runRepo.listByPipelineInternal(pid)) shouldBe empty
     }
@@ -95,7 +95,7 @@ class PipelineSchedulerServiceSpec extends AnyWordSpec with Matchers with Pipeli
       fakeClock.set(Instant.parse("2026-03-01T00:00:00Z"))
       seedSchedule(pid, nextRunAt = None, lastRunAt = None, expression = "30m")
 
-      await(service.tick())
+      await(service.tickAndAwaitRuns())
 
       await(runRepo.listByPipelineInternal(pid)) shouldBe empty
 
@@ -110,7 +110,7 @@ class PipelineSchedulerServiceSpec extends AnyWordSpec with Matchers with Pipeli
       fakeClock.set(Instant.parse("2026-03-01T00:00:00Z"))
       seedSchedule(pid, nextRunAt = Some(fakeClock.now().minusSeconds(60)), expression = "30m")
 
-      await(service.tick())
+      await(service.tickAndAwaitRuns())
 
       val runs = await(runRepo.listByPipelineInternal(pid))
       runs should have size 1
@@ -139,7 +139,7 @@ class PipelineSchedulerServiceSpec extends AnyWordSpec with Matchers with Pipeli
                VALUES (${UUID.randomUUID().toString}, ${pid.value}, 'queued', now(), NULL, NULL, NULL)"""
       ))
 
-      await(service.tick())
+      await(service.tickAndAwaitRuns())
 
       val runs = await(runRepo.listByPipelineInternal(pid))
       runs should have size 1 // the pre-seeded active run only — no new fire
@@ -159,8 +159,8 @@ class PipelineSchedulerServiceSpec extends AnyWordSpec with Matchers with Pipeli
       val entry = HangEntry(Promise[Array[Byte]](), Promise[Unit]())
       hangingReads.put(path, entry)
 
-      val f1 = service.tick()
-      val f2 = service.tick()
+      val f1 = service.tickAndAwaitRuns()
+      val f2 = service.tickAndAwaitRuns()
 
       // Block until whichever call reserved the pipeline reaches the hang
       // point (proves it started firing).

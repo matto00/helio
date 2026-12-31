@@ -7,7 +7,7 @@ import org.apache.pekko.http.scaladsl.server.Directives._
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api.protocols.auth.AuthErrorResponse
 import com.helio.services.auth.{AuthRefusal, AuthRefusalKind}
-import com.helio.api.{DraftCascadeImpactResponse, DraftCascadeRequiredResponse, ErrorResponse, JsonProtocols, PatchSetAlreadyAppliedResponse, PatchSetStaleResponse, SourceReadBilledResponse, StaleTargetResponse, StepConfigErrorResponse}
+import com.helio.api.{DraftCascadeImpactResponse, DraftCascadeRequiredResponse, ErrorResponse, JsonProtocols, LiveScheduleRefusalResponse, PatchSetAlreadyAppliedResponse, PatchSetStaleResponse, SourceReadBilledResponse, StaleTargetResponse, StepConfigErrorResponse}
 import com.helio.api.protocols.dashboards.{DashboardResponse, LayoutConflictResponse}
 import com.helio.services.ServiceError
 
@@ -110,6 +110,10 @@ object ServiceResponse extends JsonProtocols {
       complete(statusCodeFor(e), AuthErrorResponse(refusal.message, refusal.code))
     case ServiceError.SourceReadBilled(message) =>
       complete(statusCodeFor(e), SourceReadBilledResponse(message, SourceReadBilledCode))
+    case ServiceError.LiveScheduleNotAllowed(message) =>
+      complete(statusCodeFor(e), LiveScheduleRefusalResponse(message, LiveScheduleNotAllowedCode))
+    case ServiceError.LiveScheduleRefused(message) =>
+      complete(statusCodeFor(e), LiveScheduleRefusalResponse(message, LiveScheduleRefusedCode))
     case _ => complete(statusCodeFor(e), ErrorResponse(e.message))
   }
 
@@ -133,6 +137,10 @@ object ServiceResponse extends JsonProtocols {
   /** Wire `code` of a [[ServiceError.SourceReadBilled]] body (HEL-2288). */
   val SourceReadBilledCode: String = "SOURCE_READ_BILLED"
 
+  /** Wire `code`s of a [[ServiceError.LiveScheduleNotAllowed]] and [[ServiceError.LiveScheduleRefused]] body (HEL-2258). */
+  val LiveScheduleNotAllowedCode: String = "LIVE_SCHEDULE_NOT_ALLOWED"
+  val LiveScheduleRefusedCode: String    = "LIVE_SCHEDULE_REFUSED"
+
   /** Wire `code` of a [[ServiceError.StepConfigInvalid]] body (HEL-1147). */
   val StepConfigInvalidCode: String = "STEP_CONFIG_INVALID"
 
@@ -154,6 +162,8 @@ object ServiceResponse extends JsonProtocols {
     case ServiceError.CascadeConfirmationRequired(_, _) => StatusCodes.UnprocessableEntity
     case ServiceError.PatchSetAlreadyApplied(_) => StatusCodes.Conflict
     case ServiceError.SourceReadBilled(_)    => StatusCodes.Conflict
+    case ServiceError.LiveScheduleNotAllowed(_) => StatusCodes.Conflict
+    case ServiceError.LiveScheduleRefused(_) => StatusCodes.Conflict
     case ServiceError.AuthRefused(refusal)   => authRefusalStatus(refusal)
     case ServiceError.BadGateway(_)          => StatusCodes.BadGateway
     case ServiceError.InternalError(_)       => StatusCodes.InternalServerError

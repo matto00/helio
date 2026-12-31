@@ -11,7 +11,8 @@ request.
 Creating, updating, or deleting a dashboard, panel, pipeline (including step/run submission), data
 source, or data type SHALL write exactly one audit event carrying a `<resource>.<verb>` action
 (e.g. `dashboard.create`, `panel.delete`, `pipeline.run.submit`), the affected `resource_type`, and
-`resource_id`.
+`resource_id`. A run started by a live schedule SHALL write none (owner decision, HEL-2258); setting, changing or automatically
+slowing that schedule SHALL write one.
 
 #### Scenario: Creating a dashboard writes one audit row
 - **WHEN** a dashboard is created via the API
@@ -27,6 +28,10 @@ source, or data type SHALL write exactly one audit event carrying a `<resource>.
 - **WHEN** a pipeline run is submitted via the API
 - **THEN** exactly one audit event is written with action `pipeline.run.submit`, `resource_type`
   `pipeline`, and `resource_id` set to the pipeline's id
+
+#### Scenario: A live run writes no audit row
+- **WHEN** a live schedule starts a run
+- **THEN** no `pipeline.run.submit` event is written
 
 ### Requirement: A mutation that creates nothing writes no audit row
 Calling a create-style endpoint that resolves to an existing resource instead of creating a new one

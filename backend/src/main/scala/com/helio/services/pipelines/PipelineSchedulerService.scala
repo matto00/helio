@@ -1,11 +1,11 @@
 package com.helio.services.pipelines
 
 import com.helio.api.routes.pipelines.PipelineRunRegistry
-import com.helio.domain.model.{AuditSource, AuthenticatedUser, PipelineId, PipelineSchedule}
-import com.helio.domain.util.{Clock, CronSchedule}
+import com.helio.domain.model.{PipelineId, PipelineSchedule}
+import com.helio.domain.util.{Clock, CronSchedule, ScheduleCadence}
 import com.helio.services.auth.LoginThrottle
 import com.helio.services.insights.InsightTickPass
-import com.helio.infrastructure.persistence.pipelines.{PipelineAutoRunDebounceRepository, PipelineRepository, PipelineRunGuardRepository, PipelineRunRepository, PipelineScheduleRepository, PipelineStepRepository}
+import com.helio.infrastructure.persistence.pipelines.{PipelineAutoRunDebounceRepository, PipelineRepository, PipelineRunGuardRepository, PipelineRunRepository, PipelineScheduleRepository, PipelineStepRepository, TickCandidate}
 import com.helio.services.sources.StoredObjectDeletionService
 import com.helio.services.telemetry.ProductEventRollupService
 import org.slf4j.LoggerFactory
@@ -13,7 +13,6 @@ import org.slf4j.LoggerFactory
 import java.time.Instant
 import scala.collection.mutable
 import scala.concurrent.{ExecutionContext, Future}
-import scala.util.{Failure, Success}
 
 /** HEL-415 — scans due `pipeline_schedules` on every tick and fires runs
  *  through the existing [[PipelineRunService.submit]] path, as the pipeline
@@ -22,7 +21,11 @@ import scala.util.{Failure, Success}
  *  thin timer wrapper around [[tick]] with no business logic of its own.
  *
  *  HEL-1093 (design.md Decision 3): this same tick also claims and fires due dataset-write
- *  auto-run debounce rows -- no dedicated second timer. See [[PipelineAutoRunDebounceFirer]]. */
+ *  auto-run debounce rows -- no dedicated second timer. See [[PipelineAutoRunDebounceFirer]].
+ *
+ *  HEL-2258: every scheduled run is claimed first (one atomic statement, so two backends cannot both start an
+ *  occurrence), and the tick completes when its claims are made, not when the runs end. Live schedules are handed to
+ *  the live scheduler instead of being fired here. */
 final class PipelineSchedulerService(
     scheduleRepo: PipelineScheduleRepository,
     pipelineRepo: PipelineRepository,
@@ -65,7 +68,9 @@ final class PipelineSchedulerService(
     // HEL-1743 D5: nullable-optional like the collaborators above -- the `daily` and `on_run` catch-up insight renders.
     insightTickPass: InsightTickPass = null,
     // HEL-499: nullable-optional like the collaborators above -- sweeps expired `login_attempts` rows. Skipped when not wired.
-    loginThrottle: LoginThrottle = null
+    loginThrottle: LoginThrottle = null,
+    // HEL-2258 (D4): told of every enabled live schedule on each tick. Unwired, the tick claims due live ones itself.
+    liveSchedules: LiveScheduleSink = null
 )(implicit ec: ExecutionContext) {
 
   require(pipelineStepRepo != null, "PipelineSchedulerService: pipelineStepRepo is required (HEL-1384 fire-time config gate)")
@@ -86,6 +91,27 @@ final class PipelineSchedulerService(
       )
     )
 
+  // HEL-2258: built from collaborators every caller already passes, so the limits can never be silently left off.
+  private val liveEnforcer = new LiveScheduleEnforcer(
+    scheduleRepo,
+    new LiveScheduleFacts(pipelineRepo, pipelineStepRepo, pipelineRunService.dataSourceRepo),
+    pipelineRunService.liveConfig,
+    pipelineRunService.auditService,
+    clock
+  )
+  private val scheduledFire = new ScheduledRunFire(pipelineRepo, pipelineStepRepo, pipelineRunService, liveEnforcer)
+
+  // HEL-2258 D10: a pipeline's first event stream on this backend counts as watching it at once; later ticks re-stamp.
+  if (registry != null) registry.onFirstSubscriber(pipelineId => stampWatched(Set(pipelineId)))
+
+  private def stampWatched(pipelineIds: Set[String]): Future[Unit] =
+    scheduleRepo.markWatched(pipelineIds, clock.now()).recover { case ex =>
+      log.error("PipelineSchedulerService: recording the watched pipelines failed", ex)
+    }
+
+  /** HEL-2258: runs one occurrence the live scheduler has claimed; completes when the run has ended. Never fails. */
+  def runClaimed(schedule: PipelineSchedule): Future[Unit] = scheduledFire.run(schedule)
+
   /** HEL-1167: the deadline wake's entry point -- claims and fires ONE pipeline's write-armed debounce row if it is due,
    *  returning how many rows it claimed. A no-op (0) when the debounce repo is not wired. Never the tick's pass. */
   def fireDueAutoRun(pipelineId: PipelineId, now: Instant): Future[Int] =
@@ -95,10 +121,9 @@ final class PipelineSchedulerService(
   private val orphanReaper = new OrphanedRunReaper(runRepo, pipelineRunService.guardConfig.staleRunAfterSeconds, registry)
 
   /** Same-process in-flight guard (pipeline IDs) — the fast, same-tick half
-   *  of the overlap guard (design.md Decision 3). Access is synchronized to
-   *  avoid a TOCTOU race between two overlapping `tick()` calls for the same
-   *  pipeline (the actor never overlaps ticks in production, but a direct
-   *  caller — e.g. a test — legitimately can). */
+   *  of the overlap guard (design.md Decision 3); the claim is the other half.
+   *  Held until the run this backend started has ended. Access is synchronized
+   *  because a tick's runs outlive the tick. */
   private val inFlight = mutable.Set.empty[String]
 
   private def reserve(pipelineId: String): Boolean =
@@ -110,18 +135,30 @@ final class PipelineSchedulerService(
   private def release(pipelineId: String): Unit =
     inFlight.synchronized { inFlight -= pipelineId }
 
-  /** One scheduler pass: list every due/needs-recompute schedule and process
+  /** One scheduler pass: list every due/needs-recompute/live schedule and process
    *  each independently (one schedule's failure does not block its
-   *  siblings — mirrors `AlertEvaluationService`'s per-rule isolation). */
-  def tick(): Future[Unit] = {
+   *  siblings — mirrors `AlertEvaluationService`'s per-rule isolation).
+   *  Completes when the claims are made (HEL-2258 D3): the runs and the
+   *  auto-run pass continue on their own and log their own failures. */
+  def tick(): Future[Unit] = startPass().map(_ => ())
+
+  /** [[tick]], completing only when everything it started has ended. For specs. */
+  def tickAndAwaitRuns(): Future[Unit] = startPass().flatMap(identity)
+
+  /** The outer future is the tick; the inner one is the work it leaves running. */
+  private def startPass(): Future[Future[Unit]] = {
     val now = clock.now()
     // HEL-1511 (design.md D3): reap FIRST (it never fails), so everything below sees the orphans' pipelines freed.
     orphanReaper.reap(now).flatMap(_ => runPasses(now))
   }
 
-  private def runPasses(now: Instant): Future[Unit] = {
-    val candidatesWork = scheduleRepo.listTickCandidatesInternal(now).flatMap { candidates =>
-      Future.traverse(candidates)(candidate => processCandidate(candidate, now)).map(_ => ())
+  private def runPasses(now: Instant): Future[Future[Unit]] = {
+    val candidatesWork = scheduleRepo.listTickCandidatesInternal(now).flatMap(withinLiveLimits).flatMap { candidates =>
+      val here = if (liveSchedules == null) candidates else {
+        liveSchedules.sync(candidates.filter(_.isLive))
+        candidates.filterNot(_.isLive)
+      }
+      Future.traverse(here)(candidate => processCandidate(candidate, now))
     }
     // HEL-505 (design.md Decision 2, C3): the pipeline-run rate-limit table's bounded cleanup,
     // piggybacked on this existing tick cadence -- run concurrently with candidate processing (an
@@ -135,7 +172,7 @@ final class PipelineSchedulerService(
       else Future.successful(0)
     // HEL-1093 (design.md Decision 3): the auto-run debounce claim-and-fire pass, run
     // concurrently with the two existing pieces of work above (an unrelated table, no ordering
-    // dependency) and never allowed to fail the tick itself.
+    // dependency) and never allowed to fail the tick itself. HEL-2258 D3: not part of the tick's completion.
     val autoRunWork = autoRunFirer.fold(Future.successful(()))(_.processAutoRunDebounce(now)).recover { case ex =>
       log.error("PipelineSchedulerService: auto-run debounce claim-and-fire pass failed", ex)
       ()
@@ -187,26 +224,43 @@ final class PipelineSchedulerService(
         0
       }
     }
-    candidatesWork.zip(cleanupWork).zip(autoRunWork).zip(telemetryWork).map(_ => ())
+    candidatesWork.zip(cleanupWork).zip(telemetryWork).map { case ((runs, _), _) =>
+      Future.sequence(runs :+ autoRunWork).map(_ => ())
+    }
   }
 
-  private def processCandidate(schedule: PipelineSchedule, now: Instant): Future[Unit] =
-    processOne(schedule, now).recover { case ex =>
-      log.error(s"PipelineSchedulerService: unexpected failure processing schedule ${schedule.id.value}", ex)
-      ()
+  /** HEL-2258 D8/D10: only when a live schedule exists, stamps the watched ones and slows those past a limit, BEFORE any
+   *  of them is claimed or handed to the live scheduler; answers the candidates without the slowed ones. */
+  private def withinLiveLimits(candidates: Vector[TickCandidate]): Future[Vector[TickCandidate]] =
+    if (!candidates.exists(_.isLive)) Future.successful(candidates)
+    else {
+      val stamped = if (registry == null) Future.unit else stampWatched(registry.watchedPipelineIds())
+      stamped.flatMap(_ => liveEnforcer.enforceLimits()).map(slowed => candidates.filterNot(c => slowed(c.schedule.id))).recover { case ex =>
+        log.error("PipelineSchedulerService: checking the live schedule limits failed", ex)
+        candidates
+      }
     }
 
-  private def processOne(schedule: PipelineSchedule, now: Instant): Future[Unit] =
+  private def processCandidate(candidate: TickCandidate, now: Instant): Future[Future[Unit]] = {
+    val schedule = candidate.schedule
+    Future.delegate(processOne(schedule, now)).recover { case ex =>
+      log.error(s"PipelineSchedulerService: unexpected failure processing schedule ${schedule.id.value}", ex)
+      Future.unit
+    }
+  }
+
+  private def processOne(schedule: PipelineSchedule, now: Instant): Future[Future[Unit]] =
     schedule.nextRunAt match {
       // Never-yet-computed (fresh `put`, or a pre-existing row on first
       // deploy of this change): compute forward from `now` and persist —
       // do not fire. This is the "skip missed, run next due" catch-up
       // policy: only one scalar `nextRunAt` is stored, so there is no
       // backlog to replay (design.md Decision 2).
-      case None => recomputeOnly(schedule, now)
-      // Actually due (on time, or overdue from downtime) — fire once,
-      // guarded against overlap.
-      case Some(_) => fireIfNotOverlapping(schedule, now)
+      case None => recomputeOnly(schedule, now).map(_ => Future.unit)
+      // Actually due (on time, or overdue from downtime) — claim it and fire
+      // once. A live row that is not due yet is only here for the live scheduler.
+      case Some(due) if due.isAfter(now) => Future.successful(Future.unit)
+      case Some(due)                     => claimAndFire(schedule, due, now)
     }
 
   private def recomputeOnly(schedule: PipelineSchedule, now: Instant): Future[Unit] = {
@@ -214,88 +268,31 @@ final class PipelineSchedulerService(
     scheduleRepo.updateAfterTickInternal(schedule.id, nextRunAt = next, lastRunAt = schedule.lastRunAt)
   }
 
-  private def fireIfNotOverlapping(schedule: PipelineSchedule, now: Instant): Future[Unit] = {
+  private def claimAndFire(schedule: PipelineSchedule, due: Instant, now: Instant): Future[Future[Unit]] = {
     val pid = schedule.pipelineId.value
     if (!reserve(pid)) {
       log.debug("Skipping schedule {} — pipeline {} already in-flight (same-process guard)", schedule.id.value, pid)
-      Future.successful(())
+      Future.successful(Future.unit)
     } else {
-      runRepo.hasActiveRunInternal(schedule.pipelineId).flatMap {
-        case true =>
-          release(pid)
-          log.debug("Skipping schedule {} — pipeline {} has an active run (persisted guard)", schedule.id.value, pid)
-          Future.successful(())
-        case false =>
-          fire(schedule, now).andThen { case _ => release(pid) }
+      val (next, idleNext) = ScheduleCadence.livePeriodSeconds(schedule.kind, schedule.expression) match {
+        case Some(period) =>
+          val idlePeriod = pipelineRunService.liveConfig.idlePeriodSeconds
+          (Some(ScheduleCadence.nextLive(due, now, period)), Some(ScheduleCadence.nextLive(due, now, idlePeriod)))
+        case None => (nextFireTimeLogged(schedule, now), None)
       }
-    }
-  }
-
-  private def fire(schedule: PipelineSchedule, now: Instant): Future[Unit] =
-    pipelineRepo.findByIdInternal(schedule.pipelineId).flatMap {
-      case None =>
-        // Pipeline was deleted after the schedule was created (no FK-cascade
-        // race window in practice — V62's FK cascades the delete — but
-        // defensive against any future change to that constraint). Recompute
-        // forward so a stale row doesn't re-appear as a tick candidate every
-        // tick; do not fire.
-        log.warn("Scheduled pipeline {} not found — skipping fire and recomputing next_run_at", schedule.pipelineId.value)
-        recomputeOnly(schedule, now)
-      case Some(pipeline) =>
-        // HEL-483 design.md Decision 6: explicit source=System (not the
-        // AuthenticatedUser default of Ui) — this is a cron-fired run, not a
-        // browser-attributed action.
-        val owner = AuthenticatedUser(pipeline.ownerId, source = AuditSource.System, tokenId = None)
-        // PipelineRunService.submit's own PipelineRunExecutor.executeRun already records a
-        // pipeline-execution failure in run history (its Failure branch
-        // returns a successful Future carrying Left(...)) — the `Failure` case of the
-        // submit branch's inner `.transform` in `gatedSubmit` (not its outer `transformWith`)
-        // only guards tick() against an unexpected exception outside that path (e.g. a failure
-        // of submit's own pre-run lookups, `findByIdShared` / `findGrantRole`). It is one guard
-        // among several (the outer `transformWith` and the recordUnrunnable branch's `.transform`
-        // also return a successful Future), and together they keep the bookkeeping below running.
-        gatedSubmit(schedule, owner)
-          .flatMap { _ =>
-            val next = nextFireTimeLogged(schedule, now)
-            scheduleRepo.updateAfterTickInternal(schedule.id, nextRunAt = next, lastRunAt = Some(now))
-          }
-    }
-
-  /** HEL-1384 (design.md D3/D5): the scheduled fire-time config gate. A misconfigured enabled step
-   *  records a failed never-attempted run (no execute, no HEL-505 budget) instead of submitting; an
-   *  evaluation or record failure never submits and never throws, so the caller's schedule advance
-   *  always runs (bounded: one occurrence lost, never a retry every tick). */
-  private def gatedSubmit(schedule: PipelineSchedule, owner: AuthenticatedUser): Future[Unit] = {
-    val pid = schedule.pipelineId
-    Future.delegate(pipelineStepRepo.listByPipelineInternal(pid).map(RunConfigGate.stepConfigReasons)).transformWith {
-      case Success(reasons) if reasons.isEmpty =>
-        pipelineRunService
-          .submit(pid, isDry = false, owner, triggerSource = TriggerSource.Scheduled)
-          .transform {
-            case Success(_) => Success(())
-            case Failure(ex) =>
-              log.error(s"PipelineSchedulerService: submit raised unexpectedly for pipeline ${pid.value}", ex)
-              Success(())
-          }
-      case Success(reasons) =>
-        log.info(
-          "PipelineSchedulerService: scheduled run of pipeline {} not attempted (schedule {}): {}",
-          pid.value, schedule.id.value, reasons.map(r => s"${r.code}: ${r.detail}").mkString("; ")
-        )
-        pipelineRunService
-          .recordUnrunnable(
-            pid, RunConfigGate.scheduledSkipReason(reasons), owner,
-            triggerSource = TriggerSource.Scheduled, pruneOldRuns = true
-          )
-          .transform {
-            case Success(_) => Success(())
-            case Failure(ex) =>
-              log.error(s"PipelineSchedulerService: recording the skipped scheduled run failed for pipeline ${pid.value}", ex)
-              Success(())
-          }
-      case Failure(ex) =>
-        log.error(s"PipelineSchedulerService: fire-time config evaluation failed for pipeline ${pid.value} (schedule ${schedule.id.value}); not submitting", ex)
-        Future.successful(())
+      Future
+        .delegate(scheduleRepo.claimDue(schedule.id, due, now, next, idleNext))
+        .map {
+          case None =>
+            release(pid)
+            log.debug("Schedule {} not claimed — taken elsewhere, changed, or pipeline {} has an open run", schedule.id.value, pid)
+            Future.unit
+          case Some(_) => scheduledFire.run(schedule).andThen { case _ => release(pid) }
+        }
+        .recoverWith { case ex =>
+          release(pid)
+          Future.failed(ex)
+        }
     }
   }
 

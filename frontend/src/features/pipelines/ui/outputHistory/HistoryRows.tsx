@@ -20,6 +20,10 @@ interface HistoryRowsProps {
   comparisonRows: PointRowsState | undefined;
 }
 
+// HEL-2258 D19: a live run stores no copy of its rows.
+const LIVE_NO_ROWS = "Live runs keep only their numbers, not their rows.";
+const isLive = (point: HistoryPoint) => point.triggerSource === "live";
+
 const CHANGE_COLUMN: ColumnDef = {
   key: "__history_change__",
   header: "Change",
@@ -69,7 +73,9 @@ export function HistoryRows({
 
   if (selected.hasPayload !== true) {
     return (
-      <p className="output-history__note">Rows weren&rsquo;t stored for this run — summary only.</p>
+      <p className="output-history__note">
+        {isLive(selected) ? LIVE_NO_ROWS : "Rows weren\u2019t stored for this run — summary only."}
+      </p>
     );
   }
   if (selectedRows?.status === "error") {
@@ -103,7 +109,11 @@ export function HistoryRows({
     } else if (comparisonRows?.status === "loading") {
       comparisonNote = "Comparing rows…";
     } else {
-      comparisonNote = "Row comparison unavailable — rows weren’t stored for one of these runs.";
+      const why =
+        isLive(comparison) && comparison.hasPayload !== true
+          ? "live runs keep only their numbers, not their rows."
+          : "rows weren’t stored for one of these runs.";
+      comparisonNote = `Row comparison unavailable — ${why}`;
     }
   }
 

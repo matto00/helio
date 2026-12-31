@@ -172,7 +172,7 @@ class DatasetWriteAutoRunCoalescingSpec extends AnyWordSpec with Matchers with B
 
       // Advance past the quiet window (debounceSeconds after the LAST write) and tick.
       clock.set(t0.plusMillis(9 * 200L).plusSeconds(6))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
 
       runCount(pid) shouldBe 1
     }
@@ -235,7 +235,7 @@ class DatasetWriteAutoRunCoalescingSpec extends AnyWordSpec with Matchers with B
 
       // Both instances' ticks race the SAME claim -- the atomic UPDATE ... RETURNING (design.md
       // Decision 3 step 1) must let exactly one of them win.
-      await(Future.sequence(Seq(schedulerA.tick(), schedulerB.tick())))
+      await(Future.sequence(Seq(schedulerA.tickAndAwaitRuns(), schedulerB.tickAndAwaitRuns())))
 
       runCount(pid) shouldBe 1
     }

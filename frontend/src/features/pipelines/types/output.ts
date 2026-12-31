@@ -79,6 +79,8 @@ export interface Output {
   /** HEL-1372: read-only. The payload-history limits the running server enforces (env overrides
    *  included); the editor's help copy renders its figures from here. Absent on older servers. */
   historyPayloadLimits?: HistoryPayloadLimits;
+  /** Read-only, `GET /api/outputs/:id` only: the pipeline has an enabled schedule of one minute or faster. */
+  live?: boolean;
 }
 
 export interface HistoryPayloadTierLimit {

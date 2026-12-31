@@ -9,7 +9,8 @@ final case class DashboardPanelStatusItem(
     lastRunAt: Option[String],
     runStatus: Option[String],
     dataUpdatedAt: Option[String],
-    invalid: Boolean
+    invalid: Boolean,
+    live: Boolean
 )
 final case class DashboardPanelStatusResponse(items: Vector[DashboardPanelStatusItem], sources: Vector[String])
 
@@ -18,7 +19,7 @@ final case class DashboardPanelStatusResponse(items: Vector[DashboardPanelStatus
 object DashboardPanelStatusResponse {
   def fromDomain(status: DashboardPanelStatus): DashboardPanelStatusResponse =
     DashboardPanelStatusResponse(
-      status.items.map(i => DashboardPanelStatusItem(i.panelId, i.lastRunAt.map(_.toString), i.runStatus, i.dataUpdatedAt.map(_.toString), i.invalid)),
+      status.items.map(i => DashboardPanelStatusItem(i.panelId, i.lastRunAt.map(_.toString), i.runStatus, i.dataUpdatedAt.map(_.toString), i.invalid, i.live)),
       status.sources
     )
 }
@@ -36,7 +37,8 @@ trait DashboardPanelStatusProtocol extends SprayJsonSupport with DefaultJsonProt
           "lastRunAt"     -> nullable(i.lastRunAt),
           "runStatus"     -> nullable(i.runStatus),
           "dataUpdatedAt" -> nullable(i.dataUpdatedAt),
-          "invalid"       -> JsBoolean(i.invalid)
+          "invalid"       -> JsBoolean(i.invalid),
+          "live"          -> JsBoolean(i.live)
         )
       def read(json: JsValue): DashboardPanelStatusItem = deserializationError("panel status is write-only")
     }

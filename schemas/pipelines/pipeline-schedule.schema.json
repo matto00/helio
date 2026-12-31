@@ -39,6 +39,14 @@
     "updatedAt": {
       "type": "string",
       "format": "date-time"
+    },
+    "slowedFrom": {
+      "type": "string",
+      "description": "HEL-2258: the interval this schedule had before the system set it to 1 minute. Absent unless it did; the next write clears it."
+    },
+    "slowedReason": {
+      "type": "string",
+      "description": "HEL-2258: why the system set this schedule to 1 minute, as a sentence for the owner. Present with `slowedFrom`."
     }
   },
   "required": [

@@ -62,7 +62,7 @@ const TARGET_FILES = [
 // (5.8b-iv, task 5.8b-iv-a's follow-through), not merely re-justified. Its entry is gone from
 // this list because the method it named no longer exists.
 //
-// The 6 entries below could NOT be similarly deleted -- each is exercised by real, deliberate
+// The 5 entries below could NOT be similarly deleted -- each is exercised by real, deliberate
 // test call sites (`explicitRootId = None`, single-root fixtures reading back what they wrote).
 // Deleting the match arm would break those tests, not fix a defect. Each was instead traced,
 // per-call-site, for whether ANY production code path can reach it with `nodeStepId = None`
@@ -84,8 +84,13 @@ const TARGET_FILES = [
 // (proven, not assumed, per the call-site audit above) but TEST-REACHABLE (deliberately, by
 // single-root fixtures that correctly rely on "no explicit root" meaning "the pipeline's only
 // root" when there genuinely is only one). Not a defect (no live code path can trigger R12's
-// named silent-mixing bug through these six lines) and not deletable (real tests depend on the
+// named silent-mixing bug through these five lines) and not deletable (real tests depend on the
 // fallback existing).
+//
+// HEL-2258: `nodeFilterFragment` now also serves the write
+// (`NodeSnapshotOverwriteOps.overwriteRowsActionRendering`), so its entry covers that write too:
+// with neither a step nor a root it still deletes every root-bound row and inserts all of `rows`,
+// and no production caller reaches it (`replaceForOutputs` writes nothing for such a call).
 //
 // WHY this is safe, not just true today -- the structural reason, not the observation: these
 // arms are not dead code, they are the SINGLE-ROOT QUERY FORM, and 5.8b-iv-a's removal of every
@@ -114,14 +119,6 @@ const ARM = "case (None, None) =>";
 const NSF = 'sql" AND node_step_id IS NULL"';
 
 export const KNOWN_EXEMPTIONS = [
-  {
-    file: NODE_SNAPSHOT_REPO,
-    scope: "overwriteRowsActionRendering",
-    arm: ARM,
-    text: 'sqlu"DELETE FROM node_snapshots WHERE pipeline_id = $pipelineId AND node_step_id IS NULL"',
-    count: 1,
-    reason: REASON,
-  },
   {
     file: NODE_SNAPSHOT_REPO,
     scope: "listRows",

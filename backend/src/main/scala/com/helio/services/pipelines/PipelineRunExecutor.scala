@@ -5,7 +5,7 @@ import com.helio.api.protocols.pipelines.RunResultResponse
 import com.helio.api.routes.pipelines.RunStatusEvent
 import com.helio.domain.model.{AssertionSink, AuthenticatedUser, DataSource, Pipeline, PipelineId, PipelineRunId, PipelineStep, PipelineStepKind, TruncationSink, UserId, WriteBackSink}
 import com.helio.domain.connectors.ClaimBudget
-import com.helio.domain.engine.{NodeKey, NodeOutcome, PipelineExecutionBackend, RootKey, RunLimits, StepExecutionException, StepKey}
+import com.helio.domain.engine.{LiveScheduleRules, NodeKey, NodeOutcome, PipelineExecutionBackend, RootKey, RunLimits, SizeRefusals, StepExecutionException, StepKey}
 import com.helio.domain.steps.StepConfigError
 import com.helio.domain.util.Clock
 import com.helio.infrastructure.persistence.pipelines.{OutputRepository, PipelineAutoRunDebounceRepository, PipelineRepository, PipelineRunGuardRepository, PipelineRunRepository, PipelineStepRepository}
@@ -36,7 +36,9 @@ private[pipelines] final class PipelineRunExecutor(
     // HEL-1660 (design.md D3): lists the pipeline's Outputs before the walk so their node frames are retained.
     outputRepo: OutputRepository,
     // HEL-1739 (design.md D2): nullable-optional; read once per real run, just before admission.
-    autoRunDebounceRepo: PipelineAutoRunDebounceRepository = null
+    autoRunDebounceRepo: PipelineAutoRunDebounceRepository = null,
+    // HEL-2258: the bounds a live run is admitted under, in place of the rate limit and the concurrency cap.
+    liveConfig: LiveScheduleConfig = LiveScheduleConfig.Defaults
 )(implicit private[pipelines] val ec: ExecutionContext) extends RunExecutorSuccessOps {
 
   private[pipelines] val log = LoggerFactory.getLogger(classOf[PipelineRunService])
@@ -134,7 +136,7 @@ private[pipelines] final class PipelineRunExecutor(
     // HEL-1987 D5: a run no HTTP request awaits (the scheduler, dataset-write auto-runs) waits per claim; every other trigger is request-bound.
     // HEL-2215 D3d: a run started inside a request whose schema unit is open claims with the unit's zero-wait budget (`claimBudget`).
     val truncationSink = new TruncationSink(
-      claimBudget.getOrElse(if (triggerSource == TriggerSource.Scheduled || triggerSource == TriggerSource.AutoRun) ClaimBudget.background() else ClaimBudget.request())
+      claimBudget.getOrElse(if (Set(TriggerSource.Scheduled, TriggerSource.AutoRun, TriggerSource.Live)(triggerSource)) ClaimBudget.background() else ClaimBudget.request())
     )
     // HEL-1100 (design.md Decision 2): caller-supplied output parameter every `upsertsource`
     // step's evaluated write is deferred into. Constructed here (mirrors assertionSink/
@@ -152,8 +154,10 @@ private[pipelines] final class PipelineRunExecutor(
     // concurrency cap below is real-runs-only). `pipelineRunGuardRepo == null` (fixtures that
     // don't pass one) skips the check entirely, mirroring every other nullable-optional
     // collaborator in `PipelineRunService`'s constructor.
+    // HEL-2258 D5: a live run neither uses nor is limited by the owner's budget.
+    val live = triggerSource == TriggerSource.Live
     val rateLimitCheck: Future[Either[ServiceError, Unit]] =
-      if (pipelineRunGuardRepo != null)
+      if (pipelineRunGuardRepo != null && !live)
         pipelineRunGuardRepo.incrementRateIfUnderLimit(user.id, guardConfig.rateLimitPerWindow, guardConfig.rateWindowSeconds, guardClock.now()).map {
           case Right(())            => Right(())
           case Left(retryAfterSecs) => Left(ServiceError.TooManyRequests(retryAfterSecs, "Pipeline-run rate limit exceeded"))
@@ -183,7 +187,10 @@ private[pipelines] final class PipelineRunExecutor(
         val preExec: Future[Either[ServiceError, Option[Long]]] =
           if (!isDry && pipelineRunRepo != null) autoRunSnapshot.flatMap { generation =>
             val admission =
-              if (ownerRun)
+              if (live)
+                // HEL-2258: only the scheduler starts a live run, always as the owner.
+                pipelineRunRepo.insertLiveRun(runId, pipelineId, startAt, user, liveConfig.minIntervalSeconds, liveConfig.maxLiveByTier)
+              else if (ownerRun)
                 pipelineRunRepo.insertRunIfUnderConcurrencyCap(runId, pipelineId, startAt, user, triggerSource, triggeredByTokenId, guardConfig.maxConcurrent, submitterId)
               else
                 // HEL-1492: an editor's real run counts against the pipeline OWNER's budget (owner-keyed lock + count).
@@ -192,11 +199,15 @@ private[pipelines] final class PipelineRunExecutor(
               // The ONLY admitting arm. HEL-1492 retired `NotOwned`, which used to run the pipeline without recording it.
               case PipelineRunRepository.ConcurrencyCapResult.Inserted =>
                 val retention =
-                  if (ownerRun) pipelineRunRepo.deleteOldRuns(pipelineId, user, keepN = 10)
+                  if (live) pipelineRunRepo.deleteOldLiveRunsInternal(pipelineId)
+                  else if (ownerRun) pipelineRunRepo.deleteOldRuns(pipelineId, user, keepN = 10)
                   else pipelineRunRepo.deleteOldRunsInternal(pipelineId, keepN = 10)
                 retention
                   .recoverWith { case _ => Future.successful(()) }
                   .map(_ => Right(generation))
+              // HEL-2258: an open run, too fast, or past the owner's live places (the run budget's retry advice does not apply).
+              case PipelineRunRepository.ConcurrencyCapResult.CapExceeded if live =>
+                Future.successful(Left(ServiceError.Conflict("Live run not admitted")))
               case PipelineRunRepository.ConcurrencyCapResult.CapExceeded =>
                 Future.successful(Left(ServiceError.TooManyRequests(guardConfig.concurrencyRetryAfterSeconds, "Pipeline-run concurrency limit exceeded")))
               // Not the owner/editor (grant revoked since `submit`'s check): never executed.
@@ -292,13 +303,32 @@ private[pipelines] final class PipelineRunExecutor(
         }
     }
 
+    // HEL-2258 D6: how many rows the run held, for the live rules. A successful real run writes its figure; a failed or
+    // blocked one only raises it, from whatever it had read by then, and a source refused for its size counts as too large.
+    def recordRows[A](result: Future[A], rows: Long, succeeded: A => Boolean): Future[A] =
+      if (isDry) result
+      else result.flatMap { outcome =>
+        pipelineRepo
+          .recordMaxRowsInternal(pipelineId, rows, succeeded(outcome), LiveScheduleRules.MaxRows)
+          .recover { case NonFatal(ex) => log.warn(s"HEL-2258: recording the row figure of run ${runId.value} (pipeline $pidStr) failed", ex) }
+          .map(_ => outcome)
+      }
+
     runFuture.andThen { case _ => applyPagingObservations() }.transformWith {
       case Failure(ex) =>
-        executeRunFailure(pipelineId, runId, pidStr, isDry, user, ownerRun, assertionSink, ex)
+        val rows = if (SizeRefusals.in(ex)) LiveScheduleRules.SourceTooLarge else truncationSink.maxRowsSeen
+        recordRows[Either[ServiceError, RunResultResponse]](
+          executeRunFailure(pipelineId, runId, pidStr, isDry, user, ownerRun, assertionSink, ex), rows, _ => false
+        )
       case Success((resultRows, stepCounts, sourceCount, primaryStats, nodeOutcomes, retain)) =>
-        executeRunSuccess(
-          pipeline, roots, pipelineId, runId, startAt, pidStr, isDry, user, ownerRun, triggerSource, assertionSink, truncationSink, writeBackSink,
-          resultRows, stepCounts, sourceCount, primaryStats, nodeOutcomes, retain, autoRunGeneration
+        val rows = (truncationSink.maxRowsSeen +: resultRows.size.toLong +: sourceCount +: stepCounts.values.toVector).max
+        recordRows[Either[ServiceError, RunResultResponse]](
+          executeRunSuccess(
+            pipeline, roots, pipelineId, runId, startAt, pidStr, isDry, user, ownerRun, triggerSource, assertionSink, truncationSink, writeBackSink,
+            resultRows, stepCounts, sourceCount, primaryStats, nodeOutcomes, retain, autoRunGeneration
+          ),
+          rows,
+          _.exists(response => !response.blocked)
         )
     }
   }

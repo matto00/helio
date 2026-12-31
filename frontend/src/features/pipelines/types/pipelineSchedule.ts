@@ -20,6 +20,16 @@ export interface PipelineSchedule {
   lastRunAt: string | null;
   createdAt: string;
   updatedAt: string;
+  /** Both present only while the system has set the schedule to 1m: its former interval and why. */
+  slowedFrom?: string;
+  slowedReason?: string;
+}
+
+/** `GET /api/pipeline-schedules/live-limits`. Mirrors `schemas/pipelines/live-schedule-limits.schema.json`. */
+export interface LiveScheduleLimits {
+  minIntervalSeconds: number;
+  maxLive: number;
+  usedLive: number;
 }
 
 /** Mirrors `schemas/pipelines/put-pipeline-schedule-request.schema.json` — the PUT request

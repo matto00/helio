@@ -207,7 +207,7 @@ private[engine] trait EngineTreeWalkOps { this: InProcessPipelineEngine =>
         val nctx = nodeContext
         val nodeCtx = if (sourceLoaderReplaced) nctx else nctx.copy(loadSource = secondaryLoader(dataSourceRepo, truncationSink, truncationSink.paging)(hold))
         evalOneStep(currentRows, step, nodeCtx, buildLanePath)
-          .transform { r => hold.close(); r }
+          .transform { r => hold.close(); r.foreach(rows => truncationSink.observeRows(rows.size.toLong)); r }
       }
 
     // HEL-1630 (owner ruling C7), HEL-1660 (owner ruling 4): with a live-cell budget the node's context carries a text budget whose

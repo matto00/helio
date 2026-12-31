@@ -36,7 +36,7 @@ class PipelineSchedulerServiceDetachedRetentionSpec extends AnyWordSpec with Mat
         scheduleRepo, pipelineRepo, pipelineStepRepo, runRepo, runServiceForHistory, fakeClock, outputHistoryRetentionService = retention
       )
 
-      noException should be thrownBy await(svc.tick())
+      noException should be thrownBy await(svc.tickAndAwaitRuns())
       await(started.future) // the tick did start the pass
       neverEnds.isCompleted shouldBe false
       await(runRepo.listByPipelineInternal(pid)) should have size 1

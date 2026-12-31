@@ -24,6 +24,16 @@ import type {
   PutPipelineScheduleRequest,
   ScheduleKind,
 } from "../../types/pipelineSchedule";
+import type { PipelineRoot } from "../../types/pipelineStep";
+import { CronScheduleField } from "./CronScheduleField";
+import { LiveScheduleHint, SlowedScheduleNotice, useLiveScheduleLimits } from "./LiveScheduleInfo";
+import {
+  decomposeInterval,
+  DEFAULT_MIN_LIVE_SECONDS,
+  INTERVAL_UNITS,
+  KIND_OPTIONS,
+  TIMEZONE_OPTIONS_ID,
+} from "./PipelineScheduleDialogShared";
 import {
   computeCronNextRun,
   computeIntervalNextRun,
@@ -41,21 +51,18 @@ interface PipelineScheduleDialogProps {
   schedule: PipelineSchedule | null;
   open: boolean;
   onClose: () => void;
+  /** The pipeline's root sources, for the provider hint on a live schedule. */
+  roots?: readonly PipelineRoot[];
 }
 
-import {
-  CRON_PRESETS,
-  decomposeInterval,
-  INTERVAL_UNITS,
-  KIND_OPTIONS,
-  TIMEZONE_OPTIONS_ID,
-} from "./PipelineScheduleDialogShared";
+const NO_ROOTS: readonly PipelineRoot[] = [];
 
 export const PipelineScheduleDialog = memo(function PipelineScheduleDialog({
   pipelineId,
   schedule,
   open,
   onClose,
+  roots = NO_ROOTS,
 }: PipelineScheduleDialogProps) {
   const dispatch = useAppDispatch();
 
@@ -130,6 +137,14 @@ export const PipelineScheduleDialog = memo(function PipelineScheduleDialog({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
+  // An interval in seconds (or none typed yet) is, or is about to be, a live schedule.
+  const secondsEntry =
+    kind === "interval" && intervalUnit === "s" && !(Number(intervalValue.trim()) >= 60);
+  // A slowed schedule's notice names the server's minimum too.
+  const liveLimits = useLiveScheduleLimits(
+    open && (secondsEntry || Boolean(schedule?.slowedReason)),
+  );
+
   function composeExpression(): string {
     if (kind === "cron") return cronExpression;
     const trimmed = intervalValue.trim();
@@ -147,6 +162,11 @@ export const PipelineScheduleDialog = memo(function PipelineScheduleDialog({
     const trimmed = intervalValue.trim();
     if (trimmed === "" || !/^\d+$/.test(trimmed) || Number.parseInt(trimmed, 10) < 1) {
       return "Enter a whole number of 1 or more.";
+    }
+    // A paused schedule is not checked by the server, so an old too-fast one can still be saved paused.
+    const min = liveLimits?.minIntervalSeconds ?? DEFAULT_MIN_LIVE_SECONDS;
+    if (enabled && intervalUnit === "s" && Number.parseInt(trimmed, 10) < min) {
+      return `The shortest interval is ${min} seconds.`;
     }
     return null;
   }
@@ -274,6 +294,8 @@ export const PipelineScheduleDialog = memo(function PipelineScheduleDialog({
           />
         </div>
 
+        {schedule && <SlowedScheduleNotice schedule={schedule} limits={liveLimits} />}
+
         {kind === "interval" ? (
           <div className="pipeline-schedule-dialog__field">
             <label className="pipeline-schedule-dialog__label" htmlFor="schedule-interval-value">
@@ -299,43 +321,19 @@ export const PipelineScheduleDialog = memo(function PipelineScheduleDialog({
               />
             </div>
             <InlineError error={intervalError} />
+            {secondsEntry && (
+              <LiveScheduleHint limits={liveLimits} schedule={schedule} roots={roots} />
+            )}
           </div>
         ) : (
-          <div className="pipeline-schedule-dialog__field">
-            <label className="pipeline-schedule-dialog__label" htmlFor="schedule-cron">
-              Cron expression
-            </label>
-            <TextField
-              id="schedule-cron"
-              mono
-              placeholder="0 * * * *"
-              value={cronExpression}
-              onChange={(e) => {
-                setCronExpression(e.target.value);
-                setCronError(null);
-              }}
-              aria-label="Cron expression"
-            />
-            <div className="pipeline-schedule-dialog__preset-row">
-              {CRON_PRESETS.map((preset) => (
-                <button
-                  key={preset.label}
-                  type="button"
-                  className="pipeline-schedule-dialog__preset-btn"
-                  onClick={() => {
-                    setCronExpression(preset.expression);
-                    setCronError(null);
-                  }}
-                >
-                  {preset.label}
-                </button>
-              ))}
-            </div>
-            <p className="pipeline-schedule-dialog__hint">
-              5-field cron: minute hour day-of-month month day-of-week
-            </p>
-            <InlineError error={cronError} />
-          </div>
+          <CronScheduleField
+            value={cronExpression}
+            onChange={(expression) => {
+              setCronExpression(expression);
+              setCronError(null);
+            }}
+            error={cronError}
+          />
         )}
 
         {nextRunPreview && (

@@ -188,7 +188,7 @@ class PipelineRunServiceUpsertSourceRlsSpec extends AnyWordSpec with Matchers wi
       )
       await(scheduleRepo.upsert(schedule, AuthenticatedUser(owner)))
 
-      await(schedulerService.tick())
+      await(schedulerService.tickAndAwaitRuns())
 
       // The GUC-scoped RLS write actually landed -- read back under the OWNER's own user
       // context (not the privileged pool) as an additional confirmation that this row is

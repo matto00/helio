@@ -66,7 +66,10 @@ final class InProcessExecutionBackend(engine: InProcessPipelineEngine, stepRepo:
           case false => Future.failed(new SourceReadLimitException(SourceReadLimits.SourceRowsBusyMessage, busy = true))
           case true =>
             def load(rootId: String, ds: DataSource, pre: Option[PreRead]) =
-              engine.loadRowsWithStats(ds, dataSourceRepo, truncationSink.paging, hold, pre).map { case (rows, stats) => (rootId, rows, stats) }
+              engine.loadRowsWithStats(ds, dataSourceRepo, truncationSink.paging, hold, pre).map { case (rows, stats) =>
+                truncationSink.observeRows(rows.size.toLong)
+                (rootId, rows, stats)
+              }
             val (fileRoots, remote0) = pres.partition(_._3.isDefined)
             // D4a: the remote roots take their shares LARGEST CLAIM FIRST (ties by root position): the big reads get a share that covers their in-flight
             // peak, and the small ones start when a big one finishes and shrinks. Starting the small ones first would hand the big ones what is left, too

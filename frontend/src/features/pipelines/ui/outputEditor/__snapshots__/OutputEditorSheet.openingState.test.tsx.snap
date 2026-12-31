@@ -387,7 +387,7 @@ exports[`OutputEditorSheet opening state (HEL-1430 characterization) edit mode m
   "h3: Configuration",
   "textarea name="Content text" value="# Hi"",
   "h3: History",
-  "switch name="Keep each run's rows" checked=true describedBy="Stores the full rows of every run from the next run on, so History can show what changed. Very large runs keep only their summary; how many runs are kept depends on the pipeline owner's plan. Turning this off stops storing rows; rows already kept expire on the normal schedule."",
+  "switch name="Keep each run's rows" checked=true describedBy="Stores the full rows of every run from the next run on, so History can show what changed. Live runs are the exception: they keep only their numbers, not their rows. Very large runs keep only their summary; how many runs are kept depends on the pipeline owner's plan. Turning this off stops storing rows; rows already kept expire on the normal schedule."",
   "h3: Preview",
   "textarea name="Your question" value="" describedBy="Answers come only from this data. Enter to ask, Shift+Enter for a new line."",
   "button name="Ask" disabled",

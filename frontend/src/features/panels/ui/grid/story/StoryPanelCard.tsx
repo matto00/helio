@@ -14,6 +14,7 @@ import { IconButton } from "../../../../../shared/ui/IconButton";
 import { ICON_SIZE } from "../../../../../shared/ui/iconSize";
 import type { ImagePanel as ImagePanelModel, Panel } from "../../../types/panel";
 import { getPanelCardStyle } from "../../PanelCard";
+import { PanelLiveBadge } from "../../PanelLiveBadge";
 import { gridUnitsForHeight, type StoryGroup } from "./storyGroups";
 import { StoryFullscreen } from "./StoryFullscreen";
 import { metricLabel, StoryLayout, storyMemberName, useStoryRoles } from "./StoryLayout";
@@ -308,6 +309,7 @@ export const StoryPanelCard = React.memo(function StoryPanelCard({
                   : {})}
               >
                 {label ? <p className="eyebrow story-card__metric-label">{label}</p> : null}
+                <PanelLiveBadge panel={panel} />
                 <StoryMemberBody
                   panel={panel}
                   name={storyMemberName(panel, role)}

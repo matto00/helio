@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/shared/live-schedule-refusal-response.schema.json",
+  "title": "LiveScheduleRefusalResponse",
+  "description": "409 body (HEL-2258). `LIVE_SCHEDULE_NOT_ALLOWED`: the pipeline or account may not have the live schedule that was written. `LIVE_SCHEDULE_REFUSED`: the change would add something a pipeline with a live schedule may not contain. Nothing was stored.",
+  "type": "object",
+  "required": ["message", "code"],
+  "properties": {
+    "message": {
+      "type": "string"
+    },
+    "code": {
+      "enum": ["LIVE_SCHEDULE_NOT_ALLOWED", "LIVE_SCHEDULE_REFUSED"]
+    }
+  },
+  "additionalProperties": false
+}

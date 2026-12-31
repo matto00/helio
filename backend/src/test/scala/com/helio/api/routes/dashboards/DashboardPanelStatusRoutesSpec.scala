@@ -244,7 +244,7 @@ class DashboardPanelStatusRoutesSpec extends TwoUserRlsApiFixture with OutputHis
       code shouldBe 200
       val json = body.parseJson.asJsObject
       json.fields.keySet shouldBe Set("items", "sources")
-      items(body).foreach(_.fields.keySet shouldBe Set("panelId", "lastRunAt", "runStatus", "dataUpdatedAt", "invalid"))
+      items(body).foreach(_.fields.keySet shouldBe Set("panelId", "lastRunAt", "runStatus", "dataUpdatedAt", "invalid", "live"))
       val forbidden = Seq(w.pipeline, w.stepId, bad, w.tableOut, w.assertOut, w.rootTwo, userA, errorText, pipelineName, "assert")
       forbidden.foreach(f => withClue(s"body must not contain '$f': ") { body should not include f })
     }

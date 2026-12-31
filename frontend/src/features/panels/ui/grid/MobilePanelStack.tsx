@@ -43,6 +43,7 @@ import { panelDisplayTitle } from "../../panelDisplayTitle";
 import type { Panel } from "../../types/panel";
 import { getPanelCardStyle } from "../PanelCard";
 import { PanelCardBody } from "../PanelCardBody";
+import { PanelLiveBadge } from "../PanelLiveBadge";
 import { PanelProvenance } from "../../provenance/PanelProvenance";
 import { PanelDetailModal } from "../detailModal/PanelDetailModal";
 import { RemovedPanelStackItem } from "../removed/RemovedPanelStackItem";
@@ -87,11 +88,14 @@ function MobileStackPanelBody({ panel, compact }: { panel: Panel; compact?: bool
   // update with the rows instead of waiting for the next poll. It is a per-panel route read, never an Output or pipeline route.
   const scope = usePanelReadScope(panel);
   const statusDashboardId = scope.kind === "panel" ? scope.dashboardId : null;
-  const rowsRefresh = insightChrome ? insightChrome.refetch : panelData.queueRefresh;
+  const { queueRefresh } = panelData;
+  const insightRefetch = insightChrome?.refetch;
   const pullRefresh = useCallback(() => {
     if (statusDashboardId !== null) refreshPanelStatusNow(statusDashboardId);
-    rowsRefresh();
-  }, [statusDashboardId, rowsRefresh]);
+    // HEL-2258: a pull is a person's refresh, so it shows as busy.
+    if (insightRefetch) insightRefetch();
+    else queueRefresh();
+  }, [statusDashboardId, insightRefetch, queueRefresh]);
   usePullRefreshRegistration(
     panel.id,
     outputId !== null,
@@ -128,6 +132,7 @@ function MobileStackPanelBody({ panel, compact }: { panel: Panel; compact?: bool
       neverMaterialized={panelData.neverMaterialized}
       rowsTruncated={panelData.rowsTruncated}
       refresh={panelData.refresh}
+      backgroundRefresh={panelData.backgroundRefresh}
       runRefresh={panelData.queueRefresh}
       mountOwnership={mountOwnership}
     />
@@ -177,7 +182,12 @@ function MobileStoryItem({
       style={style}
       renderBody={(panel) => <MobileStackPanelBody panel={panel} compact />}
       renderMemberActions={(panel) =>
-        getOutputId(panel) !== null ? <PanelProvenance panel={panel} /> : null
+        getOutputId(panel) !== null ? (
+          <>
+            <PanelLiveBadge panel={panel} />
+            <PanelProvenance panel={panel} />
+          </>
+        ) : null
       }
       onMemberActivate={onMemberActivate}
     />
@@ -351,6 +361,7 @@ export function MobilePanelStack({
               >
                 <div className="mobile-panel-stack__header mobile-panel-stack__header--with-actions">
                   <h3 className="panel-grid-card__title">{panelDisplayTitle(panel.title)}</h3>
+                  <PanelLiveBadge panel={panel} />
                   {/* HEL-1207 A1: the stack has no footer, so provenance sits beside the title. */}
                   <PanelProvenance panel={panel} />
                 </div>

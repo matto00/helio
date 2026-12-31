@@ -61,6 +61,13 @@ class JointReadPriceApiSpec extends TwoUserRlsApiFixture with Eventually {
       sql"SELECT node_step_id, version::text FROM node_snapshot_versions WHERE pipeline_id = $pipeline".as[(Option[String], String)]
     )).toSet
 
+  private def changeSourceRow(pipeline: String, from: String, to: String): Unit = {
+    await(superDb.run(
+      sqlu"""UPDATE dataset_rows SET data = jsonb_build_array($to::text) WHERE data ->> 0 = $from
+             AND data_source_id IN (SELECT data_source_id FROM pipeline_roots WHERE pipeline_id = $pipeline)"""
+    )) shouldBe 1
+  }
+
   private def reads(user: String, output: String, n: Int): Int = {
     val read = JsObject("kind" -> JsString("rows"), "outputId" -> JsString(output), "offset" -> JsNumber(0),
       "limit" -> JsNumber(1), "sort" -> JsString("name:asc"))
@@ -75,10 +82,11 @@ class JointReadPriceApiSpec extends TwoUserRlsApiFixture with Eventually {
   }
 
   "the version of saved rows" should {
-    "be raised by a run, and by the backfill of an Output added later" in {
+    "be raised by a run that changes them, and by the backfill of an Output added later" in {
       val (pipeline, _) = seed(userB)
       val first         = versions(pipeline)
       first should have size 1
+      changeSourceRow(pipeline, "b", "c")
       created(s"/api/pipelines/$pipeline/run", userB, "{}")
       val second = versions(pipeline)
       second should have size 1
@@ -87,6 +95,48 @@ class JointReadPriceApiSpec extends TwoUserRlsApiFixture with Eventually {
       val step = created(s"/api/pipelines/$pipeline/steps", userB, """{"type":"limit","config":{"count":1}}""")
       created(s"/api/pipelines/$pipeline/outputs", userB, s"""{"kind":"table","name":"t2","nodeStepId":"$step","config":{}}""")
       eventually(versions(pipeline).map(_._1) should contain(Some(step)))
+    }
+
+    // HEL-2258 D14: pages follow the run, so an unchanged run must still finish and record itself.
+    "be kept by a run that changes nothing, which still succeeds and adds its history point" in {
+      val (pipeline, _) = seed(userB)
+      val first         = versions(pipeline)
+      def points        = await(superDb.run(sql"SELECT count(*) FROM output_snapshot_history WHERE pipeline_id = $pipeline".as[Int].head))
+      def lastRun       = await(superDb.run(sql"SELECT last_run_at::text || ' ' || last_run_status FROM pipelines WHERE id = $pipeline".as[String].head))
+      val (before, ran) = (points, lastRun)
+      created(s"/api/pipelines/$pipeline/run", userB, "{}")
+      versions(pipeline) shouldBe first
+      points shouldBe before + 1
+      lastRun should not be ran
+      lastRun should endWith("succeeded")
+    }
+  }
+
+  "a joint request after a run that changed one saved row" should {
+    "answer with the new row, for a root node and a step node" in {
+      val (pipeline, table) = seed(userB)
+      val step = created(s"/api/pipelines/$pipeline/steps", userB, """{"type":"limit","config":{"count":10}}""")
+      val onStep = created(s"/api/pipelines/$pipeline/outputs", userB, s"""{"kind":"table","name":"t2","nodeStepId":"$step","config":{}}""")
+      eventually(versions(pipeline).map(_._1) should contain(Some(step)))
+      created(s"/api/pipelines/$pipeline/run", userB, "{}")
+      def names(output: String): String = {
+        val read = JsObject("kind" -> JsString("rows"), "outputId" -> JsString(output), "offset" -> JsNumber(0),
+          "limit" -> JsNumber(10), "sort" -> JsString("name:asc"))
+        call(HttpMethods.POST, "/api/run-reads", userB, Some(JsObject("reads" -> JsArray(read)).compactPrint))._2
+      }
+      def ids = await(superDb.run(sql"SELECT id FROM node_snapshots WHERE pipeline_id = $pipeline ORDER BY id".as[Long]))
+      Seq(table, onStep).foreach(names(_) should include(""""name":"b""""))
+      val before = ids
+
+      changeSourceRow(pipeline, "b", "c")
+      created(s"/api/pipelines/$pipeline/run", userB, "{}")
+
+      ids shouldBe before // changed in place
+      Seq(table, onStep).foreach { output =>
+        val answer = names(output)
+        answer should include(""""name":"c"""")
+        answer should not include """"name":"b""""
+      }
     }
   }
 

@@ -45,6 +45,11 @@ object ServiceError {
   /** 409 for a preview or sample of a source that is billed per read (HEL-2288): nothing was read. There is no "read anyway" for a
    *  preview; a run is the request. `ServiceResponse.completeError` emits it with code `SOURCE_READ_BILLED`. */
   final case class SourceReadBilled(message: String) extends ServiceError
+  /** 409 for a schedule write that would make a live schedule the pipeline or account may not have (HEL-2258), code
+   *  `LIVE_SCHEDULE_NOT_ALLOWED`. */
+  final case class LiveScheduleNotAllowed(message: String) extends ServiceError
+  /** 409 for a definition change a live pipeline may not take (HEL-2258), code `LIVE_SCHEDULE_REFUSED`. */
+  final case class LiveScheduleRefused(message: String) extends ServiceError
   /** One patch-set edit whose target changed since the preview its fingerprint came from. */
   final case class StaleTarget(index: Int, kind: String, id: String)
   /** 409 for a patch-set apply refused because a target changed since it was previewed (HEL-1458).

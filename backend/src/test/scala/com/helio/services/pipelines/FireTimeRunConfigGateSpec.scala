@@ -41,7 +41,7 @@ class FireTimeRunConfigGateSpec extends AnyWordSpec with Matchers with BeforeAnd
       setStepEnabled(step, enabled = true) // "turning a step on is not re-checked"
       val scheduler = newScheduler(newRunService(), clock)
 
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
 
       // Red on main: the submit increments the owner's rate window and writes a submit audit event.
       rateWindowCount(s) shouldBe 0
@@ -79,7 +79,7 @@ class FireTimeRunConfigGateSpec extends AnyWordSpec with Matchers with BeforeAnd
 
       (1 to 12).foreach { i =>
         clock.set(t0.plus(31L * i, ChronoUnit.MINUTES))
-        await(scheduler.tick())
+        await(scheduler.tickAndAwaitRuns())
         Thread.sleep(5)
       }
 
@@ -106,7 +106,7 @@ class FireTimeRunConfigGateSpec extends AnyWordSpec with Matchers with BeforeAnd
       clock.set(t0.plusSeconds(2))
       val scheduler = newScheduler(newRunService(), clock)
 
-      val (_, logs) = captureSchedulerLog(await(scheduler.tick()))
+      val (_, logs) = captureSchedulerLog(await(scheduler.tickAndAwaitRuns()))
 
       runs(s) shouldBe empty
       debounceRowExists(s) shouldBe false
@@ -126,7 +126,7 @@ class FireTimeRunConfigGateSpec extends AnyWordSpec with Matchers with BeforeAnd
       clock.set(t0.plusSeconds(2))
       val scheduler = newScheduler(newRunService(), clock)
 
-      val (_, logs) = captureSchedulerLog(await(scheduler.tick()))
+      val (_, logs) = captureSchedulerLog(await(scheduler.tickAndAwaitRuns()))
 
       runs(s) shouldBe empty
       debounceRowExists(s) shouldBe false
@@ -148,7 +148,7 @@ class FireTimeRunConfigGateSpec extends AnyWordSpec with Matchers with BeforeAnd
       clock.set(t0.plusSeconds(2))
       val scheduler = newScheduler(newRunService(), clock)
 
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
 
       runs(s) shouldBe empty
       debounceRowExists(s) shouldBe false
@@ -166,13 +166,13 @@ class FireTimeRunConfigGateSpec extends AnyWordSpec with Matchers with BeforeAnd
       seedDueSchedule(s, t0.minusSeconds(60))
       val scheduler = newScheduler(newRunService(), clock)
 
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       submitAttempted(s) shouldBe false // never submitted
       val advanced = nextRunAt(s)
       advanced shouldBe Some(t0.plus(30, ChronoUnit.MINUTES))
 
       clock.set(t0.plusSeconds(60))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       submitAttempted(s) shouldBe false
       nextRunAt(s) shouldBe advanced // not retried every tick
     }
@@ -188,10 +188,10 @@ class FireTimeRunConfigGateSpec extends AnyWordSpec with Matchers with BeforeAnd
       clock.set(t0.plusSeconds(2))
       val scheduler = newScheduler(newRunService(), clock)
 
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       submitAttempted(s) shouldBe false
       debounceRowExists(s) shouldBe false // claim released, not stuck
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       submitAttempted(s) shouldBe false
     }
   }
@@ -207,13 +207,13 @@ class FireTimeRunConfigGateSpec extends AnyWordSpec with Matchers with BeforeAnd
       val clock = new FakeClock(t0)
       seedDueSchedule(s, t0.minusSeconds(60))
       val scheduler = newScheduler(newRunService(), clock)
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       rateWindowCount(s) shouldBe 1 // submitted
       runs(s).head.errorLog.getOrElse("") should not startWith SkipPrefix
 
       await(newTrigger().triggerAutoRun(s.dsId, s.user, t0))
       clock.set(t0.plusSeconds(2))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       rateWindowCount(s) shouldBe 2 // the auto-run submitted too
     }
 
@@ -224,12 +224,12 @@ class FireTimeRunConfigGateSpec extends AnyWordSpec with Matchers with BeforeAnd
       val clock = new FakeClock(t0)
       seedDueSchedule(s, t0.minusSeconds(60))
       val scheduler = newScheduler(newRunService(), clock)
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runs(s).map(_.status) shouldBe Vector("succeeded")
 
       await(newTrigger().triggerAutoRun(s.dsId, s.user, t0))
       clock.set(t0.plusSeconds(2))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runs(s).map(_.triggerSource).sorted shouldBe Vector("auto-run", "scheduled")
       runs(s).map(_.status).distinct shouldBe Vector("succeeded")
     }
@@ -252,11 +252,11 @@ class FireTimeRunConfigGateSpec extends AnyWordSpec with Matchers with BeforeAnd
       }
       val scheduler = newScheduler(newRunService(failingRepo), clock)
 
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
 
       nextRunAt(s) shouldBe Some(t0.plus(30, ChronoUnit.MINUTES))
       clock.set(t0.plusSeconds(60))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       nextRunAt(s) shouldBe Some(t0.plus(30, ChronoUnit.MINUTES)) // not re-fired
     }
   }

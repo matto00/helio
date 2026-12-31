@@ -78,21 +78,23 @@ final class PublicPanelRowsResolver(
                             case Left(err) => Future.successful(Left(err))
                             case Right(resolvedFilter) =>
                               nodeSnapshotRepo
-                                // HEL-913 R12/5.8b-iv-a: scope a root-bound read (`stepId = None`) to
-                                // THIS Output's own root -- `output.node.rootId` is exactly that,
-                                // already resolved at write time.
-                                .listRowsPaged(
-                                  output.node.pipelineId.value,
-                                  output.node.stepId.map(_.value),
-                                  page,
-                                  explicitRootId = output.node.rootId.map(_.value),
-                                  sort = resolvedSort,
-                                  filter = resolvedFilter
-                                )
-                                .flatMap { paged =>
+                                .withRowsVersion(output.node.pipelineId.value, output.node.stepId.map(_.value), output.node.rootId.map(_.value)) {
+                                  // HEL-913 R12/5.8b-iv-a: scope a root-bound read (`stepId = None`) to
+                                  // THIS Output's own root -- `output.node.rootId` is exactly that,
+                                  // already resolved at write time.
+                                  nodeSnapshotRepo.listRowsPaged(
+                                    output.node.pipelineId.value,
+                                    output.node.stepId.map(_.value),
+                                    page,
+                                    explicitRootId = output.node.rootId.map(_.value),
+                                    sort = resolvedSort,
+                                    filter = resolvedFilter
+                                  )
+                                }
+                                .flatMap { case (paged, version) =>
                                   OutputFilteredMetric.compute(output, resolvedFilter, page.offset, outputRepo, nodeSnapshotRepo).map { metric =>
                                     val (items, columns) = RowColumnOrder.order(output.schema.map(_.name), paged.items)
-                                    Right(PublicPanelRowsResponse(items.map(identity[JsValue]), paged.total, paged.offset, paged.limit, metric, columns))
+                                    Right(PublicPanelRowsResponse(items.map(identity[JsValue]), paged.total, paged.offset, paged.limit, metric, columns, version))
                                   }
                                 }
                           }

@@ -1,7 +1,14 @@
 // HEL-2028 skeptic-final-1: a stored group places its members by ROLE, whatever the config order (config order only
 // breaks ties inside a role): headline strip first, then the hero and body, then the supporting row, then the detail.
 // A supporting member is sized by its kind, never a fixed chart-sized slot.
-import { makeImagePanel, makeMarkdownPanel } from "../../../../../test/panelFixtures";
+import { screen } from "@testing-library/react";
+
+import {
+  makeImagePanel,
+  makeMarkdownPanel,
+  makeOutputPanel,
+} from "../../../../../test/panelFixtures";
+import { getOutputById } from "../../../../pipelines/services/outputService";
 import { renderWithStore } from "../../../../../test/renderWithStore";
 import { ownDashboardsInThisFile } from "../../../../../test/seedOwnedDashboard";
 import { DashboardAccessProvider } from "../../../../dashboards/state/dashboardAccessContext";
@@ -13,6 +20,10 @@ import { storedStoryGroups } from "./storedGroups";
 ownDashboardsInThisFile("d1");
 
 jest.mock("../../../services/panelService", () => ({ updatePanelGroup: jest.fn() }));
+jest.mock("../../../../pipelines/services/outputService", () => ({
+  ...jest.requireActual("../../../../pipelines/services/outputService"),
+  getOutputById: jest.fn(),
+}));
 jest.mock("../../../hooks/usePanelData", () => ({
   usePanelData: () => ({
     data: null,
@@ -71,6 +82,32 @@ function renderGroup(
 }
 const idOf = (el: Element) =>
   (el as HTMLElement).dataset.storyMember ?? (el as HTMLElement).dataset.storyMedia;
+
+describe("a stored group's live members (HEL-2258)", () => {
+  it("shows Live on the member whose Output is live, and only there", async () => {
+    jest.mocked(getOutputById).mockImplementation((id) =>
+      Promise.resolve({
+        id,
+        pipelineId: "pipe-1",
+        ownerId: "u1",
+        name: id,
+        kind: "table",
+        config: {},
+        schema: [],
+        createdAt: "",
+        updatedAt: "",
+        live: id === "story-live",
+      }),
+    );
+    const out = (id: string, outputId: string) =>
+      makeOutputPanel({ id, dashboardId: "d1", title: id, config: { outputId } });
+    renderGroup([out("fast", "story-live"), out("slow", "story-slow")], {});
+
+    const badge = await screen.findByText("Live");
+    expect(badge.closest("[data-story-member]")).toHaveAttribute("data-story-member", "fast");
+    expect(screen.getAllByText("Live")).toHaveLength(1);
+  });
+});
 
 describe("a stored group places members by role", () => {
   it("config order detail, supporting, supporting, headline draws headline, supporting row, detail", () => {

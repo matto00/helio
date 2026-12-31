@@ -151,7 +151,7 @@ class RunCancelsPendingAutoRunSpec extends AnyWordSpec with Matchers with Before
       await(service.submit(pid, isDry = false, AuthenticatedUser(owner))) shouldBe a[Right[_, _]]
 
       rowExists(pid) shouldBe false
-      await(newScheduler(service).tick())
+      await(newScheduler(service).tickAndAwaitRuns())
       runCount(pid) shouldBe 1
       runCount(pid, Some(TriggerSource.AutoRun)) shouldBe 0
     }
@@ -169,7 +169,7 @@ class RunCancelsPendingAutoRunSpec extends AnyWordSpec with Matchers with Before
       rowExists(pid) shouldBe true
       generation(pid).get should be > before
       backend.beforeExecute = () => ()
-      await(newScheduler(service).tick())
+      await(newScheduler(service).tickAndAwaitRuns())
       runCount(pid, Some(TriggerSource.AutoRun)) shouldBe 1
     }
 
@@ -213,7 +213,7 @@ class RunCancelsPendingAutoRunSpec extends AnyWordSpec with Matchers with Before
 
       generation(pid) shouldBe before
       backend.failRun = false
-      await(newScheduler(service).tick())
+      await(newScheduler(service).tickAndAwaitRuns())
       runCount(pid, Some(TriggerSource.AutoRun)) shouldBe 1
     }
 
@@ -262,7 +262,7 @@ class RunCancelsPendingAutoRunSpec extends AnyWordSpec with Matchers with Before
       var claimedDuringRun: Option[Option[Timestamp]] = None
       var holder: PipelineRunService = null
       val backend = new SeamBackend(beforeExecute = () => {
-        await(newScheduler(holder).tick())
+        await(newScheduler(holder).tickAndAwaitRuns())
         claimedDuringRun = Some(claimedAt(pid))
       })
       holder = newRunService(backend)
@@ -272,7 +272,7 @@ class RunCancelsPendingAutoRunSpec extends AnyWordSpec with Matchers with Before
 
       claimedDuringRun shouldBe Some(None) // the tick found an active run and handed the claim back (row still pending)
       rowExists(pid) shouldBe false         // cancelled by the run's success
-      await(newScheduler(holder).tick())
+      await(newScheduler(holder).tickAndAwaitRuns())
       runCount(pid) shouldBe 1
     }
   }

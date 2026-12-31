@@ -1,12 +1,12 @@
 package com.helio.infrastructure.persistence.pipelines
 
-import com.helio.domain.engine.RunLimits
 import com.helio.domain.model.{DataFieldType, Page, PagedResult, StoredJson}
 import com.helio.infrastructure.persistence.DbContext
-import com.helio.infrastructure.persistence.SqlTextArrays.setTextArray
 import slick.jdbc.PostgresProfile.api._
 import slick.jdbc.SQLActionBuilder
 import spray.json._
+
+import java.util.UUID
 
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -79,8 +79,8 @@ object NodeSnapshotRepository {
  *
  *  Overwrite semantics are unchanged from `DataTypeRowRepository`: every
  *  successful non-dry run atomically replaces the entire snapshot for a given
- *  node via a transactional DELETE + bulk INSERT — no `run_id`, latest only,
- *  same retention as today.
+ *  node, writing only what differs ([[NodeSnapshotOverwriteOps]]) — no `run_id`,
+ *  latest only, same retention as today.
  *
  *  Additive-only at this task (1.5): the `node_snapshots` table does not
  *  exist yet (lands in the V94 migration, task 2.4) — this repository is
@@ -91,60 +91,6 @@ class NodeSnapshotRepository(private[pipelines] val ctx: DbContext)(implicit pri
     with NodeSnapshotSizeOps {
 
   import NodeSnapshotFilterSql.{filterWhereFragment, orderByFragment}
-
-
-  private[persistence] val SnapshotInsertBatchSize = 200
-
-  /** HEL-1679 (design.md D2): a batch also closes once its rendered JSON text would pass this many characters (at least one row per batch), so a
-   *  node of few, very wide rows is not rendered in one go. Never more than a row the run limit lets through (`RunLimits.MaxRowRenderChars`). */
-  private[persistence] val SnapshotBatchMaxChars: Long = math.min(1048576L, RunLimits.MaxRowRenderChars)
-
-  /** [[overwriteRowsAction]] with the row-to-JSON-text step injectable, so a spec can observe WHEN each row is rendered (design.md cycle 4:
-   *  the text of a node must be built one batch at a time, never all at once). Production always passes `_.compactPrint`. */
-  private[persistence] def overwriteRowsActionRendering(
-      pipelineId: String,
-      nodeStepId: Option[String],
-      rows: Seq[JsObject],
-      explicitRootId: Option[String],
-      guard: Option[DBIO[Unit]],
-      render: JsObject => String
-  ): DBIO[Unit] = {
-    val deleteAction = (nodeStepId, explicitRootId) match {
-      case (Some(stepId), _) =>
-        sqlu"DELETE FROM node_snapshots WHERE pipeline_id = $pipelineId AND node_step_id = $stepId"
-      case (None, Some(rid)) =>
-        sqlu"DELETE FROM node_snapshots WHERE pipeline_id = $pipelineId AND node_step_id IS NULL AND root_id = $rid"
-      case (None, None) =>
-        sqlu"DELETE FROM node_snapshots WHERE pipeline_id = $pipelineId AND node_step_id IS NULL"
-    }
-    // HEL-913: a root-bound (`nodeStepId = None`) snapshot row needs `root_id` set (V98's
-    // CHECK `(node_step_id IS NULL) <> (root_id IS NULL)`).
-    val rootIdAction: DBIO[Option[String]] = (nodeStepId, explicitRootId) match {
-      case (Some(_), _)      => DBIO.successful(None)
-      case (None, Some(rid)) => DBIO.successful(Some(rid))
-      case (None, None)      => sql"SELECT id FROM pipeline_roots WHERE pipeline_id = $pipelineId ORDER BY position LIMIT 1".as[String].headOption
-    }
-    val action = rootIdAction.flatMap { rootIdOpt =>
-      // HEL-2276 D13: FIRST, in the rows' own transaction, so two writers of one node queue here and the new version
-      // commits with the new rows or not at all.
-      val newVersion = NodeSnapshotVersions.raise(pipelineId, nodeStepId, rootIdOpt)
-      // HEL-1660: each batch's JSON text is built only when the batch runs, inside the same transaction, so the write holds one batch of
-      // `compactPrint` strings at a time instead of a second full copy of the node's text (which the post-walk accounting cannot price).
-      // HEL-2272 D4: ONE statement per batch, so a delete waiting on this transaction's pipeline-row lock waits for hundreds of
-      // round trips at most, not one per row. A batch's indexes are contiguous, so `row_index` is the first one plus the ordinal.
-      def insertBatch(batch: Seq[(JsObject, Int)]): DBIO[Unit] = {
-        val texts: Seq[String] = batch.map { case (row, _) => render(row) }
-        val firstIndex         = batch.head._2
-        sqlu"""INSERT INTO node_snapshots (pipeline_id, node_step_id, root_id, row_index, data)
-               SELECT $pipelineId::text, $nodeStepId::text, $rootIdOpt::text, $firstIndex::int + t.ord::int - 1, t.data::jsonb
-               FROM unnest($texts::text[]) WITH ORDINALITY AS t(data, ord)""".map(_ => ())
-      }
-      batchesOf(rows, SnapshotBatchMaxChars).foldLeft(newVersion.andThen(deleteAction).map(_ => ()): DBIO[Unit]) { (acc, batch) =>
-        acc.andThen(DBIO.successful(()).flatMap(_ => insertBatch(batch)))
-      }
-    }
-    guard.fold[DBIO[Unit]](action)(g => g.andThen(action)).transactionally
-  }
 
   /** Return stored snapshot rows for `(pipelineId, nodeStepId)` ordered by
    *  `row_index` ascending. Empty Vector if no snapshot has been written yet.
@@ -188,7 +134,7 @@ class NodeSnapshotRepository(private[pipelines] val ctx: DbContext)(implicit pri
 
   /** Shared by every method below keyed on `(pipelineId, nodeStepId, explicitRootId)` -- extracted
    *  (HEL-1027) so `hasAnyRow`'s `WHERE` fragment can never drift from `listRowsPaged`'s own. */
-  private def nodeFilterFragment(nodeStepId: Option[String], explicitRootId: Option[String]): SQLActionBuilder =
+  private[pipelines] def nodeFilterFragment(nodeStepId: Option[String], explicitRootId: Option[String]): SQLActionBuilder =
     (nodeStepId, explicitRootId) match {
       case (Some(stepId), _) => sql" AND node_step_id = $stepId"
       case (None, Some(rid)) => sql" AND node_step_id IS NULL AND root_id = $rid"
@@ -245,6 +191,26 @@ class NodeSnapshotRepository(private[pipelines] val ctx: DbContext)(implicit pri
       limit  = page.limit
     )
   }
+
+  /** HEL-2258: `read`, with a name for the saved table it read, so a page that reads a long window in several requests
+   *  can tell one run's rows from the next's. The same name for two reads of the same rows. The mark is taken before and
+   *  after: when a write came between them, the name is one no other read has. `None` for a call that names no node, and
+   *  for a table without a version row (not written since versions began): a write in place there would keep the row ids. */
+  def withRowsVersion[A](pipelineId: String, nodeStepId: Option[String], explicitRootId: Option[String])(
+      read: => Future[A]
+  ): Future[(A, Option[String])] =
+    NodeSnapshotVersions.markOf(pipelineId, nodeStepId, explicitRootId) match {
+      case None => read.map(_ -> None)
+      case Some(mark) =>
+        for {
+          before <- ctx.withSystemContext(mark)
+          result <- read
+          after  <- ctx.withSystemContext(mark)
+        } yield result -> (
+          if (before != after) Some(UUID.randomUUID().toString)
+          else after.version.map(_ => NodeSnapshotVersions.name(after))
+        )
+    }
 
   /** HEL-1326 design.md D3 -- one field's cell for EVERY row of the node matching `filter`, as
    *  single-key `{field -> cell}` objects (a row lacking the key yields `{}`, a JSON null yields

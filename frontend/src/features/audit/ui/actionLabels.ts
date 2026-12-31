@@ -34,6 +34,7 @@ export const ACTION_LABELS: Record<string, string> = {
   "pipeline.run.submit": "Ran pipeline",
   "pipeline.schedule.upsert": "Set pipeline schedule",
   "pipeline.schedule.delete": "Removed pipeline schedule",
+  "pipeline.schedule.slow": "Slowed pipeline schedule to 1 minute",
   "data_source.create": "Created data source",
   "data_source.update": "Updated data source",
   "data_source.delete": "Deleted data source",

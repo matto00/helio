@@ -13,6 +13,7 @@ import { useInFlightGuard } from "../../../hooks/useInFlightGuard";
 import { PanelFullscreenOverlay } from "./PanelFullscreenOverlay";
 import { PanelCardHeader } from "./PanelCardHeader";
 import { PanelCardBody } from "./PanelCardBody";
+import { PanelLiveBadge } from "./PanelLiveBadge";
 import { usePanelCardInspect } from "../hooks/usePanelCardInspect";
 import { PanelInspectView } from "./PanelInspectView";
 import { usePanelData } from "../hooks/usePanelData";
@@ -222,6 +223,7 @@ export const PanelCard = React.memo(function PanelCard({
         outputId={showRefresh ? outputId : null}
         refresh={refresh}
         isRefreshing={isRefreshing}
+        isSlowRefresh={panelData.isSlowRefresh}
         isPending={isPending}
         chartInspectConfig={chartInspectConfig}
         onCancelDelete={onCancelDelete}
@@ -235,6 +237,7 @@ export const PanelCard = React.memo(function PanelCard({
         handleTitleInputChange={handleTitleInputChange}
         handleTitleKeyDown={handleTitleKeyDown}
         handleTitleBlur={handleTitleBlur}
+        titleBadge={<PanelLiveBadge panel={panel} />}
       />
       {/* HEL-579 design.md Decision 1: individual props, NOT a single spread
           object — `PanelCardBody` is wrapped in `React.memo`, and a fresh
@@ -257,6 +260,7 @@ export const PanelCard = React.memo(function PanelCard({
         neverMaterialized={panelData.neverMaterialized}
         rowsTruncated={panelData.rowsTruncated}
         refresh={panelData.refresh}
+        backgroundRefresh={panelData.backgroundRefresh}
         runRefresh={panelData.queueRefresh}
         mountOwnership={mountOwnership}
         onDataPointSelect={handleDataPointSelect}

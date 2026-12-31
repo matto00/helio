@@ -1,6 +1,7 @@
 package com.helio.services.pipelines
 
 import com.helio.api.protocols.pipelines.{CreatePipelineStepRequest, PipelineStepConfigCodec, UpdatePipelineStepRequest}
+import com.helio.domain.engine.PipelineAnalyzeService
 import com.helio.domain.model.{AuthenticatedUser, Pipeline, PipelineId, PipelineStep, PipelineStepId, PipelineStepKind}
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineStepRepository, ReparentRejected}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -37,7 +38,9 @@ private[services] final class PipelineStepWriteChecks private[pipelines] (
     pipelineRepo:        PipelineRepository,
     pipelineStepRepo:    PipelineStepRepository,
     refChecks:           StepReferenceChecks,
-    requireEditorAccess: (PipelineId, AuthenticatedUser) => Future[Either[ServiceError, Unit]]
+    requireEditorAccess: (PipelineId, AuthenticatedUser) => Future[Either[ServiceError, Unit]],
+    // HEL-2258: shared with `PipelineStepWrites.duplicateStep`.
+    val liveGuard: LiveScheduleGuard
 )(implicit ec: ExecutionContext) {
 
   private val log = LoggerFactory.getLogger(classOf[PipelineService])
@@ -58,11 +61,11 @@ private[services] final class PipelineStepWriteChecks private[pipelines] (
               // HEL-311: curated prefix only; the detail is logged server-side.
               log.warn(s"addStep: config decode failed for step type '${req.`type`}'", ex)
               Future.successful(Left(ServiceError.BadRequest(s"Invalid '${req.`type`}' config")))
-            case Success(typedConfig) => checkAddReferences(pipelineId, req, user, graph, typedConfig)
+            case Success(typedConfig) => checkAddReferences(pipelineId, req, user, graph, typedConfig, policy)
           }
       }
 
-  private def checkAddReferences(pipelineId: PipelineId, req: CreatePipelineStepRequest, user: AuthenticatedUser, graph: GraphChecks, typedConfig: Any): Future[Either[ServiceError, CheckedAdd]] = {
+  private def checkAddReferences(pipelineId: PipelineId, req: CreatePipelineStepRequest, user: AuthenticatedUser, graph: GraphChecks, typedConfig: Any, policy: StepConfigWritePolicy): Future[Either[ServiceError, CheckedAdd]] = {
     // HEL-1515/HEL-1523: access -> ownership -> lane -> upsert target in ONE shared chain (`StepReferenceChecks.referenceChecksF`).
     // HEL-911: a `lane` secondaryInput must name an existing step of THIS pipeline that is not the new step's prospective ancestor,
     // descendant (a step the insert re-parents under it) or lane dependent; computed from the SAME anchor the insert places at.
@@ -100,8 +103,12 @@ private[services] final class PipelineStepWriteChecks private[pipelines] (
     refChecks.referenceChecksF[Pipeline](typedConfig, user, laneScopeF, pipelineAccessF, _.ownerId, checkLane = graph == GraphChecks.Run).flatMap {
       case Left(err) => Future.successful(Left(err))
       case Right(pipeline) =>
-        if (graph == GraphChecks.Skip) Future.successful(Right(CheckedAdd(typedConfig, pipeline, None)))
-        else placementCheck(pipelineId, req).map(_.map(anchor => CheckedAdd(typedConfig, pipeline, Some(anchor))))
+        liveAdd(pipeline, req, typedConfig, user, graph, policy).flatMap {
+          case Left(err) => Future.successful(Left(err))
+          case Right(()) =>
+            if (graph == GraphChecks.Skip) Future.successful(Right(CheckedAdd(typedConfig, pipeline, None)))
+            else placementCheck(pipelineId, req).map(_.map(anchor => CheckedAdd(typedConfig, pipeline, Some(anchor))))
+        }
     }
   }
 
@@ -141,9 +148,12 @@ private[services] final class PipelineStepWriteChecks private[pipelines] (
                       s"Cannot change step type from '${existing.kind}' to '$t'. Delete the step and create a new one instead."
                     )))
                   case _ =>
-                    req.config match {
+                    (req.config match {
                       case None => Future.successful(Right(CheckedUpdate(existing, pipeline, None)))
                       case Some(cfgJson) => checkUpdateConfig(existing, pipeline, cfgJson, user, graph, policy)
+                    }).flatMap {
+                      case Left(err)      => Future.successful(Left(err))
+                      case Right(checked) => liveUpdate(checked, req, user, graph, policy).map(_.map(_ => checked))
                     }
                 }
             }
@@ -155,6 +165,35 @@ private[services] final class PipelineStepWriteChecks private[pipelines] (
     * a flat `{field, operator, value}` decodes and re-encodes to a stored empty filter and must not slip through. */
   private def updatePolicy(existing: PipelineStep, cfgJson: JsObject, policy: StepConfigWritePolicy): StepConfigWritePolicy =
     if (Try(PipelineStepConfigCodec.encode(existing).parseJson).toOption.contains(cfgJson)) StepConfigWritePolicy.RestorePriorStored else policy
+
+  private def secondarySource(kind: String, typedConfig: Any): Option[String] =
+    PipelineAnalyzeService.secondarySourceIdOf(kind, PipelineStepConfigCodec.encodeConfig(typedConfig)).filter(_.nonEmpty)
+
+  /** HEL-2258 D9: what a step create adds to a live pipeline. A restore (rollback, undo already refused up front) puts back
+    * a state that was allowed; a disabled step runs nothing. With the graph checks skipped the count is left to apply. */
+  private def liveAdd(pipeline: Pipeline, req: CreatePipelineStepRequest, typedConfig: Any, user: AuthenticatedUser, graph: GraphChecks, policy: StepConfigWritePolicy): Future[Either[ServiceError, Unit]] =
+    if (policy == StepConfigWritePolicy.RestorePriorStored || !req.enabled.getOrElse(true)) Future.successful(Right(()))
+    else
+      liveGuard.check(pipeline, user, LiveAddition(
+        stepOps = Seq(req.`type`), stepSourceIds = secondarySource(req.`type`, typedConfig).toSeq,
+        addedSteps = if (graph == GraphChecks.Run) 1 else 0
+      ))
+
+  /** As [[liveAdd]] for an update: switching a step on adds it, and a new second-input source adds that source. */
+  private def liveUpdate(checked: CheckedUpdate, req: UpdatePipelineStepRequest, user: AuthenticatedUser, graph: GraphChecks, policy: StepConfigWritePolicy): Future[Either[ServiceError, Unit]] = {
+    val existing = checked.existing
+    if (policy == StepConfigWritePolicy.RestorePriorStored || !req.enabled.getOrElse(existing.enabled)) Future.successful(Right(()))
+    else {
+      val enabling = !existing.enabled
+      val before   = BilledNodeReads.secondarySourceIdOf(existing).filter(_.nonEmpty)
+      val after    = checked.typedConfig.fold(before)(secondarySource(existing.kind, _))
+      liveGuard.check(checked.pipeline, user, LiveAddition(
+        stepOps = if (enabling) Seq(existing.kind) else Nil,
+        stepSourceIds = (if (enabling) after else after.filterNot(before.contains)).toSeq,
+        addedSteps = if (enabling && graph == GraphChecks.Run) 1 else 0
+      ))
+    }
+  }
 
   private def notFound(stepId: PipelineStepId): ServiceError = ServiceError.NotFound(s"Pipeline step not found: ${stepId.value}")
 
@@ -186,7 +225,8 @@ private[services] object PipelineStepWriteChecks {
   def fromRepos(pipelineRepo: PipelineRepository, pipelineStepRepo: PipelineStepRepository, dataSourceRepo: DataSourceRepository)(implicit ec: ExecutionContext): PipelineStepWriteChecks = {
     // The checks never audit, so the null audit service is never touched.
     val support = new PipelineServiceSupport(pipelineStepRepo, dataSourceRepo, null)
-    new PipelineStepWriteChecks(pipelineRepo, pipelineStepRepo, new StepReferenceChecks(dataSourceRepo, support), editorAccess(pipelineRepo))
+    new PipelineStepWriteChecks(pipelineRepo, pipelineStepRepo, new StepReferenceChecks(dataSourceRepo, support), editorAccess(pipelineRepo),
+      new LiveScheduleGuard(pipelineRepo, pipelineStepRepo, dataSourceRepo))
   }
 
   /** `PipelineService.requireEditorAccess`: the caller is a grantee, so only an `editor` grant may write. */

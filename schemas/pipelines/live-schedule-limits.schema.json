@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/pipelines/live-schedule-limits.schema.json",
+  "title": "LiveScheduleLimitsResponse",
+  "description": "GET /api/pipeline-schedules/live-limits (HEL-2258): the fastest interval a live schedule may have, how many enabled live schedules (faster than once a minute) the caller's tier allows, and how many it has.",
+  "type": "object",
+  "properties": {
+    "minIntervalSeconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "maxLive": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "usedLive": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": ["minIntervalSeconds", "maxLive", "usedLive"],
+  "additionalProperties": false
+}

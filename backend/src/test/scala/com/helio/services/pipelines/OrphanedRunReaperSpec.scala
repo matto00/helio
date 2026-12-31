@@ -97,7 +97,7 @@ class OrphanedRunReaperSpec extends AnyWordSpec with Matchers with PipelineSched
       val orphan = insertOpenRun(pid, now.minusSeconds(7200))
       await(debounceRepo.upsertDebounce(pid, now.minusSeconds(1), UserId(ownerId)))
 
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
 
       runStatus(orphan) shouldBe "failed"
       otherRunCount(pid, orphan) shouldBe 1
@@ -110,7 +110,7 @@ class OrphanedRunReaperSpec extends AnyWordSpec with Matchers with PipelineSched
       val orphan = insertOpenRun(pid, now.minusSeconds(7200))
       seedSchedule(pid, nextRunAt = Some(now.minusSeconds(60)))
 
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
 
       runStatus(orphan) shouldBe "failed"
       otherRunCount(pid, orphan) shouldBe 1
@@ -128,7 +128,7 @@ class OrphanedRunReaperSpec extends AnyWordSpec with Matchers with PipelineSched
       val liveB      = insertOpenRun(otherB, now)
       await(debounceRepo.upsertDebounce(target, now.minusSeconds(1), UserId(ownerId)))
 
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
 
       runStatus(orphan) shouldBe "failed"
       runStatus(liveA) shouldBe "queued"
@@ -166,7 +166,7 @@ class OrphanedRunReaperSpec extends AnyWordSpec with Matchers with PipelineSched
       val a = insertOpenRun(young, now.minus(30, ChronoUnit.MINUTES))
       val b = insertOpenRun(old, now.minus(61, ChronoUnit.MINUTES))
 
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
 
       runStatus(a) shouldBe "queued"
       val (status, completed, errorLog, truncated) = runRow(b)
@@ -184,7 +184,7 @@ class OrphanedRunReaperSpec extends AnyWordSpec with Matchers with PipelineSched
       val live = insertHeartbeatRun(fresh, now.minusSeconds(7200), now.minusSeconds(300))
       val dead = insertHeartbeatRun(stale, now.minusSeconds(7200), now.minusSeconds(660))
 
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
 
       runStatus(live) shouldBe "queued"
       val (status, _, errorLog, _) = runRow(dead)
@@ -207,7 +207,7 @@ class OrphanedRunReaperSpec extends AnyWordSpec with Matchers with PipelineSched
         sqlu"UPDATE pipelines SET last_run_status = 'succeeded' WHERE id = ${superseded.value}"
       )))
 
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
 
       lastRunStatus(latest) shouldBe Some("failed")
       lastRunStatus(superseded) shouldBe Some("succeeded")
