@@ -24,6 +24,15 @@ export const TIMEZONE_OPTIONS_ID = "pipeline-schedule-dialog-timezones";
 // Matches the backend's `PipelineScheduleService.intervalPattern` shape (design D2).
 export const INTERVAL_PATTERN = /^(\d+)(s|m|h|d)$/;
 
+/** Used until `live-limits` answers, and if it cannot be read. */
+export const DEFAULT_MIN_LIVE_SECONDS = 5;
+
+/** An interval under one minute. `60s` and every `m`/`h`/`d` value are not live. */
+export function isLiveInterval(expression: string): boolean {
+  const match = INTERVAL_PATTERN.exec(expression);
+  return match !== null && match[2] === "s" && Number(match[1]) < 60;
+}
+
 export function decomposeInterval(expression: string): {
   value: string;
   unit: string;

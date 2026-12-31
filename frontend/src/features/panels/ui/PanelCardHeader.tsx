@@ -32,6 +32,8 @@ interface PanelCardHeaderProps {
   outputId: string | null;
   refresh: () => void;
   isRefreshing: boolean;
+  /** HEL-2258: a slow refresh nobody asked for: spinner, button still usable. */
+  isSlowRefresh?: boolean;
   isPending: (key: string) => boolean;
   chartInspectConfig: ChartInspectConfig | null;
   onCancelDelete: () => void;
@@ -49,6 +51,8 @@ interface PanelCardHeaderProps {
    *  Delete (owner and editor only, a viewer gets no menu) plus `onBind` ("Bind to another Output") for the owner. */
   removed?: boolean;
   onBind?: () => void;
+  /** Shown beside the title (HEL-2258: the "Live" badge). */
+  titleBadge?: React.ReactNode;
 }
 
 export function PanelCardHeader({
@@ -60,6 +64,7 @@ export function PanelCardHeader({
   outputId,
   refresh,
   isRefreshing,
+  isSlowRefresh,
   isPending,
   chartInspectConfig,
   onCancelDelete,
@@ -75,6 +80,7 @@ export function PanelCardHeader({
   handleTitleBlur,
   removed = false,
   onBind,
+  titleBadge,
 }: PanelCardHeaderProps) {
   // HEL-1773: a viewer's menu offers only what reads (view details, inspect); an editor keeps every panel edit the
   // server allows. The move handle is the layout-edit drag handle, so it is an edit affordance too.
@@ -144,6 +150,7 @@ export function PanelCardHeader({
             <h3 className="panel-grid-card__title" title={displayTitle}>
               {displayTitle}
             </h3>
+            {titleBadge}
           </>
         )}
       </div>
@@ -181,7 +188,7 @@ export function PanelCardHeader({
             {outputId && !removed && (
               <IconButton
                 icon={
-                  isRefreshing ? (
+                  isRefreshing || isSlowRefresh ? (
                     <Spinner size="sm" />
                   ) : (
                     <RotateCw aria-hidden="true" size={ICON_SIZE.sm} />
@@ -189,7 +196,12 @@ export function PanelCardHeader({
                 }
                 variant="secondary"
                 size="xs"
-                className="panel-grid-card__refresh-btn"
+                // The waiting class reveals the hidden header controls: a slow run refresh must not look idle.
+                className={
+                  isSlowRefresh
+                    ? "panel-grid-card__refresh-btn panel-grid-card__refresh-btn--waiting"
+                    : "panel-grid-card__refresh-btn"
+                }
                 aria-label={`Refresh ${displayTitle}`}
                 disabled={isRefreshing}
                 onClick={refresh}

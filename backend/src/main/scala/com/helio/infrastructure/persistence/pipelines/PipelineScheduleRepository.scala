@@ -14,14 +14,19 @@ import scala.concurrent.{ExecutionContext, Future}
  *  `pipeline_schedules` — a 1:1 child of `pipelines` with no `owner_id`
  *  column of its own (indirect-owner RLS, V62 — mirrors
  *  `PipelineRunRepository`'s JOIN-to-`pipelines.owner_id` shape). */
-class PipelineScheduleRepository(ctx: DbContext, locks: PipelineDefinitionLocks = PipelineDefinitionLocks.Enforced)(implicit ec: ExecutionContext) {
+class PipelineScheduleRepository(
+    protected val ctx: DbContext,
+    protected val locks: PipelineDefinitionLocks = PipelineDefinitionLocks.Enforced,
+    // HEL-2258 (D4): told after a schedule of this pipeline was written or deleted on this backend.
+    onChanged: PipelineId => Unit = _ => ()
+)(implicit protected val ec: ExecutionContext) extends PipelineScheduleClaimOps with PipelineScheduleWriteOps with PipelineScheduleLiveOps {
 
   import PipelineScheduleRepository._
 
-  private val table          = TableQuery[PipelineScheduleTable]
-  private val pipelinesTable = TableQuery[PipelineRepository.PipelineTable]
+  protected val table          = TableQuery[PipelineScheduleTable]
+  protected val pipelinesTable = TableQuery[PipelineRepository.PipelineTable]
 
-  private def rowToDomain(row: PipelineScheduleRow): PipelineSchedule =
+  protected def rowToDomain(row: PipelineScheduleRow): PipelineSchedule =
     PipelineSchedule(
       id         = PipelineScheduleId(row.id),
       pipelineId = PipelineId(row.pipelineId),
@@ -33,21 +38,9 @@ class PipelineScheduleRepository(ctx: DbContext, locks: PipelineDefinitionLocks 
       nextRunAt  = row.nextRunAt,
       lastRunAt  = row.lastRunAt,
       createdAt  = row.createdAt,
-      updatedAt  = row.updatedAt
-    )
-
-  private def domainToRow(schedule: PipelineSchedule): PipelineScheduleRow =
-    PipelineScheduleRow(
-      id         = schedule.id.value,
-      pipelineId = schedule.pipelineId.value,
-      kind       = ScheduleKind.asString(schedule.kind),
-      expression = schedule.expression,
-      enabled    = schedule.enabled,
-      timezone   = schedule.timezone,
-      nextRunAt  = schedule.nextRunAt,
-      lastRunAt  = schedule.lastRunAt,
-      createdAt  = schedule.createdAt,
-      updatedAt  = schedule.updatedAt
+      updatedAt  = row.updatedAt,
+      slowedFrom   = row.slowedFrom,
+      slowedReason = row.slowedReason
     )
 
   /** Owner-scoped read via JOIN to the parent pipeline's `owner_id` — the
@@ -121,14 +114,8 @@ class PipelineScheduleRepository(ctx: DbContext, locks: PipelineDefinitionLocks 
       }.toVector)
     }
 
-  /** Owner-scoped create-or-replace, keyed by the row's primary key `id`.
-   *  Callers (`PipelineScheduleService.put`) are responsible for reusing an
-   *  existing schedule's `id`/`createdAt` when replacing (looked up via
-   *  `findByPipelineId` first) so this resolves to an `UPDATE`; a fresh `id`
-   *  resolves to an `INSERT`. Backstopped by the V62 RLS policy, which
-   *  rejects a write against a `pipeline_id` the caller does not own. */
-  def upsert(schedule: PipelineSchedule, user: AuthenticatedUser): Future[PipelineSchedule] =
-    ctx.withUserContext(user.id.value)(locks.lockPipelines(LockSite.ScheduleUpsert, Seq(schedule.pipelineId.value)) andThen table.insertOrUpdate(domainToRow(schedule))).map(_ => schedule)
+  /** Told after a schedule of the pipeline was written, deleted, slowed or woken on this backend. */
+  protected def changed(pipelineId: PipelineId): Unit = onChanged(pipelineId)
 
   /** Owner-scoped delete keyed by `pipeline_id`. Returns `false` (no-op)
    *  both when no schedule exists and when the caller does not own the
@@ -136,20 +123,14 @@ class PipelineScheduleRepository(ctx: DbContext, locks: PipelineDefinitionLocks 
   def delete(pipelineId: PipelineId, user: AuthenticatedUser): Future[Boolean] =
     ctx.withUserContext(user.id.value)(
       locks.lockPipelines(LockSite.ScheduleDelete, Seq(pipelineId.value)) andThen table.filter(_.pipelineId === pipelineId.value).delete
-    ).map(_ > 0)
+    ).map { n =>
+      if (n > 0) onChanged(pipelineId)
+      n > 0
+    }
 
-  /** ACL-bypassing read of every enabled schedule due for a tick — either
-   *  never-yet-computed (`nextRunAt` unset, e.g. fresh from `put`) or
-   *  actually due (`nextRunAt <= now`). System context: the scheduler
-   *  background job has no request-bound user (HEL-415). */
-  def listTickCandidatesInternal(now: Instant): Future[Vector[PipelineSchedule]] =
-    ctx.withSystemContext(
-      table.filter(s => s.enabled && (s.nextRunAt.isEmpty || s.nextRunAt <= now)).result
-    ).map(_.map(rowToDomain).toVector)
-
-  /** ACL-bypassing bookkeeping update after a tick — either a bare
-   *  recompute (no fire) or post-fire bookkeeping. System context: same
-   *  privileged background-job callsite as [[listTickCandidatesInternal]]. */
+  /** ACL-bypassing bookkeeping update: the tick's bare recompute of a never-computed `next_run_at` (a fired occurrence
+   *  is recorded by the claim, [[claimDue]]). System context: same privileged background-job callsite as
+   *  [[listTickCandidatesInternal]]. */
   def updateAfterTickInternal(id: PipelineScheduleId, nextRunAt: Option[Instant], lastRunAt: Option[Instant]): Future[Unit] =
     ctx.withSystemContext(
       table.filter(_.id === id.value).map(s => (s.nextRunAt, s.lastRunAt)).update((nextRunAt, lastRunAt))
@@ -168,7 +149,9 @@ object PipelineScheduleRepository {
       nextRunAt: Option[Instant],
       lastRunAt: Option[Instant],
       createdAt: Instant,
-      updatedAt: Instant
+      updatedAt: Instant,
+      slowedFrom: Option[String] = None,
+      slowedReason: Option[String] = None
   )
 
   class PipelineScheduleTable(tag: Tag) extends Table[PipelineScheduleRow](tag, "pipeline_schedules") {
@@ -182,8 +165,13 @@ object PipelineScheduleRepository {
     def lastRunAt  = column[Option[Instant]]("last_run_at")
     def createdAt  = column[Instant]("created_at")
     def updatedAt  = column[Instant]("updated_at")
+    /** HEL-2258: a generated column (V179). Kept out of `*` so no insert or update writes it. */
+    def isLive     = column[Boolean]("is_live")
 
-    def * = (id, pipelineId, kind, expression, enabled, timezone, nextRunAt, lastRunAt, createdAt, updatedAt)
+    def slowedFrom   = column[Option[String]]("slowed_from")
+    def slowedReason = column[Option[String]]("slowed_reason")
+
+    def * = (id, pipelineId, kind, expression, enabled, timezone, nextRunAt, lastRunAt, createdAt, updatedAt, slowedFrom, slowedReason)
       .mapTo[PipelineScheduleRow]
   }
 }

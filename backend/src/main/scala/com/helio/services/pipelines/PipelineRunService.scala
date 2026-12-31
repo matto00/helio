@@ -14,7 +14,7 @@ import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.services.sources.{ContentSourceSupport, SourceUrlFetch}
 import org.apache.pekko.actor.typed.ActorSystem
 import com.helio.domain.history.PayloadHistoryConfig
-import com.helio.infrastructure.persistence.pipelines.{BinaryRefRepository, FinishedRun, NodeSnapshotRepository, NodePayloadHistoryRepository, OutputHistoryRepository, OutputRepository, PipelineAutoRunDebounceRepository, PipelineRepository, PipelineRunGuardRepository, PipelineRunRepository, PipelineStepRepository}
+import com.helio.infrastructure.persistence.pipelines.{BinaryRefRepository, FinishedRun, NodeSnapshotRepository, NodePayloadHistoryRepository, OutputHistoryRepository, OutputRepository, PipelineAutoRunDebounceRepository, PipelineRepository, PipelineRunGuardRepository, PipelineRunRepository, PipelineScheduleRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.FileSystem
 import com.helio.spark.PipelineRunCache
@@ -32,7 +32,7 @@ import scala.util.Try
 final class PipelineRunService(
     pipelineRepo:     PipelineRepository,
     pipelineStepRepo: PipelineStepRepository,
-    dataSourceRepo:   DataSourceRepository,
+    private[pipelines] val dataSourceRepo: DataSourceRepository,
     pipelineRunRepo:  PipelineRunRepository,
     cache:            PipelineRunCache,
     registry:         PipelineRunRegistry,
@@ -49,7 +49,7 @@ final class PipelineRunService(
     // such threading (SqlConnectorDriver is a stateless object).
     connector: RestApiConnectorDriver = null,
     // HEL-477: nullable-optional wiring mirrors connector above.
-    auditService: AuditService = null,
+    private[pipelines] val auditService: AuditService = null,
     // HEL-862 (design.md Decision 3): nullable/defaulted convention mirrors
     // binaryRefRepo/alertEvaluationService/connector/auditService above.
     // `system` MUST NOT be dereferenced at construction time — it is `null`
@@ -116,7 +116,11 @@ final class PipelineRunService(
     // snapshots or cancels a pending dataset-write auto-run.
     autoRunDebounceRepo: PipelineAutoRunDebounceRepository = null,
     // HEL-1743 D1: renders a pipeline's `on_run` insights after a real run's `succeeded` event; no-op in fixtures.
-    insightTrigger: InsightRunTrigger = InsightRunTrigger.NoOp
+    insightTrigger: InsightRunTrigger = InsightRunTrigger.NoOp,
+    // HEL-2258: the bounds of live runs.
+    private[pipelines] val liveConfig: LiveScheduleConfig = LiveScheduleConfig.fromEnv(),
+    // HEL-2258 D16: a read of a pipeline's latest run counts as watching it; `null` in fixtures that do not ask.
+    liveSchedules: PipelineScheduleRepository = null
 )(implicit ec: ExecutionContext) {
 
   require(outputRepo != null, "PipelineRunService requires an OutputRepository")
@@ -143,17 +147,19 @@ final class PipelineRunService(
   private val support   = new PipelineRunSupport(pipelineRepo, dataSourceRepo)
   private val terminal  = new PipelineRunTerminalWrites(pipelineRepo, pipelineRunRepo, registry, support)
   private val succeeded = new PipelineRunSucceededWrites(pipelineRepo, pipelineStepRepo, dataSourceRepo, pipelineRunRepo, binaryRefRepo, alertEvaluationService, outputRepo, nodeSnapshotRepo, outputHistoryRepo, nodePayloadRepo, payloadConfig, support, terminal, autoRunDebounceRepo, insightTrigger)
-  private val executor  = new PipelineRunExecutor(pipelineRepo, pipelineStepRepo, dataSourceRepo, pipelineRunRepo, pipelineRunGuardRepo, guardConfig, guardClock, backend, support, terminal, succeeded, liveRunTracker, outputRepo, autoRunDebounceRepo)
-  private val backfill  = new PipelineRunBackfill(pipelineRepo, pipelineStepRepo, dataSourceRepo, pipelineRunRepo, outputRepo, nodeSnapshotRepo, backend, support)
-  private val queries   = new PipelineRunQueries(pipelineRepo, pipelineRunRepo, cache)
+  private val executor  = new PipelineRunExecutor(pipelineRepo, pipelineStepRepo, dataSourceRepo, pipelineRunRepo, pipelineRunGuardRepo, guardConfig, guardClock, backend, support, terminal, succeeded, liveRunTracker, outputRepo, autoRunDebounceRepo, liveConfig)
+  private val unrunnable = new PipelineRunUnrunnable(pipelineRepo, pipelineRunRepo, liveConfig)
+  private val backfill = new PipelineRunBackfill(pipelineRepo, pipelineStepRepo, dataSourceRepo, pipelineRunRepo, outputRepo, nodeSnapshotRepo, backend, support)
+  private val queries   = new PipelineRunQueries(pipelineRepo, pipelineRunRepo, cache, Option(liveSchedules))
   import executor.runPipeline
   private val preview   = new PipelineRunPreview(pipelineRepo, pipelineStepRepo, dataSourceRepo, outputRepo, backend, support)
 
   /** HEL-477 design.md Decision 5: only run *submission* is audited, not
    *  every internal status transition — fired once, from `submit` itself,
-   *  regardless of whether the run subsequently succeeds/fails/blocks. */
-  private def auditSubmit(pipelineId: PipelineId, user: AuthenticatedUser, isDry: Boolean): Unit =
-    if (auditService != null && !isDry)
+   *  regardless of whether the run subsequently succeeds/fails/blocks. HEL-2258 (owner decision 8): a live run is not
+   *  audited; setting and slowing its schedule are. */
+  private def auditSubmit(pipelineId: PipelineId, user: AuthenticatedUser, isDry: Boolean, triggerSource: String): Unit =
+    if (auditService != null && !isDry && triggerSource != TriggerSource.Live)
       auditService.record(Some(user.id), user.tokenId, user.source, "pipeline.run.submit", "pipeline", Some(pipelineId.value), JsObject.empty)
 
   /** Submit a run (or dry-run) and return its result. Owns pre-execution
@@ -195,13 +201,13 @@ final class PipelineRunService(
         // Grantee — only editor grantees may trigger runs; viewers get 403.
         pipelineRepo.findGrantRole(pipelineId, user).flatMap {
           case Some("editor") =>
-            auditSubmit(pipelineId, user, isDry)
+            auditSubmit(pipelineId, user, isDry, triggerSource)
             runPipeline(pipeline, pipelineId, isDry, user, triggerSource, triggeredByTokenId, triggeredByUserId, claimBudget)
           case _              => Future.successful(Left(ServiceError.Forbidden("Forbidden")))
         }
       case Some(pipeline) =>
         // Owner path — always permitted.
-        auditSubmit(pipelineId, user, isDry)
+        auditSubmit(pipelineId, user, isDry, triggerSource)
         runPipeline(pipeline, pipelineId, isDry, user, triggerSource, triggeredByTokenId, triggeredByUserId, claimBudget)
     }
 
@@ -225,38 +231,8 @@ final class PipelineRunService(
       // HEL-1384 (design.md D3a): a recurring caller (the scheduled gate) trims history the way
       // `submit`'s real-run path does, so a misconfigured cron cannot grow it without bound.
       pruneOldRuns: Boolean = false
-  ): Future[RunResultResponse] = {
-    val runId = PipelineRunId(UUID.randomUUID().toString)
-    val now   = Instant.now()
-    val insertWork: Future[Unit] =
-      if (pipelineRunRepo != null)
-        pipelineRunRepo.insertRun(runId, pipelineId, now, user, triggerSource = triggerSource, triggeredByUserId = Some(user.id.value)).recoverWith { case ex =>
-          log.warn(s"PipelineRunService.recordUnrunnable: insertRun failed for pipeline ${pipelineId.value}; continuing", ex)
-          Future.successful(())
-        }
-      else Future.successful(())
-    insertWork
-      .flatMap { _ =>
-        if (pruneOldRuns && pipelineRunRepo != null)
-          pipelineRunRepo.deleteOldRuns(pipelineId, user, keepN = 10).recoverWith { case _ => Future.successful(()) }
-        else Future.successful(())
-      }
-      .flatMap { _ =>
-        if (pipelineRunRepo != null)
-          // HEL-873 (design.md Decision 2a): a failed/never-attempted run records `[]`, never NULL.
-          pipelineRunRepo.updateRunTerminal(runId, "failed", now, rowCount = None, errorLog = Some(reason), user, truncatedReadsJson = Some(PipelineRunService.EmptyTruncationJson))
-        else Future.successful(())
-      }
-      .flatMap { _ => pipelineRepo.updateLastRun(pipelineId, "failed", now, rowCount = None, user, truncated = Some(false)) }
-      .map { _ =>
-        // HEL-861 (design D4/task 3.5): no source read occurred here -- the run was never
-        // attempted -- so leaving sourceTruncated/etc. on their defaulted `false`/`None` is
-        // factually correct, not an oversight.
-        RunResultResponse(
-          rows = Vector.empty, rowCount = 0, runId = Some(runId.value), blocked = true, blockedReason = Some(reason)
-        )
-      }
-  }
+  ): Future[RunResultResponse] =
+    unrunnable.record(pipelineId, reason, user, triggerSource, pruneOldRuns)
 
   /** Delegates to [[PipelineRunPreview.previewStep]], where the method and its documentation live. */
   def previewStep(pipelineId: PipelineId, stepId: String, user: AuthenticatedUser): Future[Either[ServiceError, RunResultResponse]] =
@@ -362,19 +338,3 @@ final case class CachedRunStatus(
     rowCount: Option[Int],
     rowsTruncated: Option[Boolean] = None
 )
-
-/** The `pipeline_runs.trigger_source` literals (HEL-417). Modeled as a
- *  plain-`String` constants holder rather than a sealed domain type — mirrors
- *  the existing bare-`String` convention `PipelineRunRow`/`PipelineRunRecord`
- *  already use for `status` (see design.md Decision 1). `External` is
- *  reserved for HEL-369; no caller passes it yet.
- *
- *  HEL-1093: `AutoRun` is set by `PipelineSchedulerService.tick`'s claim-and-fire pass when
- *  firing a debounced dataset-write auto-run (design.md Decision 3) — V110 widens the
- *  `pipeline_runs_trigger_source_check` CHECK constraint to admit it. */
-object TriggerSource {
-  val Manual: String    = "manual"
-  val Scheduled: String = "scheduled"
-  val External: String  = "external"
-  val AutoRun: String   = "auto-run"
-}

@@ -165,7 +165,7 @@ class LiveRunReaperSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll
       for (i <- 1 to steps) {
         clock.set(base.plusSeconds(300L * i))
         await(heartbeat.stampOnce(clock.now())) shouldBe 1
-        await(scheduler.tick())
+        await(scheduler.tickAndAwaitRuns())
         withClue(s"after ${300 * i} s of simulated run time: ") { runStatus(fx.pid) shouldBe "queued" }
       }
 
@@ -187,7 +187,7 @@ class LiveRunReaperSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll
 
       // No stamps: more than the bound later the tick reaps it.
       clock.set(clock.now().plusSeconds(bound + 60))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runStatus(fx.pid) shouldBe "failed"
       scalar(s"SELECT last_run_status FROM pipelines WHERE id = '${fx.pid.value}'") shouldBe "failed"
 
@@ -209,7 +209,7 @@ class LiveRunReaperSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll
       clock.set(Instant.now().truncatedTo(ChronoUnit.MILLIS))
       val submitted = service.submit(fx.pid, isDry = false, fx.owner)
       await(entered.future)
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       gate.success(())
       await(submitted).isRight shouldBe true
 
@@ -228,7 +228,7 @@ class LiveRunReaperSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll
     val submitted = service.submit(fx.pid, isDry = false, fx.owner)
     await(entered.future)
     clock.set(clock.now().plusSeconds(bound + 60))
-    await(scheduler.tick())
+    await(scheduler.tickAndAwaitRuns())
     val q = s"WHERE pipeline_id = '${fx.pid.value}'"
     val errorBefore = scalar(s"SELECT error_log FROM pipeline_runs $q")
     val lastRunBefore = scalar(s"SELECT last_run_at::text FROM pipelines WHERE id = '${fx.pid.value}'")

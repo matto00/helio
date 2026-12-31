@@ -21,7 +21,7 @@ import com.helio.services.proposals.DashboardAuthoringService
 import com.helio.services.sources.{ConnectorCompletionService, ConnectorEntityService, ImageUploadService}
 import com.helio.infrastructure.persistence.sources.ConnectorCompletionTokenRepository
 import com.helio.services.sharing.ShareTokenService
-import com.helio.services.pipelines.{PipelineScheduleService, PipelineShapeService, PipelineStepCatalogService}
+import com.helio.services.pipelines.{LiveScheduleAdmission, LiveScheduleConfig, LiveScheduleFacts, PipelineScheduleService, PipelineShapeService, PipelineStepCatalogService}
 import com.helio.services.hooks.HookTriggerService
 import com.helio.services.patchsets.{RefinementGrounding, RefinementService}
 import com.helio.services.workspace.{WorkspaceContextService, WorkspaceSearchService, WorkspaceTeardownService}
@@ -118,7 +118,11 @@ private[api] final class ApiRoutesServiceWiring(
   // HEL-414: same optional-wiring pattern — fixtures that don't pass a
   // PipelineScheduleRepository simply don't get the
   // /api/pipelines/:id/schedule routes.
-  private[api] val pipelineScheduleServiceOpt  = Option(pipelineScheduleRepo).map(new PipelineScheduleService(_, pipelineRepo, auditService))
+  private[api] val pipelineScheduleServiceOpt  = Option(pipelineScheduleRepo).map { schedules =>
+    // HEL-2258: the live-schedule checks read the same definition repositories the run path does.
+    val live = new LiveScheduleAdmission(schedules, new LiveScheduleFacts(pipelineRepo, pipelineStepRepo, dataSourceRepo), LiveScheduleConfig.fromEnv())
+    new PipelineScheduleService(schedules, pipelineRepo, live, auditService)
+  }
   // HEL-904 task 4.1: `MetricService`/`MetricRoutes` deleted outright —
   // metrics no longer exist.
   // HEL-472 (420-A): same optional-wiring pattern — fixtures that don't pass

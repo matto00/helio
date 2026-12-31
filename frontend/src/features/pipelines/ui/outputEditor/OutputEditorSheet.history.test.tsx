@@ -137,7 +137,7 @@ describe("OutputEditorSheet -- History section (HEL-1331)", () => {
     renderSheet(outputOf(METRIC, true));
     expect(
       screen.getByText(
-        "Stores the full rows of every run from the next run on, so History can show what changed. A run over 1,000 rows or 1 MiB keeps only its summary. Beta keeps the last 10 runs for 7 days; Owner keeps 30 runs for 30 days. Turning this off stops storing rows; rows already kept expire on the normal schedule.",
+        "Stores the full rows of every run from the next run on, so History can show what changed. Live runs are the exception: they keep only their numbers, not their rows. A run over 1,000 rows or 1 MiB keeps only its summary. Beta keeps the last 10 runs for 7 days; Owner keeps 30 runs for 30 days. Turning this off stops storing rows; rows already kept expire on the normal schedule.",
       ),
     ).toBeInTheDocument();
     expect(toggle()).toBeEnabled();
@@ -162,6 +162,9 @@ describe("OutputEditorSheet -- History section (HEL-1331)", () => {
     renderSheet(outputOf(METRIC, true, null));
     const help = document.getElementById("output-history-payloads-help")?.textContent ?? "";
     expect(help).toContain("Stores the full rows of every run from the next run on");
+    expect(help).toContain(
+      "Live runs are the exception: they keep only their numbers, not their rows.",
+    );
     expect(help).toContain("Turning this off stops storing rows");
     expect(help).not.toMatch(/\d/);
   });

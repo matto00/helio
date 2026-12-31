@@ -58,7 +58,7 @@ class WebhookDeliveryArmingSpec extends AnyWordSpec with Matchers with WebhookAu
       val instance         = newInstance(debounceSeconds = 1L)
       val (_, source, pid) = seed()
       lose(source, Instant.now().minusSeconds(60))
-      await(instance.scheduler.tick())
+      await(instance.scheduler.tickAndAwaitRuns())
       eventually(armed(source))
       // The run may already have been submitted by the deadline wake.
       eventually(row(pid).isDefined || runCount(pid) > 0)
@@ -72,7 +72,7 @@ class WebhookDeliveryArmingSpec extends AnyWordSpec with Matchers with WebhookAu
       try {
         holder.setAutoCommit(false)
         holder.createStatement().execute(s"SELECT pg_advisory_xact_lock(hashtext('webhook-auto-run:${owner.value}'))")
-        await(instance.scheduler.tick())
+        await(instance.scheduler.tickAndAwaitRuns())
         armed(source) shouldBe false
         holder.commit()
       } finally holder.close()

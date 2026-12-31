@@ -27,7 +27,8 @@ final case class OutputSchemaFieldResponse(name: String, `type`: String)
  *  root", not "the root"). Defaulted to `None` so every pre-existing construction site keeps
  *  compiling; `outputResponseFrom` below populates it from `Output.node.rootId`. */
 /** HEL-1331: `historyPayloadsAvailable` is read-only -- whether the PIPELINE OWNER's tier keeps payload
- *  runs. `None` = not computed (omitted from the JSON). */
+ *  runs. `None` = not computed (omitted from the JSON). HEL-2258: `live` is read-only and set on `GET /api/outputs/:id`
+ *  only -- the pipeline refreshes every minute or faster. */
 final case class OutputResponse(
     id: String,
     pipelineId: String,
@@ -42,7 +43,8 @@ final case class OutputResponse(
     panelCount: Option[Int] = None,
     rootId: Option[String] = None,
     historyPayloadsAvailable: Option[Boolean] = None,
-    historyPayloadLimits: Option[HistoryPayloadLimitsResponse] = None
+    historyPayloadLimits: Option[HistoryPayloadLimitsResponse] = None,
+    live: Option[Boolean] = None
 )
 
 /** HEL-1372: one tier's payload retention, mirroring `PayloadTierLimit` (age in whole days -- `fromEnv` is day-granular). */
@@ -103,13 +105,13 @@ final case class UpdateOutputRequest(name: Option[String], config: Option[JsObje
  *  node that ran and legitimately produced zero rows. See
  *  `PipelineRunRepository.latestSuccessfulCompletedAtInternal` for the
  *  derivation. */
-final case class OutputRowsResponse(items: Vector[JsValue], total: Int, offset: Int, limit: Int, materialized: Boolean, metric: Option[JsValue] = None, columns: Vector[String] = Vector.empty)
+final case class OutputRowsResponse(items: Vector[JsValue], total: Int, offset: Int, limit: Int, materialized: Boolean, metric: Option[JsValue] = None, columns: Vector[String] = Vector.empty, version: Option[String] = None)
 
 /** `GET /api/dashboards/:dashboardId/panels/:panelId/rows` response (public/optional-auth). Same
  *  keys as the generic paged shape it replaced (`items`, `total`, `offset`, `limit`), plus the
  *  optional filtered `metric` (HEL-1326) -- declared LAST, with the same presence rule as
  *  `OutputRowsResponse.metric`. */
-final case class PublicPanelRowsResponse(items: Vector[JsValue], total: Int, offset: Int, limit: Int, metric: Option[JsValue] = None, columns: Vector[String] = Vector.empty)
+final case class PublicPanelRowsResponse(items: Vector[JsValue], total: Int, offset: Int, limit: Int, metric: Option[JsValue] = None, columns: Vector[String] = Vector.empty, version: Option[String] = None)
 
 final case class OutputPanelPlacementResponse(panelId: String, dashboardId: String)
 
@@ -145,11 +147,11 @@ trait OutputProtocol extends SprayJsonSupport with DefaultJsonProtocol {
   implicit val historyPayloadTierLimitResponseFormat: RootJsonFormat[HistoryPayloadTierLimitResponse] = jsonFormat2(HistoryPayloadTierLimitResponse.apply)
   implicit val historyPayloadTiersResponseFormat: RootJsonFormat[HistoryPayloadTiersResponse]         = jsonFormat3(HistoryPayloadTiersResponse.apply)
   implicit val historyPayloadLimitsResponseFormat: RootJsonFormat[HistoryPayloadLimitsResponse]       = jsonFormat3(HistoryPayloadLimitsResponse.apply)
-  implicit val outputResponseFormat: RootJsonFormat[OutputResponse]                       = jsonFormat14(OutputResponse.apply)
+  implicit val outputResponseFormat: RootJsonFormat[OutputResponse]                       = jsonFormat15(OutputResponse.apply)
   implicit val outputsResponseFormat: RootJsonFormat[OutputsResponse]                     = jsonFormat1(OutputsResponse)
   implicit val createOutputRequestFormat: RootJsonFormat[CreateOutputRequest]             = jsonFormat5(CreateOutputRequest)
-  implicit val outputRowsResponseFormat: RootJsonFormat[OutputRowsResponse]               = jsonFormat7(OutputRowsResponse)
-  implicit val publicPanelRowsResponseFormat: RootJsonFormat[PublicPanelRowsResponse]   = jsonFormat6(PublicPanelRowsResponse)
+  implicit val outputRowsResponseFormat: RootJsonFormat[OutputRowsResponse]               = jsonFormat8(OutputRowsResponse)
+  implicit val publicPanelRowsResponseFormat: RootJsonFormat[PublicPanelRowsResponse]   = jsonFormat7(PublicPanelRowsResponse)
   implicit val outputPanelPlacementResponseFormat: RootJsonFormat[OutputPanelPlacementResponse] = jsonFormat2(OutputPanelPlacementResponse)
   implicit val deleteOutputResponseFormat: RootJsonFormat[DeleteOutputResponse]           = jsonFormat1(DeleteOutputResponse)
   implicit val outputFilterCapabilityColumnResponseFormat: RootJsonFormat[OutputFilterCapabilityColumnResponse] = jsonFormat3(OutputFilterCapabilityColumnResponse)

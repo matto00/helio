@@ -23,6 +23,9 @@ final case class PatchSetStaleResponse(message: String, code: String, staleTarge
 final case class PatchSetAlreadyAppliedResponse(message: String, code: String)
 /** HEL-2288: 409 body for a preview or sample of a source that is billed per read. Titled `SourceReadBilledResponse` in `schemas/shared/`. */
 final case class SourceReadBilledResponse(message: String, code: String)
+/** HEL-2258: 409 body of a refused live schedule or a refused change to a live pipeline. Titled `LiveScheduleRefusalResponse`
+ *  in `schemas/shared/`. */
+final case class LiveScheduleRefusalResponse(message: String, code: String)
 final case class HealthResponse(status: String)
 
 object ResourceMetaResponse {
@@ -52,5 +55,7 @@ trait ResourceProtocol extends SprayJsonSupport with DefaultJsonProtocol {
     jsonFormat2(PatchSetAlreadyAppliedResponse.apply)
   implicit val sourceReadBilledResponseFormat: RootJsonFormat[SourceReadBilledResponse] =
     jsonFormat2(SourceReadBilledResponse.apply)
+  implicit val liveScheduleRefusalResponseFormat: RootJsonFormat[LiveScheduleRefusalResponse] =
+    jsonFormat2(LiveScheduleRefusalResponse.apply)
   implicit val healthResponseFormat: RootJsonFormat[HealthResponse] = jsonFormat1(HealthResponse.apply)
 }

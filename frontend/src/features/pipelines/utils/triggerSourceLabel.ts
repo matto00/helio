@@ -6,6 +6,7 @@ const KNOWN_LABELS: Record<TriggerSource, string> = {
   scheduled: "Scheduled",
   external: "External",
   "auto-run": "Auto-run",
+  live: "Live",
 };
 
 function isTriggerSource(source: string): source is TriggerSource {

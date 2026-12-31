@@ -5,6 +5,8 @@ import com.helio.domain.model._
 import com.helio.infrastructure.ai.ClaudeModelCatalog
 import com.helio.testsupport._
 import com.helio.infrastructure.persistence.pipelines.NodeSnapshotRepository
+import com.helio.services.pipelines.TriggerSource
+import java.util.UUID
 import slick.jdbc.PostgresProfile.api._
 import spray.json.JsObject
 import java.time.{Duration, Instant}
@@ -87,6 +89,22 @@ class InsightRenderGuardsSpec extends InsightRenderServiceSpecBase {
       rows should have size 1
       rows.head.status shouldBe InsightStatus.Failed
       rows.head.model shouldBe Some(ClaudeModelCatalog.HaikuId)
+    }
+
+    // HEL-2258: a live pipeline runs every few seconds with new data; its on_run insight must not.
+    "keep an on_run insight of a live pipeline to its hourly throttle over repeated live runs" in {
+      val fx = seedFx(tier = "owner")
+      awaitDb(db.run(sqlu"""INSERT INTO pipeline_schedules (id, pipeline_id, kind, expression, enabled, timezone)
+                            VALUES (${UUID.randomUUID().toString}, ${fx.pid.value}, 'interval', '5s', true, 'UTC')"""))
+      val (_, trigger, runs, model) = wired()
+      for (i <- 1 to 4) {
+        setAmounts(fx, Seq(s"${i * 100}"))
+        awaitDb(runs.submit(fx.pid, isDry = false, asOwner(fx), TriggerSource.Live)) shouldBe a[Right[_, _]]
+        trigger.settle(i)
+      }
+
+      model.sends shouldBe 1
+      rowsOf(fx.insight) should have size 1
     }
 
     "let a manual refresh bypass the throttle but not the digest skip" in {

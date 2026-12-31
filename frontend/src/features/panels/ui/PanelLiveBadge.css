@@ -1,0 +1,66 @@
+.panel-live-badge {
+  flex: none;
+  align-self: flex-start;
+}
+
+/* Beside the title: the title keeps the room left and wraps or clamps as before. */
+.panel-grid-card__title-area:has(> .panel-live-badge) {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.panel-grid-card__title-area:has(> .panel-live-badge) > .panel-grid-card__title {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* The phone stack's header and its grouped card's member row spread their children apart; the badge stays at the
+   start, with the title or metric label. */
+.mobile-panel-stack__header--with-actions > .panel-live-badge,
+.story-card__member-head > .panel-live-badge {
+  align-self: center;
+  margin-right: auto;
+}
+
+/* A narrow or short card shows the dot only. In the card header the dot sits in the card's padding, so it takes no
+   width from the title (under 360 px, the word beside it would leave a title a few letters a line). */
+@container panel-card ((max-width: 359px) or (max-height: 179px)) {
+  .panel-live-badge {
+    padding: var(--space-1);
+    background: transparent;
+  }
+
+  .panel-grid-card__title-area:has(> .panel-live-badge) {
+    display: block;
+    position: relative;
+  }
+
+  /* The title wraps as it does with no badge: by words, never letter by letter. */
+  .panel-grid-card__title-area:has(> .panel-live-badge) > .panel-grid-card__title {
+    overflow-wrap: normal;
+  }
+
+  .panel-grid-card__title-area > .panel-live-badge {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    /* One title line high, so the dot sits level with the first line. */
+    min-height: calc(var(--text-sm) * 1.3);
+    margin-right: var(--space-1);
+    padding: 0;
+  }
+
+  /* The `.sr-only` recipe (theme.css): a class cannot be applied under a container query. */
+  .panel-live-badge__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}

@@ -52,20 +52,22 @@ private[pipelines] final class OutputRowReads(
               case Left(err) => Future.successful(Left(err))
               case Right(resolvedFilter) =>
                 nodeSnapshotRepo
-                  .listRowsPaged(
-                    output.node.pipelineId.value,
-                    output.node.stepId.map(_.value),
-                    page,
-                    explicitRootId = output.node.rootId.map(_.value),
-                    sort = resolvedSort,
-                    filter = resolvedFilter
-                  )
-                  .flatMap { paged =>
+                  .withRowsVersion(output.node.pipelineId.value, output.node.stepId.map(_.value), output.node.rootId.map(_.value)) {
+                    nodeSnapshotRepo.listRowsPaged(
+                      output.node.pipelineId.value,
+                      output.node.stepId.map(_.value),
+                      page,
+                      explicitRootId = output.node.rootId.map(_.value),
+                      sort = resolvedSort,
+                      filter = resolvedFilter
+                    )
+                  }
+                  .flatMap { case (paged, version) =>
                     for {
                       materialized <- materializedFor(output, paged, filterActive = resolvedFilter.isDefined)
                       metric       <- OutputFilteredMetric.compute(output, resolvedFilter, page.offset, outputRepo, nodeSnapshotRepo)
                       (items, columns) = RowColumnOrder.order(output.schema.map(_.name), paged.items)
-                    } yield Right(OutputRowsResponse(items.map(identity[JsValue]), paged.total, paged.offset, paged.limit, materialized = materialized, metric = metric, columns = columns))
+                    } yield Right(OutputRowsResponse(items.map(identity[JsValue]), paged.total, paged.offset, paged.limit, materialized = materialized, metric = metric, columns = columns, version = version))
                   }
             }
         }

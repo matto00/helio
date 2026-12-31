@@ -4,6 +4,7 @@ import { dash, makeTabsStore, tab } from "../../../test/tabsTestStore";
 import { getServerOffsetMs, resetServerClock } from "./serverClock";
 import { httpClient } from "../../../services/httpClient";
 import { resetOutputFreshness, retain } from "../../panels/state/outputFreshness";
+import { getKnownOutputLive } from "../../panels/state/outputLive";
 import { fetchOutputMeta, getOutputMetaCached } from "../../panels/state/outputMetaCache";
 import { getOutputById } from "../../pipelines/services/outputService";
 
@@ -42,6 +43,49 @@ describe("refreshChangeSignals (HEL-1575 D7)", () => {
     expect(getState().dashboardTabs.changeSignals.a.contentUpdatedAt).toBe(serverNow);
     expect(Math.abs(getState().dashboardTabs.serverOffsetMs - 30_000)).toBeLessThan(1_000);
     expect(getServerOffsetMs()).toBe(getState().dashboardTabs.serverOffsetMs);
+  });
+
+  it("re-reads only the on-screen Outputs shown as live, so a schedule turned off elsewhere is noticed (HEL-2258)", async () => {
+    const meta = (id: string, live: boolean) => ({
+      id,
+      pipelineId: "p",
+      ownerId: "u",
+      name: id,
+      kind: "table",
+      config: {},
+      schema: [],
+      createdAt: "",
+      updatedAt: "",
+      live,
+    });
+    const read = jest.mocked(getOutputById);
+    read.mockImplementation((id) => Promise.resolve(meta(id, id !== "still")));
+    for (const id of ["live", "still", "unmounted"]) {
+      if (id !== "unmounted") retain(id);
+      await fetchOutputMeta(id);
+    }
+    read.mockClear();
+    read.mockImplementation((id) => Promise.resolve(meta(id, false)));
+    const outputs = ["live", "still", "unmounted"].map((outputId) => ({
+      outputId,
+      dataUpdatedAt: null,
+    }));
+    changesMock.mockResolvedValue({
+      serverNow: new Date().toISOString(),
+      items: [{ dashboardId: "a", contentUpdatedAt: null, dataUpdatedAt: null, outputs }],
+    });
+    const { dispatch } = makeTabsStore({
+      dashboards: [dash("a")],
+      tabs: [tab("a")],
+      activeId: "a",
+    });
+
+    await dispatch(refreshChangeSignals(undefined));
+    await Promise.resolve();
+
+    expect(read.mock.calls).toEqual([["live"]]);
+    expect(getKnownOutputLive("live")).toBe(false);
+    resetOutputFreshness();
   });
 
   it("asks for only the given ids (a tab addition fetches the new ids)", async () => {

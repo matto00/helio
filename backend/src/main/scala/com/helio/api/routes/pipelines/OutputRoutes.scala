@@ -8,8 +8,9 @@ import com.helio.api.{ErrorResponse, JsonProtocols}
 import com.helio.api.protocols.IdParsing.{OutputIdSegment, PipelineIdSegment}
 import com.helio.api.protocols.pipelines.{CreateOutputRequest, HistoryPayloadLimitsResponse, OutputResponse, OutputsResponse, UpdateOutputRequest}
 import com.helio.domain.history.PayloadHistoryConfig
-import com.helio.infrastructure.persistence.pipelines.NodePayloadHistoryRepository
-import com.helio.domain.model.{AuthenticatedUser, Page, PagedResult}
+import com.helio.infrastructure.persistence.pipelines.{NodePayloadHistoryRepository, PipelineScheduleRepository}
+import com.helio.domain.model.{AuthenticatedUser, Page, PagedResult, ScheduleKind}
+import com.helio.domain.util.ScheduleCadence
 import com.helio.services.pipelines.{OutputHistoryService, OutputService}
 import com.helio.api.http.RateLimitDirective
 import com.helio.api.protocols.pipelines.{OutputHistoryResponses, OutputInsightHistoryResponse, OutputInsightRefreshResponse, OutputInsightResponse}
@@ -40,9 +41,19 @@ class OutputRoutes(
     // HEL-1742: absent in fixtures that build no insight repository; then the insight routes are not served.
     insightReadService: Option[OutputInsightReadService] = None,
     // HEL-1743 D9: the manual refresh route, its OWN rate limiter and per-window budget. Absent in fixtures with no render service.
-    insightRefresh: Option[InsightRefreshWiring] = None
+    insightRefresh: Option[InsightRefreshWiring] = None,
+    // HEL-2258 D12: absent in fixtures with no schedule repository, which then omit `live`.
+    liveSchedules: Option[PipelineScheduleRepository] = None
 )(implicit ec: ExecutionContext)
     extends JsonProtocols {
+
+  /** Stamps `live` on an already-authorized response: its pipeline has an enabled schedule of a minute or faster. */
+  private def withLive(response: OutputResponse): Future[OutputResponse] =
+    liveSchedules.fold(Future.successful(response)) { repo =>
+      repo.listEnabledForPipelinesInternal(Set(response.pipelineId)).map { schedules =>
+        response.copy(live = Some(schedules.exists(s => ScheduleKind.fromString(s.kind).exists(ScheduleCadence.isFrequent(_, s.expression)))))
+      }
+    }
 
   /** Stamps `historyPayloadsAvailable` on already-authorized responses with one batched lookup
    *  (never the requesting user's tier). */
@@ -106,7 +117,7 @@ class OutputRoutes(
           concat(
             get {
               ServiceResponse.runWith(outputService.findById(outputId, user)) { case (output, config) =>
-                onSuccess(withAvailability(Vector(outputResponseFrom(output, config)))) { items => complete(items.head) }
+                onSuccess(withAvailability(Vector(outputResponseFrom(output, config))).flatMap(items => withLive(items.head))) { item => complete(item) }
               }
             },
             patch {

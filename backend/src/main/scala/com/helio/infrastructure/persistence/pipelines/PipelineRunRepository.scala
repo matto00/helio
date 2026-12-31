@@ -26,7 +26,7 @@ import scala.concurrent.{ExecutionContext, Future}
  *  [[deleteOldDryRunsInternal]] bypass the ACL, for a caller that has
  *  already authorized the run. */
 class PipelineRunRepository(private[pipelines] val ctx: DbContext)(implicit private[pipelines] val ec: ExecutionContext)
-    extends PipelineRunInsertOps with PipelineRunCapOps with PipelineRunLifecycleOps with PipelineRunReadOps {
+    extends PipelineRunInsertOps with PipelineRunCapOps with PipelineRunLiveOps with PipelineRunLifecycleOps with PipelineRunReadOps {
 
   import PipelineRunRepository._
 
@@ -101,29 +101,20 @@ class PipelineRunRepository(private[pipelines] val ctx: DbContext)(implicit priv
     *
     *  HEL-1578 (owner answer `keep-24h`): keeps the `keepN` newest real runs UNION every real run started
     *  within the last [[RetentionWindowHours]] hours, then caps the survivors at the [[RetentionMaxRuns]]
-    *  newest. Dry runs are never touched here. */
+    *  newest. Dry runs are never touched here, and neither are live runs (HEL-2258: [[deleteOldLiveRunsInternal]]):
+    *  they are neither ranked nor deleted, so they cannot push another run out. */
   def deleteOldRunsInternal(pipelineId: PipelineId, keepN: Int = 10): Future[Unit] = {
     val pid         = pipelineId.value
     val windowStart = Instant.now().minusSeconds(RetentionWindowHours * 3600L)
-    val newestN = runsTable
-      .filter(r => r.pipelineId === pid && r.status =!= "dry_run")
-      .sortBy(r => (r.startedAt.desc, r.id.desc))
-      .take(keepN)
-      .map(_.id)
-    val inWindow = runsTable
-      .filter(r => r.pipelineId === pid && r.status =!= "dry_run" && r.startedAt >= windowStart)
-      .map(_.id)
+    val ranked      = runsTable.filter(r => r.pipelineId === pid && r.status =!= "dry_run" && r.triggerSource =!= LiveTriggerSource)
+    val newestN     = ranked.sortBy(r => (r.startedAt.desc, r.id.desc)).take(keepN).map(_.id)
+    val inWindow    = ranked.filter(_.startedAt >= windowStart).map(_.id)
     // The cap: only the RetentionMaxRuns newest runs may survive, whatever the union says.
-    val capped = runsTable
-      .filter(r => r.pipelineId === pid && r.status =!= "dry_run")
-      .sortBy(r => (r.startedAt.desc, r.id.desc))
-      .take(RetentionMaxRuns)
-      .map(_.id)
+    val capped      = ranked.sortBy(r => (r.startedAt.desc, r.id.desc)).take(RetentionMaxRuns).map(_.id)
 
-    val action = runsTable
+    val action = ranked
       .filter(r =>
-        r.pipelineId === pid && r.status =!= "dry_run" &&
-          (!(r.id.in(newestN) || r.id.in(inWindow)) || !r.id.in(capped)) &&
+        (!(r.id.in(newestN) || r.id.in(inWindow)) || !r.id.in(capped)) &&
           // HEL-1541 (design.md D8): ranking is unchanged (an open run still counts), but an in-flight run is never deleted.
           r.completedAt.isDefined
       )
@@ -172,6 +163,11 @@ object PipelineRunRepository {
   val RetentionWindowHours: Long = 24L
   /** HEL-1578: hard cap on kept real runs per pipeline, bounding a very busy pipeline. */
   val RetentionMaxRuns: Int = 300
+  /** HEL-2258 (D11): live runs kept per pipeline, apart from the others. */
+  val LiveRunsKept: Int = 50
+  val LiveFailedRunsKept: Int = 10
+  /** The stored `trigger_source` of a live run (`services.pipelines.TriggerSource.Live`). */
+  val LiveTriggerSource: String = "live"
 
   /** HEL-1541: the class id (first `int4`) of the run-scoped advisory key `pg_advisory_xact_lock_shared(class, hashtext(runId))`
     * the write-back transaction holds and the reaper try-locks. A dedicated value so the key space is apart from every

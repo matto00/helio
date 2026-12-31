@@ -31,22 +31,23 @@ export interface PanelDataResult {
   /** HEL-1705 H — the window's column order (the Output's schema names, then other keys by code point); absent for a window
    *  with none (an older server or warm copy), which renders as before. */
   columns?: string[];
-  /** Reset the fetch-deduplication key and trigger a fresh data fetch. A
-   *  no-op while a fetch for the current key is already in flight (design.md
-   *  D2) — guards the manual-refresh, poll, and SSE-fan-out callers uniformly
-   *  since all three ultimately call this same closure. */
+  /** A person's refresh: reset the fetch-deduplication key and trigger a fresh data fetch. A
+   *  no-op while a fetch a person is waiting for is already in flight (design.md D2). While one
+   *  nobody asked for is in flight (HEL-2258), one refresh is queued behind it. */
   refresh: () => void;
-  /** HEL-1738: like `refresh`, but a call made while a request is in flight queues exactly ONE refresh,
-   *  sent once that request settles (repeat calls coalesce), instead of being dropped. With nothing in
-   *  flight it is `refresh`. `isRefreshing` stays true from the queueing until the queued request
-   *  settles. Always supplied by `usePanelData`. Used only by the dashboard refresh round; poll, SSE and the per-panel control keep `refresh`. */
-  queueRefresh: () => void;
-  /** HEL-579 design.md D3: true while ANY fetch (first load or refresh) is
-   *  pending for `paginationEntry`. Distinct from `isLoading`, which stays
-   *  `false` once a panel has data — `isLoading` gates the full skeleton,
-   *  this gates the Refresh control's spinner so a refresh of already-loaded
-   *  data never re-triggers the skeleton. */
+  /** HEL-2258: a refresh nobody asked for (a poll, a panel-status change): no busy state, and dropped while any fetch is
+   *  in flight. Always supplied by `usePanelData`. */
+  backgroundRefresh?: () => void;
+  /** HEL-1738: a call made while a request is in flight queues exactly ONE refresh, sent once that
+   *  request settles (repeat calls coalesce), instead of being dropped. Used by a pull to refresh and, with
+   *  `byPerson` false (HEL-2258: no busy state), by a finished run (HEL-2276). Always supplied by `usePanelData`. */
+  queueRefresh: (byPerson?: boolean) => void;
+  /** HEL-579 design.md D3: true while a fetch a person is waiting for (first load, their refresh, their page or query) is
+   *  pending or queued. Distinct from `isLoading`, which stays `false` once a panel has data — `isLoading` gates the full
+   *  skeleton, this gates the Refresh control's spinner and its disabling. */
   isRefreshing: boolean;
+  /** HEL-2258: a fetch nobody asked for has been under way for 1 s: the control shows a spinner and stays usable. */
+  isSlowRefresh?: boolean;
 }
 
 /** Fetches rows for an output-kind panel's bound Output

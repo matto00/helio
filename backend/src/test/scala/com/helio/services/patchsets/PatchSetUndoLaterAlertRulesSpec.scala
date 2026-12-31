@@ -24,7 +24,7 @@ import com.helio.services.dashboards.DashboardService
 import com.helio.services.panels.PanelService
 import com.helio.services.pipelines.{OutputService, PipelineService}
 import com.helio.services.sources.DataSourceService
-import com.helio.testsupport.AssistantStandingsFixture
+import com.helio.testsupport.{AssistantStandingsFixture, LiveScheduleServices}
 import ch.qos.logback.classic.{Level, Logger => LogbackLogger}
 import ch.qos.logback.classic.spi.ILoggingEvent
 import ch.qos.logback.core.read.ListAppender
@@ -116,7 +116,7 @@ class PatchSetUndoLaterAlertRulesSpec extends AssistantStandingsFixture {
     val outService  = new OutputService(outRepo, appPanelRepo, checker)
     appOutputs   = outService
     appAlerts    = new AlertRuleService(new AlertRuleRepository(ctx), outRepo)
-    appSchedules = new PipelineScheduleService(new PipelineScheduleRepository(ctx), pipeRepo)
+    appSchedules = LiveScheduleServices(ctx, new PipelineScheduleRepository(ctx), pipeRepo)
     appPipelines = pipeService
     appApply = new PatchSetApplyService(
       appPanels, appDashboards, dsService, pipeService, appPanelRepo, dashRepo, dsRepo, pipeRepo, stepRepo, checker, appAppRepo, outRepo, outService

@@ -75,7 +75,7 @@ class PipelineRunHistorySchemaSpec extends AnyWordSpec with Matchers with HelioR
   /** Every value `TriggerSource` writes. HAND-WRITTEN: a new `TriggerSource` value must be added here (and to the
    *  schema enum); this list is what the seeded runs and the enum assertion are built from. */
   private val AllSources: Seq[String] =
-    Seq(TriggerSource.Manual, TriggerSource.Scheduled, TriggerSource.External, TriggerSource.AutoRun)
+    Seq(TriggerSource.Manual, TriggerSource.Scheduled, TriggerSource.External, TriggerSource.AutoRun, TriggerSource.Live)
 
   private val base = Instant.parse("2026-01-01T00:00:00Z")
 
@@ -103,6 +103,7 @@ class PipelineRunHistorySchemaSpec extends AnyWordSpec with Matchers with HelioR
         case TriggerSource.Manual    => terminal(runId, "succeeded", started.plusSeconds(5), Some(5), None)
         case TriggerSource.Scheduled => terminal(runId, "failed", started.plusSeconds(5), None, Some("boom"))
         case TriggerSource.AutoRun   => terminal(runId, "succeeded", started.plusSeconds(5), Some(3), None)
+        case TriggerSource.Live      => terminal(runId, "succeeded", started.plusSeconds(5), Some(1), None)
         case _                       => () // external stays queued
       }
     }

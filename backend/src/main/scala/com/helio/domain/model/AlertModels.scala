@@ -122,7 +122,10 @@ final case class PipelineSchedule(
     nextRunAt: Option[Instant],
     lastRunAt: Option[Instant],
     createdAt: Instant,
-    updatedAt: Instant
+    updatedAt: Instant,
+    // HEL-2258 D8: set only while the system has set this schedule to one minute; the next write by the owner clears them.
+    slowedFrom: Option[String] = None,
+    slowedReason: Option[String] = None
 )
 
 final case class AlertEventId(value: String) extends AnyVal

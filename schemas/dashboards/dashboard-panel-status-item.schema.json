@@ -21,8 +21,12 @@
     },
     "invalid": {
       "type": "boolean"
+    },
+    "live": {
+      "type": "boolean",
+      "description": "HEL-2258: the panel's pipeline has an enabled schedule of one minute or faster."
     }
   },
-  "required": ["panelId", "lastRunAt", "runStatus", "dataUpdatedAt", "invalid"],
+  "required": ["panelId", "lastRunAt", "runStatus", "dataUpdatedAt", "invalid", "live"],
   "additionalProperties": false
 }

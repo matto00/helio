@@ -41,49 +41,72 @@ export function useRefreshQueue({
   const ownershipSkippedKey = useRef<{ key: string; token: number } | null>(null);
 
   // HEL-1738 design D2 -- the one queued refresh. `queuedRef` is the synchronous truth (repeat calls
-  // are no-ops); `queued` mirrors it for `isRefreshing` and is cleared only right after the queued
-  // dispatch (never at drain time) so `isRefreshing` has no false gap between the two requests.
+  // are no-ops); `queued` mirrors it for the busy state and is cleared only right after the queued
+  // dispatch (never at drain time) so there is no false gap between the two requests.
   const queuedRef = useRef(false);
   const mountedRef = useRef(false);
   // The latest request THIS hook dispatched; a newer `latestFetchRequestId` that differs is someone else's (a sort/filter refetch, load-more, the detail modal).
   const ownRequestIdRef = useRef<string | null>(null);
-  const [queued, setQueued] = useState(false);
+  // HEL-2258: who asked. A refresh nobody pressed for (a run, a poll) shows no busy state, so a press while one is under
+  // way is queued behind it instead of being dropped.
+  const backgroundRef = useRef(false);
+  const queuedByPersonRef = useRef(false);
+  const [queued, setQueued] = useState<"person" | "background" | null>(null);
 
-  const startRefresh = useCallback(() => {
-    inFlightRef.current = true;
-    prevFetchKeyRef.current = null;
-    // design.md D9a-i/C4 — a refresh (manual/poll/SSE) replays the FULL last query; a plain
-    // mount/remount replays only the URL/Redux-held terms (see `replayableQuery`).
-    replayFullQueryRef.current = true;
-    setErrorForKey(null);
-    setRefreshToken((t) => t + 1);
-  }, [prevFetchKeyRef, setErrorForKey, setRefreshToken]);
+  const startRefresh = useCallback(
+    (byPerson: boolean) => {
+      inFlightRef.current = true;
+      backgroundRef.current = !byPerson;
+      prevFetchKeyRef.current = null;
+      // design.md D9a-i/C4 — a refresh (manual/poll/SSE) replays the FULL last query; a plain
+      // mount/remount replays only the URL/Redux-held terms (see `replayableQuery`).
+      replayFullQueryRef.current = true;
+      setErrorForKey(null);
+      setRefreshToken((t) => t + 1);
+    },
+    [prevFetchKeyRef, setErrorForKey, setRefreshToken],
+  );
 
-  const refresh = useCallback(() => {
-    if (inFlightRef.current) return;
-    startRefresh();
-  }, [startRefresh]);
-
-  const queueRefresh = useCallback(() => {
-    if (!inFlightRef.current) {
-      startRefresh();
-      return;
-    }
+  const queue = useCallback((byPerson: boolean) => {
     queuedRef.current = true;
-    setQueued(true);
+    queuedByPersonRef.current ||= byPerson;
+    setQueued(queuedByPersonRef.current ? "person" : "background");
+  }, []);
+
+  /** A person's press. */
+  const refresh = useCallback(() => {
+    if (!inFlightRef.current) startRefresh(true);
+    else if (backgroundRef.current) queue(true);
+  }, [startRefresh, queue]);
+
+  /** A poll or a status change: dropped while another request is under way. */
+  const backgroundRefresh = useCallback(() => {
+    if (!inFlightRef.current) startRefresh(false);
   }, [startRefresh]);
+
+  /** A pull, or (with `byPerson` false) a run: never dropped, sent after the request under way. */
+  const queueRefresh = useCallback(
+    (byPerson = true) => {
+      if (!inFlightRef.current) startRefresh(byPerson);
+      else queue(byPerson);
+    },
+    [startRefresh, queue],
+  );
 
   // Called wherever `inFlightRef` falls to false: sends the queued refresh, if any, synchronously
   // (so `inFlightRef` is true again before any other caller can enter).
   const drain = useCallback(() => {
     if (!queuedRef.current || !mountedRef.current) return;
     queuedRef.current = false;
-    startRefresh();
+    const byPerson = queuedByPersonRef.current;
+    queuedByPersonRef.current = false;
+    startRefresh(byPerson);
   }, [startRefresh]);
 
   const dropQueued = useCallback(() => {
     queuedRef.current = false;
-    setQueued(false);
+    queuedByPersonRef.current = false;
+    setQueued(null);
   }, []);
 
   useEffect(() => {
@@ -100,9 +123,11 @@ export function useRefreshQueue({
     ownershipSkippedKey,
     queuedRef,
     ownRequestIdRef,
+    backgroundRef,
     queued,
     setQueued,
     refresh,
+    backgroundRefresh,
     queueRefresh,
     drain,
     dropQueued,

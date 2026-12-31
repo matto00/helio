@@ -1,6 +1,7 @@
 package com.helio.services.pipelines
 
 import com.helio.services.pipelines.PipelineScheduleService
+import com.helio.testsupport.LiveScheduleServices
 import com.helio.api.protocols.pipelines.PutPipelineScheduleRequest
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -54,7 +55,7 @@ trait PipelineScheduleServiceSupport extends BeforeAndAfterAll { this: AnyWordSp
     val dataSourceRepo = new DataSourceRepository(ctx)
     val pipelineRepo   = new PipelineRepository(ctx, dataSourceRepo)
     scheduleRepo = new PipelineScheduleRepository(ctx)
-    service = new PipelineScheduleService(scheduleRepo, pipelineRepo)
+    service = LiveScheduleServices(ctx, scheduleRepo, pipelineRepo)
   }
 
   override def afterAll(): Unit = {

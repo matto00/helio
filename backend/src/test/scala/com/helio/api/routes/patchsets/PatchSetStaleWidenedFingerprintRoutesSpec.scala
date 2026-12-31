@@ -38,6 +38,7 @@ import com.helio.domain.engine.SchemaField
 import com.helio.domain.model._
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
+import com.helio.testsupport.LiveScheduleServices
 import org.flywaydb.core.Flyway
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
@@ -117,7 +118,7 @@ class PatchSetStaleWidenedFingerprintRoutesSpec
     dataSourceService = new DataSourceService(dataSourceRepo, fileSystem)
     pipelineService   = new PipelineService(pipelineRepo, pipelineStepRepo, dataSourceRepo, outputRepo = outputRepo, pipelineRootRepo = new PipelineRootRepository(ctx))
     alertRuleService  = new AlertRuleService(new AlertRuleRepository(ctx), outputRepo)(routeEc)
-    scheduleService   = new PipelineScheduleService(new PipelineScheduleRepository(ctx)(routeEc), pipelineRepo)(routeEc)
+    scheduleService   = LiveScheduleServices(ctx, new PipelineScheduleRepository(ctx)(routeEc), pipelineRepo)(routeEc)
 
     val applicationRepo = new PatchSetApplicationRepository(ctx)(routeEc)
     patchSetApplyService = new PatchSetApplyService(

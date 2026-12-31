@@ -5,7 +5,7 @@ import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives._
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api.{ErrorResponse, JsonProtocols, PipelineScheduleResponse, PutPipelineScheduleRequest}
-import com.helio.api.protocols.pipelines.PipelineScheduleListResponse
+import com.helio.api.protocols.pipelines.{LiveScheduleLimitsResponse, PipelineScheduleListResponse}
 import com.helio.api.protocols.IdParsing.PipelineIdSegment
 import com.helio.domain.model.AuthenticatedUser
 import com.helio.services.pipelines.PipelineScheduleService
@@ -22,7 +22,17 @@ class PipelineScheduleRoutes(
 )(implicit ec: ExecutionContext)
     extends JsonProtocols {
 
-  val routes: Route = concat(listRoute, itemRoutes)
+  val routes: Route = concat(listRoute, liveLimitsRoute, itemRoutes)
+
+  /** `GET /api/pipeline-schedules/live-limits` (HEL-2258): the caller's minimum interval, limit and use. */
+  private def liveLimitsRoute: Route =
+    path("pipeline-schedules" / "live-limits") {
+      get {
+        onSuccess(pipelineScheduleService.liveLimits(user)) { l =>
+          complete(LiveScheduleLimitsResponse(l.minIntervalSeconds, l.maxLive, l.usedLive))
+        }
+      }
+    }
 
   /** `GET /api/pipeline-schedules` (HEL-1574). */
   private def listRoute: Route =

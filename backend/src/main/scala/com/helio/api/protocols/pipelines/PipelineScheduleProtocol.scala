@@ -4,7 +4,7 @@ import org.apache.pekko.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
 import com.helio.domain.model._
 import spray.json._
 
-
+/** HEL-2258: `slowedFrom` and `slowedReason` are absent unless the system set the schedule to one minute. */
 final case class PipelineScheduleResponse(
     id: String,
     pipelineId: String,
@@ -15,7 +15,9 @@ final case class PipelineScheduleResponse(
     nextRunAt: Option[String],
     lastRunAt: Option[String],
     createdAt: String,
-    updatedAt: String
+    updatedAt: String,
+    slowedFrom: Option[String] = None,
+    slowedReason: Option[String] = None
 )
 
 /** `PUT /api/pipelines/:id/schedule` body — `{ kind, expression, enabled?,
@@ -74,12 +76,14 @@ object PipelineScheduleResponse {
       nextRunAt  = schedule.nextRunAt.map(_.toString),
       lastRunAt  = schedule.lastRunAt.map(_.toString),
       createdAt  = schedule.createdAt.toString,
-      updatedAt  = schedule.updatedAt.toString
+      updatedAt  = schedule.updatedAt.toString,
+      slowedFrom   = schedule.slowedFrom,
+      slowedReason = schedule.slowedReason
     )
 }
 
 trait PipelineScheduleProtocol extends SprayJsonSupport with DefaultJsonProtocol {
-  implicit val pipelineScheduleResponseFormat: RootJsonFormat[PipelineScheduleResponse]     = jsonFormat10(PipelineScheduleResponse.apply)
+  implicit val pipelineScheduleResponseFormat: RootJsonFormat[PipelineScheduleResponse]     = jsonFormat12(PipelineScheduleResponse.apply)
   implicit val putPipelineScheduleRequestFormat: RootJsonFormat[PutPipelineScheduleRequest] = jsonFormat4(PutPipelineScheduleRequest.apply)
   implicit val scheduledPipelineItemResponseFormat: RootJsonFormat[ScheduledPipelineItemResponse] = jsonFormat8(ScheduledPipelineItemResponse.apply)
   implicit val scheduledSourceItemResponseFormat: RootJsonFormat[ScheduledSourceItemResponse]     = jsonFormat5(ScheduledSourceItemResponse.apply)

@@ -121,7 +121,8 @@ private[pipelines] trait RunSucceededWritesChain { this: PipelineRunSucceededWri
                     val optedIn = nodeOutputs.filter(o => PayloadOptIn.enabled(configsById.getOrElse(o.id.value, JsObject.empty))).map(_.id.value).toSet
                     def historyAction(present: Set[String]): DBIO[Unit] = {
                       val kept = entries.filter(e => present(e.outputId))
-                      if (nodePayloadRepo == null || !optedIn.exists(present)) outputHistoryRepo.insertAction(kept)
+                      // HEL-2258 D19 (owner): a live run stores no copy of its rows; its points keep their numbers.
+                      if (nodePayloadRepo == null || triggerSource == TriggerSource.Live || !optedIn.exists(present)) outputHistoryRepo.insertAction(kept)
                       else
                         nodePayloadRepo
                           .writeAction(pipelineId.value, nodeStepIdOpt, explicitRootIdOpt, Some(runId.value), triggerSource, now, nodeJsRows, payloadConfig)

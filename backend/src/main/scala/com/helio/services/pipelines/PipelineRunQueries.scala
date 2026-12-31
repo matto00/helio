@@ -5,7 +5,7 @@ import com.helio.api.protocols.pipelines.{AssertionFailureDetail, AssertionSumma
 import com.helio.domain.connectors.PagingEarlyStop
 import com.helio.domain.model.{AuthenticatedUser, Pipeline, PipelineId, PipelineRunId, StoredJson, TruncatedRead}
 import com.helio.domain.engine.{PipelineRowJson, SourceReadLimits}
-import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunRepository}
+import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunRepository, PipelineScheduleRepository}
 import com.helio.infrastructure.persistence.pipelines.PipelineRunRepository.{PipelineRunAssertionRow, PipelineRunRow}
 import com.helio.spark.PipelineRunCache
 import org.slf4j.LoggerFactory
@@ -20,10 +20,18 @@ import scala.util.{Failure, Success, Try}
 private[pipelines] final class PipelineRunQueries(
     pipelineRepo: PipelineRepository,
     pipelineRunRepo: PipelineRunRepository,
-    cache: PipelineRunCache
+    cache: PipelineRunCache,
+    liveSchedules: Option[PipelineScheduleRepository]
 )(implicit ec: ExecutionContext) {
 
   private val log = LoggerFactory.getLogger(classOf[PipelineRunService])
+
+  /** HEL-2258 D16: behind a proxy that holds event streams back the page reads the latest run instead, so that read counts
+   *  as watching a live schedule (as the panel-status read does). Costs nothing without one. Never fails the read. */
+  private def watched(pipelineId: PipelineId): Future[Unit] =
+    liveSchedules.fold(Future.unit)(_.markWatched(Set(pipelineId.value), Instant.now()).recover { case ex =>
+      log.warn(s"Recording pipeline ${pipelineId.value} as watched failed", ex)
+    })
 
   /** `GET /api/pipelines/:id/runs/latest` (HEL-1174, design.md Decision 2): sharing-aware --
    *  owner, editor, and viewer grantees all resolve; a never-run pipeline (or a pipeline the
@@ -43,7 +51,7 @@ private[pipelines] final class PipelineRunQueries(
           Future.successful(Left(ServiceError.NotFound("Pipeline not found: " + pipelineId.value)))
         case Some(_) =>
           // Safe: access confirmed by findByIdShared, same as history's own system-context read.
-          pipelineRunRepo.latestRunInternal(pipelineId).flatMap {
+          watched(pipelineId).flatMap(_ => pipelineRunRepo.latestRunInternal(pipelineId)).flatMap {
             case None =>
               Future.successful(Left(ServiceError.NotFound("No runs yet for pipeline: " + pipelineId.value)))
             case Some(row) =>

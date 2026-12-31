@@ -49,6 +49,29 @@
   color: var(--app-text-muted);
 }
 
+.pipeline-schedule-dialog__live {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* The system set this schedule to 1m: a warning-tinted block above the form. */
+.pipeline-schedule-dialog__notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--app-warning) 40%, transparent);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-warning-surface);
+  font-size: var(--text-xs);
+  color: var(--app-text);
+}
+
+.pipeline-schedule-dialog__notice p {
+  margin: 0;
+}
+
 /* F-140: quick cron presets — small ghost chips (design.md §5 Ghost recipe,
  * at a denser size for a chip row rather than a full control-sm button). */
 .pipeline-schedule-dialog__preset-row {

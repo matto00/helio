@@ -1,7 +1,12 @@
 // Pipeline permission, schedule, shape-catalog and step-catalog API calls (split out of pipelineService.ts, HEL-1966; moved verbatim).
 
 import type { GrantRole, PermissionGrant } from "../types/pipelineStep";
-import type { PipelineSchedule, PutPipelineScheduleRequest } from "../types/pipelineSchedule";
+import type {
+  LiveScheduleLimits,
+  PipelineSchedule,
+  PutPipelineScheduleRequest,
+} from "../types/pipelineSchedule";
+import { invalidatePipeline } from "../../panels/state/outputFreshness";
 import type {
   ExpandPipelineShapeResponse,
   PipelineShapeCatalogEntry,
@@ -70,12 +75,21 @@ export async function putPipelineSchedule(
     `/api/pipelines/${pipelineId}/schedule`,
     request,
   );
+  // An Output's `live` flag follows its pipeline's schedule, so held Output metadata is now out of date.
+  invalidatePipeline(pipelineId);
   return normalizeSchedule(response.data);
 }
 
 /** DELETE /api/pipelines/:id/schedule. */
 export async function deletePipelineSchedule(pipelineId: string): Promise<void> {
   await httpClient.delete(`/api/pipelines/${pipelineId}/schedule`);
+  invalidatePipeline(pipelineId);
+}
+
+/** GET /api/pipeline-schedules/live-limits: the caller's fastest interval, live schedule limit and use. */
+export async function getLiveScheduleLimits(): Promise<LiveScheduleLimits> {
+  const response = await httpClient.get<LiveScheduleLimits>("/api/pipeline-schedules/live-limits");
+  return response.data;
 }
 
 /** GET /api/pipeline-shapes — the registry of smart-pipeline-shape kinds

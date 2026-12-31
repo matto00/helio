@@ -8,6 +8,7 @@ import { CalendarClock } from "lucide-react";
 import { ICON_SIZE } from "../../../../shared/ui/iconSize";
 import { formatNextRun } from "../../../../app/shell/formatNextRun";
 import type { PipelineSchedule } from "../../types/pipelineSchedule";
+import { isLiveInterval } from "../schedule/PipelineScheduleDialogShared";
 
 export function SpineScheduleChip({
   schedule,
@@ -36,9 +37,13 @@ export function SpineScheduleChip({
   const expression =
     schedule.kind === "interval" ? `Every ${schedule.expression}` : schedule.expression;
   const next = formatNextRun(schedule.nextRunAt);
-  const title = `${expression} · ${
-    schedule.enabled ? (next !== null ? `next run ${next}` : "no next run yet") : "paused"
-  }`;
+  const slowed = schedule.slowedReason;
+  const state = schedule.enabled
+    ? next !== null
+      ? `next run ${next}`
+      : "no next run yet"
+    : "paused";
+  const title = `${expression} · ${state}${slowed ? ` · slowed: ${slowed}` : ""}`;
   const content = (
     <>
       <CalendarClock className="spine-header__chip-icon" aria-hidden="true" size={ICON_SIZE.sm} />
@@ -50,9 +55,18 @@ export function SpineScheduleChip({
       ) : (
         <span className="spine-header__chip-sub spine-header__chip-sub--paused">Paused</span>
       )}
+      {slowed && (
+        <span className="spine-header__chip-sub spine-header__chip-sub--slowed" title={slowed}>
+          Slowed
+        </span>
+      )}
     </>
   );
-  const chipClass = `spine-header__chip${schedule.enabled ? "" : " spine-header__chip--paused"}`;
+  const live =
+    schedule.enabled && schedule.kind === "interval" && isLiveInterval(schedule.expression);
+  const chipClass = `spine-header__chip${schedule.enabled ? "" : " spine-header__chip--paused"}${
+    live ? " spine-header__chip--live" : ""
+  }${slowed ? " spine-header__chip--slowed" : ""}`;
   if (readOnly) {
     // Not a control: no click handler, not focusable; the visible text is its name.
     return (
@@ -65,7 +79,7 @@ export function SpineScheduleChip({
     <button
       type="button"
       className={chipClass}
-      aria-label={schedule.enabled ? "Edit schedule" : "Edit schedule, paused"}
+      aria-label={`Edit schedule${schedule.enabled ? "" : ", paused"}${slowed ? ", slowed" : ""}`}
       title={title}
       onClick={onOpen}
     >

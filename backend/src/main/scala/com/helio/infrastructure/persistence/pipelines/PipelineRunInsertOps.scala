@@ -149,10 +149,12 @@ private[pipelines] trait PipelineRunInsertOps { self: PipelineRunRepository =>
   /** The ONE definition of the concurrency cap's count: the run ids of an owner's non-terminal REAL runs
     * (`status NOT IN ('succeeded', 'failed', 'dry_run')`) across every pipeline they own. Shared by
     * [[countAndInsertAction]] (the authoritative cap) and [[countOwnerInFlightRealRunsInternal]]
-    * (HEL-1504's read-only pre-flight), so the two can never disagree about what "in flight" means. */
+    * (HEL-1504's read-only pre-flight), so the two can never disagree about what "in flight" means.
+    * HEL-2258 D5: live runs are not counted; they have bounds of their own ([[insertLiveRun]]). */
   private[pipelines] def ownerInFlightRealRunsQuery(ownerUuid: UUID) =
     for {
-      run      <- runsTable if run.status =!= "succeeded" && run.status =!= "failed" && run.status =!= "dry_run"
+      run      <- runsTable if run.status =!= "succeeded" && run.status =!= "failed" && run.status =!= "dry_run" &&
+                    run.triggerSource =!= PipelineRunRepository.LiveTriggerSource
       pipeline <- pipelinesTable if pipeline.id === run.pipelineId && pipeline.ownerId === ownerUuid
     } yield run.id
 }

@@ -103,6 +103,12 @@ final class PipelineRunRegistry(eventBus: PipelineRunNotifyBus = null)(implicit 
     eventBus.onReceive((pipelineId, event) => broadcastLocal(pipelineId, event))
   }
 
+  /** HEL-2258 D10: called when a pipeline gains its first subscriber on this backend, whichever stream it is. */
+  def onFirstSubscriber(listener: String => Unit): Unit = refs.onFirstSubscriber(listener)
+
+  /** HEL-2258 D10: the pipelines with an open event stream on this backend. */
+  def watchedPipelineIds(): Set[String] = refs.watchedPipelineIds()
+
   // `draining` (not `immediately`) so the final terminal RunStatusEvent
   // ("succeeded"/"failed"/"dry_run") that was just enqueued before the
   // Success completion signal still reaches the SSE subscriber. With

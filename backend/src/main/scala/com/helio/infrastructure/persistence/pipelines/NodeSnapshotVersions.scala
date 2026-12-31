@@ -2,6 +2,8 @@ package com.helio.infrastructure.persistence.pipelines
 
 import slick.jdbc.PostgresProfile.api._
 
+import java.nio.charset.StandardCharsets.UTF_8
+import java.security.MessageDigest
 import scala.concurrent.ExecutionContext
 
 /** HEL-2276 D13: the version of one saved table (`node_snapshot_versions`), and the MARK a remembered answer about its
@@ -12,7 +14,32 @@ private[persistence] object NodeSnapshotVersions {
    *  A full rewrite changes the id, a delete removes it, and a change in place raises the version. */
   final case class Mark(version: Option[String], firstRowId: Option[Long])
 
-  /** Gives the node a new version. Every transaction that writes `node_snapshots` rows calls it, once; a change in place
+  /** HEL-2258: a mark as an opaque name for clients. A digest, because the row id is a sequence shared by everyone. */
+  def name(mark: Mark): String = {
+    val text = s"${mark.version.getOrElse("")}:${mark.firstRowId.getOrElse("")}"
+    MessageDigest.getInstance("SHA-256").digest(text.getBytes(UTF_8)).take(8).map("%02x".format(_)).mkString
+  }
+
+  /** HEL-2258 D14: makes the node's version row if it is missing and takes it `FOR UPDATE`, so that the writers of one
+   *  node follow each other. Changes no version. */
+  def queue(pipelineId: String, nodeStepId: Option[String], rootId: Option[String]): DBIO[Unit] =
+    (nodeStepId, rootId) match {
+      case (Some(step), _) =>
+        DBIO.seq(
+          sqlu"""INSERT INTO node_snapshot_versions (pipeline_id, node_step_id, version)
+                 VALUES ($pipelineId, $step, gen_random_uuid())
+                 ON CONFLICT (pipeline_id, node_step_id) WHERE node_step_id IS NOT NULL DO NOTHING""",
+          sql"SELECT 1 FROM node_snapshot_versions WHERE pipeline_id = $pipelineId AND node_step_id = $step FOR UPDATE".as[Int])
+      case (None, Some(root)) =>
+        DBIO.seq(
+          sqlu"""INSERT INTO node_snapshot_versions (pipeline_id, root_id, version)
+                 VALUES ($pipelineId, $root, gen_random_uuid())
+                 ON CONFLICT (pipeline_id, root_id) WHERE root_id IS NOT NULL DO NOTHING""",
+          sql"SELECT 1 FROM node_snapshot_versions WHERE pipeline_id = $pipelineId AND root_id = $root FOR UPDATE".as[Int])
+      case (None, None) => DBIO.successful(())
+    }
+
+  /** Gives the node a new version. Every transaction that changes `node_snapshots` rows calls it, once; a change in place
    *  that keeps the row ids is otherwise invisible to what was remembered. */
   def raise(pipelineId: String, nodeStepId: Option[String], rootId: Option[String]): DBIO[Unit] =
     (nodeStepId, rootId) match {

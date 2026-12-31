@@ -1,10 +1,12 @@
 package com.helio.services.dashboards
 
-import com.helio.domain.model.{AuthenticatedUser, DashboardId, Output, Page, Pipeline}
+import com.helio.domain.model.{AuthenticatedUser, DashboardId, Output, Page, Pipeline, ScheduleKind}
 import com.helio.domain.panels.OutputPanel
+import com.helio.domain.util.{Clock, ScheduleCadence, SystemClock}
 import com.helio.infrastructure.persistence.panels.PanelRepository
-import com.helio.infrastructure.persistence.pipelines.{OutputHistoryRepository, OutputRepository, PipelineRepository, PipelineRunRepository}
+import com.helio.infrastructure.persistence.pipelines.{OutputHistoryRepository, OutputRepository, PipelineRepository, PipelineRunRepository, PipelineScheduleRepository}
 import com.helio.services.pipelines.{AssertionStatusRule, ProvenanceService}
+import org.slf4j.LoggerFactory
 
 import java.time.Instant
 import scala.concurrent.{ExecutionContext, Future}
@@ -16,7 +18,9 @@ final case class PanelStatusItem(
     lastRunAt: Option[Instant],
     runStatus: Option[String],
     dataUpdatedAt: Option[Instant],
-    invalid: Boolean
+    invalid: Boolean,
+    // HEL-2258 D12: the panel's pipeline has an enabled schedule of a minute or faster.
+    live: Boolean
 )
 
 final case class DashboardPanelStatus(items: Vector[PanelStatusItem], sources: Vector[String])
@@ -31,16 +35,33 @@ final case class DashboardPanelStatus(items: Vector[PanelStatusItem], sources: V
  *
  *  Read budget per request, independent of row counts: 1 panel page, 1 Output batch, 1 pipeline batch, 1 history batch
  *  (LATERAL `LIMIT 1` per Output), per distinct pipeline with a step-bound Output 1 latest-real-run read plus at most 1
- *  assertions read, and the provenance source batch (steps and roots once per distinct pipeline, names in one lookup). No
- *  `count(*)` over `node_snapshots` and no snapshot row is read. `runRepo` may be null (fixtures): then `invalid` is false. */
+ *  assertions read, the provenance source batch (steps and roots once per distinct pipeline, names in one lookup), and one
+ *  schedule batch (HEL-2258) plus, only when a pipeline has a live schedule, one stamp: a signed-in read counts as
+ *  watching (D10). No `count(*)` over `node_snapshots` and no snapshot row is read. `runRepo` may be null (fixtures): then
+ *  `invalid` is false. `schedulesOpt` may be empty (fixtures): then `live` is false. */
 final class DashboardPanelStatusService(
     panelRepo: PanelRepository,
     outputRepo: OutputRepository,
     pipelineRepo: PipelineRepository,
     runRepo: PipelineRunRepository,
     historyRepo: OutputHistoryRepository,
-    provenanceOpt: Option[ProvenanceService]
+    provenanceOpt: Option[ProvenanceService],
+    schedulesOpt: Option[PipelineScheduleRepository] = None,
+    clock: Clock = SystemClock
 )(implicit ec: ExecutionContext) {
+
+  private val log = LoggerFactory.getLogger(getClass)
+
+  /** The pipelines among `ids` that refresh every minute or faster, after recording that they are being watched. */
+  private def frequentlyRefreshed(ids: Set[String]): Future[Set[String]] =
+    schedulesOpt.fold(Future.successful(Set.empty[String])) { schedules =>
+      val stamped = schedules.markWatched(ids, clock.now()).recover { case ex =>
+        log.warn("Recording the watched pipelines of a dashboard failed", ex)
+      }
+      stamped.flatMap(_ => schedules.listEnabledForPipelinesInternal(ids)).map { found =>
+        found.filter(s => ScheduleKind.fromString(s.kind).exists(ScheduleCadence.isFrequent(_, s.expression))).map(_.pipelineId).toSet
+      }
+    }
 
   /** A pipeline's stored last-run status maps to exactly these two values; anything else (running, queued, dry_run) is null. */
   private val ReportedRunStatuses = Set("succeeded", "failed")
@@ -63,6 +84,7 @@ final class DashboardPanelStatusService(
         history   <- historyRepo.latestCapturedAtInternal(distinctOutputs.map(_.id.value))
         failures  <- failedErrorCounts(distinctOutputs)
         sources   <- sourceNames(resolved, distinctOutputs)
+        frequent  <- frequentlyRefreshed(resolved.map(_.output.node.pipelineId.value).toSet)
       } yield DashboardPanelStatus(
         items = resolved.map { r =>
           PanelStatusItem(
@@ -70,7 +92,8 @@ final class DashboardPanelStatusService(
             lastRunAt     = r.pipeline.lastRunAt,
             runStatus     = r.pipeline.lastRunStatus.filter(ReportedRunStatuses.contains),
             dataUpdatedAt = history.get(r.output.id.value),
-            invalid       = failures.getOrElse(r.output.id.value, 0) > 0
+            invalid       = failures.getOrElse(r.output.id.value, 0) > 0,
+            live          = frequent.contains(r.output.node.pipelineId.value)
           )
         },
         sources = sources

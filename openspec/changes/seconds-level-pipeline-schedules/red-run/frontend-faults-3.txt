@@ -1,0 +1,44 @@
+Planted faults (then reverted): the too-fast notice keeps the 'fix that' line; a live chip is not marked.
+FAIL src/features/pipelines/ui/spine/SpineScheduleChip.test.tsx
+  ● SpineScheduleChip readOnly › marks only a running live schedule, whose next-run text the desktop header gives up
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      78 |       return live;
+      79 |     };
+    > 80 |     expect(chip({ expression: "10s" })).toBe(true);
+         |                                         ^
+      81 |     expect(chip({ expression: "60s" })).toBe(false);
+      82 |     expect(chip({ expression: "30m" })).toBe(false);
+      83 |     expect(chip({ expression: "10s", enabled: false })).toBe(false);
+
+      at Object.<anonymous> (src/features/pipelines/ui/spine/SpineScheduleChip.test.tsx:80:41)
+
+FAIL src/features/pipelines/ui/schedule/PipelineScheduleDialog.live.test.tsx
+  ● PipelineScheduleDialog live schedules › asks only for a longer interval when the former one was too fast
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      To run it faster again, save an interval of 5 seconds or more.
+    Received:
+      Slowed to every 1m. It was every 1s.It was too fast.To run it faster again, fix that, then save the interval you want.
+
+      160 |       schedule({ expression: "1m", slowedFrom: "1s", slowedReason: "It was too fast." }),
+      161 |     );
+    > 162 |     expect(screen.getByRole("status")).toHaveTextContent(
+          |                                        ^
+      163 |       "To run it faster again, save an interval of 5 seconds or more.",
+      164 |     );
+      165 |     expect(screen.getByRole("status")).not.toHaveTextContent("fix that");
+
+      at Object.<anonymous> (src/features/pipelines/ui/schedule/PipelineScheduleDialog.live.test.tsx:162:40)
+
+Test Suites: 2 failed, 2 total
+Tests:       2 failed, 20 passed, 22 total
+Snapshots:   0 total
+Time:        1.25 s
+Ran all test suites matching PipelineScheduleDialog.live|SpineScheduleChip.

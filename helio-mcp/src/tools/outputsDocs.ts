@@ -55,7 +55,8 @@ export const OUTPUT_CONFIG_KEYS_DOC =
 export const HISTORY_PAYLOADS_CONFIG_DOC =
   "Optional `config.historyPayloads` (boolean, off by default) opts this Output into keeping the " +
   "full rows of each real run, taking effect from the next run on, so History can show what " +
-  "changed. A run over the row or byte cap keeps only its summary (no rows are stored). Rows are " +
+  "changed. A run over the row or byte cap keeps only its summary (no rows are stored), and so does " +
+  "every live run (a schedule under 1 minute). Rows are " +
   "kept only when the PIPELINE OWNER's tier allows it (free keeps none by default). The exact " +
   "caps and per-tier retention (runs kept, max age in days) are reported by the Output's " +
   "read-only `historyPayloadLimits` field, which reflects the server's configuration. The Output's read-only " +

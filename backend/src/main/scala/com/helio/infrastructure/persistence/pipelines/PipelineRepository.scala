@@ -15,7 +15,7 @@ class PipelineRepository(
     private[pipelines] val ctx: DbContext,
     private[pipelines] val dataSourceRepo: DataSourceRepository
 )(implicit private[pipelines] val ec: ExecutionContext)
-    extends PipelineLookupOps with PipelineWriteOps with PipelineLastRunOps with PipelineDriftOps {
+    extends PipelineLookupOps with PipelineWriteOps with PipelineLastRunOps with PipelineDriftOps with PipelineLiveFactsOps {
 
   import PipelineRepository._
 

@@ -1,7 +1,10 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
 import type { RootState } from "../../../store/store";
-import { evictOutputsSettingsNewerThan } from "../../panels/state/outputMetaCache";
+import {
+  evictOutputsSettingsNewerThan,
+  rereadLiveOutputs,
+} from "../../panels/state/outputMetaCache";
 import { fetchDashboardChanges } from "./dashboardChangesService";
 import { changeSignalsReceived } from "./dashboardTabsSlice";
 import { setServerOffsetMs } from "./serverClock";
@@ -29,7 +32,10 @@ export const refreshChangeSignals = createAsyncThunk<
     dispatch(changeSignalsReceived({ items: result.items, serverOffsetMs }));
     // HEL-2172 D3a: a held Output metadata entry older than the settings time a signal reports is dropped, so the next read of
     // it (a card mounting, a warm restore) asks the server. A mounted card is not refetched.
-    evictOutputsSettingsNewerThan(result.items.flatMap((item) => item.outputs));
+    const outputs = result.items.flatMap((item) => item.outputs);
+    evictOutputsSettingsNewerThan(outputs);
+    // HEL-2258: the one exception is a mounted card showing "Live".
+    rereadLiveOutputs(outputs.map((output) => output.outputId));
     return true;
   } catch {
     return false;

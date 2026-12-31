@@ -15,6 +15,10 @@ export function addPanelPageCases(builder: ActionReducerMapBuilder<PanelsState>)
       // registration order here; see the field's own doc comment).
       state.latestFetchRequestId[panelId] = action.meta.requestId;
       const existing = state.paginationState[panelId];
+      const { pageSize, offset, rowCount } = action.meta.arg;
+      // HEL-2258: a run's refresh that replaces a request a person is waiting for stays that person's request.
+      const personWaits = existing?.isLoadingMore === true && existing.background !== true;
+      const background = action.meta.arg.background === true && !personWaits;
       // Keeps the PREVIOUSLY loaded rows/page visible (isLoadingMore: true is the existing
       // "refreshing" signal `usePanelData.isRefreshing` already exposes) rather than emptying
       // them -- for a sort/filter-driven page-0 refetch (`usePanelSortFilter`, no
@@ -44,6 +48,11 @@ export function addPanelPageCases(builder: ActionReducerMapBuilder<PanelsState>)
         generation: existing?.generation,
         lastError: page === 0 ? null : existing?.lastError,
         capturedAt: page === 0 ? action.meta.capturedAt : existing?.capturedAt,
+        rowsVersion: existing?.rowsVersion,
+        pendingRows: page === 0 ? (rowCount ?? pageSize) : (offset ?? page * pageSize) + pageSize,
+        background: background || undefined,
+        quiet:
+          (background && (existing?.lastFetchOk === true || existing?.quiet === true)) || undefined,
       };
     })
     .addCase(fetchPanelPage.fulfilled, (state, action) => {
@@ -58,6 +67,8 @@ export function addPanelPageCases(builder: ActionReducerMapBuilder<PanelsState>)
         generation,
         columns,
         schemaNames,
+        version,
+        unchanged,
       } = action.payload;
       // HEL-1027 skeptic-final-1.md CR2 (Defect 2) — a response whose OWN dispatch is no
       // longer the latest one recorded for this panel is STALE (a newer request has already
@@ -71,6 +82,16 @@ export function addPanelPageCases(builder: ActionReducerMapBuilder<PanelsState>)
       // (D7) -- live-reproduced and screenshotted in skeptic-final-1.md.
       if (state.latestFetchRequestId[panelId] !== action.meta.requestId) return;
       const existing = state.paginationState[panelId];
+      // HEL-2258: the reads never agreed on one saved table, so what is shown stays.
+      if (unchanged && existing) {
+        state.paginationState[panelId] = {
+          ...existing,
+          isLoadingMore: false,
+          background: undefined,
+          lastFetchOk: false,
+        };
+        return;
+      }
       // Append rows on page > 0 (load more), replace on page 0 (initial/reset)
       const updatedRows = page > 0 && existing ? [...existing.rows, ...rows] : rows;
       state.paginationState[panelId] = {
@@ -89,6 +110,7 @@ export function addPanelPageCases(builder: ActionReducerMapBuilder<PanelsState>)
         generation: page === 0 ? generation : existing?.generation,
         lastError: page === 0 ? null : existing?.lastError,
         capturedAt: existing?.capturedAt,
+        rowsVersion: page === 0 ? version : existing?.rowsVersion,
       };
     })
     .addCase(fetchPanelPage.rejected, (state, action) => {
@@ -107,6 +129,8 @@ export function addPanelPageCases(builder: ActionReducerMapBuilder<PanelsState>)
         state.paginationState[panelId] = {
           ...existing,
           isLoadingMore: false,
+          background: undefined,
+          quiet: undefined,
           lastFetchOk: failedPage0 ? false : existing.lastFetchOk,
           lastError:
             failedPage0 && !selfHealing
