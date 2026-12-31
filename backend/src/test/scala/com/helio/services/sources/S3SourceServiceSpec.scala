@@ -14,7 +14,7 @@ import com.helio.services.ServiceError
 import com.helio.services.auth.{AuthRefusal, EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.features.FeatureGate
 import com.helio.testkit.VerifiedEmbeddedPostgres
-import com.helio.testsupport.{StoredColumns, UserSeeding}
+import com.helio.testsupport.{LateRead, StoredColumns, UserSeeding}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.flywaydb.core.Flyway
 import org.scalatest.matchers.should.Matchers
@@ -207,6 +207,18 @@ class S3SourceServiceSpec extends AnyWordSpec with Matchers with S3Stub with Dat
       val id = DataSourceId(create(payload(), "pv").toOption.get.source.id)
       await(on.preview(id, user)).toOption.get.rows should have size 2
       await(on.refresh(id, user, unit())).toOption.get shouldBe a[S3Source]
+    }
+
+    "store nothing from a refresh whose object key is edited while the object is read" in {
+      reset(objectScript(csv))
+      val id = DataSourceId(create(payload(), "late").toOption.get.source.id)
+      LateRead.refusedAfterEdit(sources, id, user) {
+        case s: S3Source => s.copy(config = s.config.copy(objectKey = "other.csv"))
+        case other       => other
+      } { edit =>
+        val answer = script
+        script = seen => { edit(); answer(seen) }
+      }(on.refresh(id, user, unit()))(ExecutionContext.global)
     }
 
     "issue only HEAD and GET requests across create, preview, refresh and a run" in {

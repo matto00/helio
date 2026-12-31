@@ -62,7 +62,7 @@ class DataSourceServiceSpec
     "re-populate the source's inferredSchema when it was empty (Fix D)" in {
       cleanDb()
       val src = createCsvSource("col1,col2\n1,2")
-      await(dataSourceRepo.upsertInferredSchema(src.id, Vector.empty, Instant.now(), user))
+      await(dataSourceRepo.upsertInferredSchema(src, Vector.empty, Instant.now(), user))
       await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher)) shouldBe empty
 
       val result = await(service.refresh(src.id, None, user))

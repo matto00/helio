@@ -12,7 +12,7 @@ import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.ServiceError
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.testkit.VerifiedEmbeddedPostgres
-import com.helio.testsupport.{FeatureFlagTestSupport, UserSeeding}
+import com.helio.testsupport.{FeatureFlagTestSupport, LateRead, UserSeeding}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.flywaydb.core.Flyway
 import org.scalatest.matchers.should.Matchers
@@ -165,6 +165,18 @@ class BigQuerySourceServiceSpec extends AnyWordSpec with Matchers with BigQueryS
       preview.rows should have size 2
       val refreshed = await(service.refresh(id, user)).toOption.get
       DataSourceResponse.fromDomain(refreshed, refreshed.inferredSchema).toJson.compactPrint should not include "PRIVATE KEY"
+    }
+
+    "store nothing from a refresh whose query is edited while BigQuery answers it" in {
+      okScript()
+      val id = DataSourceId(create(payload(), "bq-late").toOption.get.source.id)
+      LateRead.refusedAfterEdit(sources, id, user) {
+        case b: BigQuerySource => b.copy(config = b.config.copy(query = Some("SELECT n FROM ds.t")))
+        case other             => other
+      } { edit =>
+        val answer = script
+        script = request => { edit(); answer(request) }
+      }(service.refresh(id, user))(ExecutionContext.global)
     }
 
     "answer a 422 on preview and refresh, and a fetchError on create, for a result with nine column names sharing one hash code" in {

@@ -4,7 +4,7 @@ import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceResponse
 import com.helio.domain.model.{AuthenticatedUser, DataFieldType, DataSource, InferredSchema, RestApiConfig, SqlSourceConfig}
 import com.helio.domain.connectors.{ConnectorDriver, ConnectorResolveContext, RestApiConnectorDriver, RestPagination, SchemaUnit, SqlConnectorDriver, SqlRowsClaim}
 import com.helio.domain.engine.{SchemaField, SourceReadLimits}
-import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import com.helio.infrastructure.persistence.sources.{ColumnsWrite, DataSourceRepository}
 
 import java.net.InetAddress
 import java.time.Instant
@@ -44,7 +44,7 @@ object CreateSourceEnvelope {
       // without this, the override is passed but never used.
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
       isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
-      previous: Option[() => Future[DataSource]] = None
+      previous: Option[DataSource => Future[DataSource]] = None
   )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
     envelope(connector.inferSchema(config, ConnectorResolveContext.Owned(user), resolveHost, isBlocked), source, now, dataSourceRepo, user, overrides, previous = previous)
       .map(_.response)
@@ -56,7 +56,7 @@ object CreateSourceEnvelope {
       now:            Instant,
       dataSourceRepo: DataSourceRepository,
       user:           AuthenticatedUser,
-      previous:       Option[() => Future[DataSource]]
+      previous:       Option[DataSource => Future[DataSource]]
   )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
     envelope(inference, source, now, dataSourceRepo, user, Map.empty, previous = previous).map(_.response)
 
@@ -70,7 +70,7 @@ object CreateSourceEnvelope {
       user:           AuthenticatedUser,
       unit:           SchemaUnit,
       overrides:      Map[String, FieldOverridePayload] = Map.empty,
-      previous:       Option[() => Future[DataSource]] = None
+      previous:       Option[DataSource => Future[DataSource]] = None
   )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
     buildRestWritten(connector, config, source, now, dataSourceRepo, user, unit, overrides, previous).map(_.response)
 
@@ -84,7 +84,7 @@ object CreateSourceEnvelope {
       user:           AuthenticatedUser,
       unit:           SchemaUnit,
       overrides:      Map[String, FieldOverridePayload] = Map.empty,
-      previous:       Option[() => Future[DataSource]] = None
+      previous:       Option[DataSource => Future[DataSource]] = None
   )(implicit ec: ExecutionContext): Future[Created] =
     envelope(connector.inferSchema(config, ConnectorResolveContext.Owned(user), unit), source, now, dataSourceRepo, user, overrides, Some(unit), previous)
 
@@ -98,7 +98,7 @@ object CreateSourceEnvelope {
       resolveHost:    String => Try[Array[InetAddress]],
       isBlocked:      (String, InetAddress) => Boolean,
       claim:          SqlRowsClaim,
-      previous:       Option[() => Future[DataSource]] = None
+      previous:       Option[DataSource => Future[DataSource]] = None
   )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
     buildSqlWritten(config, source, now, dataSourceRepo, user, resolveHost, isBlocked, claim, previous).map(_.response)
 
@@ -112,7 +112,7 @@ object CreateSourceEnvelope {
       resolveHost:    String => Try[Array[InetAddress]],
       isBlocked:      (String, InetAddress) => Boolean,
       claim:          SqlRowsClaim,
-      previous:       Option[() => Future[DataSource]] = None
+      previous:       Option[DataSource => Future[DataSource]] = None
   )(implicit ec: ExecutionContext): Future[Created] =
     envelope(SqlConnectorDriver.inferSchema(config, ConnectorResolveContext.Owned(user), resolveHost, isBlocked, claim), source, now, dataSourceRepo, user, Map.empty, previous = previous)
 
@@ -130,20 +130,21 @@ object CreateSourceEnvelope {
       overrides:      Map[String, FieldOverridePayload],
       saveUnit:       Option[SchemaUnit] = None,
       // HEL-2239 D6: a config edit's answer on a path that saved no new list carries the list the source already had, read only here. A create has none.
-      previous:       Option[() => Future[DataSource]] = None
+      previous:       Option[DataSource => Future[DataSource]] = None
   )(implicit ec: ExecutionContext): Future[Created] = {
-    def unchanged(fetchError: String): Future[Created] =
-      previous.fold(Future.successful(source))(_()).map { kept =>
+    // HEL-2330: `about` is the source to answer with, which after a refused save is not the one the read began with.
+    def unchanged(fetchError: String, about: DataSource): Future[Created] =
+      previous.fold(Future.successful(about))(_(about)).map { kept =>
         Created(CreateSourceResponse(source = DataSourceResponse.fromDomain(kept, kept.inferredSchema), inferredSchema = None, fetchError = Some(fetchError)), None)
       }
     inference.flatMap {
-      case Left(err) => unchanged(err)
+      case Left(err) => unchanged(err, source)
       case Right(schema) =>
         val fields = SchemaInferenceFacade.toSchemaFields(schema, overrides)
         // HEL-2215 D7: a REST save takes the save stage's sub-charge on the request's unit around the write; a refusal is the busy `fetchError`, nothing is written.
-        val write = () => dataSourceRepo.upsertInferredSchema(source.id, fields, now, user)
-        val written = saveUnit.fold(write().map(Right(_): Either[String, Option[DataSource]]))(_.saving(fields.size, fields.iterator.map(_.name.length.toLong).sum)(write()))
-        def answer(saved: DataSource, updated: Option[DataSource]): Created =
+        val write = () => dataSourceRepo.upsertInferredSchema(source, fields, now, user)
+        val written = saveUnit.fold(write().map(Right(_): Either[String, ColumnsWrite]))(_.saving(fields.size, fields.iterator.map(_.name.length.toLong).sum)(write()))
+        def answer(saved: DataSource, stored: Option[Vector[SchemaField]]): Created =
           Created(CreateSourceResponse(
             source         = DataSourceResponse.fromDomain(saved, saved.inferredSchema),
             inferredSchema = Some(InferredSchemaResponse(schema.fields.map(f => {
@@ -158,14 +159,19 @@ object CreateSourceEnvelope {
             fetchError   = None,
             // HEL-583: a prefix or glob read composes its own advisory (it read exactly what a run reads, and states no total).
             rowCapNotice = schema.readNotice.orElse(rowCapNotice(schema, SourceReadLimits.rowCap(source).getOrElse(SourceReadLimits.DefaultRowCap)))
-          ), updated.map(_ => fields))
+          ), stored)
 
         // The refused save drops the inferred list (nothing below holds `schema` or `fields`) before the previous one is read.
-        written.map(_.map(updated => (updated, updated.map(answer(_, updated))))).flatMap {
-          case Left(busy)                => unchanged(busy)
-          case Right((_, Some(created))) => Future.successful(created)
+        written.map {
+          case Left(busy)                                   => Left((busy, source))
+          case Right(ColumnsWrite.SettingsChanged(current)) => Left((ColumnReadAnswer.ChangedWhileRead, current))
+          case Right(ColumnsWrite.Stored(saved))            => Right(Some(answer(saved, Some(fields))))
+          case Right(ColumnsWrite.NotFound)                 => Right(None)
+        }.flatMap {
+          case Left((fetchError, about)) => unchanged(fetchError, about)
+          case Right(Some(created))      => Future.successful(created)
           // The source was gone by the time of the save: a config edit reads the list again (and finds it gone); a create answers as before.
-          case Right((_, None))          => previous.fold(Future.successful(answer(source, None)))(_().map(answer(_, None)))
+          case Right(None)               => previous.fold(Future.successful(answer(source, None)))(_(source).map(answer(_, None)))
         }
     }
   }

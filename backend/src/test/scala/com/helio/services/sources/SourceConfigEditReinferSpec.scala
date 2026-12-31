@@ -63,7 +63,7 @@ class SourceConfigEditReinferSpec extends AnyWordSpec with Matchers with PagingR
 
     "re-detect a column type that was overridden at create" in {
       val (_, ds) = seedWith("/rows10", None, None, "")
-      await(dataSourceRepo.upsertInferredSchema(ds, Vector(SchemaField("amount", "string")), Instant.now(), dummyUser))
+      await(dataSourceRepo.upsertInferredSchema(stored(ds),Vector(SchemaField("amount", "string")), Instant.now(), dummyUser))
       schemaOf(ds) shouldBe Map("amount" -> "string")
       patch(ds, """{"endpoint":"/amounts"}""")
       schemaOf(ds)("amount") should not be "string"

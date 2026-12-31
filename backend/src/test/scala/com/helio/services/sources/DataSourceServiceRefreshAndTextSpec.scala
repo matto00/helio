@@ -39,7 +39,7 @@ class DataSourceServiceRefreshAndTextSpec
         case Right(s) => s
         case Left(e)  => fail(s"createStatic failed: $e")
       }
-      await(dataSourceRepo.upsertInferredSchema(src.id, Vector.empty, Instant.now(), user))
+      await(dataSourceRepo.upsertInferredSchema(src, Vector.empty, Instant.now(), user))
 
       val refreshPayload = StaticDataPayload(
         columns = Vector(StaticColumnPayload("id", "integer"), StaticColumnPayload("label", "string")),

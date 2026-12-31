@@ -7,7 +7,7 @@ import spray.json._
  *  endpoint decide where the stored key is sent, and an edit has no way to take a new key. */
 object ObjectSourceConfigEdit {
 
-  private val Editable: Set[String] = Set("rowCap", "objectKey", "objectMatch", "refreshMode", "format")
+  private[sources] val Editable: Set[String] =Set("rowCap", "objectKey", "objectMatch", "refreshMode", "format")
 
   val Keys: ConfigMergePatch.EditKeys = ConfigMergePatch.EditKeys(
     editable    = Editable,

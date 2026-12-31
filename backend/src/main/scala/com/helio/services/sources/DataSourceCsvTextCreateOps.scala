@@ -81,9 +81,9 @@ private[sources] trait DataSourceCsvTextCreateOps { self: DataSourceService =>
               // only so a `displayName`-only override still applies without dropping the type.
               SchemaField(f.name, ov.map(o => DataFieldType.canonicalizeLegacy(o.dataType)).getOrElse(DataFieldType.asString(f.dataType)), Some(f.nullable))
             }.toVector
-            dataSourceRepo.upsertInferredSchema(ds.id, fields, now, user).map { updated =>
+            dataSourceRepo.upsertInferredSchema(ds, fields, now, user).map { write =>
               audit("data_source.create", Some(ds.id.value), user)
-              Right(updated.getOrElse(ds))
+              Right(ColumnReadAnswer.created(write, ds))
             }
           }
         }
@@ -147,9 +147,9 @@ private[sources] trait DataSourceCsvTextCreateOps { self: DataSourceService =>
                         val fields = schema.fields.map(f =>
                           SchemaField(f.name, DataFieldType.asString(f.dataType), Some(f.nullable))
                         ).toVector
-                        dataSourceRepo.upsertInferredSchema(ds.id, fields, now, user).map { updated =>
+                        dataSourceRepo.upsertInferredSchema(ds, fields, now, user).map { write =>
                           audit("data_source.create", Some(ds.id.value), user)
-                          Right(updated.getOrElse(ds))
+                          Right(ColumnReadAnswer.created(write, ds))
                         }
                       }
                     }
@@ -227,9 +227,9 @@ private[sources] trait DataSourceCsvTextCreateOps { self: DataSourceService =>
                   dataSourceRepo.insert(source, user).flatMap { ds =>
                     val fields = ContentSourceSupport.metadataFields(DataFieldType.StringBodyType, filename, bytes.length.toLong)
                       .map(f => SchemaField(f.name, f.dataType))
-                    dataSourceRepo.upsertInferredSchema(ds.id, fields, now, user).map { updated =>
+                    dataSourceRepo.upsertInferredSchema(ds, fields, now, user).map { write =>
                       audit("data_source.create", Some(ds.id.value), user)
-                      Right(updated.getOrElse(ds))
+                      Right(ColumnReadAnswer.created(write, ds))
                     }
                   }
                 }

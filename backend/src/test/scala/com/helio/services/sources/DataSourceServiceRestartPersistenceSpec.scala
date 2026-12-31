@@ -154,7 +154,7 @@ class DataSourceServiceRestartPersistenceSpec
       )
       await(dataSourceRepo1.insert(sqlSource, user))
       await(dataSourceRepo1.upsertInferredSchema(
-        srcId, Vector(SchemaField("x", "integer"), SchemaField("y", "float")), now, user
+        sqlSource, Vector(SchemaField("x", "integer"), SchemaField("y", "float")), now, user
       ))
 
       // "Restart": fresh repo against the same DB.

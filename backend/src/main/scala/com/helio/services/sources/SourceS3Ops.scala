@@ -99,10 +99,7 @@ private[sources] trait SourceS3Ops { self: SourceService =>
       s3.inferSchemaFor(source.config, source.ownerId).flatMap {
         case Left(err) => Future.successful(Left(failure(err)))
         case Right(schema) =>
-          dataSourceRepo.upsertInferredSchema(source.id, SchemaInferenceFacade.toSchemaFields(schema), Instant.now(), user).map {
-            case Some(ds) => Right(ds)
-            case None     => Left(ServiceError.NotFound("Data source not found"))
-          }
+          dataSourceRepo.upsertInferredSchema(source, SchemaInferenceFacade.toSchemaFields(schema), Instant.now(), user).map(ColumnReadAnswer.refresh)
       }
 
   private[sources] def previewS3(source: S3Source): Future[Either[ServiceError, PreviewSourceResponse]] =

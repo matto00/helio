@@ -329,7 +329,7 @@ class DataSourceRoutesSpec
       Post("/api/data-sources", multipartUpload("Legacy", validCsv)) ~> routes() ~> check { status shouldBe StatusCodes.Created }
       val src = await(dataSourceRepo.findAll(testUser.id, Page(0, 10))).items.head
       await(dataSourceRepo.upsertInferredSchema(
-        src.id, Vector(SchemaField("id", "string"), SchemaField("name", "string")), Instant.now(), AuthenticatedUser(testUser.id)))
+        src, Vector(SchemaField("id", "string"), SchemaField("name", "string")), Instant.now(), AuthenticatedUser(testUser.id)))
       listedSchema(src.id.value).map(_._2).distinct shouldBe Vector(true)
     }
 

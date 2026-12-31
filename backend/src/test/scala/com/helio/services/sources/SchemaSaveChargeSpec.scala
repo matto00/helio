@@ -3,7 +3,7 @@ package com.helio.services.sources
 import com.helio.domain.connectors.{ClaimBudget, PrincipalSlots, RestApiConnectorDriver, RowsHold, SchemaSiblings, SchemaUnit, WeightedReadPool}
 import com.helio.domain.engine.{SchemaField, SchemaReadLimits, SourceReadLimits}
 import com.helio.domain.model._
-import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import com.helio.infrastructure.persistence.sources.{ColumnsWrite, DataSourceRepository}
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.Behaviors
 import org.scalatest.BeforeAndAfterAll
@@ -43,9 +43,9 @@ class SchemaSaveChargeSpec extends AnyWordSpec with Matchers with ScalaFutures w
   private final class GatedRepo(pool: WeightedReadPool, gate: Future[Unit]) extends DataSourceRepository(null)(ec) {
     @volatile var during: Long = -1L
     @volatile var writes       = 0
-    override def upsertInferredSchema(id: DataSourceId, schema: Vector[SchemaField], updatedAt: Instant, user: AuthenticatedUser): Future[Option[DataSource]] = {
+    override def upsertInferredSchema(readWith: DataSource, schema: Vector[SchemaField], updatedAt: Instant, user: AuthenticatedUser): Future[ColumnsWrite] = {
       during = pool.inUse; writes += 1
-      gate.map(_ => Some(source.copy(inferredSchema = schema)))
+      gate.map(_ => ColumnsWrite.Stored(source.copy(inferredSchema = schema)))
     }
     override def findByIdOwned(id: DataSourceId, user: AuthenticatedUser): Future[Option[DataSource]] = Future.successful(Some(source))
   }

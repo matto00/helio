@@ -14,7 +14,7 @@ import com.helio.services.ServiceError
 import com.helio.services.auth.{AuthRefusal, EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.features.FeatureGate
 import com.helio.testkit.VerifiedEmbeddedPostgres
-import com.helio.testsupport.UserSeeding
+import com.helio.testsupport.{LateRead, UserSeeding}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.flywaydb.core.Flyway
 import org.scalatest.matchers.should.Matchers
@@ -187,6 +187,18 @@ class GcsSourceServiceSpec extends AnyWordSpec with Matchers with GcsStub with D
       val id = DataSourceId(create(payload(), "pv").toOption.get.source.id)
       await(on.preview(id, user)).toOption.get.rows should have size 2
       await(on.refresh(id, user, unit())).toOption.get shouldBe a[GcsSource]
+    }
+
+    "store nothing from a refresh whose object key is edited while the object is read" in {
+      reset(objectScript(csv))
+      val id = DataSourceId(create(payload(), "late").toOption.get.source.id)
+      LateRead.refusedAfterEdit(sources, id, user) {
+        case g: GcsSource => g.copy(config = g.config.copy(objectKey = "other.csv"))
+        case other        => other
+      } { edit =>
+        val answer = script
+        script = seen => { edit(); answer(seen) }
+      }(on.refresh(id, user, unit()))(ExecutionContext.global)
     }
 
     "issue only GET requests across create, preview and refresh" in {

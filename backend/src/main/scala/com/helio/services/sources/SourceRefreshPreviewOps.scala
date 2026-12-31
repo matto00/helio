@@ -54,11 +54,7 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
         // as-is rather than double-wrapping with a redundant prefix.
         Future.successful(Left(SourceReadRefusal.connectorFailure(err)))
       case Right(schema) =>
-        val now = Instant.now()
-        upsertInferredSchema(source, schema, now, user).map {
-          case Some(ds) => Right(ds)
-          case None     => Left(ServiceError.NotFound("Data source not found"))
-        }
+        dataSourceRepo.upsertInferredSchema(source, SchemaInferenceFacade.toSchemaFields(schema), Instant.now(), user).map(ColumnReadAnswer.refresh)
     }
 
   private def refreshRest(source: RestSource, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, DataSource]] =
@@ -72,10 +68,9 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
         val now    = Instant.now()
         val fields = SchemaInferenceFacade.toSchemaFields(schema)
         // HEL-2215 D7: the save stage's sub-charge is held on the request's unit around the write; a pool without room for it is the busy refusal.
-        unit.saving(fields.size, fields.iterator.map(_.name.length.toLong).sum)(dataSourceRepo.upsertInferredSchema(source.id, fields, now, user)).map {
-          case Left(busy)       => Left(SourceReadRefusal.connectorFailure(busy))
-          case Right(Some(ds))  => Right(ds)
-          case Right(None)      => Left(ServiceError.NotFound("Data source not found"))
+        unit.saving(fields.size, fields.iterator.map(_.name.length.toLong).sum)(dataSourceRepo.upsertInferredSchema(source, fields, now, user)).map {
+          case Left(busy)   => Left(SourceReadRefusal.connectorFailure(busy))
+          case Right(write) => ColumnReadAnswer.refresh(write)
         }
     }
 
@@ -128,12 +123,6 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
       case Left(err)   => Left(SourceReadRefusal.namedConnectorFailure(err, source.name)) // HEL-1961: a limit message names the source
       case Right(rows) => Right(PreviewSourceResponse(rows, Vector.empty))
     }
-
-  /** HEL-904 (design.md line 92): writes the re-inferred schema straight onto the source's own
-   *  `inferred_schema` column via `DataSourceRepository.upsertInferredSchema` — there is no
-   *  companion `DataType` row to find-or-create anymore. */
-  private def upsertInferredSchema(source: DataSource, schema: InferredSchema, now: Instant, user: AuthenticatedUser): Future[Option[DataSource]] =
-    dataSourceRepo.upsertInferredSchema(source.id, SchemaInferenceFacade.toSchemaFields(schema), now, user)
 
   private[sources] def toInferredSchema(schema: InferredSchema): InferredSchemaResponse = {
     val fields = schema.fields.map(f =>

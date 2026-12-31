@@ -5,7 +5,7 @@ import com.helio.api.routes.sources.DataSourceRoutes
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.DbContext
-import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import com.helio.infrastructure.persistence.sources.{ColumnsWrite, DataSourceRepository}
 import com.helio.infrastructure.storage.{FileSystem, GcsFileSystem, ListPage, LocalFileSystem}
 import com.helio.testkit.{HelioRouteTest, TempDirectorySupport, VerifiedEmbeddedPostgres}
 import com.helio.testsupport.{PdfFixtures, UserSeeding}
@@ -62,8 +62,8 @@ class DataSourceCreateFailureCleanupSpec extends AnyWordSpec with Matchers with 
     val deleteCalls                = new AtomicInteger(0)
     override def insert(source: DataSource, user: AuthenticatedUser): Future[DataSource] =
       if (failInsert) Future.failed(new IllegalStateException("boom: insert")) else super.insert(source, user)
-    override def upsertInferredSchema(id: DataSourceId, schema: Vector[SchemaField], updatedAt: Instant, user: AuthenticatedUser): Future[Option[DataSource]] =
-      if (failUpsertSchema) Future.failed(new IllegalStateException("boom: upsertInferredSchema")) else super.upsertInferredSchema(id, schema, updatedAt, user)
+    override def upsertInferredSchema(readWith: DataSource, schema: Vector[SchemaField], updatedAt: Instant, user: AuthenticatedUser): Future[ColumnsWrite] =
+      if (failUpsertSchema) Future.failed(new IllegalStateException("boom: upsertInferredSchema")) else super.upsertInferredSchema(readWith, schema, updatedAt, user)
     override def delete(id: DataSourceId, user: AuthenticatedUser): Future[Boolean] = {
       deleteCalls.incrementAndGet()
       if (failDelete) throw new IllegalStateException("boom: repo delete") else super.delete(id, user)

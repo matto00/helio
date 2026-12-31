@@ -66,10 +66,7 @@ private[sources] trait SourceTwitchOps { self: SourceService =>
       twitch.schemaFor(source.config, source.ownerId).flatMap {
         case Left(err) => Future.successful(Left(SourceReadRefusal.fromConnectorError(err).getOrElse(ServiceError.UnprocessableEntity(err))))
         case Right(schema) =>
-          dataSourceRepo.upsertInferredSchema(source.id, SchemaInferenceFacade.toSchemaFields(schema), Instant.now(), user).map {
-            case Some(ds) => Right(ds)
-            case None     => Left(ServiceError.NotFound("Data source not found"))
-          }
+          dataSourceRepo.upsertInferredSchema(source, SchemaInferenceFacade.toSchemaFields(schema), Instant.now(), user).map(ColumnReadAnswer.refresh)
       }
 
   private[sources] def previewTwitch(source: TwitchSource): Future[Either[ServiceError, PreviewSourceResponse]] =

@@ -24,6 +24,16 @@ object DataSourceUpdateRefusal {
   case object TlsWeakenedByToken extends DataSourceUpdateRefusal
 }
 
+/** What `DataSourceRepository.upsertInferredSchema` did. */
+sealed trait ColumnsWrite
+
+object ColumnsWrite {
+  final case class Stored(source: DataSource) extends ColumnsWrite
+  /** A setting that shapes the columns changed after the read began; nothing was written. `current` carries no column list. */
+  final case class SettingsChanged(current: DataSource) extends ColumnsWrite
+  case object NotFound extends ColumnsWrite
+}
+
 private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
 
   import DataSourceRepository._
@@ -190,16 +200,29 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
   /** HEL-904 (design.md line 92): writes the source's own `inferred_schema` column,
    *  replacing both `DataSourceService.upsertSourceDataType` and `SourceService`'s
    *  second upsert — there is no longer a companion `DataType` row to keep in sync,
-   *  the schema lives directly on the source. In user context (RLS-gated write). */
-  def upsertInferredSchema(id: DataSourceId, schema: Vector[SchemaField], updatedAt: Instant, user: AuthenticatedUser): Future[Option[DataSource]] = {
+   *  the schema lives directly on the source. In user context (RLS-gated write).
+   *
+   *  HEL-2330: `readWith` is the source as the columns were read; nothing is written when a setting that shapes them has changed since. */
+  def upsertInferredSchema(readWith: DataSource, schema: Vector[SchemaField], updatedAt: Instant, user: AuthenticatedUser): Future[ColumnsWrite] = {
+    val row = table.filter(_.id === readWith.id.value)
     // HEL-2215 D7: the row is read back WITHOUT `inferred_schema` (a Sleeper-sized column parses to ~375 MiB) and answered with the vector just written;
     // every other field still comes from the database.
-    val action = table
-      .filter(_.id === id.value)
+    val write: DBIO[ColumnsWrite] = row
       .map(r => (r.inferredSchema, r.updatedAt))
       .update((schema, updatedAt))
-      .andThen(table.filter(_.id === id.value).result.headOption)
-      .map(_.map(r => DataSourceColumns.attach(rowToDomain(r), schema)))
+      .andThen(row.result.head)
+      .map(r => ColumnsWrite.Stored(DataSourceColumns.attach(rowToDomain(r), schema)))
+    // FOR UPDATE: a plain select would see the old settings while another instance's edit is uncommitted, and the update would then follow it.
+    val action: DBIO[ColumnsWrite] = row.forUpdate.result.headOption.flatMap {
+      case None => DBIO.successful(ColumnsWrite.NotFound)
+      case Some(locked) =>
+        val current = rowToDomain(locked)
+        if (ColumnSettings.same(readWith, columnConfig(readWith), columnConfig(current))) write
+        else DBIO.successful(ColumnsWrite.SettingsChanged(current))
+    }
     ctx.withUserContext(user.id.value)(action)
   }
+
+  /** A config as its stored row reads back, so an in-memory source and its row never differ by spelling alone. */
+  private def columnConfig(source: DataSource): String = domainToRow(rowToDomain(domainToRow(source))).config
 }
