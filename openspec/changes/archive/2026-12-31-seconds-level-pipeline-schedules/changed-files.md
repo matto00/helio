@@ -193,6 +193,8 @@ The helio-mcp tool descriptions also changed; they are read by agents, not shown
 ## Every file outside the change folder
 
 Listed from `git diff --name-only` against main, so the list is complete.
+- `scripts/check-node-root-encoding.mjs` - stale exemption for the old write's `(None, None)` delete removed (D14 moved the write; `nodeFilterFragment`'s entry covers it)
+- `scripts/check-node-root-encoding.selftest.mjs` - 5 entries; the line-shift and arm cases now anchor on `nodeFilterFragment`
 
 - `.claude/skills/helio-api-contract/SKILL.md`
 - `.claude/skills/helio-env-vars/SKILL.md`

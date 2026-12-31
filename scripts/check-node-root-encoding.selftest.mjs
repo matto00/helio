@@ -117,9 +117,9 @@ const insertBefore = (text, marker, block) =>
 const comments = (n) => Array.from({ length: n }, (_, i) => `  // shifted ${i}`).join("\n") + "\n";
 const caseNoneNone = (text) => hitLines(text).find((l) => l.includes("case (None, None)"));
 
-// Shipped table sanity: 6 entries, each backed by a real hit.
-check("shipped table has 6 entries", KNOWN_EXEMPTIONS.length, 6);
-check("real NodeSnapshotRepository has 3 raw hits", hitLines(real[NS]).length, 3);
+// Shipped table sanity: 5 entries, each backed by a real hit.
+check("shipped table has 5 entries", KNOWN_EXEMPTIONS.length, 5);
+check("real NodeSnapshotRepository has 2 raw hits", hitLines(real[NS]).length, 2);
 check("real BinaryRefRepository has 3 raw hits", hitLines(real[BR]).length, 3);
 
 // (baseline) real text -> clean.
@@ -130,7 +130,7 @@ for (const f of [NS, BR]) {
 // (a) line shift: 40 comment lines at the top and 40 above a later declaration -> still clean.
 {
   let t = comments(40) + real[NS];
-  t = insertBefore(t, "  private def nodeFilterFragment", comments(40));
+  t = insertBefore(t, "  private[pipelines] def nodeFilterFragment", comments(40));
   check(
     "(a) line shift above exempt sites stays green (NodeSnapshotRepository)",
     scanTextForViolations(NS, t),
@@ -265,25 +265,24 @@ for (const f of [NS, BR]) {
 }
 {
   const t = mutate(real[NS], (x) => {
-    const at = x.indexOf("def overwriteRowsAction");
+    const at = x.indexOf("def nodeFilterFragment");
     const tail = x
       .slice(at)
-      .replace(/ {6}case \(None, Some\(rid\)\) =>\n.*\n/, "")
-      .replace("case (None, None) =>", "case (None, _) =>");
+      .replace(/ {6}case \(None, Some\(rid\)\) => .*\n/, "")
+      .replace(/case \(None, None\)(\s*)=>/, "case (None, _)$1=>");
     return x.slice(0, at) + tail;
   });
   const v = scanTextForViolations(NS, t);
-  const site =
-    'DELETE FROM node_snapshots WHERE pipeline_id = $pipelineId AND node_step_id IS NULL"';
-  check("(arm) overwriteRowsAction widened: unmatched hit + stale entry", v.length, 2);
+  const site = 'sql" AND node_step_id IS NULL"';
+  check("(arm) nodeFilterFragment widened: unmatched hit + stale entry", v.length, 2);
   check(
-    "(arm) overwriteRowsAction: hit named",
+    "(arm) nodeFilterFragment: hit named",
     v.some((m) => !stale(m) && mentions(m, NS, site)),
     true,
   );
   check(
-    "(arm) overwriteRowsAction: stale entry",
-    v.some((m) => stale(m) && m.includes("overwriteRowsAction")),
+    "(arm) nodeFilterFragment: stale entry",
+    v.some((m) => stale(m) && m.includes("nodeFilterFragment")),
     true,
   );
 }
@@ -339,9 +338,9 @@ for (const f of [NS, BR]) {
 // entries reports nothing.
 {
   check(
-    "(missing file) NodeSnapshotRepository: 3 stale",
+    "(missing file) NodeSnapshotRepository: 2 stale",
     scanTextForViolations(NS, "").filter(stale).length,
-    3,
+    2,
   );
   check(
     "(missing file) BinaryRefRepository: 3 stale",
