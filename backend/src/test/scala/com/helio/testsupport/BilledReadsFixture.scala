@@ -275,8 +275,8 @@ trait BilledReadsFixture extends BigQueryStub with TempDirectorySupport with Jso
   protected def fireAutoRuns(pipelineId: String): Int = {
     val deadline = System.nanoTime() + 15.seconds.toNanos
     // A delivery arms a few seconds ahead, so tick until what is pending has been claimed.
-    await(scheduler.tick())
-    while (pendingAutoRun(pipelineId) && System.nanoTime() < deadline) { Thread.sleep(100); await(scheduler.tick()) }
+    await(scheduler.tickAndAwaitRuns())
+    while (pendingAutoRun(pipelineId) && System.nanoTime() < deadline) { Thread.sleep(100); await(scheduler.tickAndAwaitRuns()) }
     while (await(runRepo.hasActiveRunInternal(PipelineId(pipelineId))) && System.nanoTime() < deadline) Thread.sleep(20)
     runCount(pipelineId)
   }

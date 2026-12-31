@@ -51,7 +51,7 @@ class PipelineSchedulerServiceMaintenanceHooksSpec extends AnyWordSpec with Matc
         val logger   = LoggerFactory.getLogger(retention.getClass).asInstanceOf[LogbackLogger]
         appender.start(); logger.addAppender(appender)
         try {
-          noException should be thrownBy await(svc.tick())
+          noException should be thrownBy await(svc.tickAndAwaitRuns())
           await(runRepo.listByPipelineInternal(pid)) should have size 1
           await(retention.pass()) shouldBe None // the detached pass ended (it logs before it completes)
           appender.list.asScala.exists(e => e.getLevel == Level.ERROR && e.getFormattedMessage.contains("Output history retention purge failed")) shouldBe true
@@ -77,7 +77,7 @@ class PipelineSchedulerServiceMaintenanceHooksSpec extends AnyWordSpec with Matc
       val svc = new PipelineSchedulerService(
         scheduleRepo, pipelineRepo, pipelineStepRepo, runRepo, runServiceForHistory, fakeClock, outputHistoryRetentionService = broken
       )
-      noException should be thrownBy await(svc.tick())
+      noException should be thrownBy await(svc.tickAndAwaitRuns())
       await(runRepo.listByPipelineInternal(pid)) should have size 1
     }
 

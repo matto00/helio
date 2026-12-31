@@ -13,7 +13,8 @@ const HELP_ID = "output-history-payloads-help";
 const NOTE_ID = "output-history-payloads-note";
 
 const BASE_TEXT =
-  "Stores the full rows of every run from the next run on, so History can show what changed.";
+  "Stores the full rows of every run from the next run on, so History can show what changed. " +
+  "Live runs are the exception: they keep only their numbers, not their rows.";
 // Shown instead of the figures when the server reported no `historyPayloadLimits`.
 const NO_FIGURES_TEXT =
   "Very large runs keep only their summary; how many runs are kept depends on the pipeline owner's plan.";

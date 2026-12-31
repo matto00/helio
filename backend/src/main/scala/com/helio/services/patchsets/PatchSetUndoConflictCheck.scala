@@ -10,6 +10,7 @@ import com.helio.services.panels.LayoutPolicy
 import com.helio.infrastructure.persistence.patchsets.PatchSetApplicationRepository
 import PatchSetApplicationRepository.JournaledEdit
 import PatchSetApplyServiceJson._
+import com.helio.services.ServiceError
 import org.slf4j.LoggerFactory
 
 import java.time.Instant
@@ -37,6 +38,11 @@ private[services] object PatchSetUndoConflictCheck {
   // HEL-904 task 3.3: `dataType` removed outright -- no longer a valid target.kind.
   // HEL-2176: `output` joins them (its delete journal empties the config, and the delete cascades to every placement).
   private val UnrecoverableDeleteKinds = Set("dashboard", "dataSource", "pipeline", "output")
+
+  /** HEL-2258 D9: the refusal of an undo that would add something a live pipeline may not contain, with its own code.
+   *  Asked before [[checkAll]]. */
+  def liveRefusal(edits: Vector[JournaledEdit], user: AuthenticatedUser, ctx: PatchSetUndoContext)(implicit ec: ExecutionContext): Future[Option[ServiceError]] =
+    PatchSetUndoLiveCheck.refusal(edits, user, ctx)
 
   def checkAll(
       edits: Vector[JournaledEdit],

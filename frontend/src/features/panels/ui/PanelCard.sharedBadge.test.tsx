@@ -137,6 +137,13 @@ describe.each(["viewer", "editor"] as const)("PanelCard data-invalid badge for a
     expect(getAssertionStatus).not.toHaveBeenCalled();
   });
 
+  it("shows Live beside the title when the status route says so (HEL-2258)", async () => {
+    statusMock.mockResolvedValue({ items: [{ ...item(false), live: true }], sources: [] });
+    renderCard(role);
+    const badge = await screen.findByText("Live");
+    expect(badge.closest(".panel-grid-card__title-area")).toHaveTextContent("Revenue");
+  });
+
   it("shows no badge when the panel is valid", async () => {
     statusMock.mockResolvedValue({ items: [item(false)], sources: [] });
     renderCard(role);

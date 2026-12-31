@@ -112,6 +112,35 @@ class NodePayloadHistoryWriteSpec extends AnyWordSpec with Matchers with BeforeA
     }
   }
 
+  "a live run (HEL-2258 D19)" should {
+
+    "store no copy of its rows, while manual, scheduled and auto runs do and earlier copies stay" in {
+      val owner = seedUser("owner")
+      val fx    = seedPayloadPipeline(owner)
+      def fire(source: String): Unit = {
+        awaitDb(runService(PayloadHistoryConfig.Defaults).submit(fx.pid, isDry = false, user(owner), triggerSource = source)) shouldBe a[Right[_, _]]
+        ()
+      }
+      // A live run is only admitted while the pipeline has a live schedule.
+      awaitDb(db.run(sqlu"""INSERT INTO pipeline_schedules (id, pipeline_id, kind, expression, enabled, timezone)
+                            VALUES (${UUID.randomUUID().toString}, ${fx.pid.value}, 'interval', '5s', true, 'UTC')"""))
+      fire(TriggerSource.Manual)
+      val manualLink = payloadLinks(fx.optedOutput).head
+      manualLink should not be empty
+
+      val (_, warns) = warnings(fire(TriggerSource.Live))
+      payloadCount(fx.pid.value) shouldBe 1
+      pointCount(fx.optedOutput) shouldBe 2
+      payloadLinks(fx.optedOutput) shouldBe Vector(None, manualLink)
+      warns.filter(_.contains(fx.pid.value)) shouldBe empty
+
+      fire(TriggerSource.Scheduled)
+      fire(TriggerSource.AutoRun)
+      payloadCount(fx.pid.value) shouldBe 3
+      payloadLinks(fx.optedOutput).map(_.nonEmpty) shouldBe Vector(true, true, false, true)
+    }
+  }
+
   "the size caps" should {
 
     def cfg(rows: Int = 1000, bytes: Int = 1048576): PayloadHistoryConfig =

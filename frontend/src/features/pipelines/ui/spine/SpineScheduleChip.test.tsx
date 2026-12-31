@@ -51,6 +51,38 @@ describe("SpineScheduleChip readOnly", () => {
     );
   });
 
+  it.each([true, false])("marks a slowed schedule, with the reason (readOnly %s)", (readOnly) => {
+    const reason = "Your plan does not include live schedules.";
+    render(
+      <SpineScheduleChip
+        schedule={{ ...SCHEDULE, expression: "1m", slowedFrom: "10s", slowedReason: reason }}
+        onOpen={jest.fn()}
+        readOnly={readOnly}
+      />,
+    );
+    expect(screen.getByText("Slowed")).toHaveAttribute("title", reason);
+    if (!readOnly) {
+      expect(screen.getByRole("button", { name: "Edit schedule, slowed" })).toBeInTheDocument();
+    }
+  });
+
+  it("marks only a running live schedule, whose next-run text the desktop header gives up", () => {
+    const chip = (over: Partial<PipelineSchedule>) => {
+      const { container, unmount } = render(
+        <SpineScheduleChip schedule={{ ...SCHEDULE, ...over }} onOpen={jest.fn()} />,
+      );
+      const live = container
+        .querySelector(".spine-header__chip")
+        ?.classList.contains("spine-header__chip--live");
+      unmount();
+      return live;
+    };
+    expect(chip({ expression: "10s" })).toBe(true);
+    expect(chip({ expression: "60s" })).toBe(false);
+    expect(chip({ expression: "30m" })).toBe(false);
+    expect(chip({ expression: "10s", enabled: false })).toBe(false);
+  });
+
   it("is read-only by default (fail closed)", () => {
     render(<SpineScheduleChip schedule={SCHEDULE} onOpen={jest.fn()} />);
     expect(screen.queryByRole("button")).toBeNull();

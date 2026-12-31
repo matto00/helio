@@ -40,7 +40,7 @@ private[api] final class DashboardRunRouteGroup(
   def outputRoutes(user: AuthenticatedUser): Route =
     new OutputRoutes(pipelines.outputService, user, Some(pipelines.outputHistoryService),
       Some((core.resolvedNodePayloadHistoryRepo, payloadHistoryConfig)), Some(pipelines.outputInsightReadService),
-      Some(InsightRefreshWiring(pipelines.insightRenderService, core.insightRefreshRateLimitDirective, core.insightRefreshRateLimitPerWindow))).routes
+      Some(InsightRefreshWiring(pipelines.insightRenderService, core.insightRefreshRateLimitDirective, core.insightRefreshRateLimitPerWindow)), pipelines.liveSchedulesOpt).routes
 
   /** This user's single-request routes as a function, sealed with the same top-level handlers as the tree. */
   private def single(user: AuthenticatedUser) =

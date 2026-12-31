@@ -100,7 +100,7 @@ trait SimulatedAutoRunSupport extends WebhookAutoRunSupport { this: Suite =>
 
     /** One scheduler tick, returning once every due row it claimed is either handed on to a run or given back. */
     def tick(): Unit = {
-      ticks :+= scheduler.tick()
+      ticks :+= scheduler.tickAndAwaitRuns()
       settle(afterTick = true)
     }
 

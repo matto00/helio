@@ -4,6 +4,7 @@ import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
 import com.helio.api.protocols.pipelines.PutPipelineScheduleRequest
 import com.helio.domain.model._
+import com.helio.domain.util.ScheduleCadence
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineScheduleRepository}
 import spray.json.JsObject
 
@@ -21,6 +22,8 @@ import scala.util.matching.Regex
 final class PipelineScheduleService(
     scheduleRepo: PipelineScheduleRepository,
     pipelineRepo: PipelineRepository,
+    // HEL-2258: REQUIRED, so no construction site can write a live schedule unchecked.
+    live: LiveScheduleAdmission,
     // HEL-477: nullable-optional wiring mirrors the file's other DI.
     auditService: AuditService = null
 )(implicit ec: ExecutionContext) {
@@ -75,46 +78,37 @@ final class PipelineScheduleService(
         validate(req) match {
           case Left(err) => Future.successful(Left(err))
           case Right((kind, timezone)) =>
-            // PUT is upsert (create-or-replace): reuse an existing schedule's
-            // id/createdAt/nextRunAt/lastRunAt so the repository's insertOrUpdate
-            // resolves to an UPDATE on the same PK row rather than colliding
-            // with the pipeline_id UNIQUE constraint via a fresh id.
-            scheduleRepo.findByPipelineId(pipelineId, user).flatMap { existingOpt =>
-              val now = Instant.now()
-              val trimmedExpression = req.expression.trim
-              // HEL-415 design-gate finding: an edited cadence (kind/
-              // expression/timezone) must not keep firing on the stale
-              // pre-edit nextRunAt until that one occurrence naturally
-              // elapses. Resetting to unset routes the edit through the
-              // scheduler's existing "recompute forward, don't fire"
-              // catch-up path on its very next tick. Unrelated edits (e.g.
-              // toggling `enabled` only) still preserve nextRunAt.
-              val cadenceChanged = existingOpt.exists { existing =>
-                existing.kind != kind || existing.expression != trimmedExpression || existing.timezone != timezone
-              }
-              val nextRunAt = if (cadenceChanged) None else existingOpt.flatMap(_.nextRunAt)
-              val schedule = PipelineSchedule(
-                id         = existingOpt.map(_.id).getOrElse(PipelineScheduleId(UUID.randomUUID().toString)),
-                pipelineId = pipelineId,
-                kind       = kind,
-                expression = trimmedExpression,
-                // spray-json omits `None` on the wire — `enabled` defaults to
-                // `true` when absent (AC: "Absent optional fields normalize
-                // at the boundary").
-                enabled    = req.enabled.getOrElse(true),
-                timezone   = timezone,
-                nextRunAt  = nextRunAt,
-                lastRunAt  = existingOpt.flatMap(_.lastRunAt),
-                createdAt  = existingOpt.map(_.createdAt).getOrElse(now),
-                updatedAt  = now
-              )
-              scheduleRepo.upsert(schedule, user).map { upserted =>
-                audit("pipeline.schedule.upsert", pipelineId, user)
-                Right(upserted)
-              }
+            // PUT is upsert (create-or-replace). The repository writes field-wise: an existing row keeps its id,
+            // createdAt and lastRunAt, and its nextRunAt unless the cadence changed (HEL-415: an edited cadence is
+            // recomputed forward on the next tick), so the values below only matter for a new row.
+            val now = Instant.now()
+            val schedule = PipelineSchedule(
+              id         = PipelineScheduleId(UUID.randomUUID().toString),
+              pipelineId = pipelineId,
+              kind       = kind,
+              expression = req.expression.trim,
+              // spray-json omits `None` on the wire — `enabled` defaults to
+              // `true` when absent (AC: "Absent optional fields normalize
+              // at the boundary").
+              enabled    = req.enabled.getOrElse(true),
+              timezone   = timezone,
+              nextRunAt  = None,
+              lastRunAt  = None,
+              createdAt  = now,
+              updatedAt  = now
+            )
+            val written =
+              if (schedule.enabled && ScheduleCadence.isLive(kind, schedule.expression)) live.write(schedule, user)
+              else scheduleRepo.upsert(schedule, user).map(Right(_))
+            written.map { result =>
+              if (result.isRight) audit("pipeline.schedule.upsert", pipelineId, user)
+              result
             }
         }
     }
+
+  /** HEL-2258 D7: the caller's live-schedule limits, for the form. */
+  def liveLimits(user: AuthenticatedUser): Future[LiveLimits] = live.limits(user)
 
 
   def delete(pipelineId: PipelineId, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =

@@ -33,7 +33,8 @@ The call SHALL be an upsert: it creates the schedule when absent and replaces it
 `PUT`. The tool's description SHALL state the accepted grammar exactly as the backend validates it — `kind` is one of
 `cron` or `interval`; a `cron` expression is five space-separated fields (minute hour day-of-month month day-of-week);
 an `interval` expression is `<n><unit>` with `n` greater than zero and `unit` one of `s`/`m`/`h`/`d`; `timezone` is a
-valid IANA zone id — and SHALL state that omitting `enabled` results in an enabled schedule.
+valid IANA zone id — and SHALL state the 5-second minimum, that an interval under 60 seconds is limited by account and refused for
+expensive pipelines, and that omitting `enabled` results in an enabled schedule.
 
 #### Scenario: Agent configures a daily refresh
 - **WHEN** an agent calls `set_pipeline_schedule` with a `cron` kind, a daily expression, and an IANA timezone
@@ -55,6 +56,10 @@ valid IANA zone id — and SHALL state that omitting `enabled` results in an ena
 #### Scenario: A schedule set over MCP is visible in the UI
 - **WHEN** an agent sets a schedule via `set_pipeline_schedule`
 - **THEN** the pipeline schedule UI shows that same schedule, because both read the one backend resource
+
+#### Scenario: A refused live schedule is surfaced
+- **WHEN** an agent sets `10s` on a pipeline with an AI step
+- **THEN** the tool surfaces the backend's message and no schedule is written
 
 ### Requirement: delete_pipeline_schedule MCP tool
 The MCP server SHALL expose a `delete_pipeline_schedule` tool that accepts a `pipelineId` and calls

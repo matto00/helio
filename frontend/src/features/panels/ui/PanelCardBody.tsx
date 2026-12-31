@@ -48,7 +48,7 @@ import type { ChartClickSelection } from "../../../utils/chartClickSelection";
 // `paginationRows` is omitted: the body reads its own `paginationEntry` (see below).
 interface PanelCardBodyProps extends Omit<
   PanelDataResult,
-  "isRefreshing" | "paginationRows" | "queueRefresh"
+  "isRefreshing" | "isSlowRefresh" | "paginationRows" | "queueRefresh"
 > {
   panel: Panel;
   /** When true the body short-circuits and renders nothing (drag-freeze). */
@@ -57,7 +57,7 @@ interface PanelCardBodyProps extends Omit<
    *  `usePanelData(panel)` call rather than re-derived here. */
   outputId: string | null;
   /** HEL-2276 D9: what a finished run calls. It queues behind a read still loading, where `refresh` would drop it. */
-  runRefresh?: () => void;
+  runRefresh?: (byPerson?: boolean) => void;
   /** HEL-301: true when rendered in the phone stack — forwarded to
    *  `ChartRenderer` so ECharts hides the legend and shrinks axis labels
    *  instead of overflowing a narrow phone width (W5). No effect on other
@@ -91,6 +91,7 @@ export const PanelCardBody = React.memo(function PanelCardBody({
   neverMaterialized,
   rowsTruncated,
   refresh,
+  backgroundRefresh,
   runRefresh,
   compact,
   mountOwnership,
@@ -184,7 +185,9 @@ export const PanelCardBody = React.memo(function PanelCardBody({
   // own comment for why applying the filter there, rather than here or in
   // `PanelCard`, is what actually keeps a Table-kind panel's `paginationRows`
   // branch and its `rawRows` fallback in permanent agreement).
-  usePanelPolling(refresh, panel.refreshInterval ?? null, outputId);
+  // HEL-2258: what nobody pressed for (a poll, a status change) shows no busy state.
+  const quietRefresh = backgroundRefresh ?? refresh;
+  usePanelPolling(quietRefresh, panel.refreshInterval ?? null, outputId);
 
   // HEL-1094 (design.md D4/D5) — fans this panel into the shared per-pipeline run-status SSE
   // subscription; `refresh` re-fetches on a `succeeded` event, and `refreshAnnouncement` (bumped
@@ -198,13 +201,14 @@ export const PanelCardBody = React.memo(function PanelCardBody({
   // previous-value-ref comparison that pattern would otherwise need during render).
   const [refreshAnnouncement, setRefreshAnnouncement] = useState(0);
   const handleFanoutRefresh = useCallback(() => {
-    refresh();
+    quietRefresh();
     setRefreshAnnouncement((n) => n + 1);
-  }, [refresh]);
+  }, [quietRefresh]);
   const handleRunRefresh = useCallback(() => {
-    (runRefresh ?? refresh)();
+    if (runRefresh) runRefresh(false);
+    else quietRefresh();
     setRefreshAnnouncement((n) => n + 1);
-  }, [runRefresh, refresh]);
+  }, [runRefresh, quietRefresh]);
   usePanelRunRefresh(scope.kind === "output" ? outputId : null, handleRunRefresh);
   // HEL-2276 D11: while refreshes are refused the card does not claim to be updated; the page says they are delayed.
   const updatesDelayed = useUpdatesDelayed();
@@ -255,7 +259,9 @@ export const PanelCardBody = React.memo(function PanelCardBody({
   // table specifically. `activeSort`/`activeFilter` come from `usePanelSortFilter`, the same
   // authoritative state a sort/filter CHANGE already uses.
   const handleLoadMore = useCallback(() => {
-    if (paginationEntry && !paginationEntry.isLoadingMore && outputId) {
+    // HEL-2258: a press is honoured while a run's refresh is under way (it replaces that refresh).
+    const personWaits = paginationEntry?.isLoadingMore && !paginationEntry.background;
+    if (paginationEntry && !personWaits && outputId) {
       void dispatch(
         fetchPanelPage({
           panelId: panel.id,
@@ -263,6 +269,8 @@ export const PanelCardBody = React.memo(function PanelCardBody({
           outputId,
           page: paginationEntry.currentPage + 1,
           pageSize: 50,
+          // HEL-2258: after the loaded rows (the first page is 200, so `page * 50` would repeat rows 50 to 249).
+          offset: paginationEntry.rows.length,
           sort: activeSort
             ? { column: activeSort.key, direction: activeSort.direction }
             : undefined,
@@ -338,7 +346,9 @@ export const PanelCardBody = React.memo(function PanelCardBody({
         neverMaterialized={neverMaterialized}
         paginationRows={paginationEntry?.rows ?? null}
         columns={paginationEntry?.columns}
-        paginationIsLoadingMore={paginationEntry?.isLoadingMore ?? false}
+        paginationIsLoadingMore={
+          (paginationEntry?.isLoadingMore ?? false) && !paginationEntry?.background
+        }
         onLoadMore={handleLoadMore}
         // HEL-451 design D4/task 4.0: `rowsTruncated` (from `usePanelData`) is
         // the branch-independent truncation signal — must be wired at BOTH

@@ -77,6 +77,8 @@ export interface PublicPanelRowsResult {
   metric?: FilteredMetric | null;
   /** HEL-1705: the page's column order (see `FetchOutputRowsResult.columns`). */
   columns?: string[];
+  /** HEL-2258: see `FetchOutputRowsResult.version`. */
+  version?: string;
 }
 
 /** HEL-1190 design.md D1/D6 — `GET /api/dashboards/:dashboardId/panels/:panelId/rows`, extended

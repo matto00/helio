@@ -20,7 +20,7 @@ import spray.json._
 
 import java.net.URLEncoder
 import java.util.UUID
-import scala.concurrent.ExecutionContext
+import scala.concurrent.{ExecutionContext, Future}
 
 /** HEL-1326: the metric value over the FULL filtered set rides on the rows responses (authenticated
  *  `GET /outputs/:id/rows` and the public `.../panels/:panelId/rows`), so a filtered metric headline
@@ -163,7 +163,7 @@ class OutputFilteredMetricRoutesSpec
     "GUARD: omit the `metric` key when no filter applies" in {
       val (_, oid) = seedOutput(OutputKind.Metric, metricConfig(sumConfig))
       Get(s"/outputs/$oid/rows") ~> authRoutes() ~> check {
-        responseAs[JsObject].fields.keySet shouldBe Set("items", "total", "offset", "limit", "materialized", "columns")
+        responseAs[JsObject].fields.keySet shouldBe Set("items", "total", "offset", "limit", "materialized", "columns", "version")
       }
       // A filter that resolves to none (empty quick term) also applies nothing.
       Get(s"/outputs/$oid/rows?filter=${encode("""{"quick":""}""")}") ~> authRoutes() ~> check {
@@ -196,19 +196,19 @@ class OutputFilteredMetricRoutesSpec
         status shouldBe StatusCodes.OK
         val raw  = responseAs[String]
         val body = raw.parseJson.asJsObject
-        body.fields.keySet shouldBe Set("items", "total", "offset", "limit", "metric", "columns")
+        body.fields.keySet shouldBe Set("items", "total", "offset", "limit", "metric", "columns", "version")
         body.fields("total") shouldBe JsNumber(eastRows.size)
         body.fields("metric") shouldBe JsObject("field" -> JsString("amount"), "agg" -> JsString("sum"), "value" -> JsNumber(eastSum))
         JsonSchemaValidation.validationErrors(publicSchema, raw) shouldBe Vector.empty
       }
     }
 
-    "GUARD: an unfiltered public response keeps EXACTLY the four original keys plus `columns` (HEL-1705)" in {
+    "GUARD: an unfiltered public response keeps EXACTLY the four original keys plus `columns` (HEL-1705) and `version` (HEL-2258)" in {
       val (_, oid)          = seedOutput(OutputKind.Metric, metricConfig(sumConfig))
       val (dashId, panelId) = seedPublicPanel(oid)
       Get(s"/dashboards/$dashId/panels/$panelId/rows") ~> publicRoutes() ~> check {
         val raw = responseAs[String]
-        raw.parseJson.asJsObject.fields.keySet shouldBe Set("items", "total", "offset", "limit", "columns")
+        raw.parseJson.asJsObject.fields.keySet shouldBe Set("items", "total", "offset", "limit", "columns", "version")
         JsonSchemaValidation.validationErrors(publicSchema, raw) shouldBe Vector.empty
       }
     }
@@ -219,6 +219,55 @@ class OutputFilteredMetricRoutesSpec
       Get(s"/dashboards/$dashId/panels/$panelId/rows?filter=$eastFilter") ~> publicRoutes() ~> check {
         responseAs[JsObject].fields.get("metric") shouldBe Some(JsNull)
       }
+    }
+  }
+
+  // ---- HEL-2258: a rows read names the saved table it read, so a long window read in several requests stays of one run
+
+  "a rows read's `version` (HEL-2258)" should {
+    def versionOf(body: JsObject): String = body.fields("version").convertTo[String]
+
+    "be the same on every page of both routes, and another one once a write changes a row" in {
+      val (pid, oid)        = seedOutput(OutputKind.Table, JsObject.empty)
+      val (dashId, panelId) = seedPublicPanel(oid)
+      def read(path: String, route: Route): String =
+        Get(path) ~> route ~> check {
+          status shouldBe StatusCodes.OK
+          versionOf(responseAs[JsObject])
+        }
+      def authPage(offset: Int) = read(s"/outputs/$oid/rows?offset=$offset&limit=200", authRoutes())
+
+      val first = authPage(0)
+      authPage(200) shouldBe first
+      read(s"/dashboards/$dashId/panels/$panelId/rows", publicRoutes()) shouldBe first
+
+      val rows = (0 until Total).map(i => JsObject("region" -> JsString("east"), "amount" -> JsNumber(i)))
+      awaitDb(snapshotRepo.overwriteRows(pid, None, rows, explicitRootId = Some(pid)))
+      authPage(200) should not be first
+    }
+
+    "be absent for a table that has no version row (saved before versions, or never written)" in {
+      val (pid, oid)        = seedOutput(OutputKind.Table, JsObject.empty)
+      val (dashId, panelId) = seedPublicPanel(oid)
+      awaitDb(db.run(sqlu"DELETE FROM node_snapshot_versions WHERE pipeline_id = $pid"))
+      Get(s"/outputs/$oid/rows") ~> authRoutes() ~> check {
+        status shouldBe StatusCodes.OK
+        responseAs[JsObject].fields.keySet should not contain "version"
+      }
+      Get(s"/dashboards/$dashId/panels/$panelId/rows") ~> publicRoutes() ~> check {
+        responseAs[JsObject].fields.keySet should not contain "version"
+      }
+    }
+
+    "be a name no other read has when a write comes while the rows are being read" in {
+      val (pid, _) = seedOutput(OutputKind.Table, JsObject.empty)
+      def named(read: => Future[Unit]): Option[String] =
+        awaitDb(snapshotRepo.withRowsVersion(pid, None, Some(pid))(read))._2
+      val rows = Seq(JsObject("region" -> JsString("north"), "amount" -> JsNumber(1)))
+      val torn = named(snapshotRepo.overwriteRows(pid, None, rows, explicitRootId = Some(pid)).map(_ => ()))
+      val settled = named(Future.unit)
+      torn should not be settled
+      named(Future.unit) shouldBe settled
     }
   }
 

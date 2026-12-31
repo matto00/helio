@@ -125,7 +125,9 @@ class OutputHistoryCostMeasurementSpec extends AnyWordSpec with Matchers with Be
 
       def measure(withHistory: Boolean): (Long, Long, Long) = {
         val svc = service(withHistory)
-        if (measuring) await(svc.submit(pid, isDry = false, user)) // warm-up, discarded
+        // Warm-up, discarded. Always run: the first run of the node writes its rows and later ones find them equal and write
+        // nothing (HEL-2258 D14), so without it only the first side measured would pay for the write.
+        await(svc.submit(pid, isDry = false, user)) shouldBe a[Right[_, _]]
         val samples = (1 to Samples).map { _ =>
           statements.set(0); batches.set(0)
           val t0 = System.nanoTime()

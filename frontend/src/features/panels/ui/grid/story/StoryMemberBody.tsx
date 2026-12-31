@@ -79,6 +79,7 @@ export const StoryMemberBody = React.memo(function StoryMemberBody({
         neverMaterialized={panelData.neverMaterialized}
         rowsTruncated={panelData.rowsTruncated}
         refresh={panelData.refresh}
+        backgroundRefresh={panelData.backgroundRefresh}
         runRefresh={panelData.queueRefresh}
         mountOwnership={mountOwnership}
         onDataPointSelect={inspect.handleDataPointSelect}
@@ -90,7 +91,7 @@ export const StoryMemberBody = React.memo(function StoryMemberBody({
                 {showRefresh ? (
                   <IconButton
                     icon={
-                      panelData.isRefreshing ? (
+                      panelData.isRefreshing || panelData.isSlowRefresh ? (
                         <Spinner size="sm" />
                       ) : (
                         <RotateCw aria-hidden="true" size={ICON_SIZE.sm} />

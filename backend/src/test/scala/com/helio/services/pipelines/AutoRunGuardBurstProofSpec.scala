@@ -184,7 +184,7 @@ class AutoRunGuardBurstProofSpec extends AnyWordSpec with Matchers with BeforeAn
       val trigger = triggerServices(i % triggerServices.size)
       await(trigger.triggerAutoRun(dsId, user, t))
       clock.set(t.plusSeconds(debounceSeconds + 1))
-      await(Future.sequence(schedulers.map(_.tick())))
+      await(Future.sequence(schedulers.map(_.tickAndAwaitRuns())))
     }
 
   "the AC holds with the debounce defeated (HEL-1097 tasks.md 3.1)" should {

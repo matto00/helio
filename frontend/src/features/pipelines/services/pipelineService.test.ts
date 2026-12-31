@@ -8,6 +8,7 @@
 // `dataTypeService.test.ts` for the same class of bug.
 
 import { httpClient } from "../../../services/httpClient";
+import { currentGeneration, registerOutputPipeline } from "../../panels/state/outputFreshness";
 import {
   duplicatePipelineStep,
   expandPipelineShape,
@@ -77,6 +78,16 @@ describe("pipelineService schedule timestamp normalization", () => {
 
     expect(result.nextRunAt).toBeNull();
     expect(result.lastRunAt).toBeNull();
+  });
+
+  it("a schedule write makes held metadata of the pipeline's Outputs stale (its `live` flag)", async () => {
+    mockedHttpClient.put.mockResolvedValueOnce({ data: wireScheduleMissingTimestamps });
+    registerOutputPipeline("sched-out", "p-1");
+    const before = currentGeneration("sched-out");
+
+    await putPipelineSchedule("p-1", { kind: "interval", expression: "15m", timezone: "UTC" });
+
+    expect(currentGeneration("sched-out")).not.toBe(before);
   });
 });
 

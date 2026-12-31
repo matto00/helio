@@ -138,6 +138,7 @@ export const PipelineDetailDialogs = memo(function PipelineDetailDialogs({
         <PipelineScheduleDialog
           pipelineId={id}
           schedule={page.pipelineSchedule}
+          roots={page.roots}
           // HEL-1837: only the owner opens it (a schedule write is owner-only; the entries are hidden for everyone else).
           open={page.scheduleOpen && page.canEdit && page.isOwner}
           onClose={closeSchedule}

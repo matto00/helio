@@ -260,6 +260,7 @@ class InProcessPipelineEngine(
   private[engine] def secondaryLoader(dataSourceRepo: DataSourceRepository, truncationSink: TruncationSink, pagingSink: PagingSink)(hold: RowsHold): DataSource => Future[Seq[Row]] =
     (ds: DataSource) =>
       loadRowsWithStats(ds, dataSourceRepo, pagingSink, hold).map { case (rows, stats) =>
+        truncationSink.observeRows(rows.size.toLong)
         if (stats.partial)
           truncationSink.record(TruncatedRead(ds.name, rows.size.toLong, stats.availableRowCount, stats.pagesFetched, stats.rowCap, stats.objectsRead,
             stats.olderRowsDropped))

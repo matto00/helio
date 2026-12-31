@@ -43,6 +43,10 @@
       "required": ["field", "agg", "value"],
       "additionalProperties": false
     },
+    "version": {
+      "type": "string",
+      "description": "HEL-2258: an opaque name of the saved table the rows came from. Two reads with the same value answer from the same rows, so a client that reads a long window in several requests can tell one run's rows from the next's. A read that a write overtook gets a name no other read has. Absent for a table without a version row (never written, or not since versions began)."
+    },
     "columns": {
       "type": "array",
       "items": {

@@ -1,0 +1,617 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=PanelCard.liveRefresh --maxWorkers=2
+
+FAIL src/features/panels/ui/PanelCard.liveRefresh.test.tsx
+  ● a refresh that a run started › shows nothing busy, keeps the buttons usable and leaves focus where it is
+
+    expect(element).toBeEnabled()
+
+    Received element is not enabled:
+      <button aria-label="Refresh Revenue" class="ui-icon-btn ui-icon-btn--secondary ui-icon-btn--xs panel-grid-card__refresh-btn" disabled="" title="Refresh Revenue" type="button" />
+
+      187 |     await run();
+      188 |     expect(joint.requests).toHaveLength(1);
+    > 189 |     expect(refreshButton()).toBeEnabled();
+          |                             ^
+      190 |     expect(spinnerIn(refreshButton())).toBeNull();
+      191 |     expect(refreshButton()).toHaveFocus();
+      192 |     expect(loadMoreButton()).toBeEnabled();
+
+      at Object.<anonymous> (src/features/panels/ui/PanelCard.liveRefresh.test.tsx:189:29)
+
+  ● a refresh that a run started › shows the spinner once it has taken 1 s, with the button still enabled and focused
+
+    expect(received).toBeNull()
+
+    Received: <span aria-hidden="true" class="ui-spinner ui-spinner--sm" />
+
+      201 |     await run();
+      202 |     await advance(800);
+    > 203 |     expect(spinnerIn(refreshButton())).toBeNull();
+          |                                        ^
+      204 |     await advance(200);
+      205 |     expect(spinnerIn(refreshButton())).not.toBeNull();
+      206 |     expect(refreshButton()).toBeEnabled();
+
+      at Object.<anonymous> (src/features/panels/ui/PanelCard.liveRefresh.test.tsx:203:40)
+
+  ● a refresh that a run started › answers a press made while it is under way with a busy button and another read
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 2
+    Received:   2
+
+      220 |     await answer();
+      221 |     await advance(100);
+    > 222 |     expect(singles.length + joint.requests.length).toBeGreaterThan(before + 1);
+          |                                                    ^
+      223 |   });
+      224 |
+      225 |   it("still shows the spinner and disables the button for a press with nothing under way", async () => {
+
+      at Object.<anonymous> (src/features/panels/ui/PanelCard.liveRefresh.test.tsx:222:52)
+
+  ● the loaded rows › are read by 'Load more' from where the loaded ones end
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+        "0:200",
+    -   "200:50",
+    -   "250:50",
+    +   "50:50",
+    +   "100:50",
+      ]
+
+      237 |     const { rows } = await openCard();
+      238 |     await loadMore(2);
+    > 239 |     expect(singles).toEqual(["0:200", "200:50", "250:50"]);
+          |                     ^
+      240 |     expect(rows().map((row) => row.name)).toEqual(Array.from({ length: 300 }, (_, i) => `r${i}`));
+      241 |   });
+      242 |
+
+      at Object.<anonymous> (src/features/panels/ui/PanelCard.liveRefresh.test.tsx:239:21)
+
+  ● the loaded rows › stay loaded through a run, with the new values, read in pages of 200 in one request
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "0:200",
+    -   "200:200",
+      ]
+
+      246 |     await run();
+      247 |     expect(joint.requests).toHaveLength(1);
+    > 248 |     expect(rowReads()).toEqual(["0:200", "200:200"]);
+          |                        ^
+      249 |     await answer();
+      250 |     expect(rows()).toHaveLength(400);
+      251 |     expect(rows().map((row) => row.name)).toEqual(Array.from({ length: 400 }, (_, i) => `r${i}`));
+
+      at Object.<anonymous> (src/features/panels/ui/PanelCard.liveRefresh.test.tsx:248:24)
+
+  ● the loaded rows › are never shown half from one run and half from the next
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 400
+    Received length: 200
+    Received array:  [{"name": "r0", "run": 2}, {"name": "r1", "run": 2}, {"name": "r2", "run": 2}, {"name": "r3", "run": 2}, {"name": "r4", "run": 2}, {"name": "r5", "run": 2}, {"name": "r6", "run": 2}, {"name": "r7", "run": 2}, {"name": "r8", "run": 2}, {"name": "r9", "run": 2}, …]
+
+      265 |     await advance(100);
+      266 |     expect(new Set(rows().map((row) => row.run))).toEqual(new Set([saved]));
+    > 267 |     expect(rows()).toHaveLength(400);
+          |                    ^
+      268 |   });
+      269 |
+      270 |   it("keep what is shown when the pages never agree", async () => {
+
+      at Object.<anonymous> (src/features/panels/ui/PanelCard.liveRefresh.test.tsx:267:20)
+
+  ● the loaded rows › keep what is shown when the pages never agree
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 250
+    + Received  + 200
+
+      Array [
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    -   1,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+    +   101,
+      ]
+
+      285 |     });
+      286 |     await advance(100);
+    > 287 |     expect(rows().map((row) => row.run)).toEqual(shown);
+          |                                          ^
+      288 |   });
+      289 |
+      290 |   it("are read again from the start by 'Load more' when a run changed them since", async () => {
+
+      at Object.<anonymous> (src/features/panels/ui/PanelCard.liveRefresh.test.tsx:287:42)
+
+  ● the loaded rows › are read again from the start by 'Load more' when a run changed them since
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Set {
+    +   1,
+        2,
+      }
+
+      293 |     await loadMore(1);
+      294 |     expect(rows()).toHaveLength(250);
+    > 295 |     expect(new Set(rows().map((row) => row.run))).toEqual(new Set([saved]));
+          |                                                   ^
+      296 |     expect(rows().map((row) => row.name)).toEqual(Array.from({ length: 250 }, (_, i) => `r${i}`));
+      297 |   });
+      298 |
+
+      at Object.<anonymous> (src/features/panels/ui/PanelCard.liveRefresh.test.tsx:295:51)
+
+Test Suites: 1 failed, 1 total
+Tests:       8 failed, 3 passed, 11 total
+Snapshots:   0 total
+Time:        1.739 s, estimated 2 s
+Ran all test suites matching PanelCard.liveRefresh.

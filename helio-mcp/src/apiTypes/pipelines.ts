@@ -161,6 +161,9 @@ export interface PipelineScheduleResponse {
   lastRunAt?: string;
   createdAt: string;
   updatedAt: string;
+  /** Present only while the system has set the schedule to 1m: the former interval and why. */
+  slowedFrom?: string;
+  slowedReason?: string;
 }
 
 /** `PUT /api/pipelines/:id/schedule` body — mirrors the backend's

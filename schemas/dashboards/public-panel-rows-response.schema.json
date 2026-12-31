@@ -38,6 +38,10 @@
       "required": ["field", "agg", "value"],
       "additionalProperties": false
     },
+    "version": {
+      "type": "string",
+      "description": "HEL-2258: an opaque name of the saved table the rows came from, as on GET /api/outputs/:id/rows. Absent for a table without a version row, and from an empty page with no saved table behind it."
+    },
     "columns": {
       "type": "array",
       "items": {

@@ -10,14 +10,14 @@ import com.helio.infrastructure.persistence.auth.{ConnectorCredentialRepository,
 import com.helio.infrastructure.persistence.sources.{ConnectorCompletionTokenRepository, ConnectorRepository}
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.sources.{ConnectorCompletionService, ImageUploadService}
-import com.helio.infrastructure.persistence.pipelines.OutputInsightRepository
+import com.helio.infrastructure.persistence.pipelines.{OutputInsightRepository, PipelineScheduleRepository}
 import com.helio.infrastructure.persistence.sharing.ShareTokenRepository
 import com.helio.infrastructure.persistence.sources.ImageUploadRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.services.ratelimit.RateLimitConfig
 import com.helio.spark.PipelineRunCache
 import com.helio.testkit.HelioRouteTest
-import com.helio.testsupport.{OutputInsightApiHarness, OwnerIdGuard}
+import com.helio.testsupport.{LiveScheduleSeeds, OutputInsightApiHarness, OwnerIdGuard}
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
 import org.apache.pekko.http.scaladsl.model.{ContentTypes, HttpMethods, HttpRequest, StatusCode, StatusCodes}
@@ -91,9 +91,13 @@ class PublicRouteOwnerIdLeakApiSpec
       imageUploadRepo = new ImageUploadRepository(ctx),
       mfaRepo = new MfaRepository(db),
       rateLimitConfig = RateLimitConfig(requestsPerWindow = 100000, windowSeconds = 60),
-      dbContext = ctx
+      dbContext = ctx,
+      pipelineScheduleRepo = scheduleRepo
     ).routes
   }
+
+  private lazy val scheduleRepo = new PipelineScheduleRepository(ctx)
+  private lazy val liveSeeds    = new LiveScheduleSeeds(db)(harnessEc)
 
   override def afterAll(): Unit = { stopHarness(); super.afterAll() }
 
@@ -115,6 +119,8 @@ class PublicRouteOwnerIdLeakApiSpec
       withClue(ctxt + ": ")(status.intValue should be < 500)
       expected.foreach(e => withClue(ctxt + ": ")(status shouldBe e))
       OwnerIdGuard.assertNoOwnerId(responseAs[String], ownerId, ctxt)
+      // HEL-2258 D12: no public response says anything about a live schedule.
+      withClue(ctxt + ": ")(responseAs[String] should not include "\"live\"")
       response.headers.foreach(h => OwnerIdGuard.assertNoOwnerId(s"${h.name}: ${h.value}", ownerId, s"$ctxt header ${h.name}"))
     }
   }
@@ -153,7 +159,7 @@ class PublicRouteOwnerIdLeakApiSpec
   }
 
   /** Table Output with a schema, real snapshot rows and one history point, owned by `ownerId`. */
-  private final case class Seeded(rowsPanel: String, insightPanel: String, formPanel: String)
+  private final case class Seeded(rowsPanel: String, insightPanel: String, formPanel: String, pipelineId: String, outputId: String)
 
   private def seedPanels(dashId: String): Seeded = {
     val now    = Instant.now()
@@ -184,7 +190,9 @@ class PublicRouteOwnerIdLeakApiSpec
     val items  = Seq(rows, insightP, formP).zipWithIndex.map { case (id, i) => s"""{"panelId":"$id","x":${i * 3},"y":0,"w":3,"h":3}""" }.mkString(",")
     val layout = s"""{"lg":[$items],"md":[$items],"sm":[$items],"xs":[$items]}"""
     awaitDb(db.run(sqlu"""UPDATE dashboards SET layout = $layout::jsonb WHERE id = $dashId"""))
-    Seeded(rows, insightP, formP)
+    liveSeeds.unwatchedLiveSchedule(pid.value)
+    awaitDb(scheduleRepo.listTickCandidatesInternal(Instant.now()))
+    Seeded(rows, insightP, formP, pid.value, output.id.value)
   }
 
   // ---------------------------------------------------------------- cases
@@ -262,6 +270,22 @@ class PublicRouteOwnerIdLeakApiSpec
       request("GET", s"/api/dashboards/$privateDash/panels/${priv.insightPanel}/insight") ~> routes ~> check {
         status shouldBe StatusCodes.NotFound
       }
+      // HEL-2258 D10: no public read above counted as watching; a signed-in one does, and only those carry `live`.
+      liveSeeds.watchedAt(pub.pipelineId) shouldBe None
+      liveSeeds.watchedAt(priv.pipelineId) shouldBe None
+      // Guard: the joint read is answered by the Output route, so it carries `live` too.
+      val jointRead = JsObject("reads" -> JsArray(JsObject("kind" -> JsString("output"), "outputId" -> JsString(pub.outputId))))
+      request("POST", "/api/run-reads", Some(ownerId), Some(jointRead)) ~> routes ~> check(responseAs[String] should include("\"live\":true"))
+      request("GET", s"/api/outputs/${pub.outputId}", Some(ownerId)) ~> routes ~> check(responseAs[JsObject].fields("live") shouldBe JsTrue)
+      request("GET", s"/api/outputs", Some(ownerId)) ~> routes ~> check(responseAs[String] should not include "\"live\"")
+      request("GET", s"/api/dashboards/$privateDash/panel-status", Some(viewerId)) ~> routes ~> check {
+        status shouldBe StatusCodes.OK
+        val live = responseAs[JsObject].fields("items").convertTo[Vector[JsObject]].map(i => i.fields("panelId").convertTo[String] -> i.fields("live")).toMap
+        live(priv.rowsPanel) shouldBe JsTrue
+        live(priv.insightPanel) shouldBe JsFalse
+      }
+      liveSeeds.watchedAt(priv.pipelineId) shouldBe defined
+      liveSeeds.watchedAt(pub.pipelineId) shouldBe None
     }
   }
 

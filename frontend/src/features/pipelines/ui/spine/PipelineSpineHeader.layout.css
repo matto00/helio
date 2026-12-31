@@ -233,6 +233,18 @@
   font-style: italic;
 }
 
+/* HEL-2258: the system set the schedule to 1m. Stays at every width, like "Paused". */
+.spine-header__chip-sub--slowed {
+  color: var(--app-warning);
+}
+
+/* The desktop header has no room for the interval and the next run both, and on a live or slowed schedule the interval
+   matters more: the next run stays in the chip's title. */
+.spine-header .spine-header__chip--live .spine-header__chip-sub--next,
+.spine-header .spine-header__chip--slowed .spine-header__chip-sub--next {
+  display: none;
+}
+
 /* Secondary (DESIGN.md §5): hairline, muted text; hover gets the stronger hairline and a soft wash. */
 .spine-header__btn {
   display: inline-flex;

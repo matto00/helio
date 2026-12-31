@@ -181,14 +181,14 @@ class AutoRunGuardNoRetryStormSpec extends AnyWordSpec with Matchers with Before
 
       // Tick #1 (t0+3): denied (Retry-After 297 s) -> claim handed back, re-armed for t0+300.
       clock.set(t0.plusSeconds(3))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 0
       debounceState(pid) shouldBe ((t0.plusSeconds(300), None, 1))
 
       // Ticks before the Retry-After elapses: no attempt (the row is untouched).
       for (i <- 1 to 4) {
         clock.set(t0.plusSeconds(3 + 50L * i))
-        await(scheduler.tick())
+        await(scheduler.tickAndAwaitRuns())
         withClue(s"before the Retry-After, tick $i: ") {
           runCount(pid) shouldBe 0
           debounceState(pid) shouldBe ((t0.plusSeconds(300), None, 1))
@@ -197,20 +197,20 @@ class AutoRunGuardNoRetryStormSpec extends AnyWordSpec with Matchers with Before
 
       // Tick at t0+300 (>= Retry-After): exactly one attempt, denied again -> second re-arm.
       clock.set(t0.plusSeconds(300))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 0
       debounceState(pid) shouldBe ((t0.plusSeconds(600), None, 2))
 
       // Tick at t0+600: the third rejection finds the allowance (2) spent -> the row is removed.
       clock.set(t0.plusSeconds(600))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 0
       debounceRowExists(pid) shouldBe false
 
       // Later ticks: the SAME denied write never reappears.
       for (i <- 1 to 3) {
         clock.set(t0.plusSeconds(600 + 300L * i))
-        await(scheduler.tick())
+        await(scheduler.tickAndAwaitRuns())
         withClue(s"after exhaustion, tick $i: ") {
           runCount(pid) shouldBe 0
           debounceRowExists(pid) shouldBe false

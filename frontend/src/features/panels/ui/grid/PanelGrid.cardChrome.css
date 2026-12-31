@@ -209,6 +209,7 @@
   .panel-grid-card__actions:has(
     [aria-expanded="true"],
     :disabled,
+    .panel-grid-card__refresh-btn--waiting,
     .panel-grid-card__delete-confirm-btn
   ) {
   opacity: 1;

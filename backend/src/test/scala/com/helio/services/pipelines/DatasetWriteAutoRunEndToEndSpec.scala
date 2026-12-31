@@ -160,7 +160,7 @@ class DatasetWriteAutoRunEndToEndSpec extends AnyWordSpec with Matchers with Bef
   private def pollUntil(scheduler: PipelineSchedulerService, timeout: FiniteDuration)(predicate: => Boolean): Unit = {
     val deadline = System.nanoTime() + timeout.toNanos
     while (System.nanoTime() < deadline && !predicate) {
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       if (!predicate) Thread.sleep(50)
     }
   }
@@ -246,7 +246,7 @@ class DatasetWriteAutoRunEndToEndSpec extends AnyWordSpec with Matchers with Bef
       val scheduler = newScheduler(runService)
       // tick() must complete normally (not fail the returned Future) even though the fire it
       // attempts internally is guard-rejected.
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
 
       runCount(pid) shouldBe 0
       // HEL-1504: the claim was handed back (not stuck) and the write re-armed for the guard's
@@ -280,11 +280,11 @@ class DatasetWriteAutoRunEndToEndSpec extends AnyWordSpec with Matchers with Bef
       await(triggerService.triggerAutoRun(dsId, AuthenticatedUser(owner), t0))
 
       clock.set(t0.plusMillis(999))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 0
 
       clock.set(t0.plusMillis(1000))
-      await(scheduler.tick())
+      await(scheduler.tickAndAwaitRuns())
       runCount(pid) shouldBe 1
     }
 

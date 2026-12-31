@@ -43,7 +43,7 @@ export function log(label: string, value: unknown): void {
   console.log(`M|${label}|${typeof value === "string" ? value : JSON.stringify(value)}`);
 }
 
-async function post<T>(page: Page, url: string, data: unknown): Promise<T> {
+export async function post<T>(page: Page, url: string, data: unknown): Promise<T> {
   const res = await page.request.post(url, { data, headers: CSRF });
   expect(res.status(), `${url} ${await res.text()}`).toBeLessThan(300);
   return (await res.json()) as T;

@@ -177,7 +177,9 @@ object Main {
       // evaluation engine were both unreachable in production — fixes that
       // pre-existing gap (see proposal.md "Gap found during planning").
       val alertEventRepo     = new AlertEventRepository(ctx)
-      val pipelineScheduleRepo = new PipelineScheduleRepository(ctx)
+      // HEL-2258: told of schedule writes and, on each tick, of the live schedules; bound to the live scheduler below.
+      val liveScheduleWake     = new LiveScheduleWake
+      val pipelineScheduleRepo = new PipelineScheduleRepository(ctx, onChanged = liveScheduleWake.changed _)
       // HEL-904 task 4.1: `MetricRepository`/`/api/metrics` deleted outright —
       // metrics no longer exist.
       // HEL-472 (420-A): /api/preferences persistence for the in-app agent's authoring defaults.
@@ -353,8 +355,11 @@ object Main {
         // HEL-1743 D5: the SAME service the run path and the refresh route use; `daily` renders at 06:00 UTC on this tick.
         insightTickPass = apiRoutes.insightRenderService,
         // HEL-499: same env-sourced limits as the routes' throttle (it only needs the window to judge a row stale).
-        loginThrottle = new LoginThrottle(new LoginAttemptRepository(ctx), LoginThrottleConfig.fromEnv(), SystemClock)
+        loginThrottle = new LoginThrottle(new LoginAttemptRepository(ctx), LoginThrottleConfig.fromEnv(), SystemClock),
+        liveSchedules = liveScheduleWake
       )
+      // HEL-2258: bound BEFORE the first tick is scheduled, so that tick already reaches it.
+      liveScheduleWake.start(context, pipelineScheduleRepo, pipelineSchedulerService)
       context.spawn(PipelineSchedulerActor(pipelineSchedulerService, schedulerTickInterval), "pipeline-scheduler")
       // HEL-1167: the real system clock -- the write path's fire_at comes from Instant.now().
       autoRunDeadlineWake.set(

@@ -1,0 +1,46 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2034-header-live-1798678559271-85007@example.test
+M|live narrow title|{"without":{"card":145,"w":3,"h":36},"withBadge":{"card":145,"w":0,"h":218}}
+  ✘  1 [dev] › e2e/hel2034-panel-header-box.spec.ts:76:7 › HEL-2034 panel header icon buttons › HEL-2258: narrow card title @layout (5.3s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2034-panel-header-box.spec.ts:76:7 › HEL-2034 panel header icon buttons › HEL-2258: narrow card title @layout 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 2[39m
+    [31m+ Received  + 2[39m
+
+    [2m  Object {[22m
+    [2m    "card": 145,[22m
+    [32m-   "h": 36,[39m
+    [32m-   "w": 3,[39m
+    [31m+   "h": 218,[39m
+    [31m+   "w": 0,[39m
+    [2m  }[22m
+
+      106 |     await expect(page.locator(".panel-live-badge")).toHaveText("Live");
+      107 |     log("live narrow title", { without, withBadge });
+    > 108 |     expect(withBadge).toEqual(without);
+          |                       ^
+      109 |     // The dot is drawn inside the card, left of the title.
+      110 |     const dot = await page.locator(".panel-live-badge__text").evaluate((el) => {
+      111 |       const chip = el.parentElement!.getBoundingClientRect();
+        at /home/matt/Development/helio/.claude/worktrees/feature/seconds-level-pipeline-schedules/HEL-2258/e2e/hel2034-panel-header-box.spec.ts:108:23
+
+    Error Context: test-results/hel2034-panel-header-box-H-c18c4--HEL-2258-narrow-card-title-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2034-panel-header-box-H-c18c4--HEL-2258-narrow-card-title-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2034-panel-header-box-H-c18c4--HEL-2258-narrow-card-title-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel2034-panel-header-box.spec.ts:76:7 › HEL-2034 panel header icon buttons › HEL-2258: narrow card title @layout 

@@ -44,7 +44,7 @@ class AutoRunTwoInstanceDeadlineSpec extends AnyWordSpec with Matchers with Auto
         val deadline = lastWriteAt.plusSeconds(DebounceSeconds)
         // B also runs a full tick pass shortly after the deadline + grace, racing the wake
         pollUntil(deadline.plusMillis(300))(false)
-        await(b.scheduler.tick())
+        await(b.scheduler.tickAndAwaitRuns())
         pollUntil(deadline.plusMillis(1500))(runCount(pid) >= 1)
         withClue(s"trial $trial: ") {
           runCount(pid) shouldBe 1
@@ -52,7 +52,7 @@ class AutoRunTwoInstanceDeadlineSpec extends AnyWordSpec with Matchers with Auto
 
         // the run is terminal once any claiming pass returns; a further pass of every kind must add nothing
         pollUntil(Instant.now().plusSeconds(3))(debounceRowCount(pid) == 0)
-        await(a.scheduler.tick()); await(b.scheduler.tick())
+        await(a.scheduler.tickAndAwaitRuns()); await(b.scheduler.tickAndAwaitRuns())
         await(a.scheduler.fireDueAutoRun(pid, Instant.now())); await(b.scheduler.fireDueAutoRun(pid, Instant.now()))
         withClue(s"trial $trial follow-up passes: ") {
           runCount(pid) shouldBe 1
@@ -93,7 +93,7 @@ class AutoRunTwoInstanceDeadlineSpec extends AnyWordSpec with Matchers with Auto
       await(a.scheduler.fireDueAutoRun(pid, Instant.now())) shouldBe 1
       runCount(pid) shouldBe 1
 
-      await(a.scheduler.tick()); await(b.scheduler.tick())
+      await(a.scheduler.tickAndAwaitRuns()); await(b.scheduler.tickAndAwaitRuns())
       await(a.scheduler.fireDueAutoRun(pid, Instant.now())); await(b.scheduler.fireDueAutoRun(pid, Instant.now()))
       runCount(pid) shouldBe 1
       debounceRowCount(pid) shouldBe 0

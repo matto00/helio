@@ -88,4 +88,14 @@ final class TruncationSink(
   def reads: Vector[TruncatedRead] = synchronized {
     _reads
   }
+
+  private var _maxRows: Long = 0L
+
+  /** HEL-2258 D6: the engine reports the rows of every source read and every node, so a run that fails still says how much
+   *  it had held. Rides on this sink for the same reason `paging` does. */
+  def observeRows(rows: Long): Unit = synchronized {
+    if (rows > _maxRows) _maxRows = rows
+  }
+
+  def maxRowsSeen: Long = synchronized(_maxRows)
 }

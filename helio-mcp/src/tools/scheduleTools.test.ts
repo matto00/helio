@@ -91,6 +91,13 @@ describe("description contracts (standing requirement 4 — wording is behaviour
     expect(SET_PIPELINE_SCHEDULE_DESCRIPTION).toMatch(/s\/m\/h\/d/);
   });
 
+  it("set_pipeline_schedule states the 5-second minimum and what a live schedule is refused for", () => {
+    expect(SET_PIPELINE_SCHEDULE_DESCRIPTION).toContain("shortest interval is 5 seconds");
+    expect(SET_PIPELINE_SCHEDULE_DESCRIPTION).toMatch(/under 60 seconds is a live schedule/);
+    expect(SET_PIPELINE_SCHEDULE_DESCRIPTION).toMatch(/refused for an expensive pipeline/);
+    expect(SET_PIPELINE_SCHEDULE_DESCRIPTION).toMatch(/depends on its plan/);
+  });
+
   it("get_pipeline_schedule states the no-schedule case is a 404", () => {
     expect(GET_PIPELINE_SCHEDULE_DESCRIPTION).toMatch(/404/);
   });
@@ -133,6 +140,8 @@ describe("description contracts (standing requirement 4 — wording is behaviour
       "lastRunAt",
       "createdAt",
       "updatedAt",
+      "slowedFrom",
+      "slowedReason",
     ]);
 
     for (const field of fields) {

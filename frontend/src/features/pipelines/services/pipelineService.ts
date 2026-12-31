@@ -31,6 +31,7 @@ export {
   getPipelineShapeCatalog,
   expandPipelineShape,
   getPipelineStepCatalog,
+  getLiveScheduleLimits,
 } from "./pipelineServiceAccess";
 
 export async function getPipelines(): Promise<PipelineSummary[]> {

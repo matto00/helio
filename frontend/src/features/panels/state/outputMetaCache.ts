@@ -23,6 +23,7 @@ import {
   registerOutputPipeline,
   subscribeOutputRefresh,
 } from "./outputFreshness";
+import { getKnownOutputLive, noteOutputLive, noteRestoredOutputLive } from "./outputLive";
 import { setOutputWriteThrough } from "./outputSettingsSaved";
 
 interface Entry {
@@ -113,21 +114,22 @@ declareSessionResetCoverage(
   "outputFreshness",
 );
 
+/** HEL-2258: a schedule turned off elsewhere ends the runs that would have prompted a read, so the dashboard's change signals
+ *  re-read the Outputs shown as live and still on screen. One read each; rows are untouched. */
+export function rereadLiveOutputs(outputIds: readonly string[]): void {
+  for (const outputId of new Set(outputIds)) {
+    if (!getKnownOutputLive(outputId) || panelScopes.has(outputId) || !isRetained(outputId))
+      continue;
+    cache.delete(outputId);
+    void fetchOutputMeta(outputId).catch(() => undefined);
+  }
+}
+
 // HEL-2043: an apply or an Undo changed Outputs: nothing held may be served or captured any more. Every mounted panel then reads its
 // own again (its hook subscribes after this module loads, so it runs after this); an Output nobody shows is simply fetched when next shown.
 subscribeOutputRefresh(() => cache.clear());
 
-/** HEL-2043: the Outputs a refresh (an apply or an Undo) delivered, by identity, each with its own increasing number. A table is
- *  handed the number of the Output it renders: a change of it means "the saved config just arrived by a refresh" (adopt it per
- *  field, never write it), and it does not stay true afterwards. 0 for anything not delivered by a refresh. */
-const refreshDelivered = new WeakMap<object, number>();
-let refreshCounter = 0;
-export function markRefreshDelivered(output: Output): void {
-  if (!refreshDelivered.has(output)) refreshDelivered.set(output, ++refreshCounter);
-}
-export function refreshSeqOf(output: object | null | undefined): number {
-  return (output != null && refreshDelivered.get(output)) || 0;
-}
+export { markRefreshDelivered, refreshSeqOf, withSchema } from "./outputRefreshDelivered";
 
 /** The kind this session has resolved for `outputId`, or `undefined` if it never has. */
 export function getKnownOutputKind(outputId: string): string | undefined {
@@ -208,6 +210,9 @@ export function fetchOutputMeta(
       // A panel-scoped read has no pipeline to register (its Output is never refreshed from run events).
       if (scope === undefined) registerOutputPipeline(outputId, output.pipelineId);
       noteKind(outputId, output.kind);
+      // Noted even if an invalidation lands below: on a pipeline that runs every few seconds most reads are overtaken.
+      if (scope === undefined && cache.get(outputId) === entry)
+        noteOutputLive(outputId, output.live === true);
       // An invalidation that landed while this was in flight means the result may predate a write:
       // hand it to the callers that asked, but never serve it to a later mount.
       if (currentInvalidationSequence() !== sequenceAtStart) {
@@ -247,6 +252,7 @@ export function seedOutputMeta(outputId: string, meta: Output): void {
   // before a save this tab already read) must not put back settings the tab has since replaced.
   const held = cache.get(outputId);
   if (held?.value !== undefined && !held.scoped && savedAtMs(held.value) >= savedAtMs(meta)) return;
+  noteRestoredOutputLive(outputId, meta.live === true);
   cache.set(outputId, {
     promise: Promise.resolve(meta),
     value: meta,
@@ -385,14 +391,4 @@ export function rereadOutputSchema(outputId: string): Promise<Output> {
     .finally(() => rereading.delete(outputId));
   rereading.set(outputId, read);
   return read;
-}
-
-/** `shown` with `schema`, and nothing else changed: its config is the same object (a table's unsaved settings live on
- *  top of it), and it keeps its refresh number, so it is not adopted as a newly saved config. */
-export function withSchema(shown: Output, schema: Output["schema"]): Output {
-  if (JSON.stringify(shown.schema) === JSON.stringify(schema)) return shown;
-  const next = { ...shown, schema };
-  const seq = refreshDelivered.get(shown);
-  if (seq !== undefined) refreshDelivered.set(next, seq);
-  return next;
 }

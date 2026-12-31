@@ -46,7 +46,8 @@ export const GET_PIPELINE_SCHEDULE_DESCRIPTION =
   "schedule configured returns a 404 (surfaced as a tool error), NOT an empty/null result — " +
   "absence of a schedule is not the same as success with nothing to report. Returns the full " +
   'schedule record: id, pipelineId, kind ("cron"|"interval"), expression, enabled, timezone, ' +
-  "nextRunAt, lastRunAt, createdAt, updatedAt.";
+  "nextRunAt, lastRunAt, createdAt, updatedAt, and, only while the system has set the schedule to " +
+  "1m, slowedFrom (its former interval) and slowedReason (why).";
 
 export const SET_PIPELINE_SCHEDULE_DESCRIPTION =
   "Create or replace a pipeline's refresh schedule (PUT /api/pipelines/:id/schedule) — this is " +
@@ -56,7 +57,11 @@ export const SET_PIPELINE_SCHEDULE_DESCRIPTION =
   'string in the order `minute hour day-of-month month day-of-week` (e.g. "0 9 * * *" for daily ' +
   "at 9am), each field a `*`, a number, a `lo-hi` range, or a `base/step` (comma-separable). For " +
   '`kind: "interval"`, `expression` is `<n><unit>` where unit is one of s/m/h/d and n > 0 (e.g. ' +
-  '"15m", "1d"). `timezone` is a required IANA zone id (e.g. "America/Los_Angeles", "UTC") ' +
+  '"15m", "1d"). The shortest interval is 5 seconds. An interval under 60 seconds is a live ' +
+  "schedule: how many an account may have depends on its plan, and it is refused for an expensive " +
+  "pipeline (AI, write-back or content-conversion steps, more than 20 steps or 1,000 rows, more " +
+  "than 1 MB of saved rows per run, or a BigQuery, Snowflake, Cloud Storage or S3 source). " +
+  '`timezone` is a required IANA zone id (e.g. "America/Los_Angeles", "UTC") ' +
   '— there is no default, since which zone "daily" means is a decision only the caller can make. ' +
   "`enabled` is optional and defaults to true when omitted. IMPORTANT asymmetry: changing `kind`, " +
   "`expression`, or `timezone` RESETS the schedule's next firing time; toggling `enabled` alone " +

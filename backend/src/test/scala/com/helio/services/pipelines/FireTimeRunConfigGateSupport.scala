@@ -88,12 +88,12 @@ trait FireTimeRunConfigGateSupport extends BeforeAndAfterAll { this: AnyWordSpec
 
   // The PipelineRunService under test wires a REAL guard repo (HEL-505 budget is observable) and a
   // REAL audit service (a submit audit event is observable).
-  protected def newRunService(repo: PipelineRunRepository = pipelineRunRepo): PipelineRunService =
+  protected def newRunService(repo: PipelineRunRepository = pipelineRunRepo, liveSchedules: PipelineScheduleRepository = null): PipelineRunService =
     new PipelineRunService(
       pipelineRepo, pipelineStepRepo, dataSourceRepo, repo,
       new PipelineRunCache(), registry = null, new LocalFileSystem(Paths.get("/")),
       auditService = auditService, pipelineRunGuardRepo = guardRepo, guardConfig = bigGuard,
-      outputRepo = new OutputRepository(ctx)
+      outputRepo = new OutputRepository(ctx), liveSchedules = liveSchedules
     )
 
   protected def newTrigger(): AutoRunTriggerService =

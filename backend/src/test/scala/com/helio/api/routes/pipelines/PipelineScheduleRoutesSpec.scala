@@ -10,8 +10,8 @@ import com.helio.domain.model.{AuthenticatedUser, UserId}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineScheduleRepository}
 import com.helio.infrastructure.persistence.DbContext
-import com.helio.services.pipelines.PipelineScheduleService
 import com.helio.testkit.HelioRouteTest
+import com.helio.testsupport.LiveScheduleServices
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
 import org.flywaydb.core.Flyway
@@ -40,6 +40,7 @@ class PipelineScheduleRoutesSpec
 
   private var embeddedPostgres: EmbeddedPostgres = _
   private var db: JdbcBackend.Database           = _
+  private var ctx: DbContext                     = _
   private var pipelineRepo: PipelineRepository   = _
   private var scheduleRepo: PipelineScheduleRepository = _
 
@@ -64,7 +65,7 @@ class PipelineScheduleRoutesSpec
       .load()
       .migrate()
     db = JdbcBackend.Database.forDataSource(embeddedPostgres.getPostgresDatabase, Some(10))
-    val ctx            = new DbContext(db, db)(routeEc)
+    ctx                = new DbContext(db, db)(routeEc)
     val dataSourceRepo = new DataSourceRepository(ctx)(routeEc)
     pipelineRepo = new PipelineRepository(ctx, dataSourceRepo)(routeEc)
     scheduleRepo = new PipelineScheduleRepository(ctx)(routeEc)
@@ -114,7 +115,7 @@ class PipelineScheduleRoutesSpec
 
   private def routesFor(user: AuthenticatedUser): Route = {
     implicit val ec: ExecutionContext = routeEc
-    val service = new PipelineScheduleService(scheduleRepo, pipelineRepo)
+    val service = LiveScheduleServices(ctx, scheduleRepo, pipelineRepo)
     new PipelineScheduleRoutes(service, user)(routeEc).routes
   }
 

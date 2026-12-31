@@ -1,0 +1,656 @@
+Planted faults (then reverted): the change signals re-read nothing; the dialog loses the unwatched line; the story card loses its badge.
+FAIL src/features/pipelines/ui/schedule/PipelineScheduleDialog.live.test.tsx
+  ● PipelineScheduleDialog live schedules › states the minimum and how many live schedules are left
+
+    TestingLibraryElementError: Unable to find an element with the text: If nobody has had its dashboard open for 5 minutes, it slows to once a minute.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<dialog[39m
+          [33maria-label[39m=[32m"Pipeline schedule"[39m
+          [33mclass[39m=[32m"ui-modal ui-modal--sm"[39m
+          [33mopen[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-modal__inner"[39m
+          [36m>[39m
+            [36m<header[39m
+              [33mclass[39m=[32m"ui-modal__header"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-modal__header-text"[39m
+              [36m>[39m
+                [36m<h2[39m
+                  [33maria-live[39m=[32m"polite"[39m
+                  [33mclass[39m=[32m"ui-modal__title"[39m
+                  [33mtabindex[39m=[32m"-1"[39m
+                [36m>[39m
+                  [0mEdit schedule[0m
+                [36m</h2>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"ui-modal__description"[39m
+                [36m>[39m
+                  [0mChoose when this pipeline should run automatically.[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Close"[39m
+                [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+                [33mtitle[39m=[32m"Close"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-x"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"16"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"16"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M18 6 6 18"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m6 6 12 12"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</header>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-modal__body"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"pipeline-schedule-dialog"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"pipeline-schedule-dialog__field"[39m
+                [36m>[39m
+                  [36m<label[39m
+                    [33mclass[39m=[32m"pipeline-schedule-dialog__label"[39m
+                    [33mfor[39m=[32m"_r_0_"[39m
+                  [36m>[39m
+                    [0mSchedule kind[0m
+                  [36m</label>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"ui-select"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-controls[39m=[32m"_r_1_-listbox"[39m
+                      [33maria-expanded[39m=[32m"false"[39m
+                      [33maria-haspopup[39m=[32m"listbox"[39m
+                      [33maria-label[39m=[32m"Schedule kind"[39m
+                      [33mclass[39m=[32m"ui-select__trigger"[39m
+                      [33mid[39m=[32m"_r_0_"[39m
+                      [33mrole[39m=[32m"combobox"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                      [36m>[39m
+                        [0mInterval[0m
+                      [36m</span>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                        [33mfill[39m=[32m"none"[39m
+                        [33mheight[39m=[32m"14"[39m
+                        [33mstroke[39m=[32m"currentColor"[39m
+                        [33mstroke-linecap[39m=[32m"round"[39m
+                        [33mstroke-linejoin[39m=[32m"round"[39m
+                        [33mstroke-width[39m=[32m"2"[39m
+                        [33mviewBox[39m=[32m"0 0 24 24"[39m
+                        [33mwidth[39m=[32m"14"[39m
+                        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                      [36m>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                        [36m/>[39m
+                      [36m</svg>[39m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"pipeline-schedule-dialog__field"[39m
+                [36m>[39m
+                  [36m<label[39m
+                    [33mclass[39m=[32m"pipeline-schedule-dialog__label"[39m
+                    [33mfor[39m=[32m"schedule-interval-value"[39m
+                  [36m>[39m
+                    [0mRun every[0m
+                  [36m</label>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"pipeline-schedule-dialog__interval-row"[39m
+                  [36m>[39m
+                    [36m<input[39m
+                      [33maria-label[39m=[32m"Interval number"[39m
+                      [33mclass[39m=[32m"ui-input"[39m
+                      [33mid[39m=[32m"schedule-interval-value"[39m
+                      [33mmin[39m=[32m"1"[39m
+                      [33mtype[39m=[32m"number"[39m
+                      [33mvalue[39m=[32m"2"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"ui-select"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        [33maria-controls[39m=[32m"_r_2_-listbox"[39m
+                        [33maria-expanded[39m=[32m"false"[39m
+                        [33maria-haspopup[39m=[32m"listbox"[39m
+                        [33maria-label[39m=[32m"Interval unit"[39m
+                        [33mclass[39m=[32m"ui-select__trigger"[39m
+                        [33mrole[39m=[32m"combobox"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                        [36m>[39m
+                          [0mMinutes[0m
+                        [36m</span>[39m
+                        [36m<svg[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                          [33mfill[39m=[32m"none"[39m
+                          [33mheight[39m=...
+
+      76 |     expect(screen.getByText(/The shortest interval is 5 seconds\./)).toBeInTheDocument();
+      77 |     expect(
+    > 78 |       screen.getByText(
+         |              ^
+      79 |         "If nobody has had its dashboard open for 5 minutes, it slows to once a minute.",
+      80 |       ),
+      81 |     ).toBeInTheDocument();
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/pipelines/ui/schedule/PipelineScheduleDialog.live.test.tsx:78:14)
+
+FAIL src/features/dashboards/tabs/refreshChangeSignals.test.ts
+  ● refreshChangeSignals (HEL-1575 D7) › re-reads only the on-screen Outputs shown as live, so a schedule turned off elsewhere is noticed (HEL-2258)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 1
+
+    - Array [
+    -   Array [
+    -     "live",
+    -   ],
+    - ]
+    + Array []
+
+      87 |     await Promise.resolve();
+      88 |
+    > 89 |     expect(read.mock.calls).toEqual([["live"]]);
+         |                             ^
+      90 |     expect(getKnownOutputLive("live")).toBe(false);
+      91 |     resetOutputFreshness();
+      92 |   });
+
+      at Object.<anonymous> (src/features/dashboards/tabs/refreshChangeSignals.test.ts:89:29)
+
+FAIL src/features/panels/ui/grid/story/StoryPanelCard.roles.test.tsx
+  ● Console
+
+    console.error
+      A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+      
+      When testing, code that resolves suspended data should be wrapped into act(...):
+      
+      act(() => {
+        /* finish loading suspended data */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at pingSuspendedRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20302:17)
+
+    console.error
+      A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+      
+      When testing, code that resolves suspended data should be wrapped into act(...):
+      
+      act(() => {
+        /* finish loading suspended data */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at pingSuspendedRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20302:17)
+
+  ● a stored group's live members (HEL-2258) › shows Live on the member whose Output is live, and only there
+
+    Unable to find an element with the text: Live. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<article[39m
+          [33maria-labelledby[39m=[32m"_r_0_"[39m
+          [33mclass[39m=[32m"panel-grid-card story-card"[39m
+          [33mdata-arrangement[39m=[32m"stack"[39m
+          [33mdata-story-key[39m=[32m"g"[39m
+          [33mrole[39m=[32m"region"[39m
+          [33mstyle[39m=[32m"--panel-surface-override: rgba(81, 79, 78, 0.15000000000000002); --panel-text-override: #fdfcfa; --panel-tone-success: #b7e7d0; --panel-tone-warning: #f9d896; --panel-tone-error: #fbd5ce; --panel-tone-muted: #c9c5c0; --panel-secondary-text-mix: 67%;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"story-card__content"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"panel-grid-card__top story-card__top"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"panel-grid-card__title-area"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"panel-grid-card__title"[39m
+                  [33mid[39m=[32m"_r_0_"[39m
+                  [33mtitle[39m=[32m"Held"[39m
+                [36m>[39m
+                  [0mHeld[0m
+                [36m</h3>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"panel-grid-card__actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Fullscreen Held"[39m
+                  [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--secondary ui-icon-btn--xs panel-grid-card__fullscreen-btn"[39m
+                  [33mtitle[39m=[32m"Fullscreen"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-maximize-2"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"14"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"14"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M15 3h6v6"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m21 3-7 7"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m3 21 7-7"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M9 21H3v-6"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</span>[39m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"story-card__bands"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"story-card__band"[39m
+              [36m>[39m
+                [36m<section[39m
+                  [33mclass[39m=[32m"story-card__member"[39m
+                  [33mdata-role[39m=[32m"table"[39m
+                  [33mdata-story-member[39m=[32m"fast"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"crossfade"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"crossfade__layer"[39m
+                    [36m>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"panel-content panel-content--table"[39m
+                      [36m>[39m
+                        [36m<table[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"panel-content__table"[39m
+                        [36m>[39m
+                          [36m<thead>[39m
+                            [36m<tr>[39m
+                              [36m<th />[39m
+                              [36m<th />[39m
+                            [36m</tr>[39m
+                          [36m</thead>[39m
+                          [36m<tbody>[39m
+                            [36m<tr>[39m
+                              [36m<td />[39m
+                              [36m<td />[39m
+                            [36m</tr>[39m
+                            [36m<tr>[39m
+                              [36m<td />[39m
+                              [36m<td />[39m
+                            [36m</tr>[39m
+                            [36m<tr>[39m
+                              [36m<td />[39m
+                              [36m<td />[39m
+                            [36m</tr>[39m
+                          [36m</tbody>[39m
+                        [36m</table>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"sr-only"[39m
+                    [33mrole[39m=[32m"status"[39m
+                  [36m/>[39m
+                  [36m<dialog[39m
+                    [33maria-label[39m=[32m"fast fullscreen"[39m
+                    [33mclass[39m=[32m"ui-modal ui-modal--full panel-fullscreen-overlay"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"ui-modal__inner"[39m
+                    [36m>[39m
+                      [36m<header[39m
+                        [33mclass[39m=[32m"ui-modal__header"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"ui-modal__header-text"[39m
+                        [36m>[39m
+                          [36m<h2[39m
+                            [33maria-live[39m=[32m"polite"[39m
+                            [33mclass[39m=[32m"ui-modal__title"[39m
+                            [33mtabindex[39m=[32m"-1"[39m
+                          [36m>[39m
+                            [0mfast[0m
+                          [36m</h2>[39m
+                          [36m<p[39m
+                            [33mclass[39m=[32m"ui-modal__description"[39m
+                          [36m>[39m
+                            [36m<span[39m
+                              [33mclass[39m=[32m"eyebrow"[39m
+                            [36m>[39m
+                              [0moutput[0m
+                            [36m</span>[39m
+                          [36m</p>[39m
+                        [36m</div>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Close"[39m
+                          [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+                          [33mtitle[39m=[32m"Close"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                          [36m>[39m
+                            [36m<svg[39m
+                              [33maria-hidden[39m=[32m"true"[39m
+                              [33mclass[39m=[32m"lucide lucide-x"[39m
+                              [33mfill[39m=[32m"none"[39m
+                              [33mheight[39m=[32m"16"[39m
+                              [33mstroke[39m=[32m"currentColor"[39m
+                              [33mstroke-linecap[39m=[32m"round"[39m
+                              [33mstroke-linejoin[39m=[32m"round"[39m
+                              [33mstroke-width[39m=[32m"2"[39m
+                              [33mviewBox[39m=[32m"0 0 24 24"[39m
+                              [33mwidth[39m=[32m"16"[39m
+                              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                            [36m>[39m
+                              [36m<path[39m
+                                [33md[39m=[32m"M18 6 6 18"[39m
+                              [36m/>[39m
+                              [36m<path[39m
+                                [33md[39m=[32m"m6 6 12 12"[39m
+                              [36m/>[39m
+                            [36m</svg>[39m
+                          [36m</span>[39m
+                        [36m</button>[39m
+                      [36m</header>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"ui-modal__body"[39m
+                      [36m/>[39m
+                    [36m</div>[39m
+                  [36m</dialog>[39m
+                [36m</section>[39m
+                [36m<section[39m
+                  [33mclass[39m=[32m"story-card__member"[39m
+                  [33mdata-role[39m=[32m"table"[39m
+                  [33mdata-story-member[39m=[32m"slow"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"crossfade"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"crossfade__layer"[39m
+                    [36m>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"panel-content panel-content--table"[39m
+                      [36m>[39m
+                        [36m<table[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"panel-content__table"[39m
+                        [36m>[39m
+                          [36m<thead>[39m
+                            [36m<tr>[39m
+                              [36m<th />[39m
+                              [36m<th />[39m
+                            [36m</tr>[39m
+                          [36m</thead>[39m
+                          [36m<tbody>[39m
+                            [36m<tr>[39m
+                              [36m<td />[39m
+                              [36m<td />[39m
+                            [36m</tr>[39m
+                            [36m<tr>[39m
+                              [36m<td />[39m
+                              [36m<td />[39m
+                            [36m</tr>[39m
+                            [36m<tr>[39m
+                              [36m<td />[39m
+                              [36m<td />[39m
+                            [36m</tr>[39m
+                          [36m</tbody>[39m
+                        [36m</table>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"sr-only"[39m
+                    [33mrole[39m=[32m"status"[39m
+                  [36m/>[39m
+                  [36m<dialog[39m
+                    [33maria-label[39m=[32m"slow fullscreen"[39m
+                    [33mclass[39m=[32m"ui-modal ui-modal--full panel-fullscreen-overlay"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"ui-modal__inner"[39m
+                    [36m>[39m
+                      [36m<header[39m
+                        [33mclass[39m=[32m"ui-modal__header"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"ui-modal__header-text"[39m
+                        [36m>[39m
+                          [36m<h2[39m
+                            [33maria-live[39m=[32m"polite"[39m
+                            [33mclass[39m=[32m"ui-modal__title"[39m
+                            [33mtabindex[39m=[32m"-1"[39m
+                          [36m>[39m
+                            [0mslow[0m
+                          [36m</h2>[39m
+                          [36m<p[39m
+                            [33mclass[39m=[32m"ui-modal__description"[39m
+                          [36m>[39m
+                            [36m<span[39m
+                              [33mclass[39m=[32m"eyebrow"[39m
+                            [36m>[39m
+                              [0moutput[0m
+                            [36m</span>[39m
+                          [36m</p>[39m
+                        [36m</div>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Close"[39m
+                          [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+                          [33mtitle[39m=[32m"Close"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                          [36m>[39m
+                            [36m<svg[39m
+                              [33maria-hidden[39m=[32m"true"[39m
+                              [33mclass[39m=[32m"lucide lucide-x"[39m
+                              [33mfill[39m=[32m"none"[39m
+                              [33mheight[39m=[32m"16"[39m
+                              [33mstroke[39m=[32m"currentColor"[39m
+                              [33mstroke-linecap[39m=[32m"round"[39m
+                              [33mstroke-linejoin[39m=[32m"round"[39m
+                              [33mstroke-width[39m=[32m"2"[39m
+                              [33mviewBox[39m=[32m"0 0 24 24"[39m
+                              [33mwidth[39m=[32m"16"[39m
+                              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                            [36m>[39m
+                              [36m<path[39m
+                                [33md[39m=[32m"M18 6 6 18"[39m
+                              [36m/>[39m
+                              [36m<path[39m
+                                [33md[39m=[32m"m6 6 12 12"[39m
+                              [36m/>[39m
+                            [36m</svg>[39m
+                          [36m</span>[39m
+                        [36m</button>[39m
+                      [36m</header>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"ui-modal__body"[39m
+                      [36m/>[39m
+                    [36m</div>[39m
+                  [36m</dialog>[39m
+                [36m</section>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"panel-grid-card__footer"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"panel-grid-card__type-badge"[39m
+              [36m>[39m
+                [0mGroup[0m
+                [0m · [0m
+                [0m2[0m
+                [0m panels[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mUpdated [0m
+                [0m12/31/2023[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<dialog[39m
+            [33maria-label[39m=[32m"Held fullscreen"[39m
+            [33mclass[39m=[32m"ui-modal ui-modal--full panel-fullscreen-overlay story-fullscreen"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-modal__inner"[39m
+            [36m>[39m
+              [36m<header[39m
+                [33mclass[39m=[32m"ui-modal__header"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ui-modal__header-text"[39m
+                [36m>[39m
+                  [36m<h2[39m
+                    [33maria-live[39m=[32m"polite"[39m
+                    [33mclass[39m=[32m"ui-modal__title"[39m
+                    [33mtabindex[39m=[32m"-1"[39m
+                  [36m>[39m
+                    [0mHeld[0m
+                  [36m</h2>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"ui-modal__description"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"eyebrow"[39m
+                    [36m>[39m
+                      [0mStory · [0m
+                      [0m2[0m
+                      [0m panels[0m
+                    [36m</span>[39m
+                  [36m</p>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Close"[39m
+                  [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+                  [33mtitle[39m=[32m"Close"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-x"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"16"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"16"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M18 6 6 18"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m6 6 12 12"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</span>[39m
+                [36m</button>[39m
+              [36m</header>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-modal__body"[39m
+              [36m/>[39m
+            [36m</div>[39m
+          [36m</dialog>[39m
+        [36m</article>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      104 |     renderGroup([out("fast", "story-live"), out("slow", "story-slow")], {});
+      105 |
+    > 106 |     const badge = await screen.findByText("Live");
+          |                                ^
+      107 |     expect(badge.closest("[data-story-member]")).toHaveAttribute("data-story-member", "fast");
+      108 |     expect(screen.getAllByText("Live")).toHaveLength(1);
+      109 |   });
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/panels/ui/grid/story/StoryPanelCard.roles.test.tsx:106:32)
+
+Test Suites: 3 failed, 3 total
+Tests:       3 failed, 20 passed, 23 total
+Snapshots:   0 total
+Time:        1.967 s
+Ran all test suites matching StoryPanelCard.roles|refreshChangeSignals|PipelineScheduleDialog.live.

@@ -10,7 +10,7 @@ In-process, restart-safe firing of due `pipeline_schedules` through the existing
 The system SHALL periodically identify enabled pipeline schedules whose `next_run_at` is at or
 before the current time and submit a run for each via the existing pipeline run-submission service,
 executed as the pipeline's owner. Runs submitted by the scheduler SHALL persist
-`trigger_source = 'scheduled'`.
+`trigger_source = 'scheduled'`, or `'live'` when the schedule is a live schedule (see `live-pipeline-schedules`).
 
 #### Scenario: Due cron schedule fires a run
 - **WHEN** an enabled cron schedule's `next_run_at` is at or before the current tick's time
@@ -26,21 +26,33 @@ executed as the pipeline's owner. Runs submitted by the scheduler SHALL persist
 - **THEN** the system never submits a run for that pipeline on its own initiative
 
 #### Scenario: Scheduler-fired run is recorded as scheduled
-- **WHEN** the scheduler submits a run for a due schedule
+- **WHEN** the scheduler submits a run for a due schedule that is not live
 - **THEN** the resulting `pipeline_runs` row has `trigger_source = 'scheduled'`
 
+#### Scenario: Live run is recorded as live
+- **WHEN** the scheduler submits a run for a live schedule
+- **THEN** the resulting `pipeline_runs` row has `trigger_source = 'live'`
+
 ### Requirement: No overlapping runs of the same pipeline from the scheduler
-The system SHALL NOT submit a new scheduled run for a pipeline while a previous run of that same
-pipeline (scheduled or manual) is still active.
+The system SHALL claim a due schedule in one atomic database statement before it submits a run, so that each due occurrence starts at
+most once however many backends run. It SHALL NOT claim a schedule while a previous run of that same pipeline (scheduled or manual) is
+still active. A run that takes long SHALL NOT delay other schedules.
+
+#### Scenario: Two backends
+- **WHEN** two backends find the same due schedule at the same time
+- **THEN** exactly one of them submits a run
 
 #### Scenario: Overlap guard skips a still-running pipeline
 - **WHEN** a schedule becomes due while its pipeline already has an active (not yet completed) run
-- **THEN** the system skips submitting a new run for that tick and leaves the schedule's
-  `next_run_at` unchanged so it is reconsidered on a later tick
+- **THEN** the system does not submit a new run and leaves the schedule's `next_run_at` unchanged so it is reconsidered later
 
 #### Scenario: Overlap guard clears after the active run completes
 - **WHEN** a pipeline's previously active run completes (success or failure)
-- **THEN** a subsequent due tick for that pipeline's schedule is eligible to submit a new run
+- **THEN** the pipeline's due schedule is eligible to submit a new run
+
+#### Scenario: Slow run beside another schedule
+- **WHEN** one scheduled run is still executing and another pipeline's schedule becomes due
+- **THEN** the other run starts at its normal time
 
 ### Requirement: Restart-safe catch-up without a missed-run backlog
 The system SHALL recompute `next_run_at` on first observation after it is unset, without firing a
@@ -68,18 +80,18 @@ runs, using the existing run-failure recording path.
   failure notification is sent (deferred; out of scope)
 
 ### Requirement: next_run_at and last_run_at are maintained by the runtime
-The system SHALL update a schedule's `next_run_at` (and `last_run_at`, when a run was actually
-submitted) after evaluating it on each tick.
+The system SHALL set a schedule's `next_run_at` and `last_run_at` when it claims an occurrence. An occurrence claimed by a backend that
+stops before submitting is lost; it is not replayed.
 
 #### Scenario: Bookkeeping after a fired run
-- **WHEN** the system submits a run for a due schedule
-- **THEN** it persists `last_run_at` as the fire time and `next_run_at` as the next computed
-  occurrence after the fire time, regardless of whether the submitted run ultimately succeeds or
-  fails
+- **WHEN** the system claims a due schedule
+- **THEN** it persists `last_run_at` as the claim time and `next_run_at` as the next occurrence, regardless of whether the submitted run
+  ultimately succeeds or fails
 
 ### Requirement: A due schedule whose pipeline has a misconfigured enabled step records a failed run without executing
 
-When a due schedule fires, the scheduler SHALL evaluate the pipeline's enabled steps with the shared schema-independent step-config check (`PipelineAnalyzeService.stepConfigProblem`) before submitting. If any enabled step is misconfigured, the scheduler SHALL NOT submit or execute the run and SHALL NOT consume the pipeline-run rate-limit or concurrency budget. Instead it SHALL persist a failed, never-attempted run with trigger source `scheduled` whose error names the misconfigured step(s), trim the pipeline's run history to the same retention as a normal run, set the pipeline's last-run status to `failed`, and advance the schedule (`next_run_at` recomputed, `last_run_at` set) exactly as for a normal fire. Schema-derived analyze errors SHALL NOT gate a scheduled run. A disabled misconfigured step SHALL NOT gate.
+When a due schedule fires, the scheduler SHALL evaluate the pipeline's enabled steps with the shared schema-independent step-config check (`PipelineAnalyzeService.stepConfigProblem`) before submitting. If any enabled step is misconfigured, the scheduler SHALL NOT submit or execute the run and SHALL NOT consume the pipeline-run rate-limit or concurrency budget. Instead it SHALL persist a failed, never-attempted run with the schedule's trigger source (`scheduled` or `live`) whose error names the misconfigured step(s), trim the pipeline's run history to the same retention as a normal run, set the pipeline's last-run status to `failed`, and advance the schedule (`next_run_at` recomputed, `last_run_at` set) exactly as for a normal fire. Schema-derived analyze errors SHALL NOT gate a scheduled run. A disabled misconfigured step SHALL NOT gate. For a live schedule the rules of
+`live-pipeline-schedules` SHALL be checked first.
 
 #### Scenario: Pipeline made invalid after its schedule was saved
 - **WHEN** a pipeline's schedule is saved while the pipeline is valid, an enabled step is later made misconfigured, and the schedule then becomes due
@@ -94,5 +106,9 @@ When a due schedule fires, the scheduler SHALL evaluate the pipeline's enabled s
 - **THEN** no run is submitted, the error is logged, and the schedule advances to its next fire time, so it is not retried every tick
 
 #### Scenario: Run history stays capped
-- **WHEN** a schedule on a misconfigured pipeline fires more than ten times
-- **THEN** at most ten runs are retained for that pipeline
+- **WHEN** a schedule on a misconfigured pipeline fires many times
+- **THEN** the pipeline keeps no more runs than `pipeline-run-execution` allows for that trigger source
+
+#### Scenario: Live schedule on a pipeline with an unfinished AI step
+- **WHEN** a live schedule is due and its pipeline has an enabled AI step that is also misconfigured
+- **THEN** the schedule is set to one minute, and no run and no run record is made for that occurrence

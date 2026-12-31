@@ -21,14 +21,24 @@ private[pipelines] final class RunSubscriberMap {
 
   private val byPipeline = new ConcurrentHashMap[String, JSet[RunSubscriber]]()
 
+  @volatile private var firstSubscriber: String => Unit = _ => ()
+
+  def onFirstSubscriber(listener: String => Unit): Unit = firstSubscriber = listener
+
   def add(pipelineId: String, subscriber: RunSubscriber): Unit = {
+    var first = false
     byPipeline.compute(pipelineId, (_, current) => {
       val set = if (current == null) ConcurrentHashMap.newKeySet[RunSubscriber]() else current
+      first = set.isEmpty
       set.add(subscriber)
       set
     })
-    ()
+    // Outside `compute`: the listener must not run while the pipeline's entry is locked.
+    if (first) firstSubscriber(pipelineId)
   }
+
+  /** The pipelines somebody is listening to. An empty set leaves the map, so every key counts. */
+  def watchedPipelineIds(): Set[String] = byPipeline.keySet.asScala.toSet
 
   def remove(pipelineId: String, subscriber: RunSubscriber): Unit = {
     byPipeline.computeIfPresent(pipelineId, (_, set) => {

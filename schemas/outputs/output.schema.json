@@ -47,6 +47,11 @@
       "readOnly": true,
       "description": "HEL-1331: read-only. True exactly when the owner of this Output's PIPELINE is on a tier whose payload retention keeps at least one run (runs > 0 and age > 0), so `config.historyPayloads` can take effect. Derived from the pipeline owner's tier, never the requesting user's; not client-settable. Present on every Output REST response (`GET/POST /api/pipelines/:id/outputs`, `GET/PATCH /api/outputs/:id`, `GET /api/outputs`); omitted on patch-set projections."
     },
+    "live": {
+      "type": "boolean",
+      "readOnly": true,
+      "description": "HEL-2258: read-only. The Output's pipeline has an enabled schedule of one minute or faster. Present on `GET /api/outputs/:id` only; never on a public response."
+    },
     "historyPayloadLimits": {
       "type": "object",
       "readOnly": true,

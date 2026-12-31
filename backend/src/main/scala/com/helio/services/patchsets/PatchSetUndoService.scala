@@ -83,14 +83,18 @@ final class PatchSetUndoService(
         if (draftRestore == null) Future.successful(Left(ServiceError.InternalError("Undo of a draft save is unavailable")))
         else draftRestore.restore(record.edits.find(_.targetKind == DraftSaveJournal.TargetKind).get, user)
       case Some(record) =>
-        PatchSetUndoConflictCheck.checkAll(record.edits, user, context, record.appliedAt).flatMap { blockers =>
-          if (blockers.nonEmpty)
-            Future.successful(Left(ServiceError.Conflict(blockers.mkString("; "))))
-          else
-            // HEL-2239 D7: every column list the restores need is held before the first one, so a refusal undoes nothing.
-            restorers.liveStates(record.edits, user, unit).flatMap {
-              case Left(err)   => Future.successful(Left(err))
-              case Right(live) => restoreAll(record.edits, user, record.appliedAt, live).map(outcomes => Right(PatchSetUndoResponse(outcomes)))
+        PatchSetUndoConflictCheck.liveRefusal(record.edits, user, context).flatMap {
+          case Some(err) => Future.successful(Left(err))
+          case None =>
+            PatchSetUndoConflictCheck.checkAll(record.edits, user, context, record.appliedAt).flatMap { blockers =>
+              if (blockers.nonEmpty)
+                Future.successful(Left(ServiceError.Conflict(blockers.mkString("; "))))
+              else
+                // HEL-2239 D7: every column list the restores need is held before the first one, so a refusal undoes nothing.
+                restorers.liveStates(record.edits, user, unit).flatMap {
+                  case Left(err)   => Future.successful(Left(err))
+                  case Right(live) => restoreAll(record.edits, user, record.appliedAt, live).map(outcomes => Right(PatchSetUndoResponse(outcomes)))
+                }
             }
         }
     }

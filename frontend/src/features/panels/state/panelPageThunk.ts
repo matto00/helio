@@ -5,6 +5,7 @@ import { isAxiosError } from "axios";
 
 import { noteRowsColumns } from "./columnWatch";
 import { currentGeneration } from "./outputFreshness";
+import { MAX_KEPT_ROWS, readRowsFromStart, type ReadRows, type RowsChunk } from "./panelRowsWindow";
 import { getOutputMetaCached } from "./outputMetaCache";
 import { fetchPublicPanelRows } from "../../dashboards/services/publicDashboardService";
 import { panelReadScopeFor } from "./panelReadScope";
@@ -59,6 +60,10 @@ export const fetchPanelPage = createAsyncThunk<
     schemaNames?: string[];
     /** HEL-1392 — `outputFreshness` generation at the moment this request started. */
     generation?: number;
+    /** HEL-2258: the saved table the rows came from. */
+    version?: string;
+    /** HEL-2258: the saved table kept changing between the reads; the window is left as it is. */
+    unchanged?: boolean;
   },
   {
     panelId: string;
@@ -75,6 +80,12 @@ export const fetchPanelPage = createAsyncThunk<
     crossFilterEq?: CrossFilterEq | null;
     /** HEL-2276 D10: a refresh (run, poll or button) may join the page's joint read; a person's own query never does. */
     refresh?: boolean;
+    /** HEL-2258: where a later page starts: the number of rows already loaded. Default `page * pageSize`. */
+    offset?: number;
+    /** HEL-2258: a page-0 refresh that reads this many rows again (see `panelRowsWindow`). */
+    rowCount?: number;
+    /** HEL-2258: nobody asked for this request (a run, a poll): it shows no busy state. */
+    background?: boolean;
   },
   {
     state: RootState;
@@ -88,13 +99,12 @@ export const fetchPanelPage = createAsyncThunk<
   }
 >(
   "panels/fetchPanelPage",
-  async (
-    { panelId, dashboardId, outputId, page, pageSize, sort, filter, crossFilterEq, refresh },
-    { rejectWithValue, getState },
-  ) => {
+  async (args, { rejectWithValue, getState }) => {
+    const { panelId, dashboardId, outputId, page, pageSize, sort, filter, crossFilterEq, refresh } =
+      args;
     const generation = currentGeneration(outputId);
     try {
-      const offset = page * pageSize;
+      const offset = args.offset ?? page * pageSize;
       // HEL-1773/HEL-1780: a panel on a dashboard the caller does not own is read through the dashboard-scoped per-panel
       // route (admitted by the caller's grant), never `GET /api/outputs/:id/rows`. The decision is the panel's OWN
       // dashboard's (`panelReadScopeFor`, fail-closed, one rule for the hooks and this thunk). The route accepts a sort or
@@ -103,63 +113,93 @@ export const fetchPanelPage = createAsyncThunk<
       // neither (still per-panel).
       const state = getState();
       const readScope = panelReadScopeFor(state, dashboardId, panelId);
+      let read: ReadRows;
       if (readScope.kind === "panel") {
         const scopedPanel = state.panels.items.find((p) => p.id === panelId);
         const { server } = splitForPanelScope(
           { sort, filter, crossFilterEq },
           panelControlColumns(scopedPanel),
         );
-        const result = await fetchPublicPanelRows(
-          dashboardId,
-          panelId,
-          undefined,
-          offset,
-          pageSize,
-          server.sort,
-          server.filter,
-        );
+        read = async (from, limit) => ({
+          ...(await fetchPublicPanelRows(
+            dashboardId,
+            panelId,
+            undefined,
+            from,
+            limit,
+            server.sort,
+            server.filter,
+          )),
+          // The per-panel route answers 200 with `items: []` for an Output that never ran; it carries no flag for it.
+          materialized: true,
+        });
+      } else {
+        const effectiveFilter = crossFilterEq
+          ? composeOutputRowsFilter(filter, [
+              ...(filter?.ops ?? []),
+              { column: crossFilterEq.column, op: "eq", value: crossFilterEq.value },
+            ])
+          : filter;
+        read = (from, limit) =>
+          getOutputRows(
+            outputId,
+            from,
+            limit,
+            sort,
+            effectiveFilter,
+            ...(refresh === true ? [true] : []),
+          );
+      }
+      const schemaNames = getOutputMetaCached(outputId)?.schema.map((f) => f.name);
+      const window = state.panels.paginationState[panelId];
+      // What the answer is: a later page to append, or (`from` 0) the whole window up to `end`.
+      let from = offset;
+      let end = offset + pageSize;
+      let result: RowsChunk | null;
+      if (page === 0) {
+        end = args.rowCount ?? pageSize;
+        result =
+          args.rowCount === undefined
+            ? await read(0, pageSize)
+            : await readRowsFromStart(read, args.rowCount, schemaNames);
+      } else {
+        result = await read(offset, pageSize);
+        // HEL-2258: a run saved the table since the loaded rows were read, so they are read again with the new page.
+        const saved =
+          window !== undefined &&
+          (result.version !== window.rowsVersion || result.total !== window.total);
+        if (saved && end <= MAX_KEPT_ROWS) {
+          from = 0;
+          result = await readRowsFromStart(read, end, schemaNames);
+        }
+      }
+      if (result === null) {
         return {
           panelId,
           page,
-          rows: result.items,
-          hasMore: offset + pageSize < result.total,
-          // The per-panel route answers 200 with `items: []` for an Output that never ran; it carries no flag for it.
+          rows: [],
+          hasMore: false,
           materialized: true,
-          total: result.total,
-          metric: result.metric,
-          columns: result.columns,
-          schemaNames: getOutputMetaCached(outputId)?.schema.map((f) => f.name),
-          generation,
+          total: 0,
+          unchanged: true,
         };
       }
-      const effectiveFilter = crossFilterEq
-        ? composeOutputRowsFilter(filter, [
-            ...(filter?.ops ?? []),
-            { column: crossFilterEq.column, op: "eq", value: crossFilterEq.value },
-          ])
-        : filter;
-      const result = await getOutputRows(
-        outputId,
-        offset,
-        pageSize,
-        sort,
-        effectiveFilter,
-        ...(refresh === true ? [true] : []),
-      );
       // HEL-2276 D12: changed columns re-read the metadata at once.
-      if (page === 0) noteRowsColumns(panelId, outputId, result.columns, refresh === true);
-      const hasMore = offset + pageSize < result.total;
+      if (page === 0 && readScope.kind !== "panel") {
+        noteRowsColumns(panelId, outputId, result.columns, refresh === true);
+      }
       return {
         panelId,
-        page,
+        page: from === 0 ? 0 : page,
         rows: result.items,
-        hasMore,
+        hasMore: end < result.total,
         materialized: result.materialized,
         total: result.total,
         metric: result.metric,
         columns: result.columns,
-        schemaNames: getOutputMetaCached(outputId)?.schema.map((f) => f.name),
+        schemaNames,
         generation,
+        version: result.version,
       };
     } catch (err: unknown) {
       // HEL-1191 design.md D3a — read the raw HTTP status BEFORE `classifyRequestError` (which

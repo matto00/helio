@@ -20,6 +20,8 @@ export interface PanelStatusItem {
   /** ISO time the panel's latest stored data was captured: committed together with the rows, so it is the refresh trigger. */
   dataUpdatedAt: string | null;
   invalid: boolean;
+  /** The panel's pipeline has an enabled schedule of one minute or faster. */
+  live?: boolean;
 }
 
 export interface PanelStatusSnapshot {

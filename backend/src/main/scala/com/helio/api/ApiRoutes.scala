@@ -239,7 +239,7 @@ final class ApiRoutes(
     sqlUrlResolveHost, sqlUrlIsBlocked, alertRuleRepo, alertEventRepo, dbContext, auditEventRepo,
     pipelineRunGuardRepo, pipelineRunGuardConfig, autoRunDebounceRepo, claudeConfigProvider, outputHistoryRepo,
     payloadHistoryConfig, rateLimitConfig, draftPreviewAfterNode, draftPreviewEngine,
-    webhookIngest.getOrElse(WebhookIngestSettings.fromEnv(sys.env, log.warn(_))), twitch, log
+    webhookIngest.getOrElse(WebhookIngestSettings.fromEnv(sys.env, log.warn(_))), twitch, log, pipelineScheduleRepo
   )
   private val services = new ApiRoutesServiceWiring(
     core, pipelines, dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, fileSystem, userRepo, pipelineRepo,

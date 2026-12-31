@@ -62,7 +62,7 @@ is full and SHALL be paid back in full before the next one.
 
 ### Requirement: The filter check is remembered until the rows are written
 For a filtered read, whether a column has few enough values for an exact filter SHALL not be worked out again by the same backend instance while its answer is
-remembered and the Output's saved rows are not written or removed. Every write of saved rows, by a run or a backfill, SHALL give them a new version in the same transaction, also when only some rows changed. The answer SHALL
+remembered and the Output's saved rows are not written or removed. Every write of saved rows, by a run or a backfill, SHALL give them a new version in the same transaction, also when only some rows changed; a write that changes no row MAY keep the version. The answer SHALL
 always be the one the current rows give, on every backend instance, also when an earlier release wrote them or when they were removed.
 
 #### Scenario: Repeated filtered reads

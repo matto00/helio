@@ -30,6 +30,7 @@ describe("run-history wire contract (HEL-1815)", () => {
     expect(records.map((r) => triggerSourceLabel(r.triggerSource)).sort()).toEqual([
       "Auto-run",
       "External",
+      "Live",
       "Manual",
       "Scheduled",
     ]);

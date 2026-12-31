@@ -200,7 +200,17 @@ private[pipelines] final class PipelineStepWrites(
                           val reparented = StepPlacement.reparentedIds(CreateAnchor(Some(existing.id), None, attachAsTail = false), current, Map.empty)
                           LaneScope.of(current, Some(existing.id), reparented, selfId = None)
                         }
-                      refChecks.referenceChecksF[Pipeline](typedConfig, user, laneScopeF, Future.successful(Right(pipeline)), _.ownerId).flatMap {
+                      // HEL-2258 D9: a copy of an enabled step adds it (and its second source) to a live pipeline.
+                      def liveScope: Future[Either[ServiceError, Unit]] =
+                        if (!existing.enabled) Future.successful(Right(()))
+                        else checks.liveGuard.check(pipeline, user, LiveAddition(
+                          stepOps = Seq(existing.kind), stepSourceIds = BilledNodeReads.secondarySourceIdOf(existing).toSeq, addedSteps = 1
+                        ))
+                      refChecks.referenceChecksF[Pipeline](typedConfig, user, laneScopeF, Future.successful(Right(pipeline)), _.ownerId)
+                        .flatMap {
+                          case Left(err) => Future.successful(Left(err))
+                          case Right(_)  => liveScope
+                        }.flatMap {
                         case Left(err) => Future.successful(Left(err))
                         case Right(_)  =>
                           pipelineStepRepo
