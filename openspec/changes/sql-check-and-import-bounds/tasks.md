@@ -25,5 +25,5 @@
 
 ## 3. Checks
 
-- [ ] 3.1 Mutations of each new rule turn a test red (private evidence)
-- [ ] 3.2 Scala quality check, then the full backend suite once on the final code
+- [x] 3.1 Mutations of each new rule turn a test red (private evidence)
+- [x] 3.2 Scala quality check, then the full backend suite once on the final code
