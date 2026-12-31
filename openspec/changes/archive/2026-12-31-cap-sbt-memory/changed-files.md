@@ -1,0 +1,7 @@
+- `backend/.sbt-heap.flags` - new: the 6 GB maximum heap of the local sbt JVM
+- `backend/.sbtopts` - names the flags file
+- `backend/src/test/scala/com/helio/app/SbtHeapCapSpec.scala` - new: the cap is 6 GB, loses to `-Xmx` and `JAVA_TOOL_OPTIONS`, and `.sbtopts` holds no `-Xmx` or `MaxRAM`
+- `backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretBodySpec.scala` - a closed connection is accepted for the three named cases; the route's result is judged; three held-database tests
+- `CLAUDE.md` - the one sbt heap row
+- `CONTRIBUTING.md` - "Local resource caps": the sbt row, the cap and its overrides, the `CI` sentence
+- `MISTAKES.md` - the two sbt bullets and the `SBT_OPTS` trap

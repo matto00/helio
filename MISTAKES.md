@@ -314,8 +314,8 @@ Three lanes on the 62 GB dev box ended in a global OOM that took the desktop ses
   `cacheDirectory` (`/tmp/jest_<user>`) held 5.7 G across 863 per-checkout cache sets that nothing cleans, and the
   Claude Code harness's own scratch (`/tmp/claude-1000`) another 9.9 G. Anything you park in `/tmp` costs RAM, and
   `sbt testFull`'s embedded Postgres adds ~1.3 GB there while it runs.
-- **An unset `-Xmx` is 1/4 of physical RAM per JVM** (16.65 GB here): every forked test JVM and the `sbt` server.
-  CI only bounded the sbt server (`-Xmx3g`).
+- **An unset `-Xmx` is 1/4 of physical RAM per JVM** (16.65 GB here). At the time that was every forked test JVM and the
+  `sbt` server; CI only bounded the sbt server (`-Xmx3g`). Both are capped locally now.
 
 The fix is a permanent local cap at CI's worker counts (CONTRIBUTING.md, "Local resource caps"). Two traps found while
 proving CI stays unchanged:
@@ -325,8 +325,11 @@ proving CI stays unchanged:
   does not include `sys.env`, so neither the new `-Xmx` nor an invalid override took effect. Wrap the env-reading part in
   `Def.uncached(...)`. Check such changes with `show <key>` in a fresh `sbt --server` and by running the thing (a forked
   test printing `Runtime.maxMemory`), not by reading `build.sbt`.
-- **`sbt run`'s launcher JVM is also uncapped** (`-Xms512m`, no `-Xmx`), and the repo cannot cap it: only the
-  caller (`start-servers.sh` / your shell) can pass `-J-Xmx3g` or set `SBT_OPTS`.
+- **The sbt JVM (the one that compiles, and `sbt run`'s launcher) is capped by `backend/.sbt-heap.flags`** at 6g
+  (HEL-2337), unless the runner passes its own `-Xmx` (the official runner: 1g). Override with `-J-Xmx<size>`.
+- **The same `SBT_OPTS=-J-Xmx3g` is silently ignored by one runner and fatal in the other.** sbt-extras ignores
+  `SBT_OPTS` in `backend/` because `.sbtopts` exists; the official runner hands it to the JVM, which stops with
+  `Unrecognized option`. Check the heap you really got with `sbt "eval java.lang.Runtime.getRuntime.maxMemory"`.
 
 ### Never print `backend/.env` or an env map into a transcript
 

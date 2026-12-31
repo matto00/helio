@@ -1,0 +1,3 @@
+# Maximum heap of the local sbt JVM (the compiler runs inside it), named in .sbtopts. The JVM reads a flags file first, so any
+# -Xmx wins: `sbt -J-Xmx8g testFull`. CI and the image build pass their own. See CONTRIBUTING.md, "Local resource caps".
+MaxHeapSize=6g

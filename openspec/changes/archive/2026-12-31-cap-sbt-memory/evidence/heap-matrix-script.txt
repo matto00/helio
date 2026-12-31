@@ -1,0 +1,49 @@
+# matrix.sh
+#!/usr/bin/env bash
+# matrix.sh <backend dir> <runner root>: the heap of the sbt JVM for every way sbt is started, in a copy of the option files
+set -u
+src=$1; R=$2; here="$(cd "$(dirname "$0")" && pwd)"
+d="$(mktemp -d "$here/run.XXXXXX")"; mkdir -p "$d/project"
+cp "$src/.sbtopts" "$src/build.sbt" "$d/"; cp "$src/project/build.properties" "$d/project/"
+[ -f "$src/.sbt-heap.flags" ] && cp "$src/.sbt-heap.flags" "$d/"
+export PATH="$here/stub:$PATH"; unset CI SBT_OPTS JVM_OPTS JAVA_OPTS JAVA_TOOL_OPTIONS
+O209="$R/sbt/bin/sbt"; O213="$R/r213/sbt/bin/sbt"; X=/home/matt/.local/bin/sbt
+row() { local n="$1"; shift; printf '%-66s %s\n' "$n" "$(cd "$d" && env "$@" 2>&1 </dev/null | grep -aE ' (InitialHeapSize|MaxHeapSize|ThreadStackSize) +=|^Could not open|^Unrecognized option' | awk '{ if ($1=="Could"||$1=="Unrecognized") {if(!seen++)printf "%s", $0} else printf "%s=%s%s ", $2, $4, $NF }')"; }
+echo "== the desktop's runner (sbt-extras)"
+row "sbt testFull (plain)"                    "$X" testFull
+row "sbt -J-Xmx3g"                            "$X" -J-Xmx3g testFull
+row "sbt -J-Xmx8g"                            "$X" -J-Xmx8g testFull
+row "JAVA_TOOL_OPTIONS=-Xmx5g sbt"            JAVA_TOOL_OPTIONS=-Xmx5g "$X" testFull
+row "SBT_OPTS=-J-Xmx3g sbt (ignored)"         SBT_OPTS=-J-Xmx3g "$X" testFull
+row "lane e2e-backend.sh: --server -J-Xmx2g"  "$X" --server -J-Xmx2g run
+for v in 1.10.7:r1107 2.0.9:. 2.1.3:r213; do O="$R/${v#*:}/sbt/bin/sbt"
+echo "== official runner ${v%%:*} on a developer's computer"
+row "sbt --server run (plain)"                "$O" --server run
+row "sbt --server -J-Xmx8g"                   "$O" --server -J-Xmx8g run
+row "JAVA_TOOL_OPTIONS=-Xmx5g"                JAVA_TOOL_OPTIONS=-Xmx5g "$O" --server run
+row "SBT_OPTS=-Xmx3g"                         SBT_OPTS=-Xmx3g "$O" --server run
+row "SBT_OPTS=-J-Xmx3g (the old documented form)" SBT_OPTS=-J-Xmx3g "$O" --server run
+done
+echo "== CI (official runner 2.1.3, setup-sbt@v1)"
+row "security: --server -batch generateSbom"  "$O213" --server -batch generateSbom
+printf '%s\n' -Xmx6g > "$d/.jvmopts"; row "backend-compile: .jvmopts and -J-Xmx6g" "$O213" --server -batch -J-Xmx6g Test/compile
+printf '%s\n' -Xmx3g > "$d/.jvmopts"; row "backend legs: .jvmopts and -J-Xmx3g"    "$O213" --server -batch -J-Xmx3g testFull
+printf '%s\n' -Xmx2g > "$d/.jvmopts"; row "e2e: .jvmopts and -J-Xmx2g"             "$O213" --server -J-Xmx2g run
+rm "$d/.jvmopts"
+echo "== image build (official runner 2.0.9, scripts/docker-sbt-update.sh)"
+D="$src/../scripts"; common=(SBT_UPDATE_SBT="$O209" SBT_UPDATE_REPO_DIR="$D" SBT_UPDATE_STATE="$d/state" SBT_UPDATE_LAUNCHER_MARKER="$d/none")
+row "assembly (backend/ copied)" "${common[@]}" bash -c "echo '$D/docker-sbt-repositories.txt' > '$d/state'; exec bash '$D/docker-sbt-update.sh' assembly"
+rm -f "$d/.sbtopts" "$d/.sbt-heap.flags"
+row "update (the step before backend/ is copied: no .sbtopts)" "${common[@]}" bash "$D/docker-sbt-update.sh" update
+rm -rf "$d"
+
+# stub/java
+#!/usr/bin/env bash
+# Stands in for java: runs the real JVM with exactly the options the runner passed before -jar, and prints the heap it chose.
+real=/usr/bin/java
+opts=()
+for a in "$@"; do
+  if [ "$a" = -jar ]; then exec "$real" "${opts[@]}" -XX:+PrintFlagsFinal -version; fi
+  opts+=("$a")
+done
+exec "$real" "$@"

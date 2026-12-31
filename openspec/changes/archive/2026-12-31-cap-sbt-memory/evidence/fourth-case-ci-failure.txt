@@ -1,0 +1,9 @@
+The fourth case ("5,000 chunked bytes", still strict) failed in CI on 2026-12-31, on pull request 1646 (another ticket, which does not touch
+the webhook code): run 52985559713, attempt 1, job "backend (5)" (164057640415). The rerun passed. From that job's log:
+
+2026-12-31T15:02:06.2053256Z [info] - should answer 400 for 5,000 chunked bytes, with no error logged and nothing of the body repeated or stored *** FAILED ***
+2026-12-31T15:02:06.2053755Z [info]   java.net.SocketException: Connection reset
+2026-12-31T15:09:36.4574112Z [info] *** 1 TEST FAILED ***
+2026-12-31T15:09:36.4576211Z [error] Failed tests:
+2026-12-31T15:09:36.4578636Z [error] 	com.helio.api.routes.sources.WebhookSigningSecretBodySpec
+2026-12-31T15:09:36.4891071Z [error] (Test / testFull) sbt.TestsFailedException: Tests unsuccessful
