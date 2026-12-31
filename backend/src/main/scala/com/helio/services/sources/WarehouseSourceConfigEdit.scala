@@ -18,8 +18,11 @@ object WarehouseSourceConfigEdit {
   private val BigQueryQueryKeys = ConfigMergePatch.EditKeys(Set("query", "rowCap"), BigQueryFixed + "table", Set("query"), Advice)
   private val BigQueryTableKeys = ConfigMergePatch.EditKeys(Set("table", "rowCap"), BigQueryFixed + "query", Set("table"), Advice)
 
+  private[sources] val BigQueryEditable: Set[String]  = BigQueryQueryKeys.editable ++ BigQueryTableKeys.editable
+  private[sources] val SnowflakeEditable: Set[String] = Set("query", "database", "schema", "rowCap")
+
   private val SnowflakeKeys = ConfigMergePatch.EditKeys(
-    editable    = Set("query", "database", "schema", "rowCap"),
+    editable    = SnowflakeEditable,
     fixed       = Set("account", "user", "warehouse", "role", "privateKey", "authMethod", "hasPrivateKey", "keyFingerprint"),
     notNullable = Set("query"),
     fixedAdvice = Advice

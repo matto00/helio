@@ -95,10 +95,7 @@ private[sources] trait SourceBigQueryOps { self: SourceService =>
       bigQuery.inferSchemaFor(source.config, source.ownerId).flatMap {
         case Left(err) => Future.successful(Left(SourceReadRefusal.connectorFailure(err)))
         case Right(schema) =>
-          dataSourceRepo.upsertInferredSchema(source.id, SchemaInferenceFacade.toSchemaFields(schema), Instant.now(), user).map {
-            case Some(ds) => Right(ds)
-            case None     => Left(ServiceError.NotFound("Data source not found"))
-          }
+          dataSourceRepo.upsertInferredSchema(source, SchemaInferenceFacade.toSchemaFields(schema), Instant.now(), user).map(ColumnReadAnswer.refresh)
       }
 
   private[sources] def previewBigQuery(source: BigQuerySource): Future[Either[ServiceError, PreviewSourceResponse]] =

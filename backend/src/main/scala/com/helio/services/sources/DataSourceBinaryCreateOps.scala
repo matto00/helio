@@ -94,9 +94,9 @@ private[sources] trait DataSourceBinaryCreateOps { self: DataSourceService =>
                   fileSystem.write(filePath, bytes).flatMap { _ =>
                   dataSourceRepo.insert(source, user).flatMap { ds =>
                     val fields = pdfFields(filename, bytes.length.toLong).map(f => SchemaField(f.name, f.dataType))
-                    dataSourceRepo.upsertInferredSchema(ds.id, fields, now, user).map { updated =>
+                    dataSourceRepo.upsertInferredSchema(ds, fields, now, user).map { write =>
                       audit("data_source.create", Some(ds.id.value), user)
-                      Right(updated.getOrElse(ds))
+                      Right(ColumnReadAnswer.created(write, ds))
                     }
                   }
                 }
@@ -180,9 +180,9 @@ private[sources] trait DataSourceBinaryCreateOps { self: DataSourceService =>
                         DataField("height", "Height", DataFieldType.asString(DataFieldType.IntegerType), nullable = false),
                         DataField("mimeType", "MIME Type", DataFieldType.asString(DataFieldType.StringType), nullable = false)
                       )).map(f => SchemaField(f.name, f.dataType))
-                    dataSourceRepo.upsertInferredSchema(ds.id, fields, now, user).map { updated =>
+                    dataSourceRepo.upsertInferredSchema(ds, fields, now, user).map { write =>
                       audit("data_source.create", Some(ds.id.value), user)
-                      Right(updated.getOrElse(ds))
+                      Right(ColumnReadAnswer.created(write, ds))
                     }
                   }
                 }

@@ -6,7 +6,7 @@ import com.helio.domain.engine.SchemaField
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
-import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository}
+import com.helio.infrastructure.persistence.sources.{ColumnsWrite, ConnectorRepository, DataSourceRepository}
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.api.JsonProtocols
 import com.helio.api.routes.sources.SourceRoutes
@@ -45,8 +45,8 @@ class SourceCreatePostInsertCleanupSpec extends AnyWordSpec with Matchers with H
   private final class FaultyDataSourceRepository(ctx: DbContext) extends DataSourceRepository(ctx) {
     @volatile var failUpsertSchema = false
     @volatile var failInsert       = false
-    override def upsertInferredSchema(id: DataSourceId, schema: Vector[SchemaField], updatedAt: Instant, user: AuthenticatedUser): Future[Option[DataSource]] =
-      if (failUpsertSchema) Future.failed(new IllegalStateException("boom: upsertInferredSchema")) else super.upsertInferredSchema(id, schema, updatedAt, user)
+    override def upsertInferredSchema(readWith: DataSource, schema: Vector[SchemaField], updatedAt: Instant, user: AuthenticatedUser): Future[ColumnsWrite] =
+      if (failUpsertSchema) Future.failed(new IllegalStateException("boom: upsertInferredSchema")) else super.upsertInferredSchema(readWith, schema, updatedAt, user)
     override def insert(source: DataSource, user: AuthenticatedUser): Future[DataSource] =
       if (failInsert) Future.failed(new IllegalStateException("boom: insert")) else super.insert(source, user)
   }

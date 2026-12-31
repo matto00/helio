@@ -1,0 +1,36 @@
+# Changed files
+
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/ColumnSettings.scala` — new: which settings shape the columns, and the comparison
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWriteOps.scala` — `ColumnsWrite`; `upsertInferredSchema` locks, compares, then writes
+- `backend/src/main/scala/com/helio/services/sources/ColumnReadAnswer.scala` — new: the text and the mapping from `ColumnsWrite` to an answer
+- `backend/src/main/scala/com/helio/services/sources/SourceRefreshPreviewOps.scala` — REST and SQL refresh use the mapping
+- `backend/src/main/scala/com/helio/services/sources/SourceBigQueryOps.scala` — refresh uses the mapping
+- `backend/src/main/scala/com/helio/services/sources/SourceSnowflakeOps.scala` — refresh uses the mapping
+- `backend/src/main/scala/com/helio/services/sources/SourceGcsOps.scala` — refresh uses the mapping
+- `backend/src/main/scala/com/helio/services/sources/SourceS3Ops.scala` — refresh uses the mapping
+- `backend/src/main/scala/com/helio/services/sources/SourceTwitchOps.scala` — refresh uses the mapping
+- `backend/src/main/scala/com/helio/services/sources/CreateSourceEnvelope.scala` — a refused save answers `fetchError` with the current source
+- `backend/src/main/scala/com/helio/services/sources/SourceConfigEditService.scala` — "reads again" comes from `ColumnSettings`; the previous list is read for the source answered with
+- `backend/src/main/scala/com/helio/services/sources/ObjectSourceConfigEdit.scala` — editable keys visible to the spec
+- `backend/src/main/scala/com/helio/services/sources/WarehouseSourceConfigEdit.scala` — editable keys visible to the spec
+- `backend/src/main/scala/com/helio/services/sources/DataSourceRefreshOps.scala` — file refreshes pass the source; answers unchanged
+- `backend/src/main/scala/com/helio/services/sources/DataSourceBinaryCreateOps.scala` — PDF and image creates pass the inserted source
+- `backend/src/main/scala/com/helio/services/sources/DataSourceCsvTextCreateOps.scala` — CSV and text creates pass the inserted source
+- `.claude/skills/helio-api-contract/SKILL.md` — the refresh `409` and the edit's `fetchError`
+- `backend/src/test/scala/com/helio/services/sources/LateSourceRefreshSpec.scala` — REST and SQL late reads, overlapping edits, create, tuning edits, audit
+- `backend/src/test/scala/com/helio/services/sources/ColumnSettingsSpec.scala` — new: every editable key of every kind
+- `backend/src/test/scala/com/helio/testsupport/LateRead.scala` — new: the shared late-refresh check
+- `backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala` — late refresh of `gcs`
+- `backend/src/test/scala/com/helio/services/sources/S3SourceServiceSpec.scala` — late refresh of `s3`
+- `backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala` — late refresh of `bigquery`
+- `backend/src/test/scala/com/helio/services/sources/SnowflakeSourceServiceSpec.scala` — late refresh of `snowflake`
+- `backend/src/test/scala/com/helio/infrastructure/persistence/sources/DataSourceUpsertInferredSchemaSpec.scala` — the write waits on an uncommitted edit, then refuses
+- `backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesSpec.scala` — new signature
+- `backend/src/test/scala/com/helio/services/pipelines/ProposalDryRunRestSchemaSpec.scala` — new signature
+- `backend/src/test/scala/com/helio/services/sources/DataSourceCreateFailureCleanupSpec.scala` — new signature
+- `backend/src/test/scala/com/helio/services/sources/DataSourceServiceRefreshAndTextSpec.scala` — new signature
+- `backend/src/test/scala/com/helio/services/sources/DataSourceServiceRestartPersistenceSpec.scala` — new signature
+- `backend/src/test/scala/com/helio/services/sources/DataSourceServiceSpec.scala` — new signature
+- `backend/src/test/scala/com/helio/services/sources/SchemaSaveChargeSpec.scala` — new signature
+- `backend/src/test/scala/com/helio/services/sources/SourceConfigEditReinferSpec.scala` — new signature
+- `backend/src/test/scala/com/helio/services/sources/SourceCreatePostInsertCleanupSpec.scala` — new signature

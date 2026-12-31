@@ -147,8 +147,8 @@ class ProposalDryRunRestSchemaSpec extends AnyWordSpec with Matchers with HelioR
     "fetch-failure rule: a failed root plus an Output on a healthy root is accepted (apply keeps the source with an empty schema)" in {
       val healthy = DataSourceId(UUID.randomUUID().toString)
       val now     = Instant.now()
-      await(dataSourceRepo.insert(DatasetSource(healthy, "Healthy", owner, now, now), user))
-      await(dataSourceRepo.upsertInferredSchema(healthy, Vector(SchemaField("team", "string"), SchemaField("wins", "integer")), now, user))
+      val source  = await(dataSourceRepo.insert(DatasetSource(healthy, "Healthy", owner, now, now), user))
+      await(dataSourceRepo.upsertInferredSchema(source,Vector(SchemaField("team", "string"), SchemaField("wins", "integer")), now, user))
       val bad  = restRoot(ProposalRestApiConfig(url = Some(urlFor("/boom"))), Some("bad"))
       val good = PipelineProposalSource(Some(healthy.value), None, None, None, None, None, None, Some("good"))
       def proposal(outputs: Vector[CreatePipelineTransactionalOutputRequest], steps: Vector[CreatePipelineTransactionalStepRequest] = Vector.empty) =

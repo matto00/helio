@@ -14,7 +14,7 @@ import com.helio.services.ServiceError
 import com.helio.services.auth.{AuthRefusal, EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.features.FeatureGate
 import com.helio.testkit.VerifiedEmbeddedPostgres
-import com.helio.testsupport.{StoredColumns, UserSeeding}
+import com.helio.testsupport.{LateRead, StoredColumns, UserSeeding}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.flywaydb.core.Flyway
 import org.scalatest.matchers.should.Matchers
@@ -207,6 +207,18 @@ class SnowflakeSourceServiceSpec extends AnyWordSpec with Matchers with Snowflak
       refused shouldBe a[ServiceError.BadRequest]
       refused.message shouldBe "account cannot be changed after the source is created; create a new source"
       await(sources.findByIdOwned(id, user)).get shouldBe before
+    }
+
+    "store nothing from a refresh whose query is edited while Snowflake answers it" in {
+      reset(standard())
+      val id = created("late")
+      LateRead.refusedAfterEdit(sources, id, user) {
+        case s: SnowflakeSource => s.copy(config = s.config.copy(query = "SELECT ID FROM t"))
+        case other              => other
+      } { edit =>
+        val answer = script
+        script = request => { edit(); answer(request) }
+      }(on.refresh(id, user, unit()))(ExecutionContext.global)
     }
 
     "keep the source but refuse every read, sending nothing and decrypting no key, when it is off for the owner" in {

@@ -3,7 +3,7 @@ package com.helio.services.sources
 import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceProtocol, DataSourceResponse, GcsSourceConfigPayload, PatchDataSourceRequest, RestApiConfigPayload, S3SourceConfigPayload, SqlSourceConfigPayload, UpdateDataSourceRequest}
 import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, RestApiConnectorDriver, S3ConnectorDriver, SchemaUnit, SqlRowsClaim, WeightedReadPool}
 import com.helio.domain.model._
-import com.helio.infrastructure.persistence.sources.{DataSourceRepository, DataSourceUpdateRefusal, SchemaScope}
+import com.helio.infrastructure.persistence.sources.{ColumnSettings, DataSourceRepository, DataSourceUpdateRefusal, SchemaScope}
 import com.helio.services.ServiceError
 import com.helio.domain.engine.SourceReadLimits
 import com.helio.domain.features.FeatureFlags
@@ -120,7 +120,7 @@ final class SourceConfigEditService(
       case s: SqlSource =>
         Future.successful(ConfigMergePatch(patch, SqlKeys, SqlSourceConfigPayload.fromDomain(s.config)).flatMap { case (payload, changed) =>
           SourceConfigValidation.sql(payload, sqlResolveHost, sqlIsBlocked).map { config =>
-            Plan(s.copy(name = newName, config = config, updatedAt = now), changed, changed.contains("query"), clearsWarning = false, namesTlsMode = patch.fields.contains("tlsMode"))
+            Plan(s.copy(name = newName, config = config, updatedAt = now), changed, changed.exists(ColumnSettings.shapes(s, _)), clearsWarning = false, namesTlsMode = patch.fields.contains("tlsMode"))
           }
         })
       case g: GcsSource =>
@@ -153,7 +153,7 @@ final class SourceConfigEditService(
     else Right(Plan(updated, changed, shaping = changed.nonEmpty, clearsWarning = false))
 
   private def restPlan(r: RestSource, newName: String, config: RestApiConfig, changed: Vector[String], now: Instant): Plan =
-    Plan(r.copy(name = newName, config = config, updatedAt = now), changed, changed.exists(RestShaping), changed.exists(WarningKeys))
+    Plan(r.copy(name = newName, config = config, updatedAt = now), changed, changed.exists(ColumnSettings.shapes(r, _)), changed.exists(WarningKeys))
 
   /** HEL-2227 D2: a plain REST source is planned as before; a Sheets source is refused while the flag is off (on EVERY edit that passed step 1,
    *  before any parameter validation or derivation), and derived when the patch names `parameters` or a derived key. */
@@ -232,7 +232,7 @@ final class SourceConfigEditService(
 
   /** D3: the create path's own envelope, no overrides. A `Left` is already `fetchError`; an exception becomes one too. */
   private def reinfer(saved: DataSource, now: Instant, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceResponse]] = {
-    val previous = Some(() => previousList(saved, user, unit))
+    val previous = Some((about: DataSource) => previousList(about, user, unit))
     Future.unit.flatMap { _ =>
       saved match {
         case r: RestSource => CreateSourceEnvelope.buildRest(connector, r.config, r, now, dataSourceRepo, user, unit, previous = previous)
@@ -271,14 +271,14 @@ object SourceConfigEditService {
 
   private final class PreviousListRefused(val error: ServiceError) extends RuntimeException(error.message)
 
-  private val RestEditable: Set[String] =
+  private[sources] val RestEditable: Set[String] =
     Set("pagination", "rateLimit", "rowCap", "maxResponseBytes", "endpoint", "method", "queryParams", "headers", "body", "bodyContentType", "rootSelector", "parameters", "rowShape")
   /** Fixed once the source exists: the connector and every SQL connection field (the password is never client-writable). */
   private val CreateOnly: Set[String]   = Set("connectorId", "url", "auth", "dialect", "host", "port", "database", "user", "password")
   private val NotNullable: Set[String]  = Set("endpoint", "method", "query")
   private val RestKeys                  = ConfigMergePatch.EditKeys(RestEditable, CreateOnly, NotNullable)
-  private val SqlKeys                   = ConfigMergePatch.EditKeys(Set("rowCap", "query", "tlsMode"), CreateOnly, NotNullable)
-  private val RestShaping: Set[String]  = Set("endpoint", "method", "queryParams", "headers", "body", "bodyContentType", "rootSelector", "parameters", "rowShape")
+  private[sources] val SqlEditable: Set[String] = Set("rowCap", "query", "tlsMode")
+  private val SqlKeys                   = ConfigMergePatch.EditKeys(SqlEditable, CreateOnly, NotNullable)
   private val WarningKeys: Set[String]  = Set("pagination", "rowCap")
   /** HEL-2227 D2: the keys `GoogleSheetsSourceConfig.normalize` derives; a Sheets source's edit may not set them to anything else. */
   private val DerivedKeys: Set[String]  =

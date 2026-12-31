@@ -5,7 +5,7 @@ import com.helio.domain.connectors.{SchemaUnit, SchemaUnits}
 import com.helio.domain.engine.{DatasetRowValidator, SchemaField, SchemaInferenceEngine}
 import com.helio.api.protocols.sources.StaticDataPayload
 import com.helio.domain.model._
-import com.helio.infrastructure.persistence.sources.{DataSourceRepository, SchemaScope}
+import com.helio.infrastructure.persistence.sources.{ColumnsWrite, DataSourceRepository, SchemaScope}
 import SourceConfigParsing._
 import spray.json._
 
@@ -311,13 +311,12 @@ private[sources] trait DataSourceRefreshOps { self: DataSourceService =>
       user: AuthenticatedUser,
       now: Instant,
       persistNullable: Boolean = false
-  ): Future[DataSource] =
+  ): Future[ColumnsWrite] =
     // HEL-1424: only CSV refresh records nullability; text/pdf/image keep `None` (their reported value is unchanged).
     dataSourceRepo.upsertInferredSchema(
-      source.id,
+      source,
       fields.map(f => SchemaField(f.name, f.dataType, if (persistNullable) Some(f.nullable) else None)),
       now,
       user
     )
-      .map(_.getOrElse(source))
 }
