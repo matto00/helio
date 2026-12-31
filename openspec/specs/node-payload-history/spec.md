@@ -22,7 +22,9 @@ type with `400`.
 
 ### Requirement: Payloads are written with the node snapshot, under caps and tier limits
 On a real, unblocked, successful run (the same runs that record summary history), the system SHALL store one
-payload per materialized node when at least one Output on that node has `historyPayloads: true`. The payload SHALL
+payload per materialized node when at least one Output on that node has `historyPayloads: true`. A run started by a live schedule
+(trigger source `live`) SHALL store none and log no warning about it; its summary point SHALL be written as before (owner decision,
+HEL-2258). The payload SHALL
 hold the node's full row set as a single JSON array and SHALL be written in the same transaction as that node's
 snapshot replace and summary insert. Only the opted-in Outputs' history points SHALL reference the payload. A
 payload SHALL NOT be stored when the pipeline owner's tier allows zero payload runs, when the row count exceeds
@@ -49,6 +51,10 @@ be truncated.
 #### Scenario: Dry run writes nothing
 - **WHEN** an opted-in Output's pipeline is dry-run
 - **THEN** no payload is stored
+
+#### Scenario: Live run
+- **WHEN** an opted-in owner-tier Output's pipeline is run by a live schedule, and then by hand
+- **THEN** both runs have a summary point, only the manual run has a payload, and payloads stored earlier are still there
 
 ### Requirement: Payload retention is tier-bounded and never outlives its summary points
 The system SHALL keep at most the tier's run count of payloads per node, newest first (defaults: free 0, beta 10,

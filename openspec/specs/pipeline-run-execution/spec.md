@@ -263,7 +263,9 @@ failing rule(s) — distinct from the generic message used for an unrelated exec
 backend SHALL then delete the pipeline's non-dry `pipeline_runs` rows that are neither among its 10 most recent
 nor started within the last 24 hours, and SHALL delete every terminal run beyond the 300 most recent, so a day of
 history survives for the Home timeline (HEL-1578, owner answer `keep-24h`). This pruning SHALL never delete a
-run that is not yet terminal (`completed_at` unset): an open run is kept whatever its rank. Dry-run retention is
+run that is not yet terminal (`completed_at` unset): an open run is kept whatever its rank. Runs started by a live
+schedule SHALL be neither counted nor deleted by that rule: of them the backend SHALL keep the 50 most recent plus the 10 most recent
+failed ones. Dry-run retention is
 unchanged. These
 side-effects SHALL be skipped when `pipelineRunRepo` is unavailable (null-safe guard).
 
@@ -339,6 +341,10 @@ with a descriptive `error_log` and publish exactly one `failed` event.
 - **WHEN** a pipeline's oldest real run is still queued or running, it is neither among the 10 most recent nor
   started within the last 24 hours, and a new run is admitted
 - **THEN** the in-flight run's row is kept, and the terminal runs outside the kept set are deleted
+
+#### Scenario: Live runs do not push other runs out
+- **WHEN** a live schedule has started 300 runs since a manual run and a failed live run
+- **THEN** the manual run and the failed live run are still in the history, and at most 60 live runs are
 
 ### Requirement: POST /api/pipelines/:id/run executes a rest_api or sql base source
 The run endpoint SHALL load rows for every root of the pipeline, whatever source kind each root binds, before the walk begins. A root binding a `rest_api` or `sql` source SHALL be fetched exactly as a single-source pipeline fetches it today.

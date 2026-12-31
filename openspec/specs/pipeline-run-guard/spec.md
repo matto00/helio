@@ -14,7 +14,8 @@ The system SHALL reject a pipeline-run submission (dry or real) with HTTP 429, a
 header, and a JSON `ErrorResponse` body when the submitting user has already submitted the
 configured limit of runs within the current window, regardless of which backend instance or
 trigger path (manual API, external hook, scheduled, or any future automated trigger) received the
-submission. Dry-run submissions count toward this rate limit identically to real-run submissions.
+submission, except a run started by a live schedule (see `live-pipeline-schedules`), which neither uses nor is limited by it.
+Dry-run submissions count toward this rate limit identically to real-run submissions.
 
 #### Scenario: Under-limit submission succeeds
 - **WHEN** a user has submitted fewer runs than the configured per-window limit
@@ -33,11 +34,16 @@ submission. Dry-run submissions count toward this rate limit identically to real
 - **WHEN** a user reached the configured limit in one window and submits again after the next epoch-aligned window boundary (a whole multiple of the configured window duration since the Unix epoch)
 - **THEN** the submission counts against a fresh budget for the new window, even if only seconds have passed since the previous submission
 
+#### Scenario: Live runs leave the budget alone
+- **WHEN** an owner's live schedules start more runs in a window than the limit
+- **THEN** none is rejected by the limit, and the owner can still submit the configured number of other runs in that window
+
 ### Requirement: The guard applies uniformly regardless of trigger source
 The system SHALL apply both the rate limit and the concurrency cap identically whether a pipeline
 run was submitted via the manual run-submission API, an external hook trigger, a scheduled
 trigger, a dataset-write auto-run trigger, or any future automated trigger — no trigger path SHALL
-be able to bypass either guard. A dataset-write auto-run MAY be withheld BEFORE submission when a
+be able to bypass either guard, with one exception: a run started by a live schedule is bounded by the limits of
+`live-pipeline-schedules` instead. A dataset-write auto-run MAY be withheld BEFORE submission when a
 read-only pre-check of the same in-flight count shows the owner already at the concurrency cap; that
 withholding consumes no rate slot, is stricter than (never looser than) the guard, and leaves the
 bound on created runs unchanged, because admission still happens only in the guarded submission path.
@@ -75,6 +81,7 @@ maximum number of real runs in flight (not yet completed or failed), counted acr
 pipeline that owner owns, regardless of which backend instance or trigger path received the submission
 and regardless of whether the submitter is the owner or an editor grantee of the pipeline. A real run
 submitted by an editor grantee SHALL count toward, and be limited by, the pipeline owner's budget.
+Runs started by a live schedule are neither counted nor limited by this cap; they have their own.
 Dry-run submissions are NOT subject to this concurrency cap (see the pipeline-run-guard's design
 documentation for why); they remain subject to the rate limit above.
 
