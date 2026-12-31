@@ -3,6 +3,7 @@ package com.helio.services.dashboards
 import com.helio.services.ServiceError
 import com.helio.api.http.RequestValidation
 import com.helio.api.protocols.dashboards.{DashboardSnapshotPayload, DashboardSnapshotPanelEntry}
+import com.helio.domain.engine.DistinctNames
 import com.helio.domain.model._
 import com.helio.domain.panels.{GroupConfigRemap, GroupPanel, PanelConfigCodec}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
@@ -64,12 +65,9 @@ private[dashboards] final class DashboardSnapshotImport(
   /** HEL-2028 D9: one panel listed by two groups, or a group listed as a member, is a 400 (the server never stores
    *  either). A member id the payload does not carry is NOT refused here: the repository drops it (design D3 tolerance). */
   private def validateGroupEntries(payload: DashboardSnapshotPayload): Either[String, Unit] = {
-    val groups = payload.panels.filter(_.`type` == GroupPanel.Kind).flatMap { e =>
-      PanelConfigCodec.decodeCreateConfig(e.`type`, Some(e.config)).toOption.collect { case PanelConfigCodec.GroupCreate(c) => c }
-    }
-    val listed   = groups.flatMap(_.members.map(_.panelId))
+    val listed   = groupConfigs(payload.panels).flatMap(_.members.map(_.panelId))
     val groupIds = payload.panels.filter(_.`type` == GroupPanel.Kind).map(_.snapshotId).toSet
-    if (listed.distinct.size != listed.size) Left(GroupPanel.AlreadyGroupedMessage)
+    if (DistinctNames.of(listed).size != listed.size) Left(GroupPanel.AlreadyGroupedMessage)
     else if (listed.exists(groupIds.contains)) Left(GroupPanel.NestedMessage)
     else Right(())
   }

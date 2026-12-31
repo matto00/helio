@@ -1,5 +1,6 @@
 package com.helio.services.dashboards
 
+import com.helio.domain.engine.DistinctNames
 import com.helio.domain.model.{DashboardLayout, DashboardLayoutItem, PanelId}
 import com.helio.services.panels.{LayoutBreakpointScaling, LayoutPolicy, LayoutValidator}
 
@@ -26,7 +27,11 @@ object DashboardLayoutRepair {
 
   /** Valid as stored but lacking an item for at least one live panel. */
   def isIncomplete(items: Vector[DashboardLayoutItem], bp: String, panelIds: Set[PanelId]): Boolean =
-    !isStoredBad(items, bp) && panelIds.exists(id => !items.exists(_.panelId == id))
+    !isStoredBad(items, bp) && {
+      // Live panels only: a stored layout may hold ids that no write ever checked.
+      val held = items.iterator.map(_.panelId).filter(panelIds.contains).toSet
+      panelIds.exists(id => !held.contains(id))
+    }
 
   /** The breakpoints to write, or `Left(400 message)` naming the first offending breakpoint. */
   def plan(
@@ -57,14 +62,26 @@ object DashboardLayoutRepair {
     val cols = LayoutBreakpointScaling.breakpointCols(bp)
     val vs   = LayoutValidator.violations(items.map(LayoutValidator.toRect), cols)
     val ids  = items.map(_.panelId)
-    lazy val unknown = ids.filterNot(panelIds.contains).distinct
-    lazy val dropped = stored.map(_.panelId).filter(panelIds.contains).filterNot(ids.toSet.contains).distinct
-    lazy val moved = if (isStoredBad(stored, bp)) Vector.empty else storedLiveItems(stored, panelIds).filterNot(items.contains)
-    if (vs.nonEmpty) Left(s"Layout repair rejected: breakpoint '$bp': ${vs.map(LayoutValidator.describe).mkString("; ")}")
-    else if (ids.distinct.size != ids.size) Left(s"Layout repair rejected: breakpoint '$bp' lists a panel more than once")
-    else if (unknown.nonEmpty) Left(s"Layout repair rejected: breakpoint '$bp' references unknown panels ${unknown.map(_.value).mkString(", ")}")
-    else if (dropped.nonEmpty) Left(s"Layout repair rejected: breakpoint '$bp' would drop panels ${dropped.map(_.value).mkString(", ")}")
-    else if (moved.nonEmpty) Left(s"Layout repair rejected: breakpoint '$bp' would move stored panels ${moved.map(_.panelId.value).mkString(", ")}")
+    lazy val unknown = DistinctNames.of(ids.filterNot(panelIds.contains).map(_.value))
+    lazy val dropped = {
+      val supplied = ids.toSet
+      stored.map(_.panelId).filter(panelIds.contains).filterNot(supplied.contains).distinct.map(_.value)
+    }
+    // Read only once `items` holds each panel at most once and live ones only, so one item per id is the whole list.
+    lazy val moved =
+      if (isStoredBad(stored, bp)) Vector.empty
+      else {
+        val byPanel = items.iterator.map(i => i.panelId -> i).toMap
+        storedLiveItems(stored, panelIds).filterNot(s => byPanel.get(s.panelId).contains(s)).map(_.panelId.value)
+      }
+    def rejected(detail: String) = Left(s"Layout repair rejected: breakpoint '$bp'$detail")
+    def listed(panels: Vector[String]) = LayoutPolicy.firstReported(panels.map(LayoutValidator.shortened), ", ")
+    if (vs.nonEmpty)
+      rejected(": " + LayoutPolicy.firstReported(vs.map(LayoutValidator.describe), "; ", capped = vs.size >= LayoutValidator.MaxProblems))
+    else if (DistinctNames.of(ids.map(_.value)).size != ids.size) rejected(" lists a panel more than once")
+    else if (unknown.nonEmpty) rejected(s" references unknown panels ${listed(unknown)}")
+    else if (dropped.nonEmpty) rejected(s" would drop panels ${listed(dropped)}")
+    else if (moved.nonEmpty) rejected(s" would move stored panels ${listed(moved)}")
     else Right(())
   }
 

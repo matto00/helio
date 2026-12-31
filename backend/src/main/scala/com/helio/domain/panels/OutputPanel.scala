@@ -1,5 +1,6 @@
 package com.helio.domain.panels
 
+import com.helio.domain.engine.{DistinctNames, RequestNameLimits}
 import com.helio.domain.json.CuratedDecode.{curatedDecodeError, jsonKindName}
 import com.helio.domain.model.{DashboardId, OutputId, Panel, PanelAppearance, PanelId, ResourceMeta, UserId}
 import spray.json._
@@ -104,10 +105,10 @@ object OutputControlSpec {
         "control label must not be blank"
     }.toLeft(()).flatMap(_ => duplicateIdCheck(controls.map(_.id)))
 
+  /** The request name limit, then uniqueness. Write paths only: a stored read must never refuse. */
   def duplicateIdCheck(ids: Vector[String]): Either[String, Unit] =
-    ids.groupBy(identity).collectFirst { case (id, occurrences) if occurrences.size > 1 => id } match {
-      case Some(id) => Left("duplicate control id")
-      case None     => Right(())
+    RequestNameLimits.problem(ids).toLeft(()).flatMap { _ =>
+      Either.cond(DistinctNames.duplicates(ids).isEmpty, (), "duplicate control id")
     }
 
   /** Message shared by every path that rejects a `controls` key on a non-output panel. */

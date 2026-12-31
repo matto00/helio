@@ -1,6 +1,8 @@
 package com.helio.domain.panels
 
+import com.helio.domain.engine.RequestNameLimits
 import com.helio.domain.model.{DashboardId, OutputId, PanelAppearance, PanelId, ResourceMeta, UserId}
+import com.helio.testsupport.SameHashNames
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
@@ -139,6 +141,14 @@ class OutputPanelSpec extends AnyWordSpec with Matchers {
     "rejects a blank control id" in {
       val cfg = OutputPanelConfig(OutputId("o-1"), Vector(dateControl().copy(id = "")))
       panel(cfg).validateConfig.isLeft shouldBe true
+    }
+
+    "applies the request name limit to the control ids, and still refuses a duplicate under it" in {
+      def check(ids: Vector[String]) =
+        panel(OutputPanelConfig(OutputId("o-1"), ids.map(id => dateControl().copy(id = id)))).validateConfig
+      check(SameHashNames.sameHash(9)) shouldBe Left(RequestNameLimits.Message)
+      check(SameHashNames.sameHash(8)) shouldBe Right(())
+      check(SameHashNames.sameHash(8) :+ SameHashNames.colliding(0)) shouldBe Left("duplicate control id")
     }
   }
 }

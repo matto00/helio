@@ -195,11 +195,20 @@ object ReadOnlySqlGuard {
     else Right(())
 
   /** An `INTO` the grammar reads as a column label (the only positions a reserved word can be a name): (a) directly after
-   *  `AS`; (b) after a qualifier `.`; (c) `XMLELEMENT|XMLPI ( NAME INTO`. */
+   *  the keyword `AS`; (b) after a qualifier `.`; (c) `XMLELEMENT|XMLPI ( NAME INTO`. */
   private def intoIsColumnLabel(s: Vector[SqlToken], k: Int): Boolean =
-    (k >= 1 && isWord(s(k - 1), "AS")) ||
+    (k >= 1 && isWord(s(k - 1), "AS") && asIntroducesLabel(s, k - 1)) ||
       (k >= 2 && isPunct(s(k - 1), ".") && isQualifier(s, k - 2)) ||
       (k >= 3 && isWord(s(k - 1), "NAME") && isPunct(s(k - 2), "(") && (isWord(s(k - 3), "XMLELEMENT") || isWord(s(k - 3), "XMLPI")))
+
+  /** Whether the `AS` at `k` is the keyword that introduces a label, and not a name. Within the run of `AS` words that ends at
+   *  `k`, the first is a name when a `.` (any dot) or the mysql `@@` stands before it and the keyword otherwise; the words
+   *  after it alternate between the two. */
+  private def asIntroducesLabel(s: Vector[SqlToken], k: Int): Boolean = {
+    val beforeRun   = s.lastIndexWhere(t => !isWord(t, "AS"), k)
+    val firstIsName = beforeRun >= 0 && (isPunct(s(beforeRun), ".") || isPunct(s(beforeRun), "@@"))
+    ((k - beforeRun - 1) % 2 == 0) != firstIsName
+  }
 
   /** What may stand before a qualifier dot: an unquoted word (keywords included) that does not directly abut a number,
    *  a quoted identifier, `)` or `]`; never a number, parameter, literal or a mysql user variable. */

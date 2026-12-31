@@ -114,7 +114,7 @@
   "overrides": {
     "test-exclude": {
       ".": "^7.0.2",
-      "glob": "^14.0.6",
+      "glob": "^15.0.14",
       "minimatch": "^11.0.8"
     },
     "@babel/core": "^7.29.6",
@@ -125,13 +125,13 @@
       "js-yaml": "^4.1.1"
     },
     "@jest/reporters": {
-      "glob": "^14.0.2"
+      "glob": "^15.0.14"
     },
     "jest-config": {
-      "glob": "^14.0.2"
+      "glob": "^15.0.14"
     },
     "jest-runtime": {
-      "glob": "^14.0.2"
+      "glob": "^15.0.14"
     },
     "@typescript-eslint/typescript-estree": {
       "minimatch": "^11.0.1"

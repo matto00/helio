@@ -41,7 +41,7 @@ SHALL be lexed as an ordinary comment ending at the first `*/`. A mysql `@` user
 provides a qualifier dot. The guard SHALL reject a statement whose first keyword
 is a write, privilege, session or administrative command (including `MERGE`, `COPY`, `GRANT`, `REVOKE`, `REASSIGN`, `DO`, `LOCK`,
 `SET`, `VACUUM`, `OPTIMIZE`, `REPAIR`, and mysql `ANALYZE` except `ANALYZE [FORMAT = x] [(] SELECT|WITH|VALUES`) and any statement containing the keyword `INTO` outside a literal, identifier
-or comment, except an `INTO` used as a column label: directly preceded by `AS`; by a `.` that follows an unquoted word
+or comment, except an `INTO` used as a column label, as the grammar reads it: directly preceded by `AS`; by a `.` that follows an unquoted word
 (keywords included) not directly abutting a number, a quoted identifier, `)` or `]` (never a `.` that ends a numeric literal such as `1.`); or by `NAME` inside
 `XMLELEMENT(` / `XMLPI(`. Keyword matching SHALL be token-based, and a postgresql numeric literal (digit groups `digit(_?digit)*`), including an exponent of
 `e|E`, optional sign and digits, SHALL end before a following letter (so `1into` and `1e+1into` yield an `INTO`
@@ -97,6 +97,15 @@ Unterminated literals, quoted identifiers or comments SHALL be rejected. Matchin
 #### Scenario: PostgreSQL CALL is unchanged
 - **WHEN** the dialect is postgresql and the query is `CALL p()`
 - **THEN** this rule does not reject it
+
+#### Scenario: A column label stays accepted
+- **WHEN** the dialect is postgresql and the query is `SELECT 1 AS into`, `SELECT t.into FROM t` or
+  `SELECT xmlelement(name into)`
+- **THEN** the guard accepts it
+
+#### Scenario: Any other INTO is refused
+- **WHEN** a query of any dialect of the shared guard holds an `INTO` that is not a column label
+- **THEN** the guard refuses it before any connection is opened
 
 ### Requirement: Re-check in the session's escape mode before running
 Before running a stored query or the connection probe, the system SHALL re-run the guard after connecting, lexing in
