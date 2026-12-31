@@ -1,5 +1,6 @@
 // HEL-2293: what each provider of Settings > Connected accounts brings: its grant calls and its texts.
 
+import { GOOGLE_SHEETS_DISCONNECT_EFFECT } from "../../sources/googleSheets/googleSheetsDisconnectText";
 import { GOOGLE_SHEETS_GRANT_API } from "../../sources/googleSheets/googleSheetsGrantApi";
 import type { GoogleSheetsGrantStatus } from "../../sources/googleSheets/googleSheetsGrantService";
 import type { OAuthGrantApi, OAuthGrantStatus } from "../../sources/oauthGrant/useOAuthGrant";
@@ -46,8 +47,7 @@ export const GOOGLE_SHEETS_ACCOUNT: AccountProvider<GoogleSheetsGrantStatus> = {
   none: { connected: false },
   hasGrant: (grant) => grant.connected,
   statusText: () => "Google Sheets is connected.",
-  effect:
-    "Disconnecting removes Helio's access to your Google Sheets. Your Google Sheets sources stay, but they can't be read until you connect Google Sheets again. Rows already saved stay until you delete the pipeline or dataset that holds them.",
+  effect: GOOGLE_SHEETS_DISCONNECT_EFFECT,
   // A revoked Google grant is removed, so no grant here ever waits for a reconnect.
   reconnectHint: () => null,
 };

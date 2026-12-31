@@ -1,0 +1,676 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-before-switch-on/HEL-2331/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/google-sheets-before-switch-on/HEL-2331/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-before-switch-on/HEL-2331/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+00:11:56,114 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+00:11:56,115 |-INFO in ch.qos.logback.classic.util.ContextInitializer@7b278a99 - No custom configurators were discovered as a service.
+00:11:56,115 |-INFO in ch.qos.logback.classic.util.ContextInitializer@7b278a99 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+00:11:56,115 |-INFO in ch.qos.logback.classic.util.ContextInitializer@7b278a99 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+00:11:56,116 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+00:11:56,118 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/google-sheets-before-switch-on/HEL-2331/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+00:11:56,151 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+00:11:56,153 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@25f0dd23 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+00:11:56,153 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+00:11:56,156 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+00:11:56,157 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@25f0dd23 - value "plain" substituted for "${LOG_APPENDER}"
+00:11:56,157 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+00:11:56,157 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+00:11:56,157 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+00:11:56,167 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+00:11:56,178 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+00:11:56,178 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+00:11:56,178 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+00:11:56,178 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@25f0dd23 - value "INFO" substituted for "${LOG_LEVEL}"
+00:11:56,178 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+00:11:56,178 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@25f0dd23 - value "plain" substituted for "${LOG_APPENDER}"
+00:11:56,178 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+00:11:56,178 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@36ab69f0 - End of configuration.
+00:11:56,178 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@a80f923 - Registering current configuration as safe fallback point
+00:11:56,180 |-INFO in ch.qos.logback.classic.util.ContextInitializer@7b278a99 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 64 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+00:11:56.182 INFO  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] GoogleSheetsRefusalSpec:
+00:11:56.297 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+00:11:56.308 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+00:11:56.309 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+00:11:56.337 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+00:11:56.344 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+00:11:56.344 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+00:11:56.344 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:11:56.344 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+00:11:56.344 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+00:11:56.344 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:11:56.344 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+00:11:56.344 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:11:56.344 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epgprep16335955793162321753 ... ok
+00:11:56.344 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+00:11:56.344 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+00:11:56.351 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+00:11:56.362 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+00:11:56.368 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+00:11:56.369 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+00:11:56.430 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+00:11:56.622 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+00:11:56.627 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+00:11:56.627 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:11:56.627 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+00:11:56.627 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:11:56.627 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epgprep16335955793162321753 -l logfile start
+00:11:56.627 INFO  [initdb:pid(1972526)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+00:11:56.627 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - e6bd8433-42cd-40eb-8d6f-d5a34fe0339e initdb completed in 00:00:00.289
+00:11:56.630 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - e6bd8433-42cd-40eb-8d6f-d5a34fe0339e postmaster started as Process[pid=1972537, exitValue="not exited"] on port 41261.  Waiting up to PT10S for server startup to finish.
+00:11:56.646 INFO  [postgres:pid(1972537)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-31 00:11:56.646 PST [1972540] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+00:11:56.646 INFO  [postgres:pid(1972537)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 00:11:56.646 PST [1972540] LOG:  listening on IPv6 address "::1", port 41261
+00:11:56.646 INFO  [postgres:pid(1972537)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 00:11:56.646 PST [1972540] LOG:  listening on IPv4 address "127.0.0.1", port 41261
+00:11:56.646 INFO  [postgres:pid(1972537)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 00:11:56.646 PST [1972540] LOG:  listening on Unix socket "/tmp/.s.PGSQL.41261"
+00:11:56.647 INFO  [postgres:pid(1972537)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 00:11:56.647 PST [1972541] LOG:  database system was shut down at 2026-12-31 00:11:56 PST
+00:11:56.648 INFO  [postgres:pid(1972537)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 00:11:56.648 PST [1972540] LOG:  database system is ready to accept connections
+00:11:56.735 INFO  [postgres:pid(1972537)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+00:11:56.735 INFO  [postgres:pid(1972537)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+00:11:56.778 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - e6bd8433-42cd-40eb-8d6f-d5a34fe0339e postmaster startup finished in 00:00:00.148
+00:11:56.907 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:41261/postgres?user=postgres (PostgreSQL 14.10)
+00:11:56.949 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+00:11:56.952 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 170 migrations (execution time 00:00.030s)
+00:11:56.958 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+00:11:56.977 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+00:11:56.981 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+00:11:56.989 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+00:11:56.993 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+00:11:56.997 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+00:11:57.001 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+00:11:57.004 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+00:11:57.007 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+00:11:57.010 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+00:11:57.012 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+00:11:57.015 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+00:11:57.018 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+00:11:57.022 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+00:11:57.024 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+00:11:57.027 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+00:11:57.028 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+00:11:57.030 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+00:11:57.035 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+00:11:57.037 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+00:11:57.040 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+00:11:57.042 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+00:11:57.044 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+00:11:57.046 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+00:11:57.049 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+00:11:57.051 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+00:11:57.054 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+00:11:57.056 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+00:11:57.058 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+00:11:57.060 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+00:11:57.062 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+00:11:57.065 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+00:11:57.066 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+00:11:57.068 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+00:11:57.072 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+00:11:57.078 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+00:11:57.082 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+00:11:57.088 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+00:11:57.093 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+00:11:57.096 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+00:11:57.099 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+00:11:57.100 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+00:11:57.104 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+00:11:57.106 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+00:11:57.109 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+00:11:57.111 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+00:11:57.113 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+00:11:57.115 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+00:11:57.117 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+00:11:57.119 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+00:11:57.121 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+00:11:57.123 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+00:11:57.125 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+00:11:57.127 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+00:11:57.129 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+00:11:57.131 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+00:11:57.132 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+00:11:57.135 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+00:11:57.137 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+00:11:57.139 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+00:11:57.140 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+00:11:57.142 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+00:11:57.144 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+00:11:57.147 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+00:11:57.152 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+00:11:57.155 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+00:11:57.157 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+00:11:57.159 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+00:11:57.161 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+00:11:57.163 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+00:11:57.165 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+00:11:57.167 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+00:11:57.169 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+00:11:57.171 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+00:11:57.172 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+00:11:57.174 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+00:11:57.177 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+00:11:57.179 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+00:11:57.182 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+00:11:57.183 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+00:11:57.186 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+00:11:57.188 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+00:11:57.191 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+00:11:57.194 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+00:11:57.196 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+00:11:57.199 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+00:11:57.201 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+00:11:57.204 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+00:11:57.206 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+00:11:57.208 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+00:11:57.209 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+00:11:57.212 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+00:11:57.216 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+00:11:57.219 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+00:11:57.223 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+00:11:57.225 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+00:11:57.233 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+00:11:57.258 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+00:11:57.260 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+00:11:57.262 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+00:11:57.266 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+00:11:57.276 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+00:11:57.278 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+00:11:57.280 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+00:11:57.284 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+00:11:57.286 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+00:11:57.289 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+00:11:57.291 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+00:11:57.294 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+00:11:57.299 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+00:11:57.301 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+00:11:57.303 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+00:11:57.305 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+00:11:57.308 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+00:11:57.310 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+00:11:57.312 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+00:11:57.317 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+00:11:57.319 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+00:11:57.322 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+00:11:57.327 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+00:11:57.329 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+00:11:57.331 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+00:11:57.333 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+00:11:57.335 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+00:11:57.337 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+00:11:57.337 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+00:11:57.340 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+00:11:57.343 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+00:11:57.344 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+00:11:57.347 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+00:11:57.349 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+00:11:57.351 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+00:11:57.352 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+00:11:57.354 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+00:11:57.355 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+00:11:57.358 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+00:11:57.362 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+00:11:57.365 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+00:11:57.367 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+00:11:57.370 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+00:11:57.374 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+00:11:57.376 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+00:11:57.382 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+00:11:57.384 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+00:11:57.387 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+00:11:57.389 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+00:11:57.390 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+00:11:57.392 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+00:11:57.395 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+00:11:57.399 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+00:11:57.402 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+00:11:57.405 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+00:11:57.407 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+00:11:57.411 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+00:11:57.412 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+00:11:57.414 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+00:11:57.415 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+00:11:57.417 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+00:11:57.419 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+00:11:57.420 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+00:11:57.422 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+00:11:57.424 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+00:11:57.430 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+00:11:57.433 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+00:11:57.435 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+00:11:57.438 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+00:11:57.442 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+00:11:57.443 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+00:11:57.445 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+00:11:57.446 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+00:11:57.451 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "171 - add twitch source"
+00:11:57.455 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "172 - webhook incremental sync"
+00:11:57.459 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "173 - add webhook signing secrets"
+00:11:57.462 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "174 - delete unread node snapshots"
+00:11:57.466 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "175 - add snowflake source type"
+00:11:57.467 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "176 - webhook row keys"
+00:11:57.471 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "177 - add connector oauth sign in"
+00:11:57.476 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "178 - node snapshot versions"
+00:11:57.481 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 170 migrations to schema "public", now at version v178 (execution time 00:00.162s)
+00:11:57.485 INFO  [postgres:pid(1972537)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 00:11:57.484 PST [1972540] LOG:  received fast shutdown request
+00:11:57.485 INFO  [postgres:pid(1972537)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 00:11:57.484 PST [1972540] LOG:  aborting any active transactions
+00:11:57.585 INFO  [pg_ctl:pid(1972558)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+00:11:57.585 INFO  [pg_ctl:pid(1972558)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+00:11:57.585 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - e6bd8433-42cd-40eb-8d6f-d5a34fe0339e shut down postmaster in 00:00:00.102
+00:11:57.586 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/epgprep16335955793162321753
+00:11:57.636 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 66574f39-e50d-46e8-acf8-5154ba268d95 postmaster started as Process[pid=1972561, exitValue="not exited"] on port 44989.  Waiting up to PT10S for server startup to finish.
+00:11:57.653 INFO  [postgres:pid(1972561)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-31 00:11:57.653 PST [1972564] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+00:11:57.653 INFO  [postgres:pid(1972561)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 00:11:57.653 PST [1972564] LOG:  listening on IPv6 address "::1", port 44989
+00:11:57.653 INFO  [postgres:pid(1972561)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 00:11:57.653 PST [1972564] LOG:  listening on IPv4 address "127.0.0.1", port 44989
+00:11:57.653 INFO  [postgres:pid(1972561)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 00:11:57.653 PST [1972564] LOG:  listening on Unix socket "/tmp/.s.PGSQL.44989"
+00:11:57.654 INFO  [postgres:pid(1972561)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 00:11:57.654 PST [1972565] LOG:  database system was shut down at 2026-12-31 00:11:57 PST
+00:11:57.656 INFO  [postgres:pid(1972561)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 00:11:57.656 PST [1972564] LOG:  database system is ready to accept connections
+00:11:57.740 INFO  [postgres:pid(1972561)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+00:11:57.740 INFO  [postgres:pid(1972561)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+00:11:57.741 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 66574f39-e50d-46e8-acf8-5154ba268d95 postmaster startup finished in 00:00:00.105
+00:11:57.758 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:44989/postgres?user=postgres (PostgreSQL 14.10)
+00:11:57.774 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 170 migrations (execution time 00:00.011s)
+00:11:57.778 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": 178
+00:11:57.778 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+00:11:57.797 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+00:11:57.803 INFO  [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@305034fa
+00:11:57.804 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+00:11:57.808 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+00:11:57.810 INFO  [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@4d12d880
+00:11:57.810 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+00:11:58.576 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:11:58.582 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:11:58.613 WARN  [pool-1-thread-1] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:11:58.635 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:11:58.636 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:11:58.636 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:11:58.636 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] a read Google refuses, or whose header repeats a name
+00:11:58.991 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:11:58.991 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:11:58.992 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:11:58.994 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:11:58.994 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:11:58.994 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:11:58.994 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:00.079 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=fbbfdb6a-43ea-408b-8fa7-9c7030e3706a status=403
+00:12:00.157 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=fbbfdb6a-43ea-408b-8fa7-9c7030e3706a status=403
+00:12:00.280 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=fbbfdb6a-43ea-408b-8fa7-9c7030e3706a status=403
+00:12:00.281 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline efbdf486-6055-43b5-9514-cb772b9ed7ed, run 918d02f0-c37f-44b4-9594-a68b006a0342: source read refused: Source "Ledger 1": The Google account of the source's owner can't open this sheet. The source's owner can share the sheet with that account, or preview the source under Sources and reconnect Google Sheets with an account that can open it
+00:12:00.364 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=fbbfdb6a-43ea-408b-8fa7-9c7030e3706a status=403
+00:12:00.365 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.s.pipelines.PipelineRunService - previewStep failed for pipeline efbdf486-6055-43b5-9514-cb772b9ed7ed, step c794e938-5b3b-4f05-9fbf-4cf1e1884d3f: source read refused: Source "Ledger 1": The Google account of the source's owner can't open this sheet. The source's owner can share the sheet with that account, or preview the source under Sources and reconnect Google Sheets with an account that can open it
+00:12:00.480 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=fbbfdb6a-43ea-408b-8fa7-9c7030e3706a status=403
+00:12:00.480 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline efbdf486-6055-43b5-9514-cb772b9ed7ed, run cb767626-b7f5-4e97-879f-f164028ec199: source read refused: Source "Ledger 1": The Google account of the source's owner can't open this sheet. The source's owner can share the sheet with that account, or preview the source under Sources and reconnect Google Sheets with an account that can open it
+[info] - should end in its own fixed text on every surface (403)
+00:12:00.512 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:00.512 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:00.512 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:00.514 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:00.514 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:00.514 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:00.514 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:00.890 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=d7c81f61-0055-4510-8435-f4f93901d922 status=403
+00:12:00.890 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 8ef8738f-e945-4a0f-89fb-a3ed4c163119, run 4c10fc91-4b40-470b-a724-d2e018e3c858: source read refused: Source "Ledger 2": The Google account of the source's owner can't open this sheet. The source's owner can share the sheet with that account, or preview the source under Sources and reconnect Google Sheets with an account that can open it
+00:12:00.961 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=d7c81f61-0055-4510-8435-f4f93901d922 status=403
+00:12:00.961 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.s.pipelines.PipelineRunService - previewStep failed for pipeline 8ef8738f-e945-4a0f-89fb-a3ed4c163119, step f46e264b-72fd-4e1a-b0c2-b894fd471e3e: source read refused: Source "Ledger 2": The Google account of the source's owner can't open this sheet. The source's owner can share the sheet with that account, or preview the source under Sources and reconnect Google Sheets with an account that can open it
+00:12:01.049 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=d7c81f61-0055-4510-8435-f4f93901d922 status=403
+00:12:01.049 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 8ef8738f-e945-4a0f-89fb-a3ed4c163119, run 6583d6f4-eb0a-43b5-9508-d2a34c5c6bb4: source read refused: Source "Ledger 2": The Google account of the source's owner can't open this sheet. The source's owner can share the sheet with that account, or preview the source under Sources and reconnect Google Sheets with an account that can open it
+[info] - should tell the same to an editor of a shared pipeline (403)
+00:12:01.067 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:01.067 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:01.068 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:01.069 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:01.069 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:01.069 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:01.069 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:01.338 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=cecfb670-2d48-4ffa-b7f5-f99ae3da9151 status=403
+00:12:01.417 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=cecfb670-2d48-4ffa-b7f5-f99ae3da9151 status=403 contentType="json" excerpt=""
+00:12:01.420 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=cecfb670-2d48-4ffa-b7f5-f99ae3da9151 status=403
+00:12:01.487 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=cecfb670-2d48-4ffa-b7f5-f99ae3da9151 status=403
+[info] - should end in the same text on infer, a connection test and a create (403)
+00:12:01.506 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:01.507 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:01.507 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:01.508 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:01.508 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:01.508 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:01.508 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:01.783 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=84ea1d09-1671-4b0b-9dfc-be6f5cf6e33d status=404
+00:12:01.856 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=84ea1d09-1671-4b0b-9dfc-be6f5cf6e33d status=404
+00:12:01.927 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=84ea1d09-1671-4b0b-9dfc-be6f5cf6e33d status=404
+00:12:01.928 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 8428a358-a4a9-4765-92bc-368d1b79100f, run 3f46d343-2610-46a4-8b05-1856eb164748: source read refused: Source "Ledger 4": Google Sheets can't find this sheet; it may have been deleted. The source's owner can restore it in Google Drive, or choose another sheet in the source's settings, under Sources
+00:12:01.992 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=84ea1d09-1671-4b0b-9dfc-be6f5cf6e33d status=404
+00:12:01.992 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.s.pipelines.PipelineRunService - previewStep failed for pipeline 8428a358-a4a9-4765-92bc-368d1b79100f, step 2bbad01c-bbf8-4637-b088-4493c8ffc846: source read refused: Source "Ledger 4": Google Sheets can't find this sheet; it may have been deleted. The source's owner can restore it in Google Drive, or choose another sheet in the source's settings, under Sources
+00:12:02.066 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=84ea1d09-1671-4b0b-9dfc-be6f5cf6e33d status=404
+00:12:02.066 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 8428a358-a4a9-4765-92bc-368d1b79100f, run 9ed80fb4-edb7-41e3-b1da-4726f27b766e: source read refused: Source "Ledger 4": Google Sheets can't find this sheet; it may have been deleted. The source's owner can restore it in Google Drive, or choose another sheet in the source's settings, under Sources
+[info] - should end in its own fixed text on every surface (404)
+00:12:02.084 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:02.084 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:02.085 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:02.086 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:02.086 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:02.086 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:02.086 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:02.409 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=c7828dd3-c9ee-4eca-931a-0fee4548e46a status=404
+00:12:02.410 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 4b9098d7-8638-4c30-849e-f154e135ae01, run 351db2e9-9ddf-4aae-8628-eacc902e4ad8: source read refused: Source "Ledger 5": Google Sheets can't find this sheet; it may have been deleted. The source's owner can restore it in Google Drive, or choose another sheet in the source's settings, under Sources
+00:12:02.483 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=c7828dd3-c9ee-4eca-931a-0fee4548e46a status=404
+00:12:02.483 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.s.pipelines.PipelineRunService - previewStep failed for pipeline 4b9098d7-8638-4c30-849e-f154e135ae01, step 0e6314ba-7e46-44e5-b721-a446a64aba79: source read refused: Source "Ledger 5": Google Sheets can't find this sheet; it may have been deleted. The source's owner can restore it in Google Drive, or choose another sheet in the source's settings, under Sources
+00:12:02.566 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=c7828dd3-c9ee-4eca-931a-0fee4548e46a status=404
+00:12:02.566 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 4b9098d7-8638-4c30-849e-f154e135ae01, run 5e2afb7d-f53b-4648-8872-2bbff154bc07: source read refused: Source "Ledger 5": Google Sheets can't find this sheet; it may have been deleted. The source's owner can restore it in Google Drive, or choose another sheet in the source's settings, under Sources
+[info] - should tell the same to an editor of a shared pipeline (404)
+00:12:02.587 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:02.587 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:02.587 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:02.588 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:02.588 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:02.588 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:02.589 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:02.839 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=3cbce73c-f491-46a4-8358-e5ba8047ac48 status=404
+00:12:02.898 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=3cbce73c-f491-46a4-8358-e5ba8047ac48 status=404 contentType="json" excerpt=""
+00:12:02.899 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=3cbce73c-f491-46a4-8358-e5ba8047ac48 status=404
+00:12:02.973 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=3cbce73c-f491-46a4-8358-e5ba8047ac48 status=404
+[info] - should end in the same text on infer, a connection test and a create (404)
+00:12:02.987 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:02.987 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:02.988 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:02.989 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:02.989 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:02.989 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:02.989 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:03.238 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=4af7ef4f-220e-4722-b329-6df51a236c8c status=400
+00:12:03.307 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=4af7ef4f-220e-4722-b329-6df51a236c8c status=400
+00:12:03.369 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=4af7ef4f-220e-4722-b329-6df51a236c8c status=400
+00:12:03.369 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 7551d934-46c6-4bb3-90af-2d69a56fe3b4, run b29abe61-dc6a-493a-9a07-fa30856c84ce: source read refused: Source "Ledger 7": Google Sheets can't read this tab and range. The source's owner can check both in the source's settings, under Sources. An Excel file has to be saved as a Google Sheet first
+00:12:03.431 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=4af7ef4f-220e-4722-b329-6df51a236c8c status=400
+00:12:03.431 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.s.pipelines.PipelineRunService - previewStep failed for pipeline 7551d934-46c6-4bb3-90af-2d69a56fe3b4, step 8f74456f-7b46-4e3f-bddd-5e94ca155e27: source read refused: Source "Ledger 7": Google Sheets can't read this tab and range. The source's owner can check both in the source's settings, under Sources. An Excel file has to be saved as a Google Sheet first
+00:12:03.495 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=4af7ef4f-220e-4722-b329-6df51a236c8c status=400
+00:12:03.495 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 7551d934-46c6-4bb3-90af-2d69a56fe3b4, run 375976d0-f99f-46f3-b349-175b8375ff00: source read refused: Source "Ledger 7": Google Sheets can't read this tab and range. The source's owner can check both in the source's settings, under Sources. An Excel file has to be saved as a Google Sheet first
+[info] - should end in its own fixed text on every surface (400)
+00:12:03.511 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:03.511 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:03.512 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:03.513 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:03.513 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:03.513 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:03.513 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:03.825 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=91a4de83-5d9d-4f81-9a0f-a428dea75659 status=400
+00:12:03.825 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 12406a88-b522-4a32-9445-1f20ad125906, run a63efbb6-8014-49be-abe1-cdb11c0d4e6a: source read refused: Source "Ledger 8": Google Sheets can't read this tab and range. The source's owner can check both in the source's settings, under Sources. An Excel file has to be saved as a Google Sheet first
+00:12:03.889 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=91a4de83-5d9d-4f81-9a0f-a428dea75659 status=400
+00:12:03.889 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.s.pipelines.PipelineRunService - previewStep failed for pipeline 12406a88-b522-4a32-9445-1f20ad125906, step bdb14f54-d0e5-4522-bf30-7371c81c71bf: source read refused: Source "Ledger 8": Google Sheets can't read this tab and range. The source's owner can check both in the source's settings, under Sources. An Excel file has to be saved as a Google Sheet first
+00:12:03.955 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=91a4de83-5d9d-4f81-9a0f-a428dea75659 status=400
+00:12:03.955 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 12406a88-b522-4a32-9445-1f20ad125906, run 4bb8a69b-5bd6-4dda-9345-0741415c6d01: source read refused: Source "Ledger 8": Google Sheets can't read this tab and range. The source's owner can check both in the source's settings, under Sources. An Excel file has to be saved as a Google Sheet first
+[info] - should tell the same to an editor of a shared pipeline (400)
+00:12:03.969 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:03.970 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:03.970 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:03.971 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:03.971 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:03.971 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:03.971 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:04.234 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=ed8cd226-ce6f-4c0d-b0d2-cd3519435958 status=400
+00:12:04.291 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=ed8cd226-ce6f-4c0d-b0d2-cd3519435958 status=400 contentType="json" excerpt=""
+00:12:04.292 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=ed8cd226-ce6f-4c0d-b0d2-cd3519435958 status=400
+00:12:04.362 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=ed8cd226-ce6f-4c0d-b0d2-cd3519435958 status=400
+[info] - should end in the same text on infer, a connection test and a create (400)
+00:12:04.377 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:04.377 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:04.377 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:04.378 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:04.378 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:04.378 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:04.378 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:04.645 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - A header row was refused: The header cells 1 and 3 have the same name. Each column needs its own name
+00:12:04.720 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - A header row was refused: The header cells 1 and 3 have the same name. Each column needs its own name
+00:12:04.786 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - A header row was refused: The header cells 1 and 3 have the same name. Each column needs its own name
+00:12:04.786 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 19309053-3f45-42f6-b7e3-3ed0e45818da, run e268f397-c8e2-4263-8f50-05cdf271e153: source read refused: Source "Ledger 10": The header cells 1 and 3 have the same name. Each column needs its own name
+00:12:04.850 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - A header row was refused: The header cells 1 and 3 have the same name. Each column needs its own name
+00:12:04.850 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.s.pipelines.PipelineRunService - previewStep failed for pipeline 19309053-3f45-42f6-b7e3-3ed0e45818da, step 13064439-c168-48bc-bf4c-c6bc0c28da6e: source read refused: Source "Ledger 10": The header cells 1 and 3 have the same name. Each column needs its own name
+00:12:04.915 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - A header row was refused: The header cells 1 and 3 have the same name. Each column needs its own name
+00:12:04.915 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 19309053-3f45-42f6-b7e3-3ed0e45818da, run b8e9d895-e65f-42f2-8926-ad646159906b: source read refused: Source "Ledger 10": The header cells 1 and 3 have the same name. Each column needs its own name
+[info] - should end in its own fixed text on every surface (dupHeader)
+00:12:04.930 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:04.930 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:04.931 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:04.932 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:04.932 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:04.932 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:04.932 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:05.282 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - A header row was refused: The header cells 1 and 3 have the same name. Each column needs its own name
+00:12:05.282 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline b298b725-eac9-455a-8443-14918dc611b3, run 11a6cde8-39e3-4ac4-b335-9ecbc8ea2acb: source read refused: Source "Ledger 11": The header cells 1 and 3 have the same name. Each column needs its own name
+00:12:05.344 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - A header row was refused: The header cells 1 and 3 have the same name. Each column needs its own name
+00:12:05.344 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.s.pipelines.PipelineRunService - previewStep failed for pipeline b298b725-eac9-455a-8443-14918dc611b3, step 4e36586d-6fb2-4dc1-9e25-3fe94906f33e: source read refused: Source "Ledger 11": The header cells 1 and 3 have the same name. Each column needs its own name
+00:12:05.409 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - A header row was refused: The header cells 1 and 3 have the same name. Each column needs its own name
+00:12:05.409 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline b298b725-eac9-455a-8443-14918dc611b3, run d8fd298c-fb89-4ee4-b790-d9542a73f954: source read refused: Source "Ledger 11": The header cells 1 and 3 have the same name. Each column needs its own name
+[info] - should tell the same to an editor of a shared pipeline (dupHeader)
+00:12:05.423 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:05.423 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:05.424 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:05.425 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:05.425 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:05.425 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:05.425 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:05.679 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - A header row was refused: The header cells 1 and 3 have the same name. Each column needs its own name
+00:12:05.811 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - A header row was refused: The header cells 1 and 3 have the same name. Each column needs its own name
+[info] - should end in the same text on infer, a connection test and a create (dupHeader)
+[info] a read Google is too busy for
+00:12:05.831 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:05.831 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:05.832 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:05.833 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:05.833 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:05.833 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:05.833 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.078 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=63c40ed7-0626-4175-82c2-1fe277bedb08 status=429
+00:12:06.142 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=63c40ed7-0626-4175-82c2-1fe277bedb08 status=429 contentType="json" excerpt=""
+00:12:06.143 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=63c40ed7-0626-4175-82c2-1fe277bedb08 status=429
+00:12:06.200 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=63c40ed7-0626-4175-82c2-1fe277bedb08 status=429
+[info] - should end in the busy text on infer, a connection test and a create, after one request each
+[info] the server log of a refused read
+00:12:06.212 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.212 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.213 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:06.214 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.214 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.214 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.214 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.436 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=998a71c0-6c12-4c2e-a6b2-d3c92e51fa8e status=400
+00:12:06.506 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=998a71c0-6c12-4c2e-a6b2-d3c92e51fa8e status=400 contentType="json" excerpt=""
+00:12:06.507 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=998a71c0-6c12-4c2e-a6b2-d3c92e51fa8e status=400
+[info] - should name the Connector and Google's 400 once, and nothing a text may not hold, a connection test included
+00:12:06.519 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.519 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.520 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:06.521 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.521 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.521 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.521 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.752 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=477d50c3-5fac-43ea-b465-b66c69297c63 status=401
+00:12:06.824 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=477d50c3-5fac-43ea-b465-b66c69297c63 status=401 contentType="json" excerpt=""
+00:12:06.825 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=477d50c3-5fac-43ea-b465-b66c69297c63 status=401
+[info] - should name the Connector and Google's 401 once, and nothing a text may not hold, a connection test included
+00:12:06.838 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.838 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.839 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:06.839 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.839 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.839 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:06.840 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.065 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=d1f0416f-3443-4616-a831-b7e5c50b77f6 status=403
+00:12:07.130 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=d1f0416f-3443-4616-a831-b7e5c50b77f6 status=403 contentType="json" excerpt=""
+00:12:07.130 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=d1f0416f-3443-4616-a831-b7e5c50b77f6 status=403
+[info] - should name the Connector and Google's 403 once, and nothing a text may not hold, a connection test included
+00:12:07.141 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.142 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.142 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:07.143 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.143 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.143 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.143 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.357 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=62e986e5-ee3e-497f-8c9f-d8a662f63790 status=404
+00:12:07.424 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=62e986e5-ee3e-497f-8c9f-d8a662f63790 status=404 contentType="json" excerpt=""
+00:12:07.424 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=62e986e5-ee3e-497f-8c9f-d8a662f63790 status=404
+[info] - should name the Connector and Google's 404 once, and nothing a text may not hold, a connection test included
+00:12:07.435 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.435 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.436 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:07.437 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.437 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.437 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.437 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.645 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=d91e4647-4a91-4f18-a9b6-7bb4e91e0329 status=429
+00:12:07.698 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=d91e4647-4a91-4f18-a9b6-7bb4e91e0329 status=429 contentType="json" excerpt=""
+00:12:07.698 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=d91e4647-4a91-4f18-a9b6-7bb4e91e0329 status=429
+[info] - should name the Connector and Google's 429 once, and nothing a text may not hold, a connection test included
+00:12:07.708 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.708 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.709 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:07.710 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.710 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.710 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.710 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.916 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=518c1dd2-9417-455e-bbd7-2ee24d6954ab status=500
+00:12:07.970 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=518c1dd2-9417-455e-bbd7-2ee24d6954ab status=500 contentType="json" excerpt=""
+00:12:07.970 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=518c1dd2-9417-455e-bbd7-2ee24d6954ab status=500
+[info] - should name the Connector and Google's 500 once, and nothing a text may not hold, a connection test included
+00:12:07.981 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.981 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.981 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:07.982 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.982 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.982 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:07.982 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:08.188 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - A header row was refused: The header cells 1 and 3 have the same name. Each column needs its own name
+[info] - should say which header cells repeat, without the name
+[info] the grant status after Google answered 401
+00:12:08.200 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:08.200 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:08.201 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:08.202 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:08.202 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:08.202 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:08.202 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.186 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=8a379630-0c68-4535-b4a5-6b6923074b01 status=401
+[info] - should read as not connected when the refresh says the grant is revoked
+00:12:09.248 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.248 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.249 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:09.250 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.250 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.250 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.250 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.458 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=01ceb7b4-0268-4e26-8d35-665b102b635e status=401
+[info] - should stay connected, with the new token stored, when the refresh works
+00:12:09.524 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.524 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.524 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:09.525 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.525 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.525 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.525 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.733 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=e5c28dc3-0ec4-4da5-a27e-b5640151ad3d status=401
+[info] - should leave a grant that replaced the refused token alone
+[info] the check of a refused token
+00:12:09.791 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.791 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.792 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:09.793 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.793 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.793 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:09.793 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.058 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-28] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=da0d0956-0bb8-4267-a84b-fb17b3a45c16 status=401 contentType="json" excerpt=""
+00:12:10.058 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=da0d0956-0bb8-4267-a84b-fb17b3a45c16 status=401
+00:12:10.058 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-26] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=da0d0956-0bb8-4267-a84b-fb17b3a45c16 status=401 contentType="json" excerpt=""
+00:12:10.058 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=da0d0956-0bb8-4267-a84b-fb17b3a45c16 status=401 contentType="json" excerpt=""
+00:12:10.058 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=da0d0956-0bb8-4267-a84b-fb17b3a45c16 status=401
+00:12:10.058 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=da0d0956-0bb8-4267-a84b-fb17b3a45c16 status=401
+00:12:10.058 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-28] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=da0d0956-0bb8-4267-a84b-fb17b3a45c16 status=401
+00:12:10.058 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=da0d0956-0bb8-4267-a84b-fb17b3a45c16 status=401
+00:12:10.058 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-26] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=da0d0956-0bb8-4267-a84b-fb17b3a45c16 status=401
+[info] - should start one refresh for many reads refused at the same moment
+00:12:10.122 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.122 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.123 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:10.124 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.124 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.124 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.124 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.496 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.496 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.496 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:10.497 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.497 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.497 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.497 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.550 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=4ac2c03a-27fc-4965-80b8-d5d46c04504c status=401
+[info] - should hold up neither the refused read nor another source's read that needs the same permit
+00:12:10.625 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.625 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.626 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:10.626 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.626 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.626 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.627 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:10.836 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-40] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=a64a55c5-a48c-4aae-949b-575b6080a41f status=401
+00:12:10.895 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-27] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=a64a55c5-a48c-4aae-949b-575b6080a41f status=401
+00:12:10.945 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-27] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=a64a55c5-a48c-4aae-949b-575b6080a41f status=401
+00:12:10.992 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=a64a55c5-a48c-4aae-949b-575b6080a41f status=401
+00:12:11.041 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=a64a55c5-a48c-4aae-949b-575b6080a41f status=401
+[info] - should start one refresh in 10 minutes while Google keeps refusing the refreshed tokens *** FAILED ***
+[info]   The code passed to eventually never returned normally. Attempted 506 times over 10.00980977 seconds. Last failure message: 1 was not equal to 2. (GoogleSheetsRefusalSpec.scala:225)
+00:12:21.065 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:21.065 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:21.066 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:21.067 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:21.067 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:21.067 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:21.067 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:21.277 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-41] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=8b4bf8c0-8f37-495e-ac8a-cdf241584357 status=401
+00:12:21.279 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-41] c.h.s.g.GoogleSheetsTokenProvider - Google Sheets token refresh failed (com.helio.services.googlesheets.GoogleTokenException)
+00:12:21.329 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-26] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=8b4bf8c0-8f37-495e-ac8a-cdf241584357 status=401
+00:12:21.376 WARN  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-41] c.h.d.c.RestApiConnectorDriver - Google Sheets refused a read: connector=8b4bf8c0-8f37-495e-ac8a-cdf241584357 status=401
+[info] - should wait the same 10 minutes after a check that failed or threw *** FAILED ***
+[info]   The code passed to eventually never returned normally. Attempted 506 times over 10.004236982 seconds. Last failure message: 1 was not equal to 2. (GoogleSheetsRefusalSpec.scala:245)
+[info] a read while the flag is off
+00:12:31.391 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:31.391 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:31.392 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:31.393 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:31.393 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:31.393 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:31.393 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:31.578 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+00:12:31.578 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+00:12:31.579 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+00:12:31.580 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:31.580 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:31.580 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+00:12:31.580 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsRefusalSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should be refused at the route before Google is asked
+00:12:31.815 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
+00:12:31.816 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
+00:12:31.816 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+00:12:31.817 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+00:12:31.818 INFO  [postgres:pid(1972561)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 00:12:31.818 PST [1972564] LOG:  received fast shutdown request
+00:12:31.818 INFO  [postgres:pid(1972561)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 00:12:31.818 PST [1972564] LOG:  aborting any active transactions
+00:12:31.919 INFO  [pg_ctl:pid(1973661)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+00:12:31.919 INFO  [pg_ctl:pid(1973661)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+00:12:31.919 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 66574f39-e50d-46e8-acf8-5154ba268d95 shut down postmaster in 00:00:00.102
+00:12:31.966 INFO  [com-helio-api-routes-googlesheets-GoogleSheetsRefusalSpec-pekko.actor.default-dispatcher-30] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 36 seconds, 407 milliseconds.
+[info] Total number of tests run: 28
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 26, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.googlesheets.GoogleSheetsRefusalSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 38 s, cache 92%, 26 disk cache hits, 2 onsite tasks

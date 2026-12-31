@@ -4,6 +4,7 @@ import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, Pipel
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.googlesheets.GoogleTokenException
 import com.helio.services.pipelines.PipelineSchedulerService
+import com.helio.testsupport.FakeRetryTiming
 import org.apache.pekko.http.scaladsl.model._
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -19,6 +20,7 @@ class GoogleSheetsReadMessageSpec extends AnyWordSpec with Matchers with GoogleS
 
   private val Unavailable = "Google Sheets is unavailable right now; try again shortly"
   private val EmptyHeader = "The header cell 2 is empty"
+  private val TooMany     = "Google Sheets is getting too many requests right now; try again in a few minutes"
 
   // ---- causes: each leaves the world so that the NEXT read fails that way ----
 
@@ -73,6 +75,20 @@ class GoogleSheetsReadMessageSpec extends AnyWordSpec with Matchers with GoogleS
       summary("sample", send(HttpMethods.GET, s"/api/data-sources/${r.sourceId}/sample"), Unavailable) shouldBe "sample: 503 retry-after=10 message"
     }
 
+    Seq("500", "503").foreach { status =>
+      s"answer 503 with Retry-After when Google answers a read with $status" in {
+        everySurface(rig(), Unavailable, 503)(_ => sheetsMode = status)
+      }
+    }
+
+    "say Google is getting too many requests when it answers 429, after the retries of an engine read" in {
+      val r      = rig()
+      val timing = new FakeRetryTiming
+      serve(readRoutes(retryTiming = Some(timing.timing)))
+      val sent = Map("preview" -> 1, "refresh" -> 1, "dry run" -> 4, "step preview" -> 4, "run" -> 4)
+      everySurface(r, TooMany, 503, sent = sent)(_ => sheetsMode = "429")
+    }
+
     "name the empty header cell" in {
       everySurface(rig(), EmptyHeader, 422)(_ => emptyHeaderCell())
     }
@@ -105,10 +121,11 @@ class GoogleSheetsReadMessageSpec extends AnyWordSpec with Matchers with GoogleS
 
     "keep a refusal that quotes Google out of a run" in {
       val r = rig()
-      sheetsMode = "500"
+      // HEL-2331: a 429 and a 5xx have fixed texts now, so this uses a status that still quotes the reply.
+      sheetsMode = "409"
       val preview = send(HttpMethods.GET, s"/api/sources/${r.sourceId}/preview")
       preview.status shouldBe 502
-      preview.body should include("HTTP 500")
+      preview.body should include("HTTP 409")
       preview.body should not include StubGoogleTokenClient.AccessToken1
       val run = send(HttpMethods.POST, s"/api/pipelines/${r.pipelineId}/run")
       field(run, "message") shouldBe "Pipeline execution failed"

@@ -60,6 +60,13 @@ final class StubGoogleTokenClient(redirectUri: String)(implicit sys: ActorSystem
 
   val exchangeCalls = new ConcurrentLinkedQueue[(String, String)]()
   val refreshCalls  = new ConcurrentLinkedQueue[String]()
+  val revokeCalls   = new ConcurrentLinkedQueue[String]()
+  @volatile var onRevoke: String => Future[Boolean] = _ => Future.successful(true)
+
+  override protected def revokeImpl(refreshToken: String): Future[Boolean] = {
+    revokeCalls.add(refreshToken)
+    onRevoke(refreshToken)
+  }
 
   @volatile var onExchange: (String, String) => Future[GoogleTokenGrant] = StubGoogleTokenClient.defaultExchange
   @volatile var onRefresh: String => Future[GoogleTokenGrant]            = StubGoogleTokenClient.defaultRefresh
@@ -77,6 +84,8 @@ final class StubGoogleTokenClient(redirectUri: String)(implicit sys: ActorSystem
   def reset(): Unit = {
     exchangeCalls.clear()
     refreshCalls.clear()
+    revokeCalls.clear()
+    onRevoke = _ => Future.successful(true)
     onExchange = StubGoogleTokenClient.defaultExchange
     onRefresh  = StubGoogleTokenClient.defaultRefresh
   }
@@ -287,6 +296,9 @@ trait GoogleSheetsGrantFixture extends HelioRouteTest with BeforeAndAfterAll { t
   protected def statesCount(): Int       = count(sql"SELECT COUNT(*) FROM google_sheets_grant_states".as[Int].head)
   protected def grantsCount(): Int       = count(sql"SELECT COUNT(*) FROM google_sheets_grants".as[Int].head)
   protected def credentialsCount(): Int  = count(sql"SELECT COUNT(*) FROM connector_credentials".as[Int].head)
+  /** HEL-2331: makes a stored grant older than the 10 minutes in which a refused token is not checked again. */
+  protected def ageGrant(userId: String = userIdA): Unit =
+    require(count(sqlu"UPDATE google_sheets_grants SET updated_at = now() - interval '11 minutes' WHERE user_id = $userId::uuid") == 1)
   protected def sheetsCredentialNames(userId: String): Seq[String] =
     await(ctx.withSystemContext(
       sql"SELECT name FROM connector_credentials WHERE user_id = $userId::uuid AND name LIKE 'google-sheets:%' ORDER BY name".as[String]

@@ -2,6 +2,7 @@ package com.helio.services.googlesheets
 
 import com.helio.domain.model.UserId
 import com.helio.domain.util.Clock
+import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import com.helio.infrastructure.persistence.googlesheets.{GoogleSheetsGrant, GoogleSheetsGrantRepository, GoogleSheetsGrantStateRepository, GrantStoreOutcome}
 import org.slf4j.LoggerFactory
 
@@ -24,6 +25,7 @@ class GoogleSheetsGrantService(
     config: Option[GoogleSheetsOAuthConfig],
     states: GoogleSheetsGrantStateRepository,
     grants: GoogleSheetsGrantRepository,
+    credentials: ConnectorCredentialRepository,
     tokenClient: GoogleTokenClient,
     clock: Clock
 )(implicit ec: ExecutionContext) {
@@ -104,7 +106,29 @@ class GoogleSheetsGrantService(
 
   def status(userId: UserId): Future[Option[GoogleSheetsGrant]] = grants.find(userId)
 
-  def disconnect(userId: UserId): Future[Unit] = grants.remove(userId).map(_ => ())
+  /** HEL-2331: removes Helio's copy, then asks Google to end the access. `true` when nothing is left to end at Google. Helio's copy goes
+   *  first, so a slow or failing Google can neither keep it nor fail the call; a database failure is an error and Google is not asked. */
+  def disconnect(userId: UserId): Future[Boolean] = disconnect(userId, attemptsLeft = 3)
+
+  private def disconnect(userId: UserId, attemptsLeft: Int): Future[Boolean] =
+    grants.find(userId).flatMap {
+      case None => Future.successful(true)
+      case Some(grant) =>
+        refreshTokenOf(userId, grant).flatMap { token =>
+          // Only the grant whose token was read is removed, so the token sent to Google is the one of the removed grant.
+          grants.removeIfRefreshCredential(userId, grant.refreshCredentialId).flatMap {
+            case true                      => token.fold(Future.successful(false))(tokenClient.revoke)
+            case false if attemptsLeft > 1 => disconnect(userId, attemptsLeft - 1)
+            case false                     => grants.remove(userId).map(_ => false)
+          }
+        }
+    }
+
+  private def refreshTokenOf(userId: UserId, grant: GoogleSheetsGrant): Future[Option[String]] =
+    credentials.decryptForUse(grant.refreshCredentialId, userId).recover { case NonFatal(e) =>
+      log.warn("Google Sheets refresh token could not be read at disconnect ({})", e.getClass.getName)
+      None
+    }
 
   private def describe(e: Throwable): String = e match {
     case g: GoogleTokenException => s"status ${g.status}${g.errorCode.fold("")(c => s", error $c")}"

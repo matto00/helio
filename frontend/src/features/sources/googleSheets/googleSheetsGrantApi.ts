@@ -3,6 +3,7 @@
 
 import type { OAuthGrantApi } from "../oauthGrant/useOAuthGrant";
 import { redirectToGoogle } from "./externalRedirect";
+import { GOOGLE_SHEETS_UNCONFIRMED_END } from "./googleSheetsDisconnectText";
 import {
   GoogleSheetsGrantStartError,
   disconnectGoogleSheetsGrant,
@@ -14,7 +15,8 @@ import {
 export const GOOGLE_SHEETS_GRANT_API: OAuthGrantApi<GoogleSheetsGrantStatus> = {
   getStatus: () => getGoogleSheetsGrantStatus(),
   start: () => startGoogleSheetsGrant(),
-  disconnect: () => disconnectGoogleSheetsGrant(),
+  disconnect: () =>
+    disconnectGoogleSheetsGrant().then((ended) => (ended ? null : GOOGLE_SHEETS_UNCONFIRMED_END)),
   redirect: (url) => redirectToGoogle(url),
   isUnavailable: (err) =>
     err instanceof GoogleSheetsGrantStartError && err.reason === "unavailable",

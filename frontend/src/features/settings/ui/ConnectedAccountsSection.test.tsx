@@ -23,8 +23,11 @@ const sheets = jest.mocked(sheetsService);
 const twitch = jest.mocked(twitchService);
 const twitchNone = { connected: false, reconnectNeeded: false };
 const twitchUsable = { connected: true, reconnectNeeded: false, login: "streamer_one" };
-const EFFECT =
-  "Disconnecting removes Helio's access to your Google Sheets. Your Google Sheets sources stay, but they can't be read until you connect Google Sheets again. Rows already saved stay until you delete the pipeline or dataset that holds them.";
+const NOTE =
+  "If you disconnect, other Helio accounts that use the same Google account lose access to Google Sheets too and must reconnect.";
+const EFFECT = `Disconnecting removes Helio's access to your Google Sheets. ${NOTE} Your Google Sheets sources stay, but they can't be read until you connect Google Sheets again. Rows already saved stay until you delete the pipeline or dataset that holds them.`;
+const UNCONFIRMED =
+  "Helio deleted its copy of the access, but Google did not confirm that it ended. You can remove Helio in your Google Account, among the apps connected to it.";
 const OFF =
   "Google Sheets is turned off for your account, so you can't connect again until it is back on.";
 
@@ -71,7 +74,7 @@ const httpError = (status: number) =>
 beforeEach(() => {
   jest.clearAllMocks();
   sheets.getGoogleSheetsGrantStatus.mockResolvedValue({ connected: true });
-  sheets.disconnectGoogleSheetsGrant.mockResolvedValue(undefined);
+  sheets.disconnectGoogleSheetsGrant.mockResolvedValue(true);
   twitch.getTwitchGrantStatus.mockResolvedValue(twitchNone);
   twitch.disconnectTwitchGrant.mockResolvedValue(undefined);
 });
@@ -117,6 +120,21 @@ describe("ConnectedAccountsSection", () => {
     expect(sheets.disconnectGoogleSheetsGrant).toHaveBeenCalledTimes(1);
     expect(twitch.disconnectTwitchGrant).not.toHaveBeenCalled();
     expect(screen.getByText("Connected as streamer_one.")).toBeInTheDocument();
+    // A confirmed end at Google adds nothing, and the sentence about other accounts is the Google Sheets row's alone.
+    expect(screen.queryByText(UNCONFIRMED, { exact: false })).not.toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Twitch" })).not.toHaveTextContent(NOTE);
+  });
+
+  it("says in the focused status that Google did not confirm the end of the access", async () => {
+    sheets.disconnectGoogleSheetsGrant.mockResolvedValue(false);
+    renderSection();
+    await screen.findByText("Google Sheets is connected.");
+    fireEvent.click(screen.getByRole("button", { name: "Disconnect" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm disconnect Google Sheets" }));
+    const done = await screen.findByText(UNCONFIRMED, { exact: false });
+    expect(done).toHaveTextContent(`Google Sheets is disconnected. ${UNCONFIRMED}`);
+    expect(done).toHaveAttribute("role", "status");
+    await waitFor(() => expect(done).toHaveFocus());
   });
 
   it("says a failed disconnect", async () => {

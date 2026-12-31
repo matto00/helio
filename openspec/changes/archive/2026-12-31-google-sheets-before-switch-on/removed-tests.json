@@ -1,0 +1,15 @@
+[
+  {
+    "removed": [
+      {
+        "file": "backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsRefusalSpec.scala",
+        "title": "check again on the next refused read after a check that failed or threw"
+      }
+    ],
+    "survivor": {
+      "file": "backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsRefusalSpec.scala",
+      "title": "wait the same 10 minutes after a check that failed or threw"
+    },
+    "fault": "A finished check left in GoogleSheetsTokenProvider's in-process map (checks.remove deleted), so no later refused read can start a check, turns it red: mutation-check-kept.txt. The old title's 'on the next refused read' is the behaviour this change ends on purpose (design D2)."
+  }
+]

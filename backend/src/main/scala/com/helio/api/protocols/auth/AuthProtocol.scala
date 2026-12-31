@@ -80,6 +80,9 @@ final case class GoogleOAuthStartResponse(authorizationUrl: String)
 /** HEL-492: `GET /api/google-sheets/oauth`. `{connected: false}` or, once connected, the granted scopes and timestamps (absent
  *  fields are omitted). Never a token. Contract: `schemas/auth/google-sheets-grant-status-response.schema.json`. */
 final case class GoogleSheetsGrantStatusResponse(connected: Boolean, scopes: Option[Vector[String]], grantedAt: Option[String], updatedAt: Option[String])
+/** HEL-2331: `DELETE /api/google-sheets/oauth` when Google did not confirm that the access ended (`204`, with no body, when it did).
+ *  Contract: `schemas/auth/google-sheets-disconnect-response.schema.json`. */
+final case class GoogleSheetsDisconnectResponse(endedAtGoogle: Boolean)
 /** HEL-2257: the body of `POST /api/twitch/oauth/start`. Contract: `schemas/auth/twitch-oauth-start-response.schema.json`. */
 final case class TwitchOAuthStartResponse(authorizationUrl: String)
 /** HEL-2257: `GET /api/twitch/oauth`. `reconnectNeeded` keeps the channel's login so the form can say which account. Absent fields are omitted;
@@ -128,6 +131,7 @@ trait AuthProtocol extends SprayJsonSupport with DefaultJsonProtocol {
   implicit val authErrorResponseFormat: RootJsonFormat[AuthErrorResponse] = jsonFormat2(AuthErrorResponse.apply)
   implicit val googleOAuthStartResponseFormat: RootJsonFormat[GoogleOAuthStartResponse] = jsonFormat1(GoogleOAuthStartResponse.apply)
   implicit val googleSheetsGrantStatusResponseFormat: RootJsonFormat[GoogleSheetsGrantStatusResponse] = jsonFormat4(GoogleSheetsGrantStatusResponse.apply)
+  implicit val googleSheetsDisconnectResponseFormat: RootJsonFormat[GoogleSheetsDisconnectResponse]   = jsonFormat1(GoogleSheetsDisconnectResponse.apply)
 
   implicit val twitchOAuthStartResponseFormat: RootJsonFormat[TwitchOAuthStartResponse] = jsonFormat1(TwitchOAuthStartResponse.apply)
   implicit val twitchGrantStatusResponseFormat: RootJsonFormat[TwitchGrantStatusResponse] = jsonFormat6(TwitchGrantStatusResponse.apply)

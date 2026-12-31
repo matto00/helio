@@ -16,6 +16,9 @@ function grant(over: Partial<GoogleSheetsGrant>): GoogleSheetsGrant {
   };
 }
 
+const NOTE =
+  "If you disconnect, other Helio accounts that use the same Google account lose access to Google Sheets too and must reconnect.";
+
 describe("GoogleSheetsGrantPanel", () => {
   it("offers Connect when there is no grant, and Connect starts the flow", () => {
     const onConnect = jest.fn();
@@ -63,6 +66,32 @@ describe("GoogleSheetsGrantPanel", () => {
     expect(screen.queryByText("Google Sheets is connected.")).toBeNull();
     expect(screen.getByRole("button", { name: "Reconnect Google Sheets" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Disconnect" })).toBeTruthy();
+  });
+
+  it.each([false, true])(
+    "says beside Disconnect that other Helio accounts must reconnect (Reconnect shown: %s)",
+    (showReconnect) => {
+      render(
+        <GoogleSheetsGrantPanel
+          grant={grant({ status: "connected" })}
+          onConnect={jest.fn()}
+          showReconnect={showReconnect}
+        />,
+      );
+      expect(screen.getByRole("button", { name: "Disconnect" })).toBeTruthy();
+      expect(screen.getByText(NOTE)).toBeTruthy();
+    },
+  );
+
+  it("does not say it where there is no Disconnect, and shows what the disconnect said", () => {
+    render(
+      <GoogleSheetsGrantPanel
+        grant={grant({ notice: "What the disconnect said." })}
+        onConnect={jest.fn()}
+      />,
+    );
+    expect(screen.queryByText(NOTE)).toBeNull();
+    expect(screen.getByText("What the disconnect said.")).toBeTruthy();
   });
 
   it("moves focus inside the panel when Connect answers not-available (the pressed button is removed)", () => {

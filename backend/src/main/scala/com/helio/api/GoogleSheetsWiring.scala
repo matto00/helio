@@ -56,7 +56,7 @@ private[api] final class GoogleSheetsWiring(
   val tokenProvider: GoogleSheetsTokenProvider =
     settings.tokenProvider.getOrElse(new GoogleSheetsTokenProvider(grants, credentials, tokenClient, settings.clock)(ec))
 
-  private val service = new GoogleSheetsGrantService(config, states, grants, tokenClient, settings.clock)(ec)
+  private val service = new GoogleSheetsGrantService(config, states, grants, credentials, tokenClient, settings.clock)(ec)
 
   val routes = new GoogleSheetsOAuthRoutes(service, appOrigin, featureGate)
 }

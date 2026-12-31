@@ -43,20 +43,37 @@ because Google's product icons need an approval form). Its tile opens `GoogleShe
 6. Errors: an `oauth2` read's upstream error text has the access token replaced (`RestTokenRedaction`).
    HEL-2266: every fixed text a Sheets read can end with is written in `GoogleSheetsMessages` (matched whole by
    `SourceReadLimits.isLimitError`, so a run, a dry run and a step preview show it as written; `GoogleSheetsMessagesSpec`
-   fails for a sentence written in the producer files it scans, not anywhere: add a new producer file to its list). A direct read answers `503` with `Retry-After` for "unavailable right now" and `422`
+   fails for a sentence written in the producer files it scans, not anywhere: add a new producer file to its list). A direct read
+   answers `503` with `Retry-After` for "unavailable right now" and "too many requests" and `422`
    for the rest; the header-row shape texts are the same for a plain REST source with `rowShape` `header_row`, the repeated-header
    one included (it names cell positions, never the name). Google's `401`, `403`, `404` and `400` to a read or connection test end in
    the reconnect, no-access, not-found and tab-or-range texts (HEL-2313), after one request: `RestSignInRepeat` reads the status the
-   mark of `RestSignIn` kept on the request, never the reply's text. `429` and `5xx` quote Google, so they stay out of a run's error.
+   mark of `RestSignIn` kept on the request, never the reply's text. A `429` ends in the too-many-requests text and a `5xx` in the
+   unavailable one (HEL-2331). A `5xx` is not retried. A `429` is retried by the engine's reads (run, dry run, sample, step and
+   Output previews) under the source's rate-limit settings (`rest-source-rate-limit`; up to 4 requests by default), so the text
+   appears once the retries are used up, or at once when Google asks for a longer wait than they allow; preview, refresh, infer,
+   connection test and create send one request.
    With the reply gone, the server log keeps the causes apart: one `WARN` per refused read
    (`Google Sheets refused a read: connector=<id> status=<status>`) or refused header row
    (`A header row was refused: <text>`), and a connection test of an `oauth2` Connector logs no excerpt of the reply.
    After a `401` the grant is checked (HEL-2293, `ConnectorTokenSource.refused`): if it still holds the refused access token it
-   is refreshed, so a revoked grant is removed and soon stops reading as connected. The read does NOT wait: it runs inside its
+   is refreshed, so a revoked grant is removed and stops reading as connected. The read does NOT wait: it runs inside its
    large-read permit, slot and rows claim, so a wait would hold up other sources. One check runs at a time per user on a server,
-   so a burst of refused reads sends Google one request.
+   so a burst of refused reads sends Google one request. HEL-2331: a check refreshes at most once per user in 10 minutes, on all
+   instances together and whatever the refresh's outcome (`GoogleSheetsGrantRepository.claimRefusalCheck`, one conditional
+   `UPDATE` of `updated_at`, judged by the database clock). A grant stored or refreshed less than 10 minutes ago is therefore not
+   checked: the read still ends in the reconnect text, and the status reads connected until a refused read after those 10
+   minutes, or until the token expires. A refresh of an expired token is not limited.
    The source's page offers Reconnect when a failed read's text holds "reconnect Google Sheets": only `Reconnect` and `NoAccess`
    may hold those words (`GoogleSheetsMessagesSpec`).
+7. Disconnect (HEL-2331): `DELETE /api/google-sheets/oauth` removes Helio's grant and tokens first, then asks Google to revoke
+   the removed grant's refresh token (`GoogleSheetsGrantService.disconnect`, `GoogleTokenClient.revoke`: form body only, a
+   5 second limit, a connection pool of its own, no retry, the address derived from the token endpoint). Google ends the access
+   for Helio's whole Cloud project, so other Helio accounts on the same Google account lose it too and must reconnect; the
+   sentence beside every Disconnect button says so. "Sign in with Google" uses the same client, so the next sign-in may ask
+   for consent again; login stores no Google token, so nothing breaks. `204` when Google confirmed or there was nothing to end,
+   else `200 {"endedAtGoogle": false}`, and the UI then says where to remove Helio at Google. A reconnect does not revoke the
+   grant it replaces.
 
 Background on the token, kept from before:
 

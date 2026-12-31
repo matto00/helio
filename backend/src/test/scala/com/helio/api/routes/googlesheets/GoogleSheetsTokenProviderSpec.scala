@@ -3,15 +3,20 @@ package com.helio.api.routes.googlesheets
 import com.helio.domain.model.UserId
 import com.helio.services.googlesheets.{GoogleSheetsScopes, GoogleSheetsTokenError, GoogleSheetsTokenProvider, GoogleTokenException, GoogleTokenGrant}
 import org.scalatest.BeforeAndAfterEach
+import org.scalatest.concurrent.Eventually
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
 import java.util.concurrent.ConcurrentLinkedQueue
-import scala.concurrent.Future
+import scala.concurrent.{Future, Promise}
+import scala.concurrent.duration.DurationInt
 import scala.jdk.CollectionConverters.CollectionHasAsScala
 
 /** HEL-492 task 5.4: the refresh helper, with a controllable clock and a stub Google. */
-class GoogleSheetsTokenProviderSpec extends AnyWordSpec with Matchers with GoogleSheetsGrantFixture with BeforeAndAfterEach {
+class GoogleSheetsTokenProviderSpec
+    extends AnyWordSpec with Matchers with Eventually with GoogleSheetsGrantFixture with BeforeAndAfterEach {
+
+  implicit override val patienceConfig: PatienceConfig = PatienceConfig(timeout = 10.seconds, interval = 20.millis)
 
   override def beforeEach(): Unit = cleanDb()
 
@@ -79,6 +84,33 @@ class GoogleSheetsTokenProviderSpec extends AnyWordSpec with Matchers with Googl
       await(provider.accessTokenFor(userA)) shouldBe Left(GoogleSheetsTokenError.Unavailable)
       grantsCount() shouldBe 1
       credentialsCount() shouldBe 2
+    }
+  }
+
+  "two instances told of the same refused token" should {
+    def instance(): GoogleSheetsTokenProvider = new GoogleSheetsTokenProvider(grantRepo, credentialRepo, stub, clock)(typedSystem.executionContext)
+
+    "start one refresh when the first instance's refresh failed" in {
+      grantWithExpiryIn(3600)
+      ageGrant()
+      stub.onRefresh = _ => Future.failed(GoogleTokenException(500, None))
+      await(instance().refused(userA, StubGoogleTokenClient.AccessToken1))
+      await(instance().refused(userA, StubGoogleTokenClient.AccessToken1))
+      stub.refreshCalls.size shouldBe 1
+    }
+
+    "start one refresh when both are told while it is still unanswered" in {
+      grantWithExpiryIn(3600)
+      ageGrant()
+      val refresh = Promise[GoogleTokenGrant]()
+      stub.onRefresh = _ => refresh.future
+      val calls = Seq(instance(), instance()).map(_.refused(userA, StubGoogleTokenClient.AccessToken1))
+      // One call ends without refreshing, or both refresh; either way this settles.
+      eventually((calls.exists(_.isCompleted) || stub.refreshCalls.size > 1) shouldBe true)
+      eventually(stub.refreshCalls.size should be >= 1)
+      stub.refreshCalls.size shouldBe 1
+      refresh.success(GoogleTokenGrant(StubGoogleTokenClient.AccessToken2, None, 3600L, GoogleSheetsScopes.Readonly))
+      calls.foreach(await(_))
     }
   }
 

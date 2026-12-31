@@ -25,6 +25,8 @@ export interface OAuthGrantWording {
   unavailableText?: string;
   /** HEL-2275: keep Disconnect beside that text while connected, for a grant that outlives the setting. */
   disconnectWhenUnavailable?: boolean;
+  /** HEL-2331: said beside Disconnect, wherever that button is. */
+  disconnectNote?: string;
 }
 
 interface OAuthGrantPanelProps {
@@ -77,6 +79,10 @@ export function OAuthGrantPanel({
     </button>
   );
 
+  const disconnectNote = wording.disconnectNote && (
+    <p className={textClass}>{wording.disconnectNote}</p>
+  );
+
   return (
     <div ref={panelRef} tabIndex={-1} className={classBase} aria-live="polite">
       {unavailable ? (
@@ -85,7 +91,10 @@ export function OAuthGrantPanel({
             {wording.unavailableText ?? `${wording.product} is not available yet.`}
           </p>
           {wording.disconnectWhenUnavailable && status === "connected" && (
-            <div className={`${classBase}__actions`}>{disconnectButton}</div>
+            <>
+              <div className={`${classBase}__actions`}>{disconnectButton}</div>
+              {disconnectNote}
+            </>
           )}
         </>
       ) : status === "loading" ? (
@@ -112,6 +121,7 @@ export function OAuthGrantPanel({
             )}
             {disconnectButton}
           </div>
+          {disconnectNote}
         </>
       ) : (
         <>
@@ -121,6 +131,7 @@ export function OAuthGrantPanel({
           </button>
         </>
       )}
+      {grant.notice && <p className={textClass}>{grant.notice}</p>}
       <InlineError error={message} variant="banner" />
     </div>
   );

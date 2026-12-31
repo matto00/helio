@@ -95,7 +95,7 @@ class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with Eventual
     val id = req.uri.path.toString.split("/").lift(3).getOrElse("")
     val response = id match {
       case "denied" => HttpResponse(StatusCodes.Unauthorized, entity = HttpEntity(ContentTypes.`application/json`, s"""{"error":"rejected ${auth.getOrElse("")}"}"""))
-      case "broken" => HttpResponse(StatusCodes.InternalServerError,entity = HttpEntity(ContentTypes.`application/json`, s"""{"error":"rejected ${auth.getOrElse("")}"}"""))
+      case "broken" => HttpResponse(StatusCodes.Conflict, entity = HttpEntity(ContentTypes.`application/json`, s"""{"error":"rejected ${auth.getOrElse("")}"}"""))
       case "empty"  => HttpResponse(entity = HttpEntity(ContentTypes.`application/json`, """{"range":"'Tab'!A1:C3","majorDimension":"ROWS"}"""))
       case "mixed"  => HttpResponse(entity = HttpEntity(ContentTypes.`application/json`, """{"values":[["name","qty","a2","a10","Zip"],["a",1,"x","","z"],["b",2,"x","y"]]}"""))
       case "wide"   => sheetOf(columns = 1001, rows = 1)
@@ -228,7 +228,8 @@ class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with Eventual
     }
 
     "never put the token in a fetch error, even when Google echoes it" in {
-      // HEL-2313: a `403` is answered with a fixed text, so the redaction proof uses a status that still quotes the reply.
+      // HEL-2313, HEL-2331: a `403`, a `429` and a `5xx` are answered with fixed texts, so the redaction proof uses a status that still quotes
+      // the reply.
       val created = create(ownerConnector, owner, id = "broken", name = "Broken").toOption.get
       created.fetchError.get should include("[redacted]")
       created.fetchError.get should not include StubGoogleTokenClient.AccessToken1
@@ -236,6 +237,9 @@ class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with Eventual
     }
 
     "say to reconnect, quoting nothing, when Google answers 401" in {
+      // HEL-2331: a refused token is checked only on a grant older than 10 minutes.
+      import PostgresProfile.api._
+      await(db.run(sqlu"UPDATE google_sheets_grants SET updated_at = now() - interval '11 minutes' WHERE user_id = $OwnerId::uuid")) shouldBe 1
       val created = create(ownerConnector, owner, id = "denied", name = "Denied").toOption.get
       created.fetchError shouldBe Some(GoogleSheetsMessages.Reconnect)
       created.toString should not include StubGoogleTokenClient.AccessToken1

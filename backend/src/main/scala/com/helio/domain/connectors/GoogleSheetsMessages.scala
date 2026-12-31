@@ -5,7 +5,8 @@ import com.helio.domain.features.FeatureFlags
 /** HEL-2266: every fixed text a Google Sheets read can end with, and the only place such a text is written. None quotes Google's reply, a
  *  token, a sheet or column name or an address. `SourceReadLimits.isLimitError` recognises them all through [[isMessage]], so a run shows the
  *  text instead of "Pipeline execution failed"; `isBusyError` calls [[isUpstream]], so a direct request answers `503` when Google Sheets is
- *  unavailable and `422` for every other one. A text is matched WHOLE, so an upstream text that starts like one of ours is not taken for one.
+ *  unavailable or getting too many requests and `422` for every other one. A text is matched WHOLE, so an upstream text that starts like one
+ *  of ours is not taken for one.
  *  `GoogleSheetsMessagesSpec` fails when a text here is not recognised. */
 object GoogleSheetsMessages {
 
@@ -27,8 +28,10 @@ object GoogleSheetsMessages {
   val WrongRange: String =
     "Google Sheets can't read this tab and range. The source's owner can check both in the source's settings, under Sources. An Excel file has to be saved as a Google Sheet first"
 
-  val Unavailable: String  = "Google Sheets is unavailable right now; try again shortly"
-  val Off: String          = FeatureFlags.GoogleSheetsOffMessage
+  // HEL-2331: what Google's `5xx` and a failing token service end in, and what its `429` ends in.
+  val Unavailable: String     = "Google Sheets is unavailable right now; try again shortly"
+  val TooManyRequests: String = "Google Sheets is getting too many requests right now; try again in a few minutes"
+  val Off: String             = FeatureFlags.GoogleSheetsOffMessage
 
   val ProviderNotSupported: String = "This connector's OAuth provider is not supported"
   val NotConfigured: String        = "Google Sheets reads are not configured on this server"
@@ -48,8 +51,8 @@ object GoogleSheetsMessages {
   def headerCellsRepeat(a: Int, b: Int): String  = s"The header cells $a and $b have the same name. Each column needs its own name"
 
   private val Exact: Set[String] = Set(
-    Reconnect, NotConnected, NoAccess, NotFound, WrongRange, Unavailable, Off, ProviderNotSupported, NotConfigured, WrongAddress, OnlyGet,
-    NoBody, NoPagination, HeaderNotNames, ValuesNotRows
+    Reconnect, NotConnected, NoAccess, NotFound, WrongRange, Unavailable, TooManyRequests, Off, ProviderNotSupported, NotConfigured,
+    WrongAddress, OnlyGet, NoBody, NoPagination, HeaderNotNames, ValuesNotRows
   )
 
   private val Numbered = List(
@@ -59,7 +62,7 @@ object GoogleSheetsMessages {
     """The header cells \d+ and \d+ have the same name\. Each column needs its own name""".r
   )
 
-  def isUpstream(err: String): Boolean = err == Unavailable
+  def isUpstream(err: String): Boolean = err == Unavailable || err == TooManyRequests
 
   def isMessage(err: String): Boolean = Exact.contains(err) || Numbered.exists(_.pattern.matcher(err).matches())
 }

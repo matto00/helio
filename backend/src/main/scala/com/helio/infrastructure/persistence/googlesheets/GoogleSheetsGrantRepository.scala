@@ -129,6 +129,16 @@ class GoogleSheetsGrantRepository(ctx: DbContext, credentials: ConnectorCredenti
   def removeIfRefreshCredential(userId: UserId, refreshCredentialId: ConnectorCredentialId): Future[Boolean] =
     removeWhere(userId, _.refreshCredentialId.toString == refreshCredentialId.value)
 
+  /** HEL-2331: takes the one check of a refused token the grant allows in 10 minutes. `true` when the grant still references
+   *  `accessCredentialId` and was neither stored, refreshed nor claimed in that time. One conditional `UPDATE` judged by the database clock,
+   *  so of two instances that see the same refusal one gets `true`. It moves `updated_at`, which every connect and refresh writes too. */
+  def claimRefusalCheck(userId: UserId, accessCredentialId: ConnectorCredentialId): Future[Boolean] =
+    ctx.withUserContext(userId.value)(
+      sqlu"""UPDATE google_sheets_grants SET updated_at = now()
+             WHERE user_id = ${userId.value}::uuid AND access_credential_id = ${accessCredentialId.value}::uuid
+               AND updated_at <= now() - interval '10 minutes'"""
+    ).map(_ == 1)
+
   private def removeWhere(userId: UserId, matches: GrantRow => Boolean): Future[Boolean] = {
     val uid = uuid(userId)
     val action: DBIO[Boolean] =

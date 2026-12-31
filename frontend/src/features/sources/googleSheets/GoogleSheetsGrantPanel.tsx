@@ -1,6 +1,7 @@
 // HEL-514 D6: the grant step of the Google Sheets form, on the shared `OAuthGrantPanel`.
 
 import { OAuthGrantPanel } from "../oauthGrant/OAuthGrantPanel";
+import { GOOGLE_SHEETS_DISCONNECT_NOTE } from "./googleSheetsDisconnectText";
 import "./GoogleSheetsGrantPanel.css";
 import type { GoogleSheetsGrant } from "./useGoogleSheetsGrant";
 
@@ -17,6 +18,7 @@ const WORDING = {
   connectedText: "Google Sheets is connected.",
   invitation:
     "Connect your Google account so Helio can read the sheet. Helio asks for read-only access.",
+  disconnectNote: GOOGLE_SHEETS_DISCONNECT_NOTE,
 };
 
 export function GoogleSheetsGrantPanel(props: GoogleSheetsGrantPanelProps) {

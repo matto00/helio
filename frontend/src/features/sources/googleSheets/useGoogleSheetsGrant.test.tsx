@@ -16,6 +16,8 @@ jest.mock("./googleSheetsGrantService", () => {
 jest.mock("./externalRedirect", () => ({ redirectToGoogle: jest.fn() }));
 
 const api = jest.mocked(service);
+const UNCONFIRMED =
+  "Helio deleted its copy of the access, but Google did not confirm that it ended. You can remove Helio in your Google Account, among the apps connected to it.";
 
 beforeEach(() => jest.resetAllMocks());
 
@@ -82,13 +84,37 @@ describe("useGoogleSheetsGrant", () => {
 
   it("disconnect calls the route then reads the status again", async () => {
     api.getGoogleSheetsGrantStatus.mockResolvedValueOnce({ connected: true });
-    api.disconnectGoogleSheetsGrant.mockResolvedValue();
+    api.disconnectGoogleSheetsGrant.mockResolvedValue(true);
     const { result } = renderHook(() => useGoogleSheetsGrant());
     await waitFor(() => expect(result.current.status).toBe("connected"));
     api.getGoogleSheetsGrantStatus.mockResolvedValue({ connected: false });
     await act(() => result.current.disconnect());
     expect(api.disconnectGoogleSheetsGrant).toHaveBeenCalledTimes(1);
     expect(result.current.status).toBe("disconnected");
+  });
+
+  it("an unconfirmed disconnect leaves a notice, before the status is read again, until the next connect", async () => {
+    api.getGoogleSheetsGrantStatus.mockResolvedValueOnce({ connected: true });
+    api.disconnectGoogleSheetsGrant.mockResolvedValue(false);
+    const { result } = renderHook(() => useGoogleSheetsGrant());
+    await waitFor(() => expect(result.current.status).toBe("connected"));
+    let answerStatus: (status: { connected: boolean }) => void = () => {};
+    api.getGoogleSheetsGrantStatus.mockReturnValueOnce(
+      new Promise((resolve) => (answerStatus = resolve)),
+    );
+    let disconnecting: Promise<void> = Promise.resolve();
+    act(() => void (disconnecting = result.current.disconnect()));
+    await waitFor(() => expect(result.current.notice).toBe(UNCONFIRMED));
+    expect(result.current.status).toBe("connected");
+    await act(async () => {
+      answerStatus({ connected: false });
+      await disconnecting;
+    });
+    expect(result.current.status).toBe("disconnected");
+    expect(result.current.notice).toBe(UNCONFIRMED);
+    api.startGoogleSheetsGrant.mockResolvedValue("https://accounts.google.com/c");
+    await act(() => result.current.connect());
+    expect(result.current.notice).toBeNull();
   });
 
   it("a failed disconnect keeps the state and shows a curated message", async () => {

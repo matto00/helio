@@ -55,7 +55,7 @@ export function ConnectedAccountRow<S extends OAuthGrantStatus>({
       <div ref={rowRef} className="connected-account" role="group" aria-label={product}>
         {disconnected ? (
           <p ref={doneRef} tabIndex={-1} className="connected-account__text" role="status">
-            {product} is disconnected.
+            {product} is disconnected.{grant.notice && ` ${grant.notice}`}
           </p>
         ) : grant.status === "error" ? (
           <>
