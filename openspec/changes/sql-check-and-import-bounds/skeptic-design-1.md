@@ -29,7 +29,7 @@ Details are in the run's private notes (`skeptic-design-1/notes.md`), by section
 
 ### Non-blocking notes
 
-- One more spelling could be handled in the same helper; optional (section 4).
+- One optional note (section 4).
 - "Exactly the former list" in decision 4 needs a word about the number type; the pairwise version in the test must use `Long`
   sums too (section 5).
 - Keep the id limit out of every path that only reads a stored panel (`duplicateIdCheck` has several callers).
