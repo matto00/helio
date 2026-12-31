@@ -118,7 +118,7 @@
   },
   "budgets": {
     "executionCycles": 3,
-    "skepticDesignRounds": 5,
+    "skepticDesignRounds": 3,
     "skepticFinalRounds": 2,
     "debugAttempts": 2
   },
