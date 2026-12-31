@@ -1,3 +1,4 @@
 /* Entry: the rules live in the ordered parts imported below, in source order. */
 @import "./PipelineMobile.layout.css";
+@import "./PipelineMobile.sideways.css";
 @import "./PipelineMobile.rows.css";

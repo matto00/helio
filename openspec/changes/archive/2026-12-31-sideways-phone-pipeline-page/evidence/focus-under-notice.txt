@@ -1,0 +1,108 @@
+Keyboard focus under the pinned notice, 667x375, Shift+Tab from Discard (probe: evaluator probe2/focus.spec.ts, raw output).
+Read the AS-IS lines: the code as it is. PADDED injects its own 58px; OLD-LAYOUT emulates main.
+
+===== BEFORE (d99e4eec6, no scroll-padding-top) =====
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2310-ev2-1798712772719-85454@example.test
+AS-IS New output | 215-243 visible px 28/28
+AS-IS Output actions for shown | 155-183 visible px 28/28
+AS-IS Open shown output | 138-194 visible px 56/56
+AS-IS + Add transformation step | 69-113 visible px 12/44
+AS-IS Step 6: Limit rows | 56-116 visible px 14/60
+AS-IS Step 5: Limit rows | 125-185 visible px 60/60
+AS-IS Step 4: Limit rows | 61-121 visible px 20/60
+AS-IS Step 3: Limit rows | 56-116 visible px 14/60
+AS-IS Step 2: Limit rows | 125-185 visible px 60/60
+AS-IS Step 1: Limit rows | 61-121 visible px 20/60
+AS-IS Source actions for warehouse-event | 141-169 visible px 28/28
+AS-IS Read a sample of warehouse-events | 160-204 visible px 44/44
+AS-IS Edit source warehouse-events | 100-118 visible px 16/18
+AS-IS Run to update | 56-84 visible px 0/28
+PADDED New output | 215-243 visible px 28/28
+PADDED Output actions for shown | 155-183 visible px 28/28
+PADDED Open shown output | 138-194 visible px 56/56
+PADDED + Add transformation step | 162-206 visible px 44/44
+PADDED Step 6: Limit rows | 114-174 visible px 60/60
+PADDED Step 5: Limit rows | 154-214 visible px 60/60
+PADDED Step 4: Limit rows | 114-174 visible px 60/60
+PADDED Step 3: Limit rows | 154-214 visible px 60/60
+PADDED Step 2: Limit rows | 114-174 visible px 60/60
+PADDED Step 1: Limit rows | 154-214 visible px 60/60
+PADDED Source actions for warehouse-event | 170-198 visible px 28/28
+PADDED Read a sample of warehouse-events | 189-233 visible px 44/44
+PADDED Edit source warehouse-events | 129-147 visible px 18/18
+PADDED Run to update | 170-198 visible px 28/28
+OLD-LAYOUT New output | 235-263 visible px 24/28
+OLD-LAYOUT Output actions for shown | 237-265 visible px 26/28
+OLD-LAYOUT Open shown output | 220-276 visible px 24/56
+OLD-LAYOUT + Add transformation step | 229-273 visible px 24/44
+OLD-LAYOUT Step 6: Limit rows | 221-281 visible px 24/60
+OLD-LAYOUT Step 5: Limit rows | 221-281 visible px 24/60
+OLD-LAYOUT Step 4: Limit rows | 221-281 visible px 24/60
+OLD-LAYOUT Step 3: Limit rows | 221-281 visible px 24/60
+OLD-LAYOUT Step 2: Limit rows | 221-281 visible px 24/60
+OLD-LAYOUT Step 1: Limit rows | 221-281 visible px 24/60
+OLD-LAYOUT Source actions for warehouse-event | 237-265 visible px 26/28
+OLD-LAYOUT Read a sample of warehouse-events | 239-283 visible px 24/44
+OLD-LAYOUT Edit source warehouse-events | 242-260 visible px 18/18
+OLD-LAYOUT Run to update | 237-265 visible px 24/28
+  ✓  1 [dev] › ../../../../../../.concertino/scratch/HEL-2310/executor/focus/focus.spec.ts:6:5 › focus (10.7s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+  1 passed (11.3s)
+
+===== AFTER (with the scroll-padding-top rule) =====
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2310-ev2-1798712796901-93747@example.test
+AS-IS New output | 215-243 visible px 28/28
+AS-IS Output actions for shown | 155-183 visible px 28/28
+AS-IS Open shown output | 138-194 visible px 56/56
+AS-IS + Add transformation step | 110-154 visible px 44/44
+AS-IS Step 6: Limit rows | 152-212 visible px 60/60
+AS-IS Step 5: Limit rows | 110-170 visible px 60/60
+AS-IS Step 4: Limit rows | 152-212 visible px 60/60
+AS-IS Step 3: Limit rows | 110-170 visible px 60/60
+AS-IS Step 2: Limit rows | 152-212 visible px 60/60
+AS-IS Step 1: Limit rows | 110-170 visible px 60/60
+AS-IS Source actions for warehouse-event | 168-196 visible px 28/28
+AS-IS Read a sample of warehouse-events | 187-231 visible px 44/44
+AS-IS Edit source warehouse-events | 127-145 visible px 18/18
+AS-IS Run to update | 168-196 visible px 28/28
+PADDED New output | 215-243 visible px 28/28
+PADDED Output actions for shown | 155-183 visible px 28/28
+PADDED Open shown output | 138-194 visible px 56/56
+PADDED + Add transformation step | 162-206 visible px 44/44
+PADDED Step 6: Limit rows | 114-174 visible px 60/60
+PADDED Step 5: Limit rows | 154-214 visible px 60/60
+PADDED Step 4: Limit rows | 114-174 visible px 60/60
+PADDED Step 3: Limit rows | 154-214 visible px 60/60
+PADDED Step 2: Limit rows | 114-174 visible px 60/60
+PADDED Step 1: Limit rows | 154-214 visible px 60/60
+PADDED Source actions for warehouse-event | 170-198 visible px 28/28
+PADDED Read a sample of warehouse-events | 189-233 visible px 44/44
+PADDED Edit source warehouse-events | 129-147 visible px 18/18
+PADDED Run to update | 170-198 visible px 28/28
+OLD-LAYOUT New output | 235-263 visible px 24/28
+OLD-LAYOUT Output actions for shown | 237-265 visible px 26/28
+OLD-LAYOUT Open shown output | 220-276 visible px 24/56
+OLD-LAYOUT + Add transformation step | 229-273 visible px 24/44
+OLD-LAYOUT Step 6: Limit rows | 221-281 visible px 24/60
+OLD-LAYOUT Step 5: Limit rows | 221-281 visible px 24/60
+OLD-LAYOUT Step 4: Limit rows | 221-281 visible px 24/60
+OLD-LAYOUT Step 3: Limit rows | 221-281 visible px 24/60
+OLD-LAYOUT Step 2: Limit rows | 221-281 visible px 24/60
+OLD-LAYOUT Step 1: Limit rows | 221-281 visible px 24/60
+OLD-LAYOUT Source actions for warehouse-event | 237-265 visible px 26/28
+OLD-LAYOUT Read a sample of warehouse-events | 239-283 visible px 24/44
+OLD-LAYOUT Edit source warehouse-events | 242-260 visible px 18/18
+OLD-LAYOUT Run to update | 237-265 visible px 24/28
+  ✓  1 [dev] › ../../../../../../.concertino/scratch/HEL-2310/executor/focus/focus.spec.ts:6:5 › focus (11.0s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+  1 passed (11.6s)

@@ -13,6 +13,7 @@ export const TABLE_SCROLLERS: string[] = [
   "features/pipelines/ui/PipelineListTable.css: .pipeline-list-table__scroll",
   "features/pipelines/ui/liveOutput/LiveOutputColumn.css: .live-output__table-scroll",
   "features/pipelines/ui/mobile/PipelineMobile.layout.css: .mobile-body",
+  "features/pipelines/ui/mobile/PipelineMobile.sideways.css: .mobile-scroll",
   "features/pipelines/ui/outputEditor/OutputEditorSheet.css: .output-preview-pane__table-section",
   "features/pipelines/ui/spine/PipelineSpineLayout.css: .spine-body__editor",
   "features/settings/ui/ApiTokensSection.css: .api-tokens-section__table-scroll",

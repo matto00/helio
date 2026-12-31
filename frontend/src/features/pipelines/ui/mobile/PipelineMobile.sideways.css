@@ -1,0 +1,53 @@
+/* HEL-2310: a phone held sideways. The rows around the list have fixed heights and left it about 24px, so here the
+   header, the notices, the tabs and the body scroll as one area that ends at the action bar's top edge. Everywhere else
+   the wrapper has no box, and only the body scrolls. */
+
+.mobile-scroll {
+  display: contents;
+}
+
+/* Landscape keeps an upright phone out, even one whose keyboard has shortened the page. */
+@media (max-width: 768px) and (max-height: 480px) and (orientation: landscape) {
+  .mobile-scroll {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    /* Holds tables: a containing block for their overflow (tableScrollerInventory.ts). */
+    position: relative;
+    /* The notice's z-index stays inside this area. */
+    isolation: isolate;
+  }
+
+  /* A control scrolled into view by keyboard focus stops below the pinned one-line notice: its button, its padding and
+     border, and its bottom margin. */
+  .mobile-scroll:has(> .draft-notice) {
+    scroll-padding-top: calc(var(--control-sm) + var(--space-2) * 3 + 2px);
+  }
+
+  .mobile-scroll > .mobile-body {
+    flex: none;
+    overflow: visible;
+  }
+
+  /* A notice appears after a press on Save & run, when the page may be scrolled: it stays in view, above the tab
+     indicator's z-index 2. */
+  .mobile-scroll > .draft-notice {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    flex: none;
+  }
+
+  /* The warning and error tints are translucent: paint them over the page colour, so nothing shows through. The plain
+     notice's surface is already opaque. */
+  .mobile-scroll > .draft-notice--warning {
+    background: linear-gradient(var(--app-warning-surface), var(--app-warning-surface))
+      var(--app-bg);
+  }
+
+  .mobile-scroll > .draft-notice--error {
+    background: linear-gradient(var(--app-error-surface), var(--app-error-surface)) var(--app-bg);
+  }
+}

@@ -7,6 +7,7 @@ import { settleTransitions } from "./support/settleTransitions";
 import {
   assertFits,
   AUTH,
+  CSRF,
   navTop,
   openPipeline,
   rectOf,
@@ -263,6 +264,74 @@ test.describe("HEL-1582 phone pipeline page (live)", () => {
       JSON.stringify(labels, null, 2),
     );
   });
+
+  test(
+    "held sideways with a draft and a notice, the pills clear the nav and a whole step row can be read",
+    { tag: "@layout" },
+    async ({ page, request }) => {
+      await page.setViewportSize({ width: 667, height: 375 });
+      await registerAndLogin(page, request, { ...AUTH, label: "sideways" });
+      const pipelineId = await seedPipeline(page);
+      await openPipeline(page, pipelineId);
+
+      // A draft, then a change to the same pipeline from elsewhere: saving raises the "changed" notice.
+      await page.locator(".spine-row__select").nth(1).tap();
+      await sheet(page)
+        .getByRole("button", { name: /asc|desc/i })
+        .first()
+        .tap();
+      await sheet(page).getByRole("button", { name: "Close" }).tap();
+      await expect(sheet(page)).toBeHidden();
+      const listed = await page.request.get(`/api/pipelines/${pipelineId}/steps`);
+      const [first] = (await listed.json()) as { id: string }[];
+      const patched = await page.request.patch(`/api/pipeline-steps/${first.id}`, {
+        data: {
+          config: {
+            combinator: "and",
+            conditions: [{ field: "duration_s", operator: ">=", value: "300" }],
+          },
+        },
+        headers: CSRF,
+      });
+      expect(patched.status()).toBeLessThan(300);
+      await page.getByRole("button", { name: "Save and run" }).tap();
+      await expect(page.locator(".draft-notice")).toBeVisible();
+      await settleTransitions(page);
+
+      const nav = await navTop(page);
+      const pills = page.locator(".mobile-pill");
+      await expect(pills).toHaveCount(2);
+      for (const pill of await pills.all()) {
+        expect
+          .soft((await rectOf(pill)).bottom, "pill ends above the nav")
+          .toBeLessThanOrEqual(nav);
+      }
+
+      // Whether some scroll position shows a step row whole, between the notice and the action bar.
+      const wholeRow = await page.locator(".mobile-body").evaluate((body) => {
+        let scroller = body as HTMLElement;
+        while (!/auto|scroll/.test(getComputedStyle(scroller).overflowY)) {
+          scroller = scroller.parentElement as HTMLElement;
+        }
+        const rect = (selector: string) =>
+          (document.querySelector(selector) as HTMLElement).getBoundingClientRect();
+        const rows = [...body.querySelectorAll(".spine-row__select")];
+        for (let top = 0; ; top += 4) {
+          scroller.scrollTop = top;
+          const area = scroller.getBoundingClientRect();
+          const from = Math.max(area.top, rect(".draft-notice").bottom);
+          const to = Math.min(area.bottom, rect(".mobile-actions").top);
+          const whole = rows.some((row) => {
+            const r = row.getBoundingClientRect();
+            return r.height > 0 && r.top >= from && r.bottom <= to;
+          });
+          if (whole) return true;
+          if (top >= scroller.scrollHeight - scroller.clientHeight) return false;
+        }
+      });
+      expect.soft(wholeRow, "a whole step row can be scrolled into view").toBe(true);
+    },
+  );
 
   test("AC3: scrolled to the end the last item clears the pills and the pills clear the nav (and the guard can fail)", async ({
     page,

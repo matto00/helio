@@ -1,9 +1,10 @@
 // MobilePipelineActions -- HEL-1582 (design.md D7): the Dry run / Run pipeline pills that replace the sticky footer.
-// The bar is the page column's last item, above the glass nav, and the tab body ends at its top edge, so no body
-// control can lie under a pill (HEL-2308). Dry run is a secondary pill with an OPAQUE surface (DESIGN.md §3 keeps the
-// glass carve-out narrow); Run pipeline is the page's only accent fill. A `draft-status` slot precedes the pills, on
-// their line where the width allows and above them otherwise; it is empty and takes no space until a draft exists,
-// then reads "Draft · unsaved changes" and the pills are Discard and Save & run (HEL-1631).
+// The bar is the page column's last item, above the glass nav, and the scrolling area (the tab body, or on a phone held
+// sideways the area that holds it) ends at its top edge, so no body control can lie under a pill (HEL-2308). Dry run is
+// a secondary pill with an OPAQUE surface (DESIGN.md §3 keeps the glass carve-out narrow); Run pipeline is the page's
+// only accent fill. A `draft-status` slot precedes the pills, on their line where the width allows and above them
+// otherwise; it is empty and takes no space until a draft exists, then reads "Draft · unsaved changes" and the pills are
+// Discard and Save & run (HEL-1631).
 
 import { FlaskConical, Play, Trash2 } from "lucide-react";
 

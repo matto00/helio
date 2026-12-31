@@ -2,7 +2,8 @@
    Dry run / Run pipeline pills below it and the step sheet. 12px gutters (--space-3). Accent appears only on the
    Run pipeline pill, the active tab's indicator, the open step's row and focus (DESIGN.md §0). Timing comes only
    from motion tokens. Every control is 44px to touch: a full-width list row is 44px painted, a compact painted
-   control takes the invisible ::after expander (shared/ui/tapTarget.css), never an inflated box. */
+   control takes the invisible ::after expander (shared/ui/tapTarget.css), never an inflated box. On a phone held
+   sideways the header, tabs and body scroll together (PipelineMobile.sideways.css, HEL-2310). */
 
 .pipeline-detail-page--mobile {
   --mobile-gutter: var(--space-3);
