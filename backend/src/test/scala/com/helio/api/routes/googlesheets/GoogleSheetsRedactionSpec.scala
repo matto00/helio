@@ -4,7 +4,7 @@ import ch.qos.logback.classic.{Level, Logger => LogbackLogger}
 import ch.qos.logback.classic.spi.{ILoggingEvent, ThrowableProxyUtil}
 import ch.qos.logback.core.read.ListAppender
 import com.helio.domain.model.UserId
-import com.helio.services.googlesheets.{GoogleSheetsTokenProvider, GoogleTokenGrant}
+import com.helio.services.googlesheets.{GoogleSheetsScopes, GoogleSheetsTokenProvider, GoogleTokenGrant}
 import org.apache.pekko.http.scaladsl.model.HttpResponse
 import org.scalatest.BeforeAndAfterEach
 import org.scalatest.matchers.should.Matchers
@@ -52,6 +52,15 @@ class GoogleSheetsRedactionSpec extends AnyWordSpec with Matchers with GoogleShe
         await(provider.accessTokenFor(UserId(userIdA))).isLeft shouldBe true
 
         Delete("/api/google-sheets/oauth").addHeader(sessionCookie(sessionA)).addHeader(csrfHeader) ~> routes ~> check { seen += render(response) }
+
+        // HEL-2331: a disconnect Google does not confirm, the one answer of this route with a body.
+        await(grantRepo.storeGrant(
+          UserId(userIdA), StubGoogleTokenClient.RefreshToken1, StubGoogleTokenClient.AccessToken1, clock.now(), GoogleSheetsScopes.Readonly))
+        stub.onRevoke = _ => Future.successful(false)
+        Delete("/api/google-sheets/oauth").addHeader(sessionCookie(sessionA)).addHeader(csrfHeader) ~> routes ~> check {
+          responseAs[String] should include("endedAtGoogle")
+          seen += render(response)
+        }
       } finally {
         root.detachAppender(appender)
         root.setLevel(oldLevel)

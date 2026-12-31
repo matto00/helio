@@ -158,7 +158,7 @@ describe("GoogleSheetsSourceForm grant state", () => {
   });
 
   it("Disconnect calls the route and the form returns to Connect", async () => {
-    grant.disconnectGoogleSheetsGrant.mockResolvedValue();
+    grant.disconnectGoogleSheetsGrant.mockResolvedValue(true);
     renderForm();
     fireEvent.click(await screen.findByRole("button", { name: "Disconnect" }));
     grant.getGoogleSheetsGrantStatus.mockResolvedValue({ connected: false });

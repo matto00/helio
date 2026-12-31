@@ -1,7 +1,7 @@
 package com.helio.api.routes.googlesheets
 
 import com.helio.api.ApiRoutes
-import com.helio.domain.connectors.{LargeReadGate, RestApiConnectorDriver}
+import com.helio.domain.connectors.{LargeReadGate, RestApiConnectorDriver, RestRetryTiming}
 import com.helio.domain.features.FeatureFlagResolver
 import com.helio.domain.model.{UserId, UserTier}
 import com.helio.infrastructure.persistence.sources.ConnectorRepository
@@ -69,7 +69,10 @@ trait GoogleSheetsReadFixture extends GoogleSheetsGrantFixture { this: AnyWordSp
       case "401" => reply(StatusCodes.Unauthorized, refusal)
       case "403" => reply(StatusCodes.Forbidden, refusal)
       case "404" => reply(StatusCodes.NotFound, refusal)
+      case "409" => reply(StatusCodes.Conflict, refusal)
+      case "429" => reply(StatusCodes.TooManyRequests, refusal)
       case "500" => reply(StatusCodes.InternalServerError, refusal)
+      case "503" => reply(StatusCodes.ServiceUnavailable, refusal)
       // The owner reconnects while this request is on its way, so the refused token is no longer the stored one.
       case "401 after a reconnect" =>
         connect("reconnected-access-token", "reconnected-refresh-token", 3600)
@@ -83,7 +86,8 @@ trait GoogleSheetsReadFixture extends GoogleSheetsGrantFixture { this: AnyWordSp
   /** A fresh route tree over a real driver, so each set-up starts with a full source-fetch allowance. */
   protected def readRoutes(
       flags: FeatureFlagResolver = FeatureFlagTestSupport.sheetsOn,
-      largeReadGate: LargeReadGate = LargeReadGate.shared
+      largeReadGate: LargeReadGate = LargeReadGate.shared,
+      retryTiming: Option[RestRetryTiming] = None
   ): ApiRoutes = {
     val ec = typedSystem.executionContext
     val wiring = GoogleSheetsTokenWiring.build(
@@ -93,7 +97,7 @@ trait GoogleSheetsReadFixture extends GoogleSheetsGrantFixture { this: AnyWordSp
     val driver = new RestApiConnectorDriver(
       connectorRepoOpt = Some(new ConnectorRepository(ctx, credentialRepo)(ec)), credentialRepoOpt = Some(credentialRepo),
       isBlocked = loopbackAllowed, tokenSource = Some(wiring.tokenSource), sheetsBaseUrl = sheetsBase, 
-      largeReadGate = largeReadGate
+      largeReadGate = largeReadGate, retryTiming = retryTiming
     )(typedSystem)
     buildApiRoutes(
       flags = flags, restDriver = Some(driver), apiBaseUrl = sheetsBase, tokenProvider = Some(wiring.provider), urlIsBlocked = loopbackAllowed
@@ -247,13 +251,19 @@ trait GoogleSheetsReadFixture extends GoogleSheetsGrantFixture { this: AnyWordSp
   protected def storedErrors(pipelineId: String): Seq[String] =
     sql1(sql"SELECT COALESCE(error_log, '') FROM pipeline_runs WHERE pipeline_id = $pipelineId AND status = 'failed'".as[String])
 
-  /** Arms the cause before each surface, then compares every answer at once, so one failure shows all of them. */
-  protected def everySurface(r: Rig, message: String, status: Int, session: String = sessionA)(arm: Rig => Unit): Unit = {
+  /** Arms the cause before each surface, then compares every answer at once, so one failure shows all of them. A surface reads Google at
+   *  most once, unless `sent` names how often it does. */
+  protected def everySurface(r: Rig, message: String, status: Int, session: String = sessionA, sent: Map[String, Int] = Map.empty)(
+      arm: Rig => Unit
+  ): Unit = {
     val retry = if (status == 503) " retry-after=10" else ""
     val got = surfaces(r, session).map { case (name, call) =>
       arm(r); requests.clear()
       val answer = call()
-      withClue(s"$name read Google more than once: ")(requests.size should be <= 1)
+      sent.get(name) match {
+        case Some(times) => withClue(s"requests of $name: ")(requests.size shouldBe times)
+        case None        => withClue(s"$name read Google more than once: ")(requests.size should be <= 1)
+      }
       (summary(name, answer, message), answer.body)
     }
     got.map(_._1) shouldBe surfaces(r, session).map { case (name, _) => s"$name: $status$retry message" }

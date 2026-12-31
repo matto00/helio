@@ -1,13 +1,18 @@
 package com.helio.api.routes.googlesheets
 
 import com.helio.domain.model.UserId
-import com.helio.infrastructure.persistence.googlesheets.GrantStoreOutcome
+import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
+import com.helio.infrastructure.persistence.googlesheets.{GoogleSheetsGrantRepository, GrantStoreOutcome}
+import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider, MasterKeyError, MasterKeyProvider, WrappedKey}
 import com.helio.services.googlesheets.{GoogleSheetsScopes, GoogleSheetsTokenProvider, GoogleTokenGrant}
+import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.scalatest.BeforeAndAfterEach
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import slick.jdbc.PostgresProfile.api._
 
+import java.security.SecureRandom
+import java.util.Base64
 import scala.concurrent.{Future, Promise}
 
 /** HEL-492 task 5.8: whatever interleaving of refreshes, re-grants and disconnects, the only `google-sheets:*` credential rows
@@ -111,6 +116,55 @@ class GoogleSheetsGrantConcurrencySpec extends AnyWordSpec with Matchers with Go
     "leave nothing after disconnect" in {
       seedExpired()
       await(grantRepo.remove(userA)) shouldBe true
+      assertNoOrphans(connected = false)
+    }
+  }
+
+  // HEL-2331: a disconnect reads the grant, decrypts its refresh token and then removes it. A master key that reconnects while it decrypts
+  // puts a new grant between the read and the removal.
+  private val ownKey = {
+    val bytes = new Array[Byte](32)
+    new SecureRandom().nextBytes(bytes)
+    new EnvMasterKeyProvider(Map("CONNECTOR_MASTER_KEY" -> Base64.getEncoder.encodeToString(bytes), "CONNECTOR_MASTER_KEY_ID" -> "hel2331-key"))
+  }
+  @volatile private var whileDecrypting: () => Unit = () => ()
+  private val reconnectingBackend = new EncryptedSecretBackend(new MasterKeyProvider {
+    def wrapDataKey(dataKey: Array[Byte]): Either[MasterKeyError, WrappedKey] = ownKey.wrapDataKey(dataKey)
+    def unwrapDataKey(wrapped: WrappedKey): Either[MasterKeyError, Array[Byte]] = { whileDecrypting(); ownKey.unwrapDataKey(wrapped) }
+  })
+  private lazy val ownGrants = {
+    val ec = typedSystem.executionContext
+    new GoogleSheetsGrantRepository(ctx, new ConnectorCredentialRepository(ctx, new EncryptedSecretBackend(ownKey))(ec))(ec)
+  }
+
+  private def connectAs(refresh: String): Unit = {
+    await(ownGrants.storeGrant(userA, refresh, "an-access", clock.now().plusSeconds(3600), GoogleSheetsScopes.Readonly))
+    ()
+  }
+
+  "A disconnect" should {
+    def disconnect() =
+      Delete("/api/google-sheets/oauth").addHeader(sessionCookie(sessionA)).addHeader(csrfHeader) ~> buildRoutes(backend = reconnectingBackend)
+
+    "start again when the grant was replaced, and end the access of the grant it removed" in {
+      connectAs("refresh-1")
+      var reconnects = 1
+      whileDecrypting = () => if (reconnects > 0) { reconnects -= 1; connectAs("refresh-2") }
+      disconnect() ~> check { status shouldBe StatusCodes.NoContent }
+      stub.revokeCalls.toArray.toSeq shouldBe Seq("refresh-2")
+      assertNoOrphans(connected = false)
+    }
+
+    "remove whatever is there when the grant keeps being replaced, and say that Google did not confirm" in {
+      connectAs("refresh-0")
+      var next = 0
+      whileDecrypting = () => { next += 1; connectAs(s"refresh-$next") }
+      disconnect() ~> check {
+        status shouldBe StatusCodes.OK
+        responseAs[String] should include("\"endedAtGoogle\":false")
+      }
+      next shouldBe 3
+      stub.revokeCalls.size shouldBe 0
       assertNoOrphans(connected = false)
     }
   }

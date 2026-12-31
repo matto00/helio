@@ -2,7 +2,7 @@ package com.helio.api.routes.googlesheets
 
 import com.helio.api.JsonProtocols
 import com.helio.api.http.{AuthDirectives, RedirectIdentity}
-import com.helio.api.protocols.auth.{AuthErrorResponse, GoogleOAuthStartResponse, GoogleSheetsGrantStatusResponse}
+import com.helio.api.protocols.auth.{AuthErrorResponse, GoogleOAuthStartResponse, GoogleSheetsDisconnectResponse, GoogleSheetsGrantStatusResponse}
 import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model.AuthenticatedUser
 import com.helio.infrastructure.email.AppOrigin
@@ -86,7 +86,11 @@ final class GoogleSheetsOAuthRoutes(service: GoogleSheetsGrantService, appOrigin
   private def disconnectRoute(user: AuthenticatedUser): Route =
     path("google-sheets" / "oauth") {
       delete {
-        onSuccess(service.disconnect(user.id))(complete(StatusCodes.NoContent))
+        // HEL-2331: Helio's copy is gone either way; the body says when Google did not confirm that its access ended too.
+        onSuccess(service.disconnect(user.id)) {
+          case true  => complete(StatusCodes.NoContent)
+          case false => complete(StatusCodes.OK, GoogleSheetsDisconnectResponse(endedAtGoogle = false))
+        }
       }
     }
 

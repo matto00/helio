@@ -146,8 +146,9 @@ class GoogleSheetsRefreshSpec extends AnyWordSpec with Matchers with BeforeAndAf
       replies.put("fail1", HttpResponse(StatusCodes.InternalServerError, entity = HttpEntity(ContentTypes.`application/json`, """{"error":"boom-secret"}""")))
       val refreshed = await(sourceService.refresh(DataSourceId(created.source.id), owner))
       refreshed.isLeft shouldBe true
-      refreshed.left.toOption.get shouldBe a[ServiceError.BadGateway]
-      refreshed.left.toOption.get.message should include("500")
+      // HEL-2331: a 5xx ends in the fixed text of an unavailable Google, a 503 at the route.
+      refreshed.left.toOption.get shouldBe a[ServiceError.ServiceUnavailable]
+      refreshed.left.toOption.get.message shouldBe "Google Sheets is unavailable right now; try again shortly"
       stored(created) shouldBe Vector("a" -> "integer")
     }
 

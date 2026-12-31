@@ -4,20 +4,28 @@ import com.helio.domain.model.UserId
 import com.helio.infrastructure.crypto.TokenHashing
 import com.helio.services.auth.{ApiTokenService, OAuthStateStore}
 import com.helio.services.googlesheets.GoogleSheetsScopes
-import com.helio.testsupport.JsonSchemaValidation
+import com.helio.testsupport.{FeatureFlagTestSupport, JsonSchemaValidation}
 import org.apache.pekko.http.scaladsl.model.{StatusCodes, Uri}
+import org.apache.pekko.http.scaladsl.server.Route
 import org.scalatest.BeforeAndAfterEach
+import org.scalatest.concurrent.Eventually
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import slick.jdbc.PostgresProfile.api._
 import spray.json._
 
+import scala.concurrent.Promise
+import scala.concurrent.duration.DurationInt
+
 /** HEL-492 tasks 5.1, 5.9 (PAT) and 5.7 (login unchanged): start, status, disconnect. */
-class GoogleSheetsOAuthStartSpec extends AnyWordSpec with Matchers with GoogleSheetsGrantFixture with BeforeAndAfterEach {
+class GoogleSheetsOAuthStartSpec extends AnyWordSpec with Matchers with Eventually with GoogleSheetsGrantFixture with BeforeAndAfterEach {
+
+  implicit override val patienceConfig: PatienceConfig = PatienceConfig(timeout = 10.seconds, interval = 20.millis)
 
   override def beforeEach(): Unit = cleanDb()
 
-  private lazy val statusSchema = JsonSchemaValidation.compile("auth/google-sheets-grant-status-response.schema.json")
+  private lazy val statusSchema    = JsonSchemaValidation.compile("auth/google-sheets-grant-status-response.schema.json")
+  private lazy val disconnectSchema = JsonSchemaValidation.compile("auth/google-sheets-disconnect-response.schema.json")
 
   "POST /api/google-sheets/oauth/start" should {
 
@@ -133,6 +141,80 @@ class GoogleSheetsOAuthStartSpec extends AnyWordSpec with Matchers with GoogleSh
       Delete("/api/google-sheets/oauth").addHeader(sessionCookie(sessionA)).addHeader(csrfHeader) ~> routes ~> check {
         status shouldBe StatusCodes.NoContent
       }
+    }
+  }
+
+  "DELETE /api/google-sheets/oauth" should {
+
+    def seed(userId: String, refresh: String): Unit = {
+      await(grantRepo.storeGrant(UserId(userId), refresh, "a-token", clock.now().plusSeconds(3600), GoogleSheetsScopes.Readonly))
+      ()
+    }
+    def disconnect(through: Route = routes) =
+      Delete("/api/google-sheets/oauth").addHeader(sessionCookie(sessionA)).addHeader(csrfHeader) ~> through
+    def unconfirmed(): Unit = {
+      status shouldBe StatusCodes.OK
+      responseAs[String].parseJson shouldBe JsObject("endedAtGoogle" -> JsFalse)
+      JsonSchemaValidation.validationErrors(disconnectSchema, responseAs[String]) shouldBe empty
+      ()
+    }
+
+    "ask Google to end the access with the refresh token of the grant it removed, and answer 204" in {
+      seed(userIdA, "r-mine")
+      disconnect() ~> check { status shouldBe StatusCodes.NoContent }
+      stub.revokeCalls.toArray.toSeq shouldBe Seq("r-mine")
+      credentialsCount() shouldBe 0
+    }
+
+    "remove Helio's copy before Google answers, and say that Google did not confirm" in {
+      seed(userIdA, "r-mine")
+      val google = Promise[Boolean]()
+      stub.onRevoke = _ => google.future
+      val answer = disconnect()
+      eventually(stub.revokeCalls.size shouldBe 1)
+      grantsCount() shouldBe 0
+      credentialsCount() shouldBe 0
+      google.success(false)
+      answer ~> check(unconfirmed())
+      // Nothing is stored any more, so the next call has nothing to ask.
+      disconnect() ~> check { status shouldBe StatusCodes.NoContent }
+      stub.revokeCalls.size shouldBe 1
+    }
+
+    "ask Google nothing without a grant" in {
+      disconnect() ~> check { status shouldBe StatusCodes.NoContent }
+      stub.revokeCalls.size shouldBe 0
+    }
+
+    "remove a grant whose token can't be read, and say that Google did not confirm" in {
+      seed(userIdA, "r-mine")
+      disconnect(buildRoutes(backend = noKeyBackend)) ~> check(unconfirmed())
+      credentialsCount() shouldBe 0
+      stub.revokeCalls.size shouldBe 0
+    }
+
+    "ask Google nothing when the grant can't be removed" in {
+      seed(userIdA, "r-mine")
+      await(bypassCtx.withSystemContext(sqlu"REVOKE DELETE ON google_sheets_grants FROM helio_app_test"))
+      try disconnect() ~> check { status shouldBe StatusCodes.InternalServerError }
+      finally { await(bypassCtx.withSystemContext(sqlu"GRANT DELETE ON google_sheets_grants TO helio_app_test")); () }
+      grantsCount() shouldBe 1
+      stub.revokeCalls.size shouldBe 0
+    }
+
+    "do the same with the flag off" in {
+      seed(userIdA, "r-mine")
+      disconnect(buildRoutes(flags = FeatureFlagTestSupport.sheetsOff)) ~> check { status shouldBe StatusCodes.NoContent }
+      stub.revokeCalls.toArray.toSeq shouldBe Seq("r-mine")
+    }
+
+    "leave another user's grant alone" in {
+      seed(userIdA, "r-mine")
+      seed(userIdB, "r-theirs")
+      disconnect() ~> check { status shouldBe StatusCodes.NoContent }
+      stub.revokeCalls.toArray.toSeq shouldBe Seq("r-mine")
+      grantsCount() shouldBe 1
+      sheetsCredentialNames(userIdB).size shouldBe 2
     }
   }
 

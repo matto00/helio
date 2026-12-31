@@ -13,7 +13,8 @@ export interface OAuthGrantApi<S extends OAuthGrantStatus> {
   getStatus: () => Promise<S>;
   /** Answers the consent url. */
   start: () => Promise<string>;
-  disconnect: () => Promise<void>;
+  /** Answers a notice for the user when there is something to say about the disconnect, else null or nothing. */
+  disconnect: () => Promise<string | null | void>;
   redirect: (url: string) => void;
   /** Whether a failed start means the flow is not configured on this server. */
   isUnavailable: (error: unknown) => boolean;
@@ -29,6 +30,8 @@ export interface OAuthGrant<S extends OAuthGrantStatus = OAuthGrantStatus> {
   unavailable: boolean;
   /** A curated message for the last failed start or disconnect; never server text. */
   message: string | null;
+  /** HEL-2331: what the last disconnect said, until the next connect or disconnect. */
+  notice?: string | null;
   busy: boolean;
   refresh: () => Promise<void>;
   /** Runs `beforeRedirect` (save the return state) and then sends the browser to the provider. */
@@ -45,6 +48,7 @@ export function useOAuthGrant<S extends OAuthGrantStatus>(
   const [details, setDetails] = useState<S | null>(null);
   const [unavailable, setUnavailable] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   // The calls are read at call time: a caller may build the api object on every render.
   const calls = useRef(api);
@@ -84,6 +88,7 @@ export function useOAuthGrant<S extends OAuthGrantStatus>(
   const connect = useCallback(async (beforeRedirect?: () => void) => {
     setBusy(true);
     setMessage(null);
+    setNotice(null);
     try {
       const url = await calls.current.start();
       beforeRedirect?.();
@@ -102,8 +107,10 @@ export function useOAuthGrant<S extends OAuthGrantStatus>(
   const disconnect = useCallback(async () => {
     setBusy(true);
     setMessage(null);
+    setNotice(null);
     try {
-      await calls.current.disconnect();
+      // Before the status is read again, so it shows with what takes focus then, also when that read fails.
+      setNotice((await calls.current.disconnect()) ?? null);
       await refresh();
     } catch {
       setMessage(calls.current.disconnectFailedMessage);
@@ -112,5 +119,5 @@ export function useOAuthGrant<S extends OAuthGrantStatus>(
     }
   }, [refresh]);
 
-  return { status, details, unavailable, message, busy, refresh, connect, disconnect };
+  return { status, details, unavailable, message, notice, busy, refresh, connect, disconnect };
 }

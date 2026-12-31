@@ -17,7 +17,11 @@ export function useConnectedAccount<S extends OAuthGrantStatus>(provider: Accoun
           throw err;
         }),
       // The DELETE's own success is what is said: the status read after it may fail.
-      disconnect: () => provider.api.disconnect().then(() => setDisconnected(true)),
+      disconnect: () =>
+        provider.api.disconnect().then((notice) => {
+          setDisconnected(true);
+          return notice;
+        }),
     }),
     [provider],
   );

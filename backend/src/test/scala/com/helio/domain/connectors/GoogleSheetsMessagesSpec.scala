@@ -37,6 +37,7 @@ class GoogleSheetsMessagesSpec extends AnyWordSpec with Matchers {
     "The header cell 1 is empty"
   )
   private val unavailable = "Google Sheets is unavailable right now; try again shortly"
+  private val tooMany     = "Google Sheets is getting too many requests right now; try again in a few minutes"
 
   /** Names of constants that are a part of a message and never a whole one. */
   private val PartsOfAMessage = Set("WhereToConnect")
@@ -107,6 +108,11 @@ class GoogleSheetsMessagesSpec extends AnyWordSpec with Matchers {
       statusOf(unavailable) shouldBe Some(503)
     }
 
+    "answer 503 when Google Sheets is getting too many requests" in {
+      SourceReadLimits.isLimitError(tooMany) shouldBe true
+      statusOf(tooMany) shouldBe Some(503)
+    }
+
     "stay unregistered when it quotes the sheet or Google, or only contains one of ours" in {
       Seq(
         "The header row has a duplicate column 'salary'",
@@ -148,7 +154,7 @@ class GoogleSheetsMessagesSpec extends AnyWordSpec with Matchers {
 
     "recognise every text it declares" in {
       val texts = declaredTexts
-      texts.map(_._2).distinct.size shouldBe refused.size + 1
+      texts.map(_._2).distinct.size shouldBe refused.size + 2
       texts.foreach { case (name, text) => withClue(s"$name = $text: ")(GoogleSheetsMessages.isMessage(text) shouldBe true) }
     }
 

@@ -110,4 +110,21 @@ describe("googleSheetsGrantService", () => {
     await disconnectGoogleSheetsGrant();
     expect(http.delete).toHaveBeenCalledWith("/api/google-sheets/oauth");
   });
+
+  it("says whether Google confirmed: a 204 is confirmed, the contract's 200 body is not", async () => {
+    const body = { endedAtGoogle: false };
+    const schema = new Ajv2020({ allErrors: true, validateFormats: false }).compile(
+      JSON.parse(
+        readFileSync(
+          resolve(root, "schemas/auth/google-sheets-disconnect-response.schema.json"),
+          "utf8",
+        ),
+      ) as object,
+    );
+    expect(schema(body)).toBe(true);
+    http.delete.mockResolvedValue({ status: 204, data: "" });
+    await expect(disconnectGoogleSheetsGrant()).resolves.toBe(true);
+    http.delete.mockResolvedValue({ status: 200, data: body });
+    await expect(disconnectGoogleSheetsGrant()).resolves.toBe(false);
+  });
 });

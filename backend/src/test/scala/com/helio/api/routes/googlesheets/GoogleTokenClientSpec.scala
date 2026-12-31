@@ -1,11 +1,14 @@
 package com.helio.api.routes.googlesheets
 
 import com.helio.services.googlesheets.{GoogleTokenClient, GoogleTokenException, GoogleTokenGrant}
+import com.helio.testsupport.RootLogCapture
 import org.apache.pekko.actor.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
 import org.apache.pekko.http.scaladsl.Http
 import org.apache.pekko.http.scaladsl.model._
 import org.apache.pekko.http.scaladsl.server.Directives._
+import org.apache.pekko.stream.scaladsl.Source
+import org.apache.pekko.util.ByteString
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -13,6 +16,8 @@ import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.time.{Seconds, Span}
 
 import java.util.concurrent.ConcurrentLinkedQueue
+import scala.concurrent.duration.DurationInt
+import scala.concurrent.{Future, Promise}
 import scala.jdk.CollectionConverters._
 
 /** HEL-492 task 5.3 and C4: the real HTTP legs of [[GoogleTokenClient]] against a local stub token endpoint. */
@@ -26,8 +31,12 @@ class GoogleTokenClientSpec extends AnyWordSpec with Matchers with ScalaFutures 
   @volatile private var reply: HttpResponse = HttpResponse(StatusCodes.OK)
   private var binding: Http.ServerBinding     = _
 
+  /** Each revoke request: the query of its address and its body. */
+  private val revokes = new ConcurrentLinkedQueue[(String, String)]()
+  @volatile private var revokeReply: () => Future[HttpResponse] = () => Future.successful(HttpResponse(StatusCodes.OK))
+
   override def beforeAll(): Unit = {
-    val route = path("token") {
+    val tokenRoute = path("token") {
       post {
         entity(as[String]) { body =>
           forms.add(Uri./.withQuery(Uri.Query(body)).query().toMap)
@@ -35,6 +44,17 @@ class GoogleTokenClientSpec extends AnyWordSpec with Matchers with ScalaFutures 
         }
       }
     }
+    val revokeRoute = path("revoke") {
+      post {
+        extractUri { uri =>
+          entity(as[String]) { body =>
+            revokes.add((uri.rawQueryString.getOrElse(""), body))
+            complete(revokeReply())
+          }
+        }
+      }
+    }
+    val route = concat(tokenRoute, revokeRoute)
     binding = Http().newServerAt("127.0.0.1", 0).bind(route).futureValue
   }
 
@@ -110,6 +130,81 @@ class GoogleTokenClientSpec extends AnyWordSpec with Matchers with ScalaFutures 
       ex shouldBe a[GoogleTokenException]
       ex.getMessage should not include "SECRET-RT-888"
       ex.getCause shouldBe null
+    }
+  }
+
+  /** The real revoke leg against the local server, with a short time limit. `path` is the last segment of the token address. */
+  private def revoker(path: String = "token", port: Int = binding.localAddress.getPort) =
+    new GoogleTokenClient("cid", "csecret", "https://api.helio.test/cb", 500.millis)(typed) {
+      override protected def tokenEndpoint: String = s"http://127.0.0.1:$port/$path"
+    }
+
+  private def revokeAnswers(response: HttpResponse): Unit = { revokes.clear(); revokeReply = () => Future.successful(response) }
+
+  "revoke" should {
+    "send the token in the body, never in the address, and confirm a 200" in {
+      revokeAnswers(HttpResponse(StatusCodes.OK))
+      revoker().revoke("the-refresh").futureValue shouldBe true
+      revokes.asScala.toSeq shouldBe Seq(("", "token=the-refresh"))
+    }
+
+    "confirm a token Google calls invalid already" in {
+      revokeAnswers(jsonReply(StatusCodes.BadRequest, """{"error":"invalid_token"}"""))
+      revoker().revoke("r").futureValue shouldBe true
+      revokes.size shouldBe 1
+    }
+
+    "not confirm any other answer" in {
+      Seq(
+        jsonReply(StatusCodes.BadRequest, """{"error":"invalid_request"}"""),
+        jsonReply(StatusCodes.BadRequest, "not json"),
+        jsonReply(StatusCodes.InternalServerError, """{"error":"invalid_token"}""")
+      ).foreach { response =>
+        revokeAnswers(response)
+        revoker().revoke("r").futureValue shouldBe false
+        revokes.size shouldBe 1
+      }
+    }
+
+    "not confirm when nothing listens" in {
+      val gone = Http().newServerAt("127.0.0.1", 0).bind(complete(StatusCodes.OK)).futureValue
+      gone.unbind().futureValue
+      revoker(port = gone.localAddress.getPort).revoke("r").futureValue shouldBe false
+    }
+
+    "give up on a reply that never starts and on one that never ends, and still be served afterwards" in {
+      val endless = HttpResponse(entity = HttpEntity.Chunked.fromData(
+        ContentTypes.`application/json`, Source.single(ByteString("{\"error\":")).concat(Source.never[ByteString])))
+      val hangs: Seq[() => Future[HttpResponse]] = Seq(() => Promise[HttpResponse]().future, () => Future.successful(endless))
+      hangs.foreach { hang =>
+        revokes.clear()
+        revokeReply = hang
+        // More than the pool's connections, so a reply that is left open would show.
+        (1 to 6).foreach { _ =>
+          val started = System.nanoTime()
+          revoker().revoke("r").futureValue shouldBe false
+          (System.nanoTime() - started) should be < 4.seconds.toNanos
+        }
+        revokes.size should be >= 1
+      }
+      revokeAnswers(HttpResponse(StatusCodes.OK))
+      revoker().revoke("r").futureValue shouldBe true
+    }
+
+    "ask nothing when the token address does not end in /token" in {
+      revokeAnswers(HttpResponse(StatusCodes.OK))
+      revoker(path = "other").revoke("r").futureValue shouldBe false
+      revokes.size shouldBe 0
+    }
+
+    "log a failure with neither the token nor the reply" in {
+      revokeAnswers(jsonReply(StatusCodes.BadRequest, """{"error":"invalid_request","error_description":"SECRET-REPLY-555"}"""))
+      val (confirmed, lines) = RootLogCapture.during(revoker().revoke("SECRET-TOKEN-444").futureValue)
+      confirmed shouldBe false
+      val all = lines.mkString("\n")
+      all should include("Google Sheets access could not be ended at Google")
+      all should not include "SECRET-TOKEN-444"
+      all should not include "SECRET-REPLY-555"
     }
   }
 

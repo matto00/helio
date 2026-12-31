@@ -56,6 +56,9 @@ export async function startGoogleSheetsGrant(): Promise<string> {
   }
 }
 
-export async function disconnectGoogleSheetsGrant(): Promise<void> {
-  await httpClient.delete("/api/google-sheets/oauth");
+/** Helio's copy is gone once this resolves. `false`: Google did not confirm that its access ended too, which the server says with a `200`
+ *  body (schemas/auth/google-sheets-disconnect-response.schema.json); it answers `204` otherwise. */
+export async function disconnectGoogleSheetsGrant(): Promise<boolean> {
+  const response = await httpClient.delete<{ endedAtGoogle?: unknown }>("/api/google-sheets/oauth");
+  return response?.data?.endedAtGoogle !== false;
 }

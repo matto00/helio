@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/auth/google-sheets-disconnect-response.schema.json",
+  "title": "GoogleSheetsDisconnectResponse",
+  "description": "HEL-2331: DELETE /api/google-sheets/oauth answers this 200 body when Helio deleted its copy of the access but Google did not confirm that the access ended. When it did, or there was nothing to end, the answer is 204 with no body.",
+  "type": "object",
+  "properties": {
+    "endedAtGoogle": {
+      "const": false
+    }
+  },
+  "required": ["endedAtGoogle"],
+  "additionalProperties": false
+}

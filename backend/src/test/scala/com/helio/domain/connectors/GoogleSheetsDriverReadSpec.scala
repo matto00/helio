@@ -63,8 +63,9 @@ class GoogleSheetsDriverReadSpec extends AnyWordSpec with Matchers with BeforeAn
       HttpResponse(status, entity = HttpEntity(ContentTypes.`application/json`, s"""{"error":"bad header ${auth.getOrElse("")}"}"""))
     val response =
       if (path.contains("/denied") || path == "/echo") echoed(StatusCodes.Unauthorized)
-      // HEL-2313: a `403` is answered with a fixed text now, so the redaction proof uses a status that still quotes the reply.
-      else if (path.contains("/broken")) echoed(StatusCodes.InternalServerError)
+      // HEL-2313, HEL-2331: a `403`, a `429` and a `5xx` are answered with fixed texts, so the redaction proof uses a status that still quotes
+      // the reply.
+      else if (path.contains("/broken")) echoed(StatusCodes.Conflict)
       else HttpResponse(entity = HttpEntity(ContentTypes.`application/json`, """{"range":"S!A1:B3","values":[["name","qty"],["a",1],["b"]]}"""))
     Future.successful(response)
   }
@@ -192,7 +193,7 @@ class GoogleSheetsDriverReadSpec extends AnyWordSpec with Matchers with BeforeAn
         val token = s"tok-${OwnerA.value}"
         val read  = await(driver.fetch(config("sheets", endpoint = "/spreadsheets/broken/values/A1"), 100, ConnectorResolveContext.Internal))
         read.isLeft shouldBe true
-        read.left.toOption.get should startWith("HTTP 500:")
+        read.left.toOption.get should startWith("HTTP 409:")
         read.left.toOption.get should include("[redacted]")
         read.left.toOption.get should not include token
         val test = await(driver.testConnection(config("sheets", endpoint = "/spreadsheets/broken/values/A1"), ConnectorResolveContext.Internal))

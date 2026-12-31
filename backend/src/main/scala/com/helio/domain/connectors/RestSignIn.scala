@@ -35,9 +35,10 @@ private[connectors] final case class ResolvedCredential(value: String, issued: O
 }
 
 /** HEL-595 D4: runs one read with a resolved credential and, when the API refused its token and another one can help, once more. HEL-2266:
- *  an `oauth2` read is never repeated (its credential has no `issued` token). When it fails and Google's last answer was a refusal, its error
- *  is replaced by the fixed text of that status (HEL-2313), so Google's reply reaches nobody; a `401` reads as revoked access, since Helio
- *  only sends a token its own clock says is valid, and a check of the grant is then started (HEL-2293). */
+ *  an `oauth2` read is never repeated here (its credential has no `issued` token; the retry of a `429` sits below this). When it fails and
+ *  Google's last answer was a refusal, a `429` or a `5xx` (HEL-2331), its error is replaced by the fixed text of that status (HEL-2313), so
+ *  Google's reply reaches nobody; a `401` reads as revoked access, since Helio only sends a token its own clock says is valid, and a check of
+ *  the grant is then started (HEL-2293). */
 private[connectors] final class RestSignInRepeat(
     clientCredentials: Option[ClientCredentialsTokenSource],
     authorizationCode: Option[AuthorizationCodeTokenSource],
@@ -50,12 +51,16 @@ private[connectors] final class RestSignInRepeat(
 
   private val NotRefused = SignInRefusal(repeat = false, None)
 
-  private val SheetsRefusals: Map[Int, String] = Map(
-    400 -> GoogleSheetsMessages.WrongRange,
-    401 -> GoogleSheetsMessages.Reconnect,
-    403 -> GoogleSheetsMessages.NoAccess,
-    404 -> GoogleSheetsMessages.NotFound
-  )
+  /** The fixed text of Google's status, if it has one. */
+  private def sheetsText(status: Int): Option[String] = status match {
+    case 400                       => Some(GoogleSheetsMessages.WrongRange)
+    case 401                       => Some(GoogleSheetsMessages.Reconnect)
+    case 403                       => Some(GoogleSheetsMessages.NoAccess)
+    case 404                       => Some(GoogleSheetsMessages.NotFound)
+    case 429                       => Some(GoogleSheetsMessages.TooManyRequests)
+    case s if s >= 500 && s <= 599 => Some(GoogleSheetsMessages.Unavailable)
+    case _                         => None
+  }
 
   /** `mayRepeat` says the read can still be repeated (no page completed, time left). `timeLeft`, when the read has a deadline, bounds the wait
    *  for the new token. The refusal is reported before it is decided, so an owner's sign-in records it even when nothing can be repeated. */
@@ -105,7 +110,7 @@ private[connectors] final class RestSignInRepeat(
 
   private def sheetsRefusal(connector: Connector, c: ResolvedCredential): Future[SignInRefusal] = {
     val status = c.lastStatus.get
-    SheetsRefusals.get(status).fold(Future.successful(NotRefused)) { message =>
+    sheetsText(status).fold(Future.successful(NotRefused)) { message =>
       log.warn("Google Sheets refused a read: connector={} status={}", connector.id.value, status.toString)
       if (status == 401) checkGrant(connector, c.value)
       Future.successful(SignInRefusal(repeat = false, Some(message)))

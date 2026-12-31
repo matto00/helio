@@ -52,12 +52,13 @@ class GoogleSheetsTokenProvider(
 
   /** HEL-2293: Google answered `401` to `accessToken`. If the grant still holds exactly that token, it is refreshed now rather than in up to an
    *  hour: `invalid_grant` removes the grant as on any refresh, so a revoked one stops reading as connected. A token that has been replaced
-   *  (a reconnect, another refresh) leaves the grant alone. One check runs at a time per user: a call made while one runs joins it and starts
-   *  nothing, so a burst of refused reads sends Google one request. */
+   *  (a reconnect, another refresh) leaves the grant alone. One check runs at a time per user in this server: a call made while one runs joins it
+   *  and starts nothing. HEL-2331: it refreshes at most once in 10 minutes, on all instances together and whatever the refresh's outcome
+   *  (`claimRefusalCheck`), so a grant stored or refreshed more recently is not checked yet. */
   def refused(userId: UserId, accessToken: String): Future[Unit] = {
     val check = Promise[Unit]()
     Option(checks.putIfAbsent(userId, check.future)).getOrElse {
-      // `delegate`, so a throw ends the check too: whatever happens, the next refused read can start another.
+      // `delegate`, so a throw ends the check too: whatever happens, this server does not keep a finished check.
       Future.delegate(refreshIfStillStored(userId, accessToken))
         .recover { case NonFatal(e) => log.warn("Google Sheets refused token check failed ({})", e.getClass.getName) }
         .onComplete { outcome =>
@@ -71,9 +72,16 @@ class GoogleSheetsTokenProvider(
   private def refreshIfStillStored(userId: UserId, accessToken: String): Future[Unit] =
     grants.find(userId).flatMap {
       case Some(grant) =>
-        grant.accessCredentialId.fold(Future.successful(Option.empty[String]))(credentials.decryptForUse(_, userId)).flatMap {
-          case Some(`accessToken`) => refresh(userId, grant).map(_ => ())
-          case _                   => Future.unit
+        grant.accessCredentialId.fold(Future.unit) { stored =>
+          credentials.decryptForUse(stored, userId).flatMap {
+            // Claimed before Google is asked, so a refresh that fails or dies with its instance counts too.
+            case Some(`accessToken`) =>
+              grants.claimRefusalCheck(userId, stored).flatMap {
+                case true  => refresh(userId, grant).map(_ => ())
+                case false => Future.unit
+              }
+            case _ => Future.unit
+          }
         }
       case None => Future.unit
     }
