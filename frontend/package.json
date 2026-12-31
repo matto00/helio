@@ -34,7 +34,7 @@
   "overrides": {
     "test-exclude": {
       ".": "^7.0.2",
-      "glob": "^14.0.6",
+      "glob": "^15.0.14",
       "minimatch": "^11.0.8"
     },
     "follow-redirects": ">=1.16.0",
@@ -46,19 +46,19 @@
       "sharp": "^0.35.5"
     },
     "@jest/reporters": {
-      "glob": "^14.0.2"
+      "glob": "^15.0.14"
     },
     "jest-config": {
-      "glob": "^14.0.2"
+      "glob": "^15.0.14"
     },
     "jest-runtime": {
-      "glob": "^14.0.2"
+      "glob": "^15.0.14"
     },
     "@typescript-eslint/typescript-estree": {
       "minimatch": "^11.0.1"
     },
     "workbox-build": {
-      "glob": "^14.0.2"
+      "glob": "^15.0.14"
     }
   },
   "devDependencies": {
