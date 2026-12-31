@@ -1,0 +1,107 @@
+diff --git a/backend/.sbtopts b/backend/.sbtopts
+index 05d4ad3aa..4ec8e011c 100644
+--- a/backend/.sbtopts
++++ b/backend/.sbtopts
+@@ -1,2 +1,2 @@
+ -Dsbt.ivy.home=.ivy2
+--J-XX:Flags=.sbt-heap.flags
++-J-Xmx6g
+=== m1
+ backend/.sbtopts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[36mRun starting. Expected test count is: 4[0m
+[32mSbtHeapCapSpec:[0m
+[32mthe JVM options of a plain sbt in backend/[0m
+[32m- should cap the heap at 6 GB (52 milliseconds)[0m
+[32m- should lose to a -Xmx on the command line (34 milliseconds)[0m
+[31m- should lose to JAVA_TOOL_OPTIONS *** FAILED *** (42 milliseconds)[0m
+[31m  6442450944 was not equal to 5368709120 (SbtHeapCapSpec.scala:49)[0m
+[31m- should leave -Xmx and MaxRAM out of .sbtopts *** FAILED *** (1 millisecond)[0m
+[31m  List("-J-Xmx6g") was not empty (SbtHeapCapSpec.scala:54)[0m
+[36mRun completed in 241 milliseconds.[0m
+[36mTotal number of tests run: 4[0m
+[36mSuites: completed 1, aborted 0[0m
+[36mTests: succeeded 2, failed 2, canceled 0, ignored 0, pending 0[0m
+[31m*** 2 TESTS FAILED ***[0m
+runner exit=1
+after revert, git status of backend: []
+diff --git a/backend/.sbtopts b/backend/.sbtopts
+index 05d4ad3aa..9a4404f2d 100644
+--- a/backend/.sbtopts
++++ b/backend/.sbtopts
+@@ -1,2 +1,3 @@
+ -Dsbt.ivy.home=.ivy2
+ -J-XX:Flags=.sbt-heap.flags
++-J-XX:MaxRAM=24g
+=== m2
+ backend/.sbtopts | 1 +
+ 1 file changed, 1 insertion(+)
+[36mRun starting. Expected test count is: 4[0m
+[32mSbtHeapCapSpec:[0m
+[32mthe JVM options of a plain sbt in backend/[0m
+[32m- should cap the heap at 6 GB (46 milliseconds)[0m
+[32m- should lose to a -Xmx on the command line (30 milliseconds)[0m
+[32m- should lose to JAVA_TOOL_OPTIONS (29 milliseconds)[0m
+[31m- should leave -Xmx and MaxRAM out of .sbtopts *** FAILED *** (8 milliseconds)[0m
+[31m  List("-J-XX:MaxRAM=24g") was not empty (SbtHeapCapSpec.scala:54)[0m
+[36mRun completed in 217 milliseconds.[0m
+[36mTotal number of tests run: 4[0m
+[36mSuites: completed 1, aborted 0[0m
+[36mTests: succeeded 3, failed 1, canceled 0, ignored 0, pending 0[0m
+[31m*** 1 TEST FAILED ***[0m
+runner exit=1
+after revert, git status of backend: []
+diff --git a/backend/.sbt-heap.flags b/backend/.sbt-heap.flags
+index 8673ab2f0..2e72b9d34 100644
+--- a/backend/.sbt-heap.flags
++++ b/backend/.sbt-heap.flags
+@@ -1,3 +1,3 @@
+ # Maximum heap of the local sbt JVM (the compiler runs inside it), named in .sbtopts. The JVM reads a flags file first, so any
+ # -Xmx wins: `sbt -J-Xmx8g testFull`. CI and the image build pass their own. See CONTRIBUTING.md, "Local resource caps".
+-MaxHeapSize=6g
++MaxHeapSize=4g
+=== m4
+ backend/.sbt-heap.flags | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[36mRun starting. Expected test count is: 4[0m
+[32mSbtHeapCapSpec:[0m
+[32mthe JVM options of a plain sbt in backend/[0m
+[31m- should cap the heap at 6 GB *** FAILED *** (52 milliseconds)[0m
+[31m  4294967296 was not equal to 6442450944 (SbtHeapCapSpec.scala:41)[0m
+[32m- should lose to a -Xmx on the command line (37 milliseconds)[0m
+[32m- should lose to JAVA_TOOL_OPTIONS (36 milliseconds)[0m
+[32m- should leave -Xmx and MaxRAM out of .sbtopts (1 millisecond)[0m
+[36mRun completed in 216 milliseconds.[0m
+[36mTotal number of tests run: 4[0m
+[36mSuites: completed 1, aborted 0[0m
+[36mTests: succeeded 3, failed 1, canceled 0, ignored 0, pending 0[0m
+[31m*** 1 TEST FAILED ***[0m
+runner exit=1
+after revert, git status of backend: []
+=== m3: backend/.sbt-heap.flags removed
+ backend/.sbt-heap.flags | 3 ---
+ 1 file changed, 3 deletions(-)
+[36mRun starting. Expected test count is: 4[0m
+[32mSbtHeapCapSpec:[0m
+[32mthe JVM options of a plain sbt in backend/[0m
+[31m- should cap the heap at 6 GB *** FAILED *** (25 milliseconds)[0m
+[31m  Could not open settings file .sbt-heap.flags[0m
+[31m  Error: Could not create the Java Virtual Machine.[0m
+[31m  Error: A fatal exception has occurred. Program will exit. 1 was not equal to 0 (SbtHeapCapSpec.scala:35)[0m
+[31m- should lose to a -Xmx on the command line *** FAILED *** (4 milliseconds)[0m
+[31m  Could not open settings file .sbt-heap.flags[0m
+[31m  Error: Could not create the Java Virtual Machine.[0m
+[31m  Error: A fatal exception has occurred. Program will exit. 1 was not equal to 0 (SbtHeapCapSpec.scala:35)[0m
+[31m- should lose to JAVA_TOOL_OPTIONS *** FAILED *** (4 milliseconds)[0m
+[31m  Picked up JAVA_TOOL_OPTIONS: -Xmx5g[0m
+[31m  Could not open settings file .sbt-heap.flags[0m
+[31m  Error: Could not create the Java Virtual Machine.[0m
+[31m  Error: A fatal exception has occurred. Program will exit. 1 was not equal to 0 (SbtHeapCapSpec.scala:35)[0m
+[32m- should leave -Xmx and MaxRAM out of .sbtopts (1 millisecond)[0m
+[36mRun completed in 126 milliseconds.[0m
+[36mTotal number of tests run: 4[0m
+[36mSuites: completed 1, aborted 0[0m
+[36mTests: succeeded 1, failed 3, canceled 0, ignored 0, pending 0[0m
+[31m*** 3 TESTS FAILED ***[0m
+runner exit=1
+after revert, git status of backend: []

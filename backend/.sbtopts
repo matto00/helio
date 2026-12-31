@@ -1,1 +1,2 @@
 -Dsbt.ivy.home=.ivy2
+-J-XX:Flags=.sbt-heap.flags

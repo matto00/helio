@@ -1,0 +1,28 @@
+max heap the sbt JVM reports (jcmd VM.flags), then role, pid: 6442450944 sbt 1386121
+script: .concertino/scratch/HEL-2337/suite.sh; run-gate log: /home/matt/Development/helio/.concertino/runs/HEL-2337/gate-logs/backend-test-1798719679144-704707.log; gate exit: 0; HELIO_TEST_JVM_XMX=2g; JAVA_TOOL_OPTIONS unset
+the compile came from sbt's disk cache in this run; a clean compile is measured in real-sbt-heap.txt
+[info] Total number of tests run: 17126
+[info] Suites: completed 1612, aborted 0
+[info] Tests: succeeded 17126, failed 0, canceled 27, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 2661 s (0:44:21.0), cache 100%, 1640 disk cache hits
+== GC logs (switched on with jcmd VM.log when each JVM was first seen)
+gc-sbt-1386121.txt peak used before GC 593 MB; peak left after a GC 258 MB; peak committed 680 MB; collections 5 full 1 ; pause total 0.1 s of 2662 s
+gc-test-fork-1395320.txt peak used before GC 1107 MB; peak left after a GC 485 MB; peak committed 1152 MB; collections 1303 full 130 ; pause total 17.4 s of 373 s
+gc-test-fork-1916885.txt peak used before GC 846 MB; peak left after a GC 558 MB; peak committed 877 MB; collections 1121 full 0 ; pause total 3.9 s of 386 s
+gc-test-fork-2051637.txt peak used before GC 939 MB; peak left after a GC 774 MB; peak committed 1223 MB; collections 1057 full 24 ; pause total 6.2 s of 310 s
+gc-test-fork-2390500.txt peak used before GC 865 MB; peak left after a GC 435 MB; peak committed 899 MB; collections 870 full 2 ; pause total 2.6 s of 252 s
+gc-test-fork-2837880.txt peak used before GC 998 MB; peak left after a GC 900 MB; peak committed 1096 MB; collections 997 full 0 ; pause total 3.8 s of 316 s
+gc-test-fork-289956.txt peak used before GC 1312 MB; peak left after a GC 717 MB; peak committed 1385 MB; collections 1036 full 12 ; pause total 4.3 s of 317 s
+gc-test-fork-3312767.txt peak used before GC 953 MB; peak left after a GC 734 MB; peak committed 1202 MB; collections 1009 full 0 ; pause total 3.5 s of 302 s
+gc-test-fork-3750082.txt peak used before GC 1420 MB; peak left after a GC 790 MB; peak committed 1447 MB; collections 1545 full 322 ; pause total 30.8 s of 403 s
+== /proc/<pid>/status and jcmd GC.heap_info, sampled every 5 s
+sbt 1386121 VmHWM 1034 MB, max sampled RSS 1034 MB, max sampled heap used 583 MB
+test-fork 1395320 VmHWM 1668 MB, max sampled RSS 1653 MB, max sampled heap used 1012 MB
+test-fork 1916885 VmHWM 1604 MB, max sampled RSS 1340 MB, max sampled heap used 493 MB
+test-fork 2051637 VmHWM 1903 MB, max sampled RSS 1572 MB, max sampled heap used 745 MB
+test-fork 2390500 VmHWM 1721 MB, max sampled RSS 1721 MB, max sampled heap used 468 MB
+test-fork 2837880 VmHWM 1881 MB, max sampled RSS 1847 MB, max sampled heap used 791 MB
+test-fork 289956 VmHWM 2123 MB, max sampled RSS 1768 MB, max sampled heap used 1013 MB
+test-fork 3312767 VmHWM 1979 MB, max sampled RSS 1907 MB, max sampled heap used 902 MB
+test-fork 3750082 VmHWM 2274 MB, max sampled RSS 2108 MB, max sampled heap used 1059 MB

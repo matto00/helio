@@ -348,7 +348,8 @@ Several delivery lanes share one dev machine, and every default below scales wit
 two husky pre-commit `npm test` runs (jest's default of cores-1 = 11 workers each, ~12 GB each, measured) plus a build
 on a 12-thread / 62 GB box OOM-killed the desktop session. **CI's worker counts are the hard cap for local runs**,
 sized so three lanes fit comfortably. The caps apply only when the `CI` environment variable is unset or empty (any other value, including `CI=false`, counts as CI and leaves the shell uncapped); with `CI` set the
-effective jest, Playwright and sbt configuration is byte-identical to before. Production artefacts (Dockerfile,
+effective jest, Playwright and sbt configuration is byte-identical to before (one exception to the first rule, the sbt
+JVM's cap, is described below the table; it changes no CI value). Production artefacts (Dockerfile,
 Cloud Run flags, the assembled jar, the frontend build) are not touched.
 
 | Entry point                                                    | Local default                                                                                         | CI value                                                           | One-off override                                                                                                                          |
@@ -357,10 +358,24 @@ Cloud Run flags, the assembled jar, the frontend build) are not touched.
 | Playwright (`npm run e2e`)                                     | `workers` 2                                                                                           | 2                                                                  | `HELIO_PLAYWRIGHT_WORKERS=<n>`; a CLI `--workers=<n>` also wins                                                                           |
 | forked `sbt testFull` JVMs and the forked `sbt run` JVM        | `-Xmx3g`                                                                                              | none (JVM default, 1/4 of the runner's RAM)                        | `HELIO_TEST_JVM_XMX=<N>m` or `<N>g`                                                                                                       |
 | forked test-group concurrency                                  | 1 (serial)                                                                                            | 2                                                                  | `HEL924_TEST_GROUP_CONCURRENCY=<n>` (the existing override; predates this change, so unlike the others it silently ignores a non-integer) |
-| sbt server JVM                                                 | not capped by the repo; default max heap is 1/4 of RAM (16 GB here)                                   | `-Xmx3g`; `-Xmx6g` in `backend-compile` (`.jvmopts` and `-J-Xmx…`) | pass `-J-Xmx3g`, export `SBT_OPTS=-J-Xmx3g`, or keep an untracked `backend/.jvmopts` containing `-Xmx3g`                                  |
+| sbt server JVM                                                 | 6g from `backend/.sbt-heap.flags`; the official runner passes its own 1g, which wins                  | `security` 1g, `backend-compile` 6g, legs 3g, e2e 2g, image 4g     | `sbt -J-Xmx<size> …` or `JAVA_TOOL_OPTIONS=-Xmx<size>`                                                                                    |
 
-The sbt server heap is the one cap this repo cannot apply for you: no tracked file may carry it (CI and the Docker build
-read `backend/.sbtopts` / `.jvmopts`), and `build.sbt` cannot size the JVM it is loaded in.
+**The sbt JVM** loads the build and runs the compiler. Its cap is a JVM flags file, `backend/.sbt-heap.flags`
+(`MaxHeapSize=6g`), named in `backend/.sbtopts` (HEL-2337). It is the one cap with no `CI` test: every CI job and the
+image build pass their own value or get the runner's (`security`: 1g), and that wins. 6g is the heap only; a clean compile
+of everything reached about 7.1 GB resident. The JVM reads the file before `JAVA_TOOL_OPTIONS` and the command line, so
+any `-Xmx` wins (`MaxRAMPercentage` does not override the file). Keep `-Xmx` and `MaxRAM` out of `.sbtopts`: the official
+runner would drop its own 1g, which changes the `security` job. `SbtHeapCapSpec` guards this.
+
+To override it:
+
+- `sbt -J-Xmx<size> …` works with every runner. `JAVA_TOOL_OPTIONS=-Xmx<size>` does too, for a command you cannot add an
+  argument to.
+- `SBT_OPTS`: sbt-extras ignores it in `backend/`. The official runner uses it, but only as `SBT_OPTS=-Xmx3g`. The form
+  `-J-Xmx3g` there stops the JVM (`Unrecognized option`).
+- The official runner applies its own 1g when it finds no memory setting.
+- With the official runner a plain `sbt` leaves a server running, which keeps the heap it started with. Run `sbt shutdown`
+  first, or pass `--server`, so the override is used.
 
 Rules for these settings: an invalid override value (`HELIO_JEST_MAX_WORKERS=abc`) throws and names the variable; it is never
 silently ignored or uncapped. A one-off override only affects that invocation. Expect the pre-commit hook to be about 8-11 s

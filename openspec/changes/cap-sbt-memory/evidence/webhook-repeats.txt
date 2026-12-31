@@ -1,0 +1,476 @@
+The server's own log lines (timestamp and level, with their continuation lines) are left out here to keep the file small; every other line is
+as the runner wrote it. The complete output: .concertino/runs/HEL-2337/evidence/raw-test-output/webhook-repeats.txt, sha256 51d405298f406e0f51970adfd402941efd18efac47f557c4e674ef9a72178aaf.
+
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:19:52,373 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:19:52,375 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - No custom configurators were discovered as a service.
+03:19:52,375 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:19:52,375 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:19:52,380 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:19:52,382 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:19:52,431 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:19:52,436 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:19:52,436 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:19:52,443 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:19:52,445 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "plain" substituted for "${LOG_APPENDER}"
+03:19:52,446 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:19:52,446 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:19:52,446 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:19:52,452 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:19:52,466 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:19:52,466 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:19:52,466 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:19:52,466 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "INFO" substituted for "${LOG_LEVEL}"
+03:19:52,466 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:19:52,467 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "plain" substituted for "${LOG_APPENDER}"
+03:19:52,467 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:19:52,467 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@40eb7371 - End of configuration.
+03:19:52,467 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@16740f64 - Registering current configuration as safe fallback point
+03:19:52,470 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 92 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored
+[info] a Stripe secret request on a slow database
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored
+[info] a GitHub secret request
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 8 seconds, 393 milliseconds.
+[info] Total number of tests run: 6
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 6, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 10 s, cache 96%, 28 disk cache hits, 1 onsite task
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:20:03,018 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:20:03,018 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - No custom configurators were discovered as a service.
+03:20:03,018 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:20:03,019 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:20:03,021 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:20:03,022 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:20:03,066 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:20:03,068 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:20:03,068 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:20:03,071 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:20:03,072 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "plain" substituted for "${LOG_APPENDER}"
+03:20:03,073 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:20:03,073 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:20:03,073 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:20:03,078 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:20:03,093 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:20:03,093 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:20:03,093 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:20:03,093 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "INFO" substituted for "${LOG_LEVEL}"
+03:20:03,093 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:20:03,093 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "plain" substituted for "${LOG_APPENDER}"
+03:20:03,094 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:20:03,094 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@40eb7371 - End of configuration.
+03:20:03,094 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@16740f64 - Registering current configuration as safe fallback point
+03:20:03,097 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 75 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored
+[info] a Stripe secret request on a slow database
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored
+[info] a GitHub secret request
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 8 seconds, 395 milliseconds.
+[info] Total number of tests run: 6
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 6, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 10 s, cache 100%, 29 disk cache hits
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:20:13,703 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:20:13,703 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5b8e2d88 - No custom configurators were discovered as a service.
+03:20:13,703 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5b8e2d88 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:20:13,704 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5b8e2d88 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:20:13,705 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:20:13,707 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:20:13,754 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:20:13,756 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@537880f6 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:20:13,756 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:20:13,759 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:20:13,760 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@537880f6 - value "plain" substituted for "${LOG_APPENDER}"
+03:20:13,761 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:20:13,761 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:20:13,761 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:20:13,766 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:20:13,781 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:20:13,781 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:20:13,781 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:20:13,782 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@537880f6 - value "INFO" substituted for "${LOG_LEVEL}"
+03:20:13,782 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:20:13,782 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@537880f6 - value "plain" substituted for "${LOG_APPENDER}"
+03:20:13,782 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:20:13,782 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@644ba65a - End of configuration.
+03:20:13,782 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@2575edfe - Registering current configuration as safe fallback point
+03:20:13,785 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5b8e2d88 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 79 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored
+[info] a Stripe secret request on a slow database
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored
+[info] a GitHub secret request
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 8 seconds, 14 milliseconds.
+[info] Total number of tests run: 6
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 6, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 9 s, cache 100%, 29 disk cache hits
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:20:23,877 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:20:23,877 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - No custom configurators were discovered as a service.
+03:20:23,878 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:20:23,878 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:20:23,880 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:20:23,882 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:20:23,925 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:20:23,927 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:20:23,927 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:20:23,930 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:20:23,931 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "plain" substituted for "${LOG_APPENDER}"
+03:20:23,932 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:20:23,932 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:20:23,932 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:20:23,939 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:20:23,952 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:20:23,952 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:20:23,952 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:20:23,952 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "INFO" substituted for "${LOG_LEVEL}"
+03:20:23,953 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:20:23,953 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "plain" substituted for "${LOG_APPENDER}"
+03:20:23,953 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:20:23,953 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@40eb7371 - End of configuration.
+03:20:23,953 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@16740f64 - Registering current configuration as safe fallback point
+03:20:23,956 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 75 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored
+[info] a Stripe secret request on a slow database
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored
+[info] a GitHub secret request
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 8 seconds, 100 milliseconds.
+[info] Total number of tests run: 6
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 6, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 9 s, cache 100%, 29 disk cache hits
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:20:34,266 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:20:34,266 |-INFO in ch.qos.logback.classic.util.ContextInitializer@57485763 - No custom configurators were discovered as a service.
+03:20:34,266 |-INFO in ch.qos.logback.classic.util.ContextInitializer@57485763 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:20:34,267 |-INFO in ch.qos.logback.classic.util.ContextInitializer@57485763 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:20:34,268 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:20:34,270 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:20:34,318 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:20:34,320 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38138369 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:20:34,321 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:20:34,327 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:20:34,329 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38138369 - value "plain" substituted for "${LOG_APPENDER}"
+03:20:34,330 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:20:34,330 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:20:34,330 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:20:34,337 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:20:34,355 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:20:34,355 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:20:34,355 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:20:34,355 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38138369 - value "INFO" substituted for "${LOG_LEVEL}"
+03:20:34,355 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:20:34,355 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38138369 - value "plain" substituted for "${LOG_APPENDER}"
+03:20:34,356 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:20:34,356 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@2cf3b007 - End of configuration.
+03:20:34,356 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4117879f - Registering current configuration as safe fallback point
+03:20:34,359 |-INFO in ch.qos.logback.classic.util.ContextInitializer@57485763 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 89 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored
+[info] a Stripe secret request on a slow database
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored
+[info] a GitHub secret request
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 8 seconds, 422 milliseconds.
+[info] Total number of tests run: 6
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 6, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 10 s, cache 100%, 29 disk cache hits
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:20:45,095 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:20:45,096 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - No custom configurators were discovered as a service.
+03:20:45,096 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:20:45,096 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:20:45,098 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:20:45,100 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:20:45,141 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:20:45,143 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:20:45,143 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:20:45,147 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:20:45,148 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "plain" substituted for "${LOG_APPENDER}"
+03:20:45,148 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:20:45,148 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:20:45,148 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:20:45,154 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:20:45,168 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:20:45,168 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:20:45,168 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:20:45,169 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "INFO" substituted for "${LOG_LEVEL}"
+03:20:45,169 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:20:45,169 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "plain" substituted for "${LOG_APPENDER}"
+03:20:45,169 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:20:45,169 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@40eb7371 - End of configuration.
+03:20:45,170 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@16740f64 - Registering current configuration as safe fallback point
+03:20:45,173 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 74 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored
+[info] a Stripe secret request on a slow database
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored
+[info] a GitHub secret request
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 8 seconds, 303 milliseconds.
+[info] Total number of tests run: 6
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 6, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 10 s, cache 100%, 29 disk cache hits
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:20:55,715 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:20:55,716 |-INFO in ch.qos.logback.classic.util.ContextInitializer@57485763 - No custom configurators were discovered as a service.
+03:20:55,716 |-INFO in ch.qos.logback.classic.util.ContextInitializer@57485763 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:20:55,716 |-INFO in ch.qos.logback.classic.util.ContextInitializer@57485763 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:20:55,718 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:20:55,720 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:20:55,765 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:20:55,767 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38138369 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:20:55,767 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:20:55,769 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:20:55,770 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38138369 - value "plain" substituted for "${LOG_APPENDER}"
+03:20:55,771 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:20:55,771 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:20:55,771 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:20:55,776 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:20:55,789 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:20:55,789 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:20:55,789 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:20:55,790 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38138369 - value "INFO" substituted for "${LOG_LEVEL}"
+03:20:55,790 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:20:55,790 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38138369 - value "plain" substituted for "${LOG_APPENDER}"
+03:20:55,790 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:20:55,790 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@2cf3b007 - End of configuration.
+03:20:55,791 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4117879f - Registering current configuration as safe fallback point
+03:20:55,793 |-INFO in ch.qos.logback.classic.util.ContextInitializer@57485763 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 75 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored
+[info] a Stripe secret request on a slow database
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored
+[info] a GitHub secret request
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 8 seconds, 374 milliseconds.
+[info] Total number of tests run: 6
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 6, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 9 s, cache 100%, 29 disk cache hits
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:21:06,013 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:21:06,013 |-INFO in ch.qos.logback.classic.util.ContextInitializer@313810be - No custom configurators were discovered as a service.
+03:21:06,013 |-INFO in ch.qos.logback.classic.util.ContextInitializer@313810be - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:21:06,014 |-INFO in ch.qos.logback.classic.util.ContextInitializer@313810be - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:21:06,015 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:21:06,017 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:21:06,056 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:21:06,059 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@447b80dc - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:21:06,059 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:21:06,062 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:21:06,064 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@447b80dc - value "plain" substituted for "${LOG_APPENDER}"
+03:21:06,064 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:21:06,064 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:21:06,064 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:21:06,068 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:21:06,079 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:21:06,079 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:21:06,079 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:21:06,080 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@447b80dc - value "INFO" substituted for "${LOG_LEVEL}"
+03:21:06,080 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:21:06,080 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@447b80dc - value "plain" substituted for "${LOG_APPENDER}"
+03:21:06,080 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:21:06,080 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@6f11682d - End of configuration.
+03:21:06,080 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@14a53887 - Registering current configuration as safe fallback point
+03:21:06,083 |-INFO in ch.qos.logback.classic.util.ContextInitializer@313810be - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 66 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored
+[info] a Stripe secret request on a slow database
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored
+[info] a GitHub secret request
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 6 seconds, 889 milliseconds.
+[info] Total number of tests run: 6
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 6, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 8 s, cache 100%, 29 disk cache hits
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:21:14,766 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:21:14,766 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5b8e2d88 - No custom configurators were discovered as a service.
+03:21:14,766 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5b8e2d88 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:21:14,766 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5b8e2d88 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:21:14,768 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:21:14,769 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:21:14,801 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:21:14,803 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@537880f6 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:21:14,803 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:21:14,806 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:21:14,807 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@537880f6 - value "plain" substituted for "${LOG_APPENDER}"
+03:21:14,807 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:21:14,807 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:21:14,807 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:21:14,811 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:21:14,821 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:21:14,821 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:21:14,821 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:21:14,821 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@537880f6 - value "INFO" substituted for "${LOG_LEVEL}"
+03:21:14,821 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:21:14,821 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@537880f6 - value "plain" substituted for "${LOG_APPENDER}"
+03:21:14,821 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:21:14,821 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@644ba65a - End of configuration.
+03:21:14,822 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@2575edfe - Registering current configuration as safe fallback point
+03:21:14,824 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5b8e2d88 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 56 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored
+[info] a Stripe secret request on a slow database
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored
+[info] a GitHub secret request
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 6 seconds, 616 milliseconds.
+[info] Total number of tests run: 6
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 6, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 8 s, cache 100%, 29 disk cache hits
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:21:23,504 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:21:23,505 |-INFO in ch.qos.logback.classic.util.ContextInitializer@57485763 - No custom configurators were discovered as a service.
+03:21:23,505 |-INFO in ch.qos.logback.classic.util.ContextInitializer@57485763 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:21:23,505 |-INFO in ch.qos.logback.classic.util.ContextInitializer@57485763 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:21:23,509 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:21:23,510 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:21:23,553 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:21:23,555 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38138369 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:21:23,555 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:21:23,558 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:21:23,559 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38138369 - value "plain" substituted for "${LOG_APPENDER}"
+03:21:23,559 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:21:23,559 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:21:23,560 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:21:23,564 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:21:23,577 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:21:23,577 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:21:23,577 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:21:23,578 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38138369 - value "INFO" substituted for "${LOG_LEVEL}"
+03:21:23,578 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:21:23,578 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38138369 - value "plain" substituted for "${LOG_APPENDER}"
+03:21:23,578 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:21:23,578 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@2cf3b007 - End of configuration.
+03:21:23,579 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4117879f - Registering current configuration as safe fallback point
+03:21:23,581 |-INFO in ch.qos.logback.classic.util.ContextInitializer@57485763 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 74 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored
+[info] a Stripe secret request on a slow database
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored
+[info] a GitHub secret request
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 7 seconds, 102 milliseconds.
+[info] Total number of tests run: 6
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 6, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 8 s, cache 100%, 29 disk cache hits

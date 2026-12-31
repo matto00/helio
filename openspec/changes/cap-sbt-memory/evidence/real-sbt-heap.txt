@@ -1,0 +1,21 @@
+=== BEFORE (.sbtopts without the flags line): plain sbt -batch
+[info] ans: Long = 16651386880
+after revert, git status of backend: []
+=== AFTER: plain sbt -batch
+[info] ans: Long = 6442450944
+=== AFTER: sbt -J-Xmx3g
+[info] ans: Long = 3221225472
+=== AFTER: JAVA_TOOL_OPTIONS=-Xmx5g sbt
+Picked up JAVA_TOOL_OPTIONS: -Xmx5g
+[info] ans: Long = 5368709120
+=== AFTER: plain again
+[info] ans: Long = 6442450944
+=== clean compile of every main and test source, plain cap (no -Xmx), empty private sbt compile cache: measure/plain.sh
+[info] ans: Long = 6442450944
+[success] elapsed time: 0 s, cache 0%, 2 onsite tasks
+[info] compiling 1162 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] compiling 1883 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[success] elapsed time: 165 s (0:02:45.0), cache 27%, 5 disk cache hits, 13 onsite tasks
+heap warnings from sbt: 0
+Maximum resident of the largest process: 7108 MB
+plain.gc.txt peak used before GC 5490 MB; peak left after a GC 5342 MB; peak committed 6100 MB; collections 162 full 0 ; pause total 4.5 s of 174 s

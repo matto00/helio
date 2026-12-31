@@ -1,0 +1,846 @@
+The server's own log lines (timestamp and level, with their continuation lines) are left out here to keep the file small; every other line is
+as the runner wrote it. The complete output: .concertino/runs/HEL-2337/evidence/raw-test-output/mutations-webhook.txt, sha256 2e45f4f306dae390f6ce68bdf2b9ecd22c110e9f84636f9f129070f4aea66c7e.
+
+error: patch failed: backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala:72
+error: backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala: patch does not apply
+w1-stored: patch did not apply
+error: patch failed: backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala:72
+error: backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala: patch does not apply
+w2-repeated: patch did not apply
+error: patch failed: backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala:72
+error: backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala: patch does not apply
+w3-logged: patch did not apply
+error: patch failed: backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala:72
+error: backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala: patch does not apply
+w4-500: patch did not apply
+error: patch failed: backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala:72
+error: backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala: patch does not apply
+w5-408: patch did not apply
+=== mutation w6-fourth-case-held
+diff --git a/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretBodySpec.scala b/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretBodySpec.scala
+index d82bb2afe..958caa865 100644
+--- a/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretBodySpec.scala
++++ b/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretBodySpec.scala
+@@ -178,7 +178,7 @@ class WebhookSigningSecretBodySpec extends WebhookSigningFixture {
+     behave like refused("4,096 declared bytes", 400, Refusal, stripe)(declared(_, long(4096)))
+     behave like refused("4,097 declared bytes", 400, Refusal, stripe)(declared(_, long(4097)))
+     behave like refused("a declared megabyte", 400, Refusal, stripe)(declared(_, long(1024 * 1024)))
+-    behave like refused("5,000 chunked bytes", 400, Refusal, stripe)(chunked(_, long(5000)))
++    behave like refused("5,000 chunked bytes", 400, Refusal, stripe)(source => whileLocked(chunked(source, long(5000))))
+     behave like refused("a declared body that stalls", 408, "not received in time", stripe)(
+       onSocket(_, "Content-Length: 100")(_.write(Partial.getBytes(US_ASCII))))
+     behave like refused("a chunked body that stalls", 408, "not received in time", stripe)(
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:28:46,099 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:28:46,099 |-INFO in ch.qos.logback.classic.util.ContextInitializer@eb4b40d - No custom configurators were discovered as a service.
+03:28:46,099 |-INFO in ch.qos.logback.classic.util.ContextInitializer@eb4b40d - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:28:46,099 |-INFO in ch.qos.logback.classic.util.ContextInitializer@eb4b40d - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:28:46,101 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:28:46,102 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:28:46,130 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:28:46,132 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15ec9c88 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:28:46,132 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:28:46,134 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:28:46,134 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15ec9c88 - value "plain" substituted for "${LOG_APPENDER}"
+03:28:46,135 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:28:46,135 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:28:46,135 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:28:46,139 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:28:46,148 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:28:46,148 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:28:46,148 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:28:46,148 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15ec9c88 - value "INFO" substituted for "${LOG_LEVEL}"
+03:28:46,148 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:28:46,148 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15ec9c88 - value "plain" substituted for "${LOG_APPENDER}"
+03:28:46,148 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:28:46,148 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@66d3b577 - End of configuration.
+03:28:46,149 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@408e135e - Registering current configuration as safe fallback point
+03:28:46,150 |-INFO in ch.qos.logback.classic.util.ContextInitializer@eb4b40d - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 50 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for 4,096 declared bytes, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for 4,097 declared bytes, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a declared megabyte, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for 5,000 chunked bytes, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   java.net.SocketException: Connection reset
+[info]   at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+[info]   at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
+[info]   at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
+[info]   at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
+[info]   at java.base/java.io.InputStream.transferTo(InputStream.java:796)
+[info]   at com.helio.api.routes.sources.WebhookSigningSecretBodySpec.readToEnd(WebhookSigningSecretBodySpec.scala:82)
+[info]   at com.helio.api.routes.sources.WebhookSigningSecretBodySpec.onSocket(WebhookSigningSecretBodySpec.scala:76)
+[info]   at com.helio.api.routes.sources.WebhookSigningSecretBodySpec.chunked(WebhookSigningSecretBodySpec.scala:93)
+[info]   at com.helio.api.routes.sources.WebhookSigningSecretBodySpec.$anonfun$new$10(WebhookSigningSecretBodySpec.scala:181)
+[info]   at com.helio.api.routes.sources.WebhookSigningSecretBodySpec.whileLocked(WebhookSigningSecretBodySpec.scala:151)
+[info]   ...
+[info] - should answer 408 for a declared body that stalls, with no error logged and nothing of the body repeated or stored
+[info] - should answer 408 for a chunked body that stalls, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored
+[info] a Stripe secret request on a slow database
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored
+[info] a GitHub secret request
+[info] - should answer 400 for 5,000 bytes it has no use for, with no error logged and nothing of the body repeated or stored
+[info] - should answer 408 for a body that stalls, with no error logged and nothing of the body repeated or stored
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 25 seconds, 302 milliseconds.
+[info] Total number of tests run: 14
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 13, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.sources.WebhookSigningSecretBodySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 27 s, cache 92%, 26 disk cache hits, 2 onsite tasks
+sbt exit=1
+after revert, git status of backend: []
+=== mutation w7-no-lock
+diff --git a/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretBodySpec.scala b/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretBodySpec.scala
+index d82bb2afe..a74f4f876 100644
+--- a/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretBodySpec.scala
++++ b/backend/src/test/scala/com/helio/api/routes/sources/WebhookSigningSecretBodySpec.scala
+@@ -138,7 +138,7 @@ class WebhookSigningSecretBodySpec extends WebhookSigningFixture {
+     val connection = locker.source.createConnection()
+     try {
+       connection.setAutoCommit(false)
+-      connection.createStatement().execute("LOCK TABLE data_sources IN ACCESS EXCLUSIVE MODE")
++      connection.createStatement().execute("SELECT 1")
+       val outcome       = new CountDownLatch(1)
+       val doneUnderLock = new AtomicBoolean
+       val release       = new Thread(() => {
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:29:31,641 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:29:31,642 |-INFO in ch.qos.logback.classic.util.ContextInitializer@57485763 - No custom configurators were discovered as a service.
+03:29:31,642 |-INFO in ch.qos.logback.classic.util.ContextInitializer@57485763 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:29:31,642 |-INFO in ch.qos.logback.classic.util.ContextInitializer@57485763 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:29:31,644 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:29:31,646 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:29:31,683 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:29:31,684 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38138369 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:29:31,685 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:29:31,688 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:29:31,689 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38138369 - value "plain" substituted for "${LOG_APPENDER}"
+03:29:31,689 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:29:31,689 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:29:31,689 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:29:31,693 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:29:31,706 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:29:31,706 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:29:31,706 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:29:31,706 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38138369 - value "INFO" substituted for "${LOG_LEVEL}"
+03:29:31,706 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:29:31,706 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38138369 - value "plain" substituted for "${LOG_APPENDER}"
+03:29:31,706 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:29:31,707 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@2cf3b007 - End of configuration.
+03:29:31,707 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4117879f - Registering current configuration as safe fallback point
+03:29:31,710 |-INFO in ch.qos.logback.classic.util.ContextInitializer@57485763 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 65 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for 4,096 declared bytes, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for 4,097 declared bytes, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a declared megabyte, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for 5,000 chunked bytes, with no error logged and nothing of the body repeated or stored
+[info] - should answer 408 for a declared body that stalls, with no error logged and nothing of the body repeated or stored
+[info] - should answer 408 for a chunked body that stalls, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored
+[info] a Stripe secret request on a slow database
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   the lock no longer holds the route up: true was not equal to false (WebhookSigningSecretBodySpec.scala:153)
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   the lock no longer holds the route up: true was not equal to false (WebhookSigningSecretBodySpec.scala:153)
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   the lock no longer holds the route up: true was not equal to false (WebhookSigningSecretBodySpec.scala:153)
+[info] a GitHub secret request
+[info] - should answer 400 for 5,000 bytes it has no use for, with no error logged and nothing of the body repeated or stored
+[info] - should answer 408 for a body that stalls, with no error logged and nothing of the body repeated or stored
+[info] [hel1468-guard] ScalaTest summary: failed=3 aborted=0 unreadable=0
+[info] Run completed in 25 seconds, 378 milliseconds.
+[info] Total number of tests run: 14
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 11, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.sources.WebhookSigningSecretBodySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 27 s, cache 92%, 26 disk cache hits, 2 onsite tasks
+sbt exit=1
+after revert, git status of backend: []
+=== mutation w1-stored
+diff --git a/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala b/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
+index 0aa175d46..32f911f49 100644
+--- a/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
++++ b/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
+@@ -70,7 +70,7 @@ final class WebhookTokenRoutes(tokens: WebhookIngestTokenService, signingSecrets
+             sessionHash { session =>
+               noStore {
+                 secretBody { body =>
+-                  ServiceResponse.run(signingSecrets.set(sourceId, user, session, body))(stored => StatusCodes.Created -> stored)
++                  onSuccess(if (body.isEmpty) signingSecrets.set(sourceId, user, session, Some(s"""{"secret":"${"whsec"}_0123456789abcdef0123456789abcdef"}""")) else scala.concurrent.Future.successful(())) { _ => ServiceResponse.run(signingSecrets.set(sourceId, user, session, body))(stored => StatusCodes.Created -> stored) }
+                 }
+               }
+             }
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala:73:207: org.apache.pekko.http.scaladsl.server.Directive[magnet.Out] does not take parameters
+[error]                   onSuccess(if (body.isEmpty) signingSecrets.set(sourceId, user, session, Some(s"""{"secret":"${"whsec"}_0123456789abcdef0123456789abcdef"}""")) else scala.concurrent.Future.successful(())) { _ => ServiceResponse.run(signingSecrets.set(sourceId, user, session, body))(stored => StatusCodes.Created -> stored) }
+[error]                                                                                                                                                                                                               ^
+[error] one error found
+[error] (Compile / compileIncremental) Compilation failed
+[error] No tests match the patterns: com.helio.api.routes.sources.WebhookSigningSecretBodySpec
+[error] The following patterns were specified but no tests were found in any subproject:
+[error]   - com.helio.api.routes.sources.WebhookSigningSecretBodySpec
+[error] Available tests:
+sbt exit=1
+after revert, git status of backend: []
+=== mutation w2-repeated
+diff --git a/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala b/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
+index 0aa175d46..a08c22400 100644
+--- a/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
++++ b/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
+@@ -70,7 +70,7 @@ final class WebhookTokenRoutes(tokens: WebhookIngestTokenService, signingSecrets
+             sessionHash { session =>
+               noStore {
+                 secretBody { body =>
+-                  ServiceResponse.run(signingSecrets.set(sourceId, user, session, body))(stored => StatusCodes.Created -> stored)
++                  onSuccess(signingSecrets.set(sourceId, user, session, body)) { result => if (body.isEmpty) complete(StatusCodes.BadRequest, ErrorResponse("The signing secret must be the one Stripe shows for this endpoint Qx7marker")) else ServiceResponse.run(scala.concurrent.Future.successful(result))(stored => StatusCodes.Created -> stored) }
+                 }
+               }
+             }
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:30:33,440 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:30:33,441 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - No custom configurators were discovered as a service.
+03:30:33,441 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:30:33,441 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:30:33,443 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:30:33,444 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:30:33,481 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:30:33,483 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:30:33,483 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:30:33,485 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:30:33,486 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "plain" substituted for "${LOG_APPENDER}"
+03:30:33,487 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:30:33,487 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:30:33,487 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:30:33,491 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:30:33,502 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:30:33,503 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:30:33,503 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:30:33,503 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "INFO" substituted for "${LOG_LEVEL}"
+03:30:33,503 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:30:33,503 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "plain" substituted for "${LOG_APPENDER}"
+03:30:33,503 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:30:33,503 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@40eb7371 - End of configuration.
+03:30:33,504 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@16740f64 - Registering current configuration as safe fallback point
+03:30:33,506 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 63 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for 4,096 declared bytes, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for 4,097 declared bytes, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("HTTP/1.1 400 Bad Request
+[info]   Cache-Control: no-store
+[info]   Server: pekko-http/1.1.0
+[info]   Date: Thu, 31 Dec 2026 11:30:37 GMT
+[info]   Connection: close
+[info]   Content-Type: application/json
+[info]   Content-Length: 89
+[info]   
+[info]   {"message":"The signing secret must be the one Stripe shows for this endpoint Qx7marker"}") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] - should answer 400 for a declared megabyte, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("HTTP/1.1 400 Bad Request
+[info]   Cache-Control: no-store
+[info]   Server: pekko-http/1.1.0
+[info]   Date: Thu, 31 Dec 2026 11:30:37 GMT
+[info]   Connection: close
+[info]   Content-Type: application/json
+[info]   Content-Length: 89
+[info]   
+[info]   {"message":"The signing secret must be the one Stripe shows for this endpoint Qx7marker"}") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] - should answer 400 for 5,000 chunked bytes, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("HTTP/1.1 400 Bad Request
+[info]   Cache-Control: no-store
+[info]   Server: pekko-http/1.1.0
+[info]   Date: Thu, 31 Dec 2026 11:30:37 GMT
+[info]   Connection: close
+[info]   Content-Type: application/json
+[info]   Content-Length: 89
+[info]   
+[info]   {"message":"The signing secret must be the one Stripe shows for this endpoint Qx7marker"}") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] - should answer 408 for a declared body that stalls, with no error logged and nothing of the body repeated or stored
+[info] - should answer 408 for a chunked body that stalls, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("HTTP/1.1 400 Bad Request
+[info]   Cache-Control: no-store
+[info]   Server: pekko-http/1.1.0
+[info]   Date: Thu, 31 Dec 2026 11:30:51 GMT
+[info]   Connection: close
+[info]   Content-Type: application/json
+[info]   Content-Length: 89
+[info]   
+[info]   {"message":"The signing secret must be the one Stripe shows for this endpoint Qx7marker"}") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("HTTP/1.1 400 Bad Request
+[info]   Cache-Control: no-store
+[info]   Server: pekko-http/1.1.0
+[info]   Date: Thu, 31 Dec 2026 11:30:51 GMT
+[info]   Connection: close
+[info]   Content-Type: application/json
+[info]   Content-Length: 89
+[info]   
+[info]   {"message":"The signing secret must be the one Stripe shows for this endpoint Qx7marker"}") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("HTTP/1.1 400 Bad Request
+[info]   Cache-Control: no-store
+[info]   Server: pekko-http/1.1.0
+[info]   Date: Thu, 31 Dec 2026 11:30:51 GMT
+[info]   Connection: close
+[info]   Content-Type: application/json
+[info]   Content-Length: 89
+[info]   
+[info]   {"message":"The signing secret must be the one Stripe shows for this endpoint Qx7marker"}") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] a Stripe secret request on a slow database
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("HTTP/1.1 400 Bad Request
+[info]   Cache-Control: no-store
+[info]   
+[info]   {"message":"The signing secret must be the one Stripe shows for this endpoint Qx7marker"}") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("HTTP/1.1 400 Bad Request
+[info]   Cache-Control: no-store
+[info]   
+[info]   {"message":"The signing secret must be the one Stripe shows for this endpoint Qx7marker"}") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("HTTP/1.1 400 Bad Request
+[info]   Cache-Control: no-store
+[info]   
+[info]   {"message":"The signing secret must be the one Stripe shows for this endpoint Qx7marker"}") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] a GitHub secret request
+[info] - should answer 400 for 5,000 bytes it has no use for, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 400 Bad Request
+[info]   Cache-Control: no-store
+[info]   Server: pekko-http/1.1.0
+[info]   Date: Thu, 31 Dec 2026 11:30:52 GMT
+[info]   Connection: close
+[info]   Content-Type: application/json
+[info]   Content-Length: 89
+[info]   
+[info]   {"message":"The signing secret must be the one Stripe shows for this endpoint Qx7marker"}" did not include substring "could not be read" (WebhookSigningSecretBodySpec.scala:128)
+[info] - should answer 408 for a body that stalls, with no error logged and nothing of the body repeated or stored
+[info] [hel1468-guard] ScalaTest summary: failed=10 aborted=0 unreadable=0
+[info] Run completed in 26 seconds, 419 milliseconds.
+[info] Total number of tests run: 14
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 4, failed 10, canceled 0, ignored 0, pending 0
+[info] *** 10 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.sources.WebhookSigningSecretBodySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 29 s, cache 92%, 26 disk cache hits, 2 onsite tasks
+sbt exit=1
+after revert, git status of backend: []
+=== mutation w3-logged
+diff --git a/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala b/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
+index 0aa175d46..0e5e24ad2 100644
+--- a/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
++++ b/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
+@@ -70,7 +70,7 @@ final class WebhookTokenRoutes(tokens: WebhookIngestTokenService, signingSecrets
+             sessionHash { session =>
+               noStore {
+                 secretBody { body =>
+-                  ServiceResponse.run(signingSecrets.set(sourceId, user, session, body))(stored => StatusCodes.Created -> stored)
++                  onSuccess(signingSecrets.set(sourceId, user, session, body)) { result => if (body.isEmpty) { org.slf4j.LoggerFactory.getLogger("mutation").info("unreadable body Qx7marker"); ServiceResponse.run(scala.concurrent.Future.successful(result))(stored => StatusCodes.Created -> stored) } else ServiceResponse.run(scala.concurrent.Future.successful(result))(stored => StatusCodes.Created -> stored) }
+                 }
+               }
+             }
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:31:19,852 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:31:19,853 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - No custom configurators were discovered as a service.
+03:31:19,853 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:31:19,853 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:31:19,855 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:31:19,856 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:31:19,889 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:31:19,890 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:31:19,890 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:31:19,893 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:31:19,893 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "plain" substituted for "${LOG_APPENDER}"
+03:31:19,894 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:31:19,894 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:31:19,894 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:31:19,897 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:31:19,907 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:31:19,907 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:31:19,907 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:31:19,908 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "INFO" substituted for "${LOG_LEVEL}"
+03:31:19,908 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:31:19,908 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "plain" substituted for "${LOG_APPENDER}"
+03:31:19,908 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:31:19,908 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@40eb7371 - End of configuration.
+03:31:19,908 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@16740f64 - Registering current configuration as safe fallback point
+03:31:19,910 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 55 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for 4,096 declared bytes, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for 4,097 declared bytes, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("unreadable body Qx7marker") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] - should answer 400 for a declared megabyte, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("unreadable body Qx7marker") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] - should answer 400 for 5,000 chunked bytes, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("unreadable body Qx7marker") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] - should answer 408 for a declared body that stalls, with no error logged and nothing of the body repeated or stored
+[info] - should answer 408 for a chunked body that stalls, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("unreadable body Qx7marker") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("unreadable body Qx7marker") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("unreadable body Qx7marker") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] a Stripe secret request on a slow database
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("unreadable body Qx7marker") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("unreadable body Qx7marker") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("unreadable body Qx7marker") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] a GitHub secret request
+[info] - should answer 400 for 5,000 bytes it has no use for, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   Vector("unreadable body Qx7marker") was not empty (WebhookSigningSecretBodySpec.scala:130)
+[info] - should answer 408 for a body that stalls, with no error logged and nothing of the body repeated or stored
+[info] [hel1468-guard] ScalaTest summary: failed=10 aborted=0 unreadable=0
+[info] Run completed in 25 seconds, 965 milliseconds.
+[info] Total number of tests run: 14
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 4, failed 10, canceled 0, ignored 0, pending 0
+[info] *** 10 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.sources.WebhookSigningSecretBodySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 28 s, cache 92%, 26 disk cache hits, 2 onsite tasks
+sbt exit=1
+after revert, git status of backend: []
+=== mutation w4-500
+diff --git a/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala b/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
+index 0aa175d46..63a1160c6 100644
+--- a/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
++++ b/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
+@@ -70,7 +70,7 @@ final class WebhookTokenRoutes(tokens: WebhookIngestTokenService, signingSecrets
+             sessionHash { session =>
+               noStore {
+                 secretBody { body =>
+-                  ServiceResponse.run(signingSecrets.set(sourceId, user, session, body))(stored => StatusCodes.Created -> stored)
++                  onSuccess(signingSecrets.set(sourceId, user, session, body)) { result => if (body.isEmpty) complete(StatusCodes.InternalServerError, ErrorResponse("The signing secret must be the one Stripe shows for this endpoint")) else ServiceResponse.run(scala.concurrent.Future.successful(result))(stored => StatusCodes.Created -> stored) }
+                 }
+               }
+             }
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:32:05,188 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:32:05,188 |-INFO in ch.qos.logback.classic.util.ContextInitializer@218d9a32 - No custom configurators were discovered as a service.
+03:32:05,188 |-INFO in ch.qos.logback.classic.util.ContextInitializer@218d9a32 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:32:05,189 |-INFO in ch.qos.logback.classic.util.ContextInitializer@218d9a32 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:32:05,190 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:32:05,192 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:32:05,226 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:32:05,228 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@13bb372f - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:32:05,228 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:32:05,233 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:32:05,233 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@13bb372f - value "plain" substituted for "${LOG_APPENDER}"
+03:32:05,234 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:32:05,234 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:32:05,234 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:32:05,238 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:32:05,249 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:32:05,249 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:32:05,249 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:32:05,250 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@13bb372f - value "INFO" substituted for "${LOG_LEVEL}"
+03:32:05,250 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:32:05,250 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@13bb372f - value "plain" substituted for "${LOG_APPENDER}"
+03:32:05,250 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:32:05,250 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@6c3e5574 - End of configuration.
+03:32:05,250 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@3df65a70 - Registering current configuration as safe fallback point
+03:32:05,253 |-INFO in ch.qos.logback.classic.util.ContextInitializer@218d9a32 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 61 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for 4,096 declared bytes, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for 4,097 declared bytes, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 500 Internal Server Error" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] - should answer 400 for a declared megabyte, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 500 Internal Server Error" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] - should answer 400 for 5,000 chunked bytes, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 500 Internal Server Error" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] - should answer 408 for a declared body that stalls, with no error logged and nothing of the body repeated or stored
+[info] - should answer 408 for a chunked body that stalls, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 500 Internal Server Error" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 500 Internal Server Error" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 500 Internal Server Error" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] a Stripe secret request on a slow database
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 500 Internal Server Error" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 500 Internal Server Error" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 500 Internal Server Error" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] a GitHub secret request
+[info] - should answer 400 for 5,000 bytes it has no use for, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 500 Internal Server Error" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] - should answer 408 for a body that stalls, with no error logged and nothing of the body repeated or stored
+[info] [hel1468-guard] ScalaTest summary: failed=10 aborted=0 unreadable=0
+[info] Run completed in 26 seconds, 106 milliseconds.
+[info] Total number of tests run: 14
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 4, failed 10, canceled 0, ignored 0, pending 0
+[info] *** 10 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.sources.WebhookSigningSecretBodySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 28 s, cache 92%, 26 disk cache hits, 2 onsite tasks
+sbt exit=1
+after revert, git status of backend: []
+=== mutation w5-408
+diff --git a/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala b/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
+index 0aa175d46..60e288119 100644
+--- a/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
++++ b/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
+@@ -70,7 +70,7 @@ final class WebhookTokenRoutes(tokens: WebhookIngestTokenService, signingSecrets
+             sessionHash { session =>
+               noStore {
+                 secretBody { body =>
+-                  ServiceResponse.run(signingSecrets.set(sourceId, user, session, body))(stored => StatusCodes.Created -> stored)
++                  onSuccess(signingSecrets.set(sourceId, user, session, body)) { result => if (body.isEmpty) complete(StatusCodes.RequestTimeout, ErrorResponse("The signing secret must be the one Stripe shows for this endpoint")) else ServiceResponse.run(scala.concurrent.Future.successful(result))(stored => StatusCodes.Created -> stored) }
+                 }
+               }
+             }
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:32:50,843 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:32:50,844 |-INFO in ch.qos.logback.classic.util.ContextInitializer@218d9a32 - No custom configurators were discovered as a service.
+03:32:50,844 |-INFO in ch.qos.logback.classic.util.ContextInitializer@218d9a32 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:32:50,844 |-INFO in ch.qos.logback.classic.util.ContextInitializer@218d9a32 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:32:50,846 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:32:50,847 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:32:50,881 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:32:50,883 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@13bb372f - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:32:50,883 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:32:50,885 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:32:50,886 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@13bb372f - value "plain" substituted for "${LOG_APPENDER}"
+03:32:50,887 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:32:50,887 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:32:50,887 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:32:50,891 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:32:50,905 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:32:50,905 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:32:50,905 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:32:50,905 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@13bb372f - value "INFO" substituted for "${LOG_LEVEL}"
+03:32:50,905 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:32:50,905 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@13bb372f - value "plain" substituted for "${LOG_APPENDER}"
+03:32:50,905 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:32:50,905 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@6c3e5574 - End of configuration.
+03:32:50,906 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@3df65a70 - Registering current configuration as safe fallback point
+03:32:50,908 |-INFO in ch.qos.logback.classic.util.ContextInitializer@218d9a32 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 62 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for 4,096 declared bytes, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for 4,097 declared bytes, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 408 Request Timeout" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] - should answer 400 for a declared megabyte, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 408 Request Timeout" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] - should answer 400 for 5,000 chunked bytes, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 408 Request Timeout" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] - should answer 408 for a declared body that stalls, with no error logged and nothing of the body repeated or stored
+[info] - should answer 408 for a chunked body that stalls, with no error logged and nothing of the body repeated or stored
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 408 Request Timeout" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 408 Request Timeout" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 408 Request Timeout" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] a Stripe secret request on a slow database
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 408 Request Timeout" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 408 Request Timeout" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 408 Request Timeout" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] a GitHub secret request
+[info] - should answer 400 for 5,000 bytes it has no use for, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   "HTTP/1.1 408 Request Timeout" did not include substring " 400 " (WebhookSigningSecretBodySpec.scala:127)
+[info] - should answer 408 for a body that stalls, with no error logged and nothing of the body repeated or stored
+[info] [hel1468-guard] ScalaTest summary: failed=10 aborted=0 unreadable=0
+[info] Run completed in 26 seconds, 21 milliseconds.
+[info] Total number of tests run: 14
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 4, failed 10, canceled 0, ignored 0, pending 0
+[info] *** 10 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.sources.WebhookSigningSecretBodySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 28 s, cache 92%, 26 disk cache hits, 2 onsite tasks
+sbt exit=1
+after revert, git status of backend: []
+=== mutation w1-stored
+diff --git a/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala b/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
+index 0aa175d46..a0cdbbc81 100644
+--- a/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
++++ b/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
+@@ -70,7 +70,7 @@ final class WebhookTokenRoutes(tokens: WebhookIngestTokenService, signingSecrets
+             sessionHash { session =>
+               noStore {
+                 secretBody { body =>
+-                  ServiceResponse.run(signingSecrets.set(sourceId, user, session, body))(stored => StatusCodes.Created -> stored)
++                  onSuccess(if (body.isEmpty) signingSecrets.set(sourceId, user, session, Some(s"""{"secret":"${"whsec"}_0123456789abcdef0123456789abcdef"}""")).map(_ => "stored")(scala.concurrent.ExecutionContext.global) else scala.concurrent.Future.successful("")) { _ => ServiceResponse.run(signingSecrets.set(sourceId, user, session, body))(stored => StatusCodes.Created -> stored) }
+                 }
+               }
+             }
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala:73:268: org.apache.pekko.http.scaladsl.server.Directive[magnet.Out] does not take parameters
+[error]                   onSuccess(if (body.isEmpty) signingSecrets.set(sourceId, user, session, Some(s"""{"secret":"${"whsec"}_0123456789abcdef0123456789abcdef"}""")).map(_ => "stored")(scala.concurrent.ExecutionContext.global) else scala.concurrent.Future.successful("")) { _ => ServiceResponse.run(signingSecrets.set(sourceId, user, session, body))(stored => StatusCodes.Created -> stored) }
+[error]                                                                                                                                                                                                                                                                            ^
+[error] one error found
+[error] (Compile / compileIncremental) Compilation failed
+[error] No tests match the patterns: com.helio.api.routes.sources.WebhookSigningSecretBodySpec
+[error] The following patterns were specified but no tests were found in any subproject:
+[error]   - com.helio.api.routes.sources.WebhookSigningSecretBodySpec
+[error] Available tests:
+sbt exit=1
+after revert, git status of backend: []
+=== mutation w1-stored
+diff --git a/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala b/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
+index 0aa175d46..fc3817c0f 100644
+--- a/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
++++ b/backend/src/main/scala/com/helio/api/routes/sources/WebhookTokenRoutes.scala
+@@ -70,7 +70,7 @@ final class WebhookTokenRoutes(tokens: WebhookIngestTokenService, signingSecrets
+             sessionHash { session =>
+               noStore {
+                 secretBody { body =>
+-                  ServiceResponse.run(signingSecrets.set(sourceId, user, session, body))(stored => StatusCodes.Created -> stored)
++                  ServiceResponse.run((if (body.isEmpty) signingSecrets.set(sourceId, user, session, Some(s"""{"secret":"${"whsec"}_0123456789abcdef0123456789abcdef"}""")) else scala.concurrent.Future.successful(())).flatMap(_ => signingSecrets.set(sourceId, user, session, body))(scala.concurrent.ExecutionContext.global))(stored => StatusCodes.Created -> stored)
+                 }
+               }
+             }
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:33:57,165 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:33:57,166 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - No custom configurators were discovered as a service.
+03:33:57,166 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:33:57,166 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:33:57,168 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:33:57,170 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:33:57,204 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:33:57,205 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:33:57,205 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:33:57,208 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:33:57,208 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "plain" substituted for "${LOG_APPENDER}"
+03:33:57,209 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:33:57,209 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:33:57,209 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:33:57,212 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:33:57,223 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:33:57,223 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:33:57,223 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:33:57,223 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "INFO" substituted for "${LOG_LEVEL}"
+03:33:57,223 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:33:57,223 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "plain" substituted for "${LOG_APPENDER}"
+03:33:57,223 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:33:57,224 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@40eb7371 - End of configuration.
+03:33:57,224 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@16740f64 - Registering current configuration as safe fallback point
+03:33:57,226 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 58 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] - should answer 400 for 4,096 declared bytes, with no error logged and nothing of the body repeated or stored
+RETURNING "id"
+RETURNING "id"
+[info] - should answer 400 for 4,097 declared bytes, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   1 was not equal to 0 (WebhookSigningSecretBodySpec.scala:132)
+RETURNING "id"
+RETURNING "id"
+[info] - should answer 400 for a declared megabyte, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   1 was not equal to 0 (WebhookSigningSecretBodySpec.scala:132)
+RETURNING "id"
+RETURNING "id"
+[info] - should answer 400 for 5,000 chunked bytes, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   1 was not equal to 0 (WebhookSigningSecretBodySpec.scala:132)
+[info] - should answer 408 for a declared body that stalls, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   1 was not equal to 0 (WebhookSigningSecretBodySpec.scala:132)
+[info] - should answer 408 for a chunked body that stalls, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   1 was not equal to 0 (WebhookSigningSecretBodySpec.scala:132)
+RETURNING "id"
+RETURNING "id"
+[info] - should answer 400 for a declared body cut off, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   1 was not equal to 0 (WebhookSigningSecretBodySpec.scala:132)
+RETURNING "id"
+RETURNING "id"
+[info] - should answer 400 for a chunked body cut off, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   1 was not equal to 0 (WebhookSigningSecretBodySpec.scala:132)
+RETURNING "id"
+RETURNING "id"
+[info] - should answer 400 for a chunked body badly framed, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   1 was not equal to 0 (WebhookSigningSecretBodySpec.scala:132)
+[info] a Stripe secret request on a slow database
+RETURNING "id"
+RETURNING "id"
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   1 was not equal to 0 (WebhookSigningSecretBodySpec.scala:132)
+RETURNING "id"
+RETURNING "id"
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   1 was not equal to 0 (WebhookSigningSecretBodySpec.scala:132)
+RETURNING "id"
+RETURNING "id"
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   1 was not equal to 0 (WebhookSigningSecretBodySpec.scala:132)
+[info] a GitHub secret request
+RETURNING "id"
+RETURNING "id"
+[info] - should answer 400 for 5,000 bytes it has no use for, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   1 was not equal to 0 (WebhookSigningSecretBodySpec.scala:132)
+[info] - should answer 408 for a body that stalls, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   1 was not equal to 0 (WebhookSigningSecretBodySpec.scala:132)
+[info] [hel1468-guard] ScalaTest summary: failed=13 aborted=0 unreadable=0
+[info] Run completed in 26 seconds, 54 milliseconds.
+[info] Total number of tests run: 14
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 13, canceled 0, ignored 0, pending 0
+[info] *** 13 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.sources.WebhookSigningSecretBodySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 28 s, cache 92%, 26 disk cache hits, 2 onsite tasks
+sbt exit=1
+after revert, git status of backend: []
+=== mutation w1-stored, only the held (closed) cases, so no earlier case can have stored the row
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+03:34:35,738 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:34:35,738 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - No custom configurators were discovered as a service.
+03:34:35,738 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:34:35,739 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:34:35,740 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:34:35,741 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/backend/cap-sbt-memory/HEL-2337/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:34:35,778 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:34:35,781 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:34:35,781 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:34:35,783 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:34:35,784 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "plain" substituted for "${LOG_APPENDER}"
+03:34:35,784 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:34:35,784 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:34:35,784 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:34:35,788 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:34:35,799 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:34:35,799 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:34:35,799 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:34:35,799 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "INFO" substituted for "${LOG_LEVEL}"
+03:34:35,799 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:34:35,799 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@618f4d31 - value "plain" substituted for "${LOG_APPENDER}"
+03:34:35,800 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:34:35,800 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@40eb7371 - End of configuration.
+03:34:35,800 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@16740f64 - Registering current configuration as safe fallback point
+03:34:35,803 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a9f88a0 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 61 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] WebhookSigningSecretBodySpec:
+[info] a Stripe secret request
+[info] a Stripe secret request on a slow database
+RETURNING "id"
+RETURNING "id"
+[info] - should answer 400 for a declared body cut off while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   1 was not equal to 0 (WebhookSigningSecretBodySpec.scala:132)
+RETURNING "id"
+RETURNING "id"
+[info] - should answer 400 for a chunked body cut off while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   1 was not equal to 0 (WebhookSigningSecretBodySpec.scala:132)
+RETURNING "id"
+RETURNING "id"
+[info] - should answer 400 for a chunked body badly framed while the database is held, with no error logged and nothing of the body repeated or stored *** FAILED ***
+[info]   1 was not equal to 0 (WebhookSigningSecretBodySpec.scala:132)
+[info] a GitHub secret request
+[info] [hel1468-guard] ScalaTest summary: failed=3 aborted=0 unreadable=0
+[info] Run completed in 6 seconds, 406 milliseconds.
+[info] Total number of tests run: 3
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.sources.WebhookSigningSecretBodySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 8 s, cache 100%, 28 disk cache hits
+sbt exit=1
+after revert, git status of backend: []

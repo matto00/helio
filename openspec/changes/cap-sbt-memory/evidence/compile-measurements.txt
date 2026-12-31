@@ -1,0 +1,20 @@
+Clean compile of all 1162 main and 1882 test sources, empty private sbt compile cache, main at 37eb84ab5, 2026-12-31, Java 21.0.13.1,
+Ryzen 5 7600X, nice -n 19, one at a time:
+  nice -n 19 sbt -J-Xmx<heap> -J-Xlog:gc*:file=... -Dsbt.global.localcache=<empty dir> -batch "eval ...maxMemory; clean; Test/compile"
+The numbers are about the sbt JVM (the compiler runs inside it). No forked test JVM ran.
+
+c6: [info] ans: Long = 6442450944, Maximum resident of the largest process: 7114 MB
+[success] elapsed time: 133 s (0:02:13.0), cache 27%, 5 disk cache hits, 13 onsite tasks
+sbt's own 'Consider increasing the JVM heap' warnings: 0
+c4: [info] ans: Long = 4294967296, Maximum resident of the largest process: 5045 MB
+[success] elapsed time: 136 s (0:02:16.0), cache 27%, 5 disk cache hits, 13 onsite tasks
+sbt's own 'Consider increasing the JVM heap' warnings: 0
+c3: [info] ans: Long = 3221225472, 
+sbt's own 'Consider increasing the JVM heap' warnings: 3
+
+c6.gc.txt peak used before GC 5429 MB; peak left after a GC 5321 MB; peak committed 6136 MB; collections 160 full 0 ; pause total 3.3 s of 139 s
+c4.gc.txt peak used before GC 4096 MB; peak left after a GC 4096 MB; peak committed 4096 MB; collections 198 full 2 ; pause total 4.6 s of 141 s
+c3.gc.txt peak used before GC 3071 MB; peak left after a GC 3071 MB; peak committed 3072 MB; collections 283 full 35 ; pause total 30.5 s of 181 s
+
+c3 (3g) did not finish: the desktop app restarted after 181 s and ended it. Collections paused it for 30.5 s of those 181 s (17 %); sbt's last warning
+names 92.1 % for one 10-second window, with 0.03 GB free. 5g was not measured.

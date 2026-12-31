@@ -1,0 +1,33 @@
+== the desktop's runner (sbt-extras)
+sbt testFull (plain)                                               InitialHeapSize=536870912line} MaxHeapSize=16651386880{ergonomic} ThreadStackSize=2048line} 
+sbt -J-Xmx3g                                                       InitialHeapSize=536870912line} MaxHeapSize=3221225472line} ThreadStackSize=2048line} 
+sbt -J-Xmx8g                                                       InitialHeapSize=536870912line} MaxHeapSize=8589934592line} ThreadStackSize=2048line} 
+JAVA_TOOL_OPTIONS=-Xmx5g sbt                                       InitialHeapSize=536870912line} MaxHeapSize=5368709120line} ThreadStackSize=2048line} 
+SBT_OPTS=-J-Xmx3g sbt (ignored)                                    InitialHeapSize=536870912line} MaxHeapSize=16651386880{ergonomic} ThreadStackSize=2048line} 
+lane e2e-backend.sh: --server -J-Xmx2g                             InitialHeapSize=536870912line} MaxHeapSize=2147483648line} ThreadStackSize=2048line} 
+== official runner 1.10.7 on a developer's computer
+sbt --server run (plain)                                           InitialHeapSize=1073741824line} MaxHeapSize=1073741824line} ThreadStackSize=4096line} InitialHeapSize=1073741824line} MaxHeapSize=1073741824line} ThreadStackSize=4096line} 
+sbt --server -J-Xmx8g                                              InitialHeapSize=1044381696{ergonomic} MaxHeapSize=8589934592line} ThreadStackSize=1024{default} InitialHeapSize=1044381696{ergonomic} MaxHeapSize=8589934592line} ThreadStackSize=1024{default} 
+JAVA_TOOL_OPTIONS=-Xmx5g                                           InitialHeapSize=1044381696{ergonomic} MaxHeapSize=5368709120line} ThreadStackSize=1024{default} InitialHeapSize=1044381696{ergonomic} MaxHeapSize=5368709120line} ThreadStackSize=1024{default} 
+SBT_OPTS=-Xmx3g                                                    InitialHeapSize=1042284544{ergonomic} MaxHeapSize=3221225472line} ThreadStackSize=1024{default} InitialHeapSize=1042284544{ergonomic} MaxHeapSize=3221225472line} ThreadStackSize=1024{default} 
+SBT_OPTS=-J-Xmx3g (the old documented form)                        Unrecognized option: -J-Xmx3g
+== official runner 2.0.9 on a developer's computer
+sbt --server run (plain)                                           InitialHeapSize=1073741824line} MaxHeapSize=1073741824line} ThreadStackSize=4096line} InitialHeapSize=1073741824line} MaxHeapSize=1073741824line} ThreadStackSize=4096line} 
+sbt --server -J-Xmx8g                                              InitialHeapSize=1044381696{ergonomic} MaxHeapSize=8589934592line} ThreadStackSize=1024{default} InitialHeapSize=1044381696{ergonomic} MaxHeapSize=8589934592line} ThreadStackSize=1024{default} 
+JAVA_TOOL_OPTIONS=-Xmx5g                                           InitialHeapSize=1044381696{ergonomic} MaxHeapSize=5368709120line} ThreadStackSize=1024{default} InitialHeapSize=1044381696{ergonomic} MaxHeapSize=5368709120line} ThreadStackSize=1024{default} 
+SBT_OPTS=-Xmx3g                                                    InitialHeapSize=1042284544{ergonomic} MaxHeapSize=3221225472line} ThreadStackSize=1024{default} InitialHeapSize=1042284544{ergonomic} MaxHeapSize=3221225472line} ThreadStackSize=1024{default} 
+SBT_OPTS=-J-Xmx3g (the old documented form)                        Unrecognized option: -J-Xmx3g
+== official runner 2.1.3 on a developer's computer
+sbt --server run (plain)                                           InitialHeapSize=1073741824line} MaxHeapSize=1073741824line} ThreadStackSize=4096line} InitialHeapSize=1073741824line} MaxHeapSize=1073741824line} ThreadStackSize=4096line} 
+sbt --server -J-Xmx8g                                              InitialHeapSize=1044381696{ergonomic} MaxHeapSize=8589934592line} ThreadStackSize=1024{default} InitialHeapSize=1044381696{ergonomic} MaxHeapSize=8589934592line} ThreadStackSize=1024{default} 
+JAVA_TOOL_OPTIONS=-Xmx5g                                           InitialHeapSize=1044381696{ergonomic} MaxHeapSize=5368709120line} ThreadStackSize=1024{default} InitialHeapSize=1044381696{ergonomic} MaxHeapSize=5368709120line} ThreadStackSize=1024{default} 
+SBT_OPTS=-Xmx3g                                                    InitialHeapSize=1042284544{ergonomic} MaxHeapSize=3221225472line} ThreadStackSize=1024{default} InitialHeapSize=1042284544{ergonomic} MaxHeapSize=3221225472line} ThreadStackSize=1024{default} 
+SBT_OPTS=-J-Xmx3g (the old documented form)                        Unrecognized option: -J-Xmx3g
+== CI (official runner 2.1.3, setup-sbt@v1)
+security: --server -batch generateSbom                             InitialHeapSize=1073741824line} MaxHeapSize=1073741824line} ThreadStackSize=4096line} InitialHeapSize=1073741824line} MaxHeapSize=1073741824line} ThreadStackSize=4096line} 
+backend-compile: .jvmopts and -J-Xmx6g                             InitialHeapSize=1044381696{ergonomic} MaxHeapSize=6442450944line} ThreadStackSize=1024{default} InitialHeapSize=1044381696{ergonomic} MaxHeapSize=6442450944line} ThreadStackSize=1024{default} 
+backend legs: .jvmopts and -J-Xmx3g                                InitialHeapSize=1042284544{ergonomic} MaxHeapSize=3221225472line} ThreadStackSize=1024{default} InitialHeapSize=1042284544{ergonomic} MaxHeapSize=3221225472line} ThreadStackSize=1024{default} 
+e2e: .jvmopts and -J-Xmx2g                                         InitialHeapSize=1042284544{ergonomic} MaxHeapSize=2147483648line} ThreadStackSize=1024{default} InitialHeapSize=1042284544{ergonomic} MaxHeapSize=2147483648line} ThreadStackSize=1024{default} 
+== image build (official runner 2.0.9, scripts/docker-sbt-update.sh)
+assembly (backend/ copied)                                         InitialHeapSize=1073741824line} MaxHeapSize=4294967296line} ThreadStackSize=4096line} InitialHeapSize=1073741824line} MaxHeapSize=4294967296line} ThreadStackSize=4096line} 
+update (the step before backend/ is copied: no .sbtopts)           InitialHeapSize=1073741824line} MaxHeapSize=4294967296line} ThreadStackSize=4096line} InitialHeapSize=1073741824line} MaxHeapSize=4294967296line} ThreadStackSize=4096line} 

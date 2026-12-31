@@ -52,7 +52,7 @@ With `CI` unset, test and dev entry points are capped at or below CI's worker co
 | Playwright `workers`               | 2                                                                                 | 2                                       | `HELIO_PLAYWRIGHT_WORKERS=1 npm run e2e` (or `--workers=N`)                                      |
 | forked test + `sbt run` JVM `-Xmx` | 3g                                                                                | JVM default (1/4 of the runner's 16 GB) | `HELIO_TEST_JVM_XMX=2g sbt testFull`                                                             |
 | forked test-group concurrency      | 1 (serial)                                                                        | 2 (`HEL924_TEST_GROUP_CONCURRENCY`)     | `HEL924_TEST_GROUP_CONCURRENCY=2 sbt testFull` (pre-existing; non-integers are silently ignored) |
-| sbt server JVM heap                | **not capped by the repo** (16 GB default); pass `-J-Xmx3g` / `SBT_OPTS=-J-Xmx3g` | `-Xmx3g`                                | n/a                                                                                              |
+| sbt server JVM heap                | 6g from `backend/.sbt-heap.flags` (the official sbt runner sets its own 1g first) | 1g to 6g by job (see `CONTRIBUTING.md`) | `sbt -J-Xmx8g testFull` (`SBT_OPTS` is ignored or not, by runner: see `CONTRIBUTING.md`)         |
 
 An invalid override value throws, naming the variable. Details and measurements: `CONTRIBUTING.md` ("Local resource caps") and `openspec/changes/archive/2026-10-09-cap-local-test-parallelism/measurements.md`.
 
