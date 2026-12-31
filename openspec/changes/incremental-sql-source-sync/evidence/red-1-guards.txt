@@ -1,0 +1,61 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] SqlSyncConfigSpec:
+[info] a stored SQL config
+[info] - should stay byte for byte when it has no sync settings *** FAILED ***
+[info]   "...IMIT 5","rowCap":7,"[syncMode":"replace","]tlsMode":"verify","u..." was not equal to "...IMIT 5","rowCap":7,"[]tlsMode":"verify","u..." (SqlSyncConfigSpec.scala:38)
+[info] - should keep the mode and the column of an incremental source
+[info] - should read a stored `replace`, or a mode it does not know, as absent *** FAILED ***
+[info]   Some("replace") was not equal to None (SqlSyncConfigSpec.scala:51)
+[info] saving a SQL source
+06:09:27,187 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+06:09:27,188 |-INFO in ch.qos.logback.classic.util.ContextInitializer@18abd436 - No custom configurators were discovered as a service.
+06:09:27,188 |-INFO in ch.qos.logback.classic.util.ContextInitializer@18abd436 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+06:09:27,188 |-INFO in ch.qos.logback.classic.util.ContextInitializer@18abd436 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+06:09:27,189 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+06:09:27,191 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+06:09:27,223 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+06:09:27,225 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15816be3 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+06:09:27,225 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+06:09:27,231 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+06:09:27,232 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15816be3 - value "plain" substituted for "${LOG_APPENDER}"
+06:09:27,232 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+06:09:27,232 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+06:09:27,232 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+06:09:27,236 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+06:09:27,252 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+06:09:27,252 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+06:09:27,252 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+06:09:27,252 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15816be3 - value "INFO" substituted for "${LOG_LEVEL}"
+06:09:27,252 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+06:09:27,252 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15816be3 - value "plain" substituted for "${LOG_APPENDER}"
+06:09:27,252 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+06:09:27,252 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@5c673b1c - End of configuration.
+06:09:27,253 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@e881dd3 - Registering current configuration as safe fallback point
+06:09:27,255 |-INFO in ch.qos.logback.classic.util.ContextInitializer@18abd436 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 65 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should keep `replace` as absent, and leave its query alone *** FAILED ***
+[info]   Some("replace") was not equal to None (SqlSyncConfigSpec.scala:58)
+[info] - should store `incremental` with its column
+[info] - should refuse a mode it does not know
+[info] - should refuse `incremental` without a column, and a column without `incremental`
+[info] - should refuse an incremental query that cannot be read in parts
+[info] inferring or testing
+[info] - should not ask for a column, which is picked from the inferred ones
+[info] [hel1468-guard] ScalaTest summary: failed=3 aborted=0 unreadable=0
+[info] Run completed in 527 milliseconds.
+[info] Total number of tests run: 9
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 6, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.SqlSyncConfigSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 92%, 26 disk cache hits, 2 onsite tasks

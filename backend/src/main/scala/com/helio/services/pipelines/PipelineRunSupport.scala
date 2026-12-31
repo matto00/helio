@@ -61,7 +61,7 @@ private[pipelines] final class PipelineRunSupport(
     val primaryRead =
       if (primaryStats.partial)
         Vector(TruncatedRead(primaryName, primaryRowsRead, primaryStats.availableRowCount, primaryStats.pagesFetched, primaryStats.rowCap, primaryStats.objectsRead,
-          primaryStats.olderRowsDropped))
+          primaryStats.olderRowsDropped, primaryStats.moreRowsWaiting))
       else Vector.empty
     // Task 3.1a dedupe MUST be order-preserving, primary first — `groupBy(...).values` returns
     // hash-ordered results, which would let a multi-source notice name its sources in a different
@@ -74,7 +74,8 @@ private[pipelines] final class PipelineRunSupport(
       allReads.nonEmpty,
       primaryStats.availableRowCount,
       notice,
-      allReads.map(r => TruncatedReadResponse(r.dataSourceName, r.rowsRead, r.availableRowCount, r.pagesFetched, r.rowCap, r.objectsRead, r.olderRowsDropped))
+      allReads.map(r => TruncatedReadResponse(r.dataSourceName, r.rowsRead, r.availableRowCount, r.pagesFetched, r.rowCap, r.objectsRead, r.olderRowsDropped,
+        Option.when(r.moreRowsWaiting)(true)))
     )
   }
 
@@ -108,7 +109,8 @@ private[pipelines] final class PipelineRunSupport(
             "rowsRead"          -> JsNumber(r.rowsRead),
             "availableRowCount" -> r.availableRowCount.map(JsNumber(_)).getOrElse(JsNull)
           ) ++ r.pagesFetched.map(n => "pagesFetched" -> (JsNumber(n): JsValue)) ++ r.objectsRead.map(n => "objectsRead" -> (JsNumber(n): JsValue)) ++
-            r.olderRowsDropped.map(n => "olderRowsDropped" -> (JsNumber(n): JsValue)) + ("rowCap" -> JsNumber(r.rowCap))
+            r.olderRowsDropped.map(n => "olderRowsDropped" -> (JsNumber(n): JsValue)) ++
+            r.moreRowsWaiting.map(waiting => "moreRowsWaiting" -> (JsBoolean(waiting): JsValue)) + ("rowCap" -> JsNumber(r.rowCap))
         )
       })
     ).compactPrint

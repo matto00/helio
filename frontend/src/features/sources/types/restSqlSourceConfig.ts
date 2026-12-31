@@ -47,4 +47,7 @@ export interface SqlSourceConfig {
   password: string;
   query: string;
   tlsMode?: SqlTlsMode;
+  /** HEL-2279: absent means each run reads the whole query; `cursorColumn` goes with `incremental` only. */
+  syncMode?: "incremental" | "replace";
+  cursorColumn?: string;
 }

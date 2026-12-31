@@ -1,0 +1,728 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/project
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/build.sbt:225:8 [0m[0m
+[33m225 |[0m        exclude([32m"commons-pool"[0m, [32m"commons-pool"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/)
+[info] compiling 1188 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/main/scala/com/helio/api/ApiRoutesCoreWiring.scala:87:24: Implicit definition should have explicit type (inferred scala.concurrent.ExecutionContextExecutor) [quickfixable]
+[warn]   private implicit val ec = system.executionContext
+[warn]                        ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/main/scala/com/helio/services/sources/JsonValueDigest.scala:32:38: match may not be exhaustive.
+[warn] It would fail on the following inputs: JsFalse, JsTrue
+[warn]     def walk(value: JsValue): Unit = value match {
+[warn]                                      ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/main/scala/com/helio/api/http/RateLimitDirective.scala:52:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Resolved(key: String) extends Credential
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/main/scala/com/helio/domain/connectors/SqlConnectionPool.scala:25:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Idle(pooled: PooledConnection, returnedAt: Long)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/main/scala/com/helio/infrastructure/persistence/twitch/TwitchGrantRepository.scala:83:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Inserted(action: DBIO[Int], id: UUID)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/main/scala/com/helio/services/dashboards/DashboardPanelStatusService.scala:69:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Resolved(panelId: String, output: Output, pipeline: Pipeline)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/main/scala/com/helio/services/oauth/AuthorizationCodeTokens.scala:36:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Read(connector: Connector, settings: AuthorizationCodeSettings, secret: () => Future[Either[String, String]], deadline: Deadline) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/main/scala/com/helio/services/patchsets/RefinementService.scala:61:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class AttemptOutcome(patchSet: PatchSet, finalResponseText: String, tokens: TokenUsage)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/main/scala/com/helio/services/proposals/DashboardAuthoringService.scala:69:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class GroundedContext(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/main/scala/com/helio/services/proposals/DashboardAuthoringService.scala:81:39: The outer reference in this type test cannot be checked at run time.
+[warn]   private[proposals] final case class AttemptOutcome(proposal: DashboardProposal, warnings: Vector[String], finalResponseText: String, tokens: TokenUsage)
+[warn]                                       ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/main/scala/com/helio/services/ratelimit/ReadBudget.scala:13:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Bucket(tokens: Double, at: Long)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/main/scala/com/helio/services/twitch/TwitchTokenProvider.scala:42:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Waiting(lease: Option[(UUID, UUID)] = None, claim: Option[UUID] = None)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala:193:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ColumnFold(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/main/scala/com/helio/services/workspace/WorkspaceContextJoinHints.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class JoinCandidate(outputId: String, column: WorkspaceContextColumn, stats: WorkspaceContextColumnStats)
+[warn]                            ^
+[warn] 3 deprecations (since 1.0.0)
+[warn] 5 deprecations (since 1.1.0)
+[warn] 2 deprecations (since 2.13.7)
+[warn] 11 deprecations (since Akka HTTP 10.1.11)
+[warn] 1 deprecation (since Akka HTTP 10.1.7)
+[warn] 22 deprecations in total; re-run with -deprecation for details
+[warn] 1 feature warning; re-run with -feature for details
+[warn] 21 warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1899 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/infrastructure/persistence/dashboards/DashboardLayoutRepairRlsSpec.scala:165:17: reference to ctx is ambiguous;
+[warn] it is both defined in the enclosing class DashboardLayoutRepairRlsSpec and inherited in the enclosing anonymous class as value ctx (defined in class DashboardRepository)
+[warn] In Scala 2, symbols inherited from a superclass shadow symbols defined in an outer scope.
+[warn] Such references are ambiguous in Scala 3. To continue using the inherited symbol, write `this.ctx`.
+[warn] Or use `-Wconf:msg=legacy-binding:s` to silence this warning. [quickfixable]
+[warn]           await(ctx.withSystemContext(sqlu"""UPDATE dashboards SET layout = $concurrent WHERE id = ${i.value}"""))
+[warn]                 ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/dashboards/SharedDashboardPanelsSeamSpec.scala:27:44: match may not be exhaustive.
+[warn] It would fail on the following inputs: JsFalse, JsTrue
+[warn]   private def shape(v: JsValue): JsValue = v match {
+[warn]                                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/model/DataSourceSpec.scala:63:46: match may not be exhaustive.
+[warn] It would fail on the following inputs: GcsSource(_, _, _, _, _, _, _, _), S3Source(_, _, _, _, _, _, _, _), SnowflakeSource(_, _, _, _, _, _, _, _), TwitchSource(_, _, _, _, _, _, _, _), WebhookSource(_, _, _, _, _, _, _, _)
+[warn]       def describe(ds: DataSource): String = ds match {
+[warn]                                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/WebhookAutoRunStreamSpec.scala:71:32: match may not be exhaustive.
+[warn] It would fail on the following inputs: Vector0, Vector1(), Vector2(), Vector3(), Vector4(), Vector5(), Vector6()
+[warn]         own.sliding(2).foreach { case Vector(a, b) => (b - a) should (be >= 60L and be <= 332L) }
+[warn]                                ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/WebhookAutoRunStreamSpec.scala:101:31: match may not be exhaustive.
+[warn] It would fail on the following inputs: Vector0, Vector1(), Vector2(), Vector3(), Vector4(), Vector5(), Vector6()
+[warn]       auto.sliding(2).foreach { case Vector(a, b) => (b - a) should be >= 60L }
+[warn]                               ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/DraftRaceFixture.scala:198:22: match may not be exhaustive.
+[warn] It would fail on the following input: ThreeSession
+[warn]       val (sf, wf) = order match {
+[warn]                      ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/ApiRoutesAlertHistoryWiringSpec.scala:129:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, output: OutputId, thresholdRule: AlertRuleId, baselineRule: AlertRuleId)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/SharedRunApiSpec.scala:48:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(pipeline: String, table: String, metric: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/http/CuratedDecodeGuardSpec.scala:24:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Call(file: String, line: Int, name: String, arg: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/http/MalformedBodyNoEchoSpec.scala:113:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Probe(label: String, method: HttpMethod, uri: () => String, auth: Auth, wrong: Option[String => String], trunc: Option[String => String], expect: Int = 400)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/protocols/InsightSeamSpec.scala:72:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Leg(name: String, method: String, path: String, request: Option[JsValue], status: Int, response: JsValue)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthBindingRoutesSpec.scala:31:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Started(state: String, url: String, cookie: Option[HttpCookie], noStore: Boolean)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/auth/PasswordResetRoutesSupport.scala:19:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Answer(status: Int, body: String, headers: Seq[(String, String)])
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/dashboards/PanelListCardinalityKeysSpec.scala:41:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(dash: String, pipeLive1: String, pipeLive2: String, outRemoved: String, pipeRemoved: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/dashboards/PublicRouteOwnerIdLeakApiSpec.scala:162:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(rowsPanel: String, insightPanel: String, formPanel: String, pipelineId: String, outputId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/dashboards/SharedDashboardOutputRoutesRlsSpec.scala:45:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fixture(dash: String, outputA: String, pointId: String, outputB: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/folders/ResourceFolderRoutesSpec.scala:16:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Kind(name: String, folders: String, items: String, seed: (String, String) => String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/folders/ResourceFolderSeamSpec.scala:24:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Case(folders: String, items: String, seed: String => String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsReadFixture.scala:142:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Rig(connectorId: String, sourceId: String, sourceName: String, pipelineId: String, stepId: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/pipelines/BilledSourceEditorReadsSpec.scala:34:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class World(label: String, pipelineId: String, sourceId: String, stepId: String, bareStepId: String, outputId: String, runId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/pipelines/BilledSourceRefusalSpec.scala:19:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Built(id: String, rootIds: Vector[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/pipelines/DraftPreviewHeapSpec.scala:180:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, deltasMb: Seq[Double], steps: Int, errors: Int, bytes: Int, messages: Vector[String]) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/pipelines/StoredRootClaimSpec.scala:83:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Case(label: String, request: (String, Vector[String]) => HttpRequest, granted: StatusCodes.Success)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/pipelines/StoredRootReadCountsSpec.scala:31:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Counts(full: Long, projected: Long)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/pipelines/WideSchemaAnalysisClaimSpec.scala:71:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Read(label: String, request: (String, String) => HttpRequest)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/pipelines/WideSchemaReadFixture.scala:28:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Wide(id: String, marker: String, name: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/pipelines/WideSchemaReadFixture.scala:101:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class WorkspaceServices(search: WorkspaceSearchService, context: WorkspaceContextService)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/sources/HeaderRowLimitRoutesSpec.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Wide(route: Route, config: String, sourceId: String, createStatus: StatusCode, createBody: JsObject)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/sources/WarehouseSourceConfigEditRoutesSpec.scala:39:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Shape(name: String, source: DataSourceId => DataSource, edit: JsObject, fixed: Seq[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/sources/WebhookRoundTripSpec.scala:26:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Target(id: String, token: String, pipeline: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/sources/WideSchemaListMeasureSpec.scala:106:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Slot(id: String, lo: Int, hi: Int, version: Timestamp)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/telemetry/ProductEventRoutesSpec.scala:46:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Repos(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/connectors/BigQueryPagedStub.scala:25:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Table(cols: Int, total: Int, cell: (Int, Int) => String) {
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/connectors/BigQueryPagedStub.scala:31:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Reply(maxResults: Int, offset: Int, rows: Int, bytes: Int)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/connectors/BigQueryStub.scala:28:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Seen(method: String, path: String, query: String, body: String) {
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/connectors/DefaultReadHeapSpec.scala:41:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, bytes: Long, values: Long, keys: Long, scanMs: Double, readingMb: Double, postMb: Double, detail: String, widest: Long = 0L,
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/connectors/GcsStub.scala:27:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Seen(method: String, path: String, query: String, authorization: Option[String]) {
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/connectors/GoogleSheetsDriverReadSpec.scala:39:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seen(method: String, path: String, authorization: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/connectors/LargeReadHeapSpec.scala:39:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, inPermitMb: Double, postReleaseMb: Double, detail: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/connectors/ParseEstimateFitSpec.scala:13:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Row(name: String, values: Long, keys: Long, bytes: Long, widest: Long, liveMib: Double)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/connectors/RestRateLimitRetrySpec.scala:40:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Err(code: Int, body: String = "slow down", retryAfter: Option[String] = None) extends Resp
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/connectors/RestRowShapeCornersSpec.scala:18:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Corner(label: String, names: Vector[String], rows: Int)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/connectors/SourceRowsFairnessWorkloadSpec.scala:32:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Small(arrivedMs: Long, waitedMs: Long, granted: Boolean)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:34:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seen(method: String, uri: String, headers: Vector[(String, String)], body: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/engine/FatalErrorHandlingSpec.scala:25:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ThrowingStep(id: PipelineStepId, error: Throwable) extends PipelineStep {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/engine/FatalErrorHandlingSpec.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ReturningStep(id: PipelineStepId, error: Throwable) extends PipelineStep {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/infrastructure/persistence/NodePayloadTrimPurgeLockOrderSpec.scala:103:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Scenario(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/infrastructure/persistence/panels/LockRaceSupport.scala:187:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class TwoRootPipeline(pipelineId: String, root1: String, root2: String, source1: String, source2: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotBatchStatementSpec.scala:98:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Node(pipeline: String, step: Option[String], root: Option[String]) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotBatchStatementSpec.scala:110:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Saved(index: Int, id: Long, physical: String, data: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotStepVersionsSpec.scala:40:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(pipeline: String, step: String, output: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotVersionsSpec.scala:55:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(pipeline: String, root: String, output: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PartDeleteSnapshotRowsSpec.scala:57:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(p: TwoRootPipeline, a: String, b: String, t: String, outA: String, outB: String, outT: String, outR2: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/auth/SecretFieldSpec.scala:10:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class FakeConfig(secret: String, other: String)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/panels/FormSubmitEditorRlsSpec.scala:147:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(dashboardId: String, sourceId: String, panelId: PanelId, pipelineId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewOutputContextSpec.scala:144:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:174:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Graph(owner: AuthenticatedUser, pid: String, srcId: String, s1: String, s2: String, s3: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:197:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Scenario(user: AuthenticatedUser, edit: Edit, direct: () => Future[Either[ServiceError, Any]], snapshot: () => String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:198:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Entry(family: String, name: String, accept: Boolean)(val build: () => Scenario)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoCombinedConnectorWiringSpec.scala:17:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Created(applicationId: String, source: RestSource, connector: Connector)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/FireTimeRunConfigGateSupport.scala:121:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Scenario(owner: UserId, dsId: DataSourceId, pid: PipelineId) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/Hel1661GranteeAnalyzeVerdictSpec.scala:101:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, owner: AuthenticatedUser, editor: AuthenticatedUser, viewer: AuthenticatedUser, stranger: AuthenticatedUser)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/Hel1799GranteeConciseAnalyzeSpec.scala:91:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, owner: AuthenticatedUser, editor: AuthenticatedUser, viewer: AuthenticatedUser, stranger: AuthenticatedUser) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/LateFinisherSpecBase.scala:213:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(owner: String, p: PayloadFx) { def pid: PipelineId = p.pid }
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/LiveRunReaperSpec.scala:104:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(owner: AuthenticatedUser, pid: PipelineId, targetId: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/PipelineDeleteLateWriteRaceSpec.scala:140:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(secondWaited: Boolean, first: Try[Any], second: Try[Any])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/PipelineRunEditorPersistenceSupport.scala:196:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class RunRow(status: String, rowCount: Option[Int], errorLog: Option[String])
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/PipelineRunEditorPersistenceSupport.scala:197:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class LastRun(status: Option[String], at: Option[String], rowCount: Option[Long], truncated: Option[Boolean])
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceOutputHistorySpec.scala:80:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, rootOutput: String, stepOutput: String, assertStepId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTerminalOrderingHarnessSupport.scala:68:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Harness(
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTerminalOrderingHarnessSupport.scala:119:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(owner: AuthenticatedUser, pid: PipelineId, sourceId: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/RunPathHeapSpec.scala:114:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, mode: String, deltaMb: Double, outcome: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/WebhookAutoRunPileupSpec.scala:17:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(before: Vector[Int], after: Vector[Int], capRefusals: Int)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:195:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(accepted: Boolean, message: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:200:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Entry(family: String, name: String, accept: Boolean, fragment: String = "", rewordedFetch: Boolean = false)(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/sources/DatasetWriteSubmitLatencySpec.scala:170:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fixture(write: () => Vector[EvaluatedPipeline.Denied], aiPipelineIds: Vector[PipelineId])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/sources/GoogleSheetsSourceFlowSpec.scala:57:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seen(path: String, query: String, authorization: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSupport.scala:214:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(id: String, outputId: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/workspace/WorkspaceSearchServiceSupport.scala:134:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/workspace/WorkspaceTeardownServiceSupport.scala:172:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(id: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/AssistantStandingsFixture.scala:189:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Standings(
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/ConverseSocketHarness.scala:79:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Wire(status: Int, headers: Vector[(String, String)], body: String, elapsedMs: Long) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/DraftPreviewApiFixture.scala:48:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Preview(status: StatusCode, contentType: String, body: String) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/FakeSignInProvider.scala:18:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Consent(challenge: String, redirectUri: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/InsightRenderFixture.scala:92:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Fx(pid: PipelineId, owner: String, insight: OutputId, metric: OutputId, dsId: String, stepId: PipelineStepId)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/IpLimitTestSupport.scala:17:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Line(level: String, text: String)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/NodePayloadFixtures.scala:20:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class PayloadFx(pid: PipelineId, stepId: PipelineStepId, optedOutput: String, plainOutput: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/PartDeleteRaceSupport.scala:126:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(p: TwoRootPipeline, stepA: String, outA: String, outRoot1: String, outRoot2: String) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/PartDeleteRaceSupport.scala:171:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Delete(label: String, run: Fx => () => Future[Any], emptiesRoot: Boolean)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/PartDeleteRaceSupport.scala:219:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Outcome(secondWaited: Boolean, writer: Try[Any], delete: Try[Any])
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/ProvenanceFixtures.scala:29:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Built(pipelineId: PipelineId, sources: Vector[DataSource], roots: Vector[PipelineRoot])
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/WebhookAutoRunSupport.scala:32:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Row(fireAt: Instant, claimed: Boolean, armedByDelivery: Boolean, notBefore: Option[Instant])
+[warn]                              ^
+[warn] 6 deprecations
+[warn] 151 deprecations (since 1.1.0)
+[warn] 1 deprecation (since 19)
+[warn] 3 deprecations (since 2.13.2)
+[warn] 2 deprecations (since 2.13.7)
+[warn] 18 deprecations (since Akka HTTP 10.1.11)
+[warn] 181 deprecations in total; re-run with -deprecation for details
+[warn] 3 feature warnings; re-run with -feature for details
+[warn] 100 warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] SqlSyncConfigSpec:
+[info] a stored SQL config
+[info] - should stay byte for byte when it has no sync settings
+[info] - should keep the mode and the column of an incremental source *** FAILED ***
+[info]   None was not equal to Some("incremental") (SqlSyncConfigSpec.scala:44)
+[info] - should read a stored `replace`, or a mode it does not know, as absent
+[info] saving a SQL source
+05:58:56,481 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+05:58:56,482 |-INFO in ch.qos.logback.classic.util.ContextInitializer@76e960c1 - No custom configurators were discovered as a service.
+05:58:56,482 |-INFO in ch.qos.logback.classic.util.ContextInitializer@76e960c1 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+05:58:56,482 |-INFO in ch.qos.logback.classic.util.ContextInitializer@76e960c1 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+05:58:56,484 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+05:58:56,486 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+05:58:56,527 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+05:58:56,529 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5d512a0f - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+05:58:56,529 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+05:58:56,537 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+05:58:56,538 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5d512a0f - value "plain" substituted for "${LOG_APPENDER}"
+05:58:56,538 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+05:58:56,538 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+05:58:56,538 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+05:58:56,543 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+05:58:56,562 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+05:58:56,562 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+05:58:56,562 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+05:58:56,563 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5d512a0f - value "INFO" substituted for "${LOG_LEVEL}"
+05:58:56,563 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+05:58:56,563 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5d512a0f - value "plain" substituted for "${LOG_APPENDER}"
+05:58:56,563 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+05:58:56,563 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@6af2697f - End of configuration.
+05:58:56,563 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@6851c7f2 - Registering current configuration as safe fallback point
+05:58:56,566 |-INFO in ch.qos.logback.classic.util.ContextInitializer@76e960c1 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 81 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should keep `replace` as absent, and leave its query alone
+[info] - should store `incremental` with its column *** FAILED ***
+[info]   None was not equal to Some("incremental") (SqlSyncConfigSpec.scala:65)
+[info] - should refuse a mode it does not know *** FAILED ***
+[info]   The Either on which left.value was invoked was not defined as a Left; it was Right(SqlSourceConfig(postgresql,db.example.com,5432,d,u,not-a-real-password,SELECT * FROM t,None,Verify,None,None)). (SqlSyncConfigSpec.scala:25)
+[info] - should refuse `incremental` without a column, and a column without `incremental` *** FAILED ***
+[info]   The Either on which left.value was invoked was not defined as a Left; it was Right(SqlSourceConfig(postgresql,db.example.com,5432,d,u,not-a-real-password,SELECT * FROM t,None,Verify,None,None)). (SqlSyncConfigSpec.scala:25)
+[info] - should refuse an incremental query that cannot be read in parts *** FAILED ***
+[info]   The Either on which left.value was invoked was not defined as a Left; it was Right(SqlSourceConfig(postgresql,db.example.com,5432,d,u,not-a-real-password,SELECT * FROM t ORDER BY id LIMIT 100,None,Verify,None,None)). (SqlSyncConfigSpec.scala:25)
+[info] inferring or testing
+[info] - should not ask for a column, which is picked from the inferred ones *** FAILED ***
+[info]   false was not equal to true (SqlSyncConfigSpec.scala:89)
+[info] SqlCursorValueSpec:
+[info] a column's type
+[info] - should be accepted for whole and decimal numbers, dates and time stamps *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorColumn$.of(SqlCursorValue.scala:22)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.$anonfun$new$3(SqlCursorValueSpec.scala:20)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.$anonfun$new$2(SqlCursorValueSpec.scala:19)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   ...
+[info] - should be refused for every other type *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorColumn$.of(SqlCursorValue.scala:22)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.$anonfun$new$7(SqlCursorValueSpec.scala:35)
+[info]   at org.scalatest.Assertions.withClue(Assertions.scala:1065)
+[info]   at org.scalatest.Assertions.withClue$(Assertions.scala:1052)
+[info]   at org.scalatest.wordspec.AnyWordSpec.withClue(AnyWordSpec.scala:1880)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.$anonfun$new$6(SqlCursorValueSpec.scala:35)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.$anonfun$new$5(SqlCursorValueSpec.scala:35)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   ...
+[info] - should be stored as its class *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorClass$.parse(SqlCursorValue.scala:15)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.$anonfun$new$12(SqlCursorValueSpec.scala:42)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.$anonfun$new$10(SqlCursorValueSpec.scala:42)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   ...
+[info] a number
+[info] - should have one canonical text that keeps every digit *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorValue$.number(SqlCursorValue.scala:34)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.number(SqlCursorValueSpec.scala:13)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.$anonfun$new$14(SqlCursorValueSpec.scala:49)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   ...
+[info] - should compare by value *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorValue$.number(SqlCursorValue.scala:34)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.number(SqlCursorValueSpec.scala:13)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.$anonfun$new$15(SqlCursorValueSpec.scala:60)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   ...
+[info] - should be bound as a Long to a whole-number column when it fits, else as a decimal *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorValue$.number(SqlCursorValue.scala:34)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.number(SqlCursorValueSpec.scala:13)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.$anonfun$new$16(SqlCursorValueSpec.scala:66)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   ...
+[info] - should not be read from NaN or infinity *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorValue$.parse(SqlCursorValue.scala:38)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.$anonfun$new$18(SqlCursorValueSpec.scala:74)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.$anonfun$new$17(SqlCursorValueSpec.scala:74)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   ...
+[info] a date or a time stamp
+[info] - should keep microseconds through its text *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorValue$.timestamp(SqlCursorValue.scala:36)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.$anonfun$new$20(SqlCursorValueSpec.scala:81)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] - should compare a time stamp with a zone as an instant, whatever offset it came with *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorValue$.timestampTz(SqlCursorValue.scala:37)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.$anonfun$new$21(SqlCursorValueSpec.scala:93)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] - should hold dates of any year *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorValue$.date(SqlCursorValue.scala:35)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.$anonfun$new$22(SqlCursorValueSpec.scala:102)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] - should not hold the values a driver gives for infinity *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorValue$.date(SqlCursorValue.scala:35)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.$anonfun$new$24(SqlCursorValueSpec.scala:109)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.domain.connectors.SqlCursorValueSpec.$anonfun$new$23(SqlCursorValueSpec.scala:109)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   ...
+[info] SqlCursorQuerySpec:
+[info] a wrapped query
+[info] - should stand on lines of its own, with the column quoted in the dialect's way and the value as a parameter *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorQuery$.parse(SqlCursorQuery.scala:12)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$2(SqlCursorQuerySpec.scala:19)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] - should double the quote character inside a column name *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorQuery$.parse(SqlCursorQuery.scala:12)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$3(SqlCursorQuerySpec.scala:29)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] - should pass the read-only guard in every form *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorQuery$.parse(SqlCursorQuery.scala:12)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$5(SqlCursorQuerySpec.scala:34)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$5$adapted(SqlCursorQuerySpec.scala:33)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$4(SqlCursorQuerySpec.scala:33)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   ...
+[info] a trailing semicolon or comment
+[info] - should be cut or left harmless *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorQuery$.parse(SqlCursorQuery.scala:12)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.statement(SqlCursorQuerySpec.scala:14)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$9(SqlCursorQuerySpec.scala:41)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$8(SqlCursorQuerySpec.scala:40)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   ...
+[info] - should not let a second semicolon through *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorQuery$.parse(SqlCursorQuery.scala:12)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.refusal(SqlCursorQuerySpec.scala:15)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$10(SqlCursorQuerySpec.scala:49)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   ...
+[info] - should be read in the session's own escape mode *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorQuery$.parse(SqlCursorQuery.scala:12)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$11(SqlCursorQuerySpec.scala:56)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] a top-level LIMIT, OFFSET or FETCH
+[info] - should be refused, also when the whole statement stands in parentheses *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorQuery$.parse(SqlCursorQuery.scala:12)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.refusal(SqlCursorQuerySpec.scala:15)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$16(SqlCursorQuerySpec.scala:70)
+[info]   at org.scalatest.Assertions.withClue(Assertions.scala:1065)
+[info]   at org.scalatest.Assertions.withClue$(Assertions.scala:1052)
+[info]   at org.scalatest.wordspec.AnyWordSpec.withClue(AnyWordSpec.scala:1880)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$15(SqlCursorQuerySpec.scala:70)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$14(SqlCursorQuerySpec.scala:70)
+[info]   ...
+[info] - should be allowed inside a subquery, a literal, a comment or a quoted name *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorQuery$.parse(SqlCursorQuery.scala:12)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$20(SqlCursorQuerySpec.scala:78)
+[info]   at org.scalatest.Assertions.withClue(Assertions.scala:1065)
+[info]   at org.scalatest.Assertions.withClue$(Assertions.scala:1052)
+[info]   at org.scalatest.wordspec.AnyWordSpec.withClue(AnyWordSpec.scala:1880)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$19(SqlCursorQuerySpec.scala:78)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$18(SqlCursorQuerySpec.scala:78)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$18$adapted(SqlCursorQuerySpec.scala:77)
+[info]   ...
+[info] a query that cannot be wrapped
+[info] - should be refused when it does not start with SELECT, WITH or a parenthesis *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorQuery$.parse(SqlCursorQuery.scala:12)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.refusal(SqlCursorQuerySpec.scala:15)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$25(SqlCursorQuerySpec.scala:89)
+[info]   at org.scalatest.Assertions.withClue(Assertions.scala:1065)
+[info]   at org.scalatest.Assertions.withClue$(Assertions.scala:1052)
+[info]   at org.scalatest.wordspec.AnyWordSpec.withClue(AnyWordSpec.scala:1880)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$24(SqlCursorQuerySpec.scala:89)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$23(SqlCursorQuerySpec.scala:88)
+[info]   ...
+[info] - should be refused when its parentheses do not match *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorQuery$.parse(SqlCursorQuery.scala:12)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.refusal(SqlCursorQuerySpec.scala:15)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$29(SqlCursorQuerySpec.scala:95)
+[info]   at org.scalatest.Assertions.withClue(Assertions.scala:1065)
+[info]   at org.scalatest.Assertions.withClue$(Assertions.scala:1052)
+[info]   at org.scalatest.wordspec.AnyWordSpec.withClue(AnyWordSpec.scala:1880)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$28(SqlCursorQuerySpec.scala:95)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$27(SqlCursorQuerySpec.scala:94)
+[info]   ...
+[info] - should be refused when it is unterminated *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorQuery$.parse(SqlCursorQuery.scala:12)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.refusal(SqlCursorQuerySpec.scala:15)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$31(SqlCursorQuerySpec.scala:100)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$30(SqlCursorQuerySpec.scala:99)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   ...
+[info] column names of a result
+[info] - should count as double only when they are the same *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.domain.connectors.SqlCursorQuery$.duplicateName(SqlCursorQuery.scala:13)
+[info]   at com.helio.domain.connectors.SqlCursorQuerySpec.$anonfun$new$33(SqlCursorQuerySpec.scala:106)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] [hel1468-guard] ScalaTest summary: failed=29 aborted=0 unreadable=0
+[info] Run completed in 1 second, 472 milliseconds.
+[info] Total number of tests run: 32
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 3, failed 29, canceled 0, ignored 0, pending 0
+[info] *** 29 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.SqlSyncConfigSpec
+[error] 	com.helio.domain.connectors.SqlCursorQuerySpec
+[error] 	com.helio.domain.connectors.SqlCursorValueSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 92%, 26 disk cache hits, 2 onsite tasks

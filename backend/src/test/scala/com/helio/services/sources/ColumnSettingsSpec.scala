@@ -37,6 +37,14 @@ class ColumnSettingsSpec extends AnyWordSpec with Matchers {
       }
     }
 
+    // HEL-2279 D9: a column read begun before a switch of mode or column is refused at the write.
+    "take a SQL source's sync mode and cursor column as shaping its columns" in {
+      val sql = cases(1)._2
+      val old = """{"query":"q"}"""
+      ColumnSettings.same(sql, old, """{"query":"q","syncMode":"incremental","cursorColumn":"id"}""") shouldBe false
+      ColumnSettings.same(sql, """{"query":"q","cursorColumn":"id"}""", """{"query":"q","cursorColumn":"at"}""") shouldBe false
+    }
+
     "compare two configs on the shaping settings only" in {
       val rest = cases.head._2
       ColumnSettings.same(rest, """{"endpoint":"/a","rowCap":1}""", """{"rowCap":2,"endpoint":"/a","maxResponseBytes":3}""") shouldBe true

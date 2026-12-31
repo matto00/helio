@@ -51,9 +51,11 @@ object StepExecutionException {
 final case class SourceReadStats(truncated: Boolean, availableRowCount: Option[Long], pagesFetched: Option[Int] = None, pagingCheck: Option[PagingCheck] = None, rowCap: Int = SourceReadLimits.DefaultRowCap, objectsRead: Option[Int] = None,
   // HEL-606: a webhook source in `incremental` mode that has dropped its oldest rows. NOT `truncated`: `truncated` means the source holds
   // more rows than this read returned; here the read returned everything it holds.
-  olderRowsDropped: Option[Long] = None) {
+  olderRowsDropped: Option[Long] = None,
+  // HEL-2279: an incremental SQL source whose database holds new rows its last sync did not read. NOT `truncated`, as above.
+  moreRowsWaiting: Boolean = false) {
   /** Whether a run over this read must say its results cover only part of the data: rows left unread, or dropped before it. */
-  def partial: Boolean = truncated || olderRowsDropped.isDefined
+  def partial: Boolean = truncated || olderRowsDropped.isDefined || moreRowsWaiting
 }
 
 /** HEL-905 (design.md Decision 8): the Phase-1 graph invariant was violated by the given step

@@ -5,7 +5,7 @@ import com.helio.api.protocols.sources.{PatchDataSourceRequest, SourceConfigEdit
 import com.helio.api.routes.{SchemaResponse, SchemaShells, ServiceResponse, SourceListBody}
 import org.apache.pekko.http.scaladsl.marshalling.ToResponseMarshallable
 import com.helio.api.routes.SchemaHold.schemaHold
-import com.helio.domain.connectors.SchemaUnits
+import com.helio.domain.connectors.{SchemaUnits, SqlSyncMessages}
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId}
 import com.helio.services.ServiceError
 import com.helio.services.sources.{DataSourceService, SourceConfigEditService}
@@ -32,6 +32,8 @@ final class SourceConfigEditRoutes(
   def patch(sourceId: DataSourceId): Route =
     entity(as[PatchDataSourceRequest]) { req =>
       (req.config, configEdit) match {
+        case (None, _) if req.clearStoredRows.contains(true) =>
+          ServiceResponse.run(Future.successful[Either[ServiceError, Unit]](Left(ServiceError.BadRequest(SqlSyncMessages.ClearWithoutChange))))(_ => StatusCodes.NoContent)
         case (None, _) =>
           // HEL-2239 D5: the answer carries the list, written as the sources list writes it.
           (schemaHold(schemaUnits, user.id.value) & extractExecutionContext) { (unit, routeExecutor) =>

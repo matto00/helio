@@ -46,6 +46,8 @@ class StoredSchemaReadSiteSpec extends AnyWordSpec with Matchers {
     "infrastructure/persistence/sources/DataSourceRepository.scala"  -> (1 -> "the column's definition; it is not in the row projection"),
     "infrastructure/persistence/sources/DataSourceRowOps.scala"      -> (2 -> Writes),
     "infrastructure/persistence/sources/DataSourceSchemaOps.scala"   -> (1 -> Writes),
+    // HEL-2279: read only when an incremental SQL source holds rows, whose list `ColumnMerge` bounded as they were stored.
+    "infrastructure/persistence/sources/DataSourceSqlSettingsOps.scala" -> (1 -> "a pulled source's list: merged, then written"),
     "infrastructure/persistence/sources/DataSourceStoredSchemaOps.scala" -> (4 -> s"$Sql; one bad-shape fallback"),
     // HEL-606: a webhook source's list is bounded where it is stored: one delivery's (1,000 columns, names inside a 2 MiB body) in `replace`
     // mode, `ColumnMerge`'s 1,000 columns and 640,000 name characters in `incremental` mode.

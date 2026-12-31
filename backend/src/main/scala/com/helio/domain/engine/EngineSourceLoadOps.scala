@@ -45,6 +45,13 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
       case Right(mapPaths) => Future.successful(rows.map(PipelineRowJson.jsRowToRow(_, mapPaths)))
     }
 
+  private def loadSql(s: SqlSource, rowsHold: RowsHold): Future[(Seq[Row], SourceReadStats)] =
+    withRowCap(s) { cap => SqlConnectorDriver.fetchPooled(s, cap, sqlResolveHost, sqlIsBlocked, rowsHold = rowsHold, syncMarker = None).flatMap {
+      case Left(err)      => Future.failed(new IllegalArgumentException(err))
+      case Right(outcome) =>
+        flattenedRows(s.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))
+    } }
+
   private def loadInUnit(
       ds: DataSource,
       dataSourceRepo: DataSourceRepository,
@@ -123,12 +130,12 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
               (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, outcome.pagesFetched, outcome.pagingCheck, cap))
             )
         } }
-    case s: SqlSource =>
-      withRowCap(s) { cap => SqlConnectorDriver.fetchPooled(s, cap, sqlResolveHost, sqlIsBlocked, rowsHold = rowsHold, syncMarker = None).flatMap {
-        case Left(err)      => Future.failed(new IllegalArgumentException(err))
-        case Right(outcome) =>
-          flattenedRows(s.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))
-      } }
+    case s: SqlSource if s.config.incremental =>
+      pre.fold(preRead(s, dataSourceRepo))(p => Future.successful(Some(p))).flatMap {
+        case Some(p) => loadPreRead(s, p, rowsHold)
+        case None    => loadSql(s, rowsHold)
+      }
+    case s: SqlSource => loadSql(s, rowsHold)
     case b: BigQuerySource =>
       if (bigQuery == null)
         Future.failed(

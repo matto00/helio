@@ -48,7 +48,8 @@ class V176WebhookRowKeysNonSuperuserSpec extends AnyWordSpec with Matchers with 
       exec(c, s"""INSERT INTO source_row_state (data_source_id, shape, dropped_rows) VALUES ('$earlier', '{}'::jsonb, 4)""")
     }
     before = snapshot()
-    flyway.target("latest").load().migrate()
+    // To V176 itself: a later migration adds columns of its own to these tables.
+    flyway.target("176").load().migrate()
   }
 
   override def afterAll(): Unit = if (pg != null) pg.close()

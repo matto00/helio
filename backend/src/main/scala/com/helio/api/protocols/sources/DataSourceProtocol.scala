@@ -42,7 +42,7 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
   implicit val csvSourceConfigPayloadFormat: RootJsonFormat[CsvSourceConfigPayload]   = jsonFormat2(CsvSourceConfigPayload.apply)
   implicit val csvSourceUrlConfigPayloadFormat: RootJsonFormat[CsvSourceUrlConfigPayload] = jsonFormat1(CsvSourceUrlConfigPayload.apply)
   implicit val csvSourceUrlRequestFormat: RootJsonFormat[CsvSourceUrlRequest]             = jsonFormat4(CsvSourceUrlRequest.apply)
-  implicit val sqlSourceConfigPayloadFormat: RootJsonFormat[SqlSourceConfigPayload]   = jsonFormat9(SqlSourceConfigPayload.apply)
+  implicit val sqlSourceConfigPayloadFormat: RootJsonFormat[SqlSourceConfigPayload]   = jsonFormat11(SqlSourceConfigPayload.apply)
   implicit val bigQuerySourceConfigPayloadFormat: RootJsonFormat[BigQuerySourceConfigPayload] = jsonFormat9(BigQuerySourceConfigPayload.apply)
   implicit val bigQueryCreateSourceRequestFormat: RootJsonFormat[BigQueryCreateSourceRequest] = jsonFormat3(BigQueryCreateSourceRequest.apply)
   implicit val bigQueryInferRequestFormat: RootJsonFormat[BigQueryInferRequest] = jsonFormat2(BigQueryInferRequest.apply)
@@ -149,6 +149,7 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
   implicit val csvLimitsResponseFormat: RootJsonFormat[CsvLimitsResponse]             = jsonFormat3(CsvLimitsResponse.apply)
   private implicit val newestObjectResponseFormat: RootJsonFormat[NewestObjectResponse] = jsonFormat2(NewestObjectResponse.apply)
   implicit val previewSourceResponseFormat: RootJsonFormat[PreviewSourceResponse]     = jsonFormat3(PreviewSourceResponse.apply)
+  implicit val sqlSyncStateResponseFormat: RootJsonFormat[SqlSyncStateResponse]       = jsonFormat9(SqlSyncStateResponse.apply)
 
   implicit val sqlCreateSourceRequestFormat: RootJsonFormat[SqlCreateSourceRequest] = jsonFormat3(SqlCreateSourceRequest.apply)
   implicit val sqlInferRequestFormat: RootJsonFormat[SqlInferRequest]               = jsonFormat2(SqlInferRequest.apply)

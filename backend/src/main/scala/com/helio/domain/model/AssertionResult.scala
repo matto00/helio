@@ -57,7 +57,9 @@ final case class TruncatedRead(
     // HEL-583: `Some(n)` only for a multi-object read of `n` objects that left matching objects out (and that the row cap did not cut).
     objectsRead: Option[Int] = None,
     // HEL-606: `Some(n)` for a webhook source in `incremental` mode that has dropped `n` older rows.
-    olderRowsDropped: Option[Long] = None
+    olderRowsDropped: Option[Long] = None,
+    // HEL-2279: an incremental SQL source with new rows its last sync did not read.
+    moreRowsWaiting: Boolean = false
 )
 
 /** Caller-supplied, mutable output parameter mirroring [[AssertionSink]] exactly (design D8):

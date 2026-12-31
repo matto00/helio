@@ -82,9 +82,9 @@ object ReadOnlySqlGuard {
   def checkSentText(query: String, dialect: String, reading: SessionModeReading, rewrite: String => String): Either[String, Unit] =
     checkInSession(query, dialect, reading).flatMap(_ => checkInSession(rewrite(query), dialect, reading))
 
-  private final case class Scanner(postgres: Boolean, mode: EscapeMode)
+  private[connectors] final case class Scanner(postgres: Boolean, mode: EscapeMode)
 
-  private def scanners(dialect: String, session: Option[SqlSessionMode]): Vector[Scanner] =
+  private[connectors] def scanners(dialect: String, session: Option[SqlSessionMode]): Vector[Scanner] =
     (dialect, session) match {
       case (PostgreSql, Some(PgSessionMode(scs))) => Vector(Scanner(postgres = true, ReadOnlySqlLexer.pgMode(scs)))
       case (MySql, Some(MysqlSessionMode(nbe, ansi, mssql))) =>
@@ -97,7 +97,7 @@ object ReadOnlySqlGuard {
 
   /** Every combination of the modelled flags: pg both settings; mysql NO_BACKSLASH_ESCAPES x {none, ANSI_QUOTES,
    *  ANSI_QUOTES+MSSQL} (MSSQL implies ANSI_QUOTES). */
-  private def allModeScanners(dialect: String): Vector[Scanner] = {
+  private[connectors] def allModeScanners(dialect: String): Vector[Scanner] = {
     val pgAll = Vector(true, false).map(scs => Scanner(postgres = true, ReadOnlySqlLexer.pgMode(scs)))
     val mysqlAll = for {
       nbe          <- Vector(false, true)
@@ -114,7 +114,7 @@ object ReadOnlySqlGuard {
   /** The text the driver actually sends: the drivers encode the query as UTF-8, which writes an unpaired surrogate as `?`
    *  (a pg operator character that can open E'..' or a dollar quote the raw text hides). Every layer checks this text. A
    *  valid pair and surrogate-free text round-trip unchanged. Unpaired surrogates are normalised, not rejected. */
-  private def wireText(query: String): String =
+  private[connectors] def wireText(query: String): String =
     new String(query.getBytes(StandardCharsets.UTF_8), StandardCharsets.UTF_8)
 
   private def run(query: String, dialect: String, scans: Vector[Scanner], lenientUnterminated: Boolean): Either[String, Unit] = {
@@ -212,7 +212,7 @@ object ReadOnlySqlGuard {
 
   /** What may stand before a qualifier dot: an unquoted word (keywords included) that does not directly abut a number,
    *  a quoted identifier, `)` or `]`; never a number, parameter, literal or a mysql user variable. */
-  private def isQualifier(s: Vector[SqlToken], k: Int): Boolean = {
+  private[connectors] def isQualifier(s: Vector[SqlToken], k: Int): Boolean = {
     val t = s(k)
     t.kind match {
       case TokenKind.Word        => !(k >= 1 && s(k - 1).kind == TokenKind.Number && t.abutsPrevious)

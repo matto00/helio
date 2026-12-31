@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{BigQuerySourceConfigPayload, GcsSourceConfigPayload, RestApiConfigPayload, S3SourceConfigPayload, SnowflakeSourceConfigPayload, SqlSourceConfigPayload}
-import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, ReadOnlySqlGuard, S3ConnectorDriver, SnowflakeConnectorDriver, SqlConnectorDriver}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, ReadOnlySqlGuard, S3ConnectorDriver, SnowflakeConnectorDriver, SqlConnectorDriver, SqlCursorQuery, SqlSyncMessages}
 import com.helio.domain.model.{BigQuerySourceConfig, GcsSourceConfig, RestApiConfig, S3SourceConfig, SnowflakeSourceConfig, SqlSourceConfig}
 import com.helio.services.ServiceError
 
@@ -46,6 +46,13 @@ object SourceConfigValidation {
       _      <- SnowflakeConnectorDriver.validateConfig(draft)
     } yield (draft, before)
 
+  /** HEL-2279 D1: an `incremental` source names its column and has a query that can be read in parts; a `replace` source names none.
+   *  Not part of `toDomainChecked`: inferring columns comes before picking one. */
+  private def sqlSync(config: SqlSourceConfig): Either[String, SqlSourceConfig] =
+    if (!config.incremental) config.cursorColumn.fold[Either[String, SqlSourceConfig]](Right(config))(_ => Left(SqlSyncMessages.ColumnWithoutMode))
+    else if (config.cursorColumn.forall(_.trim.isEmpty)) Left(SqlSyncMessages.NoColumn)
+    else SqlCursorQuery.parse(config.query, config.dialect).map(_ => config)
+
   /** HEL-1638 / HEL-952: a SQL config's pre-write checks (row cap, read-only query, config shape, create-time egress). Disallowed/Invalid
    *  are fatal, Unresolvable is tolerated (HEL-952 design.md Decision 3); the connect-time guard remains the actual security boundary. */
   def sql(
@@ -54,7 +61,7 @@ object SourceConfigValidation {
       isBlocked:   (String, InetAddress) => Boolean
   ): Either[ServiceError, SqlSourceConfig] =
     SqlSourceConfigPayload.toDomainChecked(payload).flatMap(sqlConfig =>
-      ReadOnlySqlGuard.check(sqlConfig.query, sqlConfig.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(sqlConfig)).map(_ => sqlConfig))
+      ReadOnlySqlGuard.check(sqlConfig.query, sqlConfig.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(sqlConfig)).flatMap(_ => sqlSync(sqlConfig)))
       .left.map(ServiceError.BadRequest(_))
       .flatMap(sqlConfig => SqlConnectorDriver.checkConfigEgress(sqlConfig, resolveHost, isBlocked, failOnUnresolvable = false).left.map(ServiceError.BadRequest(_)).map(_ => sqlConfig))
 }

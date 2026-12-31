@@ -1,7 +1,7 @@
 package com.helio.services.pipelines
 
 import com.helio.domain.engine.PipelineCostEstimator
-import com.helio.domain.model.{CsvSource, DataSource, DataSourceId, DataSourceKind, ImageSource, PdfSource, PipelineId, PipelineStep, TextSource}
+import com.helio.domain.model.{CsvSource, DataSource, DataSourceId, DataSourceKind, ImageSource, PdfSource, PipelineId, PipelineStep, SqlSource, TextSource, WebhookSource}
 import com.helio.infrastructure.persistence.pipelines.PipelineRepository
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 
@@ -42,7 +42,7 @@ final class PipelineCostInputGathering(
         resolveRoot(dsId).map(dsOpt => (rootId.value, dsOpt))
       }.flatMap { rootDsOpts =>
         val datasetRootIds = rootDsOpts.collect { case (_, Some(ds)) if ds.kind == DataSourceKind.Dataset => ds.id }
-        val webhookRootIds = rootDsOpts.collect { case (_, Some(ds)) if ds.kind == DataSourceKind.Webhook => ds.id.value }.toSet
+        val webhookRootIds = rootDsOpts.collect { case (_, Some(ds)) if PipelineCostInputGathering.keepsRows(ds) => ds.id.value }.toSet
         val secondaryOf = enabledSteps.flatMap(s => BilledNodeReads.secondarySourceIdOf(s).map(s.id.value -> _)).toMap
         dataSourceRepo.countDatasetRows(datasetRootIds).zip(dataSourceRepo.webhookRowCounts(webhookRootIds))
           .zip(BilledNodeReads.billedAmong(secondaryOf.values.toVector, dataSourceRepo)).map {
@@ -56,6 +56,8 @@ final class PipelineCostInputGathering(
                   if (ds.kind == DataSourceKind.Dataset) datasetRowCounts.get(ds.id)
                   // A webhook source that has received nothing holds no rows; that is a known count, not a missing one.
                   else if (ds.kind == DataSourceKind.Webhook) Some(webhookRowCounts.getOrElse(ds.id.value, 0L))
+                  // HEL-2279: an incremental SQL source that stores nothing yet may read its database, so its count stays unknown.
+                  else if (PipelineCostInputGathering.keepsRows(ds)) webhookRowCounts.get(ds.id.value)
                   else None
                 }
               )
@@ -70,6 +72,13 @@ final class PipelineCostInputGathering(
 }
 
 object PipelineCostInputGathering {
+
+  /** Whether the source's rows are in the store of accumulated rows (HEL-606, HEL-2279). */
+  def keepsRows(source: DataSource): Boolean = source match {
+    case _: WebhookSource => true
+    case s: SqlSource     => s.config.incremental
+    case _                => false
+  }
 
   /** HEL-1092: `hasSourceUrl` is per-kind since `sourceUrl` lives on each source's typed config,
    *  not a common `DataSource` accessor -- rest_api/sql have no such field and always classify

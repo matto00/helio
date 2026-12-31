@@ -1,0 +1,40 @@
+/* HEL-2279: the sync settings stack with the gap of every other source form, and their choices wrap on a phone as the webhook
+   form's do (HEL-606). */
+.sql-sync {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sql-sync__note {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+}
+
+.sql-sync .ui-segmented {
+  align-self: flex-start;
+}
+
+.sql-sync .ui-segmented__option {
+  height: auto;
+  min-height: var(--control-md);
+  white-space: normal;
+}
+
+/* On the modal (`--app-surface-strong`) DESIGN.md section 3 (HEL-866) gives a selected state `--app-surface-soft`. */
+.sql-tab .sql-sync .ui-segmented__indicator {
+  background: var(--app-surface-soft);
+}
+
+@media (max-width: 768px) {
+  .sql-sync .ui-segmented {
+    align-self: stretch;
+  }
+
+  .sql-sync .ui-segmented__option {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: var(--space-1) var(--space-2);
+  }
+}

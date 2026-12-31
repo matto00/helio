@@ -1,0 +1,172 @@
+## Backend source
+
+- `backend/src/main/resources/db/migration/V180__sql_source_sync_state.sql` - sync state columns (D7)
+- `backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineProtocol.scala` - `moreRowsWaiting` (D10)
+- `backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineRunModels.scala` - `moreRowsWaiting` (D10)
+- `backend/src/main/scala/com/helio/api/protocols/sources/DataSourceConfigCodec.scala` - `syncMode`, `cursorColumn` in storage
+- `backend/src/main/scala/com/helio/api/protocols/sources/DataSourceProtocol.scala` - 11-field formats, the state response
+- `backend/src/main/scala/com/helio/api/protocols/sources/SourceConfigEditProtocol.scala` - `clearStoredRows`
+- `backend/src/main/scala/com/helio/api/protocols/sources/SourceConfigPayloads.scala` - the two config keys on the wire
+- `backend/src/main/scala/com/helio/api/protocols/sources/SqlSyncStateResponse.scala` - the state response
+- `backend/src/main/scala/com/helio/api/routes/sources/SourceConfigEditRoutes.scala` - `clearStoredRows` without a config
+- `backend/src/main/scala/com/helio/api/routes/sources/SourceRoutes.scala` - state and start-over routes
+- `backend/src/main/scala/com/helio/domain/connectors/README.md` - incremental SQL sources; the shared store
+- `backend/src/main/scala/com/helio/domain/connectors/ReadOnlySqlGuard.scala` - scanners and wire text shared; a word after a qualifier dot is a name
+- `backend/src/main/scala/com/helio/domain/connectors/ReadOnlySqlLexer.scala` - a token knows where it starts
+- `backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala` - the sample size is visible to the package
+- `backend/src/main/scala/com/helio/domain/connectors/SqlCursorQuery.scala` - wraps the query (D5)
+- `backend/src/main/scala/com/helio/domain/connectors/SqlCursorValue.scala` - cursor classes, column types, values (D4)
+- `backend/src/main/scala/com/helio/domain/connectors/SqlRowReader.scala` - hooks for parameters, columns and rows; unsigned bigint
+- `backend/src/main/scala/com/helio/domain/connectors/SqlSyncMessages.scala` - the fixed texts of `texts.md`
+- `backend/src/main/scala/com/helio/domain/connectors/SqlSyncRead.scala` - one sync's read and the cursor column check (D3.2)
+- `backend/src/main/scala/com/helio/domain/connectors/SqlSyncSelection.scala` - which rows a sync keeps (D4)
+- `backend/src/main/scala/com/helio/domain/engine/EnginePreReadOps.scala` - a synced source is read from the store
+- `backend/src/main/scala/com/helio/domain/engine/EngineSourceLoadOps.scala` - a synced source is read from the store
+- `backend/src/main/scala/com/helio/domain/engine/InProcessPipelineEngine.scala` - `moreRowsWaiting` (D10)
+- `backend/src/main/scala/com/helio/domain/engine/PipelineEngineTypes.scala` - `moreRowsWaiting` (D10)
+- `backend/src/main/scala/com/helio/domain/model/AssertionResult.scala` - `moreRowsWaiting` (D10)
+- `backend/src/main/scala/com/helio/domain/model/SourceConfigs.scala` - `syncMode`, `cursorColumn`, the token TLS rule (D1)
+- `backend/src/main/scala/com/helio/domain/model/StoredRows.scala` - `moreRowsWaiting` on the stored read
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceRepository.scala` - mixes in the two new traits
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceRowAppendOps.scala` - `appendRows` can take out the newest rows
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceSqlSettingsOps.scala` - settings edit that can remove rows; columns under the lock (D8)
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceSqlSyncOps.scala` - state read, sync write, clearing, digest
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWriteOps.scala` - `update` leaves the sync keys alone; shared TLS rule
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/SqlSyncStoreTypes.scala` - the store's types
+- `backend/src/main/scala/com/helio/services/pipelines/LiveScheduleFacts.scala` - stored rows are counted
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineCostInputGathering.scala` - stored rows are counted
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineRunExecutor.scala` - the sync call, not for dry runs
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineRunQueries.scala` - `moreRowsWaiting` (D10)
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineRunService.scala` - the sync call
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineRunSqlSync.scala` - which sources a real run syncs (D2)
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineRunSupport.scala` - `moreRowsWaiting` (D10)
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineTruncationNotice.scala` - `moreRowsWaiting` (D10)
+- `backend/src/main/scala/com/helio/services/sources/CreateSourceEnvelope.scala` - create of an incremental source
+- `backend/src/main/scala/com/helio/services/sources/SourceConfigEditService.scala` - `409` for the update refusal; calls the SQL edit
+- `backend/src/main/scala/com/helio/services/sources/SourceConfigValidation.scala` - create and edit rules for the mode
+- `backend/src/main/scala/com/helio/services/sources/SourceRefreshPreviewOps.scala` - refresh syncs; preview shows stored rows
+- `backend/src/main/scala/com/helio/services/sources/SourceService.scala` - calls into the SQL sync operations
+- `backend/src/main/scala/com/helio/services/sources/SourceSqlSyncOps.scala` - create of an incremental source, state, start over
+- `backend/src/main/scala/com/helio/services/sources/SourceWebhookOps.scala` - refresh and preview of a synced source
+- `backend/src/main/scala/com/helio/services/sources/SqlSettingsEdit.scala` - an edit of query, mode or column (D8)
+- `backend/src/main/scala/com/helio/services/sources/SqlSyncPayloads.scala` - a sync's payloads (D3.3)
+- `backend/src/main/scala/com/helio/services/sources/SqlSyncProbe.scala` - the check of the cursor column on save
+- `backend/src/main/scala/com/helio/services/sources/SqlSyncService.scala` - the sync (D3)
+
+## Backend tests
+
+- `backend/src/test/scala/com/helio/api/SqlTlsTokenEditRaceSpec.scala` - token TLS rule under a race
+- `backend/src/test/scala/com/helio/api/SqlTlsTokenEditRoutesSpec.scala` - token TLS rule on the edit routes
+- `backend/src/test/scala/com/helio/api/routes/sources/SqlSyncRouteFixture.scala` - fixture of the route specs
+- `backend/src/test/scala/com/helio/api/routes/sources/SqlSyncRunSpec.scala` - runs and refreshes
+- `backend/src/test/scala/com/helio/api/routes/sources/SqlSyncSettingsRoutesSpec.scala` - settings, state and start over
+- `backend/src/test/scala/com/helio/domain/connectors/SqlCursorQuerySpec.scala` - the wrapped query
+- `backend/src/test/scala/com/helio/domain/connectors/SqlCursorValueSpec.scala` - cursor values
+- `backend/src/test/scala/com/helio/domain/connectors/SqlSyncSelectionSpec.scala` - row selection
+- `backend/src/test/scala/com/helio/infrastructure/persistence/V176WebhookRowKeysNonSuperuserSpec.scala` - migrates to 176, not latest
+- `backend/src/test/scala/com/helio/infrastructure/persistence/V180SqlSyncStateNonSuperuserSpec.scala` - V180 as a non-superuser
+- `backend/src/test/scala/com/helio/infrastructure/persistence/sources/DataSourceSqlSettingsSpec.scala` - settings writes
+- `backend/src/test/scala/com/helio/infrastructure/persistence/sources/DataSourceSqlSyncSpec.scala` - sync writes, clearing, the kept shape
+- `backend/src/test/scala/com/helio/infrastructure/persistence/sources/SqlSyncStoreFixture.scala` - fixture of the store specs
+- `backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceSpec.scala` - one case
+- `backend/src/test/scala/com/helio/services/sources/ColumnSettingsSpec.scala` - mode and column shape the columns
+- `backend/src/test/scala/com/helio/services/sources/SqlDirectCallerInventoryGuardSpec.scala` - the new sample read
+- `backend/src/test/scala/com/helio/services/sources/SqlSyncConfigSpec.scala` - config rules
+- `backend/src/test/scala/com/helio/services/sources/SqlSyncMySqlSpec.scala` - MySQL and MariaDB
+- `backend/src/test/scala/com/helio/services/sources/SqlSyncServiceFixture.scala` - fixture of the service specs
+- `backend/src/test/scala/com/helio/services/sources/SqlSyncServiceRaceSpec.scala` - races
+- `backend/src/test/scala/com/helio/services/sources/SqlSyncServiceSpec.scala` - the sync
+- `backend/src/test/scala/com/helio/services/sources/StoredSchemaReadSiteSpec.scala` - the new stored schema read
+- `backend/src/test/scala/com/helio/testkit/EmptyClusterList.scala` - lists the V180 spec
+- `backend/src/test/scala/com/helio/testkit/ThrowawayMySql.scala` - the MySQL or MariaDB server
+- `backend/src/test/scala/com/helio/testsupport/TwoUserRlsApiFixture.scala` - SQL host seams
+
+## Frontend
+
+- `frontend/src/features/pipelines/types/output.ts` - `moreRowsWaiting`
+- `frontend/src/features/sources/editSettings/editSourceSettings.ts` - patch and `clearStoredRows`
+- `frontend/src/features/sources/editSettings/useSqlStoredRows.ts` - the stored rows of an edit
+- `frontend/src/features/sources/services/sourceConfigEditService.ts` - `clearStoredRows`
+- `frontend/src/features/sources/services/sqlSyncService.ts` - the two requests
+- `frontend/src/features/sources/types/restSqlSourceConfig.ts` - the two config keys
+- `frontend/src/features/sources/types/sqlSync.ts` - texts and wire type
+- `frontend/src/features/sources/ui/EditSourceSettings.tsx` - uses the SQL fields
+- `frontend/src/features/sources/ui/EditSourceSettingsSql.tsx` - uses the SQL fields
+- `frontend/src/features/sources/ui/EditSourceSettingsSqlSync.test.tsx` - the edit form
+- `frontend/src/features/sources/ui/SourceDetailPanel.tsx` - the "Stored rows" group
+- `frontend/src/features/sources/ui/forms/SqlTab.test.tsx` - the create form
+- `frontend/src/features/sources/ui/forms/SqlTab.tsx` - the create form
+- `frontend/src/features/sources/ui/sql/SqlRowsConfirm.tsx` - the question about rows
+- `frontend/src/features/sources/ui/sql/SqlStoredRowsChoice.tsx` - the choice about rows
+- `frontend/src/features/sources/ui/sql/SqlStoredRowsPanel.test.tsx` - the "Stored rows" group
+- `frontend/src/features/sources/ui/sql/SqlStoredRowsPanel.tsx` - the "Stored rows" group
+- `frontend/src/features/sources/ui/sql/SqlSync.css` - styles
+- `frontend/src/features/sources/ui/sql/SqlSyncFields.tsx` - the fields
+- `frontend/src/features/sources/ui/sql/useSqlSyncState.ts` - the state of a source
+
+## Contract, MCP and docs
+
+- `.claude/skills/helio-api-contract/SKILL.md` - incremental SQL sources
+- `docs/dev-data-teardown.md` - pulled rows go with a source
+- `docs/sql-source-roles.md` - reading only new rows
+- `helio-mcp/src/apiTypes/pipelineAnalyze.ts` - `moreRowsWaiting`
+- `helio-mcp/src/apiTypes/pipelines.ts` - `moreRowsWaiting`
+- `helio-mcp/src/helioApi/types.ts` - `moreRowsWaiting`
+- `helio-mcp/src/tools/writeDashboards.ts` - `moreRowsWaiting`
+- `schemas/pipelines/create-pipeline-request.schema.json` - the two config keys
+- `schemas/pipelines/pipeline-run-record.schema.json` - `moreRowsWaiting`
+- `schemas/sources/patch-data-source-request.schema.json` - `clearStoredRows`
+- `schemas/sources/sql-source-response.schema.json` - the two response keys
+- `schemas/sources/sql-sync-state-response.schema.json` - the state response
+
+## Change folder
+
+- `openspec/changes/incremental-sql-source-sync/.openspec.yaml` - change metadata
+- `openspec/changes/incremental-sql-source-sync/changed-files.md` - this list
+- `openspec/changes/incremental-sql-source-sync/design.md` - design
+- `openspec/changes/incremental-sql-source-sync/evaluation-1.md` - evaluation report
+- `openspec/changes/incremental-sql-source-sync/measurements.md` - measurements
+- `openspec/changes/incremental-sql-source-sync/proposal.md` - proposal
+- `openspec/changes/incremental-sql-source-sync/read-paths.md` - read paths
+- `openspec/changes/incremental-sql-source-sync/skeptic-design-1.md` - design review
+- `openspec/changes/incremental-sql-source-sync/skeptic-design-2.md` - design review
+- `openspec/changes/incremental-sql-source-sync/skeptic-design-3.md` - design review
+- `openspec/changes/incremental-sql-source-sync/skeptic-design-4.md` - design review
+- `openspec/changes/incremental-sql-source-sync/skeptic-final-1.md` - final review
+- `openspec/changes/incremental-sql-source-sync/specs/incremental-source-sync/spec.md` - spec delta
+- `openspec/changes/incremental-sql-source-sync/specs/source-config-edit/spec.md` - spec delta
+- `openspec/changes/incremental-sql-source-sync/specs/sql-incremental-sync/spec.md` - spec delta
+- `openspec/changes/incremental-sql-source-sync/tasks.md` - tasks
+- `openspec/changes/incremental-sql-source-sync/texts.md` - the approved texts
+- `openspec/changes/incremental-sql-source-sync/ticket.md` - ticket
+- `openspec/changes/incremental-sql-source-sync/evidence/measure-spec.scala.txt` - measurement spec
+- `openspec/changes/incremental-sql-source-sync/evidence/measure.txt` - measurement output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-1-guards.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-1.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-2-guards.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-2.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-3.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-4-fault-no-lock.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-4-fault-no-version-no-utc.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-4-unsigned.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-4.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-5-fault-dry-run-syncs.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-5-fault-one-sentence.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-5.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-6.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-7-fault-shaping-and-guard.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-8.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-9.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-10-fault-panel-guard.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-10-fault-route-guards.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-11-backend.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-11.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-12-backend.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-12.txt` - red output
+- `openspec/changes/incremental-sql-source-sync/evidence/red-13-merge-shape.txt` - the kept-shape test red with the take-out branch passing an empty shape
+- `openspec/changes/incremental-sql-source-sync/evidence/red-14.txt` - red output of the recount on Save
+- `openspec/changes/incremental-sql-source-sync/evidence/red-15-fault-stranger-sync.txt` - the stranger case red with a lookup that is not owner-scoped
+- `openspec/changes/incremental-sql-source-sync/evidence/red-16.txt` - red output: the sent choice differed from the shown one
+- `openspec/changes/incremental-sql-source-sync/evaluation-3.md` - evaluation report
+- `backend/src/test/scala/com/helio/api/http/ExistenceNotLeakedRows.scala` - `SqlSettingsEdit.scala` 403 producer
+- `openspec/changes/archive/2026-10-02-collapse-owner-only-existence-leak/forbidden-classification.md` - section L

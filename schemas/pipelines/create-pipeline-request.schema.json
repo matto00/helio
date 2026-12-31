@@ -185,6 +185,15 @@
                 "type": ["string", "null"],
                 "enum": ["verify", "insecure", null],
                 "description": "HEL-1864: `verify` (the default when absent or null) requires verified TLS; `insecure` is the owner-only opt-out (encrypts when offered, never verified). Any other value is a 400 naming tlsMode."
+              },
+              "syncMode": {
+                "type": ["string", "null"],
+                "enum": ["replace", "incremental", null],
+                "description": "HEL-2279: `incremental` reads only new rows and keeps them; absent, null or `replace` reads the whole query."
+              },
+              "cursorColumn": {
+                "type": ["string", "null"],
+                "description": "HEL-2279: the column that shows which rows are new; needed with `incremental`, refused without it."
               }
             },
             "additionalProperties": false

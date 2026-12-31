@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceProtocol, DataSourceResponse, GcsSourceConfigPayload, PatchDataSourceRequest, RestApiConfigPayload, S3SourceConfigPayload, SqlSourceConfigPayload, UpdateDataSourceRequest}
-import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, RestApiConnectorDriver, S3ConnectorDriver, SchemaUnit, SqlRowsClaim, WeightedReadPool}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, RestApiConnectorDriver, S3ConnectorDriver, SchemaUnit, SqlRowsClaim, SqlSyncMessages, WeightedReadPool}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.{ColumnSettings, DataSourceRepository, DataSourceUpdateRefusal, SchemaScope}
 import com.helio.services.ServiceError
@@ -54,6 +54,7 @@ final class SourceConfigEditService(
 
   private val storedLists    = new StoredSchemaLists(dataSourceRepo)
   private val webhookEdit    = new WebhookConfigEdit(dataSourceRepo, featureGate, webhookRowsPool, webhookBeforeModeWrite, recordAudit)
+  private val sqlSettings    = new SqlSettingsEdit(dataSourceRepo, sqlResolveHost, sqlIsBlocked)
 
   def patch(id: DataSourceId, req: PatchDataSourceRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceResponse]] =
     req.config match {
@@ -65,6 +66,8 @@ final class SourceConfigEditService(
           case Right(()) =>
             dataSourceRepo.findByIdOwned(id, user).flatMap {
               case None => Future.successful(Left(ServiceError.NotFound("Data source not found")))
+              case Some(source) if req.clearStoredRows.contains(true) && !source.isInstanceOf[SqlSource] =>
+                Future.successful(Left(ServiceError.BadRequest(SqlSyncMessages.ClearNotSql)))
               // HEL-2252 / HEL-2321: a BigQuery source the same way: its flag first, then the edit.
               case Some(b: BigQuerySource) =>
                 featureGate.require(FeatureFlags.BigQuerySource, user.id, AuthRefusal.BigQuerySourceOff).flatMap {
@@ -102,9 +105,29 @@ final class SourceConfigEditService(
 
   private def edited(source: DataSource, req: PatchDataSourceRequest, cfg: JsObject, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceResponse]] =
     plan(source, req.name.map(_.trim).getOrElse(source.name), cfg, user).flatMap {
-      case Left(err)   => Future.successful(Left(err))
-      case Right(plan) => apply(plan, user, unit)
+      case Left(err) => Future.successful(Left(err))
+      case Right(plan) =>
+        (source, plan.updated) match {
+          case (stored: SqlSource, next: SqlSource) => editedSql(stored, next, req, plan, user, unit)
+          case _                                    => apply(plan, user, unit)
+        }
     }
+
+  /** HEL-2279 D8: an edit that can decide about stored rows takes [[SqlSettingsEdit]]; any other is the edit it always was. */
+  private def editedSql(stored: SqlSource, next: SqlSource, req: PatchDataSourceRequest, plan: Plan, user: AuthenticatedUser,
+                        unit: SchemaUnit): Future[Either[ServiceError, CreateSourceResponse]] = {
+    val clear = req.clearStoredRows.contains(true)
+    if (clear && !SqlSettingsEdit.changes(stored.config, next.config))
+      Future.successful(Left(ServiceError.BadRequest(SqlSyncMessages.ClearWithoutChange)))
+    else if (!SqlSettingsEdit.decidesRows(stored.config, next.config, clear)) apply(plan, user, unit)
+    else
+      sqlSettings.write(SqlSettingsEdit.Request(stored, req.name.map(_.trim), clear), next, user, unit.sqlRowsClaimOr(sqlRowsClaim)).flatMap {
+        case Left(err) => Future.successful(Left(err))
+        case Right((saved, unreadable)) =>
+          recordAudit(saved, plan.changed, user)
+          reinfer(saved, next.updatedAt, user, unit, unreadable)
+      }
+  }
 
   private def plan(source: DataSource, newName: String, patch: JsObject, user: AuthenticatedUser): Future[Either[ServiceError, Plan]] = {
     val now = Instant.now()
@@ -200,6 +223,7 @@ final class SourceConfigEditService(
           // HEL-2281: the request's own keys pick the answer. One that does not name `tlsMode` only carried the older value it read.
           case Left(DataSourceUpdateRefusal.TlsWeakenedByToken) =>
             Future.successful(Left(if (plan.namesTlsMode) ServiceError.Forbidden(TokenCannotTurnOffTlsMessage) else ServiceError.Conflict(SourceChangedMessage)))
+          case Left(DataSourceUpdateRefusal.SyncSettingsMoved) => Future.successful(Left(ServiceError.Conflict(SourceChangedMessage)))
           case Right(updated) =>
             val saved = held.fold(updated)(h => DataSourceColumns.attach(updated, h.inferredSchema))
             recordAudit(saved, plan.changed, user)
@@ -231,11 +255,15 @@ final class SourceConfigEditService(
       }
 
   /** D3: the create path's own envelope, no overrides. A `Left` is already `fetchError`; an exception becomes one too. */
-  private def reinfer(saved: DataSource, now: Instant, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceResponse]] = {
+  private def reinfer(saved: DataSource, now: Instant, user: AuthenticatedUser, unit: SchemaUnit,
+                      unreadable: Option[String] = None): Future[Either[ServiceError, CreateSourceResponse]] = {
     val previous = Some((about: DataSource) => previousList(about, user, unit))
     Future.unit.flatMap { _ =>
       saved match {
         case r: RestSource => CreateSourceEnvelope.buildRest(connector, r.config, r, now, dataSourceRepo, user, unit, previous = previous)
+        case s: SqlSource if s.config.incremental =>
+          CreateSourceEnvelope.buildSqlIncremental(s.config, s, now, dataSourceRepo, user, sqlResolveHost, sqlIsBlocked, unit.sqlRowsClaimOr(sqlRowsClaim), unreadable, previous)
+            .map(_.response)
         case s: SqlSource  => CreateSourceEnvelope.buildSql(s.config, s, now, dataSourceRepo, user, sqlResolveHost, sqlIsBlocked, unit.sqlRowsClaimOr(sqlRowsClaim), previous)
         case g: GcsSource  => CreateSourceEnvelope.build(gcs, g.config, g, now, dataSourceRepo, user, previous = previous)
         case s: S3Source   => CreateSourceEnvelope.build(s3, s.config, s, now, dataSourceRepo, user, previous = previous)
@@ -261,9 +289,9 @@ final class SourceConfigEditService(
 object SourceConfigEditService {
   private final case class Plan(updated: DataSource, changed: Vector[String], shaping: Boolean, clearsWarning: Boolean, namesTlsMode: Boolean = false)
 
-  private val TokenCannotTurnOffTlsMessage: String =
+  private[sources] val TokenCannotTurnOffTlsMessage: String =
     "Turning off TLS verification on a source that keeps its password needs a signed-in session, not an access token: change it in the app, in the source's settings"
-  private val SourceChangedMessage: String = "This source changed while you were editing it: reload and try again"
+  private[sources] val SourceChangedMessage: String = "This source changed while you were editing it: reload and try again"
 
   /** HEL-2239 D6: the answer to a saved edit whose column list cannot be held right now. */
   val SavedButListUnavailableMessage: String =
@@ -277,7 +305,7 @@ object SourceConfigEditService {
   private val CreateOnly: Set[String]   = Set("connectorId", "url", "auth", "dialect", "host", "port", "database", "user", "password")
   private val NotNullable: Set[String]  = Set("endpoint", "method", "query")
   private val RestKeys                  = ConfigMergePatch.EditKeys(RestEditable, CreateOnly, NotNullable)
-  private[sources] val SqlEditable: Set[String] = Set("rowCap", "query", "tlsMode")
+  private[sources] val SqlEditable: Set[String] = Set("rowCap", "query", "tlsMode", "syncMode", "cursorColumn")
   private val SqlKeys                   = ConfigMergePatch.EditKeys(SqlEditable, CreateOnly, NotNullable)
   private val WarningKeys: Set[String]  = Set("pagination", "rowCap")
   /** HEL-2227 D2: the keys `GoogleSheetsSourceConfig.normalize` derives; a Sheets source's edit may not set them to anything else. */

@@ -14,8 +14,14 @@ private[pipelines] object PipelineTruncationNotice {
       "that partial population, not the full source."
 
   /** One truncated source's clause, per design.md Decision 4's exact wording (both branches). */
-  private def clause(read: TruncatedRead): String =
-    read.olderRowsDropped.fold(cutClause(read))(droppedClause(read, _))
+  private def clause(read: TruncatedRead): String = {
+    val kept = read.olderRowsDropped.map(droppedClause(read, _)).toVector ++ Option.when(read.moreRowsWaiting)(waitingClause(read))
+    if (kept.isEmpty) cutClause(read) else kept.mkString(" ")
+  }
+
+  /** HEL-2279: no number, because the rows read are all the stored ones. */
+  private def waitingClause(read: TruncatedRead): String =
+    s"""Source "${read.dataSourceName}" has more new rows than one run reads. The next run reads on from there."""
 
   /** HEL-606: an incremental source read all it holds; what is missing was dropped as newer rows arrived. */
   private def droppedClause(read: TruncatedRead, dropped: Long): String = {

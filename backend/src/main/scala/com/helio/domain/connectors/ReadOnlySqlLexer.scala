@@ -24,8 +24,9 @@ private[connectors] object TokenKind {
 }
 
 /** One token of the masked stream. Literal and quoted-identifier bodies are gone (`text` is the delimiter), comments
- *  are gone; `abutsPrevious` is true when no whitespace or comment separates it from the token before it. */
-private[connectors] final case class SqlToken(kind: TokenKind, text: String, abutsPrevious: Boolean)
+ *  are gone; `abutsPrevious` is true when no whitespace or comment separates it from the token before it, `start` is where it
+ *  begins in the lexed text. */
+private[connectors] final case class SqlToken(kind: TokenKind, text: String, abutsPrevious: Boolean, start: Int)
 
 /** HEL-547 D2: the hand-written, dialect-aware scanner behind [[ReadOnlySqlGuard]]. [[ReadOnlySqlLexer.lex]] returns
  *  None for an unterminated literal, quoted identifier or comment (fail closed). */
@@ -82,7 +83,7 @@ private[connectors] object ReadOnlySqlLexer {
     }
 
     private def emit(kind: TokenKind, text: String, start: Int, end: Int): Boolean = {
-      out += SqlToken(kind, text, start == lastEnd)
+      out += SqlToken(kind, text, start == lastEnd, start)
       lastEnd = end
       i = end
       true

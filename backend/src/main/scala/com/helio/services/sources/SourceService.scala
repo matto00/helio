@@ -79,7 +79,8 @@ final class SourceService(
     with SourceS3Ops
     with SourceWebhookOps
     with SourceTwitchOps
-    with SourceSnowflakeOps {
+    with SourceSnowflakeOps
+    with SourceSqlSyncOps {
 
   private[sources] def audit(resourceId: Option[String], user: AuthenticatedUser, action: String = "data_source.create"): Unit =
     if (auditService != null)
@@ -138,14 +139,18 @@ final class SourceService(
           updatedAt = now,
           config    = sqlConfig
         )
-        dataSourceRepo.insert(source, user).flatMap { inserted =>
-          cleaningUpOnFailure(inserted, user) {
-            CreateSourceEnvelope.buildSqlWritten(sqlConfig, inserted, now, dataSourceRepo, user, sqlResolveHost, sqlIsBlocked, unit.sqlRowsClaimOr(sqlRowsClaim)).map { created =>
-              audit(Some(inserted.id.value), user)
-              Right(created)
+        def saved(columns: SqlSource => Future[CreateSourceEnvelope.Created]): Future[Either[ServiceError, CreateSourceEnvelope.Created]] =
+          dataSourceRepo.insert(source, user).flatMap { _ =>
+            cleaningUpOnFailure(source, user) {
+              columns(source).map { created =>
+                audit(Some(source.id.value), user)
+                Right(created)
+              }
             }
           }
-        }
+        if (sqlConfig.incremental) createIncrementalSql(source, now, user, unit)(saved)
+        else saved(inserted =>
+          CreateSourceEnvelope.buildSqlWritten(sqlConfig, inserted, now, dataSourceRepo, user, sqlResolveHost, sqlIsBlocked, unit.sqlRowsClaimOr(sqlRowsClaim)))
     }
 
 

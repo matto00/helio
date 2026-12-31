@@ -4,13 +4,15 @@ import com.helio.services.{ServiceError, SourceReadRefusal}
 import com.helio.domain.connectors.{ConnectorResolveContext, FetchOutcome, ObjectPreviewRows, RestPagination, SchemaUnit, SqlConnectorDriver}
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.api.protocols.sources.{InferredFieldResponse, InferredSchemaResponse, NewestObjectResponse, PreviewSourceResponse}
+import com.helio.domain.engine.SourceReadLimitException
 import com.helio.domain.model._
-import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import com.helio.infrastructure.persistence.sources.{DataSourceRepository, SchemaScope}
 import spray.json._
 
 import java.time.Instant
 
 import scala.concurrent.Future
+import scala.util.{Failure, Success}
 
 private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
 
@@ -21,6 +23,8 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
     dataSourceRepo.findByIdOwned(sourceId, user).flatMap {
       case None =>
         Future.successful(Left(ServiceError.NotFound("DataSource not found")))
+      case Some(s: SqlSource) if s.config.incremental =>
+        refreshSqlRows(s, user, unit)
       case Some(s: SqlSource) =>
         refreshSql(s, user)
       case Some(r: RestSource) =>
@@ -44,6 +48,29 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
         audit(Some(sourceId.value), user, "data_source.refresh")
         r
       case l => l
+    }
+
+  private lazy val sqlSync = new SqlSyncService(dataSourceRepo, sqlResolveHost, sqlIsBlocked)
+
+  /** HEL-2279 D2, D9: a refresh of an incremental source is a sync, which saves the merged columns in its own transaction. */
+  private def refreshSqlRows(source: SqlSource, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, DataSource]] =
+    sqlSync.sync(source, sqlRowsClaim).transformWith {
+      case Success(_) =>
+        dataSourceRepo.findByIdOwned(source.id, user).flatMap {
+          case None        => Future.successful(Left(ServiceError.NotFound("Data source not found")))
+          case Some(saved) => storedLists.held(saved, SchemaScope.Owned(user), unit)
+        }
+      case Failure(e: SourceReadLimitException) =>
+        Future.successful(Left(SourceReadRefusal.fromThrowable(e, e.getMessage).getOrElse(ServiceError.UnprocessableEntity(e.getMessage))))
+      case Failure(e: IllegalArgumentException) => Future.successful(Left(SourceReadRefusal.connectorFailure(e.getMessage)))
+      case Failure(e)                           => Future.failed(e)
+    }
+
+  private def previewSqlRows(source: SqlSource, user: AuthenticatedUser): Future[Either[ServiceError, PreviewSourceResponse]] =
+    // HEL-2279: once synced, the newest stored rows, so what just arrived is in sight; before that the database's first rows.
+    dataSourceRepo.readSyncedSqlRows(source.id, Some(PreviewRows)).flatMap {
+      case Some(stored) => previewStored(source, stored, user)
+      case None         => previewSql(source, user)
     }
 
   private def refreshSql(source: SqlSource, user: AuthenticatedUser): Future[Either[ServiceError, DataSource]] =
@@ -78,6 +105,8 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
     dataSourceRepo.findByIdOwned(sourceId, user).flatMap {
       case None =>
         Future.successful(Left(ServiceError.NotFound("DataSource not found")))
+      case Some(s: SqlSource) if s.config.incremental =>
+        previewSqlRows(s, user)
       case Some(s: SqlSource) =>
         previewSql(s, user)
       case Some(r: RestSource) =>

@@ -4,7 +4,7 @@ import com.helio.domain.engine.SourceReadLimits
 import com.helio.domain.model.SqlSourceConfig
 import spray.json._
 
-import java.sql.{Connection, PreparedStatement, ResultSet, SQLException, Types}
+import java.sql.{Connection, PreparedStatement, ResultSet, ResultSetMetaData, SQLException, Types}
 import java.util.concurrent.atomic.{AtomicBoolean, AtomicInteger}
 import java.util.concurrent.{Executors, ScheduledExecutorService, TimeUnit}
 import scala.collection.mutable
@@ -42,7 +42,16 @@ private[connectors] object SqlRowReader {
     val t = new Thread(r, "sql-read-deadline"); t.setDaemon(true); t
   }
 
-  def read(conn: Connection, config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps, account: RowsAccount = null): Seq[Map[String, JsValue]] = {
+  /** HEL-2279: what a caller that wraps the query adds to a read: its parameters, a look at the result's columns before the first
+   *  row, and a look at each row beside the one built from it. A throw from any of them ends the read. */
+  final case class Hooks(
+      bind: PreparedStatement => Unit = _ => (),
+      columns: ResultSetMetaData => Unit = _ => (),
+      row: ResultSet => Unit = _ => ()
+  )
+
+  def read(conn: Connection, config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps, account: RowsAccount = null,
+           hooks: Hooks = Hooks()): Seq[Map[String, JsValue]] = {
     val state      = new AtomicInteger(Running)
     val aborted    = new AtomicBoolean(false)
     // HEL-2264: `kill`, not `abort` alone, which can wait for ever on a blocked TLS write.
@@ -60,11 +69,13 @@ private[connectors] object SqlRowReader {
         stmt.setQueryTimeout(math.max(1, math.ceil(caps.deadline.toMillis / 1000.0).toInt))
         stmt.setMaxRows(maxRows)
         stmt.setFetchSize(if (config.dialect == "mysql") SourceReadLimits.SqlMysqlStreamingFetchSize else caps.fetchRows)
+        hooks.bind(stmt)
         rs = stmt.executeQuery()
+        hooks.columns(rs.getMetaData)
         val reserve = caps.driverReserve(config.dialect)
         // HEL-1987 D2: the driver's batch reserve is charged before the first row, each row's estimate before the row is kept, all non-waiting.
         if (account != null && !account.charge(reserve)) throw SqlRowsBusyException(SourceReadLimits.SourceRowsBusyMessage)
-        val rows = loop(rs, state, deadlineAt, caps, reserve, account)
+        val rows = loop(rs, state, deadlineAt, caps, reserve, account, hooks.row)
         if (!state.compareAndSet(Running, Finished)) throw SqlReadDeadlineException(caps.deadline.toSeconds)
         // The read is over: the reserve is no longer held, the claim shrinks to the estimate of the kept rows.
         if (account != null) account.refund(reserve)
@@ -93,7 +104,8 @@ private[connectors] object SqlRowReader {
     }
   }
 
-  private def loop(rs: ResultSet, state: AtomicInteger, deadlineAt: Long, caps: SqlReadCaps, reserve: Long, account: RowsAccount): Seq[Map[String, JsValue]] = {
+  private def loop(rs: ResultSet, state: AtomicInteger, deadlineAt: Long, caps: SqlReadCaps, reserve: Long, account: RowsAccount,
+                   each: ResultSet => Unit): Seq[Map[String, JsValue]] = {
     val meta     = rs.getMetaData
     val colCount = meta.getColumnCount
     // HEL-2212 D5: labels that share a hash code make every row map quadratic; refused before the first row (a result with no rows too).
@@ -103,10 +115,16 @@ private[connectors] object SqlRowReader {
     var estimate = 0L
     var charged  = 0L
     while (rs.next()) {
+      each(rs)
       var valueBytes = 0L
       val row = (1 to colCount).map { i =>
         val colName = meta.getColumnLabel(i)
         val jsVal: JsValue = meta.getColumnType(i) match {
+          // HEL-2279: a mysql `BIGINT UNSIGNED` reaches past `Long`, and `getLong` fails the whole read on such a value.
+          case Types.BIGINT if meta.getColumnTypeName(i).endsWith("UNSIGNED") =>
+            val v = rs.getBigDecimal(i)
+            if (v == null) { valueBytes += SourceReadLimits.SqlValueOverheadBytes; JsNull }
+            else { valueBytes += SourceReadLimits.SqlNumberBytes; JsNumber(BigDecimal(v)) }
           case Types.INTEGER | Types.BIGINT | Types.SMALLINT | Types.TINYINT =>
             val v = rs.getLong(i)
             if (rs.wasNull()) { valueBytes += SourceReadLimits.SqlValueOverheadBytes; JsNull } else { valueBytes += SourceReadLimits.SqlNumberBytes; JsNumber(v) }

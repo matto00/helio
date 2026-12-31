@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/sources/sql-sync-state-response.schema.json",
+  "title": "SqlSyncStateResponse",
+  "description": "HEL-2279: body of 200 `GET /api/sources/:id/sync-state`, owner only, for a sql source. A source that reads all rows answers `syncMode` `replace` with zero counts.",
+  "type": "object",
+  "required": ["syncMode", "storedRows", "droppedRows", "moreRowsWaiting", "olderRowsUnread"],
+  "properties": {
+    "syncMode": { "type": "string", "enum": ["replace", "incremental"] },
+    "cursorColumn": { "type": "string" },
+    "storedRows": { "type": "integer", "minimum": 0 },
+    "droppedRows": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Rows dropped because of the store's limits since the last clearing."
+    },
+    "lastDroppedAt": { "type": "string" },
+    "lastValue": {
+      "type": "string",
+      "description": "The cursor's last value as stored; absent before the first row is read."
+    },
+    "lastSyncedAt": { "type": "string" },
+    "moreRowsWaiting": {
+      "type": "boolean",
+      "description": "The last sync left new rows for the next one."
+    },
+    "olderRowsUnread": {
+      "type": "boolean",
+      "description": "The first sync found more rows than it read; the older ones are never read."
+    }
+  },
+  "additionalProperties": false
+}

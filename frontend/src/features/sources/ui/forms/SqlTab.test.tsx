@@ -152,4 +152,66 @@ describe("SqlTab", () => {
     const createBtn = screen.getByRole("button", { name: "Create source" });
     expect(createBtn).toBeDisabled();
   });
+
+  // HEL-2279: reading only new rows.
+  const newRows = () => fireEvent.click(screen.getByRole("radio", { name: "Only new rows" }));
+  const columnSelect = () =>
+    screen.getByRole("combobox", { name: "Column that shows which rows are new" });
+  const infer = async () => {
+    fireEvent.click(screen.getByRole("button", { name: "Infer schema" }));
+    await screen.findByText(/Connection successful/i);
+  };
+
+  it("reads all rows unless asked otherwise, and then sends no sync setting", async () => {
+    mockInferSqlSource.mockResolvedValue([
+      { name: "id", displayName: "Id", dataType: "integer", nullable: false },
+    ]);
+    const onSave = jest.fn();
+    renderWithStore(<SqlTab name="Test Source" onSave={onSave} isSaving={false} />);
+    expect(screen.getByRole("radio", { name: "All rows" })).toBeChecked();
+    expect(screen.getByText("Each run reads the whole query again.")).toBeInTheDocument();
+    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+    await infer();
+    fireEvent.click(screen.getByRole("button", { name: "Create source" }));
+    expect(onSave.mock.calls[0][1]).not.toHaveProperty("syncMode");
+    expect(onSave.mock.calls[0][1]).not.toHaveProperty("cursorColumn");
+  });
+
+  it("says what reading only new rows does, with the UTC note for MySQL only", () => {
+    renderWithStore(<SqlTab name="Test Source" onSave={noop} isSaving={false} />);
+    newRows();
+    expect(screen.getByText(/keeps them in Helio\./)).toBeInTheDocument();
+    expect(screen.getByText(/Keeps the newest rows, up to 10,000/)).toBeInTheDocument();
+    expect(screen.getByText(/A row saved later with an older value/)).toBeInTheDocument();
+    expect(screen.getByText(/a date, a time stamp or a number that grows/)).toBeInTheDocument();
+    expect(columnSelect()).toBeDisabled();
+    expect(columnSelect()).toHaveTextContent("Infer the schema first");
+    expect(screen.queryByText(/in UTC/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "MySQL" }));
+    expect(screen.getByText(/Runs read the query in UTC/)).toBeInTheDocument();
+  });
+
+  it("asks for the column before creating, and sends it with the mode", async () => {
+    mockInferSqlSource.mockResolvedValue([
+      { name: "id", displayName: "Id", dataType: "integer", nullable: false },
+    ]);
+    const onSave = jest.fn();
+    renderWithStore(<SqlTab name="Test Source" onSave={onSave} isSaving={false} />);
+    newRows();
+    await infer();
+    expect(mockInferSqlSource.mock.calls[0][0]).not.toHaveProperty("syncMode");
+    fireEvent.click(screen.getByRole("button", { name: "Create source" }));
+    expect(onSave).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Choose the column that shows which rows are new",
+    );
+    expect(columnSelect()).toHaveAttribute("aria-invalid", "true");
+    fireEvent.click(columnSelect());
+    fireEvent.click(screen.getByRole("option", { name: "id" }));
+    fireEvent.click(screen.getByRole("button", { name: "Create source" }));
+    expect(onSave.mock.calls[0][1]).toMatchObject({
+      syncMode: "incremental",
+      cursorColumn: "id",
+    });
+  });
 });

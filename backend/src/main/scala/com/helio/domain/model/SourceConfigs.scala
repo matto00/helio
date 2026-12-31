@@ -18,6 +18,11 @@ object SqlTlsMode {
 
   def weakens(from: SqlTlsMode, to: SqlTlsMode): Boolean = to.protection < from.protection
 
+  /** HEL-2281: an access token may not weaken TLS on a SQL source that keeps its password. The one rule for every config write and,
+   *  HEL-2279 D8, for the check an edit connects for before it writes. */
+  def refusedForToken(user: AuthenticatedUser, stored: SqlSourceConfig, wanted: SqlTlsMode): Boolean =
+    user.tokenId.isDefined && stored.password.nonEmpty && weakens(stored.tlsMode, wanted)
+
   /** What a source with no `tlsMode` means (new sources, and a stored config lacking the key). The single place that says so. */
   val Default: SqlTlsMode = Verify
 
@@ -39,9 +44,15 @@ final case class SqlSourceConfig(
     query: String,
     // HEL-1012: per-source row cap; `None` is `SourceReadLimits.DefaultRowCap`. Range-checked at write and again at read time, never clamped.
     rowCap: Option[Int] = None,
-    // HEL-1864: LAST field, defaulted, so every positional call site keeps its meaning. An absent stored value is `Verify` (fail closed).
-    tlsMode: SqlTlsMode = SqlTlsMode.Default
-)
+    // HEL-1864: defaulted, so every positional call site keeps its meaning. An absent stored value is `Verify` (fail closed).
+    tlsMode: SqlTlsMode = SqlTlsMode.Default,
+    // HEL-2279 D1: [[WebhookSyncMode]]'s stored form, shared with webhook sources (absent = each run reads the whole query). `cursorColumn`
+    // exists only in `incremental` mode. LAST fields, defaulted.
+    syncMode: Option[String] = None,
+    cursorColumn: Option[String] = None
+) {
+  def incremental: Boolean = syncMode.contains(WebhookSyncMode.Incremental)
+}
 
 
 /** HEL-527: a BigQuery source. Exactly one read mode: `query` (a read-only `SELECT`) or `dataset` + `table` (read with `tabledata.list`).

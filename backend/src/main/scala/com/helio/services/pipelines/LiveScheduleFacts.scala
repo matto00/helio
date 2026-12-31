@@ -46,7 +46,7 @@ final class LiveScheduleFacts(
           run     <- pipelineRepo.findNewestSucceededRunRowsInternal(pipelineId)
           sources <- Future.traverse(rootSourceIds.distinct)(dataSourceRepo.findByIdForRunInternal).map(_.flatten)
           dataset <- dataSourceRepo.countDatasetRows(sources.filter(_.kind == DataSourceKind.Dataset).map(_.id).toVector)
-          webhook <- dataSourceRepo.webhookRowCounts(sources.filter(_.kind == DataSourceKind.Webhook).map(_.id.value).toSet)
+          webhook <- dataSourceRepo.webhookRowCounts(sources.filter(PipelineCostInputGathering.keepsRows).map(_.id.value).toSet)
         } yield {
           val steps = run.flatMap(_.stepRowCounts).flatMap(PipelineStepRowCounts.parse).fold(Vector.empty[Long])(_.values.toVector)
           (run.flatMap(_.rowCount).toVector ++ steps ++ dataset.values.map(_.toLong) ++ webhook.values.map(_.toLong)).maxOption
