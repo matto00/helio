@@ -29,9 +29,10 @@
 }
 
 /* ── Action bar ── */
-/* HEL-2308: the page column's last item, never laid over the body: the body ends at the bar's top edge, so nothing in it
-   can be tapped under a pill. No background or border: only the pills show. It wraps so the draft chip shares the pills'
-   line where the width allows (a landscape phone has no height for two). The top padding holds the pills' 44px hit area. */
+/* HEL-2308: the page column's last item, never laid over the body: the scrolling area (the body, or `.mobile-scroll` on a
+   phone held sideways) ends at the bar's top edge, so nothing in it can be tapped under a pill. No background or border:
+   only the pills show. It wraps so the draft chip shares the pills' line where the width allows (a landscape phone has no
+   height for two). The top padding holds the pills' 44px hit area. */
 .mobile-actions {
   flex: none;
   display: flex;

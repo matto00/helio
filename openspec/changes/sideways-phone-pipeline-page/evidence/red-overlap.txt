@@ -1,0 +1,71 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1582-sideways-1798709600841-84147@example.test
+  ✘  1 [dev] › e2e/hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts:268:7 › HEL-1582 phone pipeline page (live) › held sideways with a draft and a notice, the pills clear the nav and a whole step row can be read @layout (8.5s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts:268:7 › HEL-1582 phone pipeline page (live) › held sideways with a draft and a notice, the pills clear the nav and a whole step row can be read @layout 
+
+    Error: pill ends above the nav
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m307[39m
+    Received:    [31m337.796875[39m
+
+      303 |       await expect(pills).toHaveCount(2);
+      304 |       for (const pill of await pills.all()) {
+    > 305 |         expect.soft((await rectOf(pill)).bottom, "pill ends above the nav").toBeLessThanOrEqual(nav);
+          |                                                                             ^
+      306 |       }
+      307 |
+      308 |       // Whether some scroll position shows a step row whole, between the notice and the action bar.
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/sideways-phone-pipeline-page/HEL-2310/e2e/hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts:305:77
+
+    Error: pill ends above the nav
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m307[39m
+    Received:    [31m337.796875[39m
+
+      303 |       await expect(pills).toHaveCount(2);
+      304 |       for (const pill of await pills.all()) {
+    > 305 |         expect.soft((await rectOf(pill)).bottom, "pill ends above the nav").toBeLessThanOrEqual(nav);
+          |                                                                             ^
+      306 |       }
+      307 |
+      308 |       // Whether some scroll position shows a step row whole, between the notice and the action bar.
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/sideways-phone-pipeline-page/HEL-2310/e2e/hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts:305:77
+
+    Error: a whole step row can be scrolled into view
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      328 |         }
+      329 |       });
+    > 330 |       expect.soft(wholeRow, "a whole step row can be scrolled into view").toBe(true);
+          |                                                                           ^
+      331 |     },
+      332 |   );
+      333 |
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/sideways-phone-pipeline-page/HEL-2310/e2e/hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts:330:75
+
+    Error Context: test-results/hel1582-mobile-pipeline-fi-603e8--whole-step-row-can-be-read-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1582-mobile-pipeline-fi-603e8--whole-step-row-can-be-read-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1582-mobile-pipeline-fi-603e8--whole-step-row-can-be-read-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts:268:7 › HEL-1582 phone pipeline page (live) › held sideways with a draft and a notice, the pills clear the nav and a whole step row can be read @layout 

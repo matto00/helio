@@ -1711,8 +1711,10 @@ remove it). Binding target for HEL-1582 (pipelines on mobile) and HEL-1583
   nav. The bar is part of the page's layout, after the body, and paints no background, border or shadow of its own:
   the body ends at its top edge, so no control in it can ever be tapped under a pill (HEL-2308: a tap that missed
   "Read a sample" started a billed run). Never lay a floating control over a scrolling list and clear only the end
-  of the scroll. The bar holds HEL-1631's `data-slot="draft-status"` before the pills, empty without a draft; it
-  wraps, so the draft chip shares the pills' line where the width allows (a landscape phone has no height for two).
+  of the scroll. On a phone held sideways (landscape, at most 480px high) the header, any draft notice (kept in view,
+  opaque), the tabs and the body scroll as one area ending at the bar's top edge (HEL-2310). The bar holds
+  HEL-1631's `data-slot="draft-status"` before the pills, empty without a draft; it wraps, so the draft chip shares
+  the pills' line where the width allows (a landscape phone has no height for two).
   The status strip (cost-verdict denial, truncation notice) is the body's first content and scrolls with it, so it
   takes no fixed height from a short screen. Every control reaches 44px by a hit
   expander (a painted text field or select trigger is 44px; the editors in the sheet get the family rule in

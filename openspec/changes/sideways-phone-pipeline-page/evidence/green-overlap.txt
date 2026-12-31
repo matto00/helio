@@ -1,0 +1,9 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1582-sideways-1798712876177-60126@example.test
+  ✓  1 [dev] › e2e/hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts:268:7 › HEL-1582 phone pipeline page (live) › held sideways with a draft and a notice, the pills clear the nav and a whole step row can be read @layout (6.2s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+  1 passed (6.8s)

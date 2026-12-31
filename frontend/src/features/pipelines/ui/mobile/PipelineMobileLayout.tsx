@@ -1,6 +1,7 @@
 // PipelineMobileLayout -- HEL-1582 (design.md D1): the pipeline page body at or below 768px. A compact header, the
 // Steps / Preview / Runs tabs, a scrolling tab body, and below it the Dry run / Run pipeline pills, above the glass
-// nav. Steps is the source card, the numbered step rows on a vertical line, "+ Add step" and the Output cards (the
+// nav. On a phone held sideways, everything above the pills scrolls as one area instead (`.mobile-scroll`, HEL-2310).
+// Steps is the source card, the numbered step rows on a vertical line, "+ Add step" and the Output cards (the
 // spine pieces with `variant="phone"`); tapping a step opens its editor in a full-height bottom sheet. It owns only
 // the tab, the open step, the save seam and the preview dedupe; all state and handlers come from
 // `usePipelineDetailPage()`, the same result the desktop layout reads. The dialogs stay a sibling of this layout
@@ -175,91 +176,93 @@ export function PipelineMobileLayout({
   return (
     <StepSaveContext.Provider value={contextValue}>
       <div className="pipeline-detail-page pipeline-detail-page--mobile">
-        <MobilePipelineHeader page={page} actions={actions} />
-        <PipelineDraftNotices page={page} />
-        <MobilePipelineTabs active={tab} onChange={setTab} />
+        <div className="mobile-scroll">
+          <MobilePipelineHeader page={page} actions={actions} />
+          <PipelineDraftNotices page={page} />
+          <MobilePipelineTabs active={tab} onChange={setTab} />
 
-        <div
-          className="mobile-body"
-          role="tabpanel"
-          id={tabPanelId(tab)}
-          aria-labelledby={tabId(tab)}
-        >
-          {/* Outside the tab conditionals: it stays mounted across tab switches, so its live region still announces. */}
-          <SpineStatusStrip
-            costVerdict={page.costVerdict}
-            onRunToUpdate={page.handleRunToUpdate}
-            canRun={canRunFromUi(page.runRole)}
-            truncationNotice={truncationNotice}
-          />
-          {tab === "steps" &&
-            (stepsLoading ? (
-              <PipelineRiverSkeleton ariaLabel="Loading steps" />
-            ) : stepsFailed ? (
-              <PageStatus
-                status="failed"
-                size="section"
-                message={STEPS_LOAD_ERROR}
-                onRetry={page.retryStepsLoad}
-              />
-            ) : (
-              <PipelineSpine
-                variant="phone"
-                actions={actions}
-                steps={steps}
-                laneGraph={laneGraph}
-                roots={roots}
-                pipelineId={page.id ?? ""}
-                sourceByRootId={page.sourceByRootId}
-                outputs={page.draftOutputs}
-                selectedStepId={open?.step.id ?? null}
-                stepCount={steps.length}
-                rowCountFor={(stepId) => stepRowCount(stepId, runStepRowCounts, persistedCounts)}
-                draftFor={presentation.draftFor}
-                draftCountsOverSample={presentation.draftCountsOverSample}
-                structuralBlockedReason={presentation.structuralBlockedReason}
-                outputBlockedReason={page.draftOutputBlockReason}
-                editedOutputIds={page.draftOutputEditedIds}
-                countsPartial={countsPartial}
-                getAnalyzeValidationError={page.getAnalyzeValidationError}
-                getAnalyzeWarnings={page.getAnalyzeWarnings}
-                stepSaveErrors={stepSaveErrors}
-                creatingStepIds={page.creatingStepIds}
-                onSelectStep={(stepId) => {
-                  const step = steps.find((s) => s.id === stepId);
-                  if (step) setOpenKey(stepRenderKey(step));
-                }}
-                onEditSource={page.handleEditSource}
-                onRemoveRoot={(rootId) => void page.handleRemoveRoot(rootId)}
-                onAddOutput={page.handleAddOutput}
-                onOpenOutput={page.handleOpenOutput}
-                onOpenOutputHistory={page.handleOpenOutputHistory}
-                canEdit={page.canEdit}
-              />
-            ))}
-          {tab === "preview" &&
-            (stepsLoaded ? (
-              <MobilePreviewTab
-                page={page}
-                dedupe={dedupe}
-                beforeFetch={tracker.whenIdle}
-                presentation={presentation}
-                chosenId={previewChosenId}
-                onChoose={setPreviewChosenId}
-                outputPick={outputPick}
-                onPickOutput={setOutputPick}
-              />
-            ) : stepsLoading ? (
-              <PipelineRiverSkeleton ariaLabel="Loading steps" />
-            ) : (
-              <PageStatus
-                status="failed"
-                size="section"
-                message={STEPS_LOAD_ERROR}
-                onRetry={page.retryStepsLoad}
-              />
-            ))}
-          {tab === "runs" && <MobileRunsTab page={page} />}
+          <div
+            className="mobile-body"
+            role="tabpanel"
+            id={tabPanelId(tab)}
+            aria-labelledby={tabId(tab)}
+          >
+            {/* Outside the tab conditionals: it stays mounted across tab switches, so its live region still announces. */}
+            <SpineStatusStrip
+              costVerdict={page.costVerdict}
+              onRunToUpdate={page.handleRunToUpdate}
+              canRun={canRunFromUi(page.runRole)}
+              truncationNotice={truncationNotice}
+            />
+            {tab === "steps" &&
+              (stepsLoading ? (
+                <PipelineRiverSkeleton ariaLabel="Loading steps" />
+              ) : stepsFailed ? (
+                <PageStatus
+                  status="failed"
+                  size="section"
+                  message={STEPS_LOAD_ERROR}
+                  onRetry={page.retryStepsLoad}
+                />
+              ) : (
+                <PipelineSpine
+                  variant="phone"
+                  actions={actions}
+                  steps={steps}
+                  laneGraph={laneGraph}
+                  roots={roots}
+                  pipelineId={page.id ?? ""}
+                  sourceByRootId={page.sourceByRootId}
+                  outputs={page.draftOutputs}
+                  selectedStepId={open?.step.id ?? null}
+                  stepCount={steps.length}
+                  rowCountFor={(stepId) => stepRowCount(stepId, runStepRowCounts, persistedCounts)}
+                  draftFor={presentation.draftFor}
+                  draftCountsOverSample={presentation.draftCountsOverSample}
+                  structuralBlockedReason={presentation.structuralBlockedReason}
+                  outputBlockedReason={page.draftOutputBlockReason}
+                  editedOutputIds={page.draftOutputEditedIds}
+                  countsPartial={countsPartial}
+                  getAnalyzeValidationError={page.getAnalyzeValidationError}
+                  getAnalyzeWarnings={page.getAnalyzeWarnings}
+                  stepSaveErrors={stepSaveErrors}
+                  creatingStepIds={page.creatingStepIds}
+                  onSelectStep={(stepId) => {
+                    const step = steps.find((s) => s.id === stepId);
+                    if (step) setOpenKey(stepRenderKey(step));
+                  }}
+                  onEditSource={page.handleEditSource}
+                  onRemoveRoot={(rootId) => void page.handleRemoveRoot(rootId)}
+                  onAddOutput={page.handleAddOutput}
+                  onOpenOutput={page.handleOpenOutput}
+                  onOpenOutputHistory={page.handleOpenOutputHistory}
+                  canEdit={page.canEdit}
+                />
+              ))}
+            {tab === "preview" &&
+              (stepsLoaded ? (
+                <MobilePreviewTab
+                  page={page}
+                  dedupe={dedupe}
+                  beforeFetch={tracker.whenIdle}
+                  presentation={presentation}
+                  chosenId={previewChosenId}
+                  onChoose={setPreviewChosenId}
+                  outputPick={outputPick}
+                  onPickOutput={setOutputPick}
+                />
+              ) : stepsLoading ? (
+                <PipelineRiverSkeleton ariaLabel="Loading steps" />
+              ) : (
+                <PageStatus
+                  status="failed"
+                  size="section"
+                  message={STEPS_LOAD_ERROR}
+                  onRetry={page.retryStepsLoad}
+                />
+              ))}
+            {tab === "runs" && <MobileRunsTab page={page} />}
+          </div>
         </div>
 
         <MobilePipelineActions
