@@ -12,11 +12,13 @@ object StoredRowsCap {
 }
 
 /** HEL-606 design D4: how the nested objects of a source's stored rows are flattened, decided once per path, and the columns seen only as
- *  null so far. Sorted sets: the names are a sender's, and a sorted set has no hash for them to crowd. */
+ *  null so far. Sorted sets: the names are a sender's, and a sorted set has no hash for them to crowd. `keyColumnsWithValue` (HEL-2320) holds
+ *  the row key's columns that have had a value since they were set. */
 final case class StoredShape(
     structPaths: TreeSet[String] = TreeSet.empty[String],
     mapPaths: TreeSet[String] = TreeSet.empty[String],
-    untyped: TreeSet[String] = TreeSet.empty[String]
+    untyped: TreeSet[String] = TreeSet.empty[String],
+    keyColumnsWithValue: TreeSet[String] = TreeSet.empty[String]
 )
 
 /** One stored delivery as a read takes it. `skippedRows` leading rows were already dropped; `heapBytes` is what a read of it claims. */

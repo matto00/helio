@@ -18,9 +18,9 @@ import scala.concurrent.duration._
 /** HEL-2271: setting a signing secret answers a fixed 4xx for a body it cannot read (too long, stalled, cut off, badly framed), logs no
  *  error for it and quotes none of it. Only a real bound server parses a request body the way these need.
  *
- *  The server has TCP half-close off, so for a body cut off or badly framed it closes the connection with nothing sent when the answer is
- *  not ready first (the database decides). Those three cases accept that close and then judge the route's own response instead.
- *  "5,000 chunked bytes", complete but too long, has the same fault and stays strict: it can still fail on a slow database.
+ *  The server has TCP half-close off, so for a body cut off, badly framed, or chunked and too long it closes the connection with nothing
+ *  sent when the answer is not ready first (the database decides). Those four cases accept that close and then judge the route's own
+ *  response instead.
  *
  *  Not seen: a line logged after the route's result is done. */
 class WebhookSigningSecretBodySpec extends WebhookSigningFixture {
@@ -89,10 +89,11 @@ class WebhookSigningSecretBodySpec extends WebhookSigningFixture {
 
   private def chunk(part: String): Array[Byte] = s"${part.length.toHexString}\r\n$part\r\n".getBytes(US_ASCII)
 
+  /** All chunks and the end mark in ONE write: the server can close as soon as the body passes its limit, and a later write would then fail.
+   *  Only the read may meet the close. */
   private def chunked(id: String, body: String): String =
-    onSocket(id, "Transfer-Encoding: chunked") { out =>
-      body.grouped(1024).foreach(p => out.write(chunk(p)))
-      out.write("0\r\n\r\n".getBytes(US_ASCII))
+    onSocket(id, "Transfer-Encoding: chunked", mayClose = true) { out =>
+      out.write(body.grouped(1024).flatMap(chunk).toArray ++ "0\r\n\r\n".getBytes(US_ASCII))
     }
 
   /** Waits until the route has finished the request, which can be after the client has seen the connection close. */
@@ -160,7 +161,7 @@ class WebhookSigningSecretBodySpec extends WebhookSigningFixture {
 
   private val Partial = s"""{"secret":"${"whsec"}_$Marker"""
 
-  /** The three requests for which a closed connection is accepted, and no others. */
+  /** The four requests for which a closed connection is accepted, and no others. */
   private val closable: Seq[(String, String => String)] = Seq(
     "a declared body cut off" ->
       (onSocket(_, "Content-Length: 100", halfClose = true, mayClose = true)(_.write(Partial.getBytes(US_ASCII)))),
@@ -170,7 +171,8 @@ class WebhookSigningSecretBodySpec extends WebhookSigningFixture {
       (onSocket(_, "Transfer-Encoding: chunked", mayClose = true) { out =>
         out.write(chunk(Partial))
         out.write("not-a-size\r\n".getBytes(US_ASCII))
-      })
+      }),
+    "5,000 chunked bytes" -> (chunked(_, long(5000)))
   )
 
   "a Stripe secret request" should {
@@ -178,7 +180,6 @@ class WebhookSigningSecretBodySpec extends WebhookSigningFixture {
     behave like refused("4,096 declared bytes", 400, Refusal, stripe)(declared(_, long(4096)))
     behave like refused("4,097 declared bytes", 400, Refusal, stripe)(declared(_, long(4097)))
     behave like refused("a declared megabyte", 400, Refusal, stripe)(declared(_, long(1024 * 1024)))
-    behave like refused("5,000 chunked bytes", 400, Refusal, stripe)(chunked(_, long(5000)))
     behave like refused("a declared body that stalls", 408, "not received in time", stripe)(
       onSocket(_, "Content-Length: 100")(_.write(Partial.getBytes(US_ASCII))))
     behave like refused("a chunked body that stalls", 408, "not received in time", stripe)(

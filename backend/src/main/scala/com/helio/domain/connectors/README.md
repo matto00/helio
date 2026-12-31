@@ -84,6 +84,10 @@ watermark is theirs to add.
   (the newest to ARRIVE, so a late event can put an older state back); `first` leaves the new row out. `RowKeyHash` hashes each row,
   `RowKeyDecision` decides over hashes alone, `StoredRowsCut` takes rows out of the stored text: a replaced row uses none of the
   three limits. Setting or changing the columns hashes the rows already stored and removes none of them.
+- **A key column that has never had a value** (HEL-2320, a probably mistyped name): every row is added, none is replaced or left out,
+  until each key column has had one, in a row stored when the columns were set or received since (`shape.keyColumnsWithValue` in
+  `source_row_state`, decided under the source lock). It stays so after those rows are gone. Repeats stored meanwhile stay; rows are
+  compared with them from then on. The token status lists such columns as `dedupe.keyColumnsWithoutValue`.
 - `skipRepeatedDeliveries`: a delivery whose id was received before is answered as accepted and changes nothing. The id is Stripe's
   event `id`, GitHub's `X-GitHub-Delivery`, or one `Idempotency-Key` header of an own system (1 to 255 characters; a new value per
   delivery). The newest 10,000 ids per source are kept (`source_delivery_ids`), from the moment the setting is on.

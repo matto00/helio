@@ -1,9 +1,14 @@
 package com.helio.api.routes.sources
 
+import com.helio.domain.model.{AuthenticatedUser, DataSourceId}
+import com.helio.infrastructure.persistence.DbContext
+import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.testsupport.{Reply, WebhookDedupeFixture}
 import org.apache.pekko.http.scaladsl.model.HttpMethods
 import slick.jdbc.PostgresProfile.api._
 import spray.json._
+
+import scala.concurrent.{blocking, ExecutionContext, Future}
 
 /** HEL-609 D1, D7: creating a source with the settings, and setting, changing and removing them on one that holds rows. */
 class WebhookRowKeyEditSpec extends WebhookDedupeFixture {
@@ -12,6 +17,18 @@ class WebhookRowKeyEditSpec extends WebhookDedupeFixture {
   private val skipOn: (String, JsValue)                                                       = "skipRepeatedDeliveries" -> JsTrue
 
   private def configOf(reply: Reply): JsObject = reply.json.fields("source").asJsObject.fields("config").asJsObject
+
+  /** Runs between the two reads of the token status: the source first, then what it holds. */
+  @volatile private var betweenStatusReads: () => Unit = () => ()
+
+  override protected def dataSourceRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): DataSourceRepository =
+    new DataSourceRepository(ctx)(ec) {
+      override def webhookTokenStatus(user: AuthenticatedUser, id: DataSourceId) =
+        Future(blocking(betweenStatusReads())).flatMap(_ => super.webhookTokenStatus(user, id))
+    }
+
+  private def storedShape(id: String): JsObject =
+    await(privilegedDb.run(sql"SELECT shape::text FROM source_row_state WHERE data_source_id = $id".as[String].head)).parseJson.asJsObject
 
   "creating a source with the settings" should {
     "store and answer them, and leave the setting out when off" in {
@@ -111,6 +128,64 @@ class WebhookRowKeyEditSpec extends WebhookDedupeFixture {
       edit(id, "syncMode" -> JsString("incremental"), key("first"))
       accept(id, token, """[{"id":1},{"id":2},{"id":3}]""")
       values(id, "id") shouldBe Vector("1", "2", "3")
+    }
+  }
+
+  "a key column that no stored row has" should {
+    "be named at once, and keep the next delivery from replacing" in {
+      val (id, token) = newIncremental()
+      accept(id, token, """{"shop":"A","order":17,"s":1}""")
+      edit(id, key("last", Seq("shpo", "order")))
+      withoutValue(id) shouldBe Vector("shpo")
+      accept(id, token, """{"shop":"B","order":17,"s":2}""")
+      values(id, "s") shouldBe Vector("1", "2")
+    }
+
+    "not be named for columns the stored rows have, which replace at once" in {
+      val (id, token) = newIncremental()
+      accept(id, token, """{"shop":"A","order":17,"s":1}""")
+      edit(id, key("last", Seq("shop", "order")))
+      withoutValue(id) shouldBe empty
+      accept(id, token, """{"shop":"A","order":17,"s":2}""")
+      values(id, "s") shouldBe Vector("2")
+    }
+
+    "be found over the stored rows by a switch to incremental that sets the key" in {
+      val id    = createSource(userA)
+      val token = mint(userA, id)
+      accept(id, token, """[{"shop":"A","order":17,"s":1}]""")
+      edit(id, "syncMode" -> JsString("incremental"), key("last", Seq("shop", "order", "region")))
+      withoutValue(id) shouldBe Vector("region")
+      edit(id, key("last", Seq("shop", "order")))
+      accept(id, token, """{"shop":"A","order":17,"s":2}""")
+      values(id, "s") shouldBe Vector("2")
+    }
+
+    "stay named when only the row to keep changes, start again with other columns, and go with the key" in {
+      val (id, token) = newDeduped(Some(rowKey("last", "shpo", "order")))
+      accept(id, token, """{"shop":"A","order":17}""")
+      for (keep <- Seq("first", "last")) {
+        edit(id, key(keep, Seq("shpo", "order")))
+        withoutValue(id) shouldBe Vector("shpo")
+      }
+      edit(id, key("last", Seq("shop", "order")))
+      withoutValue(id) shouldBe empty
+      edit(id, key("last", Seq("order", "shpo")))
+      withoutValue(id) shouldBe Vector("shpo")
+      storedShape(id).fields.keySet should contain("keyColumnsWithValue")
+      edit(id, "rowKey" -> JsNull)
+      storedShape(id).fields.keySet should not contain "keyColumnsWithValue"
+      withoutValue(id) shouldBe empty
+    }
+
+    "be listed for the key the answer is read with, when the key changes while the status is read" in {
+      val (id, token) = newDeduped(Some(rowKey("last", "shpo", "order")))
+      accept(id, token, """{"shop":"A","order":17}""")
+      for ((columns, expected) <- Seq(Seq("shop", "order") -> Vector.empty[String], Seq("shpo", "order") -> Vector("shpo"))) {
+        betweenStatusReads = () => { betweenStatusReads = () => (); edit(id, key("last", columns)) }
+        try withClue(columns.toString)(withoutValue(id) shouldBe expected)
+        finally betweenStatusReads = () => ()
+      }
     }
   }
 

@@ -6,6 +6,7 @@ import java.math.BigInteger
 import java.nio.charset.StandardCharsets.UTF_8
 import java.security.MessageDigest
 import java.util.Arrays
+import scala.collection.immutable.TreeSet
 
 /** HEL-609 D2: the key of one row, the first [[Bytes]] bytes of SHA-256 over the source id and the values of its key columns, as the row is
  *  flattened under the source's map paths. Values compare as in the pipeline `dedupe` step, except that two different numbers are never
@@ -18,9 +19,19 @@ object RowKeyHash {
   private val Number: Byte  = 2
   private val Text: Byte    = 3
 
-  def of(sourceId: String, columns: Vector[String], row: JsObject, mapPaths: Set[String]): Array[Byte] = {
+  /** [[Bytes]] per row of `keys`, and (HEL-2320) the key columns that held a value in a row. */
+  final case class Hashed(keys: Array[Byte], columnsWithValue: TreeSet[String])
+
+  def of(sourceId: String, columns: Vector[String], row: JsObject, mapPaths: Set[String]): Array[Byte] =
+    hash(sourceId, valuesOf(columns, row, mapPaths))
+
+  /** The value of each key column in a row; `None` for a column it has no value in. */
+  private def valuesOf(columns: Vector[String], row: JsObject, mapPaths: Set[String]): Vector[Option[JsValue]] = {
     val leaves = JsonFlattener.leaves(row, mapPaths).toMap
-    val values = columns.map(c => leaves.get(c).filter(_ != JsNull))
+    columns.map(c => leaves.get(c).filter(_ != JsNull))
+  }
+
+  private def hash(sourceId: String, values: Vector[Option[JsValue]]): Array[Byte] =
     if (values.forall(_.isEmpty)) new Array[Byte](Bytes)
     else {
       val digest = MessageDigest.getInstance("SHA-256")
@@ -35,18 +46,23 @@ object RowKeyHash {
       }
       Arrays.copyOf(digest.digest(), Bytes)
     }
-  }
 
-  /** [[Bytes]] per row, in row order. `rows` are objects: the stored form of a delivery. */
-  def ofRows(sourceId: String, columns: Vector[String], rows: Seq[JsValue], mapPaths: Set[String]): Array[Byte] = {
-    val out = new Array[Byte](rows.size * Bytes)
+  /** The keys in row order. `rows` are objects: the stored form of a delivery. The first `skipped` rows were dropped by the cap, so their
+   *  values do not count. */
+  def ofRows(sourceId: String, columns: Vector[String], rows: Seq[JsValue], mapPaths: Set[String], skipped: Int = 0): Hashed = {
+    val out  = new Array[Byte](rows.size * Bytes)
+    var seen = TreeSet.empty[String]
     rows.iterator.zipWithIndex.foreach { case (row, i) =>
       row match {
-        case o: JsObject => System.arraycopy(of(sourceId, columns, o, mapPaths), 0, out, i * Bytes, Bytes)
-        case _           => ()
+        case o: JsObject =>
+          val values = valuesOf(columns, o, mapPaths)
+          System.arraycopy(hash(sourceId, values), 0, out, i * Bytes, Bytes)
+          if (i >= skipped && seen.size < columns.size)
+            columns.iterator.zip(values.iterator).foreach { case (column, value) => if (value.isDefined) seen += column }
+        case _ => ()
       }
     }
-    out
+    Hashed(out, seen)
   }
 
   private def int(digest: MessageDigest, n: Long): Unit =

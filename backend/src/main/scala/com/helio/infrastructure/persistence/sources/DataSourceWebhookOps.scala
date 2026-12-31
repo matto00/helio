@@ -1,5 +1,6 @@
 package com.helio.infrastructure.persistence.sources
 
+import com.helio.api.protocols.sources.WebhookConfigCodec
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind, UserId}
 import slick.jdbc.GetResult
@@ -22,13 +23,16 @@ final case class WebhookDelivery(rows: String, rowCount: Int, byteCount: Int, sc
                                  deliveryIdHash: Option[Array[Byte]] = None)
 
 /** HEL-606: what parsing a delivery for an `incremental` source leaves besides the text and columns: the names that were only null, the paths
- *  it decides if they are new, and what a read of it claims. `rowKeys` (HEL-609) holds 16 bytes per row when the source has a row key. */
+ *  it decides if they are new, and what a read of it claims. `rowKeys` (HEL-609) holds 16 bytes per row when the source has a row key, and
+ *  `keyColumnsWithValue` (HEL-2320) the key columns a row held a value in. */
 final case class IncrementalFacts(untyped: TreeSet[String], structPaths: TreeSet[String], mapPaths: TreeSet[String], heapBytes: Long,
-                                  rowKeys: Option[Array[Byte]] = None)
+                                  rowKeys: Option[Array[Byte]] = None, keyColumnsWithValue: TreeSet[String] = TreeSet.empty[String])
 
-/** HEL-606: what a source holds now; `droppedRows` is since the last replacing delivery. */
+/** HEL-606: what a source holds now; `droppedRows` is since the last replacing delivery. `keyColumnsWithoutValue` (HEL-2320): the row
+ *  key's columns that have never had a value, in the key's order; empty while the source holds no rows. */
 final case class WebhookStoredSummary(rowCount: Long, byteCount: Long, droppedRows: Long, lastDroppedAt: Option[Instant],
-                                      dedupe: WebhookDedupeCounts = WebhookDedupeCounts())
+                                      dedupe: WebhookDedupeCounts = WebhookDedupeCounts(),
+                                      keyColumnsWithoutValue: Vector[String] = Vector.empty)
 
 /** HEL-609 D11: what a row key and the skip setting left out, replaced or could not compare. */
 final case class WebhookDedupeCounts(leftOutRows: Long = 0, replacedRows: Long = 0, rowsWithoutKey: Long = 0, repeatedDeliveries: Long = 0,
@@ -144,8 +148,12 @@ private[sources] trait DataSourceWebhookOps { self: DataSourceRepository =>
     implicit val delivery: GetResult[WebhookLastDelivery] = GetResult(r => WebhookLastDelivery(r.nextTimestamp().toInstant, r.nextInt()))
     implicit val summary: GetResult[WebhookStoredSummary] = GetResult { r =>
       def at() = r.nextTimestampOption().map(_.toInstant)
-      WebhookStoredSummary(r.nextLong(), r.nextLong(), r.nextLong(), at(),
+      val held = WebhookStoredSummary(r.nextLong(), r.nextLong(), r.nextLong(), at(),
         WebhookDedupeCounts(r.nextLong(), r.nextLong(), r.nextLong(), r.nextLong(), r.nextLong(), at(), at()))
+      // HEL-2320: the key and the names come with the row count, so no column of an earlier key is listed.
+      val columns = r.nextStringOption().flatMap(WebhookConfigCodec.decode(_).rowKey).fold(Vector.empty[String])(_.columns)
+      val seen    = WebhookShapeCodec.decodeNames(r.nextStringOption())
+      held.copy(keyColumnsWithoutValue = if (held.rowCount == 0) Vector.empty else columns.filterNot(seen.contains))
     }
     ctx.withUserContext(user.id.value)(for {
       t <- sql"SELECT created_at, last_used_at FROM webhook_ingest_tokens WHERE data_source_id = ${id.value}".as[WebhookTokenInfo].headOption
@@ -153,10 +161,12 @@ private[sources] trait DataSourceWebhookOps { self: DataSourceRepository =>
              .as[WebhookLastDelivery].headOption
       s <- sql"""SELECT p.live, p.bytes, COALESCE(s.dropped_rows, 0), s.last_dropped_at, COALESCE(s.left_out_rows, 0),
                         COALESCE(s.replaced_rows, 0), COALESCE(s.rows_without_key, 0), COALESCE(s.repeated_deliveries, 0),
-                        COALESCE(s.deliveries_without_id, 0), s.repeats_known_since, s.last_unchanged_at
+                        COALESCE(s.deliveries_without_id, 0), s.repeats_known_since, s.last_unchanged_at,
+                        ds.config::text, (s.shape -> ${WebhookShapeCodec.KeyColumnsWithValue}::text)::text
                  FROM (SELECT COALESCE(SUM(row_count - skipped_rows), 0)::bigint AS live, COALESCE(SUM(byte_count), 0)::bigint AS bytes
                        FROM webhook_payloads WHERE data_source_id = ${id.value}) p
-                 LEFT JOIN source_row_state s ON s.data_source_id = ${id.value}""".as[WebhookStoredSummary].head
+                 LEFT JOIN source_row_state s ON s.data_source_id = ${id.value}
+                 LEFT JOIN data_sources ds ON ds.id = ${id.value}""".as[WebhookStoredSummary].head
     } yield (t, d, s))
   }
 }

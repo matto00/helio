@@ -48,6 +48,10 @@ abstract class WebhookDedupeFixture extends WebhookIncrementalFixture {
   protected def count(id: String, name: String): Long =
     dedupe(id).getOrElse(name, fail(s"no `$name` in ${dedupe(id)}")).asInstanceOf[JsNumber].value.toLongExact
 
+  /** HEL-2320: `dedupe.keyColumnsWithoutValue`; empty when the field is not sent. */
+  protected def withoutValue(id: String): Vector[String] =
+    dedupe(id).get("keyColumnsWithoutValue").fold(Vector.empty[String])(_.asInstanceOf[JsArray].elements.map(_.asInstanceOf[JsString].value))
+
   /** The values of `column` over the stored rows, oldest first, as compact JSON; `-` for a row without it. */
   protected def values(id: String, column: String): Vector[String] = storedRows(id).map(_.fields.get(column).fold("-")(_.compactPrint))
 

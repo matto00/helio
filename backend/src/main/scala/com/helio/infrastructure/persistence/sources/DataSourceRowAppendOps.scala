@@ -1,7 +1,7 @@
 package com.helio.infrastructure.persistence.sources
 
 import com.helio.domain.engine.{ColumnMerge, RowKeyDecision, RowKeyHash, SchemaField, StoredRowsCut}
-import com.helio.domain.model.{DataSourceId, RowKeep, StoredShape}
+import com.helio.domain.model.{DataSourceId, RowKey, StoredShape}
 import slick.jdbc.{GetResult, SetParameter}
 import slick.jdbc.PostgresProfile.api._
 
@@ -23,8 +23,8 @@ object BatchIdentity {
   final case class Known(hash: Array[Byte]) extends BatchIdentity
 }
 
-/** `keep` is set when the rows carry keys (`facts.rowKeys`). */
-final case class AppendPolicy(keep: Option[RowKeep] = None, identity: BatchIdentity = BatchIdentity.Unchecked)
+/** `key` is set when the rows carry keys (`facts.rowKeys`). */
+final case class AppendPolicy(key: Option[RowKey] = None, identity: BatchIdentity = BatchIdentity.Unchecked)
 
 sealed trait AppendOutcome
 object AppendOutcome {
@@ -58,19 +58,27 @@ private[sources] trait DataSourceRowAppendOps { self: DataSourceRepository =>
     }
     claimed.flatMap {
       case None => addCounts(id, RowCounts(repeated = 1, unchangedAt = unchanged)).map(_ => AppendOutcome.NothingNew)
-      case Some(counts) =>
-        policy.keep match {
-          case None => store(id, batch, Vector.empty, None, counts)
-          case Some(keep) =>
+      // The state is read once, under the lock, so what is decided follows every earlier write.
+      case Some(counts) => shapeOf(id).flatMap { read =>
+        val held = read.copy(keyColumnsWithValue = read.keyColumnsWithValue ++ batch.facts.keyColumnsWithValue)
+        policy.key match {
+          case None => store(id, batch, held, Vector.empty, None, counts)
+          case Some(key) =>
             val keys = batch.facts.rowKeys.getOrElse(throw new IllegalStateException("a keyed batch carries its key hashes"))
-            storedKeys(id).flatMap { stored =>
-              val decision = RowKeyDecision(stored.map(p => RowKeyDecision.Stored(p.seq, p.rowCount, p.skippedRows, p.keys)), keys, keep)
-              val decided  = counts.copy(leftOut = decision.leftOut.toLong, replaced = decision.replaced.toLong,
+            // HEL-2320: nothing is replaced or left out until every key column has had a value, whichever row the key keeps.
+            val unseen = !key.columns.forall(held.keyColumnsWithValue.contains)
+            val found  = if (unseen) DBIO.successful(Vector.empty[StoredPayloadKeys]) else storedKeys(id)
+            found.flatMap { stored =>
+              val decision =
+                if (unseen) RowKeyDecision.keepAll(keys)
+                else RowKeyDecision(stored.map(p => RowKeyDecision.Stored(p.seq, p.rowCount, p.skippedRows, p.keys)), keys, key.keep)
+              val decided = counts.copy(leftOut = decision.leftOut.toLong, replaced = decision.replaced.toLong,
                 withoutKey = decision.withoutKey.toLong)
               if (decision.incoming.isEmpty) addCounts(id, decided.copy(unchangedAt = unchanged)).map(_ => AppendOutcome.NothingNew)
-              else store(id, batch, stored, Some(decision), decided)
+              else store(id, batch, held, stored, Some(decision), decided)
             }
         }
+      }
     }
   }
 
@@ -95,18 +103,19 @@ private[sources] trait DataSourceRowAppendOps { self: DataSourceRepository =>
 
   /** Merge the columns, insert after the stored batches, take replaced rows out, drop the oldest past the cap. All the batch's columns are
    *  merged, left-out rows included: the list only grows, and it was inferred before the lock. */
-  private def store(id: DataSourceId, batch: AppendBatch, stored: Vector[StoredPayloadKeys], decision: Option[RowKeyDecision.Decision],
-                    counts: RowCounts): DBIO[AppendOutcome] = {
+  private def store(id: DataSourceId, batch: AppendBatch, held: StoredShape, stored: Vector[StoredPayloadKeys],
+                    decision: Option[RowKeyDecision.Decision], counts: RowCounts): DBIO[AppendOutcome] = {
     val facts    = batch.facts
     val incoming = ColumnMerge.Columns(batch.schema.getOrElse(Vector.empty), facts.untyped)
     for {
       holds   <- sql"SELECT EXISTS (SELECT 1 FROM webhook_payloads WHERE data_source_id = ${id.value})".as[Boolean].head
       columns <- table.filter(_.id === id.value).map(_.inferredSchema).result.head
-      held    <- shapeOf(id)
       // With nothing stored there is nothing to merge with: this batch's columns and paths replace the old ones.
       merged   = if (holds) ColumnMerge.merge(ColumnMerge.Columns(columns, held.untyped), incoming) else incoming
       before   = if (holds) held else StoredShape()
-      shape    = StoredShape(before.structPaths ++ facts.structPaths, before.mapPaths ++ facts.mapPaths, merged.untyped)
+      // The key columns that have had a value stay so, also with nothing stored.
+      shape    = StoredShape(before.structPaths ++ facts.structPaths, before.mapPaths ++ facts.mapPaths, merged.untyped,
+                   held.keyColumnsWithValue)
       outcome <- ColumnMerge.violation(merged.fields, shape).fold[DBIO[AppendOutcome]](
                    for {
                      seq     <- nextSeq(id)

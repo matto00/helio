@@ -6,6 +6,7 @@ import { apiUrl } from "../../../../services/apiUrl";
 import { InlineError } from "../../../../shared/chrome/InlineError";
 import { useFeature } from "../../../featureFlags/useFeature";
 import { Spinner } from "../../../../shared/ui/Spinner";
+import { columnsWithoutValue } from "../../types/webhookKeyColumnNotice";
 import { repeatText } from "../../types/webhookRepeatText";
 import type {
   WebhookRowKey,
@@ -49,6 +50,10 @@ export function WebhookDeliverySection({
   const last = status?.lastDelivery;
   const signing = service ? SIGNING_SERVICES[service] : undefined;
   const sender = service ?? "own";
+  // HEL-2320: with a key column that has never had a value nothing is compared, so a repeat is told as for no key.
+  const nothingCompared =
+    columnsWithoutValue(status?.dedupe?.keyColumnsWithoutValue, rowKey).length > 0;
+  const repeatKeep = nothingCompared ? undefined : rowKey?.keep;
   const unchanged = status?.dedupe?.lastUnchangedAt;
   // HEL-609 D11: a token source has no result, so a later delivery that added nothing is said beside the last stored one.
   const addedNothing = unchanged && (!last || Date.parse(unchanged) > Date.parse(last.receivedAt));
@@ -127,7 +132,7 @@ export function WebhookDeliverySection({
         <WebhookStoredRowsPanel
           sourceId={sourceId}
           syncMode={syncMode}
-          repeatNote={repeatText(sender, rowKey?.keep, skipRepeatedDeliveries)}
+          repeatNote={repeatText(sender, repeatKeep, skipRepeatedDeliveries)}
           removed={removedSettings(rowKey !== undefined, skipRepeatedDeliveries)}
           stored={status.stored}
           canSwitch={deliveriesOn}

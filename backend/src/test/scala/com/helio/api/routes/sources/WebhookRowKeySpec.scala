@@ -108,10 +108,12 @@ class WebhookRowKeySpec extends WebhookDedupeFixture {
       accept(id, token, """[{"a":1},{"a":2},{"a":3,"id":null}]""")
       storedRows(id).size shouldBe 3
       count(id, "rowsWithoutKey") shouldBe 3
+      // HEL-2320: nothing is replaced until each key column has had a value, `data.ref` included.
+      accept(id, token, """{"id":1,"data":{"ref":"r"}}""")
       accept(id, token, """[{"id":9007199254740992},{"id":9007199254740993}]""")
-      storedRows(id).size shouldBe 5
+      storedRows(id).size shouldBe 6
       accept(id, token, """[{"id":9007199254740993,"data":{}}]""")
-      storedRows(id).size shouldBe 5
+      storedRows(id).size shouldBe 6
       count(id, "replacedRows") shouldBe 1
     }
 
@@ -120,6 +122,114 @@ class WebhookRowKeySpec extends WebhookDedupeFixture {
       accept(id, token, """{"data":{"object":{"id":"a","x":1}}}""")
       accept(id, token, """{"data":{"object":{"id":"a","x":2}}}""")
       storedRows(id).size shouldBe 1
+    }
+  }
+
+  private def sale(shop: String, order: Int, s: Int): String = s"""{"shop":"$shop","order":$order,"s":$s}"""
+  private def noShop(order: Int, s: Int): String           = s"""{"order":$order,"s":$s}"""
+
+  "a key column that has never had a value" should {
+    "be named, and every row added by a source that keeps the newest" in {
+      val (id, token) = newDeduped(Some(rowKey("last", "shpo", "order")))
+      accept(id, token, sale("A", 17, 1))
+      accept(id, token, sale("B", 17, 2))
+      values(id, "s") shouldBe Vector("1", "2")
+      // Inside one delivery too.
+      accept(id, token, s"[${sale("A", 17, 3)},${sale("B", 17, 4)},${sale("B", 17, 5)}]")
+      values(id, "s") shouldBe Vector("1", "2", "3", "4", "5")
+      withoutValue(id) shouldBe Vector("shpo")
+      count(id, "replacedRows") shouldBe 0
+      count(id, "rowsWithoutKey") shouldBe 0
+      accept(id, token, """{"a":1}""")
+      count(id, "rowsWithoutKey") shouldBe 1
+      // The added rows keep their hashes, for the replacing to come.
+      hashedPayloads(id) shouldBe storedPayloads(id).size
+    }
+
+    "replace from the delivery that gives it its first value, leaving the repeats already stored" in {
+      val (id, token) = newDeduped(Some(rowKey("last", "shop", "order")))
+      accept(id, token, noShop(17, 1))
+      accept(id, token, noShop(17, 2))
+      values(id, "s") shouldBe Vector("1", "2")
+      withoutValue(id) shouldBe Vector("shop")
+      accept(id, token, sale("A", 17, 3))
+      values(id, "s") shouldBe Vector("1", "2", "3")
+      withoutValue(id) shouldBe empty
+      accept(id, token, sale("A", 17, 4))
+      values(id, "s") shouldBe Vector("1", "2", "4")
+      // A later row that is empty there replaces every row that repeats it.
+      accept(id, token, noShop(17, 5))
+      values(id, "s") shouldBe Vector("4", "5")
+    }
+
+    "count a first value of the delivery being written" in {
+      val (id, token) = newDeduped(Some(rowKey("last", "shop", "order")))
+      accept(id, token, noShop(17, 1))
+      accept(id, token, s"[${sale("A", 18, 2)},${noShop(17, 3)}]")
+      values(id, "s") shouldBe Vector("2", "3")
+    }
+
+    "not be one that is only sometimes empty" in {
+      val (id, token) = newDeduped(Some(rowKey("last", "shop", "order")))
+      accept(id, token, sale("A", 1, 0))
+      accept(id, token, noShop(2, 1))
+      accept(id, token, noShop(2, 2))
+      values(id, "s") shouldBe Vector("0", "2")
+      withoutValue(id) shouldBe empty
+    }
+
+    "not be one whose rows with a value were all dropped by the cap" in {
+      val (id, token) = newDeduped(Some(rowKey("last", "shop", "order")))
+      accept(id, token, sale("A", 0, 0))
+      accept(id, token, numbered(1, 700, "order"))
+      values(id, "shop").distinct shouldBe Vector("-")
+      accept(id, token, noShop(5, 1))
+      stored(id)._1 shouldBe 700
+      count(id, "replacedRows") shouldBe 1
+      withoutValue(id) shouldBe empty
+    }
+
+    "not take a value from a row the cap has skipped when the key is set" in {
+      val (id, token) = newDeduped(None)
+      val rows = (1 to 699).map(i => s"""{"order":$i}""").mkString(",")
+      accept(id, token, s"""[{"shop":"A","order":0},$rows]""")
+      accept(id, token, """{"order":700}""")
+      stored(id)._3 shouldBe 1
+      edit(id, "rowKey" -> rowKey("last", "shop", "order"))
+      withoutValue(id) shouldBe Vector("shop")
+    }
+
+    "be named, and every row added by a source that keeps the first" in {
+      val (id, token) = newDeduped(Some(rowKey("first", "shpo", "order")))
+      accept(id, token, sale("A", 17, 1))
+      accept(id, token, sale("B", 17, 2))
+      values(id, "s") shouldBe Vector("1", "2")
+      // Inside one delivery too.
+      accept(id, token, s"[${sale("A", 17, 3)},${sale("B", 17, 4)},${sale("B", 17, 5)}]")
+      values(id, "s") shouldBe Vector("1", "2", "3", "4", "5")
+      count(id, "leftOutRows") shouldBe 0
+      withoutValue(id) shouldBe Vector("shpo")
+    }
+
+    "leave rows out from the delivery that gives a source keeping the first row its last first value" in {
+      val (id, token) = newDeduped(Some(rowKey("first", "shop", "order")))
+      accept(id, token, noShop(17, 1))
+      accept(id, token, noShop(17, 2))
+      values(id, "s") shouldBe Vector("1", "2")
+      accept(id, token, s"[${sale("A", 18, 3)},${noShop(17, 4)}]")
+      values(id, "s") shouldBe Vector("1", "2", "3")
+      count(id, "leftOutRows") shouldBe 1
+      withoutValue(id) shouldBe empty
+    }
+
+    "not be one that is only sometimes empty for a source that keeps the first row" in {
+      val (id, token) = newDeduped(Some(rowKey("first", "shop", "order")))
+      accept(id, token, sale("A", 1, 0))
+      accept(id, token, noShop(2, 1))
+      accept(id, token, noShop(2, 2))
+      accept(id, token, sale("A", 1, 3))
+      values(id, "s") shouldBe Vector("0", "1")
+      count(id, "leftOutRows") shouldBe 2
     }
   }
 

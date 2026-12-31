@@ -94,9 +94,10 @@ object WebhookPayloadReader {
     extract(body, rootSelector, known).flatMap { found =>
       readBack(found.stored, found.digest).toRight(Unreadable).map { rows =>
         val facts = known.map { _ =>
+          val hashed = key.map { case (sourceId, columns) => RowKeyHash.ofRows(sourceId, columns, rows, found.mapPaths) }
           IncrementalFacts(found.untyped, found.structPaths, found.mapPaths,
             StoredRowsPrice.heapBytes(found.stored, found.repeatedNameChars),
-            key.map { case (sourceId, columns) => RowKeyHash.ofRows(sourceId, columns, rows, found.mapPaths) })
+            hashed.map(_.keys), hashed.fold(TreeSet.empty[String])(_.columnsWithValue))
         }
         Payload(found.stored, found.rowCount, found.stored.getBytes(StandardCharsets.UTF_8).length, found.schema, facts, found.bodyId)
       }

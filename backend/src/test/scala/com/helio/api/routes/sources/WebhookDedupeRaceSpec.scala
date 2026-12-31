@@ -59,6 +59,38 @@ class WebhookDedupeRaceSpec extends WebhookDedupeFixture {
       }
   }
 
+  "the first values of two key columns, written at once by two instances" should {
+    "both count afterwards" in {
+      val (id, token) = newDeduped(Some(rowKey("last", "shop", "region", "order")))
+      accept(id, token, """{"order":0}""")
+      withoutValue(id) shouldBe Vector("shop", "region")
+      holding { c =>
+        sqlOn(c, s"SELECT 1 FROM data_sources WHERE id = '$id' FOR UPDATE")
+        val first  = sendF(delivery(id, Some(token), """{"shop":"A","order":1}"""))
+        val second = fromSecondInstance(id, token, """{"region":"eu","order":2}""")
+        eventually(lockWaiters() >= 2)
+        c.commit()
+        await(first).status shouldBe 200
+        await(second) shouldBe a[WebhookStoreResult.Stored]
+      }
+      withoutValue(id) shouldBe empty
+    }
+  }
+
+  "a delivery parsed before a key column had its first value and written after it" should {
+    "replace, without being parsed again" in {
+      val (id, token) = newDeduped(Some(rowKey("last", "shop", "order")))
+      accept(id, token, """{"order":17,"s":0}""")
+      parses.set(0)
+      between = _ => if (parses.get == 1) accept(id, token, """{"shop":"A","order":99,"s":1}""")
+      try accept(id, token, """{"order":17,"s":2}""")
+      finally between = _ => ()
+      values(id, "s") shouldBe Vector("1", "2")
+      // The delivery and the one inside it: a new value makes no parse stale.
+      parses.get shouldBe 2
+    }
+  }
+
   "a key changed between a delivery's parse and its write" should {
     "be the key the delivery is stored under" in {
       val (id, token) = newDeduped(Some(rowKey("first", "a")))

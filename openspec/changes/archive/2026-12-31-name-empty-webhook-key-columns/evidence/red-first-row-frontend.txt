@@ -1,0 +1,157 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=webhookKeyColumnNotice\.test|WebhookDuplicatesPanel\.test
+
+FAIL src/features/sources/types/webhookKeyColumnNotice.test.ts
+  ● the notice of a key column that has never had a value › keeping the first row, without ["shpo"] of ["shpo","n"]
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "None of the stored rows has a value in the key column \"shpo\". Check the column name. Until it has a value, every new row is added."
+    Received: "None of the stored rows has a value in the key column \"shpo\". Check the column name. Until it has a value, rows are compared without it, so a row that is not a repeat can be left out."
+
+      39 |   ] as const)("keeping the %s row, without %j of %j", (keep, missing, columns, said) => {
+      40 |     const key = { columns: [...columns], keep: keep as WebhookRowKeep };
+    > 41 |     expect(keyColumnNotice([...missing], key)).toBe(said);
+         |                                                ^
+      42 |   });
+      43 |
+      44 |   it("lists three names with commas and a last or", () => {
+
+      at src/features/sources/types/webhookKeyColumnNotice.test.ts:41:48
+
+  ● the notice of a key column that has never had a value › keeping the first row, without ["shpo","ordr"] of ["shpo","ordr","n"]
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "None of the stored rows has a value in the key column \"shpo\" or \"ordr\". Check the column names. Until each of them has a value, every new row is added."
+    Received: "None of the stored rows has a value in the key column \"shpo\" or \"ordr\". Check the column names. Until they have a value, rows are compared without them, so a row that is not a repeat can be left out."
+
+      39 |   ] as const)("keeping the %s row, without %j of %j", (keep, missing, columns, said) => {
+      40 |     const key = { columns: [...columns], keep: keep as WebhookRowKeep };
+    > 41 |     expect(keyColumnNotice([...missing], key)).toBe(said);
+         |                                                ^
+      42 |   });
+      43 |
+      44 |   it("lists three names with commas and a last or", () => {
+
+      at src/features/sources/types/webhookKeyColumnNotice.test.ts:41:48
+
+  ● the notice of a key column that has never had a value › keeping the first row, without ["shpo","ordr"] of ["shpo","ordr"]
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "None of the stored rows has a value in the key column \"shpo\" or \"ordr\". Check the column names. Until each of them has a value, every new row is added."
+    Received: "None of the stored rows has a value in the key column \"shpo\" or \"ordr\". Check the column names. Until one of them has a value, every new row is added."
+
+      39 |   ] as const)("keeping the %s row, without %j of %j", (keep, missing, columns, said) => {
+      40 |     const key = { columns: [...columns], keep: keep as WebhookRowKeep };
+    > 41 |     expect(keyColumnNotice([...missing], key)).toBe(said);
+         |                                                ^
+      42 |   });
+      43 |
+      44 |   it("lists three names with commas and a last or", () => {
+
+      at src/features/sources/types/webhookKeyColumnNotice.test.ts:41:48
+
+FAIL src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx
+  ● a key column that has never had a value › is named by the loaded page of a source that keeps the first row
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      None of the stored rows has a value in the key column "shpo". Check the column name. Until it has a value, every new row is added.
+    Received:
+      DuplicatesKey columns: shpo, order · Keeps the first rowRepeated deliveries are not skipped.None of the stored rows has a value in the key column "shpo". Check the column name. Until it has a value, rows are compared without it, so a row that is not a repeat can be left out.Edit duplicate settings
+
+      194 |     statusMock.mockResolvedValue(unseen());
+      195 |     show({ rowKey: key });
+    > 196 |     expect(await group()).toHaveTextContent(said);
+          |                           ^
+      197 |   });
+      198 |
+      199 |   it.each([
+
+      at src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:196:27
+
+  ● a key column that has never had a value › makes a source that keeps the first row say a repeat is added twice
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      its rows are added twice.
+    Received:
+      Stored rowsAdds to the existing rows · Rows stored: 5Keeps the newest rows, up to 10,000; fewer when the rows are large. If a sender repeats a delivery, for example after a timeout, its rows are left out if their keys are still stored. Rows without a key are added twice.Replace all rows instead
+
+      204 |     show({ rowKey: key });
+      205 |     await group();
+    > 206 |     expect(storedRows()).toHaveTextContent(ADDED);
+          |                          ^
+      207 |     expect(storedRows()).not.toHaveTextContent(REPLACES);
+      208 |     expect(storedRows()).not.toHaveTextContent(LEFT_OUT);
+      209 |     expect(storedRows()).not.toHaveTextContent(OLDER);
+
+      at src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:206:26
+
+  ● a key column that has never had a value › says a repeat of an earlier delivery is added again, keeping the first row
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      A repeat of an earlier delivery is added again.
+    Received:
+      DuplicatesKey columns: shpo, order · Keeps the first rowRepeated deliveries are skipped.None of the stored rows has a value in the key column "shpo". Check the column name. Until it has a value, rows are compared without it, so a row that is not a repeat can be left out.Repeats are recognised from 12/5/2026, 2:00:00 AM. A repeat of an earlier delivery is left out if its keys are still stored.Edit duplicate settings
+
+      216 |     statusMock.mockResolvedValue(unseen({ repeatsKnownSince: T1 }));
+      217 |     show({ rowKey: key, skipRepeatedDeliveries: true });
+    > 218 |     expect(await group()).toHaveTextContent("A repeat of an earlier delivery is added again.");
+          |                           ^
+      219 |     expect(storedRows()).not.toHaveTextContent(OLDER);
+      220 |   });
+      221 |
+
+      at src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:218:27
+
+  ● a key column that has never had a value › follows the open form's choice, saved as last
+
+    expect(element).not.toHaveTextContent()
+
+    Expected element not to have text content:
+      New rows are compared with the stored ones.
+    Received:
+      DuplicatesKey columns (optional)shpo orderRows with the same values in these columns are the same row. One column name per line, as the source's columns are named.Keep the newest rowKeep the first rowSkip repeated deliveriesA repeat is recognised by an Idempotency-Key header: send a new unique value (a UUID) with each delivery, and the same value when one is sent again.If a sender repeats a delivery, for example after a timeout, its rows are added twice.Changing these removes no stored row. New rows are compared with the stored ones.SaveCancel
+
+      232 |       expect(form()).toHaveTextContent(ADDED);
+      233 |       expect(form()).not.toHaveTextContent(OLDER);
+    > 234 |       expect(form()).not.toHaveTextContent(COMPARED);
+          |                          ^
+      235 |     }
+      236 |     fireEvent.change(screen.getByRole("textbox", { name: /Key columns/ }), {
+      237 |       target: { value: "shop\norder" },
+
+      at src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:234:26
+
+  ● a key column that has never had a value › follows the open form's choice, saved as first
+
+    expect(element).not.toHaveTextContent()
+
+    Expected element not to have text content:
+      New rows are compared with the stored ones.
+    Received:
+      DuplicatesKey columns (optional)shpo orderRows with the same values in these columns are the same row. One column name per line, as the source's columns are named.Keep the newest rowKeep the first rowSkip repeated deliveriesA repeat is recognised by an Idempotency-Key header: send a new unique value (a UUID) with each delivery, and the same value when one is sent again.If a sender repeats a delivery, for example after a timeout, its rows are added twice.Changing these removes no stored row. New rows are compared with the stored ones.SaveCancel
+
+      232 |       expect(form()).toHaveTextContent(ADDED);
+      233 |       expect(form()).not.toHaveTextContent(OLDER);
+    > 234 |       expect(form()).not.toHaveTextContent(COMPARED);
+          |                          ^
+      235 |     }
+      236 |     fireEvent.change(screen.getByRole("textbox", { name: /Key columns/ }), {
+      237 |       target: { value: "shop\norder" },
+
+      at src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:234:26
+
+Test Suites: 2 failed, 2 total
+Tests:       8 failed, 33 passed, 41 total
+Snapshots:   0 total
+Time:        1.551 s
+Ran all test suites matching webhookKeyColumnNotice\.test|WebhookDuplicatesPanel\.test.

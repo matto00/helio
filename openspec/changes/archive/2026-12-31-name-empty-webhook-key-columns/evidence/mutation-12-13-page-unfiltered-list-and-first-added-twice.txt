@@ -1,0 +1,71 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=webhookKeyColumnNotice\.test|WebhookDuplicatesPanel\.test
+
+FAIL src/features/sources/types/webhookKeyColumnNotice.test.ts
+  ● the columns to name › are the listed ones that are in the present key
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+    +   "shpo",
+        "order",
+      ]
+
+      60 |
+      61 |   it("are the listed ones that are in the present key", () => {
+    > 62 |     expect(columnsWithoutValue(["shpo", "order"], key)).toEqual(["order"]);
+         |                                                         ^
+      63 |   });
+      64 |
+      65 |   it("are none without a list or without a key", () => {
+
+      at Object.<anonymous> (src/features/sources/types/webhookKeyColumnNotice.test.ts:62:57)
+
+FAIL src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx
+  ● a key column that has never had a value › leaves the sentence of a source that keeps the first row as it was
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      its rows are left out if their keys are still stored.
+    Received:
+      Stored rowsAdds to the existing rows · Rows stored: 5Keeps the newest rows, up to 10,000; fewer when the rows are large. If a sender repeats a delivery, for example after a timeout, its rows are added twice.Replace all rows instead
+
+      209 |     show({ rowKey: twoFirst });
+      210 |     await group();
+    > 211 |     expect(storedRows()).toHaveTextContent(LEFT_OUT);
+          |                          ^
+      212 |   });
+      213 |
+      214 |   it.each([
+
+      at Object.<anonymous> (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:211:26)
+
+  ● a key column that has never had a value › names nothing after a save that corrects the name, though the status cannot be read
+
+    expect(element).not.toHaveTextContent()
+
+    Expected element not to have text content:
+      None of the stored rows
+    Received:
+      DuplicatesKey columns: shop, order · Keeps the newest rowRepeated deliveries are not skipped.None of the stored rows has a value in the key column "shpo". Check the column name. Until it has a value, every new row is added and none is replaced.Edit duplicate settings
+
+      255 |     fireEvent.click(screen.getByRole("button", { name: "Save" }));
+      256 |     await waitFor(async () => expect(await button("Edit duplicate settings")).toHaveFocus());
+    > 257 |     expect(await group()).not.toHaveTextContent("None of the stored rows");
+          |                               ^
+      258 |     expect(storedRows()).toHaveTextContent(REPLACES);
+      259 |   });
+      260 | });
+
+      at Object.<anonymous> (src/features/sources/ui/webhook/WebhookDuplicatesPanel.test.tsx:257:31)
+
+Test Suites: 2 failed, 2 total
+Tests:       3 failed, 38 passed, 41 total
+Snapshots:   0 total
+Time:        1.267 s
+Ran all test suites matching webhookKeyColumnNotice\.test|WebhookDuplicatesPanel\.test.

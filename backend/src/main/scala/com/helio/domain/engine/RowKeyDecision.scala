@@ -26,6 +26,15 @@ object RowKeyDecision {
     Option.when(high != 0L || low != 0L)(new UUID(high, low))
   }
 
+  /** HEL-2320: every incoming row is stored and none is taken out, for a key column that has never had a value. Still a decision: the rows'
+   *  hashes are stored with them. */
+  def keepAll(incoming: Array[Byte]): Decision = {
+    val count = incoming.length / RowKeyHash.Bytes
+    val all   = mutable.BitSet.empty
+    (0 until count).foreach(all += _)
+    Decision(all.toImmutable, Vector.empty, 0, 0, (0 until count).count(keyAt(incoming, _).isEmpty))
+  }
+
   def apply(stored: Seq[Stored], incoming: Array[Byte], keep: RowKeep): Decision = {
     val count = incoming.length / RowKeyHash.Bytes
     // Key -> the incoming row that would hold it: its first for `first`, its last for `last`.
