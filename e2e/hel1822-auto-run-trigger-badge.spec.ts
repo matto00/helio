@@ -84,9 +84,8 @@ for (const theme of ["light", "dark"] as const) {
     expect(pipeRes.status()).toBeLessThan(300);
     const pipelineId = ((await pipeRes.json()) as { id: string }).id;
 
-    await page.route("**/api/pipelines/*/run-history", (route) =>
-      route.fulfill({ json: fixtureBody(pipelineId) }),
-    );
+    const runs = fixtureBody(pipelineId) as unknown[];
+    await page.route("**/api/pipelines/*/run-history", (route) => route.fulfill({ json: runs }));
 
     await page.evaluate((t) => window.localStorage.setItem("helio-theme", t), theme);
     await page.goto(`/pipelines/${pipelineId}`);
@@ -99,41 +98,44 @@ for (const theme of ["light", "dark"] as const) {
     await page.getByRole("menuitem", { name: "Run history" }).click();
     const dialog = page.getByRole("dialog", { name: /^Run history/ });
     await expect(dialog).toBeVisible();
-    await expect(dialog.locator(".run-history-modal__trigger")).toHaveCount(4);
+    await expect(dialog.locator(".run-history-modal__trigger")).toHaveCount(runs.length);
     await settleTransitions(page);
 
-    const auto = await measure(page, "Auto-run");
     const manual = await measure(page, "Manual");
-    const autoFill = compositeStack([parseColor(auto.fill), parseColor(auto.rowFill)]);
     const manualFill = compositeStack([parseColor(manual.fill), parseColor(manual.rowFill)]);
-    const rowFill = parseColor(auto.rowFill);
-    const autoText = parseColor(auto.color);
-    const manualText = parseColor(manual.color);
+    const manualTextOnFill = contrastRatio(parseColor(manual.color), manualFill);
+    const measured: Record<string, unknown> = { theme, manual, manualTextOnFill };
 
-    const fillVsRow = contrastRatio(autoFill, rowFill);
-    const fillVsManual = contrastRatio(autoFill, manualFill);
-    const textOnFill = contrastRatio(autoText, autoFill);
-    const manualTextOnFill = contrastRatio(manualText, manualFill);
+    // HEL-2258: the `Live` badge is held to the same floors as the auto-run one.
+    for (const [label, source] of [
+      ["Auto-run", "auto-run"],
+      ["Live", "live"],
+    ]) {
+      const badge = await measure(page, label);
+      const fill = compositeStack([parseColor(badge.fill), parseColor(badge.rowFill)]);
+      const fillVsRow = contrastRatio(fill, parseColor(badge.rowFill));
+      const fillVsManual = contrastRatio(fill, manualFill);
+      const textOnFill = contrastRatio(parseColor(badge.color), fill);
+      measured[source] = { ...badge, fillVsRow, fillVsManual, textOnFill };
+      const tag = `${label}, ${theme}`;
+
+      // (a) the badge carries its own modifier.
+      await expect(
+        dialog.locator(".run-history-modal__trigger", { hasText: new RegExp(`^${label}$`) }),
+      ).toHaveClass(new RegExp(`run-history-modal__trigger--${source}`));
+      // (b) it differs visibly from manual: its fill is distinct from the row (= manual's fill) and its text differs.
+      expect.soft(fillVsRow, `fill vs row (${tag})`).toBeGreaterThanOrEqual(STATE_SURFACE_FLOOR);
+      expect
+        .soft(fillVsManual, `fill vs manual fill (${tag})`)
+        .toBeGreaterThanOrEqual(STATE_SURFACE_FLOOR);
+      expect.soft(badge.color, `text colour differs from manual (${tag})`).not.toBe(manual.color);
+      // (c) the text on the composited fill meets the small-text floor.
+      expect.soft(textOnFill, `text on fill (${tag})`).toBeGreaterThanOrEqual(TEXT_FLOOR);
+    }
 
     writeFileSync(
       evidencePath("HEL-1822", `auto-run-badge-${theme}.json`),
-      JSON.stringify(
-        { theme, auto, manual, fillVsRow, fillVsManual, textOnFill, manualTextOnFill },
-        null,
-        2,
-      ),
+      JSON.stringify(measured, null, 2),
     );
-
-    const autoBadge = dialog.locator(".run-history-modal__trigger", { hasText: /^Auto-run$/ });
-    // (a) the badge carries its own modifier.
-    await expect(autoBadge).toHaveClass(/run-history-modal__trigger--auto-run/);
-    // (b) it differs visibly from manual: its fill is distinct from the row (= manual's fill) and its text differs.
-    expect.soft(fillVsRow, `fill vs row (${theme})`).toBeGreaterThanOrEqual(STATE_SURFACE_FLOOR);
-    expect
-      .soft(fillVsManual, `fill vs manual fill (${theme})`)
-      .toBeGreaterThanOrEqual(STATE_SURFACE_FLOOR);
-    expect.soft(auto.color, `text colour differs from manual (${theme})`).not.toBe(manual.color);
-    // (c) the text on the composited fill meets the small-text floor.
-    expect.soft(textOnFill, `text on fill (${theme})`).toBeGreaterThanOrEqual(TEXT_FLOOR);
   });
 }
