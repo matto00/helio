@@ -9,6 +9,7 @@ import slick.jdbc.PostgresProfile.api._
 import java.sql.Timestamp
 import java.time.Instant
 import java.util.UUID
+import scala.collection.immutable.TreeSet
 import scala.concurrent.Future
 
 /** HEL-606, HEL-609 D7: what a settings edit decided its pricing and hashing on; the write refuses if any of it has moved. */
@@ -22,12 +23,13 @@ final case class PricedDelivery(payloadId: UUID, shape: StoredShape, heapBytes: 
 /** HEL-609: a stored payload to be hashed, without its text. */
 final case class HashablePayload(seq: Long, rowCount: Int, skippedRows: Int, byteCount: Int, heapBytes: Option[Long])
 
-/** What a settings edit does to the stored key hashes: nothing, remove them, or write new ones (which starts the row counts again). */
+/** What a settings edit does to the stored key hashes: nothing, remove them, or write new ones (which starts the row counts again). The
+ *  list of key columns that have had a value (HEL-2320) goes and starts with them. */
 sealed trait KeyHashWrite
 object KeyHashWrite {
   case object Keep extends KeyHashWrite
   case object Clear extends KeyHashWrite
-  final case class Replace(bySeq: Vector[(Long, Array[Byte])], rowsWithoutKey: Long) extends KeyHashWrite
+  final case class Replace(bySeq: Vector[(Long, Array[Byte])], rowsWithoutKey: Long, columnsWithValue: TreeSet[String]) extends KeyHashWrite
 }
 
 /** What it does to the remembered delivery ids: nothing, forget them, or start from none. */
@@ -129,8 +131,11 @@ private[sources] trait DataSourceWebhookModeOps { self: DataSourceRepository =>
 
   private def writeHashes(id: DataSourceId, hashes: KeyHashWrite): DBIO[Unit] = hashes match {
     case KeyHashWrite.Keep  => DBIO.successful(())
-    case KeyHashWrite.Clear => sqlu"UPDATE webhook_payloads SET row_keys = NULL WHERE data_source_id = ${id.value}".map(_ => ())
-    case KeyHashWrite.Replace(bySeq, withoutKey) =>
+    case KeyHashWrite.Clear =>
+      sqlu"UPDATE webhook_payloads SET row_keys = NULL WHERE data_source_id = ${id.value}".andThen(
+        sqlu"""UPDATE source_row_state SET shape = shape - ${WebhookShapeCodec.KeyColumnsWithValue}::text
+               WHERE data_source_id = ${id.value}""").map(_ => ())
+    case KeyHashWrite.Replace(bySeq, withoutKey, columnsWithValue) =>
       val written = bySeq.grouped(500).foldLeft[DBIO[Unit]](DBIO.successful(())) { (done, batch) =>
         done.andThen(SimpleDBIO[Unit] { context =>
           val values    = Vector.fill(batch.size)("(?::bigint, ?::bytea)").mkString(",")
@@ -148,8 +153,10 @@ private[sources] trait DataSourceWebhookModeOps { self: DataSourceRepository =>
           } finally statement.close()
         })
       }
+      val seen = WebhookShapeCodec.encodeNames(columnsWithValue).compactPrint
       written.andThen(
-        sqlu"""UPDATE source_row_state SET left_out_rows = 0, replaced_rows = 0, rows_without_key = $withoutKey
+        sqlu"""UPDATE source_row_state SET left_out_rows = 0, replaced_rows = 0, rows_without_key = $withoutKey,
+                 shape = jsonb_set(shape, ARRAY[${WebhookShapeCodec.KeyColumnsWithValue}::text], $seen::jsonb)
                WHERE data_source_id = ${id.value}""").map(_ => ())
   }
 

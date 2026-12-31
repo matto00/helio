@@ -86,9 +86,12 @@ final class WebhookIngestTokenService(
         val rows = WebhookStoredRowsResponse(stored.rowCount, stored.byteCount, stored.droppedRows, stored.lastDroppedAt.map(_.toString))
         // HEL-609 D11: sent while a setting is on, and afterwards while a delivery that added nothing is on record.
         val counts = stored.dedupe
-        val dedupe = Option.when(source.config.rowKey.isDefined || source.config.skipRepeatedDeliveries || counts.lastUnchangedAt.isDefined)(
+        // HEL-2320: `unseen` is read with its own config, so a key set since `source` was read is answered too.
+        val unseen = Option.when(stored.keyColumnsWithoutValue.nonEmpty)(stored.keyColumnsWithoutValue)
+        val dedupe = Option.when(source.config.rowKey.isDefined || source.config.skipRepeatedDeliveries || counts.lastUnchangedAt.isDefined ||
+          unseen.isDefined)(
           WebhookDedupeResponse(counts.leftOutRows, counts.replacedRows, counts.rowsWithoutKey, counts.repeatedDeliveries,
-            counts.deliveriesWithoutId, counts.repeatsKnownSince.map(_.toString), counts.lastUnchangedAt.map(_.toString)))
+            counts.deliveriesWithoutId, counts.repeatsKnownSince.map(_.toString), counts.lastUnchangedAt.map(_.toString), unseen))
         if (source.config.service.isEmpty)
           Future.successful(Right(WebhookTokenStatusResponse(
             active = token.isDefined,

@@ -79,7 +79,7 @@ private[sources] trait DataSourceWebhookStoreOps { self: DataSourceRepository =>
     val identity =
       if (!plan.skipRepeats) BatchIdentity.Unchecked
       else delivery.deliveryIdHash.fold[BatchIdentity](BatchIdentity.Missing)(BatchIdentity.Known(_))
-    appendRows(id, batch, AppendPolicy(plan.rowKey.map(_.keep), identity)).flatMap {
+    appendRows(id, batch, AppendPolicy(plan.rowKey, identity)).flatMap {
       case AppendOutcome.Stored           => DBIO.successful(true)
       case AppendOutcome.NothingNew       => DBIO.successful(false)
       case AppendOutcome.Refused(message) => DBIO.failed(Undo(Refused(message)))

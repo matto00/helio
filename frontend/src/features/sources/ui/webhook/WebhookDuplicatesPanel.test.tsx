@@ -1,6 +1,7 @@
 // HEL-609 D11, D12: the Duplicates group on a webhook source's page, "nothing new", the example request and the mode switch.
 
 import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { useState } from "react";
 
 import { fetchSources } from "../../services/dataSourceService";
 import {
@@ -135,9 +136,6 @@ describe("the Duplicates group", () => {
       }),
     );
     await waitFor(async () => expect(await button("Edit duplicate settings")).toHaveFocus());
-    expect(await group()).toHaveTextContent(
-      "None of the stored rows has a key. Check the column names.",
-    );
   });
 
   it("removes the key when the names are emptied, and cancels on Escape without a request", async () => {
@@ -168,6 +166,98 @@ describe("the Duplicates group", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Failed to save the settings.");
     expect(screen.getByRole("textbox", { name: /Key columns/ })).toBeInTheDocument();
+  });
+});
+
+describe("a key column that has never had a value", () => {
+  const two = { columns: ["shpo", "order"], keep: "last" as const };
+  const twoFirst = { columns: ["shpo", "order"], keep: "first" as const };
+  const corrected = { columns: ["shop", "order"], keep: "last" as const };
+  const unseen = (over: Partial<WebhookDedupeStatus> = {}) =>
+    status({ dedupe: counts({ keyColumnsWithoutValue: ["shpo"], ...over }) });
+
+  const NOTICE =
+    'None of the stored rows has a value in the key column "shpo". Check the column name. Until it has a value, ';
+  const NEWEST = "every new row is added and none is replaced.";
+  const FIRST = "every new row is added.";
+  const COMPARED = "New rows are compared with the stored ones.";
+  const ADDED = "its rows are added twice.";
+  const REPLACES = "its rows replace the ones with the same key";
+  const LEFT_OUT = "its rows are left out if their keys are still stored.";
+  const OLDER = "an event that arrives late can put an older state back.";
+  const storedRows = () => screen.getByRole("group", { name: "Stored rows" });
+
+  it.each([
+    ["newest", two, NOTICE + NEWEST],
+    ["first", twoFirst, NOTICE + FIRST],
+  ])("is named by the loaded page of a source that keeps the %s row", async (_l, key, said) => {
+    statusMock.mockResolvedValue(unseen());
+    show({ rowKey: key });
+    expect(await group()).toHaveTextContent(said);
+  });
+
+  it.each([
+    ["newest", two],
+    ["first", twoFirst],
+  ])("makes a source that keeps the %s row say a repeat is added twice", async (_label, key) => {
+    statusMock.mockResolvedValue(unseen());
+    show({ rowKey: key });
+    await group();
+    expect(storedRows()).toHaveTextContent(ADDED);
+    expect(storedRows()).not.toHaveTextContent(REPLACES);
+    expect(storedRows()).not.toHaveTextContent(LEFT_OUT);
+    expect(storedRows()).not.toHaveTextContent(OLDER);
+  });
+
+  it.each([
+    ["newest", two],
+    ["first", twoFirst],
+  ])("says a repeat of an earlier delivery is added again, keeping the %s row", async (_l, key) => {
+    statusMock.mockResolvedValue(unseen({ repeatsKnownSince: T1 }));
+    show({ rowKey: key, skipRepeatedDeliveries: true });
+    expect(await group()).toHaveTextContent("A repeat of an earlier delivery is added again.");
+    expect(storedRows()).not.toHaveTextContent(OLDER);
+  });
+
+  it.each([
+    ["last", two],
+    ["first", twoFirst],
+  ])("follows the open form's choice, saved as %s", async (_label, key) => {
+    statusMock.mockResolvedValue(unseen());
+    show({ rowKey: key });
+    fireEvent.click(await button("Edit duplicate settings"));
+    const form = () => screen.getByRole("group", { name: "Duplicates" });
+    for (const choice of ["Keep the newest row", "Keep the first row"]) {
+      fireEvent.click(screen.getByRole("radio", { name: choice }));
+      expect(form()).toHaveTextContent(ADDED);
+      expect(form()).not.toHaveTextContent(OLDER);
+      expect(form()).not.toHaveTextContent(COMPARED);
+    }
+    fireEvent.change(screen.getByRole("textbox", { name: /Key columns/ }), {
+      target: { value: "shop\norder" },
+    });
+    expect(form()).toHaveTextContent(LEFT_OUT);
+    expect(form()).toHaveTextContent(COMPARED);
+    fireEvent.click(screen.getByRole("radio", { name: "Keep the newest row" }));
+    expect(form()).toHaveTextContent(REPLACES);
+    expect(form()).toHaveTextContent(COMPARED);
+  });
+
+  it("names nothing after a save that corrects the name, though the status cannot be read", async () => {
+    statusMock.mockResolvedValueOnce(unseen());
+    statusMock.mockRejectedValue(new Error("boom"));
+    function Saved() {
+      const [key, setKey] = useState(two);
+      saveMock.mockImplementation(async () => setKey(corrected));
+      return <WebhookDeliverySection sourceId="wh-1" syncMode="incremental" rowKey={key} />;
+    }
+    renderAsWebhookUser(<Saved />);
+    expect(await group()).toHaveTextContent(NOTICE);
+    fireEvent.click(await button("Edit duplicate settings"));
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(async () => expect(await button("Edit duplicate settings")).toHaveFocus());
+    expect(await group()).not.toHaveTextContent("None of the stored rows");
+    expect(storedRows()).toHaveTextContent(REPLACES);
   });
 });
 

@@ -50,7 +50,13 @@
         "repeatedDeliveries": { "type": "integer", "minimum": 0 },
         "deliveriesWithoutId": { "type": "integer", "minimum": 0 },
         "repeatsKnownSince": { "type": "string" },
-        "lastUnchangedAt": { "type": "string" }
+        "lastUnchangedAt": { "type": "string" },
+        "keyColumnsWithoutValue": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1,
+          "description": "HEL-2320: the row key's columns, in the key's order, that have had no value in any row stored when the key's columns were last set or received since. While there is one, every row is added and none is replaced or left out. Absent when there is none, and while the source holds no rows."
+        }
       },
       "additionalProperties": false
     },

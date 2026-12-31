@@ -26,9 +26,11 @@ final case class WebhookStoredRowsResponse(rowCount: Long, byteCount: Long, drop
 final case class WebhookLastResultResponse(result: String, at: String, reason: Option[String] = None)
 
 /** HEL-609 D11: sent while a source has a row key or skips repeated deliveries, and afterwards while a delivery that added nothing is on
- *  record. `repeatsKnownSince` says from when delivery ids are remembered. */
+ *  record. `repeatsKnownSince` says from when delivery ids are remembered. `keyColumnsWithoutValue` (HEL-2320) lists the key columns that
+ *  have never had a value; absent when there is none. */
 final case class WebhookDedupeResponse(leftOutRows: Long, replacedRows: Long, rowsWithoutKey: Long, repeatedDeliveries: Long,
-                                       deliveriesWithoutId: Long, repeatsKnownSince: Option[String] = None, lastUnchangedAt: Option[String] = None)
+                                       deliveriesWithoutId: Long, repeatsKnownSince: Option[String] = None, lastUnchangedAt: Option[String] = None,
+                                       keyColumnsWithoutValue: Option[Vector[String]] = None)
 
 /** The credential of either kind of source: `active` means it has one. `lastResult` and `lastLimitedAt` (the time of a recent delivery the
  *  per-source limit refused) are set for signed sources only. */

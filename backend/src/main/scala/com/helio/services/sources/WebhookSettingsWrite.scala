@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory
 import spray.json.JsArray
 
 import java.time.Instant
+import scala.collection.immutable.TreeSet
 import scala.concurrent.{ExecutionContext, Future}
 
 /** HEL-606 design D7, D11, HEL-609 D7: writes a change of a webhook source's mode and settings. It changes, removes and reorders no stored
@@ -74,7 +75,7 @@ final class WebhookSettingsWrite(
       case Some(key) if !current.rowKey.exists(_.columns == key.columns) =>
         val shape = priced.fold(dataSourceRepo.webhookStoredShape(user, id))(p => Future.successful(p.shape))
         shape.zip(dataSourceRepo.webhookHashablePayloads(user, id)).flatMap { case (decided, payloads) =>
-          hashStored(id, key, decided, priced, batchesOf(payloads), user, Vector.empty, 0L)
+          hashStored(id, key, decided, priced, batchesOf(payloads), user, KeyHashWrite.Replace(Vector.empty, 0L, TreeSet.empty[String]))
         }
       case Some(_) => Future.successful(Right(KeyHashWrite.Keep))
       case None    => Future.successful(Right(if (current.rowKey.isDefined) KeyHashWrite.Clear else KeyHashWrite.Keep))
@@ -82,10 +83,10 @@ final class WebhookSettingsWrite(
 
   /** One batch of texts at a time under its claim, one delivery parsed at a time. */
   private def hashStored(id: DataSourceId, key: RowKey, shape: StoredShape, priced: Option[PricedDelivery],
-                         batches: Vector[Vector[HashablePayload]], user: AuthenticatedUser, done: Vector[(Long, Array[Byte])],
-                         withoutKey: Long): Future[Either[ServiceError, KeyHashWrite]] =
+                         batches: Vector[Vector[HashablePayload]], user: AuthenticatedUser, done: KeyHashWrite.Replace)
+      : Future[Either[ServiceError, KeyHashWrite]] =
     batches.headOption match {
-      case None => Future.successful(Right(KeyHashWrite.Replace(done, withoutKey)))
+      case None => Future.successful(Right(done))
       case Some(batch) =>
         // A delivery priced just now has no price in the store yet.
         val claim = math.min(pool.capacity, batch.map { p =>
@@ -101,14 +102,18 @@ final class WebhookSettingsWrite(
                   case JsArray(es) => es
                   case _           => Vector.empty
                 }
-                val keys = RowKeyHash.ofRows(id.value, key.columns, rows, shape.mapPaths)
-                (seq, keys, (skipped(seq) until rows.size).count(isKeyless(keys, _)).toLong)
+                // Rows the cap has skipped are no longer stored: neither their keys nor their values count.
+                val hashed = RowKeyHash.ofRows(id.value, key.columns, rows, shape.mapPaths, skipped(seq))
+                (seq, hashed, (skipped(seq) until rows.size).count(isKeyless(hashed.keys, _)).toLong)
               })
             }
         }.flatMap {
           case Left(_) => Future.successful(Left(Busy))
-          case Right(hashed) =>
-            hashStored(id, key, shape, priced, batches.tail, user, done ++ hashed.map(h => h._1 -> h._2), withoutKey + hashed.map(_._3).sum)
+          case Right(batchHashed) =>
+            val next = batchHashed.foldLeft(done) { case (acc, (seq, hashed, withoutKey)) =>
+              KeyHashWrite.Replace(acc.bySeq :+ (seq -> hashed.keys), acc.rowsWithoutKey + withoutKey, acc.columnsWithValue ++ hashed.columnsWithValue)
+            }
+            hashStored(id, key, shape, priced, batches.tail, user, next)
         }
     }
 

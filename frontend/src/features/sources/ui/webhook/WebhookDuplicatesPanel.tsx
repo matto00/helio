@@ -11,6 +11,7 @@ import {
   saveWebhookDedupeSettings,
 } from "../../services/dataSourceServiceWebhook";
 import { fetchSources } from "../../state/sourcesSlice";
+import { columnsWithoutValue, keyColumnNotice } from "../../types/webhookKeyColumnNotice";
 import { repeatText, type WebhookSender } from "../../types/webhookRepeatText";
 import { parseKeyColumns } from "../../types/webhookRowKey";
 import type {
@@ -78,7 +79,6 @@ export function WebhookDuplicatesPanel({
   const [columnsError, setColumnsError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [noneHaveKey, setNoneHaveKey] = useState(false);
   const focusTarget = useRef<"columns" | "edit" | null>(null);
   const columnsRef = useRef<HTMLTextAreaElement>(null);
   const editRef = useRef<HTMLButtonElement>(null);
@@ -112,7 +112,6 @@ export function WebhookDuplicatesPanel({
     const { columns, problem } = parseKeyColumns(draft.columnsText);
     setColumnsError(problem);
     if (problem) return;
-    const newColumns = columns.length > 0 && columns.join("\n") !== rowKey?.columns.join("\n");
     setSaving(true);
     setError(null);
     try {
@@ -127,12 +126,9 @@ export function WebhookDuplicatesPanel({
     }
     // Saved: a status that cannot be read again only leaves the old counts on screen.
     try {
-      const fresh = await fetchWebhookTokenStatus(sourceId);
-      onStatus(fresh);
-      const rows = fresh.stored?.rowCount ?? 0;
-      setNoneHaveKey(newColumns && rows > 0 && (fresh.dedupe?.rowsWithoutKey ?? 0) >= rows);
+      onStatus(await fetchWebhookTokenStatus(sourceId));
     } catch {
-      setNoneHaveKey(false);
+      // The old counts stay; a column the saved key no longer has is not named.
     }
     await dispatch(fetchSources());
     setSaving(false);
@@ -147,14 +143,20 @@ export function WebhookDuplicatesPanel({
   }
 
   const since = status.dedupe?.repeatsKnownSince;
-  // A delivery from before the setting was on is not recognised, so it goes by the key, if there is one.
+  const missing = columnsWithoutValue(status.dedupe?.keyColumnsWithoutValue, rowKey);
+  // With a key column that has never had a value, no new row is compared with a stored one, whichever row is kept.
+  const nothingCompared = missing.length > 0;
+  // A delivery from before the setting was on is not recognised, so it goes by the key, if rows are compared by one.
   const earlierRepeat =
-    rowKey === undefined
+    rowKey === undefined || nothingCompared
       ? "is added again."
       : rowKey.keep === "last"
         ? "replaces the rows with the same key, which can put an older state back."
         : "is left out if its keys are still stored.";
   const draftNames = draft ? parseKeyColumns(draft.columnsText).columns : [];
+  // Under other columns than the saved ones, whether each will have a value cannot be judged before they are saved.
+  const draftAddsAll = nothingCompared && draftNames.join("\n") === rowKey?.columns.join("\n");
+  const draftKeep = draftNames.length > 0 && !draftAddsAll ? draft?.keep : undefined;
 
   return (
     <div className="webhook-delivery__token" role="group" aria-label="Duplicates">
@@ -173,10 +175,10 @@ export function WebhookDuplicatesPanel({
               {line}
             </p>
           ))}
-          {noneHaveKey && (
+          {rowKey && missing.length > 0 && (
             <div className="webhook-delivery__notice">
-              <p className="webhook-delivery__text">
-                None of the stored rows has a key. Check the column names.
+              <p className="webhook-delivery__text webhook-delivery__keys">
+                {keyColumnNotice(missing, rowKey)}
               </p>
             </div>
           )}
@@ -215,12 +217,10 @@ export function WebhookDuplicatesPanel({
             columnsError={columnsError}
             columnsRef={columnsRef}
           />
-          <p className="webhook-delivery__text">
-            {repeatText(sender, draftNames.length > 0 ? draft.keep : undefined, draft.skip)}
-          </p>
+          <p className="webhook-delivery__text">{repeatText(sender, draftKeep, draft.skip)}</p>
           <p className="webhook-delivery__text">
             Changing these removes no stored row.
-            {draftNames.length > 0 && " New rows are compared with the stored ones."}
+            {draftKeep !== undefined && " New rows are compared with the stored ones."}
             {draft.skip && !skip && " Deliveries received before now are not recognised."}
             {!draft.skip && skip && " The remembered delivery ids are forgotten."}
           </p>

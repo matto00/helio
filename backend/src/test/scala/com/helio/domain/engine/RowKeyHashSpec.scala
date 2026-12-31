@@ -77,10 +77,18 @@ class RowKeyHashSpec extends AnyWordSpec with Matchers {
       val Right(payload) = WebhookPayloadReader.readIncremental(bytes, None, JsonFlattener.KnownPaths(Set.empty, Set.empty), Some("s" -> cols)): @unchecked
       val facts  = payload.incremental.get
       val stored = WebhookPayloadReader.parseStored(payload.rows).asInstanceOf[JsArray].elements
-      facts.rowKeys.get shouldBe RowKeyHash.ofRows("s", cols, stored, facts.mapPaths)
+      facts.rowKeys.get shouldBe RowKeyHash.ofRows("s", cols, stored, facts.mapPaths).keys
       facts.rowKeys.get.length shouldBe 200 * RowKeyHash.Bytes
       // The sender's own text gives the same keys: the canonical stored form changes none.
-      facts.rowKeys.get shouldBe RowKeyHash.ofRows("s", cols, body.parseJson.asInstanceOf[JsArray].elements, facts.mapPaths)
+      facts.rowKeys.get shouldBe RowKeyHash.ofRows("s", cols, body.parseJson.asInstanceOf[JsArray].elements, facts.mapPaths).keys
+    }
+
+    // HEL-2320: what counts as a value for a column is what the key compares.
+    "name the columns a value was found in, over the rows not skipped" in {
+      val rows = Vector("""{"a":"x","b":null}""", """{"b":"","c":{}}""", """{"d":false,"e":0}""").map(obj)
+      val all  = Vector("a", "b", "c", "d", "e", "f")
+      RowKeyHash.ofRows("s", all, rows, Set.empty).columnsWithValue.toSet shouldBe Set("a", "b", "d", "e")
+      RowKeyHash.ofRows("s", all, rows, Set.empty, skipped = 2).columnsWithValue.toSet shouldBe Set("d", "e")
     }
   }
 }

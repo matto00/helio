@@ -33,4 +33,15 @@ class WebhookDedupeSchemaSeamSpec extends WebhookDedupeFixture {
       valid("sources/create-source-response.schema.json", patchSource(id, patch).body)
     }
   }
+
+  "the token status of a source with a key column that has had no value" should {
+    "match its schema with the list, and without it while the source holds no rows" in {
+      val (id, token) = newDeduped(Some(rowKey("last", "shpo", "order")))
+      dedupe(id).keySet should not contain "keyColumnsWithoutValue"
+      valid("sources/webhook-token-status-response.schema.json", statusReply(id).body)
+      accept(id, token, """{"order":1}""")
+      withoutValue(id) shouldBe Vector("shpo")
+      valid("sources/webhook-token-status-response.schema.json", statusReply(id).body)
+    }
+  }
 }

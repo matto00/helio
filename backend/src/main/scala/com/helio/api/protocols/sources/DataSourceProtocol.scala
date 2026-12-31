@@ -61,7 +61,7 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
   implicit val webhookLastDeliveryResponseFormat: RootJsonFormat[WebhookLastDeliveryResponse] = jsonFormat2(WebhookLastDeliveryResponse.apply)
   implicit val webhookLastResultResponseFormat: RootJsonFormat[WebhookLastResultResponse] = jsonFormat3(WebhookLastResultResponse.apply)
   implicit val webhookStoredRowsResponseFormat: RootJsonFormat[WebhookStoredRowsResponse] = jsonFormat4(WebhookStoredRowsResponse.apply)
-  implicit val webhookDedupeResponseFormat: RootJsonFormat[WebhookDedupeResponse]           = jsonFormat7(WebhookDedupeResponse.apply)
+  implicit val webhookDedupeResponseFormat: RootJsonFormat[WebhookDedupeResponse]           = jsonFormat8(WebhookDedupeResponse.apply)
   implicit val webhookTokenStatusResponseFormat: RootJsonFormat[WebhookTokenStatusResponse] = jsonFormat8(WebhookTokenStatusResponse.apply)
   implicit val webhookSigningSecretResponseFormat: RootJsonFormat[WebhookSigningSecretResponse] = jsonFormat2(WebhookSigningSecretResponse.apply)
   implicit val webhookDeliveryResponseFormat: RootJsonFormat[WebhookDeliveryResponse] = jsonFormat2(WebhookDeliveryResponse.apply)

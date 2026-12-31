@@ -27,6 +27,8 @@ export interface WebhookDedupeStatus {
   repeatsKnownSince?: string;
   /** The last delivery that added nothing because its rows or id were known. */
   lastUnchangedAt?: string;
+  /** HEL-2320: the key columns that have never had a value, while the source holds rows. */
+  keyColumnsWithoutValue?: string[];
 }
 
 /** The source's config. It holds no secret. */
