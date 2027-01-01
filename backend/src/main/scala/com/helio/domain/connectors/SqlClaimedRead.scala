@@ -36,6 +36,11 @@ private[connectors] object SqlClaimedRead {
       case None =>
         if (own) unit.close()
         Future.successful(Left(SqlRowsBusyException(SourceReadLimits.SourceRowsBusyMessage)))
+      // HEL-2346: the reserve is held from before the connection opens (PostgreSQL only); a root of a run may start with less than its claim.
+      case Some(acct) if config.dialect == "postgresql" && !acct.raiseTo(reserve) =>
+        acct.settle()
+        if (own) unit.close()
+        Future.successful(Left(SqlRowsBusyException(SourceReadLimits.SourceRowsBusyMessage)))
       case Some(acct) =>
         Future {
           blocking {
@@ -56,6 +61,6 @@ private[connectors] object SqlClaimedRead {
       // Defence in depth: the database itself refuses a write (e.g. a side-effecting function) in this transaction.
       SqlReadOnlyTxn.begin(conn, config.dialect)
     }
-    SqlRowReader.read(conn, config, maxRows, caps, acct)
+    PgAnswerStatement.around(conn, acct, caps)(SqlRowReader.read(conn, config, maxRows, caps, acct))
   }
 }

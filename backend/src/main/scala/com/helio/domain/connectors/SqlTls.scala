@@ -3,9 +3,11 @@ package com.helio.domain.connectors
 import com.helio.domain.model.SqlTlsMode
 import com.mysql.cj.Messages
 import com.mysql.cj.exceptions.UnableToConnectException
-import org.postgresql.ssl.{PGjdbcHostnameVerifier, WrappedFactory}
+import org.postgresql.ssl.{LibPQFactory, PGjdbcHostnameVerifier, WrappedFactory}
 import org.postgresql.util.{GT, PSQLException, PSQLState}
 
+import java.io.IOException
+import java.net.{InetAddress, Socket}
 import java.nio.file.{Files, Paths}
 import java.security.KeyStore
 import java.security.cert.CertificateException
@@ -29,6 +31,32 @@ final class SqlTlsPgSslFactory(info: Properties) extends WrappedFactory {
     case None       => SSLSocketFactory.getDefault.asInstanceOf[SSLSocketFactory]
     case Some(path) => SqlTlsPgSslFactory.trustOnly(path, info.getProperty(SqlTls.PgTrustPasswordProperty, ""))
   }
+
+  // HEL-2346: pgjdbc layers TLS over its connected socket; the result is wrapped so that what it decrypts is checked. The other
+  // overloads would make a socket without the check, and pgjdbc does not call them.
+  override def createSocket(socket: Socket, host: String, port: Int, autoClose: Boolean): Socket =
+    PgCheckedSslSocket.around(socket)(super.createSocket(socket, host, port, autoClose))
+
+  override def createSocket(host: String, port: Int): Socket                                           = PgTlsOverloads.refuse()
+  override def createSocket(host: String, port: Int, localHost: InetAddress, localPort: Int): Socket   = PgTlsOverloads.refuse()
+  override def createSocket(host: InetAddress, port: Int): Socket                                      = PgTlsOverloads.refuse()
+  override def createSocket(address: InetAddress, port: Int, local: InetAddress, localPort: Int): Socket = PgTlsOverloads.refuse()
+}
+
+/** HEL-2346: pgjdbc `sslfactory` for `insecure`: pgjdbc's own [[LibPQFactory]] (no verification under `sslmode=prefer`, as before), with
+ *  the TLS socket wrapped as for `verify`. */
+final class SqlTlsPgPreferFactory(info: Properties) extends LibPQFactory(info) {
+  override def createSocket(socket: Socket, host: String, port: Int, autoClose: Boolean): Socket =
+    PgCheckedSslSocket.around(socket)(super.createSocket(socket, host, port, autoClose))
+
+  override def createSocket(host: String, port: Int): Socket                                           = PgTlsOverloads.refuse()
+  override def createSocket(host: String, port: Int, localHost: InetAddress, localPort: Int): Socket   = PgTlsOverloads.refuse()
+  override def createSocket(host: InetAddress, port: Int): Socket                                      = PgTlsOverloads.refuse()
+  override def createSocket(address: InetAddress, port: Int, local: InetAddress, localPort: Int): Socket = PgTlsOverloads.refuse()
+}
+
+private object PgTlsOverloads {
+  def refuse(): Nothing = throw new IOException("TLS is layered over a checked socket only")
 }
 
 object SqlTlsPgSslFactory {
@@ -74,7 +102,7 @@ object SqlTls {
           "sslfactory"          -> classOf[SqlTlsPgSslFactory].getName,
           "sslhostnameverifier" -> classOf[SqlTlsPgHostnameVerifier].getName
         ) ++ testTrust.map(t => Map("sslfactoryarg" -> t.path, PgTrustPasswordProperty -> t.password)).getOrElse(Map.empty)
-      case ("postgresql", SqlTlsMode.Insecure) => Map("sslmode" -> "prefer")
+      case ("postgresql", SqlTlsMode.Insecure) => Map("sslmode" -> "prefer", "sslfactory" -> classOf[SqlTlsPgPreferFactory].getName)
       case (_, SqlTlsMode.Verify) =>
         testTrust match {
           case None => Map("sslMode" -> "VERIFY_IDENTITY", "fallbackToSystemTrustStore" -> "true")

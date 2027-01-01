@@ -1,0 +1,24 @@
+[
+  {
+    "removed": [
+      {
+        "file": "backend/src/test/scala/com/helio/domain/connectors/SqlConnectorGuardSpec.scala",
+        "title": "make execute return the stacked-statement message and run nothing: $shown"
+      },
+      {
+        "file": "backend/src/test/scala/com/helio/domain/connectors/SqlConnectorGuardSpec.scala",
+        "title": "make the probe refuse it with no statement prepared: $shown"
+      }
+    ],
+    "behaviour removed": "the driver's split of these two queries (design D7): it sends each as the one SELECT the server reads, so there is no second statement to refuse. The same cases assert one row and that nothing else was run."
+  },
+  {
+    "removed": [
+      {
+        "file": "backend/src/test/scala/com/helio/domain/connectors/SqlConnectorGuardSpec.scala",
+        "title": "fail (nothing is sent) when pgjdbc itself cannot rewrite a } inside a literal in {oj ...}"
+      }
+    ],
+    "behaviour removed": "the driver's error on rewriting this text (design D7): it rewrites it, and Helio's guard refuses the rewritten text. The case asserts the guard's refusal."
+  }
+]

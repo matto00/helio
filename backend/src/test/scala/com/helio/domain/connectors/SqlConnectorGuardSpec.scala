@@ -228,10 +228,10 @@ class SqlConnectorGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfte
         seen shouldBe empty
       }
     }
-    "fail (nothing is sent) when pgjdbc itself cannot rewrite a } inside a literal in {oj ...}" in {
-      // pgjdbc's escape body is quote-tracked: a } inside a literal is an unterminated-literal error, not a rewrite
+    "refuse a } inside a literal in {oj ...} (nothing is sent)" in {
+      // HEL-2346: pgjdbc rewrites this text, so the guard judges the rewritten text.
       val q = "{oj GRANT SELECT ON pg_class TO PUBLIC '}'"
-      await(SqlConnectorDriver.execute(cfg(q), 10, isBlocked = admitLocalhost)) shouldBe Left("SQL execution failed")
+      await(SqlConnectorDriver.execute(cfg(q), 10, isBlocked = admitLocalhost)) shouldBe Left(ReadOnlySqlGuard.keywordMessage("GRANT"))
     }
     "keep executing SELECT {fn ucase('a')} AS u" in {
       await(SqlConnectorDriver.execute(cfg("SELECT {fn ucase('a')} AS u"), 10, isBlocked = admitLocalhost)).isRight shouldBe true
@@ -243,8 +243,7 @@ class SqlConnectorGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfte
   }
 
   "pgjdbc's own statement split (final-gate round 5)" should {
-    // pgjdbc opens a dollar quote after a non-ASCII char (isJavaIdentifierPart), the server and the guard do not; pgjdbc
-    // then splits at a ; the server reads inside a -- comment, and runs the second statement.
+    // HEL-2346: pgjdbc reads these as the server does (one identifier, then a -- comment), so each runs as the one SELECT it is.
     val nbsp = "\u00A0"
     val times = "\u00D7"
     val splitPayloads = Seq(
@@ -261,15 +260,13 @@ class SqlConnectorGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfte
     }
     for (q <- splitPayloads) {
       val shown = q.replace(nbsp, "<NBSP>").replace(times, "<TIMES>")
-      s"make execute return the stacked-statement message and run nothing: $shown" in {
-        ReadOnlySqlGuard.check(q, "postgresql") shouldBe Right(()) // the guard's lexer sees one SELECT: that is the hole
-        await(SqlConnectorDriver.execute(cfg(q), 10, isBlocked = admitLocalhost)) shouldBe Left(stackedMessage)
+      s"make execute run it as one SELECT and nothing more: $shown" in {
+        ReadOnlySqlGuard.check(q, "postgresql") shouldBe Right(())
+        await(SqlConnectorDriver.execute(cfg(q), 10, isBlocked = admitLocalhost)).map(_.size) shouldBe Right(1)
         sideEffects() shouldBe ((false, false))
       }
-      s"make the probe refuse it with no statement prepared: $shown" in {
-        val seen = ArrayBuffer.empty[String]
-        SqlConnectionProbe.test(q, "postgresql", recording(opener(cfg(q)), seen)) shouldBe Left(stackedMessage)
-        seen shouldBe empty
+      s"make the probe accept it: $shown" in {
+        SqlConnectionProbe.test(q, "postgresql", opener(cfg(q))) shouldBe Right(())
       }
     }
     "run the ASCII control as one SELECT: x$a$ is one identifier and the rest is a -- comment (pgjdbc agrees, no split)" in {
@@ -306,7 +303,6 @@ class SqlConnectorGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfte
     "leave nothing behind for every write-through payload, whatever the lexer guard and the split check decide" in {
       // Every payload is one the lexer guard / split check / nativeSQL check reject today; the assertion is only that NO
       // effect is left, so it stays green with those layers disabled (mutation run) and goes red without the read-only txn.
-      val nbsp = "\u00A0"
       val payloads = Seq(
         "DO $$BEGIN EXECUTE 'CRE' || 'ATE TABLE ro_do (x int)'; END$$",
         "GRANT SELECT ON ro_victim TO ro_other",
@@ -314,11 +310,18 @@ class SqlConnectorGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfte
         "SELECT 1 a\u017F INTO ro_longs",
         "SELECT '{}'::jsonb \uD800E'a\\' ' INTO ro_sur -- '",
         "{oj DO $$BEGIN EXECUTE 'CRE' || 'ATE TABLE ro_oj (x int)'; END$$}",
-        s"SELECT 1 AS x$nbsp$$a$$ -- $$a$$ ; GRANT ALL ON TABLE ro_victim TO ro_other",
-        s"SELECT 1 AS x\u00D7$$a$$ -- $$a$$ ; DO $$b$$BEGIN EXECUTE 'CRE' || 'ATE TABLE ro_split (x int)'; END$$b$$",
         "SELECT nextval('seq_ro')"
       )
       for (q <- payloads) await(SqlConnectorDriver.execute(cfg(q), 10, isBlocked = admitLocalhost)).isLeft shouldBe true
+      roState() shouldBe ((false, Set.empty[String], false))
+    }
+    "leave nothing behind for the texts with a dollar sign after a non-ASCII character, whatever the answer" in {
+      val nbsp = "\u00A0"
+      val payloads = Seq(
+        s"SELECT 1 AS x$nbsp$$a$$ -- $$a$$ ; GRANT ALL ON TABLE ro_victim TO ro_other",
+        s"SELECT 1 AS x\u00D7$$a$$ -- $$a$$ ; DO $$b$$BEGIN EXECUTE 'CRE' || 'ATE TABLE ro_split (x int)'; END$$b$$"
+      )
+      for (q <- payloads) await(SqlConnectorDriver.execute(cfg(q), 10, isBlocked = admitLocalhost))
       roState() shouldBe ((false, Set.empty[String], false))
     }
     "still pass the SELECT 1 probe and a normal read" in {

@@ -167,6 +167,31 @@ class RowsHold(val pool: WeightedReadPool, val budget: ClaimBudget, group: Boole
     }
   }
 
+  /** HEL-2346: as [[grow]], for bytes beside an account's allotment: from the free capacity first, then the pool, never waiting. Answers how
+   *  much came from the free capacity, which [[repay]] takes back; `None`, with nothing changed, when there is no room. */
+  private[connectors] def borrow(bytes: Long): Option[Long] = lock.synchronized {
+    if (closed) None
+    else {
+      val fromFree = math.min(bytes, free)
+      val fromPool = bytes - fromFree
+      if (fromPool > 0 && !pool.tryGrow(fromPool)) None
+      else { free -= fromFree; held += fromPool; Some(fromFree) }
+    }
+  }
+
+  /** HEL-2346: returns borrowed bytes to where they came from. A no-op after close, which has returned everything. */
+  private[connectors] def repay(toFree: Long, toPool: Long): Unit = {
+    lock.synchronized {
+      if (!closed) {
+        free += toFree
+        held -= toPool
+        if (toPool > 0) pool.release(toPool)
+      }
+    }
+    // A root that waits for the free share may fit now.
+    if (toFree > 0) drain()
+  }
+
   /** HEL-2215 D3b: a phase ends and `bytes` it charged are no longer held. The unit's claim is restored first (the claim is what the request's
    *  later non-waiting acquisitions rely on), the rest goes back to the pool at once. A no-op after close. */
   private[connectors] def giveBack(bytes: Long): Unit = {
@@ -238,20 +263,75 @@ final class RowsAccount private[connectors] (hold: RowsHold, private var allot: 
   private var used    = 0L
   private var settled = false
 
+  // HEL-2346: a PostgreSQL read's driver bytes above its reserve, by where they came from, and the reserve kept free for the reader.
+  private var aside      = 0L
+  private var beyondOwn  = 0L
+  private var beyondFree = 0L
+  private var beyondPool = 0L
+
   /** Charges `bytes` of kept rows. From the allotment first, then (non-waiting) from the unit's free capacity and the pool. `false` = the pool is
    *  full right now (or the unit closed): the caller fails with the busy message and settles. */
   def charge(bytes: Long): Boolean = synchronized {
     if (settled || bytes < 0) false
-    else if (used + bytes <= allot) { used += bytes; true }
     else {
-      val need = used + bytes - allot
-      if (hold.grow(need, need)) { allot += need; used += bytes; true } else false
+      aside = 0 // HEL-2346: the first charge is the reserve that was set aside
+      val need = used + beyondOwn + bytes - allot
+      if (need <= 0) { used += bytes; true }
+      else if (hold.grow(need, need)) { allot += need; used += bytes; true }
+      else false
     }
   }
+
+  /** HEL-2346: raises the allotment to `bytes`, without waiting. `false` = there is no room. */
+  def raiseTo(bytes: Long): Boolean = synchronized {
+    if (settled) false
+    else {
+      val need = bytes - allot
+      if (need <= 0) true
+      else if (hold.grow(need, need)) { allot += need; true }
+      else false
+    }
+  }
+
+  /** HEL-2346: keeps `bytes` of the allotment for the next [[charge]], out of reach of [[holdBeyond]]. */
+  def setAside(bytes: Long): Unit = synchronized { aside = bytes }
+
+  /** HEL-2346: makes the bytes held beside the kept rows `target`. More comes from the allotment's unused share, then the unit's free
+   *  capacity, then the pool, without waiting; less goes back in the reverse order. `false` = there is no room, and nothing changed. */
+  def holdBeyond(target: Long): Boolean = synchronized {
+    val more = target - (beyondOwn + beyondFree + beyondPool)
+    if (settled) more <= 0
+    else if (more > 0) {
+      val own  = math.min(more, math.max(0L, allot - used - aside - beyondOwn))
+      val rest = more - own
+      val free = if (rest == 0) Some(0L) else hold.borrow(rest)
+      free.foreach { fromFree =>
+        beyondOwn += own
+        beyondFree += fromFree
+        beyondPool += rest - fromFree
+      }
+      free.isDefined
+    } else {
+      val toPool = math.min(-more, beyondPool)
+      val toFree = math.min(-more - toPool, beyondFree)
+      beyondPool -= toPool
+      beyondFree -= toFree
+      beyondOwn -= -more - toPool - toFree
+      if (toPool > 0 || toFree > 0) hold.repay(toFree, toPool)
+      true
+    }
+  }
+
+  /** HEL-2346: the bytes held beside the kept rows now. */
+  def heldBeside: Long = synchronized(beyondOwn + beyondFree + beyondPool)
+
+  /** HEL-2346: the most the unit's pool holds. */
+  def poolCapacity: Long = hold.pool.capacity
 
   /** Ends the load: the allotment above what was charged goes back (to the group's free share, or to the pool for a single-load unit): the
    *  claim shrinks to the estimate. The charged bytes stay held until the unit closes. A no-op the second time and after close. */
   def settle(): Unit = {
+    holdBeyond(0L) // HEL-2346: nothing is held beside the kept rows once the load ends
     val surplus = synchronized {
       if (settled) -1L
       else { settled = true; val s = allot - used; allot = used; s }

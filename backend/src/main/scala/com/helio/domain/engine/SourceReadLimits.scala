@@ -273,7 +273,7 @@ object SourceReadLimits {
   /** D2a: the whole-read deadline in seconds (also the statement's query timeout). */
   val SqlReadTimeoutSeconds: Int = 30
 
-  /** D2: pgjdbc `maxResultBuffer`, the bytes one fetch batch may hold (per batch, never a percentage). */
+  /** D2: the cell bytes one PostgreSQL fetch batch may hold (per batch, never a percentage), checked by `PgAnswerStream`. */
   val SqlFetchBufferBytes: Long = 32L * Mb
 
   /** D3: Connector/J `maxAllowedPacket`, the largest mysql row; must stay below 16 MiB - 1 (a spec asserts it). */

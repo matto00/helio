@@ -161,8 +161,8 @@ class SqlRowReaderSpec extends AnyWordSpec with Matchers {
       fake.events should not contain "setFetchSize:500"
     }
 
-    "carry maxResultBuffer on PostgreSQL and a maxAllowedPacket below 16 MiB - 1 on mysql" in {
-      SqlConnectorDriver.connectionProperties(cfg("postgresql")).getProperty("maxResultBuffer") shouldBe (32L * 1024 * 1024).toString
+    "leave maxResultBuffer unset on PostgreSQL and set a maxAllowedPacket below 16 MiB - 1 on mysql" in {
+      SqlConnectorDriver.connectionProperties(cfg("postgresql")).getProperty("maxResultBuffer") shouldBe null
       val packet = SqlConnectorDriver.connectionProperties(cfg("mysql")).getProperty("maxAllowedPacket").toLong
       packet shouldBe 8L * 1024 * 1024
       packet should be < (16L * 1024 * 1024 - 1)
