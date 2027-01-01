@@ -12,7 +12,7 @@ import com.helio.api.routes.auth._
 import com.helio.domain.model.ConnectorId
 import com.helio.infrastructure.email.EmailSender
 import com.helio.services.agents.{AgentMemoryService, AgentPreferencesService}
-import com.helio.services.alerts.{AlertEventService, AlertRuleService}
+import com.helio.services.alerts.{AlertEventService, AlertInboxService, AlertRuleService}
 import com.helio.services.auth.{ApiTokenService, BetaAccessService, ChatAccessService, McpRefreshFamilyService, PermissionService, PipelinePermissionService}
 import com.helio.services.assistant.{AssistantConversationService, AssistantModelPolicy, AssistantService, RepositorySavedHostLookup, SavedHostLookup}
 import com.helio.services.ask.{AskAccess, AskDataService, AskReads}
@@ -26,7 +26,7 @@ import com.helio.services.hooks.HookTriggerService
 import com.helio.services.patchsets.{RefinementGrounding, RefinementService}
 import com.helio.services.workspace.{WorkspaceContextService, WorkspaceSearchService, WorkspaceTeardownService}
 import com.helio.infrastructure.persistence.agents.{AgentMemoryRepository, AgentPreferencesRepository}
-import com.helio.infrastructure.persistence.alerts.{AlertEventRepository, AlertRuleRepository}
+import com.helio.infrastructure.persistence.alerts.{AlertEventRepository, AlertInboxRepository, AlertRuleRepository}
 import com.helio.infrastructure.persistence.auth.{ApiTokenRepository, InviteCodeRepository, McpRefreshFamilyRepository, ResourcePermissionRepository, UserRepository}
 import com.helio.infrastructure.persistence.assistant.{AssistantConversationRepository, AssistantDailyUsageRepository, AssistantProposalOutcomeRepository}
 import com.helio.infrastructure.persistence.proposals.AuthoringConversationRepository
@@ -115,6 +115,8 @@ private[api] final class ApiRoutesServiceWiring(
   // HEL-455: same optional-wiring pattern — fixtures that don't pass an
   // AlertEventRepository simply don't get the /api/alerts routes.
   private[api] val alertEventServiceOpt        = Option(alertEventRepo).map(new AlertEventService(_))
+  // HEL-517: needs only `dbContext` (required), so `/api/alert-inbox` is mounted unconditionally.
+  private[api] val alertInboxService           = new AlertInboxService(new AlertInboxRepository(dbContext))
   // HEL-414: same optional-wiring pattern — fixtures that don't pass a
   // PipelineScheduleRepository simply don't get the
   // /api/pipelines/:id/schedule routes.

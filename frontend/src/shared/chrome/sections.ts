@@ -109,6 +109,13 @@ export const sections: SectionEntry[] = [
   // own label instead of sharing the pre-registry default fallback, which
   // used to silently mislabel all three "Dashboards". This is the deliberate,
   // intended label change the ticket calls for.
+  // HEL-517: the alert inbox. Not a registry nav entry: the rail foot's bell and the phone Me tab lead to it.
+  {
+    path: "/alerts",
+    pickerId: "other",
+    label: "Alerts",
+    showInNav: false,
+  },
   {
     path: "/settings",
     pickerId: "other",

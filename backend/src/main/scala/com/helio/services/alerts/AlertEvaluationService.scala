@@ -2,8 +2,9 @@ package com.helio.services.alerts
 
 import com.helio.domain.engine.PipelineRowJson
 import com.helio.domain.model._
-import com.helio.infrastructure.persistence.alerts.{AlertEventRepository, AlertRuleRepository}
+import com.helio.infrastructure.persistence.alerts.{AlertEventRepository, AlertRuleRepository, FiringOutcome}
 import com.helio.infrastructure.persistence.pipelines.OutputHistoryRepository
+import com.helio.services.alerts.delivery.{AlertDeliveryDispatcher, AlertNotification}
 import org.slf4j.LoggerFactory
 import spray.json._
 import spray.json.DefaultJsonProtocol._
@@ -30,7 +31,9 @@ import scala.util.control.NonFatal
 final class AlertEvaluationService(
     alertRuleRepo: AlertRuleRepository,
     alertEventRepo: AlertEventRepository,
-    outputHistoryRepo: OutputHistoryRepository = null
+    outputHistoryRepo: OutputHistoryRepository = null,
+    // HEL-517: told once per newly fired alert, after it is stored; never waited for.
+    delivery: AlertDeliveryDispatcher = AlertDeliveryDispatcher.none
 )(implicit ec: ExecutionContext) {
 
   private val log = LoggerFactory.getLogger(getClass)
@@ -185,12 +188,14 @@ final class AlertEvaluationService(
     if (breached)
         alertEventRepo
           .upsertFiringInternal(rule.id, rule.ownerId, rule.targetOutputId, eventValue, triggeringRunId, rule.severity)
-          .map { event =>
+          .map { case FiringOutcome(event, newlyFired) =>
             log.info(
               "AlertEvaluationService: rule={} event={} state={} severity={} outputId={} triggeringRunId={}",
               rule.id.value, event.id.value, AlertEventState.asString(event.state),
               Severity.asString(event.severity), rule.targetOutputId.value, triggeringRunId.getOrElse("none")
             )
+            // A new event and an ended snooze both leave the time of this firing in `lastEvaluatedAt`.
+            if (newlyFired) delivery.newlyFired(AlertNotification(event, rule, event.lastEvaluatedAt))
           }
     else
         alertEventRepo.resolveInternal(rule.id).map {

@@ -27,6 +27,15 @@ export function outputServiceMock() {
   };
 }
 
+export function alertsServiceMock() {
+  return {
+    ...jest.requireActual("../../features/alerts/services/alertsService"),
+    fetchAlertStatus: jest.fn(() =>
+      Promise.reject(new Error("fetchAlertStatus: unmocked request stubbed (HEL-1600)")),
+    ),
+  };
+}
+
 export function connectorEntityServiceMock() {
   return {
     ...jest.requireActual("../../features/connectors/services/connectorEntityService"),

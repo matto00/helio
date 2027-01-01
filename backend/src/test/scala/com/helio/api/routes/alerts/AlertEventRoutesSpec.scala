@@ -129,7 +129,7 @@ class AlertEventRoutesSpec
     val event = await(alertEventRepo.upsertFiringInternal(
       rule.id, UserId(ownerId), output, JsNumber(10), Some("run-1"), Severity.Warning
     ))
-    event.id.value
+    event.event.id.value
   }
 
 

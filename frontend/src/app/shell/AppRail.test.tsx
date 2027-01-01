@@ -1,5 +1,6 @@
-import { fireEvent, screen, within } from "@testing-library/react";
+import { act, fireEvent, screen, within } from "@testing-library/react";
 
+import { unreadReported } from "../../features/alerts/state/alertInboxSlice";
 import { renderWithStore } from "../../test/renderWithStore";
 import type { User } from "../../features/auth/types/user";
 import { AppRail } from "./AppRail";
@@ -33,6 +34,24 @@ function renderRail(
 }
 
 describe("AppRail", () => {
+  it("has the alerts bell above Settings, with the unread count in its name and pill", () => {
+    const { store } = renderRail("/alerts");
+    const bell = screen.getByRole("link", { name: "Alerts" });
+    expect(bell.nextElementSibling).toBe(screen.getByRole("link", { name: "Settings" }));
+    expect(bell).toHaveAttribute("href", "/alerts");
+    expect(bell).toHaveAttribute("aria-current", "page");
+    expect(bell.querySelector(".unread-count")).toBeNull();
+    act(() => {
+      store.dispatch(unreadReported(3));
+    });
+    expect(bell).toHaveAccessibleName("Alerts, 3 unread");
+    expect(bell.querySelector(".unread-count")).toHaveTextContent("3");
+    act(() => {
+      store.dispatch(unreadReported(140));
+    });
+    expect(bell.querySelector(".unread-count")).toHaveTextContent("99+");
+  });
+
   it("renders Home then the five sections, each a link with an accessible name and a tooltip", () => {
     renderRail("/home");
     const nav = screen.getByRole("navigation", { name: "Main navigation" });

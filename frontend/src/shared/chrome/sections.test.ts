@@ -29,6 +29,7 @@ describe("sections registry", () => {
     { path: "/pipelines", label: "Data Pipelines", pickerId: "pipelines", showInNav: true },
     { path: "/connectors", label: "Connectors", pickerId: "other", showInNav: true },
     { path: "/chat", label: "Assistant", pickerId: "chat", showInNav: true },
+    { path: "/alerts", label: "Alerts", pickerId: "other", showInNav: false },
     { path: "/settings", label: "Settings", pickerId: "other", showInNav: false },
     { path: "/admin/usage", label: "Usage", pickerId: "other", showInNav: false },
     // HEL-2043 D10: no `/proposals/review` entry here, it is DEV-only (sections.devOnly.test.ts).

@@ -8,6 +8,7 @@ import {
 import {
   attachContextApiCounter,
   MAX_WINDOW_TARGET,
+  MAX_WINDOW_WITH_BACKGROUND,
   type ContextApiCounter,
 } from "./apiRequestCounter";
 import { currentUserId, registerUser } from "./auth";
@@ -191,7 +192,9 @@ export class FormStack {
     }
     const over = this.actors().filter((a) => {
       const r = a.counted.counter.report();
-      return r.maxWindow > MAX_WINDOW_TARGET || r.count429 > 0;
+      const overBudget =
+        r.maxWindow > MAX_WINDOW_TARGET || r.maxWindowWithBackground > MAX_WINDOW_WITH_BACKGROUND;
+      return overBudget || r.count429 > 0;
     });
     expect(
       over.map((a) => `${a.label}: ${a.counted.counter.describe()}`),

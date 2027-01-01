@@ -26,6 +26,7 @@ object CspRoutePatterns {
     "/forgot-password",
     "/connect/mcp",
     "/home",
+    "/alerts",
     "/dashboards",
     "/dashboards/:id",
     "/sources",

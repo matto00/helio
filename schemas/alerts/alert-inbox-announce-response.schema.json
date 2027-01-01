@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/alerts/alert-inbox-announce-response.schema.json",
+  "title": "AlertInboxAnnounceResponse",
+  "description": "POST /api/alert-inbox/announce: the alerts handed to this caller only. `severity` is the highest of them (absent when count is 0); `ruleName` is present when count is 1.",
+  "type": "object",
+  "properties": {
+    "count": { "type": "integer", "minimum": 0 },
+    "severity": { "type": "string", "enum": ["info", "warning", "critical"] },
+    "ruleName": { "type": "string" }
+  },
+  "required": ["count"],
+  "additionalProperties": false
+}

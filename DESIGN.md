@@ -697,7 +697,8 @@ detection) **+ [judgment]**
 Utilities in `theme.css`: **`.page-title`** (a section page's `<h1>` —
 `--font-heading` at `--text-2xl`, `--weight-semibold`; do not re-derive it
 per page, which is how `SettingsPage` and `ConnectorsPage` drifted apart).
-`.page-title` and `PageHeader` remain the Settings page title (Sources,
+The pages reached from the user menu (Settings, Usage, Alerts) use
+`.page-title` and `PageHeader` for their title (Sources,
 Pipelines and Connectors no longer draw an in-page title: the shell's visually
 hidden per-route heading names them); do not remove or restyle them ahead of the
 shell tickets (§9) ·
@@ -1152,7 +1153,11 @@ DESIGN.md edit".
   reachable when the context list is collapsed. Icon-only: every item has a
   tooltip (`title`) and an `aria-label` (§5). Order: the logo mark, **Home**,
   Dashboards, Data Sources, Data Pipelines, Connectors, Assistant, then at the
-  foot Settings and the user avatar menu. The active item is an
+  foot **Alerts**, Settings and the user avatar menu. Alerts (HEL-517) carries
+  the unread count as a pill (`UnreadCount`) and in its name ("Alerts, 3
+  unread"). The pill is neutral (`--app-text` ground, `--app-bg` text, at most
+  "99+"), like the changed dot: never the accent, never an intent colour. The
+  active item is an
   `--app-accent-dim` wash with an accent icon (`--app-accent-text`, the
   contrast-guaranteed accent-as-text token) and carries `aria-current="page"`;
   the wash is the sliding `.motion-indicator` (`useIndicatorSlide`, §10).
@@ -1727,8 +1732,11 @@ remove it). Binding target for HEL-1582 (pipelines on mobile) and HEL-1583
   Pipelines, Me** (`phoneNavTabs` in `shared/chrome/navDestinations.ts`; the
   desktop rail is unchanged). Data covers `/sources` and `/connectors` (a
   "Sources | Connectors" link row on both pages makes Connectors reachable); Me
-  is a menu button (the user menu: Settings, Usage for owners, Getting started,
-  Sign out; `aria-current="true"` on `/settings` and `/admin/usage`). Assistant
+  is a menu button (the user menu: Alerts (HEL-517, phone only), Settings, Usage
+  for owners, Getting started, Sign out; `aria-current="true"` on `/alerts`,
+  `/settings` and `/admin/usage`). Unread alerts show as the neutral count pill
+  (§9) on the Me icon and on the Alerts row, and the tab's name gains them
+  ("Me, 3 unread alerts"). There is no sixth tab. Assistant
   leaves the nav: the header's "Open assistant" button opens it, and for
   non-free tiers the overlay's "Browse all conversations" link reaches `/chat`.
   Exactly one tab is current on any route that belongs to a tab, none on

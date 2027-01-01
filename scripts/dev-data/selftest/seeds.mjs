@@ -105,6 +105,8 @@ export function seeder(cluster, db) {
         last_evaluated_at: now,
         target_output_id: output,
       });
+      // HEL-517: its inbox entry (no `id` column: the event id is the key).
+      add("alert_inbox_entries", { alert_event_id: event, owner_id: owner, delivered_at: now });
       return { rule, event };
     },
     datasetRow(source, panel = null, user = null, seq = 1) {

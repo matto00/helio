@@ -112,6 +112,8 @@ class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     "alert_rules" -> None,
     // V61 — alert_events, direct owner (HEL-455)
     "alert_events" -> None,
+    // V181 — alert_inbox_entries, direct owner (HEL-517)
+    "alert_inbox_entries" -> None,
     // V62 — pipeline_schedules, indirect owner via pipeline_id -> pipelines (HEL-414)
     "pipeline_schedules" -> None,
     // V77 — authoring_conversations, direct owner (HEL-397)

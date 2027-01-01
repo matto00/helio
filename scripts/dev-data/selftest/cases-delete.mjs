@@ -337,6 +337,7 @@ export function deleteCases(context) {
       await deleted("pipeline", pipeline.id);
       assert.equal(count(cluster, DB, "alert_rules", "id", rule), 0);
       assert.equal(count(cluster, DB, "alert_events", "id", event), 0);
+      assert.equal(count(cluster, DB, "alert_inbox_entries", "alert_event_id", event), 0);
     });
   });
 

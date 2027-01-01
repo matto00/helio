@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import type { Location } from "react-router-dom";
 
+import { useAlertInboxMonitor } from "../features/alerts/hooks/useAlertInboxMonitor";
 import { fetchDashboards } from "../features/dashboards/state/dashboardsSlice";
 import { fetchPanels } from "../features/panels/state/panelsSlice";
 import { panelsSettledFor } from "../features/panels/state/panelsSettled";
@@ -76,6 +77,9 @@ export function useAppShellLifecycle({
   const pickerSelection = usePickerSelection(location.pathname);
 
   const saveStateContextValue = useSaveStateRegistry();
+
+  // HEL-517: the unread alert count and the one-time message, for as long as the shell is open.
+  useAlertInboxMonitor();
 
   // F-019: most routes render no page-level heading and `document.title`
   // never changed on navigation. The visible per-route heading itself lives

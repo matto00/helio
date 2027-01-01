@@ -16,6 +16,7 @@ three columns and the `| Table | Column | ON DELETE |` header exactly.
 | `agent_memory`                 | `owner_id`             | CASCADE   |
 | `agent_preferences`            | `user_id`              | CASCADE   |
 | `alert_events`                 | `owner_id`             | NO ACTION |
+| `alert_inbox_entries`          | `owner_id`             | CASCADE   |
 | `alert_rules`                  | `owner_id`             | NO ACTION |
 | `api_tokens`                   | `user_id`              | CASCADE   |
 | `assistant_conversations`      | `owner_id`             | NO ACTION |
@@ -69,6 +70,7 @@ three columns and the `| Table | Column | ON DELETE |` header exactly.
 | ----------------------------------------------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `mcp_refresh_families.api_token_id`                         | `api_tokens(id)`, `ON DELETE CASCADE`             | Revoking a connector PAT (or the refresh-reuse path, which deletes it) deletes every refresh family it backs.                                                                                            |
 | `pipeline_runs.triggered_by_token_id`                       | `api_tokens(id)`, `ON DELETE SET NULL`            | The user's tokens cascade away; the run keeps its row with the token id cleared.                                                                                                                         |
+| `alert_inbox_entries.alert_event_id`                        | `alert_events(id)`, `ON DELETE CASCADE`           | The inbox entry goes with its alert event, and with the user directly (HEL-517). Nothing alert-inbox-specific is needed for account deletion (HEL-562).                                                  |
 | `connectors.credential_id`                                  | `connector_credentials(id)`, `ON DELETE RESTRICT` | Both `connectors` and `connector_credentials` cascade from `users`. RESTRICT is checked immediately rather than at end of statement, so the outcome depends on which RI trigger fires first (see below). |
 | `google_sheets_grants.refresh_credential_id`                | `connector_credentials(id)`, `ON DELETE CASCADE`  | The grant goes with its refresh credential, and with the user directly (HEL-492); `access_credential_id` is `ON DELETE SET NULL`.                                                                        |
 | `twitch_grants.refresh_credential_id`                       | `connector_credentials(id)`, `ON DELETE SET NULL` | As `access_credential_id` (HEL-2257). The grant row goes with the user directly; nothing Twitch-specific is needed for account deletion (HEL-562).                                                       |

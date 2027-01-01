@@ -3,6 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 
+import { alertInboxReducer } from "../features/alerts/state/alertInboxSlice";
 import { assistantConversationsReducer } from "../features/assistant/state/assistantConversationsSlice";
 import { authReducer } from "../features/auth/state/authSlice";
 import { connectorsReducer } from "../features/connectors/state/connectorsSlice";
@@ -29,6 +30,9 @@ import { App } from "./App";
 
 jest.mock("../features/folders/services/resourceFolderService", () =>
   require("./test/AppMockFactories").resourceFolderServiceMock(),
+);
+jest.mock("../features/alerts/services/alertsService", () =>
+  require("./test/AppMockFactories").alertsServiceMock(),
 );
 jest.mock("../features/dashboards/services/dashboardFolderService", () => ({
   fetchDashboardFolders: jest.fn().mockResolvedValue({ folders: [], assignments: [] }),
@@ -76,6 +80,7 @@ function renderShell(
 ) {
   const store = configureStore({
     reducer: {
+      alertInbox: alertInboxReducer,
       assistantConversations: assistantConversationsReducer,
       auth: authReducer,
       connectors: connectorsReducer,

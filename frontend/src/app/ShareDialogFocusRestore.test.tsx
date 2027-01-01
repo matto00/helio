@@ -13,6 +13,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 
+import { alertInboxReducer } from "../features/alerts/state/alertInboxSlice";
 import { assistantConversationsReducer } from "../features/assistant/state/assistantConversationsSlice";
 import { authReducer } from "../features/auth/state/authSlice";
 import { dashboardFoldersReducer } from "../features/dashboards/state/dashboardFoldersSlice";
@@ -40,6 +41,9 @@ import { OverlayProvider } from "../shared/chrome/OverlayProvider";
 import { ThemeProvider } from "../theme/ThemeProvider";
 import { App } from "./App";
 
+jest.mock("../features/alerts/services/alertsService", () =>
+  require("./test/AppMockFactories").alertsServiceMock(),
+);
 jest.mock("../features/dashboards/services/dashboardFolderService", () => ({
   fetchDashboardFolders: jest.fn().mockResolvedValue({ folders: [], assignments: [] }),
   createDashboardFolder: jest.fn(),
@@ -103,6 +107,7 @@ const listShareTokensMock = jest.mocked(listShareTokens);
 function renderApp() {
   const store = configureStore({
     reducer: {
+      alertInbox: alertInboxReducer,
       assistantConversations: assistantConversationsReducer,
       auth: authReducer,
       dashboardFolders: dashboardFoldersReducer,

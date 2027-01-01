@@ -12,6 +12,10 @@ import java.time.Instant
 import java.util.UUID
 import scala.concurrent.{ExecutionContext, Future}
 
+/** What a firing upsert did: the event as stored, and whether the alert newly fired (a new event, or a snooze that had
+ *  ended). A re-fire of an active alert is not new. */
+final case class FiringOutcome(event: AlertEvent, newlyFired: Boolean)
+
 /** Owner-scoped Slick repository for `/api/alerts` (HEL-455), plus a
  *  privileged upsert path for the (not-yet-built) evaluation engine. `value`
  *  is stored as JSONB, mapped opaquely to a `String` at the Slick layer
@@ -138,7 +142,11 @@ class AlertEventRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
    *  with `ReFire` and persist the result unconditionally — the state
    *  machine (not this method) decides whether `state` stays put or flips
    *  `snoozed -> firing`. If no active row exists, insert a new `firing`
-   *  row. */
+   *  row.
+   *
+   *  HEL-517: the rule is locked for the transaction, so concurrent evaluations
+   *  leave one active event, and a newly fired alert gets its inbox entry in the
+   *  same transaction. */
   def upsertFiringInternal(
       ruleId: AlertRuleId,
       ownerId: UserId,
@@ -146,14 +154,15 @@ class AlertEventRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
       value: JsValue,
       pipelineRunId: Option[String],
       severity: Severity
-  ): Future[AlertEvent] = {
-    val dbio: DBIO[AlertEvent] =
+  ): Future[FiringOutcome] = {
+    val upsert: DBIO[FiringOutcome] =
       table.filter(r => r.alertRuleId === ruleId.value && r.state =!= "resolved").result.headOption.flatMap {
         case Some(row) =>
           val existing = rowToDomain(row)
           AlertEventStateMachine.transition(existing, AlertEventAction.ReFire(value, severity, pipelineRunId)) match {
             case Right(updated) =>
-              updateAction(updated).map(_ => updated)
+              val snoozeEnded = existing.state == AlertEventState.Snoozed && updated.state == AlertEventState.Firing
+              updateAction(updated).map(_ => FiringOutcome(updated, snoozeEnded))
             case Left(err) =>
               // Unreachable in practice: `transition` accepts ReFire from every
               // active (non-resolved) state (design.md), and `existing` was
@@ -179,10 +188,22 @@ class AlertEventRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
             acknowledgedAt   = None,
             snoozedUntil     = None
           )
-          (table += domainToRow(newEvent)).map(_ => newEvent)
+          (table += domainToRow(newEvent)).map(_ => FiringOutcome(newEvent, newlyFired = true))
       }
+    val dbio = for {
+      _       <- lockRule(ruleId)
+      outcome <- upsert
+      _       <- if (outcome.newlyFired) AlertInboxEntries.recordAction(outcome.event) else DBIO.successful(())
+    } yield outcome
     ctx.withSystemContext(dbio)
   }
+
+  /** One evaluation of a rule at a time, on every instance, until the transaction ends. The run awaits this, so no lock
+   *  wait in the transaction may be long: running out of time is a failure of this rule's evaluation only. */
+  private def lockRule(ruleId: AlertRuleId): DBIO[Unit] =
+    sqlu"SET LOCAL lock_timeout = '3s'"
+      .andThen(sql"SELECT pg_advisory_xact_lock(hashtext(${"alert-rule:" + ruleId.value}))::text".as[String])
+      .map(_ => ())
 
   /** Privileged internal resolve — no ACL check, RLS-bypassing via the
    *  privileged pool.
@@ -227,7 +248,7 @@ class AlertEventRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
               }
           }
       }
-    ctx.withSystemContext(dbio)
+    ctx.withSystemContext(lockRule(ruleId).andThen(dbio))
   }
 
   /** Writes every field `transition`/`ReFire` can mutate. Never called with

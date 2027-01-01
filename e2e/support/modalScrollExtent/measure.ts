@@ -1,5 +1,9 @@
 import { expect, type Locator } from "@playwright/test";
-import { attachApiRequestCounter, MAX_WINDOW_TARGET } from "../apiRequestCounter";
+import {
+  attachApiRequestCounter,
+  MAX_WINDOW_TARGET,
+  MAX_WINDOW_WITH_BACKGROUND,
+} from "../apiRequestCounter";
 import { EPS } from "./seed";
 
 interface Geometry {
@@ -142,4 +146,5 @@ export async function expectUnderRateLimit(
   console.log(`[HEL-1774 api] ${label} ${counter.describe()}`);
   expect(r.count429, `${label}: ${counter.describe()}`).toBe(0);
   expect(r.maxWindow, `${label}: ${counter.describe()}`).toBeLessThanOrEqual(MAX_WINDOW_TARGET);
+  expect(r.maxWindowWithBackground, label).toBeLessThanOrEqual(MAX_WINDOW_WITH_BACKGROUND);
 }

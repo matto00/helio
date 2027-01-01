@@ -97,6 +97,20 @@
   flex-shrink: 0;
 }
 
+/* HEL-517: the unread alert count, above the Me icon's top right corner and out of the layout, so no tab moves. It
+   ends just below the icon's top edge: over the outer ring's corner only, and above the label. */
+.bottom-nav__icon-slot {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.bottom-nav__count {
+  position: absolute;
+  bottom: calc(100% - var(--space-1));
+  left: calc(100% - var(--space-2));
+}
+
 /* The tab's material lozenge (HEL-774) — nested inside the capsule, behind the icon and (when active) its label,
  * not the whole tab. This carrier element is REQUIRED: Lucide's <svg> emits width="22"/height="22" as presentation
  * attributes, and theme.css's global `* { box-sizing: border-box }` then resolves padding+border inward from that

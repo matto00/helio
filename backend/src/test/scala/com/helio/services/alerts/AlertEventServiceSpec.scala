@@ -119,7 +119,7 @@ class AlertEventServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfte
       ),
       user
     ))
-    await(alertEventRepo.upsertFiringInternal(rule.id, ownerId, output, JsNumber(10), Some("run-1"), Severity.Warning))
+    await(alertEventRepo.upsertFiringInternal(rule.id, ownerId, output, JsNumber(10), Some("run-1"), Severity.Warning)).event
   }
 
   "AlertEventService.acknowledge" should {

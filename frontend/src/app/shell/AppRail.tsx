@@ -1,10 +1,13 @@
-import { PanelLeftOpen, Settings } from "lucide-react";
+import { Bell, PanelLeftOpen, Settings } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
+import { alertsLabel } from "../../features/alerts/ui/alertsLabel";
+import { UnreadCount } from "../../features/alerts/ui/UnreadCount";
 import { logout } from "../../features/auth/state/authSlice";
 import { UserMenu } from "../../features/auth/ui/UserMenu";
 import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
 import {
+  alertsPath,
   homeAlias,
   isDestinationActive,
   navDestinations,
@@ -35,6 +38,8 @@ export function AppRail({ sectionHasList, listCollapsed, onExpandList }: AppRail
   const HomeIcon = homeAlias.icon;
   const homeActive = isDestinationActive(homeAlias, pathname);
   const settingsActive = pathname.startsWith("/settings");
+  const alertsActive = pathname === alertsPath;
+  const unreadAlerts = useAppSelector((state) => state.alertInbox.unread);
   const railRef = useIndicatorSlide<HTMLDivElement>();
 
   async function handleLogout() {
@@ -94,6 +99,17 @@ export function AppRail({ sectionHasList, listCollapsed, onExpandList }: AppRail
             <PanelLeftOpen size={ICON_SIZE.lg} aria-hidden="true" />
           </button>
         )}
+        <Link
+          to={alertsPath}
+          className={alertsActive ? "app-rail__item app-rail__item--active" : "app-rail__item"}
+          aria-label={alertsLabel(unreadAlerts)}
+          aria-current={alertsActive ? "page" : undefined}
+          data-indicator-active={alertsActive ? "" : undefined}
+          title="Alerts"
+        >
+          <Bell size={ICON_SIZE.lg} aria-hidden="true" />
+          <UnreadCount count={unreadAlerts} className="app-rail__count" />
+        </Link>
         <Link
           to="/settings"
           className={settingsActive ? "app-rail__item app-rail__item--active" : "app-rail__item"}

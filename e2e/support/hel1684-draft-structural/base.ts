@@ -1,5 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
+import { isBackgroundRead } from "../backgroundReads";
+
 // HEL-1789: the shared half of e2e/hel1684-draft-structural-*.spec.ts, moved here verbatim (only `export` added) when the
 // spec was split so CI's file-level sharding can place the parts on different legs. The rationale comment that opened the
 // spec follows.
@@ -97,7 +99,7 @@ export function recordApi(page: Page): Api {
   const full: { url: string; method: string; body: string | null }[] = [];
   const onRequest = (r: { method(): string; url(): string; postData(): string | null }) => {
     const { pathname, search } = new URL(r.url());
-    if (!pathname.startsWith("/api/")) return;
+    if (!pathname.startsWith("/api/") || isBackgroundRead(r.method(), r.url())) return;
     log.push(`${r.method()} ${pathname}${search}`);
     full.push({ url: pathname + search, method: r.method(), body: r.postData() });
   };

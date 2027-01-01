@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/alerts/alert-inbox-list-response.schema.json",
+  "title": "AlertInboxListResponse",
+  "description": "GET /api/alert-inbox?before=: the caller's entries, newest delivered first, 50 a page. `nextCursor` is present when there are older entries; send it back unchanged as `before`.",
+  "type": "object",
+  "properties": {
+    "items": { "type": "array", "items": { "$ref": "alert-inbox-item-response.schema.json" } },
+    "nextCursor": { "type": "string" }
+  },
+  "required": ["items"],
+  "additionalProperties": false
+}

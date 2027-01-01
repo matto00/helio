@@ -1,5 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
+import { isBackgroundRead } from "../backgroundReads";
+
 // Shared by the parts of the HEL-1733 spec (split by HEL-1778); moved verbatim from the original spec file.
 export const CSRF = { "X-Helio-Requested-With": "1" };
 export const AUTH = { prefix: "hel1733", displayName: "HEL-1733", domain: "example.test" } as const;
@@ -85,7 +87,8 @@ export function recordApi(page: Page): { stop: () => string[] } {
   const log: string[] = [];
   const onRequest = (r: { method(): string; url(): string }) => {
     const { pathname, search } = new URL(r.url());
-    if (pathname.startsWith("/api/")) log.push(`${r.method()} ${pathname}${search}`);
+    if (pathname.startsWith("/api/") && !isBackgroundRead(r.method(), r.url()))
+      log.push(`${r.method()} ${pathname}${search}`);
   };
   page.on("request", onRequest);
   return {

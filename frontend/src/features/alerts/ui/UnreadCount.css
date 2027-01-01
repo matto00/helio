@@ -1,0 +1,16 @@
+/* HEL-517: neutral, like the changed dot (DESIGN.md §9): the accent stays on selection, and no intent colour. */
+.unread-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-4);
+  height: var(--space-4);
+  padding: 0 var(--space-1);
+  border-radius: var(--app-radius-pill);
+  background: var(--app-text);
+  color: var(--app-bg);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  pointer-events: none;
+}

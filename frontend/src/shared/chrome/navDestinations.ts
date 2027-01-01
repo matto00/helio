@@ -67,9 +67,12 @@ function navEntry(pickerId: PickerId): NavDestination {
 const connectorsPath = sections.find((entry) => entry.label === "Connectors")?.path ?? "";
 const settingsPath = sections.find((entry) => entry.label === "Settings")?.path ?? "";
 
+/** HEL-517: the alert inbox, reached from the rail foot and, on the phone, from the Me menu. */
+export const alertsPath = sections.find((entry) => entry.label === "Alerts")?.path ?? "";
+
 /** The phone tab bar (HEL-1583, owner answer `assistant-to-header`): Home, Dashboards, Data, Pipelines, Me. Derived from
  * `homeAlias` and the registry's own destinations: only the labels ("Data", "Pipelines") and the extra
- * `activePrefixes` are phone-specific. Connectors, Assistant and Usage stay rail-only destinations; the phone reaches
+ * `activePrefixes` are phone-specific. Connectors, Assistant, Usage and Alerts are not tabs; the phone reaches
  * them through the Data sub-row, the header's "Open assistant" button (on every non-dashboard route, HEL-2032) and the Me menu. */
 export const phoneNavTabs: PhoneNavTab[] = [
   { kind: "route", ...homeAlias },
@@ -80,7 +83,7 @@ export const phoneNavTabs: PhoneNavTab[] = [
     kind: "menu",
     label: "Me",
     icon: CircleUser,
-    activePrefixes: [settingsPath, adminUsageDestination.to],
+    activePrefixes: [alertsPath, settingsPath, adminUsageDestination.to],
   },
 ];
 

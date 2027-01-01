@@ -1,6 +1,10 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 
-import { attachApiRequestCounter, MAX_WINDOW_TARGET } from "./support/apiRequestCounter";
+import {
+  attachApiRequestCounter,
+  MAX_WINDOW_TARGET,
+  MAX_WINDOW_WITH_BACKGROUND,
+} from "./support/apiRequestCounter";
 import { CSRF_HEADER, registerAndLogin } from "./support/auth";
 import { resetRateWindow } from "./support/rateWindowReset";
 import { clearRunRateWindow, writeSourceRow } from "./support/runRecords";
@@ -205,6 +209,9 @@ test(
     console.log(`[HEL-2269 api] ${counter.describe()}`);
     expect(counter.report().count429).toBe(0);
     expect(counter.report().maxWindow, counter.describe()).toBeLessThanOrEqual(MAX_WINDOW_TARGET);
+    expect(counter.report().maxWindowWithBackground).toBeLessThanOrEqual(
+      MAX_WINDOW_WITH_BACKGROUND,
+    );
   },
 );
 

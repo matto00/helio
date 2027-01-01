@@ -3,6 +3,8 @@ import { render } from "@testing-library/react";
 import { StrictMode } from "react";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
+import * as alertsService from "../../features/alerts/services/alertsService";
+import { alertInboxReducer } from "../../features/alerts/state/alertInboxSlice";
 import { assistantConversationsReducer } from "../../features/assistant/state/assistantConversationsSlice";
 import { assistantModelsReducer } from "../../features/assistant/state/assistantModelsSlice";
 import { proposalOutcomesReducer } from "../../features/assistant/state/proposalOutcomesSlice";
@@ -108,8 +110,14 @@ export function renderApp(options: RenderAppOptions = {}) {
     dashboardTabs: { ...initialDashboardTabsState, hydrated: true },
   };
 
+  // HEL-517: the shell reads the alert count when it opens; these tests do not exercise it.
+  jest
+    .spyOn(alertsService, "fetchAlertStatus")
+    .mockRejectedValue(new Error("fetchAlertStatus: unmocked request stubbed (HEL-1600)"));
+
   const store = configureStore({
     reducer: {
+      alertInbox: alertInboxReducer,
       assistantConversations: assistantConversationsReducer,
       assistantModels: assistantModelsReducer,
       proposalOutcomes: proposalOutcomesReducer,
