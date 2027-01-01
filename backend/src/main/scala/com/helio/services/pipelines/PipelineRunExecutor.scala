@@ -29,6 +29,8 @@ private[pipelines] final class PipelineRunExecutor(
     guardConfig: PipelineRunGuardConfig,
     guardClock: Clock,
     backend: PipelineExecutionBackend,
+    // HEL-2279: syncs the incremental SQL sources of a real run before the walk reads them.
+    sqlSync: PipelineRunSqlSync,
     private[pipelines] val support: PipelineRunSupport,
     private[pipelines] val terminal: PipelineRunTerminalWrites,
     private[pipelines] val succeeded: PipelineRunSucceededWrites,
@@ -283,10 +285,11 @@ private[pipelines] final class PipelineRunExecutor(
     val retainF: Future[Set[NodeKey]] =
       if (isDry) Future.successful(Set.empty)
       else outputRepo.listByPipelineInternal(pipelineId).map(_.flatMap(OutputNodeKeys.of(_)).toSet[NodeKey])
+    def synced = if (isDry) Future.unit else sqlSync.beforeWalk(roots.map(_._2), steps, truncationSink.claimBudget)
     val runFuture = retainF.flatMap { retain =>
-      backend
+      synced.flatMap(_ => backend
         .execute(pipeline, roots, steps, dataSourceRepo, assertionSink, truncationSink, retain, onNodeProgress, writeBackSink,
-          ownerUserId = Some(pipeline.ownerId.value))
+          ownerUserId = Some(pipeline.ownerId.value)))
         .map { outcome =>
           if (!isDry) refuseOverPostWalkBudget(outcome.rows, outcome.nodeOutcomes, retain, steps)
           (outcome.rows, outcome.stepCounts, outcome.sourceRowCount, outcome.primaryStats, outcome.nodeOutcomes, retain)

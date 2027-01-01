@@ -10,6 +10,7 @@ import org.scalatest.wordspec.AnyWordSpec
 import org.slf4j.LoggerFactory
 import spray.json._
 
+import java.util.UUID
 import scala.concurrent.Await
 import scala.concurrent.duration.DurationInt
 import scala.jdk.CollectionConverters._
@@ -36,7 +37,10 @@ class SqlTlsTokenEditRoutesSpec extends AnyWordSpec with Matchers with HelioRout
       Seq(
         """{"name":"other","config":{"tlsMode":"insecure"}}""",
         """{"config":{"tlsMode":"insecure","rowCap":2000}}""",
-        """{"config":{"tlsMode":"insecure","query":"SELECT 2"}}"""
+        """{"config":{"tlsMode":"insecure","query":"SELECT 2"}}""",
+        // HEL-2279: a sync setting takes the path that connects before it writes; the token rule comes first there too.
+        """{"config":{"tlsMode":"insecure","syncMode":"incremental","cursorColumn":"id"}}""",
+        """{"config":{"tlsMode":"insecure","syncMode":"incremental","cursorColumn":"id","query":"SELECT 2"},"clearStoredRows":true}"""
       ).foreach { req =>
         patch(id, req, asToken(token))._1 shouldBe StatusCodes.Forbidden
         row(id) shouldBe before
@@ -135,6 +139,18 @@ class SqlTlsTokenEditRoutesSpec extends AnyWordSpec with Matchers with HelioRout
       val stranger = createPat(sessionB, "stranger")._2
       patch(id, Off, asToken(stranger))._1 shouldBe StatusCodes.NotFound
       patch(id, """{"name":"theirs"}""", asToken(stranger))._1 shouldBe StatusCodes.NotFound
+      row(id) shouldBe before
+    }
+
+    // HEL-2279: the sync-settings edit has its own 403 (`SqlSettingsEdit`), behind the same owner-scoped read.
+    "answer a stranger's sync-setting edit exactly as an absent source's" in {
+      val id       = seedSql(Some("verify"))
+      val before   = row(id)
+      val stranger = createPat(sessionB, "stranger-sync")._2
+      val body     = """{"config":{"tlsMode":"insecure","syncMode":"incremental","cursorColumn":"id"}}"""
+      val theirs   = patch(id, body, asToken(stranger))
+      theirs._1 shouldBe StatusCodes.NotFound
+      patch(UUID.randomUUID().toString, body, asToken(stranger)) shouldBe theirs
       row(id) shouldBe before
     }
 

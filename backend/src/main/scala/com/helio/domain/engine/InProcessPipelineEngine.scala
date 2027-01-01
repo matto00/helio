@@ -263,7 +263,7 @@ class InProcessPipelineEngine(
         truncationSink.observeRows(rows.size.toLong)
         if (stats.partial)
           truncationSink.record(TruncatedRead(ds.name, rows.size.toLong, stats.availableRowCount, stats.pagesFetched, stats.rowCap, stats.objectsRead,
-            stats.olderRowsDropped))
+            stats.olderRowsDropped, stats.moreRowsWaiting))
         rows
       }
 

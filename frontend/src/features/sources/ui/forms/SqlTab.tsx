@@ -9,6 +9,8 @@ import type { InferredField } from "../../types/dataSource";
 import type { SqlSourceConfig } from "../../services/dataSourceService";
 import { TestConnectionAffordance } from "../TestConnectionAffordance";
 import { SqlTlsWarning } from "../SqlTlsWarning";
+import { SqlSyncFields } from "../sql/SqlSyncFields";
+import { SQL_SYNC_TEXT, type SqlSyncMode } from "../../types/sqlSync";
 
 const INFERRED_FIELD_COLUMNS: ColumnDef[] = [
   { key: "name", header: "Field name" },
@@ -46,6 +48,12 @@ export function SqlTab({ onSave, isSaving, name }: SqlTabProps) {
   const [isTesting, setIsTesting] = useState(false);
   const [testError, setTestError] = useState<string | null>(null);
   const [inferredFields, setInferredFields] = useState<InferredField[] | null>(null);
+  // HEL-2279: which rows a run reads. The column is picked from the inferred ones, so inferring asks without either.
+  const [syncMode, setSyncMode] = useState<SqlSyncMode>("replace");
+  const [cursorColumn, setCursorColumn] = useState("");
+  const [columnError, setColumnError] = useState<string | null>(null);
+  const columns = (inferredFields ?? []).map((field) => field.name);
+  const chosenColumn = columns.includes(cursorColumn) ? cursorColumn : "";
 
   function handleDialectChange(next: Dialect) {
     setDialect(next);
@@ -87,7 +95,15 @@ export function SqlTab({ onSave, isSaving, name }: SqlTabProps) {
   }
 
   function handleSave() {
-    onSave(name, buildConfig(), inferredFields ?? []);
+    if (syncMode !== "incremental") {
+      onSave(name, buildConfig(), inferredFields ?? []);
+      return;
+    }
+    if (chosenColumn === "") {
+      setColumnError(SQL_SYNC_TEXT.columnMissing);
+      return;
+    }
+    onSave(name, { ...buildConfig(), syncMode, cursorColumn: chosenColumn }, inferredFields ?? []);
   }
 
   return (
@@ -211,10 +227,32 @@ export function SqlTab({ onSave, isSaving, name }: SqlTabProps) {
           mono
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="SELECT * FROM my_table LIMIT 100"
+          // Reading only new rows refuses a LIMIT, so the example then has none.
+          placeholder={
+            syncMode === "incremental"
+              ? "SELECT * FROM my_table"
+              : "SELECT * FROM my_table LIMIT 100"
+          }
           rows={4}
         />
       </div>
+
+      <SqlSyncFields
+        idPrefix="sql"
+        dialect={dialect}
+        mode={syncMode}
+        onMode={(mode) => {
+          setSyncMode(mode);
+          setColumnError(null);
+        }}
+        column={chosenColumn}
+        onColumn={(column) => {
+          setCursorColumn(column);
+          setColumnError(null);
+        }}
+        columns={columns}
+        columnError={columnError}
+      />
 
       <div className="add-source-modal__actions add-source-modal__actions--between">
         <div className="sql-tab__actions-group">

@@ -24,7 +24,9 @@ class SqlDirectCallerInventoryGuardSpec extends AnyWordSpec with Matchers {
     ("SourceInferTestOps.scala", "ConnectionTest.run(SqlConnectorDriver") -> 1,
     ("PipelineProposalAnalyze.scala", "inferSchema")                      -> 1,
     ("CreateSourceEnvelope.scala", "inferSchema")                         -> 1,
-    ("SourceService.scala", "inferSchema")                                -> 1,
+    // HEL-2279: the 100-row sample of an incremental source's create and edit, under the request's rows claim (`buildSqlIncremental`).
+    ("CreateSourceEnvelope.scala", "execute")                             -> 1,
+    ("SourceService.scala", "inferSchema")                               -> 1,
     ("EngineSourceLoadOps.scala", "fetchPooled")                          -> 1
   )
 

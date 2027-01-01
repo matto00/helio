@@ -75,8 +75,8 @@ sent twice adds its rows twice unless a setting below says otherwise. The store 
 column) is decided by the delivery in which it is first an object and never changes, so a stored row keeps the columns, width and
 price it was accepted with; the column list only grows (`ColumnMerge`, with its limits). `StoredRowsPrice` is the one price of
 reading a delivery. Switching changes no rows; `WebhookSettingsWrite` prices a `replace` delivery before a source becomes
-`incremental`. The store is built for the pulled kinds to use unchanged: a sync is one payload with `run_armed = true`; a
-watermark is theirs to add.
+`incremental`. The store is shared with the pulled kinds: a sync's payloads have `run_armed = true`, and its watermark is in
+`source_row_state` (V180).
 
 **Repeated rows and deliveries** (HEL-609, `incremental` only, both off by default; a switch to `replace` removes them).
 
@@ -100,7 +100,8 @@ watermark is theirs to add.
   stored and counted (the step makes all of them one row), and numbers are compared exactly (the step compares floating point, so
   ids above 2^53 that differ in the last digits are one there).
 - For the pulled syncs (HEL-2279 SQL, HEL-2280 REST): `DataSourceRowAppendOps.appendRows` takes an `AppendBatch` and an
-  `AppendPolicy`; a sync is one batch with `runArmed = true` and its rows' hashes. They add a default key and a watermark.
+  `AppendPolicy`, its batches with `runArmed = true`. SQL syncs have no key (see below); a keyed sync also passes its rows' hashes
+  and `keyColumnsWithValue`.
 
 **`object_storage`** (HEL-564) reads one object of a bucket and parses it with `ObjectFormatParser` (CSV, JSON, NDJSON, Parquet). `ObjectStoreClient`
 / `ObjectStoreSession` is the provider seam: a second provider (S3, HEL-568) adds a client and a kind, not a second read path.
@@ -355,9 +356,29 @@ The caller contract (the layer cannot bound bytes its caller already holds):
 
 `SyncMarker` (`Since(Instant)` or `Cursor(String)`) is an optional trailing parameter, default none, on SPI `fetch`,
 `fetchInUnit` and `fetchPooled`. The engine passes none. No driver uses it: a read with a marker sends the same
-request or runs the same query as one without (`SyncMarkerRunPathSpec`). Incremental pulls (SQL and REST, the tickets after
-HEL-606) read the marker from the source and fill it in without changing these signatures again. A webhook source in
-`incremental` mode uses no marker: a push source resumes from nothing.
+request or runs the same query as one without (`SyncMarkerRunPathSpec`). An incremental SQL source does not go through
+these reads (see below), and a webhook source in `incremental` mode resumes from nothing.
+
+## Incremental SQL sources (HEL-2279)
+
+`syncMode: "incremental"` with a `cursorColumn` keeps the rows in the webhook source's store and reads only what is new.
+Only a real run and a refresh sync (`SqlSyncService`); everything else reads the store, or the database while nothing has been
+synced. `SqlCursorQuery` wraps the user's query as a derived table and binds the last value; the read-only guard judges the
+query and every wrapped form. The first sync takes the newest rows, later ones read upward, and the rows at the last value
+are read again and replace the stored ones with it.
+
+What an owner has to know:
+
+- **Index the cursor column.** A sync orders by it and reads from the last value on; without an index the database sorts the
+  whole result each time.
+- A sync counts the memory of everything it keeps (`SqlSyncCharge` for what is not the rows themselves). One too large for it
+  stops with the message about the row cap and changes nothing, so wide or long rows can need a lower row cap.
+- A row saved later with an older value is never read, and a row deleted in the database stays in Helio. A row whose cursor
+  value grows when it changes (an `updated_at` column) is added again.
+- **MySQL reads in UTC** in this mode, so `TIMESTAMP` values are shown in UTC, and `NOW()` or `HOUR()` in the query follow
+  UTC. A `replace` source shows them in the server's zone.
+- A table that is emptied and numbered from 1 again brings nothing until the old last value is passed. "Start over" on the
+  source's page removes the rows and the last value.
 
 ## How to add a connector
 

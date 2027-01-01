@@ -6,9 +6,11 @@ import spray.json._
  *  refinement patch-sets decode and what `DataSourceService.update` takes, and stays unchanged, so a refinement can never carry `config`.
  *
  *  `config` is the raw merge-patch object: an absent key keeps its stored value, an explicit `null` clears an optional one. It is
- *  decoded to a typed payload only AFTER it is overlaid on the stored config (`SourceConfigEditService`). */
-final case class PatchDataSourceRequest(name: Option[String], config: Option[JsObject])
+ *  decoded to a typed payload only AFTER it is overlaid on the stored config (`SourceConfigEditService`).
+ *
+ *  `clearStoredRows` (HEL-2279 D8): SQL only, with a change of query, column or mode; absent is false. */
+final case class PatchDataSourceRequest(name: Option[String], config: Option[JsObject], clearStoredRows: Option[Boolean] = None)
 
 object SourceConfigEditProtocol extends DefaultJsonProtocol {
-  implicit val patchDataSourceRequestFormat: RootJsonFormat[PatchDataSourceRequest] = jsonFormat2(PatchDataSourceRequest.apply)
+  implicit val patchDataSourceRequestFormat: RootJsonFormat[PatchDataSourceRequest] = jsonFormat3(PatchDataSourceRequest.apply)
 }

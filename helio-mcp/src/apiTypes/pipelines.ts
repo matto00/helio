@@ -40,6 +40,8 @@ export interface RunTruncationRead {
   objectsRead?: number;
   /** HEL-606: present only for an incremental webhook source that had dropped older rows. */
   olderRowsDropped?: number;
+  /** HEL-2279: present only for an incremental SQL source with new rows its last sync did not read. */
+  moreRowsWaiting?: boolean;
 }
 
 /** HEL-873/HEL-1901: the persisted truncation record on a run-history entry. `pagingStops` absent

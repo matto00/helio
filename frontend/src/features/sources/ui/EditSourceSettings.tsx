@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
+import { extractErrorMessage } from "../../../services/extractErrorMessage";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { ConfirmInline } from "../../../shared/ui/ConfirmInline";
 import { useToast } from "../../toasts/hooks/useToast";
@@ -24,6 +25,7 @@ import {
 } from "../editSettings/editWarehouseSettings";
 import { useEditSourceSettings } from "../editSettings/useEditSourceSettings";
 import { useRestSourceKind } from "../editSettings/useRestSourceKind";
+import { useSqlStoredRows } from "../editSettings/useSqlStoredRows";
 import { useColumnReadState } from "../hooks/useColumnReadState";
 import { patchSourceConfig } from "../services/sourceConfigEditService";
 import { columnOutcomeDismissed, readColumns, saveAndReadColumns } from "../state/columnReadsSlice";
@@ -37,6 +39,9 @@ import { EditSourceSettingsObject } from "./EditSourceSettingsObject";
 import { EditSourceSettingsRest } from "./EditSourceSettingsRest";
 import { EditSourceSettingsSql } from "./EditSourceSettingsSql";
 import { EditSourceSettingsWarehouse } from "./EditSourceSettingsWarehouse";
+import { SqlRowsConfirm } from "./sql/SqlRowsConfirm";
+import { SqlStoredRowsChoice } from "./sql/SqlStoredRowsChoice";
+import { SQL_SYNC_TEXT } from "../types/sqlSync";
 import "./EditSourceSettings.css";
 
 interface EditSourceSettingsProps {
@@ -56,6 +61,20 @@ export function EditSourceSettings({ source, onClose, onSaved }: EditSourceSetti
   const referencesStatus = useAppSelector((s) => s.sources.referencesStatus);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [pending, setPending] = useState<SourceConfigPatch | null>(null);
+  const sqlRows = useSqlStoredRows(source, form.state, form.touched);
+  // HEL-2279: whether rows go, or are kept, is read from the form when the save is sent and is never copied.
+  const keepsRows = sqlRows.rowsInQuestion !== null && !sqlRows.clearsWithQuery;
+  // The question before an edit removes stored rows, and the patch it is about.
+  const [removal, setRemoval] = useState<{ patch: SourceConfigPatch; label: string } | null>(null);
+  // A change of what decides the stored rows closes an open confirmation and ends a save that is still counting them.
+  const rowsEdits = useRef(0);
+  useEffect(() => {
+    rowsEdits.current += 1;
+    setPending(null);
+    setRemoval(null);
+  }, [sqlRows.rowsEdit]);
+  const saveRef = useRef<HTMLButtonElement>(null);
+  const focusSave = useRef(false);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [fetchError, setFetchError] = useState<string | null>(null);
@@ -128,15 +147,24 @@ export function EditSourceSettings({ source, onClose, onSaved }: EditSourceSetti
     }
   }
 
-  async function send(patch: SourceConfigPatch) {
+  useEffect(() => {
+    if (removal !== null || !focusSave.current) return;
+    focusSave.current = false;
+    saveRef.current?.focus();
+  }, [removal]);
+
+  async function send(patch: SourceConfigPatch, clear = false) {
     setPending(null);
+    setRemoval(null);
     setSaveError(null);
     setFetchError(null);
     dispatch(columnOutcomeDismissed(source.id));
     if (warehouse && isShapingPatch(patch, source.type)) return sendBilled(warehouse, patch);
     setSaving(true);
     try {
-      const result = await patchSourceConfig(source.id, patch);
+      const result = await (clear
+        ? patchSourceConfig(source.id, patch, true)
+        : patchSourceConfig(source.id, patch));
       // HEL-2316: rows read with the old settings are no longer this source's, whether or not the re-read worked.
       dispatch(sourceSampleDropped(source.id));
       onSaved?.();
@@ -172,23 +200,67 @@ export function EditSourceSettings({ source, onClose, onSaved }: EditSourceSetti
       onClose();
       return;
     }
+    if (sqlRows.removes || sqlRows.recounts) void askAboutRows(patch);
+    else proceed(patch);
+  }
+
+  function proceed(patch: SourceConfigPatch) {
     if (isShapingPatch(patch, source.type)) setPending(patch);
     else void send(patch);
   }
 
+  /** HEL-2279: rows are asked about by the number stored now; with none, the save is like any other. */
+  async function askAboutRows(patch: SourceConfigPatch) {
+    setSaving(true);
+    const asked = rowsEdits.current;
+    try {
+      if (sqlRows.removes) {
+        const label = await sqlRows.removalQuestion();
+        if (asked !== rowsEdits.current) return;
+        if (label === null) proceed(patch);
+        else setRemoval({ patch, label });
+      } else if (!(await sqlRows.questionCameDue()) && asked === rowsEdits.current) {
+        proceed(patch);
+      }
+    } catch (err) {
+      setSaveError(extractErrorMessage(err, SQL_SYNC_TEXT.readFailed));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const usedBy =
+    pipelineCount > 0
+      ? ` ${pipelineCount} ${pipelineCount === 1 ? "pipeline reads" : "pipelines read"} this source and will use the new settings on the next run.`
+      : "";
+
   const confirmLabel =
     (isWarehouseSource(source)
       ? COLUMN_READ[source.type].confirm
-      : "Changing this re-reads the source and re-detects its column types.") +
-    (pipelineCount > 0
-      ? ` ${pipelineCount} ${pipelineCount === 1 ? "pipeline reads" : "pipelines read"} this source and will use the new settings on the next run.`
-      : "");
+      : keepsRows
+        ? SQL_SYNC_TEXT.columnsAddedConfirm
+        : "Changing this re-reads the source and re-detects its column types.") + usedBy;
 
   return (
     <section className="edit-source-settings" aria-label="Edit settings">
       <h4 className="eyebrow edit-source-settings__title">Edit settings</h4>
       {source.type === "sql" ? (
-        <EditSourceSettingsSql source={source} form={form} errors={errors} />
+        <EditSourceSettingsSql
+          source={source}
+          form={form}
+          errors={errors}
+          storedRowsChoice={
+            sqlRows.rowsInQuestion === null ? null : (
+              <SqlStoredRowsChoice
+                rows={sqlRows.rowsInQuestion}
+                value={sqlRows.choice}
+                onChange={sqlRows.setChoice}
+                takeFocus={sqlRows.focusQuestion}
+                onFocused={sqlRows.questionFocused}
+              />
+            )
+          }
+        />
       ) : source.type === "gcs" || source.type === "s3" ? (
         <EditSourceSettingsObject source={source} form={form} errors={errors} />
       ) : isWarehouseSource(source) ? (
@@ -204,12 +276,21 @@ export function EditSourceSettings({ source, onClose, onSaved }: EditSourceSetti
       {warehouse && (
         <ColumnReadNotice outcome={columns.outcome} hasColumns={source.inferredSchema.length > 0} />
       )}
-      {pending && !running ? (
+      {removal ? (
+        <SqlRowsConfirm
+          label={removal.label + usedBy}
+          onConfirm={() => void send(removal.patch, true)}
+          onCancel={() => {
+            focusSave.current = true;
+            setRemoval(null);
+          }}
+        />
+      ) : pending && !running ? (
         <ConfirmInline
           label={confirmLabel}
           confirmLabel="Save and re-read"
           cancelLabel="Back to editing"
-          onConfirm={() => void send(pending)}
+          onConfirm={() => void send(pending, sqlRows.clearsWithQuery)}
           onCancel={() => setPending(null)}
         />
       ) : warehouse && confirmingReread && !running ? (
@@ -230,6 +311,7 @@ export function EditSourceSettings({ source, onClose, onSaved }: EditSourceSetti
       ) : (
         <div className="edit-source-settings__actions">
           <button
+            ref={saveRef}
             type="button"
             className="edit-source-settings__save"
             disabled={busy || kind === "loading"}

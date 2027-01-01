@@ -212,6 +212,15 @@ class PipelineRunServiceSpec extends AnyWordSpec with Matchers with BeforeAndAft
     "returns None when nothing was truncated" in {
       PipelineRunService.composeTruncationNotice(Vector.empty) shouldBe None
     }
+
+    "says both that rows were dropped and that more are waiting, and blames no row cap" in {
+      val notice = PipelineRunService.composeTruncationNotice(
+        Vector(TruncatedRead("db", 10000L, None, None, 10000, olderRowsDropped = Some(3L), moreRowsWaiting = true))
+      ).getOrElse(fail("no notice"))
+      notice should include("3 older rows have been dropped")
+      notice should include("""Source "db" has more new rows than one run reads.""")
+      notice should not include "run cap"
+    }
   }
 
   // HEL-891: pipeline-output DataType schema union across all output rows, not row 0 alone.

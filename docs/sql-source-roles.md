@@ -142,3 +142,10 @@ Copied from the read-only guard's release notes (HEL-547, PR #1333). Roles are t
 - Pooled PostgreSQL connections are reset between reads, but a few kinds of session state survive `DISCARD ALL`: the random-number
   seed (`setseed`) and connections held by extensions such as `dblink`. A pool never crosses sources, credentials or owners, so this
   state stays inside one source's own connection. Not exposing `dblink` to the role removes the second case.
+
+## Reading only new rows
+
+A source set to "Only new rows" needs no further grant: it reads with the same `SELECT`, wrapped as a subquery. Put an index on
+the column that shows which rows are new, or every read sorts the whole result. On MySQL these reads run in UTC. What else an
+owner has to know is in the connectors README (`backend/src/main/scala/com/helio/domain/connectors/README.md`, "Incremental SQL
+sources").

@@ -61,6 +61,9 @@ export interface TruncatedRead {
   /** HEL-606: present only for a webhook source in `incremental` mode that had dropped older rows. Everything it holds was read; this
    *  many rows were dropped earlier as newer ones arrived. */
   olderRowsDropped?: number;
+  /** HEL-2279: present only for an incremental SQL source whose database holds new rows its last sync did not read; the next run
+   *  reads on. */
+  moreRowsWaiting?: boolean;
 }
 
 export interface RunOutcome {

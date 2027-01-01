@@ -1,0 +1,61 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] SqlCursorValueSpec:
+[info] a column's type
+[info] - should be accepted for whole and decimal numbers, dates and time stamps *** FAILED ***
+[info]   SqlCursorColumn(Timestamp, false, false) was not equal to SqlCursorColumn(TimestampTz, false, true) (SqlCursorValueSpec.scala:33)
+[info] - should be refused for every other type
+[info] - should be stored as its class
+[info] a number
+[info] - should have one canonical text that keeps every digit
+[info] - should compare by value
+[info] - should be bound as a Long to a whole-number column when it fits, else as a decimal
+[info] - should not be read from NaN or infinity
+[info] a date or a time stamp
+[info] - should keep microseconds through its text
+[info] - should compare a time stamp with a zone as an instant, whatever offset it came with *** FAILED ***
+[info]   2026-03-29T01:00:00.000005Z was not equal to 2026-03-29T01:00:00.000005 (SqlCursorValueSpec.scala:101)
+[info] - should hold dates of any year
+[info] - should not hold the values a driver gives for infinity
+[info] SqlCursorQuerySpec:
+[info] a wrapped query
+[info] - should stand on lines of its own, with the column quoted in the dialect's way and the value as a parameter
+[info] - should double the quote character inside a column name
+[info] - should pass the read-only guard in every form
+[info] a trailing semicolon or comment
+[info] - should be cut or left harmless
+[info] - should not let a second semicolon through
+[info] - should be read in the session's own escape mode
+[info] a top-level LIMIT, OFFSET or FETCH
+[info] - should be refused, also when the whole statement stands in parentheses
+[info] - should be allowed inside a subquery, a literal, a comment or a quoted name
+[info] a limiting word after a qualifier dot
+[info] - should be a column's name *** FAILED ***
+[info]   SELECT t.offset, t.limit, t.fetch FROM t: false was not equal to true (SqlCursorQuerySpec.scala:89)
+[info] - should stay a limit after a number
+[info] a query that cannot be wrapped
+[info] - should be refused when it does not start with SELECT, WITH or a parenthesis
+[info] - should be refused when its parentheses do not match
+[info] - should be refused when it is unterminated
+[info] column names of a result
+[info] - should count as double only when they are the same
+[info] [hel1468-guard] ScalaTest summary: failed=3 aborted=0 unreadable=0
+[info] Run completed in 835 milliseconds.
+[info] Total number of tests run: 25
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 22, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.SqlCursorQuerySpec
+[error] 	com.helio.domain.connectors.SqlCursorValueSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 92%, 26 disk cache hits, 2 onsite tasks

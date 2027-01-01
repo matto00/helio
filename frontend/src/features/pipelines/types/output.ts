@@ -161,6 +161,8 @@ export interface TruncatedRead {
   availableRowCount?: number;
   /** HEL-606: a webhook source in `incremental` mode had dropped this many older rows. The notice beside it says so. */
   olderRowsDropped?: number;
+  /** HEL-2279: an incremental SQL source's last read left new rows for the next run. The notice beside it says so. */
+  moreRowsWaiting?: boolean;
 }
 
 /** Mirrors `RunResultResponse` — the shape a preview or run-history entry

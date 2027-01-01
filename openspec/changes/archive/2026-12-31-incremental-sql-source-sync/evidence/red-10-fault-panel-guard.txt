@@ -1,0 +1,26 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=SqlStoredRowsPanel
+
+FAIL src/features/sources/ui/sql/SqlStoredRowsPanel.test.tsx
+  ● the stored rows of an incremental SQL source › is not there for a source that reads all rows
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <section aria-label="Stored rows" class="webhook-delivery" tabindex="-1"><h4 class="eyebrow source-detail-panel__section-title">Stored rows</h4></section> instead
+
+      164 |   it("is not there for a source that reads all rows", () => {
+      165 |     renderWithStore(<SourceDetailPanel source={source({})} />);
+    > 166 |     expect(screen.queryByRole("region", { name: "Stored rows" })).not.toBeInTheDocument();
+          |                                                                       ^
+      167 |     expect(stateMock).not.toHaveBeenCalled();
+      168 |   });
+      169 | });
+
+      at Object.<anonymous> (src/features/sources/ui/sql/SqlStoredRowsPanel.test.tsx:166:71)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 8 passed, 9 total
+Snapshots:   0 total
+Time:        0.991 s, estimated 1 s
+Ran all test suites matching SqlStoredRowsPanel.

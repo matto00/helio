@@ -22,6 +22,8 @@ sealed trait DataSourceUpdateRefusal
 object DataSourceUpdateRefusal {
   case object NotFound           extends DataSourceUpdateRefusal
   case object TlsWeakenedByToken extends DataSourceUpdateRefusal
+  /** HEL-2279: a SQL source's query edit met another sync mode or cursor column than it read. */
+  case object SyncSettingsMoved extends DataSourceUpdateRefusal
 }
 
 /** What `DataSourceRepository.upsertInferredSchema` did. */
@@ -66,8 +68,10 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
    *  clause on `data_sources` restricts this update to rows owned by the caller,
    *  adding a DB-layer backstop to the app-layer ACL enforced before this call.
    *
-   *  HEL-2281: an access token may not weaken TLS on a SQL source that keeps its password. Decided here, on the locked row,
-   *  because `source` was built from an earlier read and this is the one write of a whole config. */
+   *  A SQL source's row is locked and read first, because `source` was built from an earlier read: [[SqlTlsMode.refusedForToken]]
+   *  is decided on it, and HEL-2279 D8, this write never changes `syncMode`, `cursorColumn` or, on an incremental source, the query
+   *  (`writeSqlSettings` does, deciding about the stored rows). A query edit that meets another mode or column than it read is
+   *  refused, never dropped. */
   def update(source: DataSource, user: AuthenticatedUser): Future[Either[DataSourceUpdateRefusal, DataSource]] = {
     val configJson = source match {
       case c: CsvSource    => DataSourceConfigCodec.encodeCsv(c.config)
@@ -87,22 +91,27 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
     val row = table.filter(_.id === source.id.value)
     // HEL-606 D1: a webhook source's config is only written by the mode switch, under the source lock. Writing back the copy this caller read
     // earlier could put an old mode back.
-    val columns = source match {
-      case _: WebhookSource => row.map(r => (r.name, r.updatedAt)).update((source.name, source.updatedAt))
-      case _                => row.map(r => (r.name, r.config, r.updatedAt)).update((source.name, configJson, source.updatedAt))
+    def write(config: String): DBIO[Either[DataSourceUpdateRefusal, DataSource]] = {
+      val columns = source match {
+        case _: WebhookSource => row.map(r => (r.name, r.updatedAt)).update((source.name, source.updatedAt))
+        case _                => row.map(r => (r.name, r.config, r.updatedAt)).update((source.name, config, source.updatedAt))
+      }
+      columns.andThen(row.result.headOption).map(_.map(rowToDomain).toRight(DataSourceUpdateRefusal.NotFound))
     }
-    val write: DBIO[Either[DataSourceUpdateRefusal, DataSource]] = columns
-      .andThen(row.result.headOption)
-      .map(_.map(rowToDomain).toRight(DataSourceUpdateRefusal.NotFound))
-    val action = source match {
-      case s: SqlSource if user.tokenId.isDefined =>
-        row.map(_.config).forUpdate.result.headOption.flatMap { locked =>
-          val weakens = locked.map(DataSourceConfigCodec.decodeSql).exists { stored =>
-            stored.password.nonEmpty && SqlTlsMode.weakens(stored.tlsMode, s.config.tlsMode)
-          }
-          if (weakens) DBIO.successful(Left(DataSourceUpdateRefusal.TlsWeakenedByToken)) else write
+    val action: DBIO[Either[DataSourceUpdateRefusal, DataSource]] = source match {
+      case s: SqlSource =>
+        row.map(_.config).forUpdate.result.headOption.flatMap {
+          case None => DBIO.successful(Left(DataSourceUpdateRefusal.NotFound))
+          case Some(locked) =>
+            val stored = DataSourceConfigCodec.decodeSql(locked)
+            val moved  = stored.syncMode != s.config.syncMode || stored.cursorColumn != s.config.cursorColumn
+            if (SqlTlsMode.refusedForToken(user, stored, s.config.tlsMode)) DBIO.successful(Left(DataSourceUpdateRefusal.TlsWeakenedByToken))
+            else if (moved && stored.query != s.config.query) DBIO.successful(Left(DataSourceUpdateRefusal.SyncSettingsMoved))
+            else
+              write(DataSourceConfigCodec.encodeSql(s.config.copy(syncMode = stored.syncMode, cursorColumn = stored.cursorColumn,
+                query = if (stored.incremental) stored.query else s.config.query)))
         }
-      case _ => write
+      case _ => write(configJson)
     }
     ctx.withUserContext(user.id.value)(action)
   }

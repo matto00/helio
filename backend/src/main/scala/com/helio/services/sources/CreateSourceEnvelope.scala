@@ -3,11 +3,13 @@ package com.helio.services.sources
 import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceResponse, FieldOverridePayload, InferredFieldResponse, InferredSchemaResponse}
 import com.helio.domain.model.{AuthenticatedUser, DataFieldType, DataSource, InferredSchema, RestApiConfig, SqlSourceConfig}
 import com.helio.domain.connectors.{ConnectorDriver, ConnectorResolveContext, RestApiConnectorDriver, RestPagination, SchemaUnit, SqlConnectorDriver, SqlRowsClaim}
-import com.helio.domain.engine.{SchemaField, SourceReadLimits}
+import com.helio.domain.engine.{SchemaField, SchemaInferenceEngine, SourceReadLimits}
 import com.helio.infrastructure.persistence.sources.{ColumnsWrite, DataSourceRepository}
+import spray.json.JsObject
 
 import java.net.InetAddress
 import java.time.Instant
+import scala.collection.immutable.TreeSet
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.Try
 
@@ -116,6 +118,31 @@ object CreateSourceEnvelope {
   )(implicit ec: ExecutionContext): Future[Created] =
     envelope(SqlConnectorDriver.inferSchema(config, ConnectorResolveContext.Owned(user), resolveHost, isBlocked, claim), source, now, dataSourceRepo, user, Map.empty, previous = previous)
 
+  /** HEL-2279 D8: [[buildSqlWritten]] for an `incremental` source: the same 100-row sample, saved under the source lock and merged
+   *  into the columns of stored rows ([[DataSourceRepository.saveSqlColumns]]). `unreadable` is what the check of the cursor column
+   *  could not read: it is the answer's `fetchError` and no sample is taken. */
+  def buildSqlIncremental(
+      config:         SqlSourceConfig,
+      source:         DataSource,
+      now:            Instant,
+      dataSourceRepo: DataSourceRepository,
+      user:           AuthenticatedUser,
+      resolveHost:    String => Try[Array[InetAddress]],
+      isBlocked:      (String, InetAddress) => Boolean,
+      claim:          SqlRowsClaim,
+      unreadable:     Option[String],
+      previous:       Option[DataSource => Future[DataSource]] = None
+  )(implicit ec: ExecutionContext): Future[Created] = {
+    val sample = unreadable.fold(SqlConnectorDriver.execute(config, SqlConnectorDriver.SchemaReadRows, resolveHost, isBlocked, claim = claim))(
+      message => Future.successful(Left(message)))
+    sample.flatMap { read =>
+      val untyped = read.fold(_ => Nil, rows => SchemaInferenceEngine.fieldsAndUntyped(rows.map(JsObject(_)), Set.empty)._2)
+      val inference = read.flatMap(rows => SchemaInferenceEngine.inferSchemaFromRows(SqlConnectorDriver.toRows(rows)))
+      envelope(Future.successful(inference), source, now, dataSourceRepo, user, Map.empty,
+        previous = previous, save = Some(fields => dataSourceRepo.saveSqlColumns(user, source.id, config, fields, TreeSet.from(untyped), now)))
+    }
+  }
+
   /** HEL-2238 D3: a created source's response and, beside it (never a field of it: the JSON and `CreateSourceResponse`'s equality stay as they are), the column
    *  list the save wrote to `inferred_schema`; `None` when nothing was written (a fetch error, a busy save). A request that creates a root and then a pipeline over it
    *  passes this list on, so the pipeline create does not read it back. */
@@ -130,7 +157,9 @@ object CreateSourceEnvelope {
       overrides:      Map[String, FieldOverridePayload],
       saveUnit:       Option[SchemaUnit] = None,
       // HEL-2239 D6: a config edit's answer on a path that saved no new list carries the list the source already had, read only here. A create has none.
-      previous:       Option[DataSource => Future[DataSource]] = None
+      previous:       Option[DataSource => Future[DataSource]] = None,
+      // HEL-2279: a save of its own in place of `upsertInferredSchema`; `Left` is a `fetchError`.
+      save:           Option[Vector[SchemaField] => Future[Either[String, ColumnsWrite]]] = None
   )(implicit ec: ExecutionContext): Future[Created] = {
     // HEL-2330: `about` is the source to answer with, which after a refused save is not the one the read began with.
     def unchanged(fetchError: String, about: DataSource): Future[Created] =
@@ -143,7 +172,9 @@ object CreateSourceEnvelope {
         val fields = SchemaInferenceFacade.toSchemaFields(schema, overrides)
         // HEL-2215 D7: a REST save takes the save stage's sub-charge on the request's unit around the write; a refusal is the busy `fetchError`, nothing is written.
         val write = () => dataSourceRepo.upsertInferredSchema(source, fields, now, user)
-        val written = saveUnit.fold(write().map(Right(_): Either[String, ColumnsWrite]))(_.saving(fields.size, fields.iterator.map(_.name.length.toLong).sum)(write()))
+        val written = save.fold(
+          saveUnit.fold(write().map(Right(_): Either[String, ColumnsWrite]))(_.saving(fields.size, fields.iterator.map(_.name.length.toLong).sum)(write()))
+        )(_(fields))
         def answer(saved: DataSource, stored: Option[Vector[SchemaField]]): Created =
           Created(CreateSourceResponse(
             source         = DataSourceResponse.fromDomain(saved, saved.inferredSchema),

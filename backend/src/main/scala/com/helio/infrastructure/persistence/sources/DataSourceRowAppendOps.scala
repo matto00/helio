@@ -48,8 +48,9 @@ private[sources] trait DataSourceRowAppendOps { self: DataSourceRepository =>
   import DataSourceRepository._
   import DataSourceRowAppendOps._
 
-  /** D5: claim the id, decide by key, merge the columns, insert, take replaced rows out, trim, count. */
-  private[sources] def appendRows(id: DataSourceId, batch: AppendBatch, policy: AppendPolicy): DBIO[AppendOutcome] = {
+  /** D5: claim the id, decide by key, merge the columns, insert, take replaced rows out, trim, count. `takeOutNewest` (HEL-2279 D6,
+   *  only without a row key) takes that many of the newest stored rows out, after the columns were merged with theirs. */
+  private[sources] def appendRows(id: DataSourceId, batch: AppendBatch, policy: AppendPolicy, takeOutNewest: Int = 0): DBIO[AppendOutcome] = {
     val unchanged = Some(batch.receivedAt)
     val claimed: DBIO[Option[RowCounts]] = policy.identity match { // None: a repeat
       case BatchIdentity.Unchecked   => DBIO.successful(Some(RowCounts()))
@@ -62,7 +63,12 @@ private[sources] trait DataSourceRowAppendOps { self: DataSourceRepository =>
       case Some(counts) => shapeOf(id).flatMap { read =>
         val held = read.copy(keyColumnsWithValue = read.keyColumnsWithValue ++ batch.facts.keyColumnsWithValue)
         policy.key match {
-          case None => store(id, batch, held, Vector.empty, None, counts)
+          case None if takeOutNewest <= 0 => store(id, batch, held, Vector.empty, None, counts)
+          case None =>
+            storedKeys(id).flatMap { stored =>
+              val leaving = RowKeyDecision.Decision(BitSet.fromSpecific(0 until batch.rowCount), newestRows(stored, takeOutNewest), 0, 0, 0)
+              store(id, batch, held, stored, Some(leaving), counts)
+            }
           case Some(key) =>
             val keys = batch.facts.rowKeys.getOrElse(throw new IllegalStateException("a keyed batch carries its key hashes"))
             // HEL-2320: nothing is replaced or left out until every key column has had a value, whichever row the key keeps.
@@ -298,6 +304,14 @@ private[sources] object DataSourceRowAppendOps {
   private final case class Rewritten(seq: Long, rows: String, keys: Option[Array[Byte]], rowCount: Int, byteCount: Int, heapBytes: Option[Long])
 
   def utf8Length(text: String): Int = text.getBytes(UTF_8).length
+
+  /** The indexes, per payload, of the `count` newest rows that are still stored. `payloads` in `seq` order. */
+  def newestRows(payloads: Vector[StoredPayloadKeys], count: Int): Vector[(Long, BitSet)] =
+    payloads.reverseIterator.foldLeft((Vector.empty[(Long, BitSet)], count)) { case ((taken, left), p) =>
+      val here = math.min(left, p.rowCount - p.skippedRows)
+      if (here <= 0) (taken, left)
+      else (taken :+ (p.seq -> BitSet.fromSpecific(p.rowCount - here until p.rowCount)), left - here)
+    }._1
 
   /** Payloads in `seq` order, grouped by their stored size. */
   def batchesOf(payloads: Vector[StoredPayloadKeys]): Vector[Vector[StoredPayloadKeys]] = {

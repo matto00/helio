@@ -22,6 +22,7 @@ import { DatasetSchemaEditor } from "./DatasetSchemaEditor";
 import { isEditableSource } from "../editSettings/editSourceSettings";
 import { EditSourceSettings } from "./EditSourceSettings";
 import { SqlTlsWarning } from "./SqlTlsWarning";
+import { SqlStoredRowsPanel } from "./sql/SqlStoredRowsPanel";
 import { ICON_SIZE } from "../../../shared/ui/iconSize";
 import { useNow } from "../../../hooks/useNow";
 import { formatRelativeTime } from "../../../utils/formatRelativeTime";
@@ -208,6 +209,10 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
       ) : null}
       {/* HEL-1864: an insecure SQL source says so whenever it is shown, with the settings form closed (the owner ruling). */}
       {source.type === "sql" && source.config.tlsMode === "insecure" ? <SqlTlsWarning /> : null}
+      {source.type === "sql" && source.config.syncMode === "incremental" ? (
+        // Keyed apart from the form above, as the grant notices below are.
+        <SqlStoredRowsPanel key={`rows-${source.id}`} source={source} onStartedOver={dropPreview} />
+      ) : null}
       {/* HEL-1901: the last conclusive paged read of this source stopped after page one without an error. The server
           composes the message; the observed time says how fresh the finding is. Icon + text, never colour alone. */}
       {source.type === "rest_api" && source.pagingWarning ? (

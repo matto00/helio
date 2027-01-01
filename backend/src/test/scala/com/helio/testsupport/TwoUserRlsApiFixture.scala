@@ -15,7 +15,7 @@ import com.helio.infrastructure.persistence.pipelines.{PipelineAutoRunDebounceRe
 import com.helio.services.pipelines.PipelineRunGuardConfig
 import com.helio.services.pipelines.draftpreview.{DraftPreviewConfig, DraftPreviewService}
 import com.helio.services.ratelimit.RateLimitConfig
-import com.helio.services.sources.WebhookIngestSettings
+import com.helio.services.sources.{ContentSourceSupport, WebhookIngestSettings}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.spark.PipelineRunCache
@@ -34,10 +34,12 @@ import org.scalatest.wordspec.AnyWordSpec
 import slick.jdbc.JdbcBackend
 import slick.jdbc.PostgresProfile.api._
 
+import java.net.InetAddress
 import java.util.UUID
 import javax.sql.DataSource
 import scala.concurrent.duration.DurationInt
 import scala.concurrent.{Await, ExecutionContext, Future}
+import scala.util.Try
 
 /** HEL-1574: the full route tree over a non-BYPASSRLS `helio_app_test` app pool with three seeded users, each with
  *  their own session cookie, so a spec can prove that user B never sees or alters what user A created. */
@@ -124,6 +126,9 @@ abstract class TwoUserRlsApiFixture
   protected def featureFlagsFor: FeatureFlagResolver = FeatureFlagResolver.default
   protected def webhookIngestSettings: Option[WebhookIngestSettings] = None
   protected def clientIpEnvFor: Map[String, String] = sys.env
+  /** HEL-2279: a spec that runs SQL sources against this Postgres admits its test host; the defaults are the production checks. */
+  protected def sqlUrlResolveHostFor: String => Try[Array[InetAddress]]    = ContentSourceSupport.defaultResolveHost
+  protected def sqlUrlIsBlockedFor: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
   /** HEL-1898: a spec that asserts the auto-run a dataset write arms overrides this; `null` (the default) wires no auto-run. */
   protected def autoRunDebounceRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): PipelineAutoRunDebounceRepository = null
 
@@ -189,6 +194,8 @@ abstract class TwoUserRlsApiFixture
       featureFlags = featureFlagsFor,
       webhookIngest = webhookIngestSettings,
       clientIpEnv = clientIpEnvFor,
+      sqlUrlResolveHost = sqlUrlResolveHostFor,
+      sqlUrlIsBlocked = sqlUrlIsBlockedFor,
       dbContext = ctx
     ).routes
 

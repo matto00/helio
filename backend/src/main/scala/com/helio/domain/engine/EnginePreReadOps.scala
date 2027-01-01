@@ -46,6 +46,9 @@ private[engine] trait EnginePreReadOps { this: InProcessPipelineEngine =>
   def preRead(ds: DataSource, dataSourceRepo: DataSourceRepository): Future[Option[PreRead]] = ds match {
     case s: DatasetSource => dataSourceRepo.readDatasetRows(s.id).map(o => Some(PreRead.DatasetRows(o)))
     case w: WebhookSource => dataSourceRepo.readStoredWebhookRows(w.id).map(t => Some(PreRead.WebhookRows(t)))
+    // HEL-2279: a synced incremental SQL source is read from the store; one that never synced (or was cleared) from its database.
+    // The engine gets no way to write either.
+    case s: SqlSource if s.config.incremental => dataSourceRepo.readSyncedSqlRows(s.id).map(_.map(PreRead.WebhookRows(_)))
     case c: CsvSource     => fetchBytes("CSV", "csv", c.name, c.id.value, c.config.path, c.config.sourceUrl).map(Some(_))
     case t: TextSource    => fetchBytes("Text", "text", t.name, t.id.value, t.config.path, t.config.sourceUrl).map(Some(_))
     case p: PdfSource     => fetchBytes("PDF", "pdf", p.name, p.id.value, p.config.path, p.config.sourceUrl).map(Some(_))
@@ -95,11 +98,11 @@ private[engine] trait EnginePreReadOps { this: InProcessPipelineEngine =>
       if (SourceReadLimits.tooManySameHash(declared.collect { case JsString(n) => n }))
         Future.failed(new SourceReadLimitException(SourceReadLimits.forSource(ds.name, SourceReadLimits.HeaderSameHashMessage)))
       else Future.successful((parseStaticRows(obj), stats))
-    case (w: WebhookSource, PreRead.WebhookRows(stored)) =>
+    case (w @ (_: WebhookSource | _: SqlSource), PreRead.WebhookRows(stored)) =>
       val rows = stored.deliveries.flatMap(d => storedRowValues(d.rows).drop(d.skippedRows))
       // Everything the source holds is read, so this is not `truncated`: rows dropped earlier are their own fact.
       val read = SourceReadStats(truncated = false, availableRowCount = None, rowCap = stored.rowCap,
-        olderRowsDropped = Some(stored.droppedRows).filter(_ > 0))
+        olderRowsDropped = Some(stored.droppedRows).filter(_ > 0), moreRowsWaiting = stored.moreRowsWaiting)
       // HEL-606 D4: with a stored shape every row is flattened by it, and nothing is classified or counted over the total (the repeated-name
       // limit of one batch does not apply to several deliveries: their stored price pays for those names).
       stored.shape

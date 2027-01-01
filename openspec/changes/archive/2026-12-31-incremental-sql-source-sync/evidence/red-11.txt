@@ -1,0 +1,573 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=EditSourceSettingsSqlSync|SqlStoredRowsPanel
+
+FAIL src/features/sources/ui/EditSourceSettingsSqlSync.test.tsx
+  ● the sync settings of a SQL source › speaks of one stored row in the singular
+
+    Unable to find an element with the text: What should happen to the 1 stored row?. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Edit settings"[39m
+          [33mclass[39m=[32m"edit-source-settings"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow edit-source-settings__title"[39m
+          [36m>[39m
+            [0mEdit settings[0m
+          [36m</h4>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"edit-source-settings__readonly"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-label"[39m
+            [36m>[39m
+              [0mConnection[0m
+            [36m</span>[39m
+            [36m<dl[39m
+              [33mclass[39m=[32m"edit-source-settings__connection"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"edit-source-settings__connection-row"[39m
+              [36m>[39m
+                [36m<dt>[39m
+                  [0mDialect[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mpostgresql[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"edit-source-settings__connection-row"[39m
+              [36m>[39m
+                [36m<dt>[39m
+                  [0mHost[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mdb.internal[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"edit-source-settings__connection-row"[39m
+              [36m>[39m
+                [36m<dt>[39m
+                  [0mPort[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0m5432[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"edit-source-settings__connection-row"[39m
+              [36m>[39m
+                [36m<dt>[39m
+                  [0mDatabase[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0md[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"edit-source-settings__connection-row"[39m
+              [36m>[39m
+                [36m<dt>[39m
+                  [0mUser[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mu[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+            [36m</dl>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-hint"[39m
+            [36m>[39m
+              [0mFixed when the source is created. The password is never shown or changed here.[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"edit-source-query"[39m
+            [36m>[39m
+              [0mQuery[0m
+            [36m</label>[39m
+            [36m<textarea[39m
+              [33maria-label[39m=[32m"Query"[39m
+              [33mclass[39m=[32m"ui-textarea ui-input--mono"[39m
+              [33mid[39m=[32m"edit-source-query"[39m
+              [33mrows[39m=[32m"6"[39m
+            [36m>[39m
+              [0mSELECT * FROM u[0m
+            [36m</textarea>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"sql-sync"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+              [36m>[39m
+                [0mWhat should happen to the 1 stored rows?[0m
+              [36m</label>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"What should happen to the 1 stored rows?"[39m
+                [33mclass[39m=[32m"ui-segmented"[39m
+                [33mdata-indicator[39m=[32m"ready"[39m
+                [33mrole[39m=[32m"radiogroup"[39m
+                [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"motion-indicator ui-segmented__indicator"[39m
+                [36m/>[39m
+                [36m<button[39m
+                  [33maria-checked[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+                  [33mdata-indicator-active[39m=[32m""[39m
+                  [33mrole[39m=[32m"radio"[39m
+                  [33mtabindex[39m=[32m"0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mKeep them and go on from the last value[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-checked[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"ui-segmented__option"[39m
+                  [33mrole[39m=[32m"radio"[39m
+                  [33mtabindex[39m=[32m"-1"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mRemove them and start over[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"sql-sync"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+              [36m>[39m
+                [0mRows to read[0m
+              [36m</label>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Rows to read"[39m
+                [33mclass[39m=[32m"ui-segmented"[39m
+                [33mdata-indicator[39m=[32m"ready"[39m
+                [33mrole[39m=[32m"radiogroup"[39m
+                [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"motion-indicator ui-segmented__indicator"[39m
+                [36m/>[39m
+                [36m<button[39m
+                  [33maria-checked[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"ui-segmented__option"[39m
+                  [33mrole[39m=[32m"radio"[39m
+                  [33mtabindex[39m=[32m"-1"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mAll rows[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-checked[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+                  [33mdata-indicator-active[39m=[32m""[39m
+                  [33mrole[39m=[32m"radio"[39m
+                  [33mtabindex[39m=[32m"0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mOnly new rows[0m
+                [36m</button>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [36m>[39m
+                [0mEach run reads the rows added since the last one and keeps them in Helio.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"edit-source-cursor-column"[39m
+              [36m>[39m
+                [0mColumn that shows which rows are new[0m
+              [36m</label>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-select"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-controls[39m=[32m"_r_1n_-listbox"[39m
+                  [33maria-describedby[39m=[32m"edit-source-cursor-column-hint"[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33maria-haspopup[39m=[32m"listbox"[39m
+                  [33maria-label[39m=[32m"Column that shows which rows are new"[39m
+                  [33mclass[39m=[32m"ui-select__trigger"[39m
+                  [33mid[39m=[32m"edit-source-cursor-column"[39m
+                  [33mrole[39m=[32m"combobox"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                  [36m>[39m
+                    [0mid[0m
+                  [36m</span>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+                [33mid[39m=[32m"edit-source-cursor-column-hint"[39m
+              [36m>[39m
+                [0mChoose a date, a time stamp or a number that grows with every new row. It must never be empty.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"sql-sync__note"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large. The first run reads the newest rows, up to the row cap. Older rows are never read.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"sql-sync__note"[39m
+            [36m>[39m
+              [0mA row saved later with an older value is not read, and a row deleted in your database stays here. A row that changes is not updated here: if its column value grows too, it is added again as a new row.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"edit-source-settings__tls"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-toggle"[39m
+              [33mfor[39m=[32m"edit-source-verify-tls"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Verify TLS certificate (recommended)"[39m
+                [33mchecked[39m=[32m""[39m
+                [33mclass[39m=[32m"ui-toggle__input"[39m
+                [33mid[39m=[32m"edit-source-verify-tls"[39m
+                [33mrole[39m=[32m"switch"[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ui-toggle__track"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-toggle__thumb"[39m
+                [36m/>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-toggle__label"[39m
+              [36m>[39m
+                [0mVerify TLS certificate (recommended)[0m
+              [36m</span>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"_r_1o_"[39m
+            [36m>[39m
+              [0mRow cap[0m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-form-field__optional"[39m
+              [36m>[39m
+                [0m (optional)[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-describedby[39m=[32m"_r_1o_-hint"[39m
+              [33maria-label[39m=[32m"Row cap"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"_r_1o_"[39m
+              [33minputmode[39m=[32m"numeric"[39m
+              [33mplaceholder[39m=[32m"1000"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [33mid[39m=[32m"_r_1o_-hint"[39m
+            [36m>[39m
+              [0mMost rows a run reads from this source (1 to 25000). Leave empty for the default.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"edit-source-settings__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"edit-source-settings__save"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mSave settings[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"edit-source-settings__cancel"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      162 |     show(incremental());
+      163 |     type("Query", "SELECT * FROM u");
+    > 164 |     await screen.findByText("What should happen to the 1 stored row?");
+          |                  ^
+      165 |     chooseColumn("updated_at");
+      166 |     save();
+      167 |     await screen.findByText(
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettingsSqlSync.test.tsx:164:18)
+
+FAIL src/features/sources/ui/sql/SqlStoredRowsPanel.test.tsx
+  ● the stored rows of an incremental SQL source › asks about one stored row in the singular
+
+    Unable to find an element with the text: Start over? The 1 stored row is removed, and the next run reads the newest rows again. Rows that no longer exist in your database can't be brought back.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"source-detail-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel__header"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"source-detail-panel__name"[39m
+                [33mtitle[39m=[32m"Orders"[39m
+              [36m>[39m
+                [0mOrders[0m
+              [36m</h3>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Rename Orders"[39m
+                [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m15 5 4 4"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type"[39m
+              [36m>[39m
+                [0mSQL[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mEdit settings[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Stored rows"[39m
+            [33mclass[39m=[32m"webhook-delivery"[39m
+            [33mtabindex[39m=[32m"-1"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mStored rows[0m
+            [36m</h4>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mOnly new rows[0m
+              [36m</strong>[39m
+              [0m · Rows stored: 1[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text webhook-delivery__keys"[39m
+            [36m>[39m
+              [0mNew rows are found by "id". Last value: 1041.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mLast read: 12/31/2026, 2:00:00 AM[0m
+            [36m</p>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-confirm-inline"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-confirm-inline__label"[39m
+                [36m>[39m
+                  [0mStart over? The 1 stored rows are removed, and the next run reads the newest rows again. Rows that no longer exist in your database can't be brought back.[0m
+                [36m</span>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ui-confirm-inline__actions"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Confirm start over"[39m
+                    [33mclass[39m=[32m"ui-confirm-inline__confirm-btn"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mStart over[0m
+                  [36m</button>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Cancel start over"[39m
+                    [33mclass[39m=[32m"ui-confirm-inline__cancel-btn"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mCancel[0m
+                  [36m</button>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Inferred schema"[39m
+            [33mclass[39m=[32m"source-detail-panel__schema"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"schema-field-viewer"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"source-detail-panel__schema-table-wrapper"[39m
+              [36m>[39m
+                [36m<table[39m
+                  [33mclass[39m=[32m"source-detail-panel__schema-table"[39m
+                [36m>[39m
+                  [36m<thead>[39m
+                    [36m<tr>[39m
+                      [36m<th>[39m
+                        [0mField[0m
+                      [36m</th>[39m
+                      [36m<th>[39m
+                        [0mType[0m
+                      [36m</th>[39m
+                      [36m<th>[39m
+                        [0mNullable[0m
+                      [36m</th>[39m
+                    [36m</tr>[39m
+                  [36m</thead>[39m
+                  [36m<tbody>[39m
+                    [36m<tr>[39m
+                      [36m<td[39m
+                        [33mclass[39m=[32m"source-detail-panel__schema-field-name"[39m
+                      [36m>[39m
+                        [0mid[0m
+                      [36m</td>[39m
+                      [36m<td>[39m
+                        [0minteger[0m
+                      [36m</td>[39m
+                      [36m<td>[39m
+                        [0mno[0m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                  [36m</tbody>[39m
+                [36m</table>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Preview"[39m
+            [33mclass[39m=[32m"source-detail-panel__preview"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mPreview[0m
+            [36m</h4>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+            [36m>[39m
+              [0mClick [0m
+              [36m<strong>[39m
+                [0mPreview[0m
+              [36m</strong>[39m
+              [0m to load a sample of this source.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      131 |     renderWithStore(<SourceDetailPanel source={source()} />);
+      132 |     fireEvent.click(await startOver());
+    > 133 |     await screen.findByText(
+          |                  ^
+      134 |       "Start over? The 1 stored row is removed, and the next run reads the newest rows again. Rows that no longer exist in your database can't be brought back.",
+      135 |     );
+      136 |   });
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/sql/SqlStoredRowsPanel.test.tsx:133:18)
+
+Test Suites: 2 failed, 2 total
+Tests:       2 failed, 17 passed, 19 total
+Snapshots:   0 total
+Time:        2.12 s
+Ran all test suites matching EditSourceSettingsSqlSync|SqlStoredRowsPanel.

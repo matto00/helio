@@ -147,3 +147,10 @@ New producer `SourceConfigEditService.scala -> 1`: `PATCH /api/data-sources/:id`
 token that would turn off TLS verification on a SQL source that keeps its password. It is reached only after the
 owner-scoped read of the source, from the write on the stored row, so only the source's owner gets the `403`; another
 user's id and an absent id get the same `404` (`SqlTlsTokenEditRoutesSpec`). Legitimate, not an oracle.
+
+## L. HEL-2279 note (2026-12-31)
+
+New producer `SqlSettingsEdit.scala -> 1`: the same token refusal as section K, for a `PATCH /api/data-sources/:id` that also
+changes the sync settings (or the query of an incremental source). It is reached only from `SourceConfigEditService.patch`
+after its owner-scoped read (`findByIdOwned`), so only the source's owner gets the `403`; another user's id and an absent id
+get the same `404` (`SqlTlsTokenEditRoutesSpec`, "a stranger's sync-setting edit"). Legitimate, not an oracle.

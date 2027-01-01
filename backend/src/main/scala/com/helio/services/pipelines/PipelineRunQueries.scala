@@ -232,11 +232,17 @@ private[pipelines] final class PipelineRunQueries(
           olderRowsDropped = readObj.fields.get("olderRowsDropped").flatMap {
             case JsNull => None
             case other  => Some(other.convertTo[Long])
+          },
+          // HEL-2279: absent unless an incremental SQL source had rows waiting.
+          moreRowsWaiting = readObj.fields.get("moreRowsWaiting").flatMap {
+            case JsNull => None
+            case other  => Some(other.convertTo[Boolean])
           }
         )
       }.toVector
       val domainReads = reads.map(r =>
-        TruncatedRead(r.dataSourceName, r.rowsRead, r.availableRowCount, r.pagesFetched, r.rowCap, r.objectsRead, r.olderRowsDropped))
+        TruncatedRead(r.dataSourceName, r.rowsRead, r.availableRowCount, r.pagesFetched, r.rowCap, r.objectsRead, r.olderRowsDropped,
+          r.moreRowsWaiting.contains(true)))
       RunTruncationRecord(
         truncated                = reads.nonEmpty,
         primaryAvailableRowCount = primaryAvailableRowCount,

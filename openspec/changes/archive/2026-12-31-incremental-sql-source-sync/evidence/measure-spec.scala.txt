@@ -1,0 +1,122 @@
+package com.helio.services.sources
+
+import com.helio.infrastructure.persistence.DbContext
+import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import com.helio.testkit.VerifiedEmbeddedPostgres
+import com.helio.testsupport.{AllocationProbe, UserSeeding}
+import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
+import org.flywaydb.core.Flyway
+import org.scalatest.matchers.should.Matchers
+import org.scalatest.wordspec.AnyWordSpec
+import slick.jdbc.JdbcBackend
+import slick.jdbc.PostgresProfile.api._
+
+import java.util.concurrent.atomic.AtomicLong
+import scala.concurrent.Future
+
+/** HEL-2279 task 5.3, a measurement run once and not kept: what a sync costs on a full store. */
+class SqlSyncMeasureSpec extends AnyWordSpec with Matchers with SqlSyncServiceFixture {
+
+  private def one(sql0: String): String = await(helioDb.run(sql"#$sql0".as[String].head))
+  private def say(line: String): Unit = println(s"MEASURE $line")
+
+  private val writeStart = new AtomicLong
+  private lazy val measured = service(beforeWrite = () => { writeStart.set(System.nanoTime()); Future.unit })
+
+  /** One sync: whole time, the time from the end of the read to the end of the write (the source lock is held within it), WAL of the
+   *  whole server (this embedded one serves nothing else) and bytes allocated by every thread of this JVM. */
+  private def measure(source: com.helio.domain.model.SqlSource): (Double, Double, Long, Long) = {
+    val before = one("SELECT pg_current_wal_insert_lsn()::text")
+    writeStart.set(0L)
+    val start = System.nanoTime()
+    val (_, allocated) = AllocationProbe.onAllThreads(sync(source, measured))
+    val end = System.nanoTime()
+    val wal = one(s"SELECT pg_wal_lsn_diff(pg_current_wal_insert_lsn(), '$before')::bigint::text").toLong
+    ((end - start) / 1e6, (end - writeStart.get()) / 1e6, wal, allocated)
+  }
+
+  private def median[T](xs: Seq[T])(implicit n: Numeric[T]): Double = {
+    val s = xs.map(n.toDouble).sorted
+    s(s.size / 2)
+  }
+
+  private def report(name: String, times: Int, source: com.helio.domain.model.SqlSource, between: () => Unit): Unit = {
+    val runs = (1 to times).map { _ => between(); measure(source) }
+    def max(xs: Seq[Double]) = xs.max
+    say(f"$name%-62s n=$times%-3d sync ms median ${median(runs.map(_._1))}%8.1f max ${max(runs.map(_._1))}%8.1f | write ms median " +
+      f"${median(runs.map(_._2))}%7.1f max ${max(runs.map(_._2))}%7.1f | WAL bytes median ${median(runs.map(_._3))}%10.0f | allocated MB median ${median(runs.map(_._4)) / 1e6}%7.1f")
+  }
+
+  private def sizes(label: String): Unit =
+    say(s"$label: webhook_payloads ${one("SELECT pg_size_pretty(pg_total_relation_size('webhook_payloads'))")}, live tuples/dead " +
+      one("SELECT n_live_tup || '/' || n_dead_tup FROM pg_stat_user_tables WHERE relname = 'webhook_payloads'") +
+      s", source_row_state ${one("SELECT pg_size_pretty(pg_total_relation_size('source_row_state'))")}")
+
+  // 160 characters that do not compress away, so WAL and table sizes are not flattered.
+  private val Filler = "md5(random()::text)||md5(random()::text)||md5(random()::text)||md5(random()::text)||md5(random()::text)"
+
+  // The fixture's server runs with fsync off; times here are meant with it on.
+  override def beforeAll(): Unit = {
+    pg = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified")
+      .setServerConfig("fsync", "on").setServerConfig("synchronous_commit", "on"))
+    Flyway.configure().dataSource(pg.getJdbcUrl("postgres", "postgres"), "postgres", "postgres")
+      .locations("classpath:db/migration").load().migrate()
+    helioDb = JdbcBackend.Database.forDataSource(pg.getPostgresDatabase, Some(10))
+    repo = new DataSourceRepository(new DbContext(helioDb, helioDb))
+    UserSeeding.seedUsers(helioDb, owner)
+  }
+
+  "measure" should {
+    "the costs of a sync" in {
+      say(s"server ${one("SHOW server_version")}, fsync ${one("SHOW fsync")}, synchronous_commit ${one("SHOW synchronous_commit")}, " +
+        s"full_page_writes ${one("SHOW full_page_writes")}")
+
+      val full = newTable("id int PRIMARY KEY, note text")
+      exec(s"INSERT INTO $full SELECT i, $Filler FROM generate_series(1, 10000) i")
+      val source = newSource(s"SELECT * FROM $full", rowCap = Some(10000))
+      val (first, firstWrite, firstWal, firstAlloc) = measure(source)
+      say(f"first sync of 10,000 rows: ${first}%.1f ms, write ${firstWrite}%.1f ms, WAL $firstWal bytes, allocated ${firstAlloc / 1e6}%.1f MB")
+      say(s"stored rows ${state(source).storedRows}, payloads ${payloads(source).mkString(",")}")
+      report("full store, nothing new, indexed cursor", 20, source, () => ())
+      var next = 10000
+      report("full store, one new row per sync, indexed cursor", 20, source, () => { next += 1; exec(s"INSERT INTO $full VALUES ($next, $Filler)") })
+      say(s"stored rows ${state(source).storedRows}")
+
+      for (index <- Seq(false, true)) {
+        val big = newTable("id int, note text")
+        exec(s"INSERT INTO $big SELECT i, $Filler FROM generate_series(1, 1000000) i")
+        if (index) exec(s"CREATE INDEX ON $big (id)")
+        exec(s"ANALYZE $big")
+        val large = newSource(s"SELECT * FROM $big", rowCap = Some(1000))
+        sync(large, measured)
+        report(s"1,000,000-row table, nothing new, ${if (index) "index on" else "NO index on"} the cursor column", 10, large, () => ())
+      }
+
+      val same = newTable("id int, updated timestamp, note text")
+      exec(s"INSERT INTO $same SELECT i, timestamp '2026-01-01 00:00:00', $Filler FROM generate_series(1, 9999) i", s"CREATE INDEX ON $same (updated)")
+      val bulk = newSource(s"SELECT * FROM $same", column = "updated", rowCap = Some(10000))
+      val (bulkFirst, _, bulkWal, _) = measure(bulk)
+      say(f"one value filling the store, first sync of 9,999 rows of one value: $bulkFirst%.1f ms, WAL $bulkWal bytes, stored ${state(bulk).storedRows}")
+      report("one value fills the store, nothing changed", 10, bulk, () => ())
+      var toggle = 0
+      report("one value fills the store, one row of the value changed", 10, bulk,
+        () => { toggle += 1; exec(s"UPDATE $same SET note = note || 'y' WHERE id = $toggle") })
+
+      sizes("before the 5 s schedule")
+      val started = System.nanoTime()
+      var round = 0
+      val walBefore = one("SELECT pg_current_wal_insert_lsn()::text")
+      report("5 s schedule, 100 syncs of the full store, one new row each", 100, source, () => {
+        val wait = started + round * 5000000000L - System.nanoTime()
+        if (wait > 0) Thread.sleep(wait / 1000000L)
+        round += 1
+        next += 1
+        exec(s"INSERT INTO $full VALUES ($next, $Filler)")
+      })
+      say(s"100 syncs took ${(System.nanoTime() - started) / 1000000000L} s; WAL over them ${one(s"SELECT pg_size_pretty(pg_wal_lsn_diff(pg_current_wal_insert_lsn(), '$walBefore'))")}")
+      Thread.sleep(2000)
+      sizes("after the 5 s schedule")
+      say(s"stored rows ${state(source).storedRows}, payload rows ${payloads(source).size}, sync_version ${state(source).syncVersion}")
+    }
+  }
+}

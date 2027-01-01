@@ -11,7 +11,7 @@ import com.helio.domain.model.{AuthenticatedUser, OutputId, PipelineId, Pipeline
 import com.helio.domain.engine.{InProcessExecutionBackend, InProcessPipelineEngine, PipelineExecutionBackend}
 import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, S3ConnectorDriver, TwitchConnectorDriver, SnowflakeConnectorDriver, ClaimBudget, RestApiConnectorDriver}
 import com.helio.domain.util.{Clock, SystemClock}
-import com.helio.services.sources.{ContentSourceSupport, SourceUrlFetch}
+import com.helio.services.sources.{ContentSourceSupport, SourceUrlFetch, SqlSyncService}
 import org.apache.pekko.actor.typed.ActorSystem
 import com.helio.domain.history.PayloadHistoryConfig
 import com.helio.infrastructure.persistence.pipelines.{BinaryRefRepository, FinishedRun, NodeSnapshotRepository, NodePayloadHistoryRepository, OutputHistoryRepository, OutputRepository, PipelineAutoRunDebounceRepository, PipelineRepository, PipelineRunGuardRepository, PipelineRunRepository, PipelineScheduleRepository, PipelineStepRepository}
@@ -147,7 +147,8 @@ final class PipelineRunService(
   private val support   = new PipelineRunSupport(pipelineRepo, dataSourceRepo)
   private val terminal  = new PipelineRunTerminalWrites(pipelineRepo, pipelineRunRepo, registry, support)
   private val succeeded = new PipelineRunSucceededWrites(pipelineRepo, pipelineStepRepo, dataSourceRepo, pipelineRunRepo, binaryRefRepo, alertEvaluationService, outputRepo, nodeSnapshotRepo, outputHistoryRepo, nodePayloadRepo, payloadConfig, support, terminal, autoRunDebounceRepo, insightTrigger)
-  private val executor  = new PipelineRunExecutor(pipelineRepo, pipelineStepRepo, dataSourceRepo, pipelineRunRepo, pipelineRunGuardRepo, guardConfig, guardClock, backend, support, terminal, succeeded, liveRunTracker, outputRepo, autoRunDebounceRepo, liveConfig)
+  private val sqlSync   = new PipelineRunSqlSync(dataSourceRepo, new SqlSyncService(dataSourceRepo, resolveHost, isBlocked))
+  private val executor  = new PipelineRunExecutor(pipelineRepo, pipelineStepRepo, dataSourceRepo, pipelineRunRepo, pipelineRunGuardRepo, guardConfig, guardClock, backend, sqlSync, support, terminal, succeeded, liveRunTracker, outputRepo, autoRunDebounceRepo, liveConfig)
   private val unrunnable = new PipelineRunUnrunnable(pipelineRepo, pipelineRunRepo, liveConfig)
   private val backfill = new PipelineRunBackfill(pipelineRepo, pipelineStepRepo, dataSourceRepo, pipelineRunRepo, outputRepo, nodeSnapshotRepo, backend, support)
   private val queries   = new PipelineRunQueries(pipelineRepo, pipelineRunRepo, cache, Option(liveSchedules))

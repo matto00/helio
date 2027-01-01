@@ -1,0 +1,1176 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/)
+[info] compiling 7 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[info] compiling 138 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/main/scala/com/helio/api/ApiRoutesCoreWiring.scala:87:24: Implicit definition should have explicit type (inferred scala.concurrent.ExecutionContextExecutor) [quickfixable]
+[warn]   private implicit val ec = system.executionContext
+[warn]                        ^
+[warn] 1 deprecation (since 1.0.0); re-run with -deprecation for details
+[warn] two warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 556 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/ApiRoutesAlertHistoryWiringSpec.scala:129:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, output: OutputId, thresholdRule: AlertRuleId, baselineRule: AlertRuleId)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/http/MalformedBodyNoEchoSpec.scala:113:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Probe(label: String, method: HttpMethod, uri: () => String, auth: Auth, wrong: Option[String => String], trunc: Option[String => String], expect: Int = 400)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/dashboards/PublicRouteOwnerIdLeakApiSpec.scala:162:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(rowsPanel: String, insightPanel: String, formPanel: String, pipelineId: String, outputId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/pipelines/DraftPreviewHeapSpec.scala:180:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, deltasMb: Seq[Double], steps: Int, errors: Int, bytes: Int, messages: Vector[String]) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/pipelines/StoredRootClaimSpec.scala:83:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Case(label: String, request: (String, Vector[String]) => HttpRequest, granted: StatusCodes.Success)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/pipelines/StoredRootReadCountsSpec.scala:31:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Counts(full: Long, projected: Long)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/pipelines/WideSchemaAnalysisClaimSpec.scala:71:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Read(label: String, request: (String, String) => HttpRequest)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/pipelines/WideSchemaReadFixture.scala:28:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Wide(id: String, marker: String, name: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/pipelines/WideSchemaReadFixture.scala:101:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class WorkspaceServices(search: WorkspaceSearchService, context: WorkspaceContextService)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/sources/WarehouseSourceConfigEditRoutesSpec.scala:39:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Shape(name: String, source: DataSourceId => DataSource, edit: JsObject, fixed: Seq[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/sources/WideSchemaListMeasureSpec.scala:106:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Slot(id: String, lo: Int, hi: Int, version: Timestamp)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/telemetry/ProductEventRoutesSpec.scala:46:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Repos(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:34:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seen(method: String, uri: String, headers: Vector[(String, String)], body: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/engine/FatalErrorHandlingSpec.scala:25:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ThrowingStep(id: PipelineStepId, error: Throwable) extends PipelineStep {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/domain/engine/FatalErrorHandlingSpec.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ReturningStep(id: PipelineStepId, error: Throwable) extends PipelineStep {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PartDeleteSnapshotRowsSpec.scala:57:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(p: TwoRootPipeline, a: String, b: String, t: String, outA: String, outB: String, outT: String, outR2: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/panels/FormSubmitEditorRlsSpec.scala:147:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(dashboardId: String, sourceId: String, panelId: PanelId, pipelineId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewOutputContextSpec.scala:144:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:174:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Graph(owner: AuthenticatedUser, pid: String, srcId: String, s1: String, s2: String, s3: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:197:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Scenario(user: AuthenticatedUser, edit: Edit, direct: () => Future[Either[ServiceError, Any]], snapshot: () => String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:198:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Entry(family: String, name: String, accept: Boolean)(val build: () => Scenario)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoCombinedConnectorWiringSpec.scala:17:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Created(applicationId: String, source: RestSource, connector: Connector)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/FireTimeRunConfigGateSupport.scala:121:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Scenario(owner: UserId, dsId: DataSourceId, pid: PipelineId) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/Hel1661GranteeAnalyzeVerdictSpec.scala:101:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, owner: AuthenticatedUser, editor: AuthenticatedUser, viewer: AuthenticatedUser, stranger: AuthenticatedUser)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/Hel1799GranteeConciseAnalyzeSpec.scala:91:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, owner: AuthenticatedUser, editor: AuthenticatedUser, viewer: AuthenticatedUser, stranger: AuthenticatedUser) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/LateFinisherSpecBase.scala:213:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(owner: String, p: PayloadFx) { def pid: PipelineId = p.pid }
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/LiveRunReaperSpec.scala:104:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(owner: AuthenticatedUser, pid: PipelineId, targetId: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/PipelineDeleteLateWriteRaceSpec.scala:140:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(secondWaited: Boolean, first: Try[Any], second: Try[Any])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/PipelineRunEditorPersistenceSupport.scala:196:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class RunRow(status: String, rowCount: Option[Int], errorLog: Option[String])
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/PipelineRunEditorPersistenceSupport.scala:197:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class LastRun(status: Option[String], at: Option[String], rowCount: Option[Long], truncated: Option[Boolean])
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceOutputHistorySpec.scala:80:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, rootOutput: String, stepOutput: String, assertStepId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTerminalOrderingHarnessSupport.scala:68:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Harness(
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTerminalOrderingHarnessSupport.scala:119:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(owner: AuthenticatedUser, pid: PipelineId, sourceId: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/RunPathHeapSpec.scala:114:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, mode: String, deltaMb: Double, outcome: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:195:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(accepted: Boolean, message: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:200:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Entry(family: String, name: String, accept: Boolean, fragment: String = "", rewordedFetch: Boolean = false)(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/sources/DatasetWriteSubmitLatencySpec.scala:170:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fixture(write: () => Vector[EvaluatedPipeline.Denied], aiPipelineIds: Vector[PipelineId])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/sources/GoogleSheetsSourceFlowSpec.scala:57:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seen(path: String, query: String, authorization: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSupport.scala:214:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(id: String, outputId: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/workspace/WorkspaceSearchServiceSupport.scala:134:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/workspace/WorkspaceTeardownServiceSupport.scala:172:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(id: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/AssistantStandingsFixture.scala:189:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Standings(
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/DraftPreviewApiFixture.scala:48:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Preview(status: StatusCode, contentType: String, body: String) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/InsightRenderFixture.scala:92:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Fx(pid: PipelineId, owner: String, insight: OutputId, metric: OutputId, dsId: String, stepId: PipelineStepId)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/PartDeleteRaceSupport.scala:126:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(p: TwoRootPipeline, stepA: String, outA: String, outRoot1: String, outRoot2: String) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/PartDeleteRaceSupport.scala:171:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Delete(label: String, run: Fx => () => Future[Any], emptiesRoot: Boolean)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/PartDeleteRaceSupport.scala:219:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Outcome(secondWaited: Boolean, writer: Try[Any], delete: Try[Any])
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/ProvenanceFixtures.scala:29:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Built(pipelineId: PipelineId, sources: Vector[DataSource], roots: Vector[PipelineRoot])
+[warn]                    ^
+[warn] 110 deprecations (since 1.1.0)
+[warn] 1 deprecation (since 2.13.7)
+[warn] 12 deprecations (since Akka HTTP 10.1.11)
+[warn] 123 deprecations in total; re-run with -deprecation for details
+[warn] 52 warnings found
+[info] done compiling
+[info] compiling 323 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/WebhookAutoRunStreamSpec.scala:71:32: match may not be exhaustive.
+[warn] It would fail on the following inputs: Vector0, Vector1(), Vector2(), Vector3(), Vector4(), Vector5(), Vector6()
+[warn]         own.sliding(2).foreach { case Vector(a, b) => (b - a) should (be >= 60L and be <= 332L) }
+[warn]                                ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/WebhookAutoRunStreamSpec.scala:101:31: match may not be exhaustive.
+[warn] It would fail on the following inputs: Vector0, Vector1(), Vector2(), Vector3(), Vector4(), Vector5(), Vector6()
+[warn]       auto.sliding(2).foreach { case Vector(a, b) => (b - a) should be >= 60L }
+[warn]                               ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/ApiRoutesAlertHistoryWiringSpec.scala:129:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, output: OutputId, thresholdRule: AlertRuleId, baselineRule: AlertRuleId)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/http/MalformedBodyNoEchoSpec.scala:113:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Probe(label: String, method: HttpMethod, uri: () => String, auth: Auth, wrong: Option[String => String], trunc: Option[String => String], expect: Int = 400)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/protocols/InsightSeamSpec.scala:72:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Leg(name: String, method: String, path: String, request: Option[JsValue], status: Int, response: JsValue)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/auth/PasswordResetRoutesSupport.scala:19:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Answer(status: Int, body: String, headers: Seq[(String, String)])
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/dashboards/PanelListCardinalityKeysSpec.scala:41:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(dash: String, pipeLive1: String, pipeLive2: String, outRemoved: String, pipeRemoved: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/dashboards/PublicRouteOwnerIdLeakApiSpec.scala:162:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(rowsPanel: String, insightPanel: String, formPanel: String, pipelineId: String, outputId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsReadFixture.scala:142:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Rig(connectorId: String, sourceId: String, sourceName: String, pipelineId: String, stepId: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/pipelines/BilledSourceEditorReadsSpec.scala:34:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class World(label: String, pipelineId: String, sourceId: String, stepId: String, bareStepId: String, outputId: String, runId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/pipelines/BilledSourceRefusalSpec.scala:19:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Built(id: String, rootIds: Vector[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/pipelines/WideSchemaAnalysisClaimSpec.scala:71:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Read(label: String, request: (String, String) => HttpRequest)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/sources/HeaderRowLimitRoutesSpec.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Wide(route: Route, config: String, sourceId: String, createStatus: StatusCode, createBody: JsObject)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/api/routes/sources/WarehouseSourceConfigEditRoutesSpec.scala:39:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Shape(name: String, source: DataSourceId => DataSource, edit: JsObject, fixed: Seq[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoCombinedConnectorWiringSpec.scala:17:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Created(applicationId: String, source: RestSource, connector: Connector)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/LateFinisherSpecBase.scala:213:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(owner: String, p: PayloadFx) { def pid: PipelineId = p.pid }
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/RunPathHeapSpec.scala:114:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, mode: String, deltaMb: Double, outcome: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/services/pipelines/WebhookAutoRunPileupSpec.scala:17:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(before: Vector[Int], after: Vector[Int], capRefusals: Int)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/ConverseSocketHarness.scala:79:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Wire(status: Int, headers: Vector[(String, String)], body: String, elapsedMs: Long) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/src/test/scala/com/helio/testsupport/NodePayloadFixtures.scala:20:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class PayloadFx(pid: PipelineId, stepId: PipelineStepId, optedOutput: String, plainOutput: String)
+[warn]                              ^
+[warn] 2 deprecations
+[warn] 82 deprecations (since 1.1.0)
+[warn] 84 deprecations in total; re-run with -deprecation for details
+[warn] 23 warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] DataSourceSqlSyncSpec:
+06:21:30,463 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+06:21:30,464 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6c2deacc - No custom configurators were discovered as a service.
+06:21:30,464 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6c2deacc - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+06:21:30,464 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6c2deacc - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+06:21:30,466 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+06:21:30,467 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+06:21:30,500 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+06:21:30,502 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@64adf4a0 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+06:21:30,502 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+06:21:30,507 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+06:21:30,508 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@64adf4a0 - value "plain" substituted for "${LOG_APPENDER}"
+06:21:30,508 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+06:21:30,508 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+06:21:30,508 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+06:21:30,512 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+06:21:30,529 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+06:21:30,529 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+06:21:30,529 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+06:21:30,530 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@64adf4a0 - value "INFO" substituted for "${LOG_LEVEL}"
+06:21:30,530 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+06:21:30,530 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@64adf4a0 - value "plain" substituted for "${LOG_APPENDER}"
+06:21:30,530 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+06:21:30,530 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@45ed3282 - End of configuration.
+06:21:30,530 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@306b5cc3 - Registering current configuration as safe fallback point
+06:21:30,534 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6c2deacc - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 66 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+06:21:30.541 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+06:21:30.553 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+06:21:30.554 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+06:21:30.581 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+06:21:30.587 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+06:21:30.587 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+06:21:30.587 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:21:30.587 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+06:21:30.587 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+06:21:30.587 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:21:30.587 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+06:21:30.587 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:21:30.587 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epgprep5600852609799805956 ... ok
+06:21:30.587 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+06:21:30.587 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+06:21:30.593 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+06:21:30.605 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+06:21:30.611 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+06:21:30.611 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+06:21:30.672 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+06:21:30.911 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+06:21:30.916 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+06:21:30.916 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:21:30.916 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+06:21:30.916 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:21:30.916 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epgprep5600852609799805956 -l logfile start
+06:21:30.916 INFO  [initdb:pid(1902155)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:21:30.917 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - ce4331d5-210a-41ab-a98d-ae5082cfc3b7 initdb completed in 00:00:00.335
+06:21:30.920 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - ce4331d5-210a-41ab-a98d-ae5082cfc3b7 postmaster started as Process[pid=1902982, exitValue="not exited"] on port 46049.  Waiting up to PT10S for server startup to finish.
+06:21:30.935 INFO  [postgres:pid(1902982)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-31 06:21:30.935 PST [1902993] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+06:21:30.935 INFO  [postgres:pid(1902982)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:30.935 PST [1902993] LOG:  listening on IPv6 address "::1", port 46049
+06:21:30.935 INFO  [postgres:pid(1902982)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:30.935 PST [1902993] LOG:  listening on IPv4 address "127.0.0.1", port 46049
+06:21:30.935 INFO  [postgres:pid(1902982)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:30.935 PST [1902993] LOG:  listening on Unix socket "/tmp/.s.PGSQL.46049"
+06:21:30.936 INFO  [postgres:pid(1902982)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:30.936 PST [1903034] LOG:  database system was shut down at 2026-12-31 06:21:30 PST
+06:21:30.938 INFO  [postgres:pid(1902982)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:30.938 PST [1902993] LOG:  database system is ready to accept connections
+06:21:31.024 INFO  [postgres:pid(1902982)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+06:21:31.024 INFO  [postgres:pid(1902982)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+06:21:31.075 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - ce4331d5-210a-41ab-a98d-ae5082cfc3b7 postmaster startup finished in 00:00:00.156
+06:21:31.243 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:46049/postgres?user=postgres (PostgreSQL 14.10)
+06:21:31.293 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+06:21:31.296 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 171 migrations (execution time 00:00.034s)
+06:21:31.303 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+06:21:31.325 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+06:21:31.333 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+06:21:31.344 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+06:21:31.350 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+06:21:31.355 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+06:21:31.364 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+06:21:31.368 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+06:21:31.375 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+06:21:31.378 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+06:21:31.382 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+06:21:31.385 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+06:21:31.389 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+06:21:31.394 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+06:21:31.396 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+06:21:31.399 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+06:21:31.401 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+06:21:31.404 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+06:21:31.409 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+06:21:31.412 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+06:21:31.415 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+06:21:31.417 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+06:21:31.420 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+06:21:31.422 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+06:21:31.427 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+06:21:31.430 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+06:21:31.433 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+06:21:31.435 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+06:21:31.438 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+06:21:31.440 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+06:21:31.443 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+06:21:31.446 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+06:21:31.449 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+06:21:31.452 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+06:21:31.456 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+06:21:31.464 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+06:21:31.470 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+06:21:31.478 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+06:21:31.485 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+06:21:31.489 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+06:21:31.493 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+06:21:31.495 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+06:21:31.500 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+06:21:31.504 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+06:21:31.510 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+06:21:31.514 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+06:21:31.517 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+06:21:31.520 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+06:21:31.523 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+06:21:31.527 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+06:21:31.530 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+06:21:31.532 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+06:21:31.535 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+06:21:31.538 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+06:21:31.541 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+06:21:31.543 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+06:21:31.545 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+06:21:31.548 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+06:21:31.550 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+06:21:31.552 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+06:21:31.554 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+06:21:31.557 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+06:21:31.559 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+06:21:31.563 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+06:21:31.567 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+06:21:31.574 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+06:21:31.576 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+06:21:31.579 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+06:21:31.581 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+06:21:31.584 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+06:21:31.586 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+06:21:31.588 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+06:21:31.590 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+06:21:31.592 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+06:21:31.594 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+06:21:31.597 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+06:21:31.600 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+06:21:31.603 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+06:21:31.607 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+06:21:31.609 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+06:21:31.613 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+06:21:31.615 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+06:21:31.618 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+06:21:31.622 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+06:21:31.626 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+06:21:31.629 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+06:21:31.632 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+06:21:31.635 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+06:21:31.637 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+06:21:31.639 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+06:21:31.640 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+06:21:31.643 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+06:21:31.649 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+06:21:31.654 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+06:21:31.659 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+06:21:31.663 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+06:21:31.676 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+06:21:31.704 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+06:21:31.708 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+06:21:31.711 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+06:21:31.717 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+06:21:31.728 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+06:21:31.731 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+06:21:31.734 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+06:21:31.738 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+06:21:31.743 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+06:21:31.747 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+06:21:31.750 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+06:21:31.754 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+06:21:31.760 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+06:21:31.763 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+06:21:31.766 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+06:21:31.769 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+06:21:31.773 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+06:21:31.775 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+06:21:31.777 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+06:21:31.785 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+06:21:31.788 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+06:21:31.793 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+06:21:31.799 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+06:21:31.801 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+06:21:31.805 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+06:21:31.808 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+06:21:31.811 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+06:21:31.814 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+06:21:31.814 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+06:21:31.819 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+06:21:31.822 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+06:21:31.824 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+06:21:31.828 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+06:21:31.830 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+06:21:31.832 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+06:21:31.834 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+06:21:31.835 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+06:21:31.837 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+06:21:31.840 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+06:21:31.845 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+06:21:31.849 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+06:21:31.852 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+06:21:31.857 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+06:21:31.862 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+06:21:31.865 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+06:21:31.870 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+06:21:31.872 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+06:21:31.875 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+06:21:31.877 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+06:21:31.879 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+06:21:31.881 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+06:21:31.885 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+06:21:31.890 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+06:21:31.893 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+06:21:31.897 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+06:21:31.900 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+06:21:31.903 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+06:21:31.906 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+06:21:31.907 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+06:21:31.910 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+06:21:31.911 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+06:21:31.913 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+06:21:31.915 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+06:21:31.917 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+06:21:31.919 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+06:21:31.928 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+06:21:31.932 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+06:21:31.935 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+06:21:31.939 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+06:21:31.946 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+06:21:31.948 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+06:21:31.950 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+06:21:31.953 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+06:21:31.959 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "171 - add twitch source"
+06:21:31.966 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "172 - webhook incremental sync"
+06:21:31.970 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "173 - add webhook signing secrets"
+06:21:31.975 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "174 - delete unread node snapshots"
+06:21:31.979 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "175 - add snowflake source type"
+06:21:31.981 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "176 - webhook row keys"
+06:21:31.987 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "177 - add connector oauth sign in"
+06:21:31.993 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "178 - node snapshot versions"
+06:21:31.997 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "179 - live pipeline schedules"
+06:21:32.004 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 171 migrations to schema "public", now at version v179 (execution time 00:00.240s)
+06:21:32.008 INFO  [postgres:pid(1902982)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:32.008 PST [1902993] LOG:  received fast shutdown request
+06:21:32.008 INFO  [postgres:pid(1902982)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:32.008 PST [1902993] LOG:  aborting any active transactions
+06:21:32.108 INFO  [pg_ctl:pid(1905194)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+06:21:32.109 INFO  [pg_ctl:pid(1905194)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+06:21:32.109 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - ce4331d5-210a-41ab-a98d-ae5082cfc3b7 shut down postmaster in 00:00:00.102
+06:21:32.109 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/epgprep5600852609799805956
+06:21:32.179 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 9d22422b-98e6-4b28-899e-702ad259a28f postmaster started as Process[pid=1905620, exitValue="not exited"] on port 34043.  Waiting up to PT10S for server startup to finish.
+06:21:32.197 INFO  [postgres:pid(1905620)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-31 06:21:32.197 PST [1905628] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+06:21:32.198 INFO  [postgres:pid(1905620)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:32.198 PST [1905628] LOG:  listening on IPv6 address "::1", port 34043
+06:21:32.198 INFO  [postgres:pid(1905620)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:32.198 PST [1905628] LOG:  listening on IPv4 address "127.0.0.1", port 34043
+06:21:32.198 INFO  [postgres:pid(1905620)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:32.198 PST [1905628] LOG:  listening on Unix socket "/tmp/.s.PGSQL.34043"
+06:21:32.199 INFO  [postgres:pid(1905620)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:32.199 PST [1905663] LOG:  database system was shut down at 2026-12-31 06:21:32 PST
+06:21:32.201 INFO  [postgres:pid(1905620)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:32.201 PST [1905628] LOG:  database system is ready to accept connections
+06:21:32.283 INFO  [postgres:pid(1905620)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+06:21:32.284 INFO  [postgres:pid(1905620)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+06:21:32.284 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 9d22422b-98e6-4b28-899e-702ad259a28f postmaster startup finished in 00:00:00.106
+06:21:32.303 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:34043/postgres?user=postgres (PostgreSQL 14.10)
+06:21:32.322 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 171 migrations (execution time 00:00.014s)
+06:21:32.327 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": 179
+06:21:32.327 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+[info] a first sync
+[info] - should save the rows, the columns and the last value together, arming no run *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.stateOf(DataSourceSqlSyncSpec.scala:13)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.sync(DataSourceSqlSyncSpec.scala:13)
+[info]   ...
+[info] - should of an empty table save that it synced and no last value *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.stateOf(DataSourceSqlSyncSpec.scala:13)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.sync(DataSourceSqlSyncSpec.scala:13)
+[info]   ...
+[info] a later sync
+[info] - should replace the rows at the last value, over several payloads, with the ones read *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.stateOf(DataSourceSqlSyncSpec.scala:13)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.sync(DataSourceSqlSyncSpec.scala:13)
+[info]   ...
+[info] - should write no payload when the rows at the last value are the stored ones, in any order *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.stateOf(DataSourceSqlSyncSpec.scala:13)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.sync(DataSourceSqlSyncSpec.scala:13)
+[info]   ...
+[info] - should keep two identical rows at the last value *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.stateOf(DataSourceSqlSyncSpec.scala:13)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.sync(DataSourceSqlSyncSpec.scala:13)
+[info]   ...
+[info] - should keep the stored rows when the database has none at the last value any more *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.stateOf(DataSourceSqlSyncSpec.scala:13)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.sync(DataSourceSqlSyncSpec.scala:13)
+[info]   ...
+[info] - should keep the last value and the rows when it read no row at all *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.stateOf(DataSourceSqlSyncSpec.scala:13)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.sync(DataSourceSqlSyncSpec.scala:13)
+[info]   ...
+[info] - should count the rows the limit dropped, and never say more rows at the last value than are stored *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.stateOf(DataSourceSqlSyncSpec.scala:13)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.sync(DataSourceSqlSyncSpec.scala:13)
+[info]   ...
+[info] - should keep the columns' types when every stored row is replaced *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.stateOf(DataSourceSqlSyncSpec.scala:13)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.$anonfun$new$14(DataSourceSqlSyncSpec.scala:125)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   ...
+[info] - should write nothing at all when the columns pass a limit part of the way through *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.stateOf(DataSourceSqlSyncSpec.scala:13)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.sync(DataSourceSqlSyncSpec.scala:13)
+[info]   ...
+[info] a write
+[info] - should be refused as overtaken when another write came since its read *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.stateOf(DataSourceSqlSyncSpec.scala:13)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.sync(DataSourceSqlSyncSpec.scala:13)
+[info]   ...
+[info] - should be refused as changed when the query, the column or the mode differ, or the source is gone or another's *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.stateOf(DataSourceSqlSyncSpec.scala:13)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.$anonfun$new$22(DataSourceSqlSyncSpec.scala:156)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.$anonfun$new$21(DataSourceSqlSyncSpec.scala:154)
+[info]   ...
+[info] - should go on after a row cap edit *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.stateOf(DataSourceSqlSyncSpec.scala:13)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.$anonfun$new$23(DataSourceSqlSyncSpec.scala:171)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   ...
+[info] starting over
+[info] - should remove the rows and empty every field of the state but its number, which goes up *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.stateOf(DataSourceSqlSyncSpec.scala:13)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.sync(DataSourceSqlSyncSpec.scala:13)
+[info]   ...
+[info] - should count from one on a source that never synced, so a sync that read before it is not written *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.stateOf(DataSourceSqlSyncSpec.scala:13)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.$anonfun$new$26(DataSourceSqlSyncSpec.scala:198)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   ...
+[info] - should be the owner's only, and read no other user's state *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.stateOf(DataSourceSqlSyncSpec.scala:13)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec.sync(DataSourceSqlSyncSpec.scala:13)
+[info]   ...
+06:21:32.659 INFO  [postgres:pid(1905620)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:32.659 PST [1905628] LOG:  received fast shutdown request
+06:21:32.659 INFO  [postgres:pid(1905620)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:32.659 PST [1905628] LOG:  aborting any active transactions
+06:21:32.759 INFO  [pg_ctl:pid(1906470)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+06:21:32.759 INFO  [pg_ctl:pid(1906470)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+06:21:32.760 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 9d22422b-98e6-4b28-899e-702ad259a28f shut down postmaster in 00:00:00.104
+06:21:32.856 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 99a45096-d715-4461-ab4c-43b15e26ca00 postmaster started as Process[pid=1907083, exitValue="not exited"] on port 35281.  Waiting up to PT10S for server startup to finish.
+06:21:32.872 INFO  [postgres:pid(1907083)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-31 06:21:32.872 PST [1907089] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+06:21:32.872 INFO  [postgres:pid(1907083)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:32.872 PST [1907089] LOG:  listening on IPv6 address "::1", port 35281
+06:21:32.872 INFO  [postgres:pid(1907083)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:32.872 PST [1907089] LOG:  listening on IPv4 address "127.0.0.1", port 35281
+06:21:32.872 INFO  [postgres:pid(1907083)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:32.872 PST [1907089] LOG:  listening on Unix socket "/tmp/.s.PGSQL.35281"
+06:21:32.873 INFO  [postgres:pid(1907083)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:32.873 PST [1907104] LOG:  database system was shut down at 2026-12-31 06:21:32 PST
+06:21:32.875 INFO  [postgres:pid(1907083)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:32.875 PST [1907089] LOG:  database system is ready to accept connections
+[info] DataSourceSqlSettingsSpec:
+06:21:32.959 INFO  [postgres:pid(1907083)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+06:21:32.960 INFO  [postgres:pid(1907083)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+06:21:32.960 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 99a45096-d715-4461-ab4c-43b15e26ca00 postmaster startup finished in 00:00:00.106
+06:21:32.979 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:35281/postgres?user=postgres (PostgreSQL 14.10)
+06:21:32.993 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 171 migrations (execution time 00:00.009s)
+06:21:32.997 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": 179
+06:21:32.997 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+[info] a settings edit
+[info] - should ask before another column or `replace` removes rows, and change nothing *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.stateOf(DataSourceSqlSettingsSpec.scala:10)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.sync(DataSourceSqlSettingsSpec.scala:10)
+[info]   ...
+[info] - should remove rows and last value once confirmed *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.stateOf(DataSourceSqlSettingsSpec.scala:10)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.sync(DataSourceSqlSettingsSpec.scala:10)
+[info]   ...
+[info] - should drop the last value of a source that stores no row, without asking *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.stateOf(DataSourceSqlSettingsSpec.scala:10)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.sync(DataSourceSqlSettingsSpec.scala:10)
+[info]   ...
+[info] - should keep rows and last value on a query edit, or clear them when asked *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.stateOf(DataSourceSqlSettingsSpec.scala:10)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.sync(DataSourceSqlSettingsSpec.scala:10)
+[info]   ...
+[info] - should clear whatever an older backend left when a source becomes incremental *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.stateOf(DataSourceSqlSettingsSpec.scala:10)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.sync(DataSourceSqlSettingsSpec.scala:10)
+[info]   ...
+[info] - should refuse an edit decided on another config than the stored one, but not one a sync came in between *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsOps.writeSqlSettings(DataSourceSqlSettingsOps.scala:10)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsOps.writeSqlSettings$(DataSourceSqlSettingsOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.writeSqlSettings(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.edit(DataSourceSqlSettingsSpec.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.$anonfun$new$9(DataSourceSqlSettingsSpec.scala:87)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   ...
+[info] - should be the owner's only *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.stateOf(DataSourceSqlSettingsSpec.scala:10)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.sync(DataSourceSqlSettingsSpec.scala:10)
+[info]   ...
+[info] - should not let an access token weaken TLS, judged on the stored config *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.stateOf(DataSourceSqlSettingsSpec.scala:10)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.sync(DataSourceSqlSettingsSpec.scala:10)
+[info]   ...
+[info] the whole-config write
+[info] - should not put an old mode back when it read the source before a switch *** FAILED ***
+[info]   SqlSourceConfig("postgresql", "db.example.com", 5432, "d", "u", "not-a-real-password", "SELECT * FROM t", Some(5), Verify, None, None) was not equal to SqlSourceConfig("postgresql", "db.example.com", 5432, "d", "u", "not-a-real-password", "SELECT * FROM t", Some(5), Verify, Some("incremental"), Some("id")) (DataSourceSqlSettingsSpec.scala:119)
+[info] - should not put an old query back on an incremental source *** FAILED ***
+[info]   scala.NotImplementedError: an implementation is missing
+[info]   at scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSyncOps.sqlSyncState$(DataSourceSqlSyncOps.scala:9)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceRepository.sqlSyncState(DataSourceRepository.scala:23)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.stateOf$(SqlSyncStoreFixture.scala:41)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.stateOf(DataSourceSqlSettingsSpec.scala:10)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync(SqlSyncStoreFixture.scala:62)
+[info]   at com.helio.infrastructure.persistence.sources.SqlSyncStoreFixture.sync$(SqlSyncStoreFixture.scala:60)
+[info]   at com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec.sync(DataSourceSqlSettingsSpec.scala:10)
+[info]   ...
+[info] - should refuse a query edit that meets another mode than it read, instead of losing it *** FAILED ***
+[info]   Right(SqlSource(DataSourceId("ff466255-8fdb-41d9-bed1-bdf38bb26917"), "new", UserId("7d477905-e00b-43e2-a8f6-78c2e4c1ba7f"), 2026-12-31T14:21:33.140908Z, 2026-12-31T14:21:33.140908Z, SqlSourceConfig("postgresql", "db.example.com", 5432, "d", "u", "not-a-real-password", "SELECT * FROM u", None, Verify, None, None), None, Vector())) was not equal to Left(SyncSettingsMoved) (DataSourceSqlSettingsSpec.scala:137)
+[info] - should still write the query of a `replace` source
+06:21:33.196 INFO  [postgres:pid(1907083)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:33.195 PST [1907089] LOG:  received fast shutdown request
+06:21:33.196 INFO  [postgres:pid(1907083)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:33.195 PST [1907089] LOG:  aborting any active transactions
+06:21:33.296 INFO  [pg_ctl:pid(1907790)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+06:21:33.296 INFO  [pg_ctl:pid(1907790)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+06:21:33.296 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 99a45096-d715-4461-ab4c-43b15e26ca00 shut down postmaster in 00:00:00.102
+[info] V180SqlSyncStateNonSuperuserSpec:
+06:21:33,671 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+06:21:33,672 |-INFO in ch.qos.logback.classic.util.ContextInitializer@38028b41 - No custom configurators were discovered as a service.
+06:21:33,672 |-INFO in ch.qos.logback.classic.util.ContextInitializer@38028b41 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+06:21:33,672 |-INFO in ch.qos.logback.classic.util.ContextInitializer@38028b41 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+06:21:33,674 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+06:21:33,676 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/sql-source-incremental-sync/HEL-2279/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+06:21:33,712 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+06:21:33,714 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@62548365 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+06:21:33,714 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+06:21:33,721 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+06:21:33,722 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@62548365 - value "plain" substituted for "${LOG_APPENDER}"
+06:21:33,722 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+06:21:33,722 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+06:21:33,723 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+06:21:33,726 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+06:21:33,746 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+06:21:33,746 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+06:21:33,746 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+06:21:33,747 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@62548365 - value "INFO" substituted for "${LOG_LEVEL}"
+06:21:33,747 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+06:21:33,747 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@62548365 - value "plain" substituted for "${LOG_APPENDER}"
+06:21:33,747 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+06:21:33,747 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@6476cacb - End of configuration.
+06:21:33,747 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@2ff14a03 - Registering current configuration as safe fallback point
+06:21:33,750 |-INFO in ch.qos.logback.classic.util.ContextInitializer@38028b41 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 76 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+06:21:33.757 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+06:21:33.770 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+06:21:33.771 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+06:21:33.800 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+06:21:33.806 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+06:21:33.807 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+06:21:33.807 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:21:33.807 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+06:21:33.807 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+06:21:33.807 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:21:33.807 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+06:21:33.807 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:21:33.807 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg8101983933843095577 ... ok
+06:21:33.807 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+06:21:33.807 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+06:21:33.813 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+06:21:33.823 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+06:21:33.829 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+06:21:33.830 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+06:21:33.893 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+06:21:34.094 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+06:21:34.099 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+06:21:34.099 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:21:34.099 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+06:21:34.099 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:21:34.099 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg8101983933843095577 -l logfile start
+06:21:34.099 INFO  [initdb:pid(1909709)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+06:21:34.099 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 3605337f-7600-49a3-a7fb-c785aa620bf8 initdb completed in 00:00:00.298
+06:21:34.103 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 3605337f-7600-49a3-a7fb-c785aa620bf8 postmaster started as Process[pid=1910658, exitValue="not exited"] on port 45803.  Waiting up to PT10S for server startup to finish.
+06:21:34.118 INFO  [postgres:pid(1910658)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-31 06:21:34.118 PST [1910663] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+06:21:34.119 INFO  [postgres:pid(1910658)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:34.119 PST [1910663] LOG:  listening on IPv6 address "::1", port 45803
+06:21:34.119 INFO  [postgres:pid(1910658)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:34.119 PST [1910663] LOG:  listening on IPv4 address "127.0.0.1", port 45803
+06:21:34.119 INFO  [postgres:pid(1910658)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:34.119 PST [1910663] LOG:  listening on Unix socket "/tmp/.s.PGSQL.45803"
+06:21:34.120 INFO  [postgres:pid(1910658)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:34.119 PST [1910697] LOG:  database system was shut down at 2026-12-31 06:21:34 PST
+06:21:34.121 INFO  [postgres:pid(1910658)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:34.121 PST [1910663] LOG:  database system is ready to accept connections
+06:21:34.207 INFO  [postgres:pid(1910658)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+06:21:34.207 INFO  [postgres:pid(1910658)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+06:21:34.263 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 3605337f-7600-49a3-a7fb-c785aa620bf8 postmaster startup finished in 00:00:00.162
+06:21:34.441 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:45803/postgres?user=helio_migration_test (PostgreSQL 14.10)
+06:21:34.498 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+06:21:34.502 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 171 migrations (execution time 00:00.044s)
+06:21:34.510 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+06:21:34.532 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+06:21:34.536 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+06:21:34.545 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+06:21:34.550 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+06:21:34.555 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+06:21:34.564 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+06:21:34.568 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+06:21:34.572 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+06:21:34.576 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+06:21:34.579 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+06:21:34.583 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+06:21:34.586 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+06:21:34.590 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+06:21:34.593 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+06:21:34.596 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+06:21:34.598 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+06:21:34.601 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+06:21:34.605 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+06:21:34.608 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+06:21:34.612 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+06:21:34.614 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+06:21:34.616 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+06:21:34.619 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+06:21:34.623 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+06:21:34.626 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+06:21:34.629 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+06:21:34.631 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+06:21:34.633 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+06:21:34.636 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+06:21:34.638 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+06:21:34.641 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+06:21:34.644 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+06:21:34.646 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+06:21:34.650 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+06:21:34.657 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+06:21:34.659 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: role "helio_migration_test" is already a member of role "helio_privileged"
+06:21:34.662 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+06:21:34.669 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+06:21:34.675 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+06:21:34.678 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+06:21:34.682 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+06:21:34.683 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+06:21:34.687 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+06:21:34.691 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+06:21:34.694 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+06:21:34.698 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+06:21:34.700 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+06:21:34.702 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+06:21:34.705 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+06:21:34.709 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+06:21:34.711 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+06:21:34.714 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+06:21:34.716 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+06:21:34.719 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+06:21:34.721 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+06:21:34.724 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+06:21:34.726 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+06:21:34.729 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+06:21:34.732 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+06:21:34.734 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+06:21:34.736 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+06:21:34.738 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+06:21:34.740 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+06:21:34.744 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+06:21:34.749 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+06:21:34.752 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+06:21:34.755 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+06:21:34.757 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+06:21:34.759 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+06:21:34.761 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+06:21:34.763 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+06:21:34.765 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+06:21:34.767 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+06:21:34.769 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+06:21:34.771 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+06:21:34.773 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+06:21:34.776 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+06:21:34.779 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+06:21:34.782 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+06:21:34.784 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+06:21:34.787 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+06:21:34.789 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+06:21:34.792 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+06:21:34.796 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+06:21:34.798 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+06:21:34.801 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+06:21:34.804 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+06:21:34.808 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+06:21:34.809 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+06:21:34.811 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+06:21:34.813 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+06:21:34.816 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+06:21:34.820 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+06:21:34.824 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+06:21:34.828 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+06:21:34.831 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+06:21:34.840 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+06:21:34.866 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+06:21:34.869 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+06:21:34.871 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+06:21:34.875 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+06:21:34.888 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+06:21:34.892 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+06:21:34.895 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+06:21:34.898 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+06:21:34.900 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+06:21:34.904 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+06:21:34.906 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+06:21:34.910 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+06:21:34.914 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+06:21:34.916 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+06:21:34.917 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+06:21:34.919 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+06:21:34.923 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+06:21:34.925 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+06:21:34.927 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+06:21:34.934 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+06:21:34.936 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+06:21:34.940 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+06:21:34.944 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+06:21:34.946 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+06:21:34.949 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+06:21:34.951 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+06:21:34.953 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+06:21:34.955 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+06:21:34.955 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+06:21:34.959 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+06:21:34.961 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+06:21:34.963 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+06:21:34.966 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+06:21:34.968 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+06:21:34.969 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+06:21:34.971 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+06:21:34.973 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+06:21:34.975 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+06:21:34.978 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+06:21:34.982 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+06:21:34.985 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+06:21:34.988 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+06:21:34.993 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+06:21:34.999 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+06:21:35.001 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+06:21:35.006 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+06:21:35.008 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+06:21:35.010 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+06:21:35.012 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+06:21:35.014 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+06:21:35.015 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+06:21:35.019 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+06:21:35.024 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+06:21:35.026 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+06:21:35.030 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+06:21:35.033 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+06:21:35.035 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+06:21:35.037 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+06:21:35.039 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+06:21:35.041 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+06:21:35.042 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+06:21:35.044 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+06:21:35.045 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+06:21:35.047 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+06:21:35.049 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+06:21:35.055 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+06:21:35.059 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+06:21:35.060 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+06:21:35.064 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+06:21:35.069 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+06:21:35.070 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+06:21:35.073 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+06:21:35.077 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+06:21:35.083 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "171 - add twitch source"
+06:21:35.090 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "172 - webhook incremental sync"
+06:21:35.093 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "173 - add webhook signing secrets"
+06:21:35.096 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "174 - delete unread node snapshots"
+06:21:35.099 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "175 - add snowflake source type"
+06:21:35.101 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "176 - webhook row keys"
+06:21:35.105 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "177 - add connector oauth sign in"
+06:21:35.110 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "178 - node snapshot versions"
+06:21:35.114 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "179 - live pipeline schedules"
+06:21:35.119 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 171 migrations to schema "public", now at version v179 (execution time 00:00.206s)
+06:21:35.148 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:45803/postgres?user=helio_migration_test (PostgreSQL 14.10)
+06:21:35.171 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 171 migrations (execution time 00:00.019s)
+06:21:35.177 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": 179
+06:21:35.177 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+[info] V180, applied by a non-superuser
+06:21:35.198 INFO  [postgres:pid(1910658)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:35.198 PST [1912925] ERROR:  column "cursor_class" does not exist at character 32
+06:21:35.198 INFO  [postgres:pid(1910658)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-31 06:21:35.198 PST [1912925] STATEMENT:  SELECT concat_ws(' ', coalesce(cursor_class, 'none'), coalesce(cursor_value, 'none'), cursor_rows,
+06:21:35.198 INFO  [postgres:pid(1910658)] i.z.t.d.p.embedded.EmbeddedPostgres - 	                        coalesce(cursor_digest::text, 'none'), sync_version, coalesce(last_synced_at::text, 'never'),
+06:21:35.198 INFO  [postgres:pid(1910658)] i.z.t.d.p.embedded.EmbeddedPostgres - 	                        more_rows_waiting, older_rows_unread) FROM source_row_state WHERE data_source_id = '6df72f5b-b263-47cc-b0aa-7c745cddb41e'
+[info] - should leave an existing state row as it was, never synced and at number 0 *** FAILED ***
+[info]   org.postgresql.util.PSQLException: ERROR: column "cursor_class" does not exist
+[info]   Position: 32
+[info]   at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+[info]   at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+[info]   at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+[info]   at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+[info]   at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+[info]   at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+[info]   at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+[info]   at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+[info]   at org.postgresql.jdbc.PgStatement.executeQuery(PgStatement.java:282)
+[info]   at com.helio.infrastructure.persistence.V180SqlSyncStateNonSuperuserSpec.scalar(V180SqlSyncStateNonSuperuserSpec.scala:68)
+[info]   ...
+[info] - should keep the state row under forced row-level security, the new columns with it *** FAILED ***
+[info]   org.postgresql.util.PSQLException: ERROR: column "sync_version" does not exist
+[info]   Position: 152
+[info]   at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+[info]   at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+[info]   at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+[info]   at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+[info]   at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+[info]   at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+[info]   at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+[info]   at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+[info]   at org.postgresql.jdbc.PgStatement.executeUpdate(PgStatement.java:305)
+[info]   at com.helio.infrastructure.persistence.V180SqlSyncStateNonSuperuserSpec.exec(V180SqlSyncStateNonSuperuserSpec.scala:63)
+[info]   ...
+[info] - should drop the state with its source
+06:21:35.328 INFO  [pg_ctl:pid(1912994)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+06:21:35.329 INFO  [pg_ctl:pid(1912994)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+06:21:35.329 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 3605337f-7600-49a3-a7fb-c785aa620bf8 shut down postmaster in 00:00:00.101
+[info] [hel1468-guard] ScalaTest summary: failed=29 aborted=0 unreadable=0
+[info] Run completed in 5 seconds, 356 milliseconds.
+[info] Total number of tests run: 31
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 2, failed 29, canceled 0, ignored 0, pending 0
+[info] *** 29 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.infrastructure.persistence.sources.DataSourceSqlSyncSpec
+[error] 	com.helio.infrastructure.persistence.sources.DataSourceSqlSettingsSpec
+[error] 	com.helio.infrastructure.persistence.V180SqlSyncStateNonSuperuserSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 7 s, cache 92%, 26 disk cache hits, 2 onsite tasks

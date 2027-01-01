@@ -20,6 +20,7 @@ import type {
   SqlSource,
   SqlTlsMode,
 } from "../types/dataSource";
+import { SQL_SYNC_TEXT, type SqlSyncMode } from "../types/sqlSync";
 import {
   buildObjectPatch,
   EMPTY_OBJECT_STATE,
@@ -66,6 +67,9 @@ export interface EditFormState extends ObjectEditState, WarehouseEditState {
   query: string;
   /** HEL-1864: SQL only; absent on a stored config means `verify`. */
   tlsMode: SqlTlsMode;
+  /** HEL-2279: SQL only; which rows a run reads, and the column that shows which rows are new. */
+  syncMode: SqlSyncMode;
+  cursorColumn: string;
 }
 
 /** One control = one key of the patch. A control is "touched" once the user changed it, whatever value it ends on. */
@@ -85,7 +89,7 @@ const REST_KEYS: EditKey[] = [
   "rowCap",
   "maxResponseBytes",
 ];
-const SQL_KEYS: EditKey[] = ["query", "rowCap", "tlsMode"];
+const SQL_KEYS: EditKey[] = ["query", "rowCap", "tlsMode", "syncMode", "cursorColumn"];
 
 /** Keys whose change makes the server re-read the source and re-detect its column types (backend `SourceConfigEditService`). */
 const SHAPING_KEYS: readonly string[] = [
@@ -98,6 +102,8 @@ const SHAPING_KEYS: readonly string[] = [
   "rootSelector",
   "parameters",
   "query",
+  "syncMode",
+  "cursorColumn",
 ];
 
 export const EMPTY_RATE_LIMIT: RateLimitState = {
@@ -158,6 +164,8 @@ export function initEditState(source: EditableSource): EditFormState {
     maxResponseBytes: "",
     query: "",
     tlsMode: "verify",
+    syncMode: "replace",
+    cursorColumn: "",
     ...EMPTY_OBJECT_STATE,
     ...EMPTY_WAREHOUSE_STATE,
   };
@@ -174,6 +182,8 @@ export function initEditState(source: EditableSource): EditFormState {
       query: c.query,
       rowCap: text(c.rowCap),
       tlsMode: c.tlsMode === "insecure" ? "insecure" : "verify",
+      syncMode: c.syncMode === "incremental" ? "incremental" : "replace",
+      cursorColumn: c.cursorColumn ?? "",
     };
   }
   const c = source.config as unknown as RestConfigRead;
@@ -200,6 +210,8 @@ export function initEditState(source: EditableSource): EditFormState {
 }
 
 interface SqlSourceConfigRead {
+  syncMode?: SqlSyncMode;
+  cursorColumn?: string;
   query: string;
   rowCap?: number;
   tlsMode?: SqlTlsMode;
@@ -338,6 +350,16 @@ export function buildConfigPatch(
         break;
       case "tlsMode":
         patch.tlsMode = state.tlsMode;
+        break;
+      case "syncMode":
+        // The mode and its column go together: all rows names no column, and new rows only needs one.
+        patch.syncMode = state.syncMode;
+        if (state.syncMode === "replace") patch.cursorColumn = null;
+        else if (state.cursorColumn === "") errors.cursorColumn = SQL_SYNC_TEXT.columnMissing;
+        else patch.cursorColumn = state.cursorColumn;
+        break;
+      case "cursorColumn":
+        if (!touched.has("syncMode")) patch.cursorColumn = state.cursorColumn;
         break;
     }
   }

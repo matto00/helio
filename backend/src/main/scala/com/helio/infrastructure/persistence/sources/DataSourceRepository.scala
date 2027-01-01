@@ -39,7 +39,9 @@ class DataSourceRepository(
     with DataSourceRowAppendOps
     with DataSourceWebhookStoreOps
     with DataSourceWebhookModeOps
-    with DataSourceWebhookSigningOps {
+    with DataSourceWebhookSigningOps
+    with DataSourceSqlSyncOps
+    with DataSourceSqlSettingsOps {
 
   import DataSourceRepository._
 

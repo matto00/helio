@@ -9,10 +9,13 @@ import { withSourceColumns } from "./createEnvelope";
 export async function patchSourceConfig(
   sourceId: string,
   config: SourceConfigPatch,
+  /** HEL-2279: SQL only, with a change of query, column or mode: the stored rows are removed. */
+  clearStoredRows = false,
 ): Promise<EditSourceResult> {
   if (Object.keys(config).length === 0) throw new Error("Nothing to save: no setting was changed.");
   const response = await httpClient.patch<EditSourceResult>(`/api/data-sources/${sourceId}`, {
     config,
+    ...(clearStoredRows ? { clearStoredRows } : {}),
   });
   return withSourceColumns(response.data);
 }

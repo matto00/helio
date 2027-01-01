@@ -353,7 +353,7 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
   )(implicit ec: ExecutionContext): Future[Either[String, InferredSchema]] =
     execute(config, maxRows = SchemaReadRows, resolveHost, isBlocked, claim = claim).map(_.flatMap(rows => inferSchema(rows)))
 
-  private val SchemaReadRows = 100
+  private[helio] val SchemaReadRows = 100
 
   /** HEL-2239: the rows claim a schema read ([[inferSchema]]) takes before it runs, so a caller can see beforehand whether it fits. */
   def schemaReadClaimBytes(dialect: String): Long =

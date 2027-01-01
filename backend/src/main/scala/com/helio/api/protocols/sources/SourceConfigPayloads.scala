@@ -19,7 +19,10 @@ final case class SqlSourceConfigPayload(
     // HEL-1012: the raw per-source row cap, validated by the write functions and read type-only on stored decode.
     rowCap: Option[JsValue] = None,
     // HEL-1864: the raw TLS mode (`"verify"` / `"insecure"`), validated by `toDomainChecked`, read type-only (unknown = verify) on stored decode.
-    tlsMode: Option[JsValue] = None
+    tlsMode: Option[JsValue] = None,
+    // HEL-2279 D1: `replace` (also when absent) or `incremental`; `cursorColumn` goes with `incremental` only (`SourceConfigValidation.sql`).
+    syncMode: Option[String] = None,
+    cursorColumn: Option[String] = None
 )
 
 final case class RestApiAuthPayload(
@@ -78,7 +81,10 @@ object SqlSourceConfigPayload {
       query    = p.query,
       rowCap   = p.rowCap.filter(_ != JsNull).map(v => SourceReadLimits.parseRowCap(v).fold(msg => throw DeserializationException(msg), identity)),
       // Absent or null is the default; a present value that is not a known mode (wrong type or text) fails closed to Verify.
-      tlsMode  = p.tlsMode.filter(_ != JsNull).fold(SqlTlsMode.Default)(v => v match { case JsString(s) => SqlTlsMode.parse(s).getOrElse(SqlTlsMode.Verify); case _ => SqlTlsMode.Verify })
+      tlsMode  = p.tlsMode.filter(_ != JsNull).fold(SqlTlsMode.Default)(v => v match { case JsString(s) => SqlTlsMode.parse(s).getOrElse(SqlTlsMode.Verify); case _ => SqlTlsMode.Verify }),
+      // HEL-2279: a stored `replace`, or a mode this version does not know, reads as absent.
+      syncMode     = WebhookSyncMode.stored(p.syncMode).getOrElse(None),
+      cursorColumn = p.cursorColumn
     )
 
   /** HEL-1864: absent or `null` is `Verify`; `"verify"` / `"insecure"` are themselves; anything else is a message naming `tlsMode`, never coerced. */
@@ -95,7 +101,8 @@ object SqlSourceConfigPayload {
     for {
       cap  <- SourceReadLimits.validatedRowCap(p.rowCap)
       mode <- validatedTlsMode(p.tlsMode)
-    } yield toDomain(p.copy(rowCap = None, tlsMode = None)).copy(rowCap = cap, tlsMode = mode)
+      sync <- WebhookSyncMode.stored(p.syncMode)
+    } yield toDomain(p.copy(rowCap = None, tlsMode = None)).copy(rowCap = cap, tlsMode = mode, syncMode = sync)
 
   def fromDomain(c: SqlSourceConfig): SqlSourceConfigPayload =
     SqlSourceConfigPayload(
@@ -107,7 +114,9 @@ object SqlSourceConfigPayload {
       password = c.password,
       query    = c.query,
       rowCap   = c.rowCap.map(n => JsNumber(n)),
-      tlsMode  = Some(JsString(c.tlsMode.wire))
+      tlsMode  = Some(JsString(c.tlsMode.wire)),
+      syncMode     = c.syncMode,
+      cursorColumn = c.cursorColumn
     )
 
   /** Declares `password` as the one secret field on this payload — `get` returns `None` for an

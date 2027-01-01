@@ -32,6 +32,15 @@
           "type": "string",
           "enum": ["verify", "insecure"],
           "description": "HEL-1864: how the connection is protected in transit. `verify` (the default when absent) requires TLS and verifies the server certificate and host (Postgres verify-full, MySQL VERIFY_IDENTITY, JVM default trust store); `insecure` is the owner-only opt-out (encrypts when offered, never verified). Any other value is a 400 naming tlsMode."
+        },
+        "syncMode": {
+          "type": "string",
+          "enum": ["incremental"],
+          "description": "HEL-2279: `incremental` reads only new rows and keeps them. Absent means each run reads the whole query."
+        },
+        "cursorColumn": {
+          "type": "string",
+          "description": "HEL-2279: the column that shows which rows are new; only with `syncMode` `incremental`."
         }
       },
       "additionalProperties": false

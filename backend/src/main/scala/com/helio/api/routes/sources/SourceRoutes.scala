@@ -8,6 +8,7 @@ import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api._
+import com.helio.api.protocols.IdParsing.DataSourceIdSegment
 import com.helio.api.protocols.sources.{BigQueryCreateSourceRequest, GcsCreateSourceRequest, S3CreateSourceRequest, TwitchCreateSourceRequest, SnowflakeCreateSourceRequest, WebhookCreateSourceRequest}
 import com.helio.domain.connectors.{SchemaUnit, SchemaUnits}
 import com.helio.domain.model._
@@ -39,9 +40,21 @@ final class SourceRoutes(
       ServiceResponse.run(create(unit))(resp => SchemaResponse(StatusCodes.Created, SchemaShells.created(resp)))
     }
 
+  /** HEL-2279 D8: an incremental SQL source's state and "start over", owner only. Here, ahead of `SourcePreviewRoutes`, so neither
+   *  counts against its source-fetch rate limit: they read and write Helio's own rows only. */
+  private val sqlSyncRoutes: Route =
+    concat(
+      path(DataSourceIdSegment / "sync-state") { id =>
+        get(ServiceResponse.run(sourceService.sqlSyncState(id, user))(identity))
+      },
+      path(DataSourceIdSegment / "stored-rows") { id =>
+        delete(ServiceResponse.runNoContent(sourceService.startSqlSourceOver(id, user)))
+      }
+    )
+
   val routes: Route =
     pathPrefix("sources") {
-      pathEndOrSingleSlash {
+      sqlSyncRoutes ~ pathEndOrSingleSlash {
         post {
           entity(as[JsValue]) { json =>
             val typeStr = json.asJsObject.fields.get("type")

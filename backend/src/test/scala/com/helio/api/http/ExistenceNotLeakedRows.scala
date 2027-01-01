@@ -264,6 +264,9 @@ object ExistenceNotLeakedRows {
     // 403. Reached only after the owner-scoped read of the source, so only its own owner gets it; another user's id and an absent id
     // are the same 404. Legitimate. Pinned by `SqlTlsTokenEditRoutesSpec` (a stranger's edit is 404).
     "SourceConfigEditService.scala"  -> 1,
+    // HEL-2279: the same refusal on the sync-settings edit. `SqlSettingsEdit.write` is reached only after that service's owner-scoped
+    // read, so another user's id and an absent id are the same 404. Legitimate. Pinned by `SqlTlsTokenEditRoutesSpec`.
+    "SqlSettingsEdit.scala"          -> 1,
     "DashboardContentsService.scala" -> 1,
     "DashboardService.scala"         -> 5,
     // HEL-1889: `DashboardWriteRefusal.apply` -- the in-transaction owner-or-editor re-check of a privileged panel / dashboard-contents

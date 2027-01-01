@@ -31,5 +31,7 @@ final case class StoredWebhookRows(
     shape: Option[StoredShape],
     droppedRows: Long,
     incremental: Boolean,
-    rowCap: Int
+    rowCap: Int,
+    // HEL-2279: an incremental SQL source whose last sync left new rows for the next one.
+    moreRowsWaiting: Boolean = false
 )

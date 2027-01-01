@@ -1,0 +1,866 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=EditSourceSettingsSqlSync
+
+  console.error
+    An update to EditSourceSettings inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      167 |       onSaved?.();
+      168 |       void dispatch(fetchSources());
+    > 169 |       void dispatch(fetchSourceReferences());
+          |            ^
+      170 |       if (result.fetchError) {
+      171 |         setFetchError(result.fetchError);
+      172 |         if (!warehouse && isEditableSource(result.source)) form.rebase(result.source);
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:683:13)
+      at node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:748:9
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:30:14
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at send (src/features/sources/ui/EditSourceSettings.tsx:169:12)
+
+  console.error
+    An update to EditSourceSettings inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      177 |       setSaveError(messageOf(err));
+      178 |     } finally {
+    > 179 |       setSaving(false);
+          |       ^
+      180 |     }
+      181 |   }
+      182 |
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at send (src/features/sources/ui/EditSourceSettings.tsx:179:7)
+
+  console.error
+    An update to EditSourceSettings inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      167 |       onSaved?.();
+      168 |       void dispatch(fetchSources());
+    > 169 |       void dispatch(fetchSourceReferences());
+          |            ^
+      170 |       if (result.fetchError) {
+      171 |         setFetchError(result.fetchError);
+      172 |         if (!warehouse && isEditableSource(result.source)) form.rebase(result.source);
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:683:13)
+      at node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:748:9
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:30:14
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at send (src/features/sources/ui/EditSourceSettings.tsx:169:12)
+
+  console.error
+    An update to EditSourceSettings inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      177 |       setSaveError(messageOf(err));
+      178 |     } finally {
+    > 179 |       setSaving(false);
+          |       ^
+      180 |     }
+      181 |   }
+      182 |
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at send (src/features/sources/ui/EditSourceSettings.tsx:179:7)
+
+  console.error
+    An update to EditSourceSettings inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to EditSourceSettings inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:263:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+FAIL src/features/sources/ui/EditSourceSettingsSqlSync.test.tsx
+  ● the sync settings of a SQL source › asks on Save about rows stored after the form opened, then goes on with the choice
+
+    Unable to find an element with the text: What should happen to the 3 stored rows?. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Edit settings"[39m
+          [33mclass[39m=[32m"edit-source-settings"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow edit-source-settings__title"[39m
+          [36m>[39m
+            [0mEdit settings[0m
+          [36m</h4>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"edit-source-settings__readonly"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-label"[39m
+            [36m>[39m
+              [0mConnection[0m
+            [36m</span>[39m
+            [36m<dl[39m
+              [33mclass[39m=[32m"edit-source-settings__connection"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"edit-source-settings__connection-row"[39m
+              [36m>[39m
+                [36m<dt>[39m
+                  [0mDialect[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mpostgresql[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"edit-source-settings__connection-row"[39m
+              [36m>[39m
+                [36m<dt>[39m
+                  [0mHost[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mdb.internal[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"edit-source-settings__connection-row"[39m
+              [36m>[39m
+                [36m<dt>[39m
+                  [0mPort[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0m5432[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"edit-source-settings__connection-row"[39m
+              [36m>[39m
+                [36m<dt>[39m
+                  [0mDatabase[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0md[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"edit-source-settings__connection-row"[39m
+              [36m>[39m
+                [36m<dt>[39m
+                  [0mUser[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mu[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+            [36m</dl>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-hint"[39m
+            [36m>[39m
+              [0mFixed when the source is created. The password is never shown or changed here.[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"edit-source-query"[39m
+            [36m>[39m
+              [0mQuery[0m
+            [36m</label>[39m
+            [36m<textarea[39m
+              [33maria-label[39m=[32m"Query"[39m
+              [33mclass[39m=[32m"ui-textarea ui-input--mono"[39m
+              [33mid[39m=[32m"edit-source-query"[39m
+              [33mrows[39m=[32m"6"[39m
+            [36m>[39m
+              [0mSELECT * FROM u[0m
+            [36m</textarea>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"sql-sync"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+              [36m>[39m
+                [0mRows to read[0m
+              [36m</label>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Rows to read"[39m
+                [33mclass[39m=[32m"ui-segmented"[39m
+                [33mdata-indicator[39m=[32m"ready"[39m
+                [33mrole[39m=[32m"radiogroup"[39m
+                [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"motion-indicator ui-segmented__indicator"[39m
+                [36m/>[39m
+                [36m<button[39m
+                  [33maria-checked[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"ui-segmented__option"[39m
+                  [33mrole[39m=[32m"radio"[39m
+                  [33mtabindex[39m=[32m"-1"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mAll rows[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-checked[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+                  [33mdata-indicator-active[39m=[32m""[39m
+                  [33mrole[39m=[32m"radio"[39m
+                  [33mtabindex[39m=[32m"0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mOnly new rows[0m
+                [36m</button>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [36m>[39m
+                [0mEach run reads the rows added since the last one and keeps them in Helio.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"edit-source-cursor-column"[39m
+              [36m>[39m
+                [0mColumn that shows which rows are new[0m
+              [36m</label>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-select"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-controls[39m=[32m"_r_2l_-listbox"[39m
+                  [33maria-describedby[39m=[32m"edit-source-cursor-column-hint"[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33maria-haspopup[39m=[32m"listbox"[39m
+                  [33maria-label[39m=[32m"Column that shows which rows are new"[39m
+                  [33mclass[39m=[32m"ui-select__trigger"[39m
+                  [33mid[39m=[32m"edit-source-cursor-column"[39m
+                  [33mrole[39m=[32m"combobox"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                  [36m>[39m
+                    [0mid[0m
+                  [36m</span>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+                [33mid[39m=[32m"edit-source-cursor-column-hint"[39m
+              [36m>[39m
+                [0mChoose a date, a time stamp or a number that grows with every new row. It must never be empty.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"sql-sync__note"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large. The first run reads the newest rows, up to the row cap. Older rows are never read.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"sql-sync__note"[39m
+            [36m>[39m
+              [0mA row saved later with an older value is not read, and a row deleted in your database stays here. A row that changes is not updated here: if its column value grows too, it is added again as a new row.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"edit-source-settings__tls"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-toggle"[39m
+              [33mfor[39m=[32m"edit-source-verify-tls"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Verify TLS certificate (recommended)"[39m
+                [33mchecked[39m=[32m""[39m
+                [33mclass[39m=[32m"ui-toggle__input"[39m
+                [33mid[39m=[32m"edit-source-verify-tls"[39m
+                [33mrole[39m=[32m"switch"[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ui-toggle__track"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-toggle__thumb"[39m
+                [36m/>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-toggle__label"[39m
+              [36m>[39m
+                [0mVerify TLS certificate (recommended)[0m
+              [36m</span>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"_r_2m_"[39m
+            [36m>[39m
+              [0mRow cap[0m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-form-field__optional"[39m
+              [36m>[39m
+                [0m (optional)[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-describedby[39m=[32m"_r_2m_-hint"[39m
+              [33maria-label[39m=[32m"Row cap"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"_r_2m_"[39m
+              [33minputmode[39m=[32m"numeric"[39m
+              [33mplaceholder[39m=[32m"1000"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [33mid[39m=[32m"_r_2m_-hint"[39m
+            [36m>[39m
+              [0mMost rows one run reads from your database, at most 10,000. Leave empty for the default.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-confirm-inline"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"ui-confirm-inline__label"[39m
+            [36m>[39m
+              [0mChanging this re-reads the source and re-detects its column types.[0m
+            [36m</span>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-confirm-inline__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"ui-confirm-inline__confirm-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mSave and re-read[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"ui-confirm-inline__cancel-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mBack to editing[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      227 |     stateMock.mockResolvedValue(stored(3));
+      228 |     save();
+    > 229 |     await screen.findByText("What should happen to the 3 stored rows?");
+          |                  ^
+      230 |     const keep = radio("Keep them and go on from the last value");
+      231 |     expect(keep).toBeChecked();
+      232 |     await waitFor(() => expect(keep).toHaveFocus());
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettingsSqlSync.test.tsx:229:18)
+
+  ● the sync settings of a SQL source › does not save a new query while the stored rows cannot be read
+
+    Unable to find an element with the text: Failed to read the stored rows.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Edit settings"[39m
+          [33mclass[39m=[32m"edit-source-settings"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow edit-source-settings__title"[39m
+          [36m>[39m
+            [0mEdit settings[0m
+          [36m</h4>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"edit-source-settings__readonly"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-label"[39m
+            [36m>[39m
+              [0mConnection[0m
+            [36m</span>[39m
+            [36m<dl[39m
+              [33mclass[39m=[32m"edit-source-settings__connection"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"edit-source-settings__connection-row"[39m
+              [36m>[39m
+                [36m<dt>[39m
+                  [0mDialect[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mpostgresql[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"edit-source-settings__connection-row"[39m
+              [36m>[39m
+                [36m<dt>[39m
+                  [0mHost[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mdb.internal[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"edit-source-settings__connection-row"[39m
+              [36m>[39m
+                [36m<dt>[39m
+                  [0mPort[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0m5432[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"edit-source-settings__connection-row"[39m
+              [36m>[39m
+                [36m<dt>[39m
+                  [0mDatabase[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0md[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"edit-source-settings__connection-row"[39m
+              [36m>[39m
+                [36m<dt>[39m
+                  [0mUser[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mu[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+            [36m</dl>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-hint"[39m
+            [36m>[39m
+              [0mFixed when the source is created. The password is never shown or changed here.[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"edit-source-query"[39m
+            [36m>[39m
+              [0mQuery[0m
+            [36m</label>[39m
+            [36m<textarea[39m
+              [33maria-label[39m=[32m"Query"[39m
+              [33mclass[39m=[32m"ui-textarea ui-input--mono"[39m
+              [33mid[39m=[32m"edit-source-query"[39m
+              [33mrows[39m=[32m"6"[39m
+            [36m>[39m
+              [0mSELECT * FROM u[0m
+            [36m</textarea>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"sql-sync"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+              [36m>[39m
+                [0mRows to read[0m
+              [36m</label>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Rows to read"[39m
+                [33mclass[39m=[32m"ui-segmented"[39m
+                [33mdata-indicator[39m=[32m"ready"[39m
+                [33mrole[39m=[32m"radiogroup"[39m
+                [33mstyle[39m=[32m"--indicator-x: 0px; --indicator-y: 0px; --indicator-w: 1280px; --indicator-h: 0px;"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"motion-indicator ui-segmented__indicator"[39m
+                [36m/>[39m
+                [36m<button[39m
+                  [33maria-checked[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"ui-segmented__option"[39m
+                  [33mrole[39m=[32m"radio"[39m
+                  [33mtabindex[39m=[32m"-1"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mAll rows[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-checked[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"ui-segmented__option ui-segmented__option--selected"[39m
+                  [33mdata-indicator-active[39m=[32m""[39m
+                  [33mrole[39m=[32m"radio"[39m
+                  [33mtabindex[39m=[32m"0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mOnly new rows[0m
+                [36m</button>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [36m>[39m
+                [0mEach run reads the rows added since the last one and keeps them in Helio.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"edit-source-cursor-column"[39m
+              [36m>[39m
+                [0mColumn that shows which rows are new[0m
+              [36m</label>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-select"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-controls[39m=[32m"_r_2s_-listbox"[39m
+                  [33maria-describedby[39m=[32m"edit-source-cursor-column-hint"[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33maria-haspopup[39m=[32m"listbox"[39m
+                  [33maria-label[39m=[32m"Column that shows which rows are new"[39m
+                  [33mclass[39m=[32m"ui-select__trigger"[39m
+                  [33mid[39m=[32m"edit-source-cursor-column"[39m
+                  [33mrole[39m=[32m"combobox"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                  [36m>[39m
+                    [0mid[0m
+                  [36m</span>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+                [33mid[39m=[32m"edit-source-cursor-column-hint"[39m
+              [36m>[39m
+                [0mChoose a date, a time stamp or a number that grows with every new row. It must never be empty.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"sql-sync__note"[39m
+            [36m>[39m
+              [0mKeeps the newest rows, up to 10,000; fewer when the rows are large. The first run reads the newest rows, up to the row cap. Older rows are never read.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"sql-sync__note"[39m
+            [36m>[39m
+              [0mA row saved later with an older value is not read, and a row deleted in your database stays here. A row that changes is not updated here: if its column value grows too, it is added again as a new row.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"edit-source-settings__tls"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-toggle"[39m
+              [33mfor[39m=[32m"edit-source-verify-tls"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Verify TLS certificate (recommended)"[39m
+                [33mchecked[39m=[32m""[39m
+                [33mclass[39m=[32m"ui-toggle__input"[39m
+                [33mid[39m=[32m"edit-source-verify-tls"[39m
+                [33mrole[39m=[32m"switch"[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ui-toggle__track"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-toggle__thumb"[39m
+                [36m/>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-toggle__label"[39m
+              [36m>[39m
+                [0mVerify TLS certificate (recommended)[0m
+              [36m</span>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"_r_2t_"[39m
+            [36m>[39m
+              [0mRow cap[0m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-form-field__optional"[39m
+              [36m>[39m
+                [0m (optional)[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-describedby[39m=[32m"_r_2t_-hint"[39m
+              [33maria-label[39m=[32m"Row cap"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"_r_2t_"[39m
+              [33minputmode[39m=[32m"numeric"[39m
+              [33mplaceholder[39m=[32m"1000"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [33mid[39m=[32m"_r_2t_-hint"[39m
+            [36m>[39m
+              [0mMost rows one run reads from your database, at most 10,000. Leave empty for the default.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-confirm-inline"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"ui-confirm-inline__label"[39m
+            [36m>[39m
+              [0mChanging this re-reads the source and re-detects its column types.[0m
+            [36m</span>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-confirm-inline__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"ui-confirm-inline__confirm-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mSave and re-read[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"ui-confirm-inline__cancel-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mBack to editing[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      244 |     type("Query", "SELECT * FROM u");
+      245 |     save();
+    > 246 |     await screen.findByText("Failed to read the stored rows.");
+          |                  ^
+      247 |     expect(screen.queryByRole("button", { name: "Save and re-read" })).not.toBeInTheDocument();
+      248 |     expect(patchMock).not.toHaveBeenCalled();
+      249 |   });
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettingsSqlSync.test.tsx:246:18)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 12 passed, 14 total
+Snapshots:   0 total
+Time:        3.459 s
+Ran all test suites matching EditSourceSettingsSqlSync.

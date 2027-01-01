@@ -62,6 +62,17 @@ class SqlTlsTokenEditRaceSpec extends AnyWordSpec with Matchers with HelioRouteT
     }
   }
 
+  "a token's switch to reading only new rows that overlaps the switch to verify" should {
+    "answer 409, keep the verify mode and store no sync setting" in {
+      val id = seedSql(Some("insecure"))
+      val (status, body) =
+        overlappingSwitchToVerify(id, """{"config":{"tlsMode":"insecure","syncMode":"incremental","cursorColumn":"id"}}""")
+      status shouldBe StatusCodes.Conflict
+      messageOf(body) shouldBe MovedRow
+      (mode(id), config(id).fields.get("syncMode")) shouldBe ((Some("verify"), None))
+    }
+  }
+
   "a token re-sending insecure while the source switches to verify" should {
     "be answered 403, because the request names tlsMode" in {
       val id = seedSql(Some("insecure"))

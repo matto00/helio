@@ -40,9 +40,13 @@
           "description": "HEL-504: REST only; `null` clears it (the value at the root selector is read as before)."
         },
         "syncMode": {
-          "type": "string",
-          "enum": ["replace", "incremental"],
-          "description": "HEL-606: webhook only."
+          "type": ["string", "null"],
+          "enum": ["replace", "incremental", null],
+          "description": "HEL-606: webhook and, HEL-2279, sql. On a sql source `incremental` needs `cursorColumn`; null or `replace` reads all rows again."
+        },
+        "cursorColumn": {
+          "type": ["string", "null"],
+          "description": "HEL-2279: sql only, with syncMode incremental (null clears it, together with syncMode). A date, time stamp, or whole or decimal number column of the query."
         },
         "rowKey": {
           "type": ["object", "null"],
@@ -103,6 +107,10 @@
         }
       },
       "additionalProperties": false
+    },
+    "clearStoredRows": {
+      "type": "boolean",
+      "description": "HEL-2279: sql only; absent is false. Removes the stored rows and the last value of an incremental source with the edit. 400 without a change of query, cursorColumn or syncMode. An edit of cursorColumn, or back to replace, of a source that holds rows is 409 with their number until this is true; an edit of the query keeps the rows unless it is true (400 when the new query does not have the cursor column with the same kind of type)."
     }
   },
   "additionalProperties": false
