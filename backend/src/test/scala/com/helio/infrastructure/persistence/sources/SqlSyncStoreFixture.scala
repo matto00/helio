@@ -49,7 +49,7 @@ trait SqlSyncStoreFixture extends DataSourceRepositorySupport { this: AnyWordSpe
     AppendBatch(UUID.randomUUID(), text, rows.size, text.length, Some(fields), Instant.now(), facts)
   }
 
-  protected def number(n: Int): SqlCursorValue = SqlCursorValue.number(new JBigDecimal(n))
+  protected def number(n: Int): SqlCursorValue = SqlCursorValue.number(new JBigDecimal(n)).get
 
   /** `last` is the new last value and the rows read that have it. */
   protected def write(read: SqlSyncState, payloads: Vector[AppendBatch], last: Option[(Int, Vector[String])], readAtLast: Boolean = false,

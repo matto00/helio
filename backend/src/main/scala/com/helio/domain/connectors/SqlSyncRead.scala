@@ -115,7 +115,7 @@ object SqlSyncRead {
       if (SqlCursorQuery.duplicateName(names)) throw SqlSyncRefusal(SqlSyncMessages.DuplicateName)
       val index = names.indexOf(name) + 1
       if (index == 0) throw SqlSyncRefusal(SqlSyncMessages.columnMissing(name))
-      val column = SqlCursorColumn.of(config.dialect, meta.getColumnTypeName(index))
+      val column = SqlCursorColumn.at(config.dialect, meta, index)
         .getOrElse(throw SqlSyncRefusal(SqlSyncMessages.typeNotAllowed(name)))
       index -> column
     }

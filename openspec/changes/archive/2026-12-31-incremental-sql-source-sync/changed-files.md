@@ -16,7 +16,7 @@
 - `backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala` - the sample size is visible to the package
 - `backend/src/main/scala/com/helio/domain/connectors/SqlCursorQuery.scala` - wraps the query (D5)
 - `backend/src/main/scala/com/helio/domain/connectors/SqlCursorValue.scala` - cursor classes, column types, values (D4)
-- `backend/src/main/scala/com/helio/domain/connectors/SqlRowReader.scala` - hooks for parameters, columns and rows; unsigned bigint
+- `backend/src/main/scala/com/helio/domain/connectors/SqlRowReader.scala` - hooks for parameters, columns and rows; unsigned bigint; size check of numbers
 - `backend/src/main/scala/com/helio/domain/connectors/SqlSyncMessages.scala` - the fixed texts of `texts.md`
 - `backend/src/main/scala/com/helio/domain/connectors/SqlSyncRead.scala` - one sync's read and the cursor column check (D3.2)
 - `backend/src/main/scala/com/helio/domain/connectors/SqlSyncSelection.scala` - which rows a sync keeps (D4)
@@ -62,6 +62,10 @@
 - `backend/src/test/scala/com/helio/api/routes/sources/SqlSyncSettingsRoutesSpec.scala` - settings, state and start over
 - `backend/src/test/scala/com/helio/domain/connectors/SqlCursorQuerySpec.scala` - the wrapped query
 - `backend/src/test/scala/com/helio/domain/connectors/SqlCursorValueSpec.scala` - cursor values
+- `backend/src/test/scala/com/helio/domain/connectors/SqlRowReaderSpec.scala` - size check of numbers
+- `backend/src/test/scala/com/helio/domain/connectors/FakeStreamingJdbc.scala` - a number column
+- `backend/src/test/scala/com/helio/domain/connectors/SqlNonFiniteNumberSpec.scala` - whole numbers in both transfer forms
+- `backend/src/test/scala/com/helio/domain/connectors/SqlSyncCursorTypeSpec.scala` - which PostgreSQL columns can be a cursor
 - `backend/src/test/scala/com/helio/domain/connectors/SqlSyncSelectionSpec.scala` - row selection
 - `backend/src/test/scala/com/helio/infrastructure/persistence/V176WebhookRowKeysNonSuperuserSpec.scala` - migrates to 176, not latest
 - `backend/src/test/scala/com/helio/infrastructure/persistence/V180SqlSyncStateNonSuperuserSpec.scala` - V180 as a non-superuser

@@ -7,10 +7,11 @@ import org.scalatest.wordspec.AnyWordSpec
 
 import java.math.{BigDecimal => JBigDecimal}
 import java.time.{LocalDate, LocalDateTime, OffsetDateTime, ZoneOffset}
+import scala.util.Try
 
 class SqlCursorValueSpec extends AnyWordSpec with Matchers with OptionValues {
 
-  private def number(text: String): SqlCursorValue = SqlCursorValue.number(new JBigDecimal(text))
+  private def number(text: String): SqlCursorValue = SqlCursorValue.number(new JBigDecimal(text)).value
 
   private val whole = SqlCursorColumn(Number, integer = true)
 
@@ -71,6 +72,88 @@ class SqlCursorValueSpec extends AnyWordSpec with Matchers with OptionValues {
       number("18446744073709551615").parameter(whole) shouldBe new JBigDecimal("18446744073709551615")
       number("1.5").parameter(whole) shouldBe new JBigDecimal("1.5")
       number("100").parameter(whole.copy(integer = false)) shouldBe new JBigDecimal("100")
+    }
+
+    "be one value with one text and one parameter, however it was written" in {
+      val short = number("1E+2")
+      short shouldBe number("100")
+      short.## shouldBe number("100.0").##
+      short.compare(number("100")) shouldBe 0
+      short.text shouldBe "100"
+      short.parameter(whole) shouldBe java.lang.Long.valueOf(100L)
+      val decimal = whole.copy(integer = false)
+      // `equals` of a BigDecimal also compares the scale.
+      short.parameter(decimal) shouldBe new JBigDecimal("100")
+      number("0.10").parameter(decimal) shouldBe new JBigDecimal("0.1")
+      number("0.000").parameter(decimal) shouldBe new JBigDecimal("0")
+      number("0.000").parameter(whole) shouldBe java.lang.Long.valueOf(0L)
+      number("18446744073709551610").parameter(whole) shouldBe new JBigDecimal("18446744073709551610")
+      roundTrip(short) shouldBe short
+    }
+
+    "hold a large number by its few digits, however many it is written out with" in {
+      val held = SqlCursorValue.parse(Number, "1E+131071").value.asInstanceOf[Product].productElement(0).asInstanceOf[JBigDecimal]
+      held.precision shouldBe 1
+    }
+
+    "be read from a text as the same object as from its decimal, and refused alike" in {
+      def fromDecimal(text: String) = Try(new JBigDecimal(text)).toOption.flatMap(SqlCursorValue.number)
+      val accepted = Vector("100", "1E+2", "1e2", "100.00", "1.500", "-0.0010", "-1200", "0.10", "0", "-0", "0.000", "0E+5", "10E-1",
+        "100000E-5", "+5", "+1.50E+3", "5.", ".50", "00100", "1E-7", "-9223372036854775809.2500")
+      accepted.foreach { text =>
+        withClue(s"$text: ") {
+          fromDecimal(text) should not be empty
+          SqlCursorValue.parse(Number, text) shouldBe fromDecimal(text)
+        }
+      }
+      Vector("", ".", "-", "E5", "1E", "1.2.3", "1 ", "NaN").foreach { text =>
+        withClue(s"$text: ")(SqlCursorValue.parse(Number, text) shouldBe None)
+      }
+      // Compared as booleans: a failure must not print the digits.
+      val largest = Vector("9" * 131072, "-1" + "0" * 131071, "1" + "0" * 131071 + "." + "0" * 16383, "0." + "0" * 16383,
+        "0." + "0" * 16382 + "1", "1E+131071", "100E+131069")
+      largest.map(t => fromDecimal(t).isDefined && SqlCursorValue.parse(Number, t) == fromDecimal(t)) shouldBe largest.map(_ => true)
+      // Decimals are counted as written, before any zero is taken off.
+      read("1." + "0" * 16384) shouldBe None
+      read("1" + "0" * 131072) shouldBe None
+    }
+
+    "be read quickly from its widest texts" in {
+      val wide = Vector(
+        "zeros" -> ("1" + "0" * 131071),
+        "zeros and decimals" -> ("1" + "0" * 131071 + "." + "0" * 16383),
+        "zeros and an exponent" -> ("1" + "0" * 100000 + "E+31071"),
+        "a zero" -> ("0." + "0" * 16383),
+        "different digits" -> ("123456789" * 14564).take(131072))
+      wide.foreach { case (name, text) =>
+        val started = System.nanoTime()
+        SqlCursorValue.parse(Number, text).isDefined shouldBe true
+        withClue(s"$name: ")((System.nanoTime() - started) / 1000000 should be < 1000L)
+      }
+    }
+
+    // Lengths, not texts, are compared: a failure must not print the digits.
+    def read(text: String): Option[Int] = SqlCursorValue.parse(Number, text).map(_.text.length)
+
+    "be read up to the largest PostgreSQL numeric on both sides" in {
+      val largest = "-" + "9" * 131072 + "." + "9" * 16383
+      SqlCursorValue.parse(Number, largest).map(_.text == largest) shouldBe Some(true)
+      read("1E+131071") shouldBe Some(131072)
+      read("1E-16383") shouldBe Some(16385)
+      read("0." + "0" * 16383) shouldBe Some(1)
+    }
+
+    "not be read with more digits before the point than a database holds" in {
+      read("1E+131072") shouldBe None
+    }
+
+    "not be read with more decimals than a database holds" in {
+      read("1E-16384") shouldBe None
+      read("0E-16384") shouldBe None
+    }
+
+    "not be read from a longer text than the largest value has" in {
+      read("0" * 147457 + "1") shouldBe None
     }
 
     "not be read from NaN or infinity" in {

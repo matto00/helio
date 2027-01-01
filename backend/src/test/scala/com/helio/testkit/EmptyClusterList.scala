@@ -33,6 +33,7 @@ object EmptyClusterList {
     connectors("SqlReadShapesSpec") -> Entry(NoHelioSchema),
     connectors("SqlStepLimitTlsSpec") -> Entry(NoHelioSchema),
     connectors("SqlStepSpecSupport") -> Entry(NoHelioSchema),
+    connectors("SqlSyncCursorTypeSpec") -> Entry(NoHelioSchema),
     connectors("SqlTlsPostgresSpec") -> Entry(NoHelioSchema),
     connectors("SyncMarkerRunPathSpec") -> Entry(NoHelioSchema),
     "com/helio/domain/engine/InProcessPipelineEngineConnectorsSpec.scala" -> Entry(NoHelioSchema),

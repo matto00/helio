@@ -6,6 +6,10 @@ import java.util.concurrent.{CountDownLatch, TimeUnit}
 import java.util.concurrent.CopyOnWriteArrayList
 import scala.jdk.CollectionConverters._
 
+/** A cell of a number column: its bytes as they arrive (`cell`), and what the driver's `getString` makes of them (`text`, which
+ *  differs for a cell in binary form). */
+final case class FakeNumberCell(sqlType: Int, typeName: String, cell: String, text: String)
+
 /** HEL-1963: a fake JDBC connection whose one statement streams `rows` rows of one string column, recording every driver call in order.
  *  `onNext(n)` runs before row `n` (1-based) is returned (a hook to stall, to cross a deadline, or to throw). The fake is what lets a spec
  *  assert call ORDER (abort before close), the number of rows pulled after a refusal, and the fetch sizes set, which a real server hides. */
@@ -23,7 +27,9 @@ final class FakeStreamingJdbc(
     /** Runs inside `ResultSet.close()`, after it is recorded (a hook that holds the reader between its finish and the end of the read). */
     onClose: () => Unit = () => (),
     /** The column labels of the result (one string column each). */
-    labels: Vector[String] = Vector("t")
+    labels: Vector[String] = Vector("t"),
+    /** Set: every column is a number column of this kind. */
+    number: Option[FakeNumberCell] = None
 ) {
 
   /** Released by `abort`, so a hook that mimics a blocked socket read can wait on it. */
@@ -53,8 +59,9 @@ final class FakeStreamingJdbc(
     m.getName match {
       case "getColumnCount" => Integer.valueOf(labels.size)
       case "getColumnLabel" => labels(a(0).asInstanceOf[Integer].intValue - 1)
-      case "getColumnType"  => Integer.valueOf(Types.VARCHAR)
-      case _                => default(m.getReturnType)
+      case "getColumnType"  => Integer.valueOf(number.fold(Types.VARCHAR)(_.sqlType))
+      case "getColumnTypeName" => log.add("getColumnTypeName"); number.fold("VARCHAR")(_.typeName)
+      case _               => default(m.getReturnType)
     }
   }
 
@@ -70,7 +77,11 @@ final class FakeStreamingJdbc(
           log.add(s"next:$more")
           java.lang.Boolean.valueOf(more)
         case "getMetaData" => meta
-        case "getString"   => "x" * valueLength
+        case "getString"   => number.fold("x" * valueLength)(_.text)
+        case "getBytes"    => number.map(_.cell.getBytes("US-ASCII")).orNull
+        case "getBigDecimal" => number.map(c => new java.math.BigDecimal(new java.math.BigInteger(c.text))).orNull
+        case "getLong"     => log.add("getLong"); java.lang.Long.valueOf(0L)
+        case "getDouble"   => log.add("getDouble"); java.lang.Double.valueOf(0d)
         case "wasNull"     => java.lang.Boolean.FALSE
         case "close" =>
           log.add("rs.close")

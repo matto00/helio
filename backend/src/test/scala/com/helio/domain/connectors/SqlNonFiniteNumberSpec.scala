@@ -9,8 +9,10 @@ import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
+import org.postgresql.PGResultSetMetaData
 
 import java.nio.file.Paths
+import java.sql.DriverManager
 import java.time.Instant
 import scala.concurrent.duration._
 import scala.concurrent.{Await, ExecutionContext, Future}
@@ -33,6 +35,32 @@ class SqlNonFiniteNumberSpec extends AnyWordSpec with Matchers with BeforeAndAft
       column <- Seq("float4", "float8", "numeric")
       value  <- Seq("NaN", "Infinity", "-Infinity")
     } yield (value, column)) :+ (("1e400", "numeric")) // finite in PostgreSQL, too large for a double
+
+  "a SQL read of whole numbers" should {
+    // The binary forms of the last int4 and int8 values are all printable characters.
+    val int4 = Seq(Int.MinValue.toLong, 0L, Int.MaxValue.toLong, 0x31452B39L)
+    val int8 = Seq(Long.MinValue, 0L, Long.MaxValue, 0x31452B3939393939L)
+    val query = int4.indices
+      .map(i => s"($i, '${Seq(Short.MinValue, 0, Short.MaxValue, 12613)(i)}'::int2, '${int4(i)}'::int4, '${int8(i)}'::int8, '${Seq(0L, 1L, 4294967295L, 2L)(i)}'::oid)")
+      .mkString("select * from (values ", ", ", ") as t(id, a, b, c, d) order by id")
+    val expected = int4.indices.map(i => Vector[Long](Seq(-32768L, 0L, 32767L, 12613L)(i), int4(i), int8(i), Seq(0L, 1L, 4294967295L, 2L)(i)))
+
+    "give every value as it is, before and after the driver turns to binary transfer" in {
+      val config = SqlReadMeasure.configFor(pg.getPort, query)
+      val conn   = DriverManager.getConnection(s"jdbc:postgresql://localhost:${pg.getPort}/postgres", "postgres", "postgres")
+      try {
+        conn.setAutoCommit(false)
+        val formats = (1 to 12).map { _ =>
+          var format = -1
+          val rows = SqlRowReader.read(conn, config, 10, SqlReadCaps.default,
+            hooks = SqlRowReader.Hooks(columns = meta => format = meta.asInstanceOf[PGResultSetMetaData].getFormat(3)))
+          rows.map(row => Vector("a", "b", "c", "d").map(k => row(k).asInstanceOf[JsNumber].value.toLongExact)) shouldBe expected
+          format
+        }
+        (formats.head, formats.last) shouldBe ((0, 1))
+      } finally conn.close()
+    }
+  }
 
   "a SQL read" should {
     odd.foreach { case (value, column) =>

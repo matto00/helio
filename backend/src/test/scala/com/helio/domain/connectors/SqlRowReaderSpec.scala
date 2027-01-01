@@ -5,10 +5,10 @@ import com.helio.domain.model.SqlSourceConfig
 import com.mysql.cj.exceptions.CJPacketTooBigException
 import com.mysql.cj.jdbc.exceptions.PacketTooBigException
 import org.scalatest.matchers.should.Matchers
-import spray.json.JsValue
+import spray.json.{JsNumber, JsValue}
 import org.scalatest.wordspec.AnyWordSpec
 
-import java.sql.SQLException
+import java.sql.{SQLException, Types}
 import java.util.concurrent.{CountDownLatch, TimeUnit}
 import scala.concurrent.duration._
 import scala.util.Try
@@ -47,6 +47,74 @@ class SqlRowReaderSpec extends AnyWordSpec with Matchers {
       val caps = SqlReadCaps.default.copy(fetchBufferBytes = 1024 * 1024, maxRowBytes = 4096, budgetBytes = 4096 + 10 * perRow1000)
       read(new FakeStreamingJdbc(10, 1000), caps, dialect = "mysql").get should have size 10
       read(new FakeStreamingJdbc(10, 1000), caps, dialect = "postgresql").failed.get shouldBe a[SqlReadLimitException]
+    }
+  }
+
+  "SqlRowReader and a mysql BIGINT UNSIGNED" should {
+    def unsigned(text: String) =
+      new FakeStreamingJdbc(1, number = Some(FakeNumberCell(Types.BIGINT, "BIGINT UNSIGNED", text, text)))
+
+    "read the largest value, and one padded to the widest ZEROFILL" in {
+      Vector("18446744073709551615", "0" * 235 + "18446744073709551615").foreach { text =>
+        read(unsigned(text), SqlReadCaps.default, dialect = "mysql").get.head("t") shouldBe JsNumber(BigDecimal("18446744073709551615"))
+      }
+    }
+
+    "fail the read on more than 20 digits, and judge the text's size before the row is looked at" in {
+      read(unsigned("1" * 21), SqlReadCaps.default, dialect = "mysql").failed.toOption.map(_.getClass) shouldBe Some(classOf[SQLException])
+
+      var looked = 0
+      val long   = Try(SqlRowReader.read(unsigned("1" * 1000).conn, cfg("mysql"), 10, SqlReadCaps.default,
+        hooks = SqlRowReader.Hooks(row = _ => looked += 1)))
+      long.failed.toOption.map(_.getClass) shouldBe Some(classOf[SQLException])
+      looked shouldBe 0
+    }
+  }
+
+  "SqlRowReader and the size of a number" should {
+    def number(sqlType: Int, cell: String, text: String) =
+      new FakeStreamingJdbc(1, number = Some(FakeNumberCell(sqlType, "t", cell, text)))
+
+    "check a PostgreSQL whole-number cell before it is converted" in {
+      Vector("1.5", "1" * 21, "x", "-", "").foreach { text =>
+        val fake = number(Types.BIGINT, text, text)
+        withClue(s"'$text': ")(read(fake, SqlReadCaps.default).failed.toOption.map(_.getClass) shouldBe Some(classOf[SQLException]))
+        fake.events should not contain "getLong"
+      }
+    }
+
+    "not refuse a cell for its bytes alone, when the driver reads a plain number from it" in {
+      // A binary cell whose bytes look like something else.
+      val fake = number(Types.INTEGER, "abcd", "1633837924")
+      read(fake, SqlReadCaps.default).isSuccess shouldBe true
+      fake.events should contain("getLong")
+    }
+
+    "ask for no column type name on PostgreSQL" in {
+      val fake = number(Types.BIGINT, "7", "7")
+      read(fake, SqlReadCaps.default).isSuccess shouldBe true
+      fake.events should not contain "getColumnTypeName"
+    }
+
+    "take only digits, a sign and a point in a mysql DECIMAL cell" in {
+      Vector("1x5", "1 5", "1.2.3", "--1", "1-", ".", "-", "").foreach { text =>
+        val fake = number(Types.DECIMAL, text, text)
+        withClue(s"'$text': ") {
+          read(fake, SqlReadCaps.default, dialect = "mysql").failed.toOption.map(_.getClass) shouldBe Some(classOf[SQLException])
+          fake.events should not contain "getDouble"
+        }
+      }
+      Vector("0", "-1.50", "+2", "000012.3400", "0.000000000000000000000000000000").foreach { text =>
+        withClue(s"'$text': ")(read(number(Types.DECIMAL, text, text), SqlReadCaps.default, dialect = "mysql").isSuccess shouldBe true)
+      }
+    }
+
+    "check the text of a mysql DECIMAL cell before it is converted" in {
+      val widest = "-" + "0" * 188 + "9" * 35 + "." + "9" * 30
+      read(number(Types.DECIMAL, widest, widest), SqlReadCaps.default, dialect = "mysql").isSuccess shouldBe true
+      val over = number(Types.DECIMAL, "7" * 256, "7" * 256)
+      read(over, SqlReadCaps.default, dialect = "mysql").failed.toOption.map(_.getClass) shouldBe Some(classOf[SQLException])
+      over.events should not contain "getDouble"
     }
   }
 

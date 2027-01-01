@@ -9,7 +9,7 @@ import java.math.{BigDecimal => JBigDecimal}
 /** HEL-2279 D4: the values are those of the rows asked for, oldest first; a read asks for `n + 2`. */
 class SqlSyncSelectionSpec extends AnyWordSpec with Matchers {
 
-  private def values(ns: Int*): Vector[SqlCursorValue] = ns.toVector.map(n => SqlCursorValue.number(new JBigDecimal(n)))
+  private def values(ns: Int*): Vector[SqlCursorValue] = ns.toVector.map(n => SqlCursorValue.number(new JBigDecimal(n)).get)
 
   private def kept(from: Int, until: Int, waiting: Boolean = false, older: Boolean = false) = Some(Kept(from, until, waiting, older))
 

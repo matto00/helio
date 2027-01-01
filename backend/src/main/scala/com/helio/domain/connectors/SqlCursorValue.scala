@@ -1,6 +1,7 @@
 package com.helio.domain.connectors
 
-import java.math.{BigDecimal => JBigDecimal}
+import java.math.{BigInteger, BigDecimal => JBigDecimal}
+import java.sql.{ResultSetMetaData, Types}
 import java.time.format.DateTimeFormatter.{ISO_LOCAL_DATE, ISO_LOCAL_DATE_TIME, ISO_OFFSET_DATE_TIME}
 import java.time.{LocalDate, LocalDateTime, OffsetDateTime, ZoneOffset}
 import scala.util.Try
@@ -43,10 +44,31 @@ object SqlCursorColumn {
       "DATETIME"  -> SqlCursorColumn(Timestamp, integer = false),
       "TIMESTAMP" -> SqlCursorColumn(TimestampTz, integer = false, utcLocal = true))
 
-  /** `typeName` is the driver's `getColumnTypeName`. `None`: a column of this type cannot be a cursor. */
+  /** `typeName` is the database's name of the type. `None`: a column of this type cannot be a cursor. */
   def of(dialect: String, typeName: String): Option[SqlCursorColumn] =
     if (dialect == "mysql") mysql.get(typeName.stripSuffix(" ZEROFILL").stripSuffix(" UNSIGNED"))
     else postgres.get(typeName)
+
+  /** The column at `index` of a result, told from what its driver holds already. */
+  def at(dialect: String, meta: ResultSetMetaData, index: Int): Option[SqlCursorColumn] =
+    of(dialect, if (dialect == "mysql") meta.getColumnTypeName(index) else postgresTypeName(meta, index))
+
+  /** A time stamp's display size less its scale is 22 to 24 without a zone, and 6 more with one. */
+  private val ZonedWidth = 26
+
+  /** The PostgreSQL driver's `getColumnTypeName` sends a catalogue query of its own, so the name is told from the JDBC type, which
+   *  these types share with no other, but for `int8` with `oid` (told by precision) and the two time stamps (told by width). A
+   *  `serial` is its integer type here, and a domain arrives as its base type. */
+  private def postgresTypeName(meta: ResultSetMetaData, index: Int): String = meta.getColumnType(index) match {
+    case Types.SMALLINT                               => "int2"
+    case Types.INTEGER                                => "int4"
+    case Types.BIGINT if meta.getPrecision(index) == 19 => "int8"
+    case Types.NUMERIC                                => "numeric"
+    case Types.DATE                                   => "date"
+    case Types.TIMESTAMP =>
+      if (meta.getColumnDisplaySize(index) - meta.getScale(index) < ZonedWidth) "timestamp" else "timestamptz"
+    case _ => ""
+  }
 }
 
 /** One value of a cursor column. Equal values are equal objects. */
@@ -72,8 +94,11 @@ object SqlCursorValue {
       case NumberValue(o) => value.compareTo(o)
       case o              => mixed(this, o)
     }
-    def parameter(column: SqlCursorColumn): AnyRef =
-      if (!column.integer) value else Try(java.lang.Long.valueOf(value.longValueExact)).getOrElse(value)
+    def parameter(column: SqlCursorColumn): AnyRef = {
+      // Bound with no exponent: `100`, never `1E+2`.
+      def written = if (value.scale < 0) value.setScale(0) else value
+      if (!column.integer) written else Try(java.lang.Long.valueOf(value.longValueExact)).getOrElse(written)
+    }
   }
 
   private final case class DateValue(value: LocalDate) extends SqlCursorValue {
@@ -110,9 +135,41 @@ object SqlCursorValue {
   private def mixed(a: SqlCursorValue, b: SqlCursorValue): Nothing =
     throw new IllegalArgumentException(s"cannot compare a ${a.cursorClass.wire} with a ${b.cursorClass.wire}")
 
-  def number(value: JBigDecimal): SqlCursorValue = {
-    val stripped = value.stripTrailingZeros
-    NumberValue(if (stripped.scale < 0) stripped.setScale(0) else stripped)
+  // HEL-2279 D4: the digits before and after the point of a PostgreSQL `numeric`, the widest column allowed.
+  private val MaxWholeDigits = 131072
+  private val MaxDecimals    = 16383
+  private val MaxNumberText  = MaxWholeDigits + MaxDecimals + 2 // the sign and the point
+
+  private def holds(wholeDigits: Long, decimals: Long): Boolean = wholeDigits <= MaxWholeDigits && decimals <= MaxDecimals
+
+  /** `None` for more digits than a database holds. Size is judged before any digit is written out. Stripped is the one form of a
+   *  number, so equal values are equal objects, and it is held without writing its zeros out. */
+  def number(value: JBigDecimal): Option[SqlCursorValue] = {
+    val scale = value.scale.toLong
+    val whole = if (value.signum == 0) 1L else value.precision.toLong - scale
+    Option.when(holds(whole, scale))(NumberValue(value.stripTrailingZeros))
+  }
+
+  /** Sign, digits before the point, digits after it, exponent. */
+  private val NumberText = """([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?""".r
+
+  /** As [[number]] of the text's decimal, with the trailing zeros taken off the text first: `stripTrailingZeros` divides once for
+   *  each zero, which is slow for long runs of zeros. */
+  private def parseNumber(text: String): Option[SqlCursorValue] = text match {
+    case NumberText(sign, whole, after, power) =>
+      val fraction = Option(after).getOrElse("")
+      val digits   = whole + fraction
+      Option(power).fold(Option(0))(_.toIntOption).filter(_ => digits.nonEmpty).flatMap { exponent =>
+        val scale = fraction.length.toLong - exponent // of the number as written
+        val first = digits.indexWhere(_ != '0')
+        if (first < 0) Option.when(holds(1L, scale))(NumberValue(JBigDecimal.ZERO))
+        else
+          Option.when(holds(digits.length - first - scale, scale)) {
+            val end = digits.lastIndexWhere(_ != '0') + 1
+            NumberValue(new JBigDecimal(new BigInteger(sign + digits.substring(first, end)), (scale - (digits.length - end)).toInt))
+          }
+      }
+    case _ => None
   }
 
   // `None` for the values the PostgreSQL driver hands out for `infinity` and `-infinity`.
@@ -126,9 +183,11 @@ object SqlCursorValue {
     Option.when(value != OffsetDateTime.MAX && value != OffsetDateTime.MIN)(
       TimestampTzValue(value.withOffsetSameInstant(ZoneOffset.UTC)))
 
-  /** Reads a stored [[SqlCursorValue.text]]. `None` also for `NaN` and infinity, which are no value to read on from. */
+  /** Reads a stored [[SqlCursorValue.text]] or a driver's text of a number. `None` also for `NaN` and infinity, which are no value
+   *  to read on from, and for a number with more digits than a database holds. */
   def parse(cursorClass: SqlCursorClass, text: String): Option[SqlCursorValue] = cursorClass match {
-    case SqlCursorClass.Number      => Try(number(new JBigDecimal(text))).toOption
+    case SqlCursorClass.Number =>
+      Option.when(text.length <= MaxNumberText)(text).flatMap(parseNumber)
     case SqlCursorClass.Date        => Try(LocalDate.parse(text)).toOption.flatMap(date)
     case SqlCursorClass.Timestamp   => Try(LocalDateTime.parse(text)).toOption.flatMap(timestamp)
     case SqlCursorClass.TimestampTz => Try(OffsetDateTime.parse(text)).toOption.flatMap(timestampTz)

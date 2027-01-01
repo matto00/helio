@@ -7,7 +7,7 @@ import org.scalatest.Outcome
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
-import java.sql.Connection
+import java.sql.{Connection, Types}
 import java.util.TimeZone
 
 /** HEL-2279 C1: the sync against a real MySQL or MariaDB server. Cancelled where the machine has no server program; CI must have one. */
@@ -99,6 +99,29 @@ class SqlSyncMySqlSpec extends AnyWordSpec with Matchers with SqlSyncServiceFixt
     "neither skip nor repeat a TIMESTAMP in the hour that a clock change repeats" in acrossTheRepeatedHour()
 
     "do so too when the JVM's own zone has that clock change" in withJvmZone("Europe/Berlin")(acrossTheRepeatedHour())
+
+    "store every DECIMAL as the driver's own double, stored ones and computed ones" in {
+      val table = newTable("id int, wide decimal(65,30), small decimal(20,5), padded decimal(12,4) zerofill, plain decimal(20,6) unsigned")
+      val most  = "9" * 35 + "." + "9" * 30
+      exec(s"INSERT INTO $table VALUES (1, $most, 0, 12.34, 12345678901234.000001)", s"INSERT INTO $table VALUES (2, -$most, -0.00001, 0, 0)")
+      val query = s"SELECT t.*, t.wide / 3 AS divided, t.id / 7 AS ratio, (SELECT SUM(wide) FROM $table) AS total, " +
+        s"(SELECT AVG(plain) FROM $table) AS mean FROM $table t"
+      val names  = Vector("wide", "small", "padded", "plain", "divided", "ratio", "total", "mean")
+      val source = newSource(query)
+      sync(source)
+
+      val connection = sourceConnection()
+      try {
+        val rs = connection.createStatement().executeQuery(query + " ORDER BY id")
+        val driver = Iterator.continually(rs).takeWhile(_.next()).map { row =>
+          names.map { name =>
+            row.getMetaData.getColumnType(row.findColumn(name)) shouldBe Types.DECIMAL
+            BigDecimal(row.getDouble(name))
+          }
+        }.toVector
+        names.map(name => column(source, name).map(BigDecimal(_))) shouldBe driver.transpose
+      } finally connection.close()
+    }
 
     "go on when a decimal cursor column became a whole-number one" in {
       val table = newTable("id decimal(10,0)")
