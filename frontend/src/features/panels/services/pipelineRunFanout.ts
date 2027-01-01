@@ -6,6 +6,7 @@
 // `pipelineRunRecord.ts`); what is new is announced in joined refreshes (`runAnnounceGate.ts`). While the stream cannot
 // be had, `runs/latest` is read instead, one pipeline a second.
 
+import { reportRunFinished } from "../../../services/runFinished";
 import { cancelRunReads, type RunRead } from "../../../services/runReadBatch";
 import { registerSessionReset } from "../../../shared/session/sessionReset";
 import { onFreshnessReset, pipelineIdOfOutput } from "../state/outputFreshness";
@@ -15,6 +16,7 @@ import {
   clearPendingRun,
   handleLiveRun,
   reconcile,
+  TERMINAL_STATUSES,
   type FanoutEntry,
   type SucceededListener,
 } from "./pipelineRunRecord";
@@ -82,6 +84,7 @@ const stream = createRunEventStream({
     if (entry) applySnapshot(pipelineId, entry, runs);
   },
   runStatus: (pipelineId, status, runId) => {
+    if (TERMINAL_STATUSES.has(status)) reportRunFinished();
     const entry = entries.get(pipelineId);
     if (entry) handleLiveRun(pipelineId, entry, status, runId);
     else stream.forgetOpened();

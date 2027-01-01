@@ -1,5 +1,6 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { act, fireEvent, screen } from "@testing-library/react";
 
+import { unreadReported } from "../../features/alerts/state/alertInboxSlice";
 import { renderWithStore } from "../../test/renderWithStore";
 import type { User } from "../../features/auth/types/user";
 import { BottomNav } from "./BottomNav";
@@ -114,7 +115,25 @@ describe("BottomNav (HEL-1583: Home, Dashboards, Data, Pipelines, Me)", () => {
     }
   });
 
-  it("makes Me a menu button that opens the user menu with Settings, Getting started, Sign out", () => {
+  it("shows the unread alert count on Me, names it, and leads to Alerts from the menu", () => {
+    const { store } = renderAt("/dashboards");
+    const me = screen.getByRole("button", { name: "Me" });
+    expect(me.querySelector(".unread-count")).toBeNull();
+    act(() => {
+      store.dispatch(unreadReported(1));
+    });
+    expect(me).toHaveAccessibleName("Me, 1 unread alert");
+    act(() => {
+      store.dispatch(unreadReported(3));
+    });
+    expect(me).toHaveAccessibleName("Me, 3 unread alerts");
+    expect(me.querySelector(".unread-count")).toHaveTextContent("3");
+    fireEvent.click(me);
+    const first = screen.getAllByRole("menuitem")[0];
+    expect(first).toHaveAccessibleName("Alerts, 3 unread");
+  });
+
+  it("makes Me a menu button that opens the user menu with Alerts, Settings, Getting started, Sign out", () => {
     renderAt("/dashboards", "free");
     const me = screen.getByRole("button", { name: "Me" });
     expect(me).toHaveAttribute("aria-haspopup", "menu");
@@ -122,13 +141,14 @@ describe("BottomNav (HEL-1583: Home, Dashboards, Data, Pipelines, Me)", () => {
     fireEvent.click(me);
     expect(me).toHaveAttribute("aria-expanded", "true");
     const items = screen.getAllByRole("menuitem").map((item) => item.getAttribute("aria-label"));
-    expect(items).toEqual(["Settings", "Getting started", "Sign out"]);
+    expect(items).toEqual(["Alerts", "Settings", "Getting started", "Sign out"]);
   });
 
   it("lists Usage in the Me menu for an owner only", () => {
     renderAt("/dashboards", "owner");
     fireEvent.click(screen.getByRole("button", { name: "Me" }));
     expect(screen.getAllByRole("menuitem").map((item) => item.getAttribute("aria-label"))).toEqual([
+      "Alerts",
       "Settings",
       "Usage",
       "Getting started",

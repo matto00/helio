@@ -66,7 +66,7 @@ describe("phoneNavTabs", () => {
     const me = phoneNavTabs[phoneNavTabs.length - 1];
     expect(me.kind).toBe("menu");
     expect("to" in me).toBe(false);
-    expect(me.activePrefixes).toEqual(["/settings", "/admin/usage"]);
+    expect(me.activePrefixes).toEqual(["/alerts", "/settings", "/admin/usage"]);
   });
 
   it("gives the desktop rail's destinations no activePrefixes (the rail is unchanged)", () => {
@@ -88,7 +88,8 @@ describe("isDestinationActive with activePrefixes", () => {
     expect(isDestinationActive(data, "/pipelines")).toBe(false);
   });
 
-  it("treats Me as current on /settings and /admin/usage only", () => {
+  it("treats Me as current on /alerts, /settings and /admin/usage only", () => {
+    expect(isDestinationActive(me, "/alerts")).toBe(true);
     expect(isDestinationActive(me, "/settings")).toBe(true);
     expect(isDestinationActive(me, "/admin/usage")).toBe(true);
     expect(isDestinationActive(me, "/chat")).toBe(false);

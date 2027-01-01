@@ -348,8 +348,7 @@ private[api] final class ApiRoutesTree(
                   // `authenticatedUser`, exactly as before this change.
                   hookTriggerServiceOpt.fold(reject: Route)(svc => new HookRoutes(svc, authenticatedUser, tokenScope).routes),
                   imageUploadServiceOpt.fold(reject: Route)(svc => new UploadRoutes(svc, authenticatedUser).routes),
-                  alertRuleServiceOpt.fold(reject: Route)(svc => new AlertRuleRoutes(svc, authenticatedUser).routes),
-                  alertEventServiceOpt.fold(reject: Route)(svc => new AlertEventRoutes(svc, authenticatedUser).routes),
+                  new AlertRouteGroup(alertRuleServiceOpt, alertEventServiceOpt, alertInboxService).routes(authenticatedUser),
                   pipelineScheduleServiceOpt.fold(reject: Route)(svc => new PipelineScheduleRoutes(svc, authenticatedUser).routes),
                   // HEL-1578: GET /api/home-summary. Mounted unconditionally: it needs only `dbContext`, which is required.
                   new HomeSummaryRoutes(homeSummaryService, authenticatedUser).routes,

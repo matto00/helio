@@ -105,6 +105,13 @@
   outline-offset: -2px;
 }
 
+/* HEL-517: the unread alert count sits on the bell's top right corner, outside the layout. */
+.app-rail__count {
+  position: absolute;
+  top: 0;
+  right: calc(-1 * var(--space-1));
+}
+
 .app-rail .user-menu__trigger {
   border-color: transparent;
 }

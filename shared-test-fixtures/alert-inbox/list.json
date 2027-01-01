@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "eventId": "0f9c1c1e-1111-4222-8333-444455556666",
+      "ruleName": "Daily orders dropped",
+      "severity": "critical",
+      "state": "firing",
+      "value": 42,
+      "firedAt": "2027-01-01T09:59:00.654321Z",
+      "deliveredAt": "2027-01-01T09:59:00.700001Z",
+      "read": false,
+      "output": { "id": "output-1", "name": "Orders", "pipelineId": "pipeline-1" }
+    },
+    {
+      "eventId": "0f9c1c1e-7777-4222-8333-444455556666",
+      "ruleName": "Latency up",
+      "severity": "warning",
+      "state": "resolved",
+      "value": { "value": 120, "baseline": 100, "delta": 20, "mode": "absolute" },
+      "firedAt": "2027-01-01T08:00:00Z",
+      "deliveredAt": "2027-01-01T08:00:00.000002Z",
+      "read": true
+    }
+  ],
+  "nextCursor": "2027-01-01T08:00:00.000002Z_0f9c1c1e-7777-4222-8333-444455556666"
+}

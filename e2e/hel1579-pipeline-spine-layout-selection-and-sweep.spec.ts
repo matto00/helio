@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import {
   attachApiRequestCounter,
   MAX_WINDOW_TARGET,
+  MAX_WINDOW_WITH_BACKGROUND,
   type ApiRequestCounter,
 } from "./support/apiRequestCounter";
 import { registerAndLogin } from "./support/auth";
@@ -46,6 +47,9 @@ test.describe("HEL-1579 pipeline detail step spine (live)", () => {
       r.maxWindow,
       `worst 60s /api window exceeds ${MAX_WINDOW_TARGET}: ${counter.describe()}`,
     ).toBeLessThanOrEqual(MAX_WINDOW_TARGET);
+    expect(r.maxWindowWithBackground, counter.describe()).toBeLessThanOrEqual(
+      MAX_WINDOW_WITH_BACKGROUND,
+    );
   });
 
   test("selecting a step updates the focused editor heading and the preview header", async ({

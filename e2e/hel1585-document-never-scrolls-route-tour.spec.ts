@@ -10,6 +10,7 @@ import { writeFileSync } from "node:fs";
 import {
   attachApiRequestCounter,
   MAX_WINDOW_TARGET,
+  MAX_WINDOW_WITH_BACKGROUND,
   type ApiRequestCounter,
 } from "./support/apiRequestCounter";
 import { registerAndLogin } from "./support/auth";
@@ -280,6 +281,9 @@ for (const [width, height] of [
       expect(r.count429, `rate-limited (429) responses: ${counter.describe()}`).toBe(0);
       expect(r.maxWindow, `worst 60s /api window: ${counter.describe()}`).toBeLessThanOrEqual(
         MAX_WINDOW_TARGET,
+      );
+      expect(r.maxWindowWithBackground, counter.describe()).toBeLessThanOrEqual(
+        MAX_WINDOW_WITH_BACKGROUND,
       );
     });
 

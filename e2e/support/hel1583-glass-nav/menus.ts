@@ -51,6 +51,7 @@ export function glassNavMenuTests(theme: "light" | "dark") {
     const menu = page.getByRole("menu");
     await expect(menu).toBeVisible();
     await expect(menu.getByRole("menuitem")).toHaveText([
+      "Alerts",
       "Settings",
       "Usage",
       "Getting started",

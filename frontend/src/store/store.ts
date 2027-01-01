@@ -1,5 +1,6 @@
 import { combineReducers, configureStore, type UnknownAction } from "@reduxjs/toolkit";
 
+import { alertInboxReducer } from "../features/alerts/state/alertInboxSlice";
 import { assistantConversationsReducer } from "../features/assistant/state/assistantConversationsSlice";
 import { assistantModelsReducer } from "../features/assistant/state/assistantModelsSlice";
 import { proposalOutcomesReducer } from "../features/assistant/state/proposalOutcomesSlice";
@@ -76,6 +77,7 @@ export const SELF_RESETTING_SLICES: Readonly<Record<string, string>> = {
 };
 
 const sliceReducers = {
+  alertInbox: alertInboxReducer,
   assistantConversations: assistantConversationsReducer,
   assistantModels: assistantModelsReducer,
   proposalOutcomes: proposalOutcomesReducer,

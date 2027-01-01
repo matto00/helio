@@ -1,5 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
+import { isBackgroundRead } from "./backgroundReads";
+
 const CSRF = { "X-Helio-Requested-With": "1" };
 export const AUTH = { prefix: "hel1632", displayName: "HEL-1632", domain: "example.test" } as const;
 export const SAMPLE_URL = /\/api\/data-sources\/[^/]+\/sample(\?.*)?$/;
@@ -108,7 +110,8 @@ export function recordApi(page: Page): { stop: () => string[] } {
   const log: string[] = [];
   const onRequest = (r: { method(): string; url(): string }) => {
     const { pathname, search } = new URL(r.url());
-    if (pathname.startsWith("/api/")) log.push(`${r.method()} ${pathname}${search}`);
+    if (pathname.startsWith("/api/") && !isBackgroundRead(r.method(), r.url()))
+      log.push(`${r.method()} ${pathname}${search}`);
   };
   page.on("request", onRequest);
   return {

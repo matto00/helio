@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/alerts/alert-inbox-status-response.schema.json",
+  "title": "AlertInboxStatusResponse",
+  "description": "GET /api/alert-inbox/status, and the answer of the read, dismiss and read-all routes. `unannounced` counts unread entries delivered since `since` that no caller has claimed (0 without `since`). `asOf` is the database's time minus 5 seconds.",
+  "type": "object",
+  "properties": {
+    "unread": { "type": "integer", "minimum": 0 },
+    "unannounced": { "type": "integer", "minimum": 0 },
+    "asOf": { "type": "string", "format": "date-time" }
+  },
+  "required": ["unread", "unannounced", "asOf"],
+  "additionalProperties": false
+}

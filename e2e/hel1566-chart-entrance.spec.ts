@@ -2,6 +2,7 @@ import { expect, test, type APIRequestContext } from "@playwright/test";
 import {
   attachApiRequestCounter,
   MAX_WINDOW_TARGET,
+  MAX_WINDOW_WITH_BACKGROUND,
   type ApiRequestCounter,
 } from "./support/apiRequestCounter";
 import { openDashboard, settled } from "./support/hel1566-chart-defaults";
@@ -41,6 +42,7 @@ test("1440x720: a bar chart's entrance plays once per load at 5 and 4 rows, like
   const counter = attachApiRequestCounter(page);
   countFixtureCalls(request, counter);
   let beforeReset = 0;
+  let backgroundBeforeReset = 0;
   const cards = await openDashboard(
     page,
     request,
@@ -64,6 +66,8 @@ test("1440x720: a bar chart's entrance plays once per load at 5 and 4 rows, like
       await counter.settle();
       beforeReset = counter.report().total;
       expect(beforeReset, counter.describe()).toBeLessThanOrEqual(MAX_WINDOW_TARGET);
+      backgroundBeforeReset = counter.report().background;
+      expect(beforeReset + backgroundBeforeReset).toBeLessThanOrEqual(MAX_WINDOW_WITH_BACKGROUND);
       await resetRateWindow(page);
     }
     await page.reload();
@@ -93,8 +97,11 @@ test("1440x720: a bar chart's entrance plays once per load at 5 and 4 rows, like
 
   // Everything since the reset (the reset call included), whatever time it took: no window can hold more.
   await counter.settle();
-  const { total, count429 } = counter.report();
+  const { total, count429, background } = counter.report();
   console.log(`[HEL-1566 api] before the reset ${beforeReset}, after it ${total - beforeReset}`);
   expect(count429, counter.describe()).toBe(0);
   expect(total - beforeReset, counter.describe()).toBeLessThanOrEqual(MAX_WINDOW_TARGET);
+  expect(total - beforeReset + background - backgroundBeforeReset).toBeLessThanOrEqual(
+    MAX_WINDOW_WITH_BACKGROUND,
+  );
 });

@@ -5,6 +5,7 @@ import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 
 import { defaultDashboardLayout } from "../features/dashboards/state/dashboardLayout";
+import { alertInboxReducer } from "../features/alerts/state/alertInboxSlice";
 import { assistantConversationsReducer } from "../features/assistant/state/assistantConversationsSlice";
 import { assistantModelsReducer } from "../features/assistant/state/assistantModelsSlice";
 import { proposalOutcomesReducer } from "../features/assistant/state/proposalOutcomesSlice";
@@ -226,6 +227,7 @@ export function renderWithStore(
           },
         };
   const reducer = {
+    alertInbox: alertInboxReducer,
     assistantConversations: assistantConversationsReducer,
     assistantModels: assistantModelsReducer,
     proposalOutcomes: proposalOutcomesReducer,

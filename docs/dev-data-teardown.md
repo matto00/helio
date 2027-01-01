@@ -28,7 +28,7 @@ do not record its rows: they would be looked up on 5432 and read as `absent`. De
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `user`        | everything the user owns                                                                                                                                                                       |
 | `dashboard`   | its panels, zoom levels, share tokens and folder assignment                                                                                                                                    |
-| `pipeline`    | its roots, steps, runs, schedule, outputs and their history and insights, alert rules and alert events                                                                                         |
+| `pipeline`    | its roots, steps, runs, schedule, outputs and their history and insights, alert rules, alert events and their inbox entries                                                                    |
 | `data-source` | its dataset rows, stored rows (webhook deliveries or an incremental SQL source's pulled rows), row state, remembered delivery ids, ingest token and signing-secret link, and folder assignment |
 
 A signed webhook source's secret is a `connector_credentials` row named `webhook:<sourceId>` (HEL-2271), which the source's

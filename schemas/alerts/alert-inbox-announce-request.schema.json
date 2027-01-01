@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/alerts/alert-inbox-announce-request.schema.json",
+  "title": "AlertInboxAnnounceRequest",
+  "description": "Request body of POST /api/alert-inbox/announce: claim the unread, unannounced alerts delivered since this instant.",
+  "type": "object",
+  "properties": {
+    "since": { "type": "string", "format": "date-time" }
+  },
+  "required": ["since"],
+  "additionalProperties": false
+}

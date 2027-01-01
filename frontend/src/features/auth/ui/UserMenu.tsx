@@ -9,12 +9,21 @@ import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 
 import { usePortalPopover } from "../../../hooks/usePortalPopover";
-import { useAppDispatch } from "../../../hooks/reduxHooks";
+import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
+import { alertsLabel } from "../../alerts/ui/alertsLabel";
+import { UnreadCount } from "../../alerts/ui/UnreadCount";
 import { reopenOnboarding } from "../../onboarding/state/onboardingSlice";
 import type { User } from "../types/user";
 import "../../../shared/chrome/Popover.css";
 import "./UserMenu.css";
-import { BarChart3, CircleQuestionMark, LogOut, Settings, User as UserIcon } from "lucide-react";
+import {
+  BarChart3,
+  Bell,
+  CircleQuestionMark,
+  LogOut,
+  Settings,
+  User as UserIcon,
+} from "lucide-react";
 import { ICON_SIZE } from "../../../shared/ui/iconSize";
 
 /** Render the user's avatar image, falling back to their initial and then to a
@@ -114,6 +123,8 @@ export function UserMenu({
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [isOpen, triggerRef]);
+
+  const unreadAlerts = useAppSelector((state) => state.alertInbox.unread);
 
   const initial = (currentUser.displayName || currentUser.email).charAt(0).toUpperCase();
 
@@ -215,6 +226,23 @@ export function UserMenu({
                   toggle and the accent picker live exclusively on the
                   Settings page (SettingsPage.tsx) now, not in the command
                   bar and not in this popover. */}
+              {/* HEL-517: the phone's way to the alert inbox; above the phone width the rail has the bell. */}
+              {placement === "nav" && (
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="user-menu__item user-menu__item--alerts"
+                  onClick={() => {
+                    close();
+                    navigate("/alerts");
+                  }}
+                  aria-label={alertsLabel(unreadAlerts)}
+                >
+                  <Bell size={ICON_SIZE.sm} />
+                  Alerts
+                  <UnreadCount count={unreadAlerts} />
+                </button>
+              )}
               <button
                 type="button"
                 role="menuitem"

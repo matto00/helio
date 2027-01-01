@@ -125,6 +125,7 @@ trait JsonProtocols
     with ImageUploadProtocol
     with AlertRuleProtocol
     with AlertEventProtocol
+    with AlertInboxProtocol
     with PipelineScheduleProtocol
     with PipelineContextDetailsProtocol
     with PipelineContextAnalyzeProtocol

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/alerts/alert-inbox-output-response.schema.json",
+  "title": "AlertInboxOutputResponse",
+  "description": "The Output an inbox item's rule watches, present only while the caller can read it.",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "pipelineId": { "type": "string" }
+  },
+  "required": ["id", "name", "pipelineId"],
+  "additionalProperties": false
+}

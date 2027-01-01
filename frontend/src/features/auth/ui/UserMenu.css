@@ -116,6 +116,10 @@
   outline-offset: -2px;
 }
 
+.user-menu__item--alerts .unread-count {
+  margin-left: auto;
+}
+
 .user-menu__item--settings {
   color: var(--app-text-muted);
 }

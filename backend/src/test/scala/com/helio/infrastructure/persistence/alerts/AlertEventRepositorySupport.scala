@@ -1,7 +1,7 @@
 package com.helio.infrastructure.persistence.alerts
 
 import com.helio.infrastructure.persistence.DbContext
-import com.helio.infrastructure.persistence.alerts.{AlertEventRepository, AlertRuleRepository}
+import com.helio.infrastructure.persistence.alerts.{AlertEventRepository, AlertRuleRepository, FiringOutcome}
 import com.helio.infrastructure.persistence.pipelines.{OutputRepository, PipelineRepository}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.domain.model._
@@ -56,6 +56,8 @@ trait AlertEventRepositorySupport extends BeforeAndAfterAll { this: AnyWordSpec 
   }
 
   protected def await[T](f: Future[T]): T = Await.result(f, 5.seconds)
+
+  protected def awaitEvent(f: Future[FiringOutcome]): AlertEvent = await(f).event
 
   protected def cleanDb(): Unit = {
     import PostgresProfile.api._

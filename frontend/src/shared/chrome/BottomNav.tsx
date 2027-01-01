@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import "./BottomNav.css";
+import { UnreadCount } from "../../features/alerts/ui/UnreadCount";
 import { logout } from "../../features/auth/state/authSlice";
 import { UserMenu } from "../../features/auth/ui/UserMenu";
 import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
@@ -43,11 +44,20 @@ function tabClassName(active: boolean): string {
  *  width="22"/height="22" as presentation attributes, and the global `* { box-sizing: border-box }` then resolves
  *  padding+border inward from that 22px, clamping the icon's content box to 0px if the lozenge styling lands on the
  *  <svg> itself. */
-function TabFace({ tab, active }: { tab: PhoneNavTab; active: boolean }) {
+function TabFace({ tab, active, count }: { tab: PhoneNavTab; active: boolean; count?: number }) {
   const Icon = tab.icon;
+  const icon = <Icon className="bottom-nav__icon" size={ICON_SIZE.lg} aria-hidden="true" />;
   return (
     <span className="bottom-nav__lozenge">
-      <Icon className="bottom-nav__icon" size={ICON_SIZE.lg} aria-hidden="true" />
+      {/* The count hangs off the icon's corner, so it needs a box of the icon's own to hang from. */}
+      {count !== undefined && count > 0 ? (
+        <span className="bottom-nav__icon-slot">
+          {icon}
+          <UnreadCount count={count} className="bottom-nav__count" />
+        </span>
+      ) : (
+        icon
+      )}
       <span
         className="bottom-nav__label"
         aria-hidden="true"
@@ -78,6 +88,9 @@ function MeTab({ tab, active }: { tab: MenuTabData; active: boolean }) {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const currentUser = useAppSelector((state) => state.auth.currentUser);
+  const unread = useAppSelector((state) => state.alertInbox.unread);
+  const label =
+    unread > 0 ? `${tab.label}, ${unread} unread alert${unread === 1 ? "" : "s"}` : tab.label;
   if (currentUser === null) return null;
   async function handleLogout() {
     await dispatch(logout());
@@ -91,9 +104,9 @@ function MeTab({ tab, active }: { tab: MenuTabData; active: boolean }) {
       placement="nav"
       tabTrigger={{
         className: tabClassName(active),
-        label: tab.label,
+        label,
         active,
-        children: <TabFace tab={tab} active={active} />,
+        children: <TabFace tab={tab} active={active} count={unread} />,
       }}
     />
   );

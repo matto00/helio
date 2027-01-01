@@ -27,6 +27,7 @@ export interface RouteSpec {
 
 export const ROUTES: RouteSpec[] = [
   { pattern: "/home", label: "home", path: () => "/home", heading: "Home" },
+  { pattern: "/alerts", label: "alerts", path: () => "/alerts", heading: "Alerts" },
   { pattern: "/dashboards", label: "dashboards", path: () => "/dashboards", heading: "Dashboards" },
   {
     pattern: "/dashboards/:id",

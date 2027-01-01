@@ -39,6 +39,7 @@ const KINDS = {
       "resource_folder_assignments",
       "alert_rules",
       "alert_events",
+      "alert_inbox_entries",
     ],
   },
   "data-source": {

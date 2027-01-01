@@ -52,7 +52,7 @@ class LateRunWritesGuardSpec extends LateFinisherSpecBase {
   }
 
   private def seedFiringEvent(fx: Fx, rule: AlertRule): Unit =
-    awaitDb(alertEventRepo.upsertFiringInternal(rule.id, UserId(fx.owner), rule.targetOutputId, JsNumber(5), None, Severity.Warning)).state shouldBe AlertEventState.Firing
+    awaitDb(alertEventRepo.upsertFiringInternal(rule.id, UserId(fx.owner), rule.targetOutputId, JsNumber(5), None, Severity.Warning)).event.state shouldBe AlertEventState.Firing
 
   private def activeEvent(rule: AlertRule): Option[AlertEvent] = awaitDb(alertEventRepo.findActiveByRule(rule.id))
 

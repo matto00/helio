@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import {
   attachApiRequestCounter,
   MAX_WINDOW_TARGET,
+  MAX_WINDOW_WITH_BACKGROUND,
   type ApiRequestCounter,
 } from "./support/apiRequestCounter";
 import { registerAndLogin } from "./support/auth";
@@ -38,6 +39,9 @@ test.describe("HEL-1632 live Output column", () => {
     expect(r.count429, `rate-limited (429) responses: ${counter.describe()}`).toBe(0);
     expect(r.maxWindow, `worst 60s /api window: ${counter.describe()}`).toBeLessThanOrEqual(
       MAX_WINDOW_TARGET,
+    );
+    expect(r.maxWindowWithBackground, counter.describe()).toBeLessThanOrEqual(
+      MAX_WINDOW_WITH_BACKGROUND,
     );
   });
 

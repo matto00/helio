@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { apiUrl } from "../../../services/apiUrl";
+import { reportRunFinished } from "../../../services/runFinished";
 import { computeRetryDelayMs } from "../../panels/services/pipelineRunFanout";
 import { fetchRunRecord } from "../services/pipelineRunRecordService";
 import { readRunStatusEvents } from "./runEventsSseReader";
@@ -136,6 +137,7 @@ export function usePipelineRunEvents({
       const runKey = parsed.runId ?? watchedRunId ?? "";
       if (terminalFiredForRun !== runKey) {
         terminalFiredForRun = runKey;
+        reportRunFinished();
         onTerminalRef.current?.(parsed);
       }
       return true;

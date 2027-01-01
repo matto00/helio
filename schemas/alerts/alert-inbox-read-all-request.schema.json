@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/alerts/alert-inbox-read-all-request.schema.json",
+  "title": "AlertInboxReadAllRequest",
+  "description": "Request body of POST /api/alert-inbox/read-all: mark read every entry delivered up to this instant (the newest the caller saw).",
+  "type": "object",
+  "properties": {
+    "upTo": { "type": "string", "format": "date-time" }
+  },
+  "required": ["upTo"],
+  "additionalProperties": false
+}

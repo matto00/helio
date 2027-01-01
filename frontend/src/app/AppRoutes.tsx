@@ -1,6 +1,7 @@
 import { lazy } from "react";
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 
+import { AlertsPage } from "../features/alerts/ui/AlertsPage";
 import { ChatPage } from "../features/assistant/ui/ChatPage";
 import { ProtectedRoute } from "../features/auth/ui/ProtectedRoute";
 import { ConnectorsPage } from "../features/connectors/ui/ConnectorsPage";
@@ -127,6 +128,7 @@ export function AppRoutes() {
         <Route path="/connect/mcp" element={<ConnectMcpPage />} />
         <Route element={<AppShell />}>
           <Route path="/home" element={<HomePage />} />
+          <Route path="/alerts" element={<AlertsPage />} />
           {/* `/dashboards` and `/dashboards/:id`, declared once and shared with the jest route harness (HEL-2185). */}
           {dashboardViewRoutes}
           <Route path="/sources" element={<SourcesPage />} />

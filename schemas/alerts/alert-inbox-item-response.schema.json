@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/alerts/alert-inbox-item-response.schema.json",
+  "title": "AlertInboxItemResponse",
+  "description": "One entry of the in-app alert inbox. `state` is the alert event's current state (an expired snooze reads firing). `value` is the event's value: a number, or {value, baseline, delta, mode} for a baseline rule.",
+  "type": "object",
+  "properties": {
+    "eventId": { "type": "string" },
+    "ruleName": { "type": "string" },
+    "severity": { "type": "string", "enum": ["info", "warning", "critical"] },
+    "state": { "type": "string", "enum": ["firing", "resolved", "acknowledged", "snoozed"] },
+    "value": {},
+    "firedAt": { "type": "string", "format": "date-time" },
+    "deliveredAt": { "type": "string", "format": "date-time" },
+    "read": { "type": "boolean" },
+    "output": { "$ref": "alert-inbox-output-response.schema.json" }
+  },
+  "required": [
+    "eventId",
+    "ruleName",
+    "severity",
+    "state",
+    "value",
+    "firedAt",
+    "deliveredAt",
+    "read"
+  ],
+  "additionalProperties": false
+}

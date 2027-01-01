@@ -11,6 +11,9 @@ import { AppShell } from "./App";
 // HEL-1575 task 3.3: hydration happens BEFORE the first panel request, and a deep link beats the saved
 // active tab. These run the REAL tab listeners and the real `AppShell` panel effect.
 
+jest.mock("../features/alerts/services/alertsService", () =>
+  require("./test/AppMockFactories").alertsServiceMock(),
+);
 jest.mock("../features/dashboards/services/dashboardFolderService", () => ({
   fetchDashboardFolders: jest.fn().mockResolvedValue({ folders: [], assignments: [] }),
 }));

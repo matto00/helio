@@ -1,5 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { CSRF_HEADER, registerAndLogin } from "./support/auth";
+import { isBackgroundRead } from "./support/backgroundReads";
 import { resetRateWindow } from "./support/rateWindowReset";
 
 // HEL-1578 tasks.md 3.3 (Phase B) -- the Home shelf's "changed since your last visit" dot against the real backend:
@@ -121,7 +122,7 @@ test.describe("HEL-1578 Home changed dot (real backend)", () => {
     const calls: string[] = [];
     page.on("request", (r) => {
       const url = new URL(r.url());
-      if (url.pathname.startsWith("/api/"))
+      if (url.pathname.startsWith("/api/") && !isBackgroundRead(r.method(), r.url()))
         calls.push(`${r.method()} ${url.pathname}${url.search ? "?…" : ""}`);
     });
     await page.goto("/home");

@@ -1,5 +1,7 @@
 import type { BrowserContext, Page } from "@playwright/test";
 
+import { isBackgroundRead } from "./backgroundReads";
+
 // HEL-1620: counts every `/api` request one test user makes, the same traffic the backend's per-user
 // rate limiter (RATE_LIMIT_REQUESTS_PER_WINDOW, default 120 per 60 s, keyed by session user id) charges.
 // Two sources are needed, because Playwright's `page.on("request")` does NOT fire for `page.request.*`
@@ -10,6 +12,8 @@ import type { BrowserContext, Page } from "@playwright/test";
 /** The limiter's configured budget and the guard's margin target (a quarter of the limit is headroom). */
 export const RATE_LIMIT = 120;
 export const MAX_WINDOW_TARGET = 90;
+/** HEL-517: background reads are counted apart; with them, no window may pass this. */
+export const MAX_WINDOW_WITH_BACKGROUND = 110;
 const WINDOW_MS = 60_000;
 
 interface Entry {
@@ -19,11 +23,16 @@ interface Entry {
   status: number | null;
   /** False for a request the limiter never charges (no session cookie, or answered by `page.route`). */
   charged: boolean;
+  /** A background read (`backgroundReads.ts`): charged, but not part of `total`/`maxWindow`. */
+  background: boolean;
 }
 
 export interface ApiCounterReport {
   total: number;
   maxWindow: number;
+  /** Charged background reads, and the worst window with them added. */
+  background: number;
+  maxWindowWithBackground: number;
   count429: number;
   top: [string, number][];
   /** Requests recorded but not charged to the principal (see `Entry.charged`); not part of `total`/`maxWindow`. */
@@ -67,7 +76,9 @@ export class ApiRequestCounter {
   record(method: string, url: string, status: number | null = null, charged = true): Entry | null {
     const { pathname } = new URL(url, "http://localhost");
     if (!pathname.startsWith("/api/")) return null;
-    const entry = { at: Date.now(), method, template: pathTemplate(pathname), status, charged };
+    const background = isBackgroundRead(method, url);
+    const template = pathTemplate(pathname);
+    const entry = { at: Date.now(), method, template, status, charged, background };
     this.entries.push(entry);
     return entry;
   }
@@ -108,16 +119,21 @@ export class ApiRequestCounter {
   report(topN = 8): ApiCounterReport {
     this.assertSettled();
     const byKey = new Map<string, number>();
-    const charged = this.entries.filter((e) => e.charged);
+    const all = this.entries.filter((e) => e.charged);
+    const charged = all.filter((e) => !e.background);
+    const worstWindow = (list: Entry[]) =>
+      maxSlidingWindow(list.map((e) => e.at).sort((a, b) => a - b));
     for (const e of charged) {
       const key = `${e.method} ${e.template}`;
       byKey.set(key, (byKey.get(key) ?? 0) + 1);
     }
     return {
       total: charged.length,
-      maxWindow: maxSlidingWindow(charged.map((e) => e.at).sort((a, b) => a - b)),
-      count429: charged.filter((e) => e.status === 429).length,
-      uncharged: this.entries.length - charged.length,
+      maxWindow: worstWindow(charged),
+      background: all.length - charged.length,
+      maxWindowWithBackground: worstWindow(all),
+      count429: all.filter((e) => e.status === 429).length,
+      uncharged: this.entries.length - all.length,
       top: [...byKey.entries()].sort((a, b) => b[1] - a[1]).slice(0, topN),
     };
   }
@@ -131,7 +147,7 @@ export class ApiRequestCounter {
   /** One line for logs and assertion messages, with the breakdown. */
   describe(): string {
     const r = this.report();
-    return `${r.total} /api requests, max 60s window ${r.maxWindow} (limit ${RATE_LIMIT}, target <= ${MAX_WINDOW_TARGET}), ${r.uncharged} uncharged, ${r.count429} x 429; top: ${r.top
+    return `${r.total} /api requests, max 60s window ${r.maxWindow} (limit ${RATE_LIMIT}, target <= ${MAX_WINDOW_TARGET}), plus ${r.background} background reads (worst window ${r.maxWindowWithBackground}, <= ${MAX_WINDOW_WITH_BACKGROUND}), ${r.uncharged} uncharged, ${r.count429} x 429; top: ${r.top
       .map(([k, n]) => `${n} ${k}`)
       .join("; ")}`;
   }

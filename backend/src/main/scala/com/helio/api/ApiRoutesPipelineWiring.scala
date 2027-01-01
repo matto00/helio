@@ -9,6 +9,7 @@ import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver,
 import com.helio.domain.features.FeatureFlags
 import com.helio.domain.engine.InProcessPipelineEngine
 import com.helio.services.alerts.AlertEvaluationService
+import com.helio.services.alerts.delivery.AlertDeliveryDispatcher
 import com.helio.services.auth.AiPipelineQuotaGate
 import com.helio.services.panels.{AutoLayoutService, OutputControlsValidator, PanelCapabilityService, PanelService}
 import com.helio.services.firstrun.FirstRunDashboardService
@@ -180,16 +181,15 @@ private[api] final class ApiRoutesPipelineWiring(
     sourceService = sourceService,
     dataSourceService = dataSourceService
   )
-  // HEL-466: only build the evaluation engine when both privileged repos it
-  // needs are present — mirrors alertRuleServiceOpt/alertEventServiceOpt's
-  // nullable-optional pattern below. `.orNull` feeds PipelineRunService's
-  // nullable constructor param so fixtures that pass neither repo simply
-  // skip the onRunSuccess evaluation hook.
+  // HEL-466: only build the evaluation engine when both privileged repos it needs are present, like
+  // alertRuleServiceOpt/alertEventServiceOpt below. `.orNull` feeds PipelineRunService's nullable constructor
+  // param, so fixtures that pass neither repo skip the onRunSuccess evaluation hook.
+  // HEL-517: the list holds the delivery channels outside the database; none is registered yet.
   private val alertEvaluationServiceOpt: Option[AlertEvaluationService] =
     for {
       ruleRepo  <- Option(alertRuleRepo)
       eventRepo <- Option(alertEventRepo)
-    } yield new AlertEvaluationService(ruleRepo, eventRepo, resolvedOutputHistoryRepo)
+    } yield new AlertEvaluationService(ruleRepo, eventRepo, resolvedOutputHistoryRepo, AlertDeliveryDispatcher(Nil)(system))
   // HEL-1743: the one catalog instance behind insight renders AND chat (an insight's `model` is validated against the same
   // allow-list, charged the same weights). Built once here, ahead of everything that reads it.
   private[api] val claudeModelCatalog: ClaudeModelCatalog = ClaudeModelCatalog.fromEnv()

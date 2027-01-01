@@ -1,6 +1,7 @@
 // HEL-1634 -- sign-out reset of Redux state. Every test seeds "user A's" data through the real
 // store, ends the session with `clearAuth` (the action the logout thunk, the 401 interceptor and a
 // failed rehydrate all dispatch), and asserts that nothing of A's is served afterwards.
+import { unreadReported } from "../../features/alerts/state/alertInboxSlice";
 import { fetchAssistantModels } from "../../features/assistant/state/assistantModelsSlice";
 import { fetchConversations } from "../../features/assistant/state/assistantConversationsSlice";
 import { outcomeRecorded } from "../../features/assistant/state/proposalOutcomesSlice";
@@ -46,6 +47,7 @@ const ID = "req-1";
 
 /** One seed action per per-user slice: after it the slice no longer equals its initial state. */
 const SEEDS: Record<string, () => unknown> = {
+  alertInbox: () => unreadReported(3),
   assistantConversations: () => fetchConversations.fulfilled([{ id: "conv-A" }] as never, ID),
   // HEL-2043: what user A rejected in a conversation (recorded outcomes by conversation; rejected so the apply listener stays out of it).
   proposalOutcomes: () =>
