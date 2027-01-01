@@ -1,14 +1,16 @@
 import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { useAppDispatch } from "../../../hooks/reduxHooks";
+import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { onRunFinished } from "../../../services/runFinished";
+import { alertsPath } from "../../../shared/chrome/navDestinations";
 import { getSessionEpoch } from "../../../shared/session/sessionEpoch";
 import { registerSessionReset } from "../../../shared/session/sessionReset";
 import type { ToastVariant } from "../../toasts/state/toastsSlice";
 import { pushToast } from "../../toasts/state/toastsSlice";
 import { announceAlerts, fetchAlertStatus } from "../services/alertsService";
 import { alertsClaimed, unreadReported } from "../state/alertInboxSlice";
+import { readLastAlertStatus, writeLastAlertStatus } from "../state/lastAlertStatus";
 import type { AlertClaim, AlertSeverity } from "../types/alert";
 
 export const ALERT_POLL_MS = 30_000;
@@ -48,9 +50,23 @@ export function resetAlertInboxDocumentForTests(): void {
   reloadAllowed = true;
 }
 
-function openedByReload(): boolean {
+function navigationEntry(): PerformanceNavigationTiming | undefined {
   const [entry] = performance.getEntriesByType?.("navigation") ?? [];
-  return (entry as PerformanceNavigationTiming | undefined)?.type === "reload";
+  return entry as PerformanceNavigationTiming | undefined;
+}
+
+/** Whether this document was loaded on the inbox, wherever it has moved since. */
+function loadedOnAlerts(): boolean {
+  const url = navigationEntry()?.name;
+  return url !== undefined && new URL(url, window.location.origin).pathname === alertsPath;
+}
+
+/** Sets `documentSince` from the document's first known read. True when it looks back past that read. */
+function startSince(asOf: string): boolean {
+  const lookBack = reloadAllowed && navigationEntry()?.type === "reload";
+  reloadAllowed = false;
+  documentSince = lookBack ? new Date(Date.parse(asOf) - RELOAD_LOOK_BACK_MS).toISOString() : asOf;
+  return lookBack;
 }
 
 function toastMessage(claim: AlertClaim): string {
@@ -62,10 +78,12 @@ const isHidden = () => document.visibilityState === "hidden";
 /**
  * Keeps the unread count current and shows one message for newly fired alerts (HEL-517 D6, D7). A visible tab reads the
  * status every 30 s, when it becomes visible, and shortly after an open run stream reports a finished run. A hidden tab
- * sends nothing. A failed read keeps the last count and waits for the next one.
+ * sends nothing. A failed read keeps the last count and waits for the next one. A page opened less than 30 s after a
+ * read shows that read's count and waits out the rest of the 30 s (HEL-2348).
  */
 export function useAlertInboxMonitor(): void {
   const dispatch = useAppDispatch();
+  const userId = useAppSelector((state) => state.auth.currentUser?.id ?? null);
   const navigate = useNavigate();
   const navigateRef = useRef(navigate);
   useEffect(() => {
@@ -107,15 +125,14 @@ export function useAlertInboxMonitor(): void {
         const status = await fetchAlertStatus(since);
         if (stopped || epoch !== getSessionEpoch() || typeof status?.unread !== "number") return;
         dispatch(unreadReported(status.unread));
+        if (userId !== null && typeof status.asOf === "string") {
+          const { unread, asOf } = status;
+          writeLastAlertStatus({ userId, unread, asOf, readAt: Date.now() });
+        }
         if (since !== null) {
           if (status.unannounced > 0) await announce(since, epoch);
         } else if (typeof status.asOf === "string") {
-          const lookBack = reloadAllowed && openedByReload();
-          reloadAllowed = false;
-          documentSince = lookBack
-            ? new Date(Date.parse(status.asOf) - RELOAD_LOOK_BACK_MS).toISOString()
-            : status.asOf;
-          readAgain = readAgain || lookBack;
+          readAgain = startSince(status.asOf) || readAgain;
         }
       } catch {
         // Keep the last count; the next tick tries again. A 401 is handled by the shared interceptor.
@@ -144,16 +161,34 @@ export function useAlertInboxMonitor(): void {
       void read();
     }
 
-    void read();
-    const poll = setInterval(() => void read(), ALERT_POLL_MS);
+    // A hidden tab and a document loaded on the inbox read at once. The wait comes from the kept entry alone, so a
+    // second start in the same document (StrictMode, a remount of the shell) waits too.
+    const kept =
+      userId !== null && !isHidden() && !loadedOnAlerts()
+        ? readLastAlertStatus(userId, ALERT_POLL_MS)
+        : null;
+    if (kept !== null) {
+      dispatch(unreadReported(kept.unread));
+      if (documentSince === null) startSince(kept.asOf);
+    }
+    // The first read is a timer even with nothing to wait for, so StrictMode's cleanup cancels it.
+    let poll: ReturnType<typeof setInterval> | undefined;
+    const first = setTimeout(
+      () => {
+        poll = setInterval(() => void read(), ALERT_POLL_MS);
+        void read();
+      },
+      kept === null ? 0 : kept.readAt + ALERT_POLL_MS - Date.now(),
+    );
     const stopListening = onRunFinished(onRunEnd);
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
       stopped = true;
+      clearTimeout(first);
       clearInterval(poll);
       clearTimeout(nudge);
       stopListening();
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [dispatch]);
+  }, [dispatch, userId]);
 }

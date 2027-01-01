@@ -1,0 +1,135 @@
+  1 +0.0s  201  POST /api/auth/register
+  2 +1.7s  200  GET /api/auth/password-reset/availability
+  3 +1.7s  200  GET /api/auth/password-reset/availability
+  4 +1.7s  401  GET /api/auth/me
+  5 +2.0s  200  POST /api/auth/login
+  6 +2.2s  201  POST /api/data-sources
+  7 +2.3s  200  GET /api/home-summary
+  8 +2.3s  200  GET /api/alert-inbox/status
+  9 +2.3s  201  POST /api/pipelines
+ 10 +2.3s  200  GET /api/dashboards
+ 11 +2.4s  201  POST /api/pipelines/:id/steps
+ 12 +2.5s  201  POST /api/data-sources
+ 13 +2.5s  201  POST /api/pipelines
+ 14 +2.6s  201  POST /api/pipelines/:id/steps
+ 15 +2.7s  201  POST /api/data-sources
+ 16 +2.7s  201  POST /api/pipelines
+ 17 +2.8s  201  POST /api/pipelines/:id/steps
+ 18 +2.9s  201  POST /api/data-sources
+ 19 +2.9s  201  POST /api/pipelines
+ 20 +3.0s  201  POST /api/pipelines/:id/steps
+ 21 +4.7s  200  GET /api/auth/me
+ 22 +4.8s  200  GET /api/pipeline-folders
+ 23 +4.8s  200  GET /api/pipeline-schedules
+ 24 +4.8s  200  GET /api/pipelines/:id/steps
+ 25 +4.8s  200  GET /api/pipelines/:id
+ 26 +4.8s  200  GET /api/pipelines
+ 27 +4.8s  200  GET /api/pipelines/:id/analyze
+ 28 +4.8s  404  GET /api/pipelines/:id/schedule
+ 29 +4.8s  200  GET /api/pipelines/:id/outputs
+ 30 +4.8s  200  GET /api/data-sources
+ 31 +4.8s  200  GET /api/dashboards
+ 32 +5.2s  200  GET /api/pipelines/:id/steps/:id/preview
+ 33 +5.2s  200  GET /api/data-sources/:id/sample
+ 34 +7.5s  200  GET /api/auth/me
+ 35 +7.6s  200  GET /api/pipeline-folders
+ 36 +7.6s  200  GET /api/pipeline-schedules
+ 37 +7.6s  200  GET /api/pipelines
+ 38 +7.6s  200  GET /api/pipelines/:id/steps
+ 39 +7.6s  200  GET /api/pipelines/:id/analyze
+ 40 +7.6s  200  GET /api/pipelines/:id
+ 41 +7.6s  404  GET /api/pipelines/:id/schedule
+ 42 +7.6s  200  GET /api/pipelines/:id/outputs
+ 43 +7.6s  200  GET /api/data-sources
+ 44 +7.6s  200  GET /api/dashboards
+ 45 +8.0s  200  GET /api/data-sources/:id/sample
+ 46 +8.0s  200  GET /api/pipelines/:id/steps/:id/preview
+ 47 +10.2s  200  GET /api/auth/me
+ 48 +10.4s  200  GET /api/pipeline-folders
+ 49 +10.4s  200  GET /api/pipeline-schedules
+ 50 +10.4s  200  GET /api/pipelines/:id/steps
+ 51 +10.4s  200  GET /api/pipelines
+ 52 +10.4s  200  GET /api/pipelines/:id
+ 53 +10.4s  200  GET /api/pipelines/:id/analyze
+ 54 +10.4s  404  GET /api/pipelines/:id/schedule
+ 55 +10.4s  200  GET /api/pipelines/:id/outputs
+ 56 +10.4s  200  GET /api/dashboards
+ 57 +10.4s  200  GET /api/data-sources
+ 58 +10.7s  200  GET /api/pipelines/:id/steps/:id/preview
+ 59 +10.7s  200  GET /api/data-sources/:id/sample
+ 60 +13.0s  200  GET /api/auth/me
+ 61 +13.2s  200  GET /api/pipeline-folders
+ 62 +13.2s  200  GET /api/pipeline-schedules
+ 63 +13.2s  200  GET /api/pipelines
+ 64 +13.2s  200  GET /api/pipelines/:id/steps
+ 65 +13.2s  200  GET /api/pipelines/:id
+ 66 +13.2s  200  GET /api/pipelines/:id/analyze
+ 67 +13.2s  404  GET /api/pipelines/:id/schedule
+ 68 +13.2s  200  GET /api/pipelines/:id/outputs
+ 69 +13.2s  200  GET /api/data-sources
+ 70 +13.2s  200  GET /api/dashboards
+ 71 +13.5s  200  GET /api/pipelines/:id/steps/:id/preview
+ 72 +13.5s  200  GET /api/data-sources/:id/sample
+ 73 +15.8s  200  GET /api/auth/me
+ 74 +16.0s  200  GET /api/pipeline-folders
+ 75 +16.0s  200  GET /api/pipeline-schedules
+ 76 +16.0s  200  GET /api/pipelines
+ 77 +16.0s  200  GET /api/pipelines/:id/steps
+ 78 +16.0s  200  GET /api/pipelines/:id
+ 79 +16.0s  200  GET /api/pipelines/:id/analyze
+ 80 +16.0s  200  GET /api/dashboards
+ 81 +16.0s  200  GET /api/data-sources
+ 82 +16.0s  200  GET /api/pipelines/:id/outputs
+ 83 +16.0s  404  GET /api/pipelines/:id/schedule
+ 84 +16.4s  200  GET /api/pipelines/:id/steps/:id/preview
+ 85 +16.4s  200  GET /api/data-sources/:id/sample
+ 86 +18.6s  200  GET /api/auth/me
+ 87 +18.8s  200  GET /api/pipeline-folders
+ 88 +18.8s  200  GET /api/pipeline-schedules
+ 89 +18.8s  200  GET /api/pipelines
+ 90 +18.8s  200  GET /api/pipelines/:id/steps
+ 91 +18.8s  200  GET /api/pipelines/:id
+ 92 +18.8s  200  GET /api/pipelines/:id/analyze
+ 93 +18.8s  404  GET /api/pipelines/:id/schedule
+ 94 +18.8s  200  GET /api/pipelines/:id/outputs
+ 95 +18.8s  200  GET /api/data-sources
+ 96 +18.8s  200  GET /api/dashboards
+ 97 +19.1s  200  GET /api/pipelines/:id/steps/:id/preview
+ 98 +19.1s  200  GET /api/data-sources/:id/sample
+ 99 +21.4s  200  GET /api/auth/me
+100 +21.6s  200  GET /api/pipeline-folders
+101 +21.6s  200  GET /api/pipeline-schedules
+102 +21.6s  200  GET /api/pipelines
+103 +21.6s  200  GET /api/pipelines/:id/steps
+104 +21.6s  200  GET /api/pipelines/:id
+105 +21.6s  200  GET /api/pipelines/:id/analyze
+106 +21.6s  404  GET /api/pipelines/:id/schedule
+107 +21.6s  200  GET /api/pipelines/:id/outputs
+108 +21.6s  200  GET /api/dashboards
+109 +21.6s  200  GET /api/data-sources
+110 +21.9s  200  GET /api/pipelines/:id/steps/:id/preview
+111 +21.9s  200  GET /api/data-sources/:id/sample
+112 +24.3s  200  GET /api/auth/me
+113 +24.4s  200  GET /api/pipeline-folders
+114 +24.4s  200  GET /api/pipelines
+115 +24.4s  200  GET /api/pipelines/:id/steps
+116 +24.4s  200  GET /api/pipelines/:id
+117 +24.4s  200  GET /api/pipeline-schedules
+118 +24.4s  200  GET /api/pipelines/:id/analyze
+119 +24.4s  404  GET /api/pipelines/:id/schedule
+120 +24.4s  200  GET /api/pipelines/:id/outputs
+121 +24.4s  200  GET /api/dashboards
+122 +24.4s  200  GET /api/data-sources
+123 +24.8s  200  GET /api/pipelines/:id/steps/:id/preview
+124 +24.8s  200  GET /api/data-sources/:id/sample
+gotos 9
+auth/me group 0 requests 3 429s 0
+auth/me group 1 requests 17 429s 0
+auth/me group 2 requests 13 429s 0
+auth/me group 3 requests 13 429s 0
+auth/me group 4 requests 13 429s 0
+auth/me group 5 requests 13 429s 0
+auth/me group 6 requests 13 429s 0
+auth/me group 7 requests 13 429s 0
+auth/me group 8 requests 13 429s 0
+auth/me group 9 requests 13 429s 0

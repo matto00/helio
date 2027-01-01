@@ -1,0 +1,164 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --maxWorkers=2 --verbose --testPathPatterns=useAlertInboxMonitor
+
+FAIL src/features/alerts/hooks/useAlertInboxMonitor.test.tsx
+  ● useAlertInboxMonitor: the kept check › sends no read on a page opened within 30 s, shows the kept count and reads at the 30 s mark
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 1
+
+    1: null
+
+      260 |     expect(store.getState().alertInbox.unread).toBe(2);
+      261 |     await pass(19_999);
+    > 262 |     expect(read).not.toHaveBeenCalled();
+          |                      ^
+      263 |     await pass(1);
+      264 |     expect(read.mock.calls).toEqual([[AS_OF]]);
+      265 |     await pass(30_000);
+
+      at Object.<anonymous> (src/features/alerts/hooks/useAlertInboxMonitor.test.tsx:262:22)
+
+  ● useAlertInboxMonitor: the kept check › keeps the count answered to markAlertRead for the next page
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      327 |     const { store } = mount();
+      328 |     await pass(0);
+    > 329 |     expect(store.getState().alertInbox.unread).toBe(1);
+          |                                                ^
+      330 |     await pass(20_000);
+      331 |     expect(read).toHaveBeenCalledTimes(1);
+      332 |   });
+
+      at src/features/alerts/hooks/useAlertInboxMonitor.test.tsx:329:48
+
+  ● useAlertInboxMonitor: the kept check › keeps the count answered to dismissAlert for the next page
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      327 |     const { store } = mount();
+      328 |     await pass(0);
+    > 329 |     expect(store.getState().alertInbox.unread).toBe(1);
+          |                                                ^
+      330 |     await pass(20_000);
+      331 |     expect(read).toHaveBeenCalledTimes(1);
+      332 |   });
+
+      at src/features/alerts/hooks/useAlertInboxMonitor.test.tsx:329:48
+
+  ● useAlertInboxMonitor: the kept check › keeps the count answered to markAllAlertsRead for the next page
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      327 |     const { store } = mount();
+      328 |     await pass(0);
+    > 329 |     expect(store.getState().alertInbox.unread).toBe(1);
+          |                                                ^
+      330 |     await pass(20_000);
+      331 |     expect(read).toHaveBeenCalledTimes(1);
+      332 |   });
+
+      at src/features/alerts/hooks/useAlertInboxMonitor.test.tsx:329:48
+
+  ● useAlertInboxMonitor: the kept check › does not keep an answer that arrives after its session ended
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: undefined
+
+      343 |     bumpSessionEpoch();
+      344 |     await act(async () => answer({ unread: 1 } as never));
+    > 345 |     expect(JSON.parse(window.localStorage.getItem(KEPT_KEY) ?? "null")?.unread).toBe(3);
+          |                                                                                 ^
+      346 |   });
+      347 |
+      348 |   it("reads once under StrictMode without a kept entry", async () => {
+
+      at Object.<anonymous> (src/features/alerts/hooks/useAlertInboxMonitor.test.tsx:345:81)
+
+  ● useAlertInboxMonitor: the kept check › reads once under StrictMode without a kept entry
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 3
+
+      Array [
+        Array [
+          null,
+        ],
+    +   Array [
+    +     null,
+    +   ],
+      ]
+
+      349 |     mount({ strict: true });
+      350 |     await pass(0);
+    > 351 |     expect(read.mock.calls).toEqual([[null]]);
+          |                             ^
+      352 |   });
+      353 |
+      354 |   it.each([
+
+      at Object.<anonymous> (src/features/alerts/hooks/useAlertInboxMonitor.test.tsx:351:29)
+
+  ● useAlertInboxMonitor: the kept check › waits out a kept entry under StrictMode after a navigate open
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 2
+
+    1: null
+    2: null
+
+      360 |     mount({ strict: true });
+      361 |     await pass(19_999);
+    > 362 |     expect(read).not.toHaveBeenCalled();
+          |                      ^
+      363 |     await pass(1);
+      364 |     expect(read.mock.calls).toEqual([[since]]);
+      365 |   });
+
+      at src/features/alerts/hooks/useAlertInboxMonitor.test.tsx:362:22
+
+  ● useAlertInboxMonitor: the kept check › waits out a kept entry under StrictMode after a reload open
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 3
+
+    1: null
+    2: null
+    3: "2027-01-01T09:59:00.123Z"
+
+      360 |     mount({ strict: true });
+      361 |     await pass(19_999);
+    > 362 |     expect(read).not.toHaveBeenCalled();
+          |                      ^
+      363 |     await pass(1);
+      364 |     expect(read.mock.calls).toEqual([[since]]);
+      365 |   });
+
+      at src/features/alerts/hooks/useAlertInboxMonitor.test.tsx:362:22
+
+Test Suites: 1 failed, 1 total
+Tests:       8 failed, 21 passed, 29 total
+Snapshots:   0 total
+Time:        1.082 s
+Ran all test suites matching useAlertInboxMonitor.

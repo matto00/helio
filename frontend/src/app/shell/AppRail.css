@@ -21,6 +21,8 @@
   justify-content: center;
   width: var(--control-lg);
   height: var(--control-lg);
+  /* Where the rail does not fit, the page scrolls; the logo is never squashed. */
+  flex-shrink: 0;
   margin-bottom: var(--space-3);
   border-radius: var(--app-radius-sm);
 }
@@ -126,5 +128,51 @@
 @media (hover: hover) {
   .app-rail .user-menu__trigger:hover {
     background: var(--app-surface-strong);
+  }
+}
+
+/* The avatar's focus ring lies outside its box: keep it above a hovered neighbour that touches it. */
+.app-rail .user-menu__trigger:focus-visible {
+  z-index: 2;
+}
+
+/* HEL-2348: a short window closes the space around and between the items, which keep their size. Each limit is the
+   height the normal spacing just needs (460px; 508px with "Expand list"), so a fractional height (zoom) never falls
+   between the two states. */
+@media (max-height: 460px) {
+  .app-rail {
+    padding: var(--space-1) 0;
+  }
+
+  .app-rail__logo {
+    margin-bottom: var(--space-1);
+  }
+
+  .app-rail__nav,
+  .app-rail__foot {
+    gap: 0;
+  }
+}
+
+@media (max-height: 508px) {
+  .app-rail--with-expand {
+    padding: var(--space-1) 0;
+  }
+
+  .app-rail--with-expand .app-rail__logo {
+    margin-bottom: var(--space-1);
+  }
+
+  .app-rail--with-expand .app-rail__nav,
+  .app-rail--with-expand .app-rail__foot {
+    gap: 0;
+  }
+}
+
+/* With "Expand list" the buttons alone need 428px, so the logo gives way: Home, right below it, leads to the same
+   page. A focused logo stays until the focus moves on. */
+@media (max-height: 440px) {
+  .app-rail--with-expand .app-rail__logo:not(:focus) {
+    display: none;
   }
 }

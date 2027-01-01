@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
+import { getSessionEpoch } from "../../../shared/session/sessionEpoch";
 import {
   dismissAlert,
   fetchAlerts,
@@ -7,6 +8,7 @@ import {
   markAllAlertsRead,
 } from "../services/alertsService";
 import type { AlertInboxItem, AlertInboxList, AlertInboxStatus } from "../types/alert";
+import { updateLastAlertUnread } from "./lastAlertStatus";
 
 export interface AlertInboxState {
   unread: number;
@@ -49,20 +51,30 @@ export const loadOlderAlerts = createAsyncThunk<AlertInboxList, void, { state: R
   },
 );
 
+/** Also keeps the answered count for the next page load, unless the session ended while it was on its way. */
+async function ownAction(request: Promise<AlertInboxStatus>): Promise<AlertInboxStatus> {
+  const epoch = getSessionEpoch();
+  const status = await request;
+  if (epoch === getSessionEpoch() && typeof status?.unread === "number") {
+    updateLastAlertUnread(status.unread);
+  }
+  return status;
+}
+
 export const markRead = createAsyncThunk<AlertInboxStatus, string>(
   "alertInbox/markRead",
-  (eventId) => markAlertRead(eventId),
+  (eventId) => ownAction(markAlertRead(eventId)),
 );
 
 export const dismiss = createAsyncThunk<AlertInboxStatus, AlertInboxItem>(
   "alertInbox/dismiss",
-  (item) => dismissAlert(item.eventId),
+  (item) => ownAction(dismissAlert(item.eventId)),
 );
 
 export const markAllRead = createAsyncThunk<
   AlertInboxStatus,
   { upTo: string; ids: readonly string[] }
->("alertInbox/markAllRead", ({ upTo }) => markAllAlertsRead(upTo));
+>("alertInbox/markAllRead", ({ upTo }) => ownAction(markAllAlertsRead(upTo)));
 
 /** The new first page, followed by the older entries already shown. */
 function mergeFirstPage(state: AlertInboxState, page: AlertInboxList): void {

@@ -1162,6 +1162,11 @@ DESIGN.md edit".
   contrast-guaranteed accent-as-text token) and carries `aria-current="page"`;
   the wash is the sliding `.motion-indicator` (`useIndicatorSlide`, §10).
   Usage is not a primary-nav item: owners reach it from the avatar menu.
+  In a short window (460px high or less; 508px with "Expand list" shown) the
+  rail closes the space around and between its items instead of shrinking them
+  (HEL-2348); with "Expand list" shown, a window of 440px or less also hides
+  the logo (the Home item below it leads to the same page) unless it holds the
+  focus.
   **Home** is a real page at `/home` (HEL-1578): the rail and phone
   `BottomNav` Home item opens it and is marked current only there, so exactly
   one item is active; the dashboard view lives at `/dashboards` (and
