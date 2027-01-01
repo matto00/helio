@@ -371,6 +371,8 @@ What an owner has to know:
 
 - **Index the cursor column.** A sync orders by it and reads from the last value on; without an index the database sorts the
   whole result each time.
+- A sync counts the memory of everything it keeps (`SqlSyncCharge` for what is not the rows themselves). One too large for it
+  stops with the message about the row cap and changes nothing, so wide or long rows can need a lower row cap.
 - A row saved later with an older value is never read, and a row deleted in the database stays in Helio. A row whose cursor
   value grows when it changes (an `updated_at` column) is added again.
 - **MySQL reads in UTC** in this mode, so `TIMESTAMP` values are shown in UTC, and `NOW()` or `HOUR()` in the query follow

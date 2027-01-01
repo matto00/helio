@@ -59,7 +59,11 @@ identical SHALL all be kept. A sync that finds nothing changed SHALL store no ro
 ### Requirement: A sync reads a bounded part, and nothing in between is skipped
 A sync SHALL read at most the source's row cap, and never more than the store keeps. The first sync SHALL read the newest rows; when there were older ones the source page SHALL say that they were not read. Every later sync SHALL read upward from
 the last value in cursor order. When more rows are left than one sync reads, the next SHALL go on where it stopped, and the page, and the run with its partial-data notice, SHALL say so. When more rows share one value than one sync reads, the sync
-SHALL be refused with a text that says so, and nothing SHALL move.
+SHALL be refused with a text that says so, and nothing SHALL move. A sync SHALL count the memory of everything it keeps; one too large for it SHALL stop with the message about the row cap and SHALL change nothing.
+
+#### Scenario: A sync too large
+- **WHEN** the rows a sync would read are too large together
+- **THEN** the run fails with the source's name and the message about the row cap, the stored rows, last value and columns stay, and with a lower row cap the next sync reads on
 
 #### Scenario: Catching up
 - **WHEN** a source with a row cap of 3 has synced and 7 rows are added, some sharing a value

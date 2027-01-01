@@ -146,7 +146,10 @@ object SqlSyncRead {
           if (now != column) throw SqlSyncRefusal(SqlSyncMessages.typeChanged(name))
           index = at
         },
-        row = rs => values += value(rs, index, column))
+        row = rs => values += value(rs, index, column),
+        // The cursor value at its cell's size, and the texts the store will write of the row.
+        price = rs => SqlSyncCharge.cursorValue(rs.getBytes(index)),
+        kept = row => SqlSyncCharge.rowTexts(row, caps.syncPayloadChars))
       val text = if (last.isDefined) wrapped.from(name, limit) else wrapped.newest(name, limit)
       val read0 = read(text, limit, caps, account, hooks).toVector
       // The newest rows are read downward.

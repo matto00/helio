@@ -1,6 +1,7 @@
 package com.helio.api.routes.sources
 
 import com.helio.domain.connectors.SqlSyncMessages
+import com.helio.domain.engine.SourceReadLimits
 import com.helio.domain.model.{DataSourceId, PipelineId}
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -60,6 +61,30 @@ class SqlSyncRunSpec extends SqlSyncRouteFixture {
       code shouldBe 422
       text.parseJson.asJsObject.fields("message").convertTo[String] should include(s"""Source "orders": ${SqlSyncMessages.nullValues("id")}""")
       state(id) shouldBe before
+    }
+
+    // 1,000 columns with long names and no value: what a sync writes of a row is mostly the names, which the limit is met by
+    // at a few MiB of rows.
+    "fail with the source's name when the sync is too large, keep what is stored, and run once the row cap is lower" in {
+      val name    = table(1, 2)
+      val columns = (1 to 999).map(i => "NULL::int AS c" + ("x" * 55) + f"$i%03d").mkString(", ")
+      val config  = (cap: Int) => sqlConfig(s"SELECT id, $columns FROM $name", incremental() :+ ("rowCap" -> JsNumber(cap)): _*)
+      val (code, created) = createSql(config(1000))
+      withClue(created)(code shouldBe 201)
+      val id         = idOf(created)
+      val pipelineId = pipeline(id)
+      rowCount(run(pipelineId)) shouldBe 2
+      val before = state(id)
+      add(name, 3 to 600: _*)
+      val (refused, text) = call(HttpMethods.POST, s"/api/pipelines/$pipelineId/run")
+      refused shouldBe 422
+      text.parseJson.asJsObject.fields("message").convertTo[String] should
+        include(s"""Source "orders": ${SourceReadLimits.sqlBudgetMessage(SourceReadLimits.SqlReadBudgetBytes)}""")
+      state(id) shouldBe before
+
+      exec(s"""UPDATE data_sources SET config = jsonb_set(config, '{rowCap}', '50') WHERE id = '$id'""")
+      run(pipelineId)
+      storedCount(id) should be > 2
     }
 
     "say that more rows are waiting, in its answer and its record" in {

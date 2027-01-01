@@ -69,13 +69,18 @@ final class SqlSyncService(
           case Right(rowCap) =>
             val n    = math.min(rowCap, repo.storedRowLimit)
             val hold = new RowsHold(claim.pool, claim.budget())
-            val want = SourceReadLimits.sqlClaimBytes(n + 2, caps.driverReserve(config.dialect), caps.budgetBytes)
+            // The claim holds the write's own bytes from the start, so that no write has to ask for more than the read gave back.
+            val want = SourceReadLimits.sqlClaimBytes(n + 2, math.max(caps.driverReserve(config.dialect), caps.syncWriteBytes), caps.budgetBytes)
             hold.claimAndOpen(want).flatMap {
               case None => Future.failed(shown(source, SourceReadLimits.SourceRowsBusyMessage, busy = true))
               case Some(account) =>
                 Future(blocking(SqlSyncRead(source, state.cursor, n + 2, resolveHost, isBlocked, registry, caps, account)))
                   .recoverWith { case NonFatal(failure) => Future.failed(readFailure(source, failure)) }
-                  .flatMap(write(source, state, n, _))
+                  // Charged before anything of the write is built, so a write cannot fail halfway for memory.
+                  .flatMap { read =>
+                    if (account.charge(caps.syncWriteBytes)) write(source, state, n, read)
+                    else Future.failed(shown(source, SourceReadLimits.SourceRowsBusyMessage, busy = true))
+                  }
                   .transform { outcome => account.settle(); outcome }
             }.transform { outcome => hold.close(); outcome }
         }

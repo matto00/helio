@@ -50,6 +50,33 @@ class SqlRowReaderSpec extends AnyWordSpec with Matchers {
     }
   }
 
+  "SqlRowReader and what a caller keeps of a row (HEL-2279)" should {
+    val price = 1000L
+    val kept  = 500L
+    val each  = SourceReadLimits.sqlRowBytes(SourceReadLimits.sqlStringBytes(10)) + price + kept
+
+    def hooked(rows: Int, budget: Long, seen: => Unit, account: RowsAccount = null) = {
+      val caps  = SqlReadCaps.default.copy(fetchBufferBytes = 4096, budgetBytes = 4096 + budget)
+      val hooks = SqlRowReader.Hooks(row = _ => seen, price = _ => price, kept = _ => kept)
+      Try(SqlRowReader.read(new FakeStreamingJdbc(rows).conn, cfg(), 100, caps, account, hooks))
+    }
+
+    "charge it to the budget and the pool with the row, and look at only the rows it admitted" in {
+      var seen = 0
+      val pool = new WeightedReadPool(1024 * 1024)
+      val hold = new RowsHold(pool, ClaimBudget.request())
+      val acct = hold.open(0L)
+      hooked(3, 3 * each, seen += 1, acct).get should have size 3
+      seen shouldBe 3
+      acct.charged shouldBe 3 * each
+      hold.close()
+
+      seen = 0
+      hooked(3, 3 * each - 1, seen += 1).failed.get shouldBe a[SqlReadLimitException]
+      seen shouldBe 2
+    }
+  }
+
   "SqlRowReader and a mysql BIGINT UNSIGNED" should {
     def unsigned(text: String) =
       new FakeStreamingJdbc(1, number = Some(FakeNumberCell(Types.BIGINT, "BIGINT UNSIGNED", text, text)))

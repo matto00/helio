@@ -31,7 +31,7 @@ fails, the rows stay. Billed kinds are not touched.
    c. without a stored last value (never synced, cleared, or nothing found so far) `SELECT * ... ORDER BY <c> DESC LIMIT n+2`, turned round in memory: a first sync; otherwise `SELECT * ... WHERE <c> >= ? ORDER BY <c> ASC LIMIT n+2`.
    A null cursor value in c (it arrived after b) is the same refusal as b.
 3. Without a lock, still under the read's rows claim: rows to compact JSON, columns, nested paths (none), price, in payloads of at most 2 MiB of text and 32 MiB of price (or one row). The claim is held until the write
-   ends. A value that cannot be stored (U+0000, unpaired surrogate) is refused.
+   ends. A value that cannot be stored (U+0000, unpaired surrogate) is refused. A sync counts everything it keeps (each row, its cursor value, the texts written from it, and what the write holds) before it keeps it; a sync too large for that stops with the message about the row cap and changes nothing.
 4. One transaction as the source's owner with `lockSource`: if the source is gone, not incremental any more, its query or cursor column differs from step 1, or `sync_version` moved, nothing is
    written. Otherwise D6, then cursor, counters and `sync_version + 1`.
 
@@ -39,7 +39,7 @@ After a lost race the sync starts again from step 1, once. After a second loss i
 one began, and its rows are at least as fresh. If the store has been cleared by then (`last_synced_at` empty), or the query, column or mode changed or the source is gone, on either try, it is a refusal ("changed while it was being read"), so a run never goes on with an emptied store.
 A first sync that finds an empty table saves `last_synced_at` and no last value: the source reads as empty, and the next sync is a first sync again. A later sync that reads no row at all keeps its last value. Every write is one transaction, so a failed, timed-out or killed sync leaves nothing.
 
-**D4. How much, and which columns.** `n = min(rowCap or 1,000, 10,000)`. First sync: the newest `n` rows (owner decision 2); `older_rows_unread` is set when there were more. Later syncs go up in cursor order; with more
+**D4. How much, and which columns.** `n = min(rowCap or 1,000, 10,000)`. How large those rows may be together is limited by the SQL read's budget, so wide or long rows can need a lower row cap. First sync: the newest `n` rows (owner decision 2); `older_rows_unread` is set when there were more. Later syncs go up in cursor order; with more
 than `n` rows left, the last value read becomes the cursor although its rows may be incomplete: the next sync reads that value again from its start. `more_rows_waiting` says whether a read going UP returned more rows than it kept, and
 every sync writes it, also one that stores nothing; a first sync writes false, because the rows it leaves are older ones that no sync reads. When the first `n+1` rows have one value, no later sync could pass it: refused, nothing moves. When the first `n` rows share one value and row `n+1` holds a newer one, row `n+1` is kept too: every row of the shared value has then been read and the
 cursor moves. Without this a sync would stop there for good (a row cap of 1 would at the second row). The statement asks for `n+2` rows so that the flag is right in this case too. The extra row gets a payload of its own, so the store's row limit stays exact.

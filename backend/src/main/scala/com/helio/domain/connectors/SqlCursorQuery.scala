@@ -78,8 +78,12 @@ object SqlCursorQuery {
 
   /** Whether a limiting word stands at the top level, parentheses around the whole statement not counted. */
   private def limited(body: Vector[SqlToken], depths: Vector[Int], limiting: Set[String]): Boolean = {
-    var around = 0
-    while (isPunct(body(around), "(") && depths.indexWhere(_ == around, around) == body.size - 1 - around) around += 1
+    // The pairs around the whole statement, in one pass: as many as it opens with and closes with, and no more than the
+    // depth never falls below in between.
+    val leading  = body.indexWhere(t => !isPunct(t, "("))
+    val trailing = body.size - 1 - body.lastIndexWhere(t => !isPunct(t, ")"))
+    val between  = depths.view.slice(leading, body.size - trailing).minOption
+    val around   = (Vector(leading, trailing) ++ between).min
     // A word after a qualifier dot is a name (`t.offset`), by the guard's own rule for what a qualifier is (`1.LIMIT` is not).
     def named(i: Int): Boolean = i >= 2 && isPunct(body(i - 1), ".") && ReadOnlySqlGuard.isQualifier(body, i - 2)
     (around until body.size - around).exists(i => depths(i) == around && isWord(body(i), limiting) && !named(i))

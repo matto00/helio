@@ -17,6 +17,8 @@
 - `backend/src/main/scala/com/helio/domain/connectors/SqlCursorQuery.scala` - wraps the query (D5)
 - `backend/src/main/scala/com/helio/domain/connectors/SqlCursorValue.scala` - cursor classes, column types, values (D4)
 - `backend/src/main/scala/com/helio/domain/connectors/SqlRowReader.scala` - hooks for parameters, columns and rows; unsigned bigint; size check of numbers
+- `backend/src/main/scala/com/helio/domain/connectors/SqlSyncCharge.scala` - the memory a sync counts beside its rows
+- `backend/src/main/scala/com/helio/domain/connectors/SqlReadCaps.scala` - a sync's payload text and write bytes
 - `backend/src/main/scala/com/helio/domain/connectors/SqlSyncMessages.scala` - the fixed texts of `texts.md`
 - `backend/src/main/scala/com/helio/domain/connectors/SqlSyncRead.scala` - one sync's read and the cursor column check (D3.2)
 - `backend/src/main/scala/com/helio/domain/connectors/SqlSyncSelection.scala` - which rows a sync keeps (D4)
@@ -76,6 +78,8 @@
 - `backend/src/test/scala/com/helio/services/sources/ColumnSettingsSpec.scala` - mode and column shape the columns
 - `backend/src/test/scala/com/helio/services/sources/SqlDirectCallerInventoryGuardSpec.scala` - the new sample read
 - `backend/src/test/scala/com/helio/services/sources/SqlSyncConfigSpec.scala` - config rules
+- `backend/src/test/scala/com/helio/services/sources/SqlSyncChargeSpec.scala` - the charge, and the largest row read back
+- `backend/src/test/scala/com/helio/services/sources/SqlSyncMemorySpec.scala` - what a sync counts and gives back; a sync too large
 - `backend/src/test/scala/com/helio/services/sources/SqlSyncMySqlSpec.scala` - MySQL and MariaDB
 - `backend/src/test/scala/com/helio/services/sources/SqlSyncServiceFixture.scala` - fixture of the service specs
 - `backend/src/test/scala/com/helio/services/sources/SqlSyncServiceRaceSpec.scala` - races

@@ -83,6 +83,21 @@ class SqlCursorQuerySpec extends AnyWordSpec with Matchers with EitherValues {
     }
   }
 
+  "parentheses around the whole statement" should {
+    "count only as far as they wrap all of it, however they are nested" in Both.foreach { d =>
+      Vector("(((SELECT 1 LIMIT 1)))", "((SELECT 1) LIMIT 1)", "(((SELECT 1 LIMIT 1) ))", "((SELECT 1 LIMIT (1)))",
+        "(((SELECT 1) UNION (SELECT 2)) LIMIT 1)", "((SELECT 1) UNION (SELECT 2)) LIMIT 1", "(((SELECT 1) LIMIT 1) )").foreach(q =>
+        withClue(s"$d $q: ")(refusal(q, d) shouldBe SqlSyncMessages.Limited))
+      Vector("((SELECT 1 LIMIT 1) UNION (SELECT 2))", "((SELECT 1) UNION (SELECT 2 LIMIT 1))", "(SELECT 1) UNION ((SELECT 2 LIMIT 1))",
+        "((SELECT 1 LIMIT 1)) UNION SELECT 2", "SELECT (SELECT (SELECT 1 LIMIT 1))", "((SELECT 1 FROM (SELECT 2 LIMIT 1) s))",
+        "(((SELECT 1 LIMIT 1) ) UNION ((SELECT 2)))", "((SELECT (1)))", "()", "((()))").foreach(q =>
+        withClue(s"$d $q: ")(SqlCursorQuery.parse(q, d).isRight shouldBe true))
+      Vector("((SELECT 1)", "(SELECT 1))", "(SELECT 1)) ((", "(((", "((SELECT 1 LIMIT 1)))").foreach(q =>
+        withClue(s"$d $q: ")(refusal(q, d) shouldBe SqlSyncMessages.Parentheses))
+      refusal(")SELECT 1(", d) shouldBe SqlSyncMessages.NotPlainSelect
+    }
+  }
+
   "a limiting word after a qualifier dot" should {
     "be a column's name" in {
       Vector("SELECT t.offset, t.limit, t.fetch FROM t", "SELECT t . offset FROM t", "SELECT \"t\".offset FROM t ORDER BY t.limit").foreach(q =>

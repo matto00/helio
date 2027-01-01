@@ -1,5 +1,6 @@
 package com.helio.services.sources
 
+import com.helio.domain.connectors.SqlSyncCharge
 import com.helio.domain.engine.{SchemaInferenceEngine, StoredRowsPrice}
 import com.helio.domain.model.InferredSchema
 import com.helio.infrastructure.persistence.sources.{AppendBatch, IncrementalFacts}
@@ -13,7 +14,7 @@ import scala.collection.immutable.TreeSet
 /** HEL-2279 D3.3: a sync's rows as the payloads of the store. */
 private[sources] object SqlSyncPayloads {
 
-  private val MaxTextBytes: Long = 2L * 1024 * 1024
+  private val MaxTextBytes: Long = SqlSyncCharge.PayloadTextBytes
   private val MaxPrice: Long     = 32L * 1024 * 1024
 
   private final case class Row(json: JsObject, text: String, bytes: Long, price: Long)

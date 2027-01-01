@@ -28,7 +28,8 @@ final case class SqlReadDeadlineException(seconds: Long) extends RuntimeExceptio
  *
  *  - It streams: a PostgreSQL fetch of `caps.fetchRows` rows (the driver holds at most `maxResultBuffer` bytes of one batch) and Connector/J's
  *    row-by-row mode on mysql.
- *  - It keeps a running estimate of the heap of the rows kept and refuses at once, BEFORE appending the row that would pass the budget.
+ *  - It keeps a running estimate of the heap of the rows kept, and of what its caller keeps of them ([[SqlRowReader.Hooks]]), and refuses at
+ *    once, BEFORE appending the row that would pass the budget.
  *  - One whole-read deadline: a scheduled abort ends a read blocked inside a fetch, a per-row check ends one that keeps receiving rows. Both go
  *    through the same RUNNING to TIMED_OUT compare-and-set, and a read that finishes first wins the other way (FINISHED), so a read never both
  *    succeeds and has its connection aborted.
@@ -87,11 +88,15 @@ private[connectors] object SqlRowReader {
   }
 
   /** HEL-2279: what a caller that wraps the query adds to a read: its parameters, a look at the result's columns before the first
-   *  row, and a look at each row beside the one built from it. A throw from any of them ends the read. */
+   *  row, and a look at each row beside the one built from it. A caller that keeps something of its own for a row says how many
+   *  bytes it takes: `price` before the row is built, `kept` for the built row. Both are charged with the row, and `row` runs only
+   *  for a row that was admitted. A throw from any of them ends the read. */
   final case class Hooks(
       bind: PreparedStatement => Unit = _ => (),
       columns: ResultSetMetaData => Unit = _ => (),
-      row: ResultSet => Unit = _ => ()
+      row: ResultSet => Unit = _ => (),
+      price: ResultSet => Long = _ => 0L,
+      kept: Map[String, JsValue] => Long = _ => 0L
   )
 
   def read(conn: Connection, config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps, account: RowsAccount = null,
@@ -119,7 +124,7 @@ private[connectors] object SqlRowReader {
         val reserve = caps.driverReserve(config.dialect)
         // HEL-1987 D2: the driver's batch reserve is charged before the first row, each row's estimate before the row is kept, all non-waiting.
         if (account != null && !account.charge(reserve)) throw SqlRowsBusyException(SourceReadLimits.SourceRowsBusyMessage)
-        val rows = loop(rs, config.dialect == "mysql", state, deadlineAt, caps, reserve, account, hooks.row)
+        val rows = loop(rs, config.dialect == "mysql", state, deadlineAt, caps, reserve, account, hooks)
         if (!state.compareAndSet(Running, Finished)) throw SqlReadDeadlineException(caps.deadline.toSeconds)
         // The read is over: the reserve is no longer held, the claim shrinks to the estimate of the kept rows.
         if (account != null) account.refund(reserve)
@@ -149,7 +154,7 @@ private[connectors] object SqlRowReader {
   }
 
   private def loop(rs: ResultSet, mysql: Boolean, state: AtomicInteger, deadlineAt: Long, caps: SqlReadCaps, reserve: Long,
-                   account: RowsAccount, each: ResultSet => Unit): Seq[Map[String, JsValue]] = {
+                   account: RowsAccount, hooks: Hooks): Seq[Map[String, JsValue]] = {
     val meta     = rs.getMetaData
     val colCount = meta.getColumnCount
     // HEL-2212 D5: labels that share a hash code make every row map quadratic; refused before the first row (a result with no rows too).
@@ -174,12 +179,12 @@ private[connectors] object SqlRowReader {
       })
     }
     while (rs.next()) {
-      // Before `each`, which decodes the cursor column itself.
+      // Before the row's values, and `hooks.row`, which decodes the cursor column itself.
       measured.foreach { i =>
         val cell = rs.getBytes(i)
         if (cell != null && (cell.length > MaxMysqlNumberBytes || (decimals(i) && !isDecimal(cell)))) throw unreadableNumber
       }
-      each(rs)
+      val priced     = hooks.price(rs)
       var valueBytes = 0L
       val row = (1 to colCount).map { i =>
         val colName = meta.getColumnLabel(i)
@@ -208,7 +213,7 @@ private[connectors] object SqlRowReader {
         }
         colName -> jsVal
       }.toMap
-      estimate += SourceReadLimits.sqlRowBytes(valueBytes)
+      estimate += SourceReadLimits.sqlRowBytes(valueBytes) + priced + hooks.kept(row)
       if (estimate + reserve > caps.budgetBytes) throw SqlReadLimitException(SourceReadLimits.sqlBudgetMessage(caps.budgetBytes))
       // The per-read budget refusal above wins over busy. Then the row's estimate is charged to the rows pool without waiting.
       if (account != null) {
@@ -219,6 +224,7 @@ private[connectors] object SqlRowReader {
         state.compareAndSet(Running, TimedOut)
         throw SqlReadDeadlineException(caps.deadline.toSeconds)
       }
+      hooks.row(rs)
       rows += row
     }
     rows.toSeq
