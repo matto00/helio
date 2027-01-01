@@ -42,6 +42,7 @@ object SqlSyncRead {
       session.rows(column, last, limit, caps, account)
     }
     SqlDriverCall.attempt {
+      PgAnswerStatement.holdReserve(account, caps, config.dialect)
       if (config.dialect == "postgresql")
         SqlPooledAccess.withConnection(source, resolveHost, isBlocked, registry, caps.connectLimit)(run)
       else oneOff(config, resolveHost, isBlocked, caps)(run)
@@ -59,6 +60,7 @@ object SqlSyncRead {
       account: RowsAccount
   ): Unit =
     SqlDriverCall.attempt {
+      PgAnswerStatement.holdReserve(account, caps, config.dialect)
       oneOff(config, resolveHost, isBlocked, caps) { conn =>
         prepare(conn, config).probe(last, caps, account)
         ()
@@ -105,7 +107,10 @@ object SqlSyncRead {
       val end  = endAt.getOrElse { val at = System.nanoTime() + caps.deadline.toNanos; endAt = Some(at); at }
       val left = end - System.nanoTime()
       if (left <= 0) throw SqlReadDeadlineException(caps.deadline.toSeconds)
-      SqlRowReader.read(conn, config.copy(query = checked(text)), maxRows, caps.copy(deadline = left.nanos), account, hooks)
+      val statement = config.copy(query = checked(text))
+      // HEL-2346: each statement runs under the read's limits, and what its driver holds is charged to the account meanwhile.
+      PgAnswerStatement.around(conn, account, caps)(
+        SqlRowReader.read(conn, statement, maxRows, caps.copy(deadline = left.nanos), account, hooks))
     }
 
     private def labels(meta: ResultSetMetaData): Vector[String] = (1 to meta.getColumnCount).toVector.map(meta.getColumnLabel)

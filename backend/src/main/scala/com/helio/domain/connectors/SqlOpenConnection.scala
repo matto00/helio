@@ -35,6 +35,9 @@ private[connectors] object SqlOpenConnection {
 
   def register(conn: Connection, sockets: ConnectSockets): Unit = { open.put(conn, sockets); () }
 
+  /** HEL-2346: the sockets of `conn`, if [[SqlConnectorDriver.connect]] opened it. */
+  def sockets(conn: Connection): Option[ConnectSockets] = Option(open.get(conn))
+
   /** The step limit of `conn`; the default for a connection [[SqlConnectorDriver.connect]] did not open. */
   def limit(conn: Connection): FiniteDuration = Option(open.get(conn)).fold(DefaultLimit)(_.stepLimit)
 

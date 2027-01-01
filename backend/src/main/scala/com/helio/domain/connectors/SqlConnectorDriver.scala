@@ -81,8 +81,10 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
         props.setProperty("loginTimeout", "0")
         // HEL-2256: one login method, which has never worked for a SQL source, is not started. Every other method is as before.
         props.setProperty("requireAuth", "!sspi")
-        // Bytes one fetch batch may hold (per batch, design D2). pgjdbc refuses before it allocates the oversized row.
-        props.setProperty("maxResultBuffer", caps.fetchBufferBytes.toString)
+        // HEL-2346: the batch limit is checked by PgAnswerStream alone, so pgjdbc's own `maxResultBuffer` is not set.
+        props.setProperty("gssEncMode", "disable")
+        props.setProperty("binaryTransferDisable", PgColumnTypes.BinaryArrays)
+        props.setProperty("preparedStatementCacheQueries", "0")
       case _ =>
         props.setProperty("socketFactory", classOf[MysqlEgressSocketFactory].getName)
         // The largest packet the client accepts, below 16 MiB - 1 so every oversized row is refused packet by packet (design D3).
@@ -164,7 +166,7 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       case Left(msg) => throw SqlEgressRefusedException(msg)
       case Right(validated) =>
         val predicate = connectIsBlocked.getOrElse((addr: InetAddress) => isBlocked(config.host, addr))
-        val target    = ConnectTarget(validated, config.port, predicate, config.host, new ConnectSockets(caps.stepLimit))
+        val target    = ConnectTarget(validated, config.port, predicate, config.host, new ConnectSockets(caps.stepLimit), PgAnswerLimits.of(caps))
         // HEL-2256: a failed connect, of any kind, closes every socket made for it; a driver error leaves as an ordinary failure.
         def driverConnect =
           SqlConnectDeadline.run(deadline)(getConnection(buildJdbcUrl(config), connectionProperties(config, caps, testTrustStore)))

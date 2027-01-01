@@ -9,11 +9,10 @@ import scala.util.Try
  *
  *  Two things differ from the text the guard lexed: (1) JDBC escape processing rewrites it (`conn.nativeSQL`, covered by
  *  [[ReadOnlySqlGuard.checkSentText]]), and (2) pgjdbc splits a prepared query at `;` with ITS OWN lexer and sends every
- *  fragment as its own statement in one batch. pgjdbc opens a dollar quote after a non-ASCII character
- *  (`Character.isJavaIdentifierPart`) where the server and the guard read one identifier, so it can split inside what the
- *  server reads as a `--` comment and run the second statement. The driver's own view of its split is the one authority:
- *  more than one statement is refused with the stacked-statement message. A trailing `;` or whitespace is dropped by
- *  pgjdbc and stays accepted. Connector/J never sets allowMultiQueries, so a mysql query is always one COM_QUERY. */
+ *  fragment as its own statement in one batch. Its lexer and the server's need not agree on where a statement ends, so
+ *  the driver's own view of its split is the one authority: more than one statement is refused with the
+ *  stacked-statement message. A trailing `;` or whitespace is dropped by pgjdbc and stays accepted. Connector/J never
+ *  sets allowMultiQueries, so a mysql query is always one COM_QUERY. */
 object SqlDriverSendCheck {
 
   val SplitUnknownMessage: String = "Query could not be checked: the driver's statement split could not be determined"

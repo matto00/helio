@@ -67,7 +67,10 @@ private[connectors] object SqlPooledAccess {
   private def giveBack(pool: SqlConnectionPool, pooled: PooledConnection, failure: Option[Throwable]): Unit = {
     val kept = SqlDriverCall.attempt {
       failure.forall(!poisonsConnection(_)) && !pool.isClosed && !pool.lifetimeOver(pooled) &&
-      SqlOpenConnection.step(pooled.conn)(SqlReadOnlyTxn.end(pooled.conn) && reset(pooled.conn)) && pool.giveBack(pooled)
+      SqlOpenConnection.step(pooled.conn)(SqlReadOnlyTxn.end(pooled.conn) && reset(pooled.conn)) &&
+      // HEL-2346: asked after the closing step, whose answers may stay with the connection too. With too much kept it is closed, and
+      // the next read opens a new one.
+      !PgAnswerStatement.keepsTooMuch(pooled.conn) && pool.giveBack(pooled)
     }.getOrElse(false)
     if (!kept) SqlConnectionPool.closeQuietly(pooled.conn)
   }

@@ -16,6 +16,11 @@ object EmptyClusterList {
 
   val files: Map[String, Entry] = Map(
     "com/helio/api/routes/pipelines/PipelineRunCrossInstanceSpec.scala" -> Entry(NoHelioSchema),
+    connectors("PgAnswerHeapSpec") -> Entry(NoHelioSchema),
+    connectors("PgAnswerRoomSpec") -> Entry(NoHelioSchema),
+    connectors("PgAnswerRunSpec") -> Entry(NoHelioSchema),
+    connectors("PgScramServer") -> Entry(NoHelioSchema),
+    connectors("PgStatementSplitSpec") -> Entry(NoHelioSchema),
     connectors("SourceRowsSqlSpec") -> Entry(NoHelioSchema),
     connectors("SqlConnectDeadlineOpenConnectionSpec") -> Entry(NoHelioSchema),
     connectors("SqlConnectionPoolSpec") -> Entry(NoHelioSchema),

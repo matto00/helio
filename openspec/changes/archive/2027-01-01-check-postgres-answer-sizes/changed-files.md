@@ -1,0 +1,43 @@
+- `backend/build.sbt` - PostgreSQL driver 42.7.15
+- `backend/src/main/scala/com/helio/domain/connectors/PgAnswerCheck.scala` - the sizes an answer states, checked as the bytes pass
+- `backend/src/main/scala/com/helio/domain/connectors/PgAnswerContent.scala` - content rules for the types the driver reads by content, and column types
+- `backend/src/main/scala/com/helio/domain/connectors/PgAnswerLimits.scala` - the limits and weights
+- `backend/src/main/scala/com/helio/domain/connectors/PgAnswerRequests.scala` - the requests the driver sends, and the statement of a read
+- `backend/src/main/scala/com/helio/domain/connectors/PgAnswerStream.scala` - the checked input the driver reads from
+- `backend/src/main/scala/com/helio/domain/connectors/PgCheckedSockets.scala` - the plain and TLS sockets that carry the check
+- `backend/src/main/scala/com/helio/domain/connectors/SqlClaimedRead.scala` - opens the statement of a read around the reader
+- `backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala` - driver properties, limits passed to the socket
+- `backend/src/main/scala/com/helio/domain/connectors/SqlDriverSendCheck.scala` - comment
+- `backend/src/main/scala/com/helio/domain/connectors/SqlEgressSocketFactories.scala` - the PostgreSQL factory makes the checked socket
+- `backend/src/main/scala/com/helio/domain/connectors/SqlOpenConnection.scala` - a connection's sockets can be looked up
+- `backend/src/main/scala/com/helio/domain/connectors/SqlTls.scala` - both TLS factories wrap the socket
+- `backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala` - comment on the fetch limit
+- `backend/src/test/scala/com/helio/domain/connectors/PgAnswerPostgresSpec.scala` - a real server, plain and TLS with SCRAM
+- `backend/src/test/scala/com/helio/domain/connectors/PgAnswerServerSpec.scala` - a scripted server through the connector
+- `backend/src/test/scala/com/helio/domain/connectors/PgAnswerStreamSpec.scala` - the rules per message, whole and split at every byte
+- `backend/src/test/scala/com/helio/domain/connectors/PgAnswerStreamSupport.scala` - shared delivery for the two stream specs
+- `backend/src/test/scala/com/helio/domain/connectors/PgAnswerTotalsSpec.scala` - the totals and the requests
+- `backend/src/test/scala/com/helio/domain/connectors/PgAnswerWeightsSpec.scala` - what the driver holds, against the weights
+- `backend/src/test/scala/com/helio/domain/connectors/PgCheckedSocketsSpec.scala` - delegation and refusal of an unchecked socket
+- `backend/src/test/scala/com/helio/domain/connectors/PgScramServer.scala` - embedded PostgreSQL with SCRAM and TLS
+- `backend/src/test/scala/com/helio/domain/connectors/PgScriptedServer.scala` - the scripted server
+- `backend/src/test/scala/com/helio/domain/connectors/PgStatementSplitSpec.scala` - the driver and a real server agree on one statement
+- `backend/src/test/scala/com/helio/domain/connectors/PgWire.scala` - message builders for the specs
+- `backend/src/test/scala/com/helio/domain/connectors/SqlConnectorGuardSpec.scala` - expectations for the parser of 42.7.15
+- `backend/src/test/scala/com/helio/domain/connectors/SqlRowReaderSpec.scala` - `maxResultBuffer` is no longer set
+- `backend/src/test/scala/com/helio/domain/connectors/SqlTlsSpec.scala` - `insecure` names its factory
+- `backend/src/test/scala/com/helio/testkit/EmptyClusterList.scala` - the files that start an empty cluster
+- `backend/src/main/scala/com/helio/domain/connectors/PG-ANSWERS.md` - a short guide to the check
+- `backend/src/main/scala/com/helio/domain/connectors/README.md` - a pointer to it
+- `backend/src/main/scala/com/helio/domain/connectors/PgAnswerCounts.scala` - the totals that have a limit
+- `backend/src/main/scala/com/helio/domain/connectors/PgAnswerHeld.scala` - what the driver holds, and the charge to the rows pool
+- `backend/src/main/scala/com/helio/domain/connectors/SourceRowsPool.scala` - an account holds bytes beside its kept rows
+- `backend/src/main/scala/com/helio/domain/connectors/SqlPooledAccess.scala` - a connection that keeps too much is closed
+- `backend/src/test/scala/com/helio/domain/connectors/PgAnswerAccountSpec.scala` - the charge, exactly, on a driven stream
+- `backend/src/test/scala/com/helio/domain/connectors/PgAnswerHeapSpec.scala` - what the driver holds at its most, measured (run on its own)
+- `backend/src/test/scala/com/helio/domain/connectors/PgAnswerRoomSpec.scala` - reads against a small rows pool, and pooled connections
+- `backend/src/test/scala/com/helio/domain/connectors/PgAnswerRunSpec.scala` - a run over several SQL sources
+- `backend/src/test/scala/com/helio/domain/connectors/PgAnswerTextSpec.scala` - what a row's text is counted at
+- `backend/src/test/scala/com/helio/domain/connectors/RowsAccountBeyondSpec.scala` - the rows account's new methods
+- `backend/src/main/scala/com/helio/domain/connectors/SqlSyncRead.scala` - a sync's statements run under the read's limits and account
+- `backend/src/test/scala/com/helio/services/sources/PgAnswerSyncSpec.scala` - a sync against the rows pool

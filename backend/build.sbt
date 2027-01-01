@@ -253,7 +253,7 @@ lazy val root = (project in file("."))
       // on the test class path can miss it (ServerClasspathLinkageSpec reads the server's).
       "org.scala-lang" % "scala-reflect" % scalaVersion.value,
       // HEL-452: 42.7.13 clears GHSA-98qh-xjc8-98pq, GHSA-hq9p-pm7w-8p54, GHSA-j92g-9f8w-j867.
-      "org.postgresql" % "postgresql" % "42.7.13",
+      "org.postgresql" % "postgresql" % "42.7.15",
       "org.flywaydb" % "flyway-core" % "10.20.1",
       "org.flywaydb" % "flyway-database-postgresql" % "10.20.1",
       "org.apache.pekko" %% "pekko-testkit" % "1.1.3" % Test,

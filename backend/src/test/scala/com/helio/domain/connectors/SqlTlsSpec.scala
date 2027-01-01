@@ -33,7 +33,8 @@ class SqlTlsSpec extends AnyWordSpec with Matchers {
     }
 
     "map Postgres insecure to an explicit sslmode=prefer and nothing else" in {
-      SqlTls.properties("postgresql", SqlTlsMode.Insecure, None) shouldBe Map("sslmode" -> "prefer")
+      SqlTls.properties("postgresql", SqlTlsMode.Insecure, None) shouldBe
+        Map("sslmode" -> "prefer", "sslfactory" -> classOf[SqlTlsPgPreferFactory].getName)
     }
 
     "map MySQL verify to VERIFY_IDENTITY on the system trust store, with no public key retrieval" in {

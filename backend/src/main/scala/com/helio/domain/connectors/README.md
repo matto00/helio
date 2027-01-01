@@ -224,6 +224,8 @@ on those sockets; they are waited for on three separate bounded pools (`SqlHelpe
 For a connection test the 15 s are one total that also covers its query and close. Otherwise the deadline covers opening a
 connection only.
 
+**What a PostgreSQL source sends** is checked for size before the driver reads it (HEL-2346): [`PG-ANSWERS.md`](PG-ANSWERS.md).
+
 **Steps on an open SQL connection** (HEL-2264, `SqlOpenConnection`). Everything Helio runs on an open connection other than the
 query and its fetches is a step with a 10 s limit (`SqlReadCaps.stepLimit`): session setup, closing the result and statement,
 rollback, close, and the pool's reset on return; the reset on borrow gets 5 s, inside the limit for opening, after which a new

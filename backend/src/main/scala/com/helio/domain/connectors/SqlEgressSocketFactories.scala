@@ -52,6 +52,9 @@ final class ConnectSockets(val stepLimit: FiniteDuration = SqlOpenConnection.Def
     }
   }
 
+  /** HEL-2346: the checked socket of a connection that is open (PostgreSQL only). */
+  private[connectors] def checkedSocket: Option[PgCheckedSocket] = synchronized(kept.collectFirst { case s: PgCheckedSocket if !s.isClosed => s })
+
   /** Closes the sockets of a connection that is open. */
   private[connectors] def endOpen(): Unit = {
     val made = synchronized { val sockets = kept; kept = Nil; sockets }
@@ -122,7 +125,9 @@ final case class ConnectTarget(
     port: Int,
     predicate: InetAddress => Boolean,
     configuredHost: String,
-    sockets: ConnectSockets = new ConnectSockets
+    sockets: ConnectSockets = new ConnectSockets,
+    // HEL-2346: what a PostgreSQL server's answers are checked against; MySQL does not read it.
+    answerLimits: PgAnswerLimits = PgAnswerLimits.of(SqlReadCaps.default)
 )
 
 /** HEL-998 / HEL-2088: what the factories consult. They are instantiated reflectively by the drivers, so the per-call state travels
@@ -163,10 +168,10 @@ object EgressConnectGuard {
  *  hostname, never a re-resolution — and refuses before `super.connect` opens any TCP connection.
  *  An unresolved address (null `getAddress`) is refused: fail closed. `predicate` (the pinned target's) takes precedence over the
  *  thread-local one, so a socket made on a driver thread (a MySQL query-cancel session) still applies the connect's own predicate. */
-final class EgressValidatingSocket(predicate: Option[InetAddress => Boolean] = None) extends Socket {
+class EgressValidatingSocket(predicate: Option[InetAddress => Boolean] = None) extends Socket {
   private def blocked(a: InetAddress): Boolean = predicate.fold(EgressConnectGuard.isBlocked(a))(_(a))
 
-  override def connect(endpoint: SocketAddress, timeout: Int): Unit = {
+  final override def connect(endpoint: SocketAddress, timeout: Int): Unit = {
     val address = endpoint match {
       case isa: InetSocketAddress => Option(isa.getAddress)
       case _                      => None
@@ -205,7 +210,7 @@ final class PgEgressSocketFactory(props: Properties) extends SocketFactory {
   private def pinnedTarget: ConnectTarget = target.getOrElse(EgressConnectGuard.refuse(EgressConnectGuard.NoTargetMessage))
 
   private def connectedTo(t: ConnectTarget, address: InetAddress, local: Option[InetSocketAddress]): Socket = {
-    val s = new EgressValidatingSocket(Some(t.predicate))
+    val s = new PgCheckedSocket(Some(t.predicate), t.answerLimits)
     t.sockets.opening().hold(s)
     try {
       local.foreach(s.bind(_))
