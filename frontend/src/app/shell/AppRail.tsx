@@ -1,4 +1,5 @@
 import { Bell, PanelLeftOpen, Settings } from "lucide-react";
+import { useReducer } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { alertsLabel } from "../../features/alerts/ui/alertsLabel";
@@ -42,15 +43,26 @@ export function AppRail({ sectionHasList, listCollapsed, onExpandList }: AppRail
   const unreadAlerts = useAppSelector((state) => state.alertInbox.unread);
   const railRef = useIndicatorSlide<HTMLDivElement>();
 
+  const showExpand = sectionHasList && listCollapsed;
+  // A short window hides the logo once it loses the focus (AppRail.css), which moves the items without a commit or a
+  // resize of the rail. This commit makes useIndicatorSlide measure the active item again.
+  const [, remeasureIndicator] = useReducer((commits: number) => commits + 1, 0);
+
   async function handleLogout() {
     await dispatch(logout());
     void navigate("/login");
   }
 
   return (
-    <div className="app-rail" ref={railRef}>
+    <div className={showExpand ? "app-rail app-rail--with-expand" : "app-rail"} ref={railRef}>
       <span className="motion-indicator app-rail__indicator" aria-hidden="true" />
-      <Link to={homeAlias.to} className="app-rail__logo" aria-label="Helio home" title="Helio">
+      <Link
+        to={homeAlias.to}
+        className="app-rail__logo"
+        aria-label="Helio home"
+        title="Helio"
+        onBlur={remeasureIndicator}
+      >
         <OrbitMark size={20} />
       </Link>
       <nav className="app-rail__nav" aria-label="Main navigation">
@@ -83,7 +95,7 @@ export function AppRail({ sectionHasList, listCollapsed, onExpandList }: AppRail
         })}
       </nav>
       <div className="app-rail__foot">
-        {sectionHasList && listCollapsed && (
+        {showExpand && (
           <button
             type="button"
             className="app-rail__item"

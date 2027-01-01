@@ -7,24 +7,34 @@ import { MemoryRouter, useLocation } from "react-router-dom";
 
 import { httpClient, setupAuthInterceptor } from "../../../services/httpClient";
 import { reportRunFinished } from "../../../services/runFinished";
+import { bumpSessionEpoch } from "../../../shared/session/sessionEpoch";
 import { runSessionResets } from "../../../shared/session/sessionReset";
 import { toastsReducer } from "../../toasts/state/toastsSlice";
 import * as alertsService from "../services/alertsService";
-import { alertInboxReducer } from "../state/alertInboxSlice";
+import { alertInboxReducer, dismiss, markAllRead, markRead } from "../state/alertInboxSlice";
+import type { AlertInboxItem } from "../types/alert";
 import { resetAlertInboxDocumentForTests, useAlertInboxMonitor } from "./useAlertInboxMonitor";
 
 const AS_OF = "2027-01-01T10:00:00.123456Z";
+const LOOKED_BACK = "2027-01-01T09:59:00.123Z";
+const KEPT_KEY = "helio.lastAlertStatus";
 const status = (unread: number, unannounced = 0) => ({ unread, unannounced, asOf: AS_OF });
 
 let visibility: DocumentVisibilityState = "visible";
 let navigation = "navigate";
+let loadedPath = "/";
+let userId = "user-1";
 let path = "";
 let read: jest.SpyInstance;
 let announce: jest.SpyInstance;
 
-function mount() {
+function mount({ strict = false } = {}) {
   const store = configureStore({
-    reducer: { alertInbox: alertInboxReducer, toasts: toastsReducer },
+    reducer: {
+      alertInbox: alertInboxReducer,
+      toasts: toastsReducer,
+      auth: () => ({ currentUser: { id: userId } }),
+    },
     middleware: (defaults) => defaults({ serializableCheck: false }),
   });
   function Path() {
@@ -42,7 +52,7 @@ function mount() {
       </MemoryRouter>
     </Provider>
   );
-  const utils = renderHook(() => useAlertInboxMonitor(), { wrapper });
+  const utils = renderHook(() => useAlertInboxMonitor(), { wrapper, reactStrictMode: strict });
   return { store, ...utils };
 }
 
@@ -58,12 +68,15 @@ function setVisibility(value: DocumentVisibilityState) {
 beforeEach(() => {
   jest.useFakeTimers();
   resetAlertInboxDocumentForTests();
+  window.localStorage.clear();
   visibility = "visible";
   navigation = "navigate";
+  loadedPath = "/";
+  userId = "user-1";
   Object.defineProperty(document, "visibilityState", { configurable: true, get: () => visibility });
   Object.defineProperty(performance, "getEntriesByType", {
     configurable: true,
-    value: () => [{ type: navigation }],
+    value: () => [{ type: navigation, name: `http://localhost${loadedPath}` }],
   });
   read = jest.spyOn(alertsService, "fetchAlertStatus").mockResolvedValue(status(0));
   announce = jest.spyOn(alertsService, "announceAlerts").mockResolvedValue({ count: 0 });
@@ -225,5 +238,144 @@ describe("useAlertInboxMonitor: the message", () => {
     mount();
     await pass(30_000);
     expect(read.mock.calls).toEqual([[null], [AS_OF]]);
+  });
+});
+
+/** An earlier page load that read `unread`; `later` ms pass before the next document starts. */
+async function earlierPage(unread: number, later = 10_000) {
+  read.mockResolvedValue(status(unread));
+  const page = mount();
+  await pass(0);
+  page.unmount();
+  resetAlertInboxDocumentForTests();
+  await pass(later);
+  read.mockClear();
+}
+
+describe("useAlertInboxMonitor: the kept check", () => {
+  it("sends no read on a page opened within 30 s, shows the kept count and reads at the 30 s mark", async () => {
+    await earlierPage(2);
+    const { store } = mount();
+    await pass(0);
+    expect(store.getState().alertInbox.unread).toBe(2);
+    await pass(19_999);
+    expect(read).not.toHaveBeenCalled();
+    await pass(1);
+    expect(read.mock.calls).toEqual([[AS_OF]]);
+    await pass(30_000);
+    expect(read).toHaveBeenCalledTimes(2);
+  });
+
+  const keep = (entry: object) => () =>
+    window.localStorage.setItem(
+      KEPT_KEY,
+      JSON.stringify({ userId, unread: 9, asOf: AS_OF, readAt: Date.now(), ...entry }),
+    );
+
+  it.each([
+    ["of another user", () => void (userId = "user-2")],
+    ["30 s old", () => void jest.advanceTimersByTime(20_000)],
+    ["from the future", () => keep({ readAt: Date.now() + 1 })()],
+    ["that is not JSON", () => window.localStorage.setItem(KEPT_KEY, "{")],
+    ["with a wrong field", keep({ unread: "9" })],
+    ["with no usable time", keep({ asOf: "then" })],
+  ])("reads at once and ignores an entry %s", async (_, spoil) => {
+    await earlierPage(9);
+    spoil();
+    read.mockResolvedValue(status(1));
+    const { store } = mount();
+    expect(store.getState().alertInbox.unread).toBe(0);
+    await pass(0);
+    expect(read.mock.calls).toEqual([[null]]);
+    expect(store.getState().alertInbox.unread).toBe(1);
+  });
+
+  it("reads at once in a document loaded on /alerts", async () => {
+    await earlierPage(2);
+    loadedPath = "/alerts";
+    mount();
+    await pass(0);
+    expect(read.mock.calls).toEqual([[null]]);
+  });
+
+  it("makes a hidden tab's first read when shown, with no look back to the kept read", async () => {
+    await earlierPage(2);
+    visibility = "hidden";
+    mount();
+    await pass(0);
+    expect(read).not.toHaveBeenCalled();
+    setVisibility("visible");
+    await pass(0);
+    expect(read.mock.calls).toEqual([[null]]);
+  });
+
+  const item = { eventId: "e1", deliveredAt: AS_OF, read: false } as AlertInboxItem;
+
+  it.each([
+    ["markAlertRead", () => markRead("e1")],
+    ["dismissAlert", () => dismiss(item)],
+    ["markAllAlertsRead", () => markAllRead({ upTo: AS_OF, ids: ["e1"] })],
+  ] as const)("keeps the count answered to %s for the next page", async (service, action) => {
+    jest.spyOn(alertsService, service).mockResolvedValue({ unread: 1 } as never);
+    read.mockResolvedValue(status(3));
+    const first = mount();
+    await pass(10_000);
+    await act(async () => void (await first.store.dispatch(action() as never)));
+    first.unmount();
+    resetAlertInboxDocumentForTests();
+    read.mockClear();
+    const { store } = mount();
+    await pass(0);
+    expect(store.getState().alertInbox.unread).toBe(1);
+    await pass(20_000);
+    expect(read).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not keep an answer that arrives after its session ended", async () => {
+    let answer: (value: never) => void = () => undefined;
+    jest
+      .spyOn(alertsService, "markAlertRead")
+      .mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    read.mockResolvedValue(status(3));
+    const { store } = mount();
+    await pass(0);
+    void store.dispatch(markRead("e1"));
+    bumpSessionEpoch();
+    await act(async () => answer({ unread: 1 } as never));
+    expect(JSON.parse(window.localStorage.getItem(KEPT_KEY) ?? "null")?.unread).toBe(3);
+  });
+
+  it("reads at once and carries on when browser storage is blocked", async () => {
+    await earlierPage(2);
+    const blocked = () => {
+      throw new DOMException("blocked", "SecurityError");
+    };
+    jest.spyOn(Storage.prototype, "getItem").mockImplementation(blocked);
+    jest.spyOn(Storage.prototype, "setItem").mockImplementation(blocked);
+    const { store } = mount();
+    await pass(0);
+    expect(read.mock.calls).toEqual([[null]]);
+    expect(store.getState().alertInbox.unread).toBe(2);
+    await pass(30_000);
+    expect(read.mock.calls).toEqual([[null], [AS_OF]]);
+  });
+
+  it("reads once under StrictMode without a kept entry", async () => {
+    mount({ strict: true });
+    await pass(0);
+    expect(read.mock.calls).toEqual([[null]]);
+  });
+
+  it.each([
+    ["navigate", AS_OF],
+    ["reload", LOOKED_BACK],
+  ])("waits out a kept entry under StrictMode after a %s open", async (type, since) => {
+    await earlierPage(2);
+    navigation = type;
+    mount({ strict: true });
+    await pass(19_999);
+    expect(read).not.toHaveBeenCalled();
+    await pass(1);
+    expect(read.mock.calls).toEqual([[since]]);
   });
 });

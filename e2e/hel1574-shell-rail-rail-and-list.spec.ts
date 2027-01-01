@@ -59,6 +59,96 @@ test.describe("HEL-1574 shell rail and context list", () => {
     });
   }
 
+  test(
+    "fits a short window by closing the rail's gaps, and keeps its spacing in a taller one",
+    { tag: "@layout" },
+    async ({ page, request }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await registerAndLogin(page, request, { ...AUTH, label: "shortrail", waitForShell: true });
+      await page.goto("/dashboards");
+      await expect(page.getByRole("button", { name: "Collapse list" })).toBeVisible();
+
+      // `buttons` counts the 40px items that take part in the layout; a hidden logo takes none.
+      const expectRail = async (
+        height: number,
+        spacing: "normal" | "compact",
+        buttons: number,
+        logo: "shown" | "hidden" = "shown",
+      ) => {
+        await page.setViewportSize({ width: 1280, height });
+        const [edge, gap, navGap] = spacing === "normal" ? [12, 12, 4] : [4, 4, 0];
+        await expect
+          .poll(
+            () =>
+              page.evaluate(() => {
+                const box = (selector: string) =>
+                  [...document.querySelectorAll(selector)].map((el) => el.getBoundingClientRect());
+                const boxes = box(
+                  ".app-rail__logo, .app-rail__item, .app-rail .user-menu__trigger",
+                ).filter((item) => item.height > 0);
+                const [mark] = box(".app-rail__logo");
+                const [first, second] = box(".app-rail__nav .app-rail__item");
+                return {
+                  pageScroll: document.documentElement.scrollHeight - window.innerHeight,
+                  outside: boxes.filter((item) => item.top < 0 || item.bottom > window.innerHeight)
+                    .length,
+                  heights: boxes.map((item) => item.height),
+                  edge: boxes[0]!.top,
+                  logoGap: mark!.height > 0 ? first!.top - mark!.bottom : null,
+                  navGap: second!.top - first!.bottom,
+                };
+              }),
+            { message: `rail at ${height}px` },
+          )
+          .toEqual({
+            pageScroll: 0,
+            outside: 0,
+            heights: [...Array<number>(buttons).fill(40), 28],
+            edge,
+            logoGap: logo === "shown" ? gap : null,
+            navGap,
+          });
+      };
+
+      const logo = page.getByRole("link", { name: "Helio home" });
+      const home = page
+        .getByRole("navigation", { name: "Main navigation" })
+        .getByRole("link", { name: "Home", exact: true });
+
+      await expectRail(400, "compact", 9);
+      await expectRail(461, "normal", 9);
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await page.getByRole("button", { name: "Collapse list" }).click();
+      await expect(page.getByRole("button", { name: "Expand list" })).toBeVisible();
+      await expectRail(400, "compact", 9, "hidden");
+      await home.focus();
+      await page.keyboard.press("Shift+Tab");
+      await expect(page.locator(".app-rail__logo")).not.toBeFocused();
+      await expectRail(441, "compact", 10);
+      await expectRail(461, "compact", 10);
+      await expectRail(509, "normal", 10);
+
+      // A focused logo stays when the window becomes short, unsquashed although the rail no longer fits.
+      await home.focus();
+      await page.keyboard.press("Shift+Tab");
+      await expect(logo).toBeFocused();
+      await page.setViewportSize({ width: 1280, height: 400 });
+      await expect(logo).toBeFocused();
+      await expect(logo).toHaveCSS("height", "40px");
+      await page.keyboard.press("Tab");
+      await expectRail(400, "compact", 9, "hidden");
+      const dashboards = page
+        .getByRole("navigation", { name: "Main navigation" })
+        .getByRole("link", { name: "Dashboards" });
+      await expect
+        .poll(async () => {
+          const wash = await page.locator(".app-rail__indicator").boundingBox();
+          return wash!.y - (await dashboards.boundingBox())!.y;
+        })
+        .toBe(0);
+    },
+  );
+
   test("exactly 768px is the phone shell: no rail, no context list, the glass bottom nav with Home first", async ({
     page,
     request,

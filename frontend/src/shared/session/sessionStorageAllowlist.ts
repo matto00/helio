@@ -105,6 +105,13 @@ export const STORAGE_KEYS_CLEARED_BY_HOOK: readonly StorageKeyEntry[] = [
     clearedBy: "recentHistory",
   },
   {
+    key: "helio.lastAlertStatus",
+    store: "local",
+    reason:
+      "HEL-2348: the signed-out user's unread alert count and when it was read; it also names its user and is ignored for anyone else.",
+    clearedBy: "lastAlertStatus",
+  },
+  {
     key: "helio.dashboardSeen",
     store: "local",
     reason:

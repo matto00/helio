@@ -1,0 +1,61 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1574-shortrail-1798837309429-1298@example.com
+  ✘  1 [dev] › e2e/hel1574-shell-rail-rail-and-list.spec.ts:62:7 › HEL-1574 shell rail and context list › fits a short window by closing the rail's gaps, and keeps its spacing in a taller one @layout (9.1s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel1574-shell-rail-rail-and-list.spec.ts:62:7 › HEL-1574 shell rail and context list › fits a short window by closing the rail's gaps, and keeps its spacing in a taller one @layout › rail at 400px 
+
+    Error: rail at 400px
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 3[39m
+    [31m+ Received  + 4[39m
+
+    [33m@@ -8,12 +8,13 @@[39m
+    [2m      40,[22m
+    [2m      40,[22m
+    [2m      40,[22m
+    [2m      40,[22m
+    [2m      40,[22m
+    [31m+     40,[39m
+    [2m      28,[22m
+    [2m    ],[22m
+    [32m-   "logoGap": null,[39m
+    [31m+   "logoGap": 4,[39m
+    [2m    "navGap": 0,[22m
+    [32m-   "outside": 0,[39m
+    [32m-   "pageScroll": 0,[39m
+    [31m+   "outside": 2,[39m
+    [31m+   "pageScroll": 36,[39m
+    [2m  }[22m
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      78 |         await page.setViewportSize({ width: 1280, height });
+      79 |         const [edge, gap, navGap] = spacing === "normal" ? [12, 12, 4] : [4, 4, 0];
+    > 80 |         await expect
+         |         ^
+      81 |           .poll(
+      82 |             () =>
+      83 |               page.evaluate(() => {
+        at expectRail (/home/matt/Development/helio/.claude/worktrees/bug/frontend/short-rail-and-sample-label/HEL-2348/e2e/hel1574-shell-rail-rail-and-list.spec.ts:80:9)
+        at /home/matt/Development/helio/.claude/worktrees/bug/frontend/short-rail-and-sample-label/HEL-2348/e2e/hel1574-shell-rail-rail-and-list.spec.ts:123:7
+
+    Error Context: ../../../../../../.concertino/scratch/HEL-2348/pw-red-logo/hel1574-shell-rail-rail-an-51582-its-spacing-in-a-taller-one-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../.concertino/scratch/HEL-2348/pw-red-logo/hel1574-shell-rail-rail-an-51582-its-spacing-in-a-taller-one-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../.concertino/scratch/HEL-2348/pw-red-logo/hel1574-shell-rail-rail-an-51582-its-spacing-in-a-taller-one-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel1574-shell-rail-rail-and-list.spec.ts:62:7 › HEL-1574 shell rail and context list › fits a short window by closing the rail's gaps, and keeps its spacing in a taller one @layout 
