@@ -1,7 +1,7 @@
 import sbt.librarymanagement.LibraryManagementCodec.given
 import sjsonnew.support.scalajson.unsafe.{Converter, Parser}
 
-ThisBuild / scalaVersion := "2.13.15"
+ThisBuild / scalaVersion := "2.13.18"
 
 // HEL-1442: the local-only max heap for the forked test and `sbt run` JVMs is `LocalJvmHeap.options` (backend/project/LocalJvmHeap.scala).
 
@@ -229,24 +229,24 @@ lazy val root = (project in file("."))
     },
     Compile / run / javaOptions ++= Def.uncached(LocalJvmHeap.options(sys.env)),
     libraryDependencies ++= Seq(
-      "com.fasterxml.jackson.core" % "jackson-core" % "2.18.11", // HEL-542: named by the Snowflake reader; pinned below
+      "com.fasterxml.jackson.core" % "jackson-core" % "2.23.1", // HEL-542: named by the Snowflake reader; pinned below
       // HEL-837: `InetAddresses` parses address literals without a DNS lookup (same version as the pin below).
-      "com.google.guava" % "guava" % "33.7.2-android",
-      "org.apache.pekko" %% "pekko-actor-typed" % "1.1.3",
-      "org.apache.pekko" %% "pekko-http" % "1.1.0",
-      "org.apache.pekko" %% "pekko-http-spray-json" % "1.1.0",
-      "org.apache.pekko" %% "pekko-slf4j" % "1.1.3",
-      "org.apache.pekko" %% "pekko-stream" % "1.1.3",
+      "com.google.guava" % "guava" % "33.8.0-android",
+      "org.apache.pekko" %% "pekko-actor-typed" % "1.7.1",
+      "org.apache.pekko" %% "pekko-http" % "1.5.0",
+      "org.apache.pekko" %% "pekko-http-spray-json" % "1.5.0",
+      "org.apache.pekko" %% "pekko-slf4j" % "1.7.1",
+      "org.apache.pekko" %% "pekko-stream" % "1.7.1",
       // HEL-452: 1.5.38 clears the logback-core advisories (GHSA-25qh-j22f-pwp8, GHSA-jhq6-gfmj-v8fx, GHSA-p47f-322f-whfh, GHSA-qqpg-mvqg-649v).
-      "ch.qos.logback" % "logback-classic" % "1.5.38",
+      "ch.qos.logback" % "logback-classic" % "1.6.10",
       // Structured JSON log encoder for Cloud Logging (HEL-115). 7.4 declares
       // Jackson 2.15.2; the Jackson dependencyOverrides pin below forces 2.18.11.
       "net.logstash.logback" % "logstash-logback-encoder" % "7.4",
       // Enables logback <if>/<then>/<else> conditional config in logback.xml
       // (self-contained, no transitive deps).
       "org.codehaus.janino" % "janino" % "3.1.12",
-      "com.typesafe.slick" %% "slick" % "3.5.2",
-      "com.typesafe.slick" %% "slick-hikaricp" % "3.5.2",
+      "com.typesafe.slick" %% "slick" % "3.6.1",
+      "com.typesafe.slick" %% "slick-hikaricp" % "3.6.1",
       // HEL-2309: needed at RUN time and declared by nothing else. Slick keeps macro code in classes the server loads
       // (`slick.lifted.ShapedValue`), so the byte code verifier loads `scala.reflect` types; without this jar the server
       // died on a query using `getOrElse`. Spark used to bring it, and a test dependency still does, so no spec that runs
@@ -254,54 +254,54 @@ lazy val root = (project in file("."))
       "org.scala-lang" % "scala-reflect" % scalaVersion.value,
       // HEL-452: 42.7.13 clears GHSA-98qh-xjc8-98pq, GHSA-hq9p-pm7w-8p54, GHSA-j92g-9f8w-j867.
       "org.postgresql" % "postgresql" % "42.7.15",
-      "org.flywaydb" % "flyway-core" % "10.20.1",
-      "org.flywaydb" % "flyway-database-postgresql" % "10.20.1",
-      "org.apache.pekko" %% "pekko-testkit" % "1.1.3" % Test,
-      "org.apache.pekko" %% "pekko-http-testkit" % "1.1.0" % Test,
-      "org.scalatest" %% "scalatest" % "3.2.19" % Test,
-      "org.mockito" % "mockito-core" % "5.12.0" % Test,
-      "io.zonky.test" % "embedded-postgres" % "2.0.7" % Test,
+      "org.flywaydb" % "flyway-core" % "10.22.0",
+      "org.flywaydb" % "flyway-database-postgresql" % "10.22.0",
+      "org.apache.pekko" %% "pekko-testkit" % "1.7.1" % Test,
+      "org.apache.pekko" %% "pekko-http-testkit" % "1.5.0" % Test,
+      "org.scalatest" %% "scalatest" % "3.2.20" % Test,
+      "org.mockito" % "mockito-core" % "5.25.0" % Test,
+      "io.zonky.test" % "embedded-postgres" % "2.2.3" % Test,
       // HEL-371 cycle-2: real JSON Schema (2020-12) validation of a live
       // GET /api/workspace/context response body against
       // schemas/workspace/workspace-context.schema.json — Jackson is already on the
       // classpath (pinned below), this adds only the schema-validation
       // engine itself.
-      "com.networknt" % "json-schema-validator" % "1.0.87" % Test,
-      "org.apache.pekko" %% "pekko-http-cors" % "1.1.0",
+      "com.networknt" % "json-schema-validator" % "1.5.9" % Test,
+      "org.apache.pekko" %% "pekko-http-cors" % "1.5.0",
       "com.github.t3hnar" %% "scala-bcrypt" % "4.3.0",
       // HEL-702: RFC 6238 TOTP MFA. java-otp does the one crypto-sensitive
       // piece (HMAC-based code generation) with zero transitive deps;
       // commons-codec supplies RFC 4648 Base32 (the JDK only ships Base64).
       "com.eatthepath" % "java-otp" % "0.4.0",
-      "commons-codec" % "commons-codec" % "1.17.1",
-      "com.mysql" % "mysql-connector-j" % "8.3.0",
-      "com.google.cloud.sql" % "postgres-socket-factory" % "1.21.0",
+      "commons-codec" % "commons-codec" % "1.23.0",
+      "com.mysql" % "mysql-connector-j" % "8.4.0",
+      "com.google.cloud.sql" % "postgres-socket-factory" % "1.31.3",
       // HEL-452: deliberately left at 2.40.1 -- no GCS release in a safe range was
       // established to pull grpc-netty-shaded >= 1.75.0, so those advisories (and
       // protobuf-java's) are cleared by the dependencyOverrides pins below instead
       // (design D2.4a fallback).
-      "com.google.cloud" % "google-cloud-storage" % "2.40.1",
+      "com.google.cloud" % "google-cloud-storage" % "2.82.0",
       // HEL-527: the BigQuery connector signs its service-account token request with this library. It was already on
       // the classpath transitively (via google-cloud-storage); declaring it pins the version the connector's API
       // (ServiceAccountCredentials.newBuilder) is written against. Same version as the resolved one: no new artifact.
-      "com.google.auth" % "google-auth-library-oauth2-http" % "1.27.0",
-      "org.apache.pdfbox" % "pdfbox" % "3.0.3",
+      "com.google.auth" % "google-auth-library-oauth2-http" % "1.61.0",
+      "org.apache.pdfbox" % "pdfbox" % "3.0.8",
       "com.knuddels" % "jtokkit" % "1.1.0",
       // HEL-578: the Parquet reader, used by the object-format parse layer in a child JVM. commons-pool 1.6 is not used by
       // the read path and is excluded.
-      "org.apache.parquet" % "parquet-hadoop" % "1.13.1"
+      "org.apache.parquet" % "parquet-hadoop" % "1.18.2"
         exclude("commons-pool", "commons-pool"),
       // HEL-2309: what parquet-hadoop needs at run time and does not declare. Spark used to bring these; a missing one
       // still compiles and fails only when a file is read. hadoop-client-api and -runtime must be one version.
-      "org.apache.hadoop" % "hadoop-client-api" % "3.3.4",
-      "org.apache.hadoop" % "hadoop-client-runtime" % "3.3.4",
+      "org.apache.hadoop" % "hadoop-client-api" % "3.5.0",
+      "org.apache.hadoop" % "hadoop-client-runtime" % "3.5.0",
       // Hadoop's Lz4Codec (Parquet's LZ4) loads it. HEL-452, HEL-1367: 1.11.4 is the lowest version that fixes all seven
       // lz4-java advisories OSV reports: GHSA-mcr4-qmvw-px4g, GHSA-cmp6-m4wj-q63q, GHSA-xx22-p4ch-683r,
       // GHSA-343h-94h5-c4wr, GHSA-4v53-57pg-c464, GHSA-6cx8-rjf8-pr8g and GHSA-gm45-99xc-r7wv.
       // Fixed only under at.yawk.lz4 (org.lz4 is last_affected 1.8.1).
-      "at.yawk.lz4" % "lz4-java" % "1.11.4",
+      "at.yawk.lz4" % "lz4-java" % "1.17.1",
       // HEL-2309: java.util.logging records go through Logback (com.helio.logging.JulBridge).
-      "org.slf4j" % "jul-to-slf4j" % "2.0.7"
+      "org.slf4j" % "jul-to-slf4j" % "2.0.20"
     ),
     // HEL-452: Pin Jackson to a single patched version across all artifacts on the
     // classpath (logstash-logback-encoder 7.4, the Google libraries and Flyway link Jackson).
@@ -316,26 +316,26 @@ lazy val root = (project in file("."))
     // HEL-1213: bumped 2.18.10 -> 2.18.11, the lowest version fixing GHSA-cxp5-3px4-pw24 and
     // GHSA-wv8q-qhhj-9h54; it also keeps every advisory above fixed.
     dependencyOverrides ++= Seq(
-      "com.fasterxml.jackson.core"     % "jackson-core"           % "2.18.11",
-      "com.fasterxml.jackson.core"     % "jackson-databind"       % "2.18.11",
-      "com.fasterxml.jackson.core"     % "jackson-annotations"    % "2.18.11",
-      "com.fasterxml.jackson.datatype" % "jackson-datatype-jsr310" % "2.18.11",
-      "com.fasterxml.jackson.dataformat" % "jackson-dataformat-toml" % "2.18.11",
+      "com.fasterxml.jackson.core"     % "jackson-core"           % "2.23.1",
+      "com.fasterxml.jackson.core"     % "jackson-databind"       % "2.23.1",
+      "com.fasterxml.jackson.core"     % "jackson-annotations"    % "2.23",
+      "com.fasterxml.jackson.datatype" % "jackson-datatype-jsr310" % "2.23.1",
+      "com.fasterxml.jackson.dataformat" % "jackson-dataformat-toml" % "2.23.1",
       // HEL-452: clears GHSA-prj3-ccx8-p6x4 (MadeYouReset HTTP/2 DDoS) on grpc-netty-shaded's
       // shaded Netty; grpc-netty-shaded itself has no separate advisory once its Netty is
       // patched, so no direct override on the artifact itself is needed.
-      "io.grpc" % "grpc-netty-shaded" % "1.75.0",
+      "io.grpc" % "grpc-netty-shaded" % "1.86.0",
       // HEL-452: clears GHSA-735f-pc8j-v9w8 (DoS)
-      "com.google.protobuf" % "protobuf-java" % "3.25.5",
+      "com.google.protobuf" % "protobuf-java" % "3.25.9",
       // HEL-1893: clears GHSA-vx9q-rhv9-3jvg (aircompressor Snappy/LZ4 decompressors leak a reused output buffer).
       // 2.0.3 is the only fixed version on the 2.x line. Parquet's LZ4_RAW codec is what uses it here;
       // TransitiveJarLinkageSpec guards that link.
       "io.airlift" % "aircompressor" % "2.0.3",
       // HEL-2309: parquet-hadoop alone resolves 1.5.0-1, an older native library than the one the backend has shipped.
-      "com.github.luben" % "zstd-jni" % "1.5.5-4",
+      "com.github.luben" % "zstd-jni" % "1.6.0-3",
       // HEL-1709: guava 33.7.2 clears GHSA-xxph-c9ww-hj94; the -android flavour is kept, as the build resolved
       // 33.3.1-android before this pin.
-      "com.google.guava" % "guava" % "33.7.2-android",
+      "com.google.guava" % "guava" % "33.8.0-android",
       // HEL-1709: snappy-java 1.1.10.9 clears GHSA-gwq9-9ffj-mvrv, GHSA-q233-g92q-qxp6 (both CVSS 7.5; fixed in 1.1.10.9).
       "org.xerial.snappy" % "snappy-java" % "1.1.10.13"
     )
