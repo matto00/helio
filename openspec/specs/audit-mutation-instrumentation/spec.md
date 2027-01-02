@@ -125,8 +125,12 @@ write exactly one audit event with a stable `auth.*`/`token.*` action namespace.
 #### Scenario: Failed login writes one audit row with no secret material
 - **WHEN** a login attempt fails
 - **THEN** exactly one audit event is written with action `auth.login.failed`, a null actor user
-  id, and `metadata` containing the attempted identifier (e.g. email) but no plaintext password or
-  other secret
+  id, and `metadata` with a fixed `reason` code and, when the address belongs to an account, its
+  `userId`, but no email address, nothing derived from it, no password and no other secret
+
+#### Scenario: Failed login for an unknown address
+- **WHEN** a login attempt names an address that belongs to no account
+- **THEN** the audit event holds the reason `unknown_address` and nothing that names or is derived from the address
 
 #### Scenario: PAT revocation writes one audit row
 - **WHEN** an API token is revoked
@@ -227,9 +231,8 @@ login-outcome event, when it creates a new account for a verified Google profile
 email match no existing user. A returning Google login (an existing account matched by `google_id`) SHALL
 write no `auth.register` event. A refused Google sign-in (codes `GOOGLE_EMAIL_UNVERIFIED`,
 `EMAIL_REGISTERED_WITH_PASSWORD`, `EMAIL_REGISTERED_WITH_OTHER_GOOGLE`) SHALL write exactly one
-`auth.login.failed` event with a null actor and metadata `{identifier, reason}` (`identifier` the
-normalized email or `""`, `reason` the refusal code), and SHALL write no `auth.register`, `auth.login` or
-`auth.login.challenged` event. No audit metadata SHALL contain a token or the Google `sub`.
+`auth.login.failed` event with a null actor and metadata `{reason}` (the refusal code), and SHALL write no `auth.register`, `auth.login` or
+`auth.login.challenged` event. No audit metadata SHALL contain a token, the Google `sub` or the email address.
 
 #### Scenario: First-time Google signup writes both auth.register and a login row
 - **WHEN** a Google OAuth exchange completes for a verified profile whose `google_id` and email have no
@@ -246,9 +249,9 @@ normalized email or `""`, `reason` the refusal code), and SHALL write no `auth.r
 - **WHEN** a Google OAuth exchange is refused with any of `GOOGLE_EMAIL_UNVERIFIED`,
   `EMAIL_REGISTERED_WITH_PASSWORD` or `EMAIL_REGISTERED_WITH_OTHER_GOOGLE`
 - **THEN** exactly one `auth.login.failed` audit event is written with a null actor and metadata
-  `{identifier, reason}` where `reason` is that code
+  `{reason}` where `reason` is that code
 - **AND** no `auth.register`, `auth.login` or `auth.login.challenged` event is written, and the metadata
-  holds no token or Google `sub`
+  holds no token, Google `sub` or email address
 
 ### Requirement: DataSourceService.refresh writes exactly one audit event per call, on success only
 `DataSourceService.refresh` SHALL write exactly one audit event with action `data_source.refresh`
