@@ -71,6 +71,7 @@ object EmptyClusterList {
     persistence("V172IncrementalSyncNonSuperuserSpec") -> Entry(OtherRoleOrDatabase),
     persistence("V173SigningSecretsNonSuperuserSpec") -> Entry(OtherRoleOrDatabase),
     persistence("V177ConnectorSignInNonSuperuserSpec") -> Entry(OtherRoleOrDatabase),
+    "com/helio/testsupport/AccountDeletionHarness.scala" -> Entry(OtherRoleOrDatabase),
     persistence("auth/EmailLinkTokensRlsSpec") -> Entry(OtherRoleOrDatabase),
     persistence("auth/LoginAttemptsGrantsSpec") -> Entry(OtherRoleOrDatabase),
     persistence("auth/PasswordResetGrantsSpec") -> Entry(OtherRoleOrDatabase),

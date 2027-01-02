@@ -1,0 +1,8 @@
+diff --git a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionRequestRepository.scala b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionRequestRepository.scala
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionRequestRepository.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionRequestRepository.scala
+@@ -81,3 +81,3 @@
+       _ <- sqlu"DELETE FROM connector_oauth_states WHERE user_id = $uid::uuid"
+-      _ <- sqlu"DELETE FROM pipeline_schedules WHERE pipeline_id IN (SELECT id FROM pipelines WHERE owner_id = $uid::uuid)"
++      _ <- sqlu"DELETE FROM pipeline_schedules"
+       _ <- sqlu"DELETE FROM pipeline_auto_run_debounce WHERE pipeline_id IN (SELECT id FROM pipelines WHERE owner_id = $uid::uuid)"

@@ -3,6 +3,7 @@ package com.helio.services.sharing
 import com.helio.api.protocols.sharing.{CreateShareTokenRequest, CreateShareTokenResponse}
 import com.helio.domain.model.{AuthenticatedUser, DashboardId, ResourceAccess, ShareToken, ShareTokenId, UserId}
 import com.helio.infrastructure.crypto.TokenHashing
+import com.helio.infrastructure.persistence.account.AccountClosedException
 import com.helio.infrastructure.persistence.sharing.ShareTokenRepository
 import com.helio.services.ServiceError
 import com.helio.services.auth.AccessChecker
@@ -63,7 +64,10 @@ final class ShareTokenService(
                   expiresAt   = created.expiresAt.map(_.toString),
                   createdAt   = created.createdAt.toString
                 )
-              )
+              ): Either[ServiceError, CreateShareTokenResponse]
+            }.recover {
+              // HEL-562 D4: the account asked to be deleted while this request was in progress; nothing was written.
+              case _: AccountClosedException => Left(ServiceError.NotFound("Dashboard not found"))
             }
         }
     }

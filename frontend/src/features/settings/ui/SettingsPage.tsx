@@ -17,6 +17,7 @@ import { AssistantModelSection } from "./AssistantModelSection";
 import { AgentMemoryList } from "./AgentMemoryList";
 import { ApiTokensSection } from "./ApiTokensSection";
 import { BetaAccessSection } from "./BetaAccessSection";
+import { DeleteAccountSection } from "./DeleteAccountSection";
 import { useScrollToHashSection } from "./useScrollToHashSection";
 import { MfaSecuritySection } from "./MfaSecuritySection";
 import { PreferencesEditor } from "./PreferencesEditor";
@@ -44,6 +45,14 @@ export function SettingsPage() {
   const apiTokensLoading = apiTokens.status === "idle" || apiTokens.status === "loading";
 
   useScrollToHashSection("beta-access", [preferencesLoading, agentMemoryLoading, apiTokensLoading]);
+  // HEL-562: the way back from confirming with Google. The audit history above it shifts the layout too.
+  const auditStatus = useAppSelector((state) => state.auditEvents.status);
+  useScrollToHashSection("delete-account", [
+    preferencesLoading,
+    agentMemoryLoading,
+    apiTokensLoading,
+    auditStatus === "succeeded",
+  ]);
 
   return (
     <PageShell className="settings-page">
@@ -146,6 +155,9 @@ export function SettingsPage() {
         >
           <AuditHistorySection />
         </SettingsSection>
+
+        {/* HEL-562: last on the page. */}
+        <DeleteAccountSection />
       </div>
     </PageShell>
   );

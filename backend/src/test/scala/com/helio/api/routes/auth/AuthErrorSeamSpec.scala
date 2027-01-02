@@ -11,7 +11,7 @@ import spray.json._
 
 import java.nio.file.{Files, Paths}
 
-/** HEL-1856, the server half of the auth-error wire seam: each of the four bodies the REAL routes write equals its committed
+/** HEL-1856, the server half of the auth-error wire seam: each of the bodies the REAL routes write equals its committed
  *  the files under `shared-test-fixtures/auth-errors` (`{status, body}`) and validates against `auth/auth-error-response.schema.json`.
  *  The web client's OAuthCallbackPage / LoginPage / RegisterPage tests read the same files. */
 class AuthErrorSeamSpec
@@ -58,6 +58,13 @@ class AuthErrorSeamSpec
       cleanDb()
       await(db.run(sqlu"INSERT INTO users (id, email, google_id) VALUES (gen_random_uuid(), 'seam-g@example.test', 'seam-g-sub')"))
       check("email-registered-with-google.json", registerViaRoute(makeAuthService(), "seam-g@example.test"))
+    }
+    // HEL-562 D4: the sign-in finds the account, which asked to be deleted before a session could be made.
+    "write SIGN_IN_INTERRUPTED as the committed fixture" in {
+      cleanDb()
+      await(db.run(sqlu"""INSERT INTO users (id, email, google_id, deletion_requested_at)
+                          VALUES (gen_random_uuid(), 'seam-del@example.test', 'seam-del-sub', now())"""))
+      check("sign-in-interrupted.json", callback(stubProfile("seam-del-sub", "seam-del@example.test", Some(JsBoolean(true)))))
     }
   }
 }

@@ -24,8 +24,8 @@ import scala.util.control.NonFatal
  *     dataset row): kept queued and deferred by `deferSeconds`, with no attempt counted, because nothing re-queues the
  *     key when the copy goes;
  *   - unreferenced: `FileSystem.delete` (idempotent), dequeued only after it succeeds.
- *  A failed delete keeps the row, bumps `attempts` (exponential backoff, attempt cap) and is logged by key and
- *  exception class only. [[runPass]] never fails; an in-flight guard keeps at most one pass running per process. */
+ *  A failed delete keeps the row, bumps `attempts` (exponential backoff, attempt cap) and is logged by queue row id and
+ *  exception class only: a key can hold a user id. [[runPass]] never fails; an in-flight guard keeps at most one pass running per process. */
 final class StoredObjectDeletionService(
     repo: StoredObjectDeletionRepository,
     fileSystem: FileSystem,
@@ -84,10 +84,13 @@ final class StoredObjectDeletionService(
   private def process(row: QueuedObjectDeletion, reference: KeyReference): Future[Boolean] =
     (reference match {
       case KeyReference.Authoritative => repo.dequeue(row.id).map(_ => false)
+      // HEL-562 D13: the file of a deleted account goes although a saved result of another user names it; every queued row of
+      // the key goes with it. An authoritative holder (the case above) still keeps it.
+      case KeyReference.DerivedOnly if row.ownerGone => fileSystem.delete(row.storageKey).flatMap(_ => repo.dequeueKey(row.storageKey)).map(_ => true)
       case KeyReference.DerivedOnly   => repo.defer(row.id, clock.now().plusSeconds(deferSeconds)).map(_ => false)
       case KeyReference.Unreferenced  => fileSystem.delete(row.storageKey).flatMap(_ => repo.dequeue(row.id)).map(_ => true)
     }).recoverWith { case NonFatal(e) =>
-      log.warn(s"Stored-object deletion failed for ${row.storageKey}: ${ImplicitConnectorCleanup.describeFailure(e)}")
+      log.warn(s"Stored-object deletion failed for queue row ${row.id}: ${ImplicitConnectorCleanup.describeFailure(e)}")
       repo.recordFailure(row.id, clock.now()).recover { case NonFatal(_) => () }.map(_ => false)
     }
 }

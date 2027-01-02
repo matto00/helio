@@ -1,0 +1,48 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=DeleteAccountSection
+
+FAIL src/features/settings/ui/DeleteAccountSection.outcomes.test.tsx
+  ● Delete account errors › shows what failed (a bad gateway)
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      We could not confirm that your account was deleted. Try again.
+    Received:
+      Your account was not deleted. Try again.
+
+      90 |     await confirmWith("hunter2hunter2");
+      91 |
+    > 92 |     expect(screen.getByRole("alert")).toHaveTextContent(message);
+         |                                       ^
+      93 |     expect(http.statusRead).toHaveBeenCalledTimes(2);
+      94 |   });
+      95 |
+
+      at src/features/settings/ui/DeleteAccountSection.outcomes.test.tsx:92:39
+
+  ● Delete account errors › shows what failed (a gateway time-out)
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      We could not confirm that your account was deleted. Try again.
+    Received:
+      Your account was not deleted. Try again.
+
+      90 |     await confirmWith("hunter2hunter2");
+      91 |
+    > 92 |     expect(screen.getByRole("alert")).toHaveTextContent(message);
+         |                                       ^
+      93 |     expect(http.statusRead).toHaveBeenCalledTimes(2);
+      94 |   });
+      95 |
+
+      at src/features/settings/ui/DeleteAccountSection.outcomes.test.tsx:92:39
+
+Test Suites: 1 failed, 2 passed, 3 total
+Tests:       2 failed, 30 passed, 32 total
+Snapshots:   0 total
+Time:        1.702 s
+Ran all test suites matching DeleteAccountSection.

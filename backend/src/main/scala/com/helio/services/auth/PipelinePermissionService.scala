@@ -3,6 +3,7 @@ package com.helio.services.auth
 import com.helio.services.ServiceError
 import com.helio.api.protocols.auth.GrantPermissionRequest
 import com.helio.domain.model._
+import com.helio.infrastructure.persistence.account.AccountClosedException
 import com.helio.infrastructure.persistence.auth.ResourcePermissionRepository
 import org.postgresql.util.PSQLException
 
@@ -50,7 +51,8 @@ final class PipelinePermissionService(
               permissionRepo.insert(permission)
                 .map(created => Right(created))
                 .recover {
-                  case _: PSQLException => Left(ServiceError.Conflict("Permission already exists"))
+                  // HEL-562 D4: a closing account gets the SAME answer as an unknown user.
+                  case _: PSQLException | _: AccountClosedException => Left(ServiceError.Conflict("Permission already exists"))
                 }
           }
     }

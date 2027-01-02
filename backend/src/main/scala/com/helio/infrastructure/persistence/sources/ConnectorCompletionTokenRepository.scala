@@ -3,6 +3,7 @@ package com.helio.infrastructure.persistence.sources
 import com.helio.domain.model.{ConnectorCompletionToken, ConnectorCompletionTokenId, ConnectorId, UserId}
 import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.infrastructure.persistence.DbContext
+import com.helio.infrastructure.persistence.account.LiveAccountGuard
 import slick.jdbc.PostgresProfile.api._
 
 import java.sql.Timestamp
@@ -44,7 +45,9 @@ class ConnectorCompletionTokenRepository(ctx: DbContext, clock: Clock = SystemCl
    *  two live tokens (a fresh Connector with no prior tokens simply supersedes zero rows). Runs
    *  on the app pool (`withUserContext`) -- the caller is always an authenticated owner, whether
    *  minting the first token at Connector-creation time or re-minting (agent re-initiation or the
-   *  owner re-mint endpoint). */
+   *  owner re-mint endpoint).
+   *
+   *  HEL-562 D4: fails with `AccountClosedException`, writing nothing, once the owner has asked to be deleted. */
   def mintSupersedingPrior(connectorId: ConnectorId, userId: UserId, tokenHash: String, expiresAt: Instant): Future[ConnectorCompletionToken] = {
     val now = clock.now()
     val connectorUuid = UUID.fromString(connectorId.value)
@@ -63,7 +66,7 @@ class ConnectorCompletionTokenRepository(ctx: DbContext, clock: Clock = SystemCl
       createdAt    = now
     )
     val action = supersedeAction.andThen(table += row)
-    ctx.withUserContext(userId.value)(action.transactionally).map(_ => rowToDomain(row))
+    ctx.withUserContext(userId.value)(LiveAccountGuard.whenOpen(userId.value)(action).transactionally).map(_ => rowToDomain(row))
   }
 
   /** Anonymous validation lookup -- privileged pool, mirrors

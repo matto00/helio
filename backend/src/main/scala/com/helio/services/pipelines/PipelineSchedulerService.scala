@@ -6,6 +6,7 @@ import com.helio.domain.util.{Clock, CronSchedule, ScheduleCadence}
 import com.helio.services.auth.LoginThrottle
 import com.helio.services.insights.InsightTickPass
 import com.helio.infrastructure.persistence.pipelines.{PipelineAutoRunDebounceRepository, PipelineRepository, PipelineRunGuardRepository, PipelineRunRepository, PipelineScheduleRepository, PipelineStepRepository, TickCandidate}
+import com.helio.services.account.AccountDeletionService
 import com.helio.services.sources.StoredObjectDeletionService
 import com.helio.services.telemetry.ProductEventRollupService
 import org.slf4j.LoggerFactory
@@ -70,7 +71,9 @@ final class PipelineSchedulerService(
     // HEL-499: nullable-optional like the collaborators above -- sweeps expired `login_attempts` rows. Skipped when not wired.
     loginThrottle: LoginThrottle = null,
     // HEL-2258 (D4): told of every enabled live schedule on each tick. Unwired, the tick claims due live ones itself.
-    liveSchedules: LiveScheduleSink = null
+    liveSchedules: LiveScheduleSink = null,
+    // HEL-562: nullable-optional like the collaborators above -- runs one due account deletion per tick.
+    accountDeletionService: AccountDeletionService = null
 )(implicit ec: ExecutionContext) {
 
   require(pipelineStepRepo != null, "PipelineSchedulerService: pipelineStepRepo is required (HEL-1384 fire-time config gate)")
@@ -205,6 +208,14 @@ final class PipelineSchedulerService(
       val _ = Future.delegate(storedObjectDeletionService.runPass()).recover { case ex =>
         log.error("PipelineSchedulerService: stored-object deletion drain failed", ex)
         0
+      }
+    }
+    // HEL-562: account deletion. STARTED, not awaited, like the drain above; the service never fails, claims at most one
+    // job per pass and works on up to `AccountDeletionService.MaxConcurrentJobs` at a time in this process.
+    if (accountDeletionService != null) {
+      val _ = Future.delegate(accountDeletionService.runPass()).recover { case ex =>
+        log.error("PipelineSchedulerService: account deletion pass failed", ex)
+        false
       }
     }
     // HEL-1743 D5: insight renders (`daily` at 06:00 UTC, and the `on_run` catch-up). STARTED, not awaited, exactly like

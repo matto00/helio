@@ -353,7 +353,7 @@ private[api] final class ApiRoutesTree(
                   // HEL-1578: GET /api/home-summary. Mounted unconditionally: it needs only `dbContext`, which is required.
                   new HomeSummaryRoutes(homeSummaryService, authenticatedUser).routes,
                   // HEL-663 / HEL-2043: the assistant's conversation, proposal-outcome and model routes (AssistantRouteGroup).
-                  assistantRoutes.routes(authenticatedUser),
+                  assistantRoutes.routes(authenticatedUser) ~ accountDeletion.routes(authenticatedUser), // HEL-562: /api/account/deletion.
                   // HEL-371: WorkspaceRoutes takes the teardown service as an Option (its own
                   // optionality is unchanged by this ticket) and gates only its `.../teardown`
                   // sub-route on it (design.md D2).

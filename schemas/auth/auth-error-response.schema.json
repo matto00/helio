@@ -27,7 +27,11 @@
         "RESET_LINK_USED",
         "RESET_LINK_INVALID",
         "FEATURE_OFF",
-        "SIGN_IN_UNAVAILABLE"
+        "SIGN_IN_UNAVAILABLE",
+        "SIGN_IN_INTERRUPTED",
+        "CONFIRMATION_FAILED",
+        "RECENT_SIGN_IN_REQUIRED",
+        "LAST_OWNER"
       ]
     }
   },

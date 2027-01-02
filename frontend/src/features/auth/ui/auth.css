@@ -199,6 +199,17 @@
   font-size: var(--text-sm);
 }
 
+/* HEL-562: a plain fact about what just happened (account deleted), not an error. */
+.auth-notice {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-3);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-soft);
+  color: var(--app-text);
+  font-size: var(--text-sm);
+}
+
 .auth-footer {
   margin-top: var(--space-6);
   text-align: center;

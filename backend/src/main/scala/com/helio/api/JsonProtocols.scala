@@ -95,6 +95,7 @@ trait JsonProtocols
     extends ResourceProtocol
     with AuthProtocol
     with MfaProtocol
+    with AccountDeletionProtocol
     with ApiTokenProtocol
     with McpRefreshFamilyProtocol
     with PanelProtocol

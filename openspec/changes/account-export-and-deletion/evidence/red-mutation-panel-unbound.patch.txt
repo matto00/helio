@@ -1,0 +1,5 @@
+diff --git a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountSharedRowsRepository.scala b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountSharedRowsRepository.scala
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountSharedRowsRepository.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountSharedRowsRepository.scala
+@@ -22,0 +23 @@
++        _ <- sqlu"UPDATE panels SET kind = 'text', output_id = NULL WHERE owner_id = $uid::uuid AND kind = 'output'"

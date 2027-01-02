@@ -3,6 +3,7 @@ package com.helio.api.routes.auth
 import com.helio.api._
 import com.helio.services.auth.UserTierConfig
 import com.helio.testkit.HelioRouteTest
+import com.helio.testsupport.AuditRowAssertions
 import org.apache.pekko.http.scaladsl.server.Directives
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -18,7 +19,8 @@ class GoogleOAuthRefusalRoutesSpec
     with HelioRouteTest
     with Directives
     with JsonProtocols
-    with GoogleOAuthRoutesSupport {
+    with GoogleOAuthRoutesSupport
+    with AuditRowAssertions {
 
   private def code(body: String): String    = body.parseJson.asJsObject.fields("code").convertTo[String]
   private def users(where: String): Int     = sqlCount(sql"SELECT count(*) FROM users WHERE #$where")
@@ -106,29 +108,25 @@ class GoogleOAuthRefusalRoutesSpec
 
   "a refused Google sign-in (HEL-1856 audit)" should {
 
-    "write exactly one auth.login.failed row with {identifier, reason}, a null actor and no token or sub" in {
+    "write exactly one auth.login.failed row with {reason}, a null actor and no address, token or sub" in {
       cleanDb()
       await(db.run(sqlu"INSERT INTO users (id, email, password_hash) VALUES (gen_random_uuid(), 'audit-shared@example.test', 'hash-x')"))
       val service = makeAuthService(withAudit = true)
       val noEmail = googleProfileFormat.read(JsObject("sub" -> JsString("sub-audit-noemail"), "email_verified" -> JsBoolean(true)))
       val cases = Seq(
-        (stubProfile("sub-audit-unv", "audit-unv@example.test", Some(JsBoolean(false))), "audit-unv@example.test", "GOOGLE_EMAIL_UNVERIFIED"),
-        (noEmail, "", "GOOGLE_EMAIL_UNVERIFIED"),
-        (stubProfile("sub-audit-pw", "Audit-Shared@Example.test", Some(JsBoolean(true))), "audit-shared@example.test", "EMAIL_REGISTERED_WITH_PASSWORD")
+        (stubProfile("sub-audit-unv", "audit-unv@example.test", Some(JsBoolean(false))), Some("audit-unv@example.test"), "GOOGLE_EMAIL_UNVERIFIED"),
+        (noEmail, None, "GOOGLE_EMAIL_UNVERIFIED"),
+        (stubProfile("sub-audit-pw", "Audit-Shared@Example.test", Some(JsBoolean(true))), Some("Audit-Shared@Example.test"), "EMAIL_REGISTERED_WITH_PASSWORD")
       )
-      cases.foreach { case (profile, identifier, reason) =>
+      cases.foreach { case (profile, address, reason) =>
         val before = allAuditRows().size
-        googleCallback(profile, service)._1 should (be(403) or be(409))
-        val deadline = System.nanoTime() + 3000000000L
-        while (allAuditRows().size == before && System.nanoTime() < deadline) Thread.sleep(25)
-        Thread.sleep(150)
+        val written = auditRowsWrittenBy(db, 1)(googleCallback(profile, service)._1 should (be(403) or be(409)))
         val fresh = allAuditRows()
-        withClue(s"$reason / '$identifier': ")(fresh.size shouldBe (before + 1))
-        val row = fresh.filter(r => r.action == "auth.login.failed" && r.metadata.asJsObject.fields.get("identifier").contains(JsString(identifier)) &&
-          r.metadata.asJsObject.fields.get("reason").contains(JsString(reason))).last
-        row.actorUserId shouldBe None
-        row.metadata.asJsObject.fields.keySet shouldBe Set("identifier", "reason")
-        row.metadata.compactPrint should not include "sub-audit"
+        withClue(s"$reason / $address: ")(fresh.size shouldBe (before + 1))
+        written.map(outcome) shouldBe Vector(s"auth.login.failed $reason -")
+        written.head.fields("actor_user_id") shouldBe JsNull
+        written.head.compactPrint should not include "sub-audit"
+        address.foreach(holdNothingOfAddress(written, _))
       }
       allAuditRows().filter(r => r.action == "auth.register" || r.action == "auth.login").size shouldBe 0
     }

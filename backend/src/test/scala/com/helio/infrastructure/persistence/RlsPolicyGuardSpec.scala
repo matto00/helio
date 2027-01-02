@@ -176,6 +176,8 @@ class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     "login_attempts" -> Some(Set("login_attempts_deny_all")),
     // V160 — email_link_tokens, deny-all (written before/without a user identity; privileged pool only) (HEL-1715)
     "email_link_tokens" -> Some(Set("email_link_tokens_deny_all")),
+    // V182 — account_deletions, deny-all (the deletion job runs on the privileged pool only) (HEL-562)
+    "account_deletions" -> Some(Set("account_deletions_deny_all")),
     // V106 — dataset_rows, indirect owner via data_source_id -> data_sources.owner_id (HEL-1074)
     "dataset_rows" -> None,
     // V170 — webhook deliveries and ingest tokens, indirect owner via data_source_id (HEL-604)

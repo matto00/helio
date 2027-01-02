@@ -15,6 +15,8 @@ import com.helio.domain.engine.InProcessPipelineEngine
 import com.helio.services.sources.{ContentSourceSupport, WebhookIngestSettings}
 import com.helio.services.pipelines.draftpreview.{DraftPreviewConfig, DraftPreviewService}
 import com.helio.services.insights.InsightRenderService
+import com.helio.services.account.AccountDeletionService
+import scala.concurrent.Future
 import com.helio.services.pipelines.{AutoRunTriggerService, PipelineRunGuardConfig}
 import com.helio.services.ratelimit.{RateLimitConfig, TopologyLog}
 import com.helio.spark.PipelineRunCache
@@ -264,6 +266,10 @@ final class ApiRoutes(
 
   // HEL-2257: `Main` arms the background validation timer over this.
   val twitchValidationPass: TwitchValidationPass = pipelines.twitch.validationPass
+
+  // HEL-562: `Main` runs the deletion job on the scheduler tick; a spec passes its own clock.
+  def accountDeletionJob(clock: Clock = SystemClock, afterStep: String => Future[Unit] = _ => Future.unit): AccountDeletionService =
+    services.accountDeletion.job(clock, afterStep)
 
   // Evaluated last, exactly as the old `val routes` was the last val of the class body.
   val routes: Route = new ApiRoutesTree(

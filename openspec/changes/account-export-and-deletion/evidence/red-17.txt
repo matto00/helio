@@ -1,0 +1,1216 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/account-export-and-deletion/HEL-562/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/account-export-and-deletion/HEL-562/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 5 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/account-export-and-deletion/HEL-562/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+11:36:35,671 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+11:36:35,672 |-INFO in ch.qos.logback.classic.util.ContextInitializer@422b62b6 - No custom configurators were discovered as a service.
+11:36:35,672 |-INFO in ch.qos.logback.classic.util.ContextInitializer@422b62b6 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:36:35,673 |-INFO in ch.qos.logback.classic.util.ContextInitializer@422b62b6 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:36:35,675 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+11:36:35,677 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/account-export-and-deletion/HEL-562/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+11:36:35,717 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+11:36:35,719 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@53407a2a - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+11:36:35,720 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+11:36:35,723 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+11:36:35,724 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@53407a2a - value "plain" substituted for "${LOG_APPENDER}"
+11:36:35,724 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+11:36:35,725 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+11:36:35,725 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+11:36:35,729 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+11:36:35,744 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+11:36:35,744 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+11:36:35,744 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+11:36:35,744 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@53407a2a - value "INFO" substituted for "${LOG_LEVEL}"
+11:36:35,745 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+11:36:35,745 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@53407a2a - value "plain" substituted for "${LOG_APPENDER}"
+11:36:35,745 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+11:36:35,745 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@127872c5 - End of configuration.
+11:36:35,745 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@70935416 - Registering current configuration as safe fallback point
+11:36:35,748 |-INFO in ch.qos.logback.classic.util.ContextInitializer@422b62b6 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 73 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+11:36:35.751 INFO  [com-helio-api-routes-auth-GoogleOAuthRefusalRoutesSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] GoogleOAuthRefusalRoutesSpec:
+11:36:36.566 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+11:36:36.581 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+11:36:36.583 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+11:36:36.614 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+11:36:36.622 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+11:36:36.623 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+11:36:36.623 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:36.623 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+11:36:36.623 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+11:36:36.623 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:36.623 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+11:36:36.623 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:36.623 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epgprep7361385866091004273 ... ok
+11:36:36.623 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+11:36:36.623 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+11:36:36.631 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+11:36:36.643 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+11:36:36.650 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+11:36:36.650 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+11:36:36.722 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+11:36:36.991 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+11:36:36.997 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+11:36:36.997 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:36.997 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+11:36:36.997 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:36.997 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epgprep7361385866091004273 -l logfile start
+11:36:36.997 INFO  [initdb:pid(3936734)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:36.997 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - d16e5ddd-9f83-4c77-9a1a-e0e359ea3fd6 initdb completed in 00:00:00.382
+11:36:37.002 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - d16e5ddd-9f83-4c77-9a1a-e0e359ea3fd6 postmaster started as Process[pid=3937451, exitValue="not exited"] on port 43449.  Waiting up to PT10S for server startup to finish.
+11:36:37.024 INFO  [postgres:pid(3937451)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2027-01-01 11:36:37.024 PST [3937469] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+11:36:37.024 INFO  [postgres:pid(3937451)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:37.024 PST [3937469] LOG:  listening on IPv6 address "::1", port 43449
+11:36:37.024 INFO  [postgres:pid(3937451)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:37.024 PST [3937469] LOG:  listening on IPv4 address "127.0.0.1", port 43449
+11:36:37.024 INFO  [postgres:pid(3937451)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:37.024 PST [3937469] LOG:  listening on Unix socket "/tmp/.s.PGSQL.43449"
+11:36:37.026 INFO  [postgres:pid(3937451)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:37.026 PST [3937486] LOG:  database system was shut down at 2027-01-01 11:36:36 PST
+11:36:37.028 INFO  [postgres:pid(3937451)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:37.028 PST [3937469] LOG:  database system is ready to accept connections
+11:36:37.108 INFO  [postgres:pid(3937451)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+11:36:37.108 INFO  [postgres:pid(3937451)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+11:36:37.156 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - d16e5ddd-9f83-4c77-9a1a-e0e359ea3fd6 postmaster startup finished in 00:00:00.156
+11:36:37.282 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:43449/postgres?user=postgres (PostgreSQL 14.10)
+11:36:37.355 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+11:36:37.359 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 174 migrations (execution time 00:00.041s)
+11:36:37.368 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+11:36:37.393 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+11:36:37.398 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+11:36:37.408 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+11:36:37.414 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+11:36:37.420 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+11:36:37.430 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+11:36:37.434 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+11:36:37.440 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+11:36:37.446 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+11:36:37.451 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+11:36:37.457 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+11:36:37.463 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+11:36:37.470 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+11:36:37.474 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+11:36:37.478 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+11:36:37.481 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+11:36:37.485 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+11:36:37.491 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+11:36:37.495 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+11:36:37.500 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+11:36:37.503 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+11:36:37.510 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+11:36:37.514 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+11:36:37.520 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+11:36:37.525 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+11:36:37.530 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+11:36:37.535 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+11:36:37.539 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+11:36:37.544 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+11:36:37.549 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+11:36:37.554 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+11:36:37.558 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+11:36:37.562 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+11:36:37.569 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+11:36:37.584 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+11:36:37.591 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+11:36:37.601 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+11:36:37.610 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+11:36:37.616 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+11:36:37.621 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+11:36:37.624 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+11:36:37.633 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+11:36:37.640 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+11:36:37.648 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+11:36:37.654 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+11:36:37.657 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+11:36:37.660 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+11:36:37.664 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+11:36:37.671 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+11:36:37.674 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+11:36:37.677 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+11:36:37.680 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+11:36:37.684 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+11:36:37.687 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+11:36:37.690 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+11:36:37.693 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+11:36:37.697 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+11:36:37.701 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+11:36:37.704 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+11:36:37.707 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+11:36:37.711 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+11:36:37.716 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+11:36:37.725 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+11:36:37.733 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+11:36:37.740 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+11:36:37.744 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+11:36:37.747 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+11:36:37.751 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+11:36:37.754 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+11:36:37.757 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+11:36:37.760 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+11:36:37.763 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+11:36:37.767 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+11:36:37.770 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+11:36:37.773 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+11:36:37.778 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+11:36:37.781 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+11:36:37.785 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+11:36:37.789 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+11:36:37.794 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+11:36:37.797 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+11:36:37.802 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+11:36:37.807 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+11:36:37.812 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+11:36:37.816 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+11:36:37.819 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+11:36:37.824 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+11:36:37.826 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+11:36:37.828 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+11:36:37.830 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+11:36:37.836 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+11:36:37.843 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+11:36:37.849 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+11:36:37.857 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+11:36:37.862 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+11:36:37.875 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+11:36:37.908 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+11:36:37.912 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+11:36:37.915 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+11:36:37.920 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+11:36:37.933 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+11:36:37.936 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+11:36:37.940 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+11:36:37.944 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+11:36:37.947 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+11:36:37.951 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+11:36:37.954 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+11:36:37.958 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+11:36:37.964 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+11:36:37.966 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+11:36:37.969 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+11:36:37.972 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+11:36:37.976 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+11:36:37.978 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+11:36:37.981 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+11:36:37.990 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+11:36:37.994 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+11:36:38.000 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+11:36:38.010 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+11:36:38.013 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+11:36:38.017 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+11:36:38.021 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+11:36:38.025 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+11:36:38.029 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+11:36:38.029 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+11:36:38.037 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+11:36:38.041 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+11:36:38.044 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+11:36:38.049 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+11:36:38.052 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+11:36:38.054 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+11:36:38.057 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+11:36:38.062 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+11:36:38.068 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+11:36:38.072 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+11:36:38.078 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+11:36:38.085 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+11:36:38.088 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+11:36:38.093 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+11:36:38.099 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+11:36:38.103 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+11:36:38.110 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+11:36:38.112 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+11:36:38.115 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+11:36:38.118 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+11:36:38.121 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+11:36:38.123 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+11:36:38.128 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+11:36:38.134 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+11:36:38.137 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+11:36:38.142 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+11:36:38.146 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+11:36:38.150 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+11:36:38.154 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+11:36:38.157 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+11:36:38.162 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+11:36:38.164 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+11:36:38.167 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+11:36:38.169 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+11:36:38.171 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+11:36:38.174 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+11:36:38.180 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+11:36:38.184 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+11:36:38.186 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+11:36:38.191 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+11:36:38.196 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+11:36:38.198 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+11:36:38.200 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+11:36:38.202 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+11:36:38.209 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "171 - add twitch source"
+11:36:38.218 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "172 - webhook incremental sync"
+11:36:38.222 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "173 - add webhook signing secrets"
+11:36:38.227 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "174 - delete unread node snapshots"
+11:36:38.232 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "175 - add snowflake source type"
+11:36:38.234 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "176 - webhook row keys"
+11:36:38.240 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "177 - add connector oauth sign in"
+11:36:38.249 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "178 - node snapshot versions"
+11:36:38.253 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "179 - live pipeline schedules"
+11:36:38.259 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "180 - sql source sync state"
+11:36:38.262 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "181 - alert inbox entries"
+11:36:38.266 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "182 - add account deletions"
+11:36:38.272 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 174 migrations to schema "public", now at version v182 (execution time 00:00.362s)
+11:36:38.276 INFO  [postgres:pid(3937451)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:38.276 PST [3937469] LOG:  received fast shutdown request
+11:36:38.276 INFO  [postgres:pid(3937451)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:38.276 PST [3937469] LOG:  aborting any active transactions
+11:36:38.277 INFO  [postgres:pid(3937451)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:38.277 PST [3937469] LOG:  background worker "logical replication launcher" (PID 3937494) exited with exit code 1
+11:36:38.377 INFO  [pg_ctl:pid(3939876)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+11:36:38.377 INFO  [pg_ctl:pid(3939876)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+11:36:38.377 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - d16e5ddd-9f83-4c77-9a1a-e0e359ea3fd6 shut down postmaster in 00:00:00.102
+11:36:38.377 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/epgprep7361385866091004273
+11:36:38.439 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 782bdac1-8eb8-4777-b2da-256cadb82928 postmaster started as Process[pid=3940261, exitValue="not exited"] on port 36601.  Waiting up to PT10S for server startup to finish.
+11:36:38.455 INFO  [postgres:pid(3940261)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2027-01-01 11:36:38.455 PST [3940272] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+11:36:38.455 INFO  [postgres:pid(3940261)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:38.455 PST [3940272] LOG:  listening on IPv6 address "::1", port 36601
+11:36:38.455 INFO  [postgres:pid(3940261)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:38.455 PST [3940272] LOG:  listening on IPv4 address "127.0.0.1", port 36601
+11:36:38.455 INFO  [postgres:pid(3940261)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:38.455 PST [3940272] LOG:  listening on Unix socket "/tmp/.s.PGSQL.36601"
+11:36:38.456 INFO  [postgres:pid(3940261)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:38.456 PST [3940305] LOG:  database system was shut down at 2027-01-01 11:36:38 PST
+11:36:38.458 INFO  [postgres:pid(3940261)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:38.458 PST [3940272] LOG:  database system is ready to accept connections
+11:36:38.543 INFO  [postgres:pid(3940261)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+11:36:38.543 INFO  [postgres:pid(3940261)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+11:36:38.545 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 782bdac1-8eb8-4777-b2da-256cadb82928 postmaster startup finished in 00:00:00.107
+11:36:38.573 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:36601/postgres?user=postgres (PostgreSQL 14.10)
+11:36:38.598 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 174 migrations (execution time 00:00.019s)
+11:36:38.605 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": 182
+11:36:38.605 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+[info] an unverified or email-less Google sign-in
+[info] - should be refused with 403 GOOGLE_EMAIL_UNVERIFIED for a NEW user, with no cookie, no user row and no session
+[info] - should be refused when the email_verified claim is absent
+[info] - should be refused when the profile has no email, and never creates a synthetic google:<sub>@helio.invalid row
+[info] - should be refused for a RETURNING google_id user, leaving avatar_url and tier unchanged and issuing no session
+[info] a verified Google sign-in for an email another account holds
+[info] - should be refused 409 EMAIL_REGISTERED_WITH_PASSWORD for a password account (case-variant email), writing nothing
+[info] - should be refused 409 EMAIL_REGISTERED_WITH_OTHER_GOOGLE when another google_id holds the email, leaving that row unchanged
+[info] a refused Google sign-in (HEL-1856 audit)
+[info] - should write exactly one auth.login.failed row with {reason}, a null actor and no address, token or sub *** FAILED ***
+[info]   TreeSet("identifier") was not empty (AuditRowAssertions.scala:47)
+11:36:39.996 INFO  [postgres:pid(3940261)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:39.995 PST [3940272] LOG:  received fast shutdown request
+11:36:39.997 INFO  [postgres:pid(3940261)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:39.995 PST [3940272] LOG:  aborting any active transactions
+11:36:40.096 INFO  [pg_ctl:pid(3944066)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+11:36:40.097 INFO  [pg_ctl:pid(3944066)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+11:36:40.097 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 782bdac1-8eb8-4777-b2da-256cadb82928 shut down postmaster in 00:00:00.103
+11:36:40.144 INFO  [com-helio-api-routes-auth-GoogleOAuthRefusalRoutesSpec-pekko.actor.default-dispatcher-5] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+11:36:40.177 INFO  [com-helio-api-account-AccountDeletionAccessSpec-pekko.actor.default-dispatcher-6] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] AccountDeletionAccessSpec:
+11:36:40.201 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+11:36:40.201 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+11:36:40.201 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:40.201 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+11:36:40.201 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+11:36:40.201 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:40.201 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+11:36:40.201 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:40.201 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg14463536422107184956 ... ok
+11:36:40.201 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+11:36:40.201 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+11:36:40.209 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+11:36:40.220 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+11:36:40.226 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+11:36:40.227 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+11:36:40.293 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+11:36:40.524 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+11:36:40.529 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+11:36:40.529 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:40.529 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+11:36:40.529 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:40.529 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg14463536422107184956 -l logfile start
+11:36:40.529 INFO  [initdb:pid(3944474)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:40.530 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - c8539a26-eea5-4224-9926-94e02529a709 initdb completed in 00:00:00.335
+11:36:40.531 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - c8539a26-eea5-4224-9926-94e02529a709 postmaster started as Process[pid=3945464, exitValue="not exited"] on port 36349.  Waiting up to PT10S for server startup to finish.
+11:36:40.552 INFO  [postgres:pid(3945464)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2027-01-01 11:36:40.551 PST [3945488] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+11:36:40.552 INFO  [postgres:pid(3945464)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:40.552 PST [3945488] LOG:  listening on IPv6 address "::1", port 36349
+11:36:40.552 INFO  [postgres:pid(3945464)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:40.552 PST [3945488] LOG:  listening on IPv4 address "127.0.0.1", port 36349
+11:36:40.552 INFO  [postgres:pid(3945464)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:40.552 PST [3945488] LOG:  listening on Unix socket "/tmp/.s.PGSQL.36349"
+11:36:40.553 INFO  [postgres:pid(3945464)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:40.553 PST [3945530] LOG:  database system was shut down at 2027-01-01 11:36:40 PST
+11:36:40.555 INFO  [postgres:pid(3945464)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:40.555 PST [3945488] LOG:  database system is ready to accept connections
+11:36:40.636 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - c8539a26-eea5-4224-9926-94e02529a709 postmaster startup finished in 00:00:00.106
+11:36:40.637 INFO  [postgres:pid(3945464)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+11:36:40.637 INFO  [postgres:pid(3945464)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+11:36:40.660 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:36349/postgres?user=helio_owner_test (PostgreSQL 14.10)
+11:36:40.674 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+11:36:40.675 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 174 migrations (execution time 00:00.010s)
+11:36:40.678 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+11:36:40.687 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+11:36:40.688 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+11:36:40.693 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+11:36:40.696 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+11:36:40.699 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+11:36:40.704 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+11:36:40.707 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+11:36:40.710 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+11:36:40.713 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+11:36:40.716 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+11:36:40.719 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+11:36:40.723 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+11:36:40.727 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+11:36:40.730 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+11:36:40.733 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+11:36:40.735 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+11:36:40.738 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+11:36:40.742 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+11:36:40.747 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+11:36:40.750 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+11:36:40.752 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+11:36:40.754 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+11:36:40.757 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+11:36:40.760 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+11:36:40.763 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+11:36:40.767 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+11:36:40.769 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+11:36:40.772 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+11:36:40.774 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+11:36:40.777 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+11:36:40.780 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+11:36:40.783 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+11:36:40.785 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+11:36:40.788 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+11:36:40.796 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+11:36:40.798 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: role "helio_owner_test" is already a member of role "helio_privileged"
+11:36:40.801 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+11:36:40.807 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+11:36:40.814 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+11:36:40.818 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+11:36:40.823 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+11:36:40.824 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+11:36:40.829 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+11:36:40.833 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+11:36:40.836 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+11:36:40.841 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+11:36:40.843 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+11:36:40.845 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+11:36:40.849 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+11:36:40.853 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+11:36:40.856 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+11:36:40.858 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+11:36:40.861 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+11:36:40.863 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+11:36:40.866 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+11:36:40.868 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+11:36:40.870 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+11:36:40.873 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+11:36:40.876 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+11:36:40.878 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+11:36:40.880 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+11:36:40.882 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+11:36:40.884 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+11:36:40.890 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+11:36:40.895 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+11:36:40.898 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+11:36:40.901 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+11:36:40.904 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+11:36:40.906 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+11:36:40.909 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+11:36:40.911 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+11:36:40.913 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+11:36:40.915 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+11:36:40.918 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+11:36:40.920 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+11:36:40.922 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+11:36:40.926 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+11:36:40.929 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+11:36:40.934 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+11:36:40.938 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+11:36:40.951 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+11:36:40.953 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+11:36:40.959 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+11:36:40.965 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+11:36:40.971 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+11:36:40.975 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+11:36:40.978 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+11:36:40.982 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+11:36:40.984 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+11:36:40.986 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+11:36:40.988 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+11:36:40.991 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+11:36:40.998 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+11:36:41.002 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+11:36:41.009 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+11:36:41.012 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+11:36:41.024 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+11:36:41.056 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+11:36:41.059 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+11:36:41.061 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+11:36:41.066 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+11:36:41.079 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+11:36:41.083 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+11:36:41.086 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+11:36:41.090 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+11:36:41.093 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+11:36:41.100 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+11:36:41.102 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+11:36:41.107 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+11:36:41.113 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+11:36:41.116 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+11:36:41.118 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+11:36:41.121 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+11:36:41.125 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+11:36:41.127 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+11:36:41.129 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+11:36:41.137 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+11:36:41.140 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+11:36:41.144 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+11:36:41.149 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+11:36:41.151 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+11:36:41.155 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+11:36:41.157 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+11:36:41.160 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+11:36:41.162 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+11:36:41.162 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+11:36:41.166 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+11:36:41.168 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+11:36:41.171 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+11:36:41.175 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+11:36:41.177 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+11:36:41.179 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+11:36:41.182 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+11:36:41.184 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+11:36:41.186 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+11:36:41.191 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+11:36:41.197 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+11:36:41.201 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+11:36:41.203 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+11:36:41.209 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+11:36:41.219 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+11:36:41.222 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+11:36:41.230 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+11:36:41.232 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+11:36:41.234 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+11:36:41.237 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+11:36:41.239 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+11:36:41.242 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+11:36:41.246 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+11:36:41.254 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+11:36:41.257 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+11:36:41.263 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+11:36:41.267 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+11:36:41.272 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+11:36:41.275 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+11:36:41.278 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+11:36:41.281 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+11:36:41.292 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+11:36:41.300 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+11:36:41.305 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+11:36:41.308 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+11:36:41.312 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+11:36:41.320 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+11:36:41.324 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+11:36:41.327 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+11:36:41.332 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+11:36:41.338 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+11:36:41.342 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+11:36:41.344 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+11:36:41.347 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+11:36:41.355 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "171 - add twitch source"
+11:36:41.362 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "172 - webhook incremental sync"
+11:36:41.367 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "173 - add webhook signing secrets"
+11:36:41.371 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "174 - delete unread node snapshots"
+11:36:41.375 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "175 - add snowflake source type"
+11:36:41.377 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "176 - webhook row keys"
+11:36:41.382 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "177 - add connector oauth sign in"
+11:36:41.389 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "178 - node snapshot versions"
+11:36:41.394 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "179 - live pipeline schedules"
+11:36:41.400 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "180 - sql source sync state"
+11:36:41.403 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "181 - alert inbox entries"
+11:36:41.407 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "182 - add account deletions"
+11:36:41.410 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 174 migrations to schema "public", now at version v182 (execution time 00:00.292s)
+11:36:41.415 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+11:36:41.424 INFO  [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@422159d7
+11:36:41.424 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+11:36:41.425 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+11:36:41.428 INFO  [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@c89c2b3
+11:36:41.428 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+11:36:41.529 WARN  [pool-1-thread-1] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:41.529 WARN  [pool-1-thread-1] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:41.714 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:41.718 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:41.761 WARN  [pool-1-thread-1] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:41.785 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:41.786 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:41.786 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:41.787 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] The account deletion request
+[info] - should refuse a token, a missing CSRF header and a wrong or over-long password, changing nothing
+[info] - should end every session and token at once, and free the address for a new account
+11:36:46.688 WARN  [com-helio-api-account-AccountDeletionAccessSpec-pekko.actor.default-dispatcher-7] c.helio.services.auth.LoginThrottle - Sign-in lockout started for l***@hel562.test after 5 failed attempts
+[info] - should count failures toward the sign-in lockout, which then refuses the right password too *** FAILED ***
+[info]   TreeSet("identifier") was not empty (AuditRowAssertions.scala:47)
+[info] - should ask for a second factor as well, without using up a backup code on a wrong password
+[info] - should ask an account without a password for a sign-in of the last 10 minutes
+[info] - should refuse the only owner, and let exactly one of two owners who ask together go
+11:36:49.491 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+11:36:49.493 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+11:36:49.494 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
+11:36:49.494 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
+11:36:49.496 INFO  [postgres:pid(3945464)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:49.496 PST [3945488] LOG:  received fast shutdown request
+11:36:49.496 INFO  [postgres:pid(3945464)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:49.496 PST [3945488] LOG:  aborting any active transactions
+11:36:49.596 INFO  [pg_ctl:pid(3965352)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+11:36:49.596 INFO  [pg_ctl:pid(3965352)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+11:36:49.597 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - c8539a26-eea5-4224-9926-94e02529a709 shut down postmaster in 00:00:00.101
+11:36:49.630 INFO  [com-helio-api-account-AccountDeletionAccessSpec-pekko.actor.default-dispatcher-7] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+11:36:49.656 INFO  [com-helio-api-AuditMutationInstrumentationSpec-pekko.actor.default-dispatcher-6] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] AuditMutationInstrumentationSpec:
+11:36:49.723 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 02c18fe1-6597-4e1f-b723-5df087ace4a0 postmaster started as Process[pid=3965751, exitValue="not exited"] on port 37533.  Waiting up to PT10S for server startup to finish.
+11:36:49.739 INFO  [postgres:pid(3965751)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2027-01-01 11:36:49.739 PST [3965757] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+11:36:49.740 INFO  [postgres:pid(3965751)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:49.740 PST [3965757] LOG:  listening on IPv6 address "::1", port 37533
+11:36:49.740 INFO  [postgres:pid(3965751)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:49.740 PST [3965757] LOG:  listening on IPv4 address "127.0.0.1", port 37533
+11:36:49.740 INFO  [postgres:pid(3965751)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:49.740 PST [3965757] LOG:  listening on Unix socket "/tmp/.s.PGSQL.37533"
+11:36:49.741 INFO  [postgres:pid(3965751)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:49.741 PST [3965773] LOG:  database system was shut down at 2027-01-01 11:36:38 PST
+11:36:49.742 INFO  [postgres:pid(3965751)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:49.742 PST [3965757] LOG:  database system is ready to accept connections
+11:36:49.827 INFO  [postgres:pid(3965751)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+11:36:49.827 INFO  [postgres:pid(3965751)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+11:36:49.828 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 02c18fe1-6597-4e1f-b723-5df087ace4a0 postmaster startup finished in 00:00:00.106
+11:36:49.846 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:37533/postgres?user=postgres (PostgreSQL 14.10)
+11:36:49.860 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 174 migrations (execution time 00:00.010s)
+11:36:49.867 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": 182
+11:36:49.867 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+[info] dashboard mutations
+11:36:49.926 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:49.926 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:49.933 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:49.934 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:49.934 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:49.936 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:49.936 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:49.936 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:49.936 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should write exactly one dashboard.create audit row on POST /api/dashboards
+11:36:50.079 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:50.080 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:50.090 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.090 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.090 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:50.092 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.092 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.092 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.092 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.168 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:50.168 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:50.177 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.177 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.177 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:50.179 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.179 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.179 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.179 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.301 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:50.301 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:50.311 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.311 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.312 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:50.314 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.314 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.314 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.314 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.393 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:50.393 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:50.410 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.411 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.412 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:50.414 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.414 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.414 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.414 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should write exactly one dashboard.delete audit row, not one per cascaded panel
+11:36:50.575 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:50.575 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:50.582 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.583 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.583 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:50.584 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.584 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.584 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.584 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.646 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:50.646 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:50.653 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.653 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.654 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:50.655 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.655 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.655 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.655 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.728 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:50.728 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:50.738 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.738 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.739 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:50.740 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.740 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.740 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.740 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should write exactly one dashboard.duplicate audit row, not one per copied panel
+[info] panel mutations
+11:36:50.855 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:50.855 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:50.861 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.861 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.862 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:50.863 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.863 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.863 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.864 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.940 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:50.940 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:50.948 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.949 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.949 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:50.950 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.950 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.950 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:50.950 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should write exactly one panel.create audit row on POST /api/panels
+11:36:51.067 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:51.067 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:51.076 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.076 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.077 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:51.078 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.078 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.078 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.078 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.138 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:51.138 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:51.149 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.149 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.150 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:51.152 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.152 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.152 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.152 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.220 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:51.220 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:51.228 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.228 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.229 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:51.230 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.230 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.230 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.230 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should write exactly one panel.delete audit row on DELETE /api/panels/:id
+[info] auth events
+11:36:51.414 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:51.414 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:51.420 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.420 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.420 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:51.421 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.421 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.421 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.421 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should write exactly one auth.register row on successful registration
+11:36:51.665 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:51.665 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:51.671 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.671 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.671 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:51.672 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.672 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.672 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.672 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.873 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:51.873 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:51.879 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.879 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.879 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:51.880 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.880 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.880 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:51.880 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should write exactly one auth.login row on successful login
+11:36:52.126 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:52.126 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:52.133 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:52.133 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:52.134 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:52.135 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:52.135 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:52.135 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:52.135 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:52.341 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:52.341 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:52.352 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:52.353 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:52.353 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:52.355 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:52.355 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:52.355 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:52.355 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should write an auth.login.failed row with no plaintext password/secret in metadata, and no actor *** FAILED ***
+[info]   Vector() had size 0 instead of expected size 1 (AuditMutationInstrumentationSpec.scala:223)
+[info] audit write failure isolation
+11:36:54.604 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:54.604 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:54.613 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:54.613 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:54.613 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:54.614 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:54.614 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:54.614 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:54.614 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:54.677 ERROR [com-helio-api-AuditMutationInstrumentationSpec-pekko.actor.default-dispatcher-6] c.helio.services.audit.AuditService - audit event append failed: source=ui action=dashboard.create resourceType=dashboard resourceId=015d1c37-e21d-4926-a60b-cb2016d5030a
+java.lang.RuntimeException: HEL-477 test: simulated audit append failure
+	at com.helio.api.AuditMutationInstrumentationSpec$$anon$1.append(AuditMutationInstrumentationSpec.scala:242)
+	at com.helio.services.audit.AuditService.$anonfun$record$1(AuditService.scala:47)
+	at scala.concurrent.Future$.$anonfun$apply$1(Future.scala:687)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:467)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should never fail the underlying mutation when the audit repository's append fails
+[info] WorkspaceTeardownService audit instrumentation (HEL-838)
+11:36:54.722 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:54.722 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:54.728 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:54.728 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:54.729 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:54.730 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:54.730 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:54.730 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:54.730 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:54.822 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:54.823 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:54.829 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:54.830 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:54.830 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:54.831 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:54.831 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:54.831 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:54.831 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should write exactly one workspace.teardown audit row on a committed teardown, with correct resourceId, actor id, tokenId, source and deletion-count metadata (task 2.1, AC 1/2)
+11:36:55.019 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:55.019 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:55.024 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.025 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.025 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:55.026 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.026 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.026 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.026 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should write exactly one workspace.teardown audit row for a committed teardown of a tag matching zero resources, with all-zero deletion counts (task 2.1, spec scenario)
+11:36:55.173 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:55.173 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:55.178 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.178 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.179 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:55.180 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.180 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.180 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.180 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.243 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:55.244 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:55.250 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.250 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.251 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:55.252 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.252 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.252 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.252 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.323 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:55.323 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:55.329 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.329 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.329 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:55.330 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.330 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.330 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.330 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should write no workspace.teardown audit row for a dryRun teardown (task 2.2, negative-assertion barrier per design.md Test plan)
+11:36:55.481 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:55.481 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:55.487 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.487 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.488 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:55.489 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.489 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.489 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.489 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.553 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:55.553 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:55.558 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.558 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.559 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:55.559 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.559 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.560 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.560 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.648 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:55.648 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:55.654 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.654 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.655 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:55.656 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.656 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.656 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.656 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.725 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:55.725 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:55.731 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.731 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.732 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:55.732 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.732 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.732 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:55.732 WARN  [pool-1-thread-1-ScalaTest-running-AuditMutationInstrumentationSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should write no workspace.teardown audit row for a blocked teardown (task 2.3, negative-assertion barrier per design.md Test plan)
+11:36:55.841 INFO  [postgres:pid(3965751)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:55.841 PST [3965757] LOG:  received fast shutdown request
+11:36:55.841 INFO  [postgres:pid(3965751)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:55.841 PST [3965757] LOG:  aborting any active transactions
+11:36:55.941 INFO  [pg_ctl:pid(3977097)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+11:36:55.941 INFO  [pg_ctl:pid(3977097)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+11:36:55.942 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 02c18fe1-6597-4e1f-b723-5df087ace4a0 shut down postmaster in 00:00:00.102
+11:36:55.969 INFO  [com-helio-api-AuditMutationInstrumentationSpec-pekko.actor.default-dispatcher-6] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+11:36:56,508 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+11:36:56,509 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1042e686 - No custom configurators were discovered as a service.
+11:36:56,509 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1042e686 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:36:56,509 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1042e686 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:36:56,510 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+11:36:56,512 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/account-export-and-deletion/HEL-562/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+11:36:56,544 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+11:36:56,546 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@297ee7e8 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+11:36:56,546 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+11:36:56,549 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+11:36:56,550 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@297ee7e8 - value "plain" substituted for "${LOG_APPENDER}"
+11:36:56,550 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+11:36:56,550 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+11:36:56,550 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+11:36:56,554 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+11:36:56,565 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+11:36:56,565 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+11:36:56,565 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+11:36:56,565 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@297ee7e8 - value "INFO" substituted for "${LOG_LEVEL}"
+11:36:56,565 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+11:36:56,565 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@297ee7e8 - value "plain" substituted for "${LOG_APPENDER}"
+11:36:56,565 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+11:36:56,565 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@2e4b5843 - End of configuration.
+11:36:56,566 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@6e757cbe - Registering current configuration as safe fallback point
+11:36:56,568 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1042e686 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 57 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+11:36:56.570 INFO  [com-helio-api-routes-auth-LoginLockoutAuditSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] LoginLockoutAuditSpec:
+11:36:57.182 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+11:36:57.193 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+11:36:57.194 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+11:36:57.222 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+11:36:57.227 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+11:36:57.228 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+11:36:57.228 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:57.228 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+11:36:57.228 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+11:36:57.228 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:57.228 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+11:36:57.228 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:57.228 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epgprep4851436276661106205 ... ok
+11:36:57.228 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+11:36:57.228 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+11:36:57.234 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+11:36:57.243 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+11:36:57.250 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+11:36:57.250 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+11:36:57.313 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+11:36:57.504 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+11:36:57.508 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+11:36:57.508 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:57.508 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+11:36:57.508 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:57.508 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epgprep4851436276661106205 -l logfile start
+11:36:57.508 INFO  [initdb:pid(3979517)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:36:57.508 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - a53ba884-9d83-4847-8cd5-06ceb84b143e initdb completed in 00:00:00.286
+11:36:57.511 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - a53ba884-9d83-4847-8cd5-06ceb84b143e postmaster started as Process[pid=3980033, exitValue="not exited"] on port 39201.  Waiting up to PT10S for server startup to finish.
+11:36:57.526 INFO  [postgres:pid(3980033)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2027-01-01 11:36:57.526 PST [3980041] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+11:36:57.527 INFO  [postgres:pid(3980033)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:57.527 PST [3980041] LOG:  listening on IPv6 address "::1", port 39201
+11:36:57.527 INFO  [postgres:pid(3980033)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:57.527 PST [3980041] LOG:  listening on IPv4 address "127.0.0.1", port 39201
+11:36:57.527 INFO  [postgres:pid(3980033)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:57.527 PST [3980041] LOG:  listening on Unix socket "/tmp/.s.PGSQL.39201"
+11:36:57.528 INFO  [postgres:pid(3980033)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:57.528 PST [3980059] LOG:  database system was shut down at 2027-01-01 11:36:57 PST
+11:36:57.529 INFO  [postgres:pid(3980033)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:57.529 PST [3980041] LOG:  database system is ready to accept connections
+11:36:57.615 INFO  [postgres:pid(3980033)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+11:36:57.616 INFO  [postgres:pid(3980033)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+11:36:57.650 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - a53ba884-9d83-4847-8cd5-06ceb84b143e postmaster startup finished in 00:00:00.140
+11:36:57.738 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:39201/postgres?user=postgres (PostgreSQL 14.10)
+11:36:57.779 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+11:36:57.782 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 174 migrations (execution time 00:00.029s)
+11:36:57.788 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+11:36:57.808 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+11:36:57.813 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+11:36:57.822 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+11:36:57.826 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+11:36:57.830 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+11:36:57.836 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+11:36:57.839 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+11:36:57.843 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+11:36:57.846 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+11:36:57.849 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+11:36:57.852 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+11:36:57.855 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+11:36:57.859 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+11:36:57.861 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+11:36:57.863 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+11:36:57.866 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+11:36:57.868 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+11:36:57.872 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+11:36:57.875 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+11:36:57.878 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+11:36:57.881 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+11:36:57.883 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+11:36:57.885 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+11:36:57.888 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+11:36:57.891 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+11:36:57.894 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+11:36:57.895 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+11:36:57.898 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+11:36:57.900 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+11:36:57.903 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+11:36:57.906 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+11:36:57.908 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+11:36:57.911 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+11:36:57.915 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+11:36:57.923 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+11:36:57.927 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+11:36:57.935 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+11:36:57.943 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+11:36:57.946 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+11:36:57.950 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+11:36:57.952 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+11:36:57.957 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+11:36:57.960 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+11:36:57.964 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+11:36:57.968 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+11:36:57.970 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+11:36:57.972 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+11:36:57.975 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+11:36:57.979 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+11:36:57.981 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+11:36:57.983 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+11:36:57.985 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+11:36:57.987 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+11:36:57.989 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+11:36:57.991 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+11:36:57.992 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+11:36:57.996 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+11:36:57.998 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+11:36:58.000 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+11:36:58.002 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+11:36:58.004 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+11:36:58.007 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+11:36:58.012 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+11:36:58.016 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+11:36:58.020 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+11:36:58.022 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+11:36:58.024 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+11:36:58.026 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+11:36:58.028 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+11:36:58.029 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+11:36:58.031 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+11:36:58.033 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+11:36:58.035 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+11:36:58.036 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+11:36:58.038 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+11:36:58.041 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+11:36:58.044 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+11:36:58.047 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+11:36:58.049 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+11:36:58.052 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+11:36:58.054 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+11:36:58.056 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+11:36:58.059 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+11:36:58.061 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+11:36:58.064 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+11:36:58.066 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+11:36:58.068 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+11:36:58.070 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+11:36:58.072 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+11:36:58.073 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+11:36:58.076 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+11:36:58.080 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+11:36:58.084 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+11:36:58.088 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+11:36:58.090 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+11:36:58.099 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+11:36:58.125 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+11:36:58.127 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+11:36:58.129 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+11:36:58.134 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+11:36:58.144 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+11:36:58.147 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+11:36:58.150 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+11:36:58.154 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+11:36:58.156 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+11:36:58.160 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+11:36:58.162 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+11:36:58.165 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+11:36:58.171 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+11:36:58.173 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+11:36:58.175 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+11:36:58.177 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+11:36:58.179 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+11:36:58.181 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+11:36:58.183 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+11:36:58.191 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+11:36:58.195 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+11:36:58.198 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+11:36:58.202 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+11:36:58.204 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+11:36:58.207 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+11:36:58.209 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+11:36:58.211 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+11:36:58.213 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+11:36:58.213 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+11:36:58.216 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+11:36:58.218 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+11:36:58.220 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+11:36:58.222 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+11:36:58.224 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+11:36:58.225 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+11:36:58.227 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+11:36:58.228 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+11:36:58.229 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+11:36:58.232 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+11:36:58.235 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+11:36:58.238 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+11:36:58.240 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+11:36:58.243 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+11:36:58.248 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+11:36:58.250 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+11:36:58.254 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+11:36:58.256 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+11:36:58.258 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+11:36:58.260 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+11:36:58.261 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+11:36:58.263 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+11:36:58.267 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+11:36:58.272 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+11:36:58.274 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+11:36:58.277 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+11:36:58.280 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+11:36:58.283 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+11:36:58.286 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+11:36:58.287 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+11:36:58.289 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+11:36:58.291 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+11:36:58.293 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+11:36:58.294 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+11:36:58.296 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+11:36:58.298 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+11:36:58.304 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+11:36:58.307 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+11:36:58.309 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+11:36:58.313 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+11:36:58.317 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+11:36:58.319 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+11:36:58.321 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+11:36:58.323 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+11:36:58.329 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "171 - add twitch source"
+11:36:58.336 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "172 - webhook incremental sync"
+11:36:58.339 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "173 - add webhook signing secrets"
+11:36:58.343 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "174 - delete unread node snapshots"
+11:36:58.347 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "175 - add snowflake source type"
+11:36:58.349 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "176 - webhook row keys"
+11:36:58.354 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "177 - add connector oauth sign in"
+11:36:58.361 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "178 - node snapshot versions"
+11:36:58.364 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "179 - live pipeline schedules"
+11:36:58.369 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "180 - sql source sync state"
+11:36:58.372 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "181 - alert inbox entries"
+11:36:58.375 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "182 - add account deletions"
+11:36:58.380 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 174 migrations to schema "public", now at version v182 (execution time 00:00.193s)
+11:36:58.384 INFO  [postgres:pid(3980033)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:58.384 PST [3980041] LOG:  received fast shutdown request
+11:36:58.384 INFO  [postgres:pid(3980033)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:58.384 PST [3980041] LOG:  aborting any active transactions
+11:36:58.484 INFO  [pg_ctl:pid(3981163)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+11:36:58.484 INFO  [pg_ctl:pid(3981163)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+11:36:58.484 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - a53ba884-9d83-4847-8cd5-06ceb84b143e shut down postmaster in 00:00:00.102
+11:36:58.485 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Did not clean up directory /tmp/epgprep4851436276661106205
+11:36:58.536 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5e96dad4-0316-4d15-9ab6-e889c998ae14 postmaster started as Process[pid=3981465, exitValue="not exited"] on port 38341.  Waiting up to PT10S for server startup to finish.
+11:36:58.552 INFO  [postgres:pid(3981465)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2027-01-01 11:36:58.552 PST [3981480] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+11:36:58.553 INFO  [postgres:pid(3981465)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:58.553 PST [3981480] LOG:  listening on IPv6 address "::1", port 38341
+11:36:58.553 INFO  [postgres:pid(3981465)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:58.553 PST [3981480] LOG:  listening on IPv4 address "127.0.0.1", port 38341
+11:36:58.553 INFO  [postgres:pid(3981465)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:58.553 PST [3981480] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38341"
+11:36:58.554 INFO  [postgres:pid(3981465)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:58.554 PST [3981500] LOG:  database system was shut down at 2027-01-01 11:36:58 PST
+11:36:58.555 INFO  [postgres:pid(3981465)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:36:58.555 PST [3981480] LOG:  database system is ready to accept connections
+11:36:58.641 INFO  [postgres:pid(3981465)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+11:36:58.641 INFO  [postgres:pid(3981465)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+11:36:58.642 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5e96dad4-0316-4d15-9ab6-e889c998ae14 postmaster startup finished in 00:00:00.106
+11:36:58.659 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:38341/postgres?user=postgres (PostgreSQL 14.10)
+11:36:58.676 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 174 migrations (execution time 00:00.013s)
+11:36:58.681 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": 182
+11:36:58.681 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+11:36:58.837 WARN  [pool-1-thread-1] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:58.838 WARN  [pool-1-thread-1] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:59.051 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:59.055 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:59.099 WARN  [pool-1-thread-1] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:59.124 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:59.124 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:59.124 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:59.125 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:59.309 WARN  [pool-1-thread-1] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+11:36:59.309 WARN  [pool-1-thread-1] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+11:36:59.317 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+11:36:59.318 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+11:36:59.318 WARN  [pool-1-thread-1] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+11:36:59.320 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:59.320 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:59.320 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+11:36:59.320 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] a failed password sign-in
+[info] - should record the account and wrong_password, and no address *** FAILED ***
+[info]   TreeSet("identifier") was not empty (AuditRowAssertions.scala:47)
+[info] - should record no_password for a Google-only account *** FAILED ***
+[info]   TreeSet("identifier") was not empty (AuditRowAssertions.scala:47)
+[info] - should record unknown_address and nobody for an address without an account *** FAILED ***
+[info]   TreeSet("identifier") was not empty (AuditRowAssertions.scala:47)
+[info] the 5th failed login for an email
+11:37:02.112 WARN  [com-helio-api-routes-auth-LoginLockoutAuditSpec-pekko.actor.default-dispatcher-5] c.helio.services.auth.LoginThrottle - Sign-in lockout started for q***@qorvex-four.test after 5 failed attempts
+[info] - should write one auth.lockout audit event for the account, after 5 auth.login.failed, and a masked WARN *** FAILED ***
+[info]   TreeSet("identifier") was not empty (AuditRowAssertions.scala:47)
+11:37:03.389 WARN  [com-helio-api-routes-auth-LoginLockoutAuditSpec-pekko.actor.default-dispatcher-4] c.helio.services.auth.LoginThrottle - Sign-in lockout started for g***@qorvex-five.test after 5 failed attempts
+[info] - should write the lockout for an unknown email too *** FAILED ***
+[info]   TreeSet("identifier") was not empty (AuditRowAssertions.scala:47)
+11:37:04.870 WARN  [com-helio-api-routes-auth-LoginLockoutAuditSpec-pekko.actor.default-dispatcher-5] c.helio.services.auth.LoginThrottle - Sign-in lockout started for f***@qorvex-six.test after 5 failed attempts
+[info] - should write the lockout for the account when failed mfa/verify codes reach the maximum *** FAILED ***
+[info]   TreeSet("identifier") was not empty (AuditRowAssertions.scala:47)
+11:37:05.060 INFO  [postgres:pid(3981465)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:37:05.060 PST [3981480] LOG:  received fast shutdown request
+11:37:05.060 INFO  [postgres:pid(3981465)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 11:37:05.060 PST [3981480] LOG:  aborting any active transactions
+11:37:05.161 INFO  [pg_ctl:pid(3991021)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+11:37:05.161 INFO  [pg_ctl:pid(3991021)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+11:37:05.161 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5e96dad4-0316-4d15-9ab6-e889c998ae14 shut down postmaster in 00:00:00.102
+[info] [hel1468-guard] ScalaTest summary: failed=9 aborted=0 unreadable=0
+[info] Run completed in 30 seconds, 521 milliseconds.
+[info] Total number of tests run: 32
+[info] Suites: completed 4, aborted 0
+[info] Tests: succeeded 23, failed 9, canceled 0, ignored 0, pending 0
+[info] *** 9 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.auth.LoginLockoutAuditSpec
+[error] 	com.helio.api.AuditMutationInstrumentationSpec
+[error] 	com.helio.api.account.AccountDeletionAccessSpec
+[error] 	com.helio.api.routes.auth.GoogleOAuthRefusalRoutesSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 33 s, cache 92%, 26 disk cache hits, 2 onsite tasks

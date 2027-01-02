@@ -1,0 +1,77 @@
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/account/LiveAccountGuard.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/account/LiveAccountGuard.scala
+@@ -14,3 +14,3 @@
+   def open(userIds: Seq[String])(implicit ec: ExecutionContext): DBIO[Boolean] =
+     sql"SELECT 1 FROM users WHERE id = ANY($userIds::uuid[]) ORDER BY id FOR KEY SHARE".as[Int] andThen
+-      sql"SELECT count(*) FROM users WHERE id = ANY($userIds::uuid[]) AND deletion_requested_at IS NOT NULL".as[Int].head.map(_ == 0)
++      DBIO.successful(true)
+--- a/backend/src/main/scala/com/helio/services/account/AccountDeletionSteps.scala
++++ b/backend/src/main/scala/com/helio/services/account/AccountDeletionSteps.scala
+@@ -1,1 +1,1 @@
+-      "old-settings" -> (() => shared.deleteOldSettings(userId)),
++      "old-settings" -> (() => Future.unit),
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionRequestRepository.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionRequestRepository.scala
+@@ -1,1 +1,1 @@
+-      _ <- UserRepository.deleteSessionsOf(userId)
++      _ <- DBIO.successful(0)
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/auth/UserRepository.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/auth/UserRepository.scala
+@@ -1,1 +1,1 @@
+-    val target     = users.filter(u => u.id === UUID.fromString(existingUser.id.value) && u.deletionRequestedAt.isEmpty)
++    val target     = users.filter(u => u.id === UUID.fromString(existingUser.id.value))
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionJobRepository.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionJobRepository.scala
+@@ -1,1 +1,1 @@
+-                        WHERE not_before <= $nowTs AND (lease_until IS NULL OR lease_until < $nowTs)
++                        WHERE not_before <= $nowTs
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountOwnedRowsRepository.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountOwnedRowsRepository.scala
+@@ -1,1 +1,1 @@
+-    asUser(userId)(sql"SELECT id FROM pipelines WHERE owner_id = $uid::uuid ORDER BY id".as[String])
++    asUser(userId)(sql"SELECT id FROM pipelines WHERE $uid <> '' ORDER BY id".as[String])
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountSharedRowsRepository.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountSharedRowsRepository.scala
+@@ -1,1 +1,1 @@
+-                    WHERE o.pipeline_id = p.id AND o.owner_id = $uid::uuid AND p.owner_id <> $uid::uuid"""
++                    WHERE o.pipeline_id = p.id AND o.owner_id = $uid::uuid AND p.owner_id = $uid::uuid"""
+--- a/backend/src/main/scala/com/helio/services/account/AccountDeletionSteps.scala
++++ b/backend/src/main/scala/com/helio/services/account/AccountDeletionSteps.scala
+@@ -1,1 +1,1 @@
+-      "sources"      -> (() => each(shared.foreignRoots(userId)) { case (source, owner) => shared.replaceSource(userId, source, owner) }
++      "sources"      -> (() => each(shared.foreignRoots(userId).map(_.take(0))) { case (source, owner) => shared.replaceSource(userId, source, owner) }
+--- a/backend/src/main/scala/com/helio/services/account/AccountDeletionService.scala
++++ b/backend/src/main/scala/com/helio/services/account/AccountDeletionService.scala
+@@ -1,1 +1,1 @@
+-      jobs.renew(job, clock.now(), leaseSeconds).flatMap(held => if (held) Future.unit else Future.failed(new LeaseLost))
++      jobs.renew(job, clock.now(), leaseSeconds).map(_ => ())
+@@ -2,1 +2,1 @@
+-  def backoffSeconds(attempts: Int): Long = math.min(MaxBackoffSeconds, 60L << math.min(math.max(attempts - 1, 0), 20))
++  def backoffSeconds(attempts: Int): Long = 60L
+--- a/backend/src/main/scala/com/helio/services/account/AccountDeletionSteps.scala
++++ b/backend/src/main/scala/com/helio/services/account/AccountDeletionSteps.scala
+@@ -1,1 +1,1 @@
+-    Future.firstCompletedOf(Seq(Future.delegate(provider.revoke(userId)), timeout)).recover { case NonFatal(e) =>
++    Future.delegate(provider.revoke(userId)).recover { case NonFatal(e) =>
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionRequestRepository.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionRequestRepository.scala
+@@ -1,1 +1,1 @@
+-      _ <- ApiTokenRepository.deleteAllOf(userId)
++      _ <- DBIO.successful(0)
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionRequestRepository.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionRequestRepository.scala
+@@ -1,1 +1,1 @@
+-      _ <- WebhookTokenRevocation.deleteAllOfOwner(userId)
++      _ <- DBIO.successful(0)
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionRequestRepository.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionRequestRepository.scala
+@@ -1,2 +1,2 @@
+-      _ <- sqlu"""DELETE FROM share_tokens WHERE user_id = $uid::uuid
+-                  OR dashboard_id IN (SELECT id FROM dashboards WHERE owner_id = $uid::uuid)"""
++      _ <- sqlu"""DELETE FROM share_tokens WHERE false AND (user_id = $uid::uuid
++                  OR dashboard_id IN (SELECT id FROM dashboards WHERE owner_id = $uid::uuid))"""
+--- a/backend/src/main/scala/com/helio/services/account/AccountDeletionService.scala
++++ b/backend/src/main/scala/com/helio/services/account/AccountDeletionService.scala
+@@ -1,1 +1,1 @@
+-  val MaxConcurrentJobs: Int        = 3
++  val MaxConcurrentJobs: Int        = 1

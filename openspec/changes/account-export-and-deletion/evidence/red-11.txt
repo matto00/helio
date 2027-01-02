@@ -1,0 +1,28 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=DeleteAccountSection.outcomes
+
+FAIL src/features/settings/ui/DeleteAccountSection.outcomes.test.tsx
+  ● Delete account errors › scrolls the message into view, also when it is the same one again
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 2
+    Received length: 0
+    Received array:  []
+
+      102 |       el.textContent?.includes("That password is not right."),
+      103 |     );
+    > 104 |     expect(shown).toHaveLength(2);
+          |                   ^
+      105 |   });
+      106 |
+      107 |   it("asks for the code when a second factor was turned on meanwhile", async () => {
+
+      at Object.<anonymous> (src/features/settings/ui/DeleteAccountSection.outcomes.test.tsx:104:19)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 15 passed, 16 total
+Snapshots:   0 total
+Time:        1.875 s, estimated 2 s
+Ran all test suites matching DeleteAccountSection.outcomes.

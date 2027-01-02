@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/auth/account-deletion-request.schema.json",
+  "title": "AccountDeletionRequest",
+  "description": "POST /api/account/deletion (HEL-562): the proof that the account's owner asks. 202 removes the session cookie. Refusals: 403 CONFIRMATION_FAILED or RECENT_SIGN_IN_REQUIRED or SESSION_REQUIRED, 409 LAST_OWNER, 429 with Retry-After.",
+  "type": "object",
+  "properties": {
+    "password": { "type": "string" },
+    "code": { "type": "string" }
+  },
+  "additionalProperties": false
+}

@@ -8,9 +8,9 @@ import com.github.t3hnar.bcrypt._
 import com.helio.api.http.RequestValidation
 import com.helio.api.protocols.auth.{AuthResponse, GoogleProfile, LoginRequest, RegisterRequest, UserResponse}
 import com.helio.domain.model.{AuditSource, User, UserId, UserSession, UserTier}
-import com.helio.domain.util.EmailNormalizer
+import com.helio.infrastructure.persistence.account.AccountClosedException
 import com.helio.infrastructure.persistence.auth.{UserPreferenceRepository, UserRepository}
-import spray.json.{JsObject, JsString}
+import spray.json.JsObject
 
 import java.security.SecureRandom
 import java.sql.SQLException
@@ -147,29 +147,29 @@ final class AuthService(
     }
 
   private def attemptLogin(req: LoginRequest, attempt: LoginThrottle.Attempt): Future[Either[ServiceError, LoginOutcome]] = {
-    def rejected: Future[Either[ServiceError, LoginOutcome]] = {
-      auditFailedLogin(req.email)
-      attempt.failed()
+    def rejected(reason: String, userId: Option[UserId]): Future[Either[ServiceError, LoginOutcome]] = {
+      auditFailedLogin(reason, userId)
+      attempt.failed(reason, userId)
       Future.successful(Left(ServiceError.Unauthorized()))
     }
     userRepo.findByEmail(req.email).flatMap {
       case None =>
         // Run dummy bcrypt to equalise timing — prevents user enumeration via response time.
         checkPassword(req.password, DummyHash)
-        rejected
+        rejected(FailedSignIn.UnknownAddress, None)
       case Some(user) =>
         userRepo.getPasswordHash(user.id).flatMap {
           case None =>
             // HEL-499 D4: an account with no password (Google-only) pays the same bcrypt as an unknown email, so its
             // response time does not reveal that the account exists.
             checkPassword(req.password, DummyHash)
-            rejected
+            rejected(FailedSignIn.NoPassword, Some(user.id))
           case Some(hash) if checkPassword(req.password, hash) =>
             // HEL-1852: password login never changes the tier (no allowlist promotion); the MFA
             // gate decides whether a session is minted or a challenge is returned.
             // HEL-1716 D5: the session or challenge is created only while the password is still the one just verified.
             finishPasswordLogin(user, hash).flatMap {
-              case None => rejected
+              case None => rejected(FailedSignIn.NotCompleted, Some(user.id))
               case Some(outcome) =>
                 auditLoginOutcome(user.id, outcome)
                 // HEL-499: only an established session clears the count; a challenge gives its charge back.
@@ -180,17 +180,15 @@ final class AuthService(
                 settled.map(_ => Right(outcome))
             }
           case Some(_) =>
-            rejected
+            rejected(FailedSignIn.WrongPassword, Some(user.id))
         }
     }
   }
 
-  /** HEL-477 design.md Decision 4: `metadata = {identifier}` only — the raw
-   *  password is never passed to `record` in the first place, not
-   *  redacted-after-the-fact. `actorUserId = None` (the identity was never
-   *  established). */
-  private def auditFailedLogin(identifier: String): Unit =
-    audit(None, "auth.login.failed", JsObject("identifier" -> JsString(identifier)))
+  /** HEL-562 D17: a reason and, for an address with an account, its id ([[FailedSignIn]]); neither the typed address nor the
+   *  password is ever passed to `record`. `actorUserId = None` (the identity was never established). */
+  private def auditFailedLogin(reason: String, userId: Option[UserId]): Unit =
+    audit(None, "auth.login.failed", FailedSignIn.metadata(reason, userId))
 
   /** HEL-477 design.md Decision 6: `SessionEstablished` -> `auth.login`;
    *  `MfaRequired` -> `auth.login.challenged` (a session has NOT yet been
@@ -223,12 +221,11 @@ final class AuthService(
     googleResolver.resolve(profile).flatMap {
       case Left(refusal) =>
         // HEL-1856: a refused Google sign-in is the one OAuth outcome that audits `auth.login.failed`: no actor, and metadata
-        // is the normalized email (or "") plus the refusal code -- never a token or the Google `sub`.
-        val identifier = profile.email.map(EmailNormalizer.normalize).getOrElse("")
-        audit(None, "auth.login.failed", JsObject("identifier" -> JsString(identifier), "reason" -> JsString(refusal.code)))
+        // is the refusal code alone -- never the address (HEL-562 D17), a token or the Google `sub`.
+        audit(None, "auth.login.failed", FailedSignIn.metadata(refusal.code))
         Future.successful(Left(refusal))
       case Right(GoogleSignInResolver.Resolved(user, wasCreated)) =>
-        for {
+        (for {
           outcome <- finishLogin(user)
           // HEL-1208: a Google-created user is a signup too; without this event they would be
           // permanently absent from signups/day and TTFD. Best-effort like `register`.
@@ -240,7 +237,10 @@ final class AuthService(
             emailVerification.foreach(_.sendWelcome(user.email))
           }
           auditLoginOutcome(user.id, outcome)
-          Right(outcome)
+          Right(outcome): Either[AuthRefusal, LoginOutcome]
+        }).recover {
+          // HEL-562 D4: the account asked to be deleted after this sign-in had found it; no session, no challenge.
+          case _: AccountClosedException => Left(AuthRefusal.SignInInterrupted)
         }
     }
 
@@ -284,7 +284,7 @@ final class AuthService(
   /** HEL-1716 D11: a password over 71 CHARACTERS (`String.length`, the library's own measure) cannot be any account's password, so
    *  it is wrong without calling the library, which would throw with the password in its message. One dummy check keeps the cost
    *  of the answer that of any other wrong password. A password within 71 characters is checked as before, whatever its bytes. */
-  private def checkPassword(password: String, hash: String): Boolean =
+  private[services] def checkPassword(password: String, hash: String): Boolean =
     if (password.length > MaxPasswordChars) { verifyPassword(OverLengthProbe, DummyHash); false }
     else verifyPassword(password, hash)
 

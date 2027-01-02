@@ -2,6 +2,7 @@ package com.helio.infrastructure.persistence.auth
 
 import com.helio.infrastructure.crypto.TokenHashing
 import com.helio.domain.model.{MfaLoginChallenge, UserId, UserMfa, UserSession}
+import com.helio.infrastructure.persistence.account.LiveAccountGuard
 import slick.jdbc.JdbcBackend
 import slick.jdbc.PostgresProfile.api._
 
@@ -107,7 +108,8 @@ class MfaRepository(db: JdbcBackend.Database)(implicit ec: ExecutionContext) {
       createdAt = challenge.createdAt,
       expiresAt = challenge.expiresAt
     )
-    db.run(challenges += row).map(_ => challenge)
+    // HEL-562 D4: no challenge for an account that has asked to be deleted (`AccountClosedException`).
+    db.run(LiveAccountGuard.whenOpen(challenge.userId.value)(challenges += row).transactionally).map(_ => challenge)
   }
 
   /** HEL-1716 D5: the login challenge's insert, conditional like [[UserRepository.createSessionIfPasswordUnchanged]]: the user row
@@ -145,9 +147,9 @@ class MfaRepository(db: JdbcBackend.Database)(implicit ec: ExecutionContext) {
     )
     val action =
       for {
-        _       <- sql"SELECT 1 FROM users WHERE id = $uid::uuid FOR SHARE".as[Int].headOption
+        open    <- LiveAccountGuard.open(Seq(uid))
         deleted <- sqlu"DELETE FROM mfa_login_challenges WHERE token_hash = $hash AND user_id = $uid::uuid"
-        ok      <- if (deleted == 1) (sessionTable += row).map(_ => true) else DBIO.successful(false)
+        ok      <- if (open && deleted == 1) (sessionTable += row).map(_ => true) else DBIO.successful(false)
       } yield ok
     db.run(action.transactionally)
   }

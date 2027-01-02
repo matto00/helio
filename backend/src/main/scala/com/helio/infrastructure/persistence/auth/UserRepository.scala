@@ -3,6 +3,7 @@ package com.helio.infrastructure.persistence.auth
 import com.helio.infrastructure.crypto.TokenHashing
 import com.helio.domain.model.{User, UserId, UserSession, UserTier}
 import com.helio.domain.util.EmailNormalizer
+import com.helio.infrastructure.persistence.account.LiveAccountGuard
 import slick.jdbc.JdbcBackend
 import slick.jdbc.PostgresProfile.api._
 
@@ -82,7 +83,8 @@ class UserRepository(db: JdbcBackend.Database)(implicit ec: ExecutionContext) {
     // this read and this write is never overwritten with the stale NULL.
     val repair     = markVerified && existingUser.emailVerifiedAt.isEmpty
     val verifiedAt = if (repair) Some(Instant.now()) else existingUser.emailVerifiedAt
-    val target     = users.filter(_.id === UUID.fromString(existingUser.id.value))
+    // HEL-562 D4: a sign-in that found the account before a deletion request gives the blanked row none of its old values back.
+    val target     = users.filter(u => u.id === UUID.fromString(existingUser.id.value) && u.deletionRequestedAt.isEmpty)
     val updateAction =
       if (repair) {
         val repaired = target.filter(_.emailVerifiedAt.isEmpty)
@@ -150,7 +152,8 @@ class UserRepository(db: JdbcBackend.Database)(implicit ec: ExecutionContext) {
       createdAt = session.createdAt,
       expiresAt = session.expiresAt
     )
-    db.run(sessions += row).map(_ => session)
+    // HEL-562 D4: nothing is written for an account that has asked to be deleted (`AccountClosedException`).
+    db.run(LiveAccountGuard.whenOpen(session.userId.value)(sessions += row).transactionally).map(_ => session)
   }
 
   /** HEL-1716 D5: the password sign-in's session insert, conditional. One transaction takes the user row `FOR SHARE` (a password
@@ -230,6 +233,7 @@ object UserRepository {
     def avatarUrl    = column[Option[String]]("avatar_url")
     def tier         = column[String]("tier")
     def emailVerifiedAt = column[Option[Instant]]("email_verified_at")
+    def deletionRequestedAt = column[Option[Instant]]("deletion_requested_at")
     def * = (id, email, passwordHash, displayName, createdAt, googleId, avatarUrl, tier, emailVerifiedAt) <> (UserRow.tupled, UserRow.unapply)
   }
 

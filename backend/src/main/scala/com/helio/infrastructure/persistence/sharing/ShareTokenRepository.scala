@@ -2,6 +2,7 @@ package com.helio.infrastructure.persistence.sharing
 
 import com.helio.domain.model.{DashboardId, ShareToken, ShareTokenId, UserId}
 import com.helio.infrastructure.persistence.DbContext
+import com.helio.infrastructure.persistence.account.LiveAccountGuard
 import slick.jdbc.PostgresProfile.api._
 
 import java.sql.Timestamp
@@ -47,8 +48,11 @@ class ShareTokenRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
       createdAt   = t.createdAt
     )
 
-  def insert(token: ShareToken): Future[ShareToken] =
-    ctx.withUserContext(token.userId.value)(table += domainToRow(token)).map(_ => token)
+  /** HEL-562 D4: fails with `AccountClosedException`, writing nothing, once the owner has asked to be deleted. */
+  def insert(token: ShareToken): Future[ShareToken] = {
+    val row = domainToRow(token)
+    ctx.withUserContext(token.userId.value)(LiveAccountGuard.whenOpen(token.userId.value)(table += row)).map(_ => token)
+  }
 
   def findByDashboard(dashboardId: DashboardId, userId: UserId): Future[Vector[ShareToken]] =
     ctx.withUserContext(userId.value)(

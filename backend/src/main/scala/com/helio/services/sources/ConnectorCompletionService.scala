@@ -4,6 +4,7 @@ import com.helio.domain.connectors.{AuthorizationCodeRules, AuthorizationCodeSet
 import com.helio.domain.model._
 import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.infrastructure.crypto.TokenHashing
+import com.helio.infrastructure.persistence.account.AccountClosedException
 import com.helio.infrastructure.persistence.sources.{ConnectorCompletionTokenRepository, ConnectorRepository}
 import com.helio.services.ServiceError
 import com.helio.services.auth.AuthRefusal
@@ -118,11 +119,11 @@ final class ConnectorCompletionService(
                 ConnectorAuthShape.parse(c.config) == authShape.copy(`implicit` = false)
             }
             matched match {
-              case Some(existing) => mintToken(existing.id, user).map(t => Right(t))
+              case Some(existing) => mintToken(existing.id, user)
               case None =>
                 val configJson = ConnectorAuthShape.encode(authShape.copy(`implicit` = false))
                 connectorRepo.createPending(user.id, trimmedName, validKind, trimmedBaseUrl, configJson).flatMap { created =>
-                  mintToken(created.id, user).map(t => Right(t))
+                  mintToken(created.id, user)
                 }
             }
           }
@@ -137,15 +138,18 @@ final class ConnectorCompletionService(
       case None => Future.successful(Left(ServiceError.NotFound("Connector not found")))
       case Some(c) if !c.isPending =>
         Future.successful(Left(ServiceError.Conflict("This Connector has already been completed")))
-      case Some(c) => mintToken(c.id, user).map(Right(_))
+      case Some(c) => mintToken(c.id, user)
     }
 
-  private def mintToken(connectorId: ConnectorId, user: AuthenticatedUser): Future[MintedToken] = {
+  private def mintToken(connectorId: ConnectorId, user: AuthenticatedUser): Future[Either[ServiceError, MintedToken]] = {
     val raw       = generateRawToken()
     val hash      = TokenHashing.sha256Hex(raw)
     val expiresAt = clock.now().plus(effectiveExpiry)
     tokenRepo.mintSupersedingPrior(connectorId, user.id, hash, expiresAt).map { _ =>
-      MintedToken(connectorId, raw, expiresAt)
+      Right(MintedToken(connectorId, raw, expiresAt))
+    }.recover {
+      // HEL-562 D4: the account asked to be deleted while this request ran; answered like a connector that is not there.
+      case _: AccountClosedException => Left(ServiceError.NotFound("Connector not found"))
     }
   }
 

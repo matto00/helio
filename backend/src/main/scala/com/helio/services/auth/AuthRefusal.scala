@@ -101,4 +101,11 @@ object AuthRefusal {
     EmailRegisteredWithGoogleCode,
     "This email is registered with Google sign-in. Continue with Google to sign in."
   )
+
+  /** HEL-562 D4: a Google sign-in whose account asked to be deleted before a session could be made. */
+  val SignInInterrupted: AuthRefusal = AuthRefusal(
+    AuthRefusalKind.Conflict,
+    "SIGN_IN_INTERRUPTED",
+    "Sign-in did not finish. Try again."
+  )
 }

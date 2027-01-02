@@ -162,8 +162,9 @@ The owner's steps before turning it on, in order:
    for you.
 5. Add `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET` and `TWITCH_REDIRECT_URI` to the backend (`docs/secrets-inventory.md`), with
    `HELIO_APP_URL` set (without it Connect answers `503 TWITCH_UNAVAILABLE`).
-6. Turn the flag on: `twitchSource=owner` first. **Before it goes on for users, account deletion and data export (HEL-562) must be live**
+6. Turn the flag on: `twitchSource=owner` first. **Before it goes on for users, account deletion (HEL-562) and data export (HEL-2349) must be live**
    (owner decision, 2026-12-25). The e2e backend runs with `twitchSource=owner` and placeholder `TWITCH_*` values.
+   Deletion and export are separate pieces of work: the flag waits for BOTH, and the export is not built.
    HEL-2272 also stands before users. The HEL-2283 precondition (say where to reconnect; disconnect while off) is met.
 
 ## Snowflake (`snowflakeSource`, HEL-542)

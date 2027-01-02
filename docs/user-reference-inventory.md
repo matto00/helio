@@ -1,9 +1,41 @@
 # User-reference inventory
 
 Every column that references a user, what happens to it when the user row is deleted, and what a `DELETE FROM users`
-now reaches. Written for HEL-1347 (V119 bound `data_sources` and `image_uploads` to their owner) and as input to the
-account-deletion design (HEL-562). **No application code deletes users today**; this describes the database's
-behaviour, not a feature.
+now reaches. Written for HEL-1347 (V119 bound `data_sources` and `image_uploads` to their owner). The application deletes
+a user only through account deletion (HEL-562, next section); the later sections describe the database's own behaviour.
+
+## What account deletion does (HEL-562)
+
+The request (`POST /api/account/deletion`) ends all access in one transaction and blanks the user row; a job
+(`AccountDeletionService`, on the scheduler tick, first due 10 minutes later) deletes in this order:
+
+| Step                      | What happens                                                                                                                                                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| request                   | sessions, access tokens and connected apps, sign-in challenges, email links, webhook tokens and signing secrets, share links, provider sign-in states, schedules, sharing grants in both directions, the lockout counter |
+| `providers`               | Google Sheets and Twitch: Helio's copy of the token first, then one revoke call                                                                                                                                          |
+| `hand-over`               | panels and Outputs the user made in another user's dashboard or pipeline get that owner                                                                                                                                  |
+| `old-settings`            | `hel1387_*`, `hel1410_*` and `hel904_*` rows of the user's Outputs and panels                                                                                                                                            |
+| `dashboards`, `pipelines` | one at a time, as the user; a pipeline takes its saved rows                                                                                                                                                              |
+| `sources`                 | another user's pipeline on such a source gets an empty placeholder source "Removed source" of their own; then the source                                                                                                 |
+| `connectors`              | connectors, then every credential left                                                                                                                                                                                   |
+| `rest`                    | alerts, image uploads, conversations and transcripts, patch-set records, usage, invite codes                                                                                                                             |
+| `user`                    | the user row and what cascades from it, with the audit entry                                                                                                                                                             |
+
+Files go through the deletion queue only, once at the delete and once more a day later (`owner_gone`).
+
+**What may still hold an id, a name or a value of the deleted user** (all in rows another user owns, or the audit log):
+
+- `audit_events`: the user id and ids of what they had; in rows from before this change, addresses typed at failed
+  sign-ins (new rows hold a reason and the account id only).
+- Others' panels, dashboards, Outputs and pipeline steps: what the user made or wrote there, its ids and names, and ids
+  of deleted sources and images (including every id column that points at those things).
+- Others' `dataset_rows`: what the user entered or uploaded in their forms, and rows and file keys an upsert step copied.
+  A file that such a row names is kept until that row is deleted.
+- Others' saved results (`node_snapshots`, histories, insights, `binary_refs`, `alert_events.value`), run records and
+  inferred schemas: results computed from the user's source.
+- Others' undo records (`patch_set_applications.edits`, which may hold the user id), assistant records, conversations,
+  memory, alert rules and token scopes.
+- `hel1387_*`, `hel1410_*`, `hel904_*` rows whose Output or panel was already gone.
 
 ## Foreign keys referencing users
 
@@ -14,6 +46,7 @@ three columns and the `| Table | Column | ON DELETE |` header exactly.
 | Table                          | Column                 | ON DELETE |
 | ------------------------------ | ---------------------- | --------- |
 | `agent_memory`                 | `owner_id`             | CASCADE   |
+| `account_deletions`            | `user_id`              | CASCADE   |
 | `agent_preferences`            | `user_id`              | CASCADE   |
 | `alert_events`                 | `owner_id`             | NO ACTION |
 | `alert_inbox_entries`          | `owner_id`             | CASCADE   |
@@ -102,8 +135,8 @@ Each outcome below is pinned by `V119OwnerFkMigrationSpec` with an explicit lane
 - **Silently reached (the cost of the CASCADE ruling):** if the deleted user's source is one of several roots of a
   pipeline owned by someone else, and that root's lane has at most one step, the root, its step, its Outputs, their
   alerts and history, and the dashboard panels bound to those Outputs are deleted from the other user's workspace; the
-  pipeline and its other roots survive and the V99 trigger does not fire. Creating such a root through the API requires
-  owning the source, so this needs legacy or directly-written data, but it is possible.
+  pipeline and its other roots survive and the V99 trigger does not fire. This is an ordinary case: an editor of a
+  pipeline can add a root on their OWN source through the API. Account deletion repoints such roots first.
 - **Dangling (not foreign keys):** another user's step `secondaryInput` or `upsertsource` target and form panel
   `dataSourceId` naming a deleted source, an image panel's `image_url` naming a deleted upload, and TEXT ids left
   in snapshot and history rows.

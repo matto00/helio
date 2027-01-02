@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import type { Location } from "react-router-dom";
 
@@ -41,6 +41,11 @@ export function LoginPage() {
   // so a login triggered by a deep link (or an expired session on a detail
   // page) lands the visitor back where they were, not on the dashboards home.
   const from = (location.state as AuthLocationState | null)?.from;
+  // HEL-562: after an account deletion there is no page to go back to, so the bounce's `from` is dropped.
+  const accountDeleted = useAppSelector((state) => state.auth.accountDeletedNotice === true);
+  useEffect(() => {
+    if (accountDeleted && from) void navigate("/login", { replace: true });
+  }, [accountDeleted, from, navigate]);
   const google = useGoogleSignIn(from ? pathFromLocation(from) : null);
 
   const isLoading = submitStatus === "loading";
@@ -75,6 +80,12 @@ export function LoginPage() {
         </div>
         <h1 className="auth-card__title">Welcome back</h1>
         <p className="auth-card__subtitle">Sign in to your workspace</p>
+
+        {accountDeleted && (
+          <p className="auth-notice" role="status">
+            Your account is deleted. Your data is being removed.
+          </p>
+        )}
 
         <form onSubmit={(e) => void handleSubmit(e)} noValidate>
           <div className="auth-field">

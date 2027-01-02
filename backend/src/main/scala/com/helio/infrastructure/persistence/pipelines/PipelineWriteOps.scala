@@ -216,7 +216,12 @@ private[pipelines] trait PipelineWriteOps { self: PipelineRepository =>
     * delete via FK constraints (V23, V24); `node_snapshots` has none, so
     * [[PipelineDeletion]] removes the saved rows in the same transaction.
     * Returns `true` only if a row the caller owned was removed. */
-  def delete(id: PipelineId, user: AuthenticatedUser): Future[Boolean] = {
+  def delete(id: PipelineId, user: AuthenticatedUser): Future[Boolean] = deleteOwned(id, user, DBIO.successful(()))
+
+  /** HEL-562: [[delete]] with `before` run in the same transaction, after the panel locks and while the pipeline exists. */
+  def deleteAfter(id: PipelineId, user: AuthenticatedUser)(before: DBIO[Unit]): Future[Boolean] = deleteOwned(id, user, before)
+
+  private def deleteOwned(id: PipelineId, user: AuthenticatedUser, before: DBIO[Unit]): Future[Boolean] = {
     val ownerUuid = UUID.fromString(user.id.value)
     val owned     = pipelinesTable.filter(r => r.id === id.value && r.ownerId === ownerUuid)
     // HEL-1498: once the owner check has found the pipeline, lock the panel rows its output cascade will remove (in
@@ -224,7 +229,7 @@ private[pipelines] trait PipelineWriteOps { self: PipelineRepository =>
     // locks nothing.
     val action = owned.map(_.id).result.headOption.flatMap {
       case None      => DBIO.successful(0)
-      case Some(pid) => PanelRowLocks.lockForDeletion(pipelines = Seq(pid)) andThen PipelineDeletion.deleteOwnedAction(Seq(pid), ownerUuid)
+      case Some(pid) => PanelRowLocks.lockForDeletion(pipelines = Seq(pid)) andThen before andThen PipelineDeletion.deleteOwnedAction(Seq(pid), ownerUuid)
     }
     ctx.withUserContext(user.id.value)(action.transactionally).map(_ > 0)
   }

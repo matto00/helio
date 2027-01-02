@@ -1,0 +1,28 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=DeleteAccountSection
+
+FAIL src/features/settings/ui/DeleteAccountSection.test.tsx
+  ● Delete account section › says who is deleted, what goes and what stays, without promising when the log goes
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Kept: the security log keeps its entries. They hold your user ID, and older records of failed sign-ins can hold your email address. Backups are kept for 7 more days."
+    Received string:    "Delete your account?Signed in as leaving@example.testDeleted: your dashboards, pipelines, sources, connectors, files, conversations with the assistant, alerts, settings and access tokens. This runs in the background and is finished within 30 days.You are signed out everywhere at once. Access tokens, connected apps, share links and webhook addresses stop working.Other people: dashboards and pipelines you shared disappear for them, with everything others added there, and so do panels and alerts of theirs that use results of your pipelines. Panels and Outputs you added to their dashboards and pipelines, and what you entered or uploaded in their forms, stay with them. Their pipelines lose the sources you added and stop updating; results they already saved stay with them, without your files.Kept: the security log keeps its entries. They hold your user ID, and records of sign-in attempts can hold your email address. Backups are kept for 7 more days.Connected accounts: Helio asks Google and Twitch to end its access. You can check this in your account there. For other services that your connectors sign in to, end the access there yourself.This cannot be undone.PasswordCancelDelete my account"
+
+      61 |       "This cannot be undone.",
+      62 |     ]) {
+    > 63 |       expect(text).toContain(line);
+         |                    ^
+      64 |     }
+      65 |     expect(text).not.toMatch(/year|12 months|365/i);
+      66 |   });
+
+      at Object.<anonymous> (src/features/settings/ui/DeleteAccountSection.test.tsx:63:20)
+
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 24 passed, 25 total
+Snapshots:   0 total
+Time:        1.528 s, estimated 2 s
+Ran all test suites matching DeleteAccountSection.

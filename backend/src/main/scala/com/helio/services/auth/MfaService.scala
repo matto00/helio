@@ -7,7 +7,7 @@ import com.helio.api.protocols.auth.{MfaBackupCodesResponse, MfaConfirmRequest, 
 import com.helio.domain.model.{ApiTokenId, AuditSource, AuthenticatedUser, MfaLoginChallenge, User, UserId, UserMfa}
 import com.helio.infrastructure.persistence.auth.{MfaRepository, TotpSupport, UserPreferenceRepository, UserRepository}
 import com.helio.infrastructure.crypto.TokenHashing
-import spray.json.{JsObject, JsString}
+import spray.json.JsObject
 
 import java.security.SecureRandom
 import java.time.Instant
@@ -204,23 +204,23 @@ final class MfaService(
 
   private def verifyAdmitted(req: MfaVerifyRequest, challenge: MfaLoginChallenge, attempt: LoginThrottle.Attempt): Future[Either[ServiceError, AuthResult]] =
     if (challenge.attempts >= MaxAttempts) {
-      attempt.failed()
+      attempt.failed(FailedSignIn.WrongCode, Some(challenge.userId))
       Future.successful(Left(InvalidCode))
     } else
       mfaRepo.findUserMfa(challenge.userId).flatMap {
         case Some(mfa) if mfa.enabled =>
           verifyCurrentCode(mfa, req.code, challenge.userId).flatMap {
-            case true  => establishSession(req.challengeToken, challenge.userId).flatMap(settle(_, attempt))
+            case true  => establishSession(req.challengeToken, challenge.userId).flatMap(settle(_, challenge.userId, attempt))
             case false => recordFailedAttempt(req.challengeToken, challenge.userId, attempt)
           }
         case _ => recordFailedAttempt(req.challengeToken, challenge.userId, attempt)
       }
 
   /** A session was established: clear the count. Any other result (the user vanished) is a failure of the attempt. */
-  private def settle(result: Either[ServiceError, AuthResult], attempt: LoginThrottle.Attempt): Future[Either[ServiceError, AuthResult]] =
+  private def settle(result: Either[ServiceError, AuthResult], userId: UserId, attempt: LoginThrottle.Attempt): Future[Either[ServiceError, AuthResult]] =
     result match {
       case Right(_) => attempt.established().map(_ => result)
-      case Left(_)  => attempt.failed(); Future.successful(result)
+      case Left(_)  => attempt.failed(FailedSignIn.NotCompleted, Some(userId)); Future.successful(result)
     }
 
 
@@ -251,8 +251,8 @@ final class MfaService(
       // password-login failure convention — no session was ever
       // established), the challenge's known userId is captured in metadata
       // instead.
-      audit(None, "auth.login.failed", JsObject("userId" -> JsString(userId.value)))
-      attempt.failed()
+      audit(None, "auth.login.failed", FailedSignIn.metadata(FailedSignIn.WrongCode, Some(userId)))
+      attempt.failed(FailedSignIn.WrongCode, Some(userId))
       Left(InvalidCode)
     }
 
@@ -275,7 +275,17 @@ final class MfaService(
   /** Code-shape dispatch (design.md D5): a 6-digit code is checked as TOTP
    *  (advancing `last_used_step` on success — the replay guard); anything
    *  else is checked as a backup code (consumed atomically on success). */
-  private def verifyCurrentCode(mfa: UserMfa, code: String, userId: UserId): Future[Boolean] =
+  private def verifyCurrentCode(mfa: UserMfa, code: String, userId: UserId): Future[Boolean] = verify(mfa, code, userId)
+
+  /** HEL-562 D6: the same check for another confirmation of the signed-in user (account deletion). `false` with no second
+   *  factor on. A backup code that passes is used up. The caller owns the throttle. */
+  def confirmCurrentCode(code: String, userId: UserId): Future[Boolean] =
+    mfaRepo.findUserMfa(userId).flatMap {
+      case Some(mfa) if mfa.enabled => verify(mfa, code, userId)
+      case _                        => Future.successful(false)
+    }
+
+  private def verify(mfa: UserMfa, code: String, userId: UserId): Future[Boolean] =
     if (TotpSupport.looksLikeTotpCode(code))
       TotpSupport.verify(mfa.totpSecret, code, mfa.lastUsedStep) match {
         case Some(step) => mfaRepo.updateLastUsedStep(userId, step).map(_ => true)
