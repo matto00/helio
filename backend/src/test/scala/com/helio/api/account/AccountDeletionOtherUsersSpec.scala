@@ -113,7 +113,7 @@ class AccountDeletionOtherUsersSpec extends AccountDeletionSharedWorld {
 
       requestDeletion(u)
       clock.later(11)
-      await(api.accountDeletionJob(clock).runPass()) shouldBe true
+      await(deletionJob().runPass()) shouldBe true
       drain()
       clock.later(25 * 60)
       drain()

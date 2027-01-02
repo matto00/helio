@@ -8,7 +8,7 @@ import com.helio.infrastructure.persistence.audit.AuditEventRepository
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import com.helio.infrastructure.persistence.pipelines.PipelineRepository
 import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository, StoredObjectDeletionRepository}
-import com.helio.services.account.{AccountDeletionService, AccountDeletionSteps, ProviderRevocation}
+import com.helio.services.account.{AccountDeletionService, AccountDeletionSteps, ProviderRevocation, StuckDeletionNotice}
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.testsupport.AccountDeletionHarness
 import org.apache.pekko.actor.typed.scaladsl.adapter._
@@ -58,7 +58,7 @@ class AccountDeletionRetrySpec extends AccountDeletionHarness {
       clock.later(11)
       val release = Promise[Unit]()
       val hold: String => Future[Unit] = step => if (step == "providers") release.future else Future.unit
-      val runs = Vector(api.accountDeletionJob(clock, hold), api.accountDeletionJob(clock, hold)).map(_.runPass())
+      val runs = Vector(deletionJob(hold), deletionJob(hold)).map(_.runPass())
       // One pass finds nothing to claim and ends while the other is still held.
       await(Future.firstCompletedOf(runs)) shouldBe false
       release.success(())
@@ -75,7 +75,7 @@ class AccountDeletionRetrySpec extends AccountDeletionHarness {
       var stepsAfter = Vector.empty[String]
       var done: Future[Boolean] = null
       val lines = logged {
-        done = api.accountDeletionJob(clock, step => {
+        done = deletionJob(step => {
           stepsAfter = stepsAfter :+ step
           if (step == "dashboards") { reached.success(()); release.future } else Future.unit
         }).runPass()
@@ -83,7 +83,7 @@ class AccountDeletionRetrySpec extends AccountDeletionHarness {
         clock.later(11)
         // The second worker takes the job over and stops in the middle, so the job is still there when the first resumes.
         val second = Promise[Unit]()
-        val _ = api.accountDeletionJob(clock, step => if (step == "providers") { second.success(()); Promise[Unit]().future } else Future.unit).runPass()
+        val _ = deletionJob(step => if (step == "providers") { second.success(()); Promise[Unit]().future } else Future.unit).runPass()
         await(second.future)
         release.success(())
         await(done) shouldBe false
@@ -93,7 +93,7 @@ class AccountDeletionRetrySpec extends AccountDeletionHarness {
       neverNames(lines, account)
       jobOf(account, "attempts") shouldBe "2"
       clock.later(11)
-      await(api.accountDeletionJob(clock).runPass()) shouldBe true
+      await(deletionJob().runPass()) shouldBe true
     }
 
     "run another account's job, and still report an old one, while one job of this process is held" in {
@@ -102,7 +102,7 @@ class AccountDeletionRetrySpec extends AccountDeletionHarness {
       val release = Promise[Unit]()
       val reached = Promise[Unit]()
       var first = true
-      val job = api.accountDeletionJob(clock, step => if (first && step == "providers") { first = false; reached.success(()); release.future } else Future.unit)
+      val job = deletionJob(step => if (first && step == "providers") { first = false; reached.success(()); release.future } else Future.unit)
       val slow = job.runPass()
       await(reached.future)
       // Already due (the clock runs ahead), while the held job's lease still holds.
@@ -131,13 +131,14 @@ class AccountDeletionRetrySpec extends AccountDeletionHarness {
         new ConnectorRepository(ctx, credentials), new StoredObjectDeletionRepository(ctx), files,
         Seq(ProviderRevocation("twitch", _ => Promise[Unit]().future)), clock, system.toTyped.classicSystem.scheduler, 200.millis
       )
-      await(new AccountDeletionService(jobs, steps, clock).runPass()) shouldBe true
+      val notice = new StuckDeletionNotice(jobs, Some(mail), OwnerList, clock)
+      await(new AccountDeletionService(jobs, steps, clock, notice).runPass()) shouldBe true
       count(s"users WHERE id = '${account.id}'") shouldBe 0
     }
 
     "wait 1 minute doubled per failed attempt up to 6 hours, and log an error from the third failure and for an old job" in {
       val account = closed("qorvex")
-      val failing = api.accountDeletionJob(clock, step => if (step == "sources") Future.failed(new IllegalStateException(account.email)) else Future.unit)
+      val failing = deletionJob(step => if (step == "sources") Future.failed(new IllegalStateException(account.email)) else Future.unit)
       val waits   = Vector(1L, 2L, 4L, 8L, 16L, 32L, 64L, 128L, 256L, 360L, 360L)
       clock.later(11)
       val lines = logged {
@@ -158,7 +159,7 @@ class AccountDeletionRetrySpec extends AccountDeletionHarness {
       // By now more than 24 hours have passed: one error for the old job, not one per pass.
       clock.later(24 * 60)
       val old = logged {
-        val job = api.accountDeletionJob(clock, step => if (step == "sources") Future.failed(new IllegalStateException("x")) else Future.unit)
+        val job = deletionJob(step => if (step == "sources") Future.failed(new IllegalStateException("x")) else Future.unit)
         await(job.runPass())
         await(job.runPass())
         clock.later(61)

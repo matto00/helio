@@ -1,0 +1,13 @@
+diff --git a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionJobRepository.scala b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionJobRepository.scala
+index 7117e59b5..559bfbd6d 100644
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionJobRepository.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionJobRepository.scala
+@@ -73,7 +73,7 @@ class AccountDeletionJobRepository(ctx: DbContext, audit: AuditEventRepository)(
+     val claimedTs = Timestamp.from(claimed)
+     val retryTs   = Timestamp.from(retryAt)
+     ctx.withSystemContext(DBIO.sequence(ids.map { id =>
+-      sqlu"UPDATE account_deletions SET owner_notice_after = $retryTs WHERE id = $id::uuid AND owner_notice_after = $claimedTs"
++      sqlu"UPDATE account_deletions SET owner_notice_after = $retryTs WHERE id = $id::uuid"
+     })).map(_ => ())
+   }
+ 

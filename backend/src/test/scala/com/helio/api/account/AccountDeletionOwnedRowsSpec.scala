@@ -86,7 +86,7 @@ class AccountDeletionOwnedRowsSpec extends AccountDeletionSharedWorld {
       placeholders(stayer) shouldBe made
       requestDeletion(goer)
       clock.later(11)
-      await(api.accountDeletionJob(clock).runPass()) shouldBe true
+      await(deletionJob().runPass()) shouldBe true
       placeholders(stayer) shouldBe made
       placeholders(dropper) shouldBe empty
       rootsOf(kept).toMap.apply(keptRoot) shouldBe made.head

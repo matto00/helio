@@ -1,0 +1,13 @@
+diff --git a/backend/src/main/scala/com/helio/services/account/StuckDeletionNotice.scala b/backend/src/main/scala/com/helio/services/account/StuckDeletionNotice.scala
+index 0539d76d0..bec775bb6 100644
+--- a/backend/src/main/scala/com/helio/services/account/StuckDeletionNotice.scala
++++ b/backend/src/main/scala/com/helio/services/account/StuckDeletionNotice.scala
+@@ -72,7 +72,7 @@ class StuckDeletionNotice(
+   private def notSent(ids: Seq[String], claimed: Instant, reason: String): Future[Unit] = {
+     log.error("Email about stuck account deletion jobs {} was not sent; trying again in an hour ({})", ids.mkString(", "), reason)
+     Future.unit
+-      .flatMap(_ => jobs.releaseNotices(ids, claimed, clock.now().plusSeconds(RetrySeconds)))
++      .flatMap(_ => Future.unit)
+       .recover { case NonFatal(e) =>
+         log.error("Could not move the next email about account deletion jobs {} ({})", ids.mkString(", "), AccountDeletionService.describe(e))
+       }

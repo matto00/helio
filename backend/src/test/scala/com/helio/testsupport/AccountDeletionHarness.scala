@@ -5,6 +5,7 @@ import com.helio.api.http.{AuthDirectives, SessionCookies}
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.domain.features.FeatureFlagResolver
 import com.helio.domain.util.Clock
+import com.helio.infrastructure.email.EmailProvider
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.agents.{AgentMemoryRepository, AgentPreferencesRepository}
 import com.helio.infrastructure.persistence.alerts.{AlertEventRepository, AlertRuleRepository}
@@ -15,9 +16,10 @@ import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunRepository, PipelineScheduleRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.sources.{DataSourceRepository, ImageUploadRepository, StoredObjectDeletionRepository}
 import com.helio.infrastructure.storage.LocalFileSystem
+import com.helio.services.account.AccountDeletionService
 import com.helio.services.sources.StoredObjectDeletionService
 import com.helio.spark.PipelineRunCache
-import com.helio.testkit.{HelioRouteTest, TempDirectorySupport, VerifiedEmbeddedPostgres}
+import com.helio.testkit.{HelioRouteTest, RecordingEmailSender, TempDirectorySupport, VerifiedEmbeddedPostgres}
 import com.zaxxer.hikari.{HikariConfig, HikariDataSource}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
@@ -66,7 +68,17 @@ abstract class AccountDeletionHarness
     @volatile private var offset = Duration.ZERO
     def now(): Instant                   = Instant.now().plus(offset)
     def later(minutes: Long): Unit       = offset = offset.plusMinutes(minutes)
+    def reset(): Unit                    = offset = Duration.ZERO
   }
+
+  /** The only sender these specs have: without it `ApiRoutes` would read the developer's email settings and send real mail. */
+  protected val mail = new RecordingEmailSender()
+
+  protected val OwnerList: Set[String] = Set("boss@owners.test", "deputy@owners.test")
+
+  /** The deletion job on this spec's clock, with a fixed owner list. */
+  protected def deletionJob(afterStep: String => Future[Unit] = _ => Future.unit, owners: Set[String] = OwnerList): AccountDeletionService =
+    api.accountDeletionJob(clock, afterStep, owners)
 
   protected def await[T](f: Future[T]): T = Await.result(f, 30.seconds)
 
@@ -135,7 +147,8 @@ abstract class AccountDeletionHarness
       auditEventRepo = new AuditEventRepository(ctx),
       clientIpEnv = Map.empty,
       featureFlags = featureFlagsFor,
-      dbContext = ctx
+      dbContext = ctx,
+      emailProvider = Some(EmailProvider(Some(mail), None))
     )
     routes = api.routes
   }

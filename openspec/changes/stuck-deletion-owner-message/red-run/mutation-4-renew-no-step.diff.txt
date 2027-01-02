@@ -1,0 +1,13 @@
+diff --git a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionJobRepository.scala b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionJobRepository.scala
+index 7117e59b5..e3b66ebea 100644
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionJobRepository.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionJobRepository.scala
+@@ -37,7 +37,7 @@ class AccountDeletionJobRepository(ctx: DbContext, audit: AuditEventRepository)(
+     val untilTs = Timestamp.from(now.plusSeconds(leaseSeconds))
+     val (id, lease) = (job.id, job.leaseId)
+     ctx.withSystemContext(
+-      sqlu"UPDATE account_deletions SET lease_until = $untilTs, last_step = $step WHERE id = $id::uuid AND lease_id = $lease::uuid"
++      sqlu"UPDATE account_deletions SET lease_until = $untilTs WHERE id = $id::uuid AND lease_id = $lease::uuid"
+     ).map(_ == 1)
+   }
+ 

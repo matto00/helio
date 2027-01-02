@@ -1,0 +1,726 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/project
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/build.sbt:225:8 [0m[0m
+[33m225 |[0m        exclude([32m"commons-pool"[0m, [32m"commons-pool"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/)
+[info] compiling 1233 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/main/scala/com/helio/api/ApiRoutesCoreWiring.scala:87:24: Implicit definition should have explicit type (inferred scala.concurrent.ExecutionContextExecutor) [quickfixable]
+[warn]   private implicit val ec = system.executionContext
+[warn]                        ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/main/scala/com/helio/services/sources/JsonValueDigest.scala:32:38: match may not be exhaustive.
+[warn] It would fail on the following inputs: JsFalse, JsTrue
+[warn]     def walk(value: JsValue): Unit = value match {
+[warn]                                      ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/main/scala/com/helio/api/http/RateLimitDirective.scala:52:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Resolved(key: String) extends Credential
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/main/scala/com/helio/domain/connectors/SqlConnectionPool.scala:25:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Idle(pooled: PooledConnection, returnedAt: Long)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/main/scala/com/helio/infrastructure/persistence/twitch/TwitchGrantRepository.scala:83:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Inserted(action: DBIO[Int], id: UUID)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/main/scala/com/helio/services/dashboards/DashboardPanelStatusService.scala:69:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Resolved(panelId: String, output: Output, pipeline: Pipeline)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/main/scala/com/helio/services/oauth/AuthorizationCodeTokens.scala:36:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Read(connector: Connector, settings: AuthorizationCodeSettings, secret: () => Future[Either[String, String]], deadline: Deadline) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/main/scala/com/helio/services/patchsets/RefinementService.scala:61:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class AttemptOutcome(patchSet: PatchSet, finalResponseText: String, tokens: TokenUsage)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/main/scala/com/helio/services/proposals/DashboardAuthoringService.scala:69:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class GroundedContext(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/main/scala/com/helio/services/proposals/DashboardAuthoringService.scala:81:39: The outer reference in this type test cannot be checked at run time.
+[warn]   private[proposals] final case class AttemptOutcome(proposal: DashboardProposal, warnings: Vector[String], finalResponseText: String, tokens: TokenUsage)
+[warn]                                       ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/main/scala/com/helio/services/ratelimit/ReadBudget.scala:13:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Bucket(tokens: Double, at: Long)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/main/scala/com/helio/services/twitch/TwitchTokenProvider.scala:42:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Waiting(lease: Option[(UUID, UUID)] = None, claim: Option[UUID] = None)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala:193:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ColumnFold(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/main/scala/com/helio/services/workspace/WorkspaceContextJoinHints.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class JoinCandidate(outputId: String, column: WorkspaceContextColumn, stats: WorkspaceContextColumnStats)
+[warn]                            ^
+[warn] 3 deprecations (since 1.0.0)
+[warn] 5 deprecations (since 1.1.0)
+[warn] 2 deprecations (since 2.13.7)
+[warn] 11 deprecations (since Akka HTTP 10.1.11)
+[warn] 1 deprecation (since Akka HTTP 10.1.7)
+[warn] 22 deprecations in total; re-run with -deprecation for details
+[warn] 1 feature warning; re-run with -feature for details
+[warn] 21 warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1955 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/infrastructure/persistence/dashboards/DashboardLayoutRepairRlsSpec.scala:165:17: reference to ctx is ambiguous;
+[warn] it is both defined in the enclosing class DashboardLayoutRepairRlsSpec and inherited in the enclosing anonymous class as value ctx (defined in class DashboardRepository)
+[warn] In Scala 2, symbols inherited from a superclass shadow symbols defined in an outer scope.
+[warn] Such references are ambiguous in Scala 3. To continue using the inherited symbol, write `this.ctx`.
+[warn] Or use `-Wconf:msg=legacy-binding:s` to silence this warning. [quickfixable]
+[warn]           await(ctx.withSystemContext(sqlu"""UPDATE dashboards SET layout = $concurrent WHERE id = ${i.value}"""))
+[warn]                 ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/dashboards/SharedDashboardPanelsSeamSpec.scala:27:44: match may not be exhaustive.
+[warn] It would fail on the following inputs: JsFalse, JsTrue
+[warn]   private def shape(v: JsValue): JsValue = v match {
+[warn]                                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/domain/model/DataSourceSpec.scala:63:46: match may not be exhaustive.
+[warn] It would fail on the following inputs: GcsSource(_, _, _, _, _, _, _, _), S3Source(_, _, _, _, _, _, _, _), SnowflakeSource(_, _, _, _, _, _, _, _), TwitchSource(_, _, _, _, _, _, _, _), WebhookSource(_, _, _, _, _, _, _, _)
+[warn]       def describe(ds: DataSource): String = ds match {
+[warn]                                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/pipelines/WebhookAutoRunStreamSpec.scala:71:32: match may not be exhaustive.
+[warn] It would fail on the following inputs: Vector0, Vector1(), Vector2(), Vector3(), Vector4(), Vector5(), Vector6()
+[warn]         own.sliding(2).foreach { case Vector(a, b) => (b - a) should (be >= 60L and be <= 332L) }
+[warn]                                ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/pipelines/WebhookAutoRunStreamSpec.scala:101:31: match may not be exhaustive.
+[warn] It would fail on the following inputs: Vector0, Vector1(), Vector2(), Vector3(), Vector4(), Vector5(), Vector6()
+[warn]       auto.sliding(2).foreach { case Vector(a, b) => (b - a) should be >= 60L }
+[warn]                               ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/testsupport/DraftRaceFixture.scala:198:22: match may not be exhaustive.
+[warn] It would fail on the following input: ThreeSession
+[warn]       val (sf, wf) = order match {
+[warn]                      ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/ApiRoutesAlertHistoryWiringSpec.scala:129:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, output: OutputId, thresholdRule: AlertRuleId, baselineRule: AlertRuleId)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/SharedRunApiSpec.scala:48:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(pipeline: String, table: String, metric: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/http/CuratedDecodeGuardSpec.scala:24:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Call(file: String, line: Int, name: String, arg: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/http/MalformedBodyNoEchoSpec.scala:113:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Probe(label: String, method: HttpMethod, uri: () => String, auth: Auth, wrong: Option[String => String], trunc: Option[String => String], expect: Int = 400)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/protocols/InsightSeamSpec.scala:72:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Leg(name: String, method: String, path: String, request: Option[JsValue], status: Int, response: JsValue)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthBindingRoutesSpec.scala:31:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Started(state: String, url: String, cookie: Option[HttpCookie], noStore: Boolean)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/auth/PasswordResetRoutesSupport.scala:19:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Answer(status: Int, body: String, headers: Seq[(String, String)])
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/dashboards/PanelListCardinalityKeysSpec.scala:41:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(dash: String, pipeLive1: String, pipeLive2: String, outRemoved: String, pipeRemoved: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/dashboards/PublicRouteOwnerIdLeakApiSpec.scala:162:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(rowsPanel: String, insightPanel: String, formPanel: String, pipelineId: String, outputId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/dashboards/SharedDashboardOutputRoutesRlsSpec.scala:45:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fixture(dash: String, outputA: String, pointId: String, outputB: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/folders/ResourceFolderRoutesSpec.scala:16:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Kind(name: String, folders: String, items: String, seed: (String, String) => String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/folders/ResourceFolderSeamSpec.scala:24:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Case(folders: String, items: String, seed: String => String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsReadFixture.scala:146:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Rig(connectorId: String, sourceId: String, sourceName: String, pipelineId: String, stepId: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/pipelines/BilledSourceEditorReadsSpec.scala:34:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class World(label: String, pipelineId: String, sourceId: String, stepId: String, bareStepId: String, outputId: String, runId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/pipelines/BilledSourceRefusalSpec.scala:19:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Built(id: String, rootIds: Vector[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/pipelines/DraftPreviewHeapSpec.scala:180:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, deltasMb: Seq[Double], steps: Int, errors: Int, bytes: Int, messages: Vector[String]) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/pipelines/StoredRootClaimSpec.scala:83:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Case(label: String, request: (String, Vector[String]) => HttpRequest, granted: StatusCodes.Success)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/pipelines/StoredRootReadCountsSpec.scala:31:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Counts(full: Long, projected: Long)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/pipelines/WideSchemaAnalysisClaimSpec.scala:71:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Read(label: String, request: (String, String) => HttpRequest)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/pipelines/WideSchemaReadFixture.scala:28:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Wide(id: String, marker: String, name: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/pipelines/WideSchemaReadFixture.scala:101:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class WorkspaceServices(search: WorkspaceSearchService, context: WorkspaceContextService)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/sources/HeaderRowLimitRoutesSpec.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Wide(route: Route, config: String, sourceId: String, createStatus: StatusCode, createBody: JsObject)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/sources/WarehouseSourceConfigEditRoutesSpec.scala:39:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Shape(name: String, source: DataSourceId => DataSource, edit: JsObject, fixed: Seq[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/sources/WebhookRoundTripSpec.scala:26:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Target(id: String, token: String, pipeline: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/sources/WideSchemaListMeasureSpec.scala:106:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Slot(id: String, lo: Int, hi: Int, version: Timestamp)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/api/routes/telemetry/ProductEventRoutesSpec.scala:46:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Repos(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/domain/connectors/BigQueryPagedStub.scala:25:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Table(cols: Int, total: Int, cell: (Int, Int) => String) {
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/domain/connectors/BigQueryPagedStub.scala:31:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Reply(maxResults: Int, offset: Int, rows: Int, bytes: Int)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/domain/connectors/BigQueryStub.scala:28:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Seen(method: String, path: String, query: String, body: String) {
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/domain/connectors/DefaultReadHeapSpec.scala:41:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, bytes: Long, values: Long, keys: Long, scanMs: Double, readingMb: Double, postMb: Double, detail: String, widest: Long = 0L,
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/domain/connectors/GcsStub.scala:27:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Seen(method: String, path: String, query: String, authorization: Option[String]) {
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/domain/connectors/GoogleSheetsDriverReadSpec.scala:39:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seen(method: String, path: String, authorization: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/domain/connectors/LargeReadHeapSpec.scala:39:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, inPermitMb: Double, postReleaseMb: Double, detail: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/domain/connectors/ParseEstimateFitSpec.scala:13:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Row(name: String, values: Long, keys: Long, bytes: Long, widest: Long, liveMib: Double)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/domain/connectors/PgAnswerRunSpec.scala:38:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Root(name: String, query: String, rows: Int) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/domain/connectors/RestRateLimitRetrySpec.scala:40:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Err(code: Int, body: String = "slow down", retryAfter: Option[String] = None) extends Resp
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/domain/connectors/RestRowShapeCornersSpec.scala:18:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Corner(label: String, names: Vector[String], rows: Int)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/domain/connectors/SourceRowsFairnessWorkloadSpec.scala:32:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Small(arrivedMs: Long, waitedMs: Long, granted: Boolean)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:34:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seen(method: String, uri: String, headers: Vector[(String, String)], body: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/domain/engine/FatalErrorHandlingSpec.scala:25:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ThrowingStep(id: PipelineStepId, error: Throwable) extends PipelineStep {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/domain/engine/FatalErrorHandlingSpec.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ReturningStep(id: PipelineStepId, error: Throwable) extends PipelineStep {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/infrastructure/persistence/NodePayloadTrimPurgeLockOrderSpec.scala:103:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Scenario(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/infrastructure/persistence/panels/LockRaceSupport.scala:187:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class TwoRootPipeline(pipelineId: String, root1: String, root2: String, source1: String, source2: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotBatchStatementSpec.scala:98:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Node(pipeline: String, step: Option[String], root: Option[String]) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotBatchStatementSpec.scala:110:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Saved(index: Int, id: Long, physical: String, data: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotStepVersionsSpec.scala:40:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(pipeline: String, step: String, output: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotVersionsSpec.scala:55:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(pipeline: String, root: String, output: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PartDeleteSnapshotRowsSpec.scala:57:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(p: TwoRootPipeline, a: String, b: String, t: String, outA: String, outB: String, outT: String, outR2: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/auth/SecretFieldSpec.scala:10:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class FakeConfig(secret: String, other: String)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/panels/FormSubmitEditorRlsSpec.scala:147:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(dashboardId: String, sourceId: String, panelId: PanelId, pipelineId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewOutputContextSpec.scala:144:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:174:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Graph(owner: AuthenticatedUser, pid: String, srcId: String, s1: String, s2: String, s3: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:197:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Scenario(user: AuthenticatedUser, edit: Edit, direct: () => Future[Either[ServiceError, Any]], snapshot: () => String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:198:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Entry(family: String, name: String, accept: Boolean)(val build: () => Scenario)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoCombinedConnectorWiringSpec.scala:17:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Created(applicationId: String, source: RestSource, connector: Connector)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/pipelines/FireTimeRunConfigGateSupport.scala:121:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Scenario(owner: UserId, dsId: DataSourceId, pid: PipelineId) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/pipelines/Hel1661GranteeAnalyzeVerdictSpec.scala:101:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, owner: AuthenticatedUser, editor: AuthenticatedUser, viewer: AuthenticatedUser, stranger: AuthenticatedUser)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/pipelines/Hel1799GranteeConciseAnalyzeSpec.scala:91:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, owner: AuthenticatedUser, editor: AuthenticatedUser, viewer: AuthenticatedUser, stranger: AuthenticatedUser) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/pipelines/LateFinisherSpecBase.scala:213:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(owner: String, p: PayloadFx) { def pid: PipelineId = p.pid }
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/pipelines/LiveRunReaperSpec.scala:104:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(owner: AuthenticatedUser, pid: PipelineId, targetId: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/pipelines/PipelineDeleteLateWriteRaceSpec.scala:140:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(secondWaited: Boolean, first: Try[Any], second: Try[Any])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/pipelines/PipelineRunEditorPersistenceSupport.scala:196:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class RunRow(status: String, rowCount: Option[Int], errorLog: Option[String])
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/pipelines/PipelineRunEditorPersistenceSupport.scala:197:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class LastRun(status: Option[String], at: Option[String], rowCount: Option[Long], truncated: Option[Boolean])
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceOutputHistorySpec.scala:80:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, rootOutput: String, stepOutput: String, assertStepId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTerminalOrderingHarnessSupport.scala:68:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Harness(
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTerminalOrderingHarnessSupport.scala:119:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(owner: AuthenticatedUser, pid: PipelineId, sourceId: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/pipelines/RunPathHeapSpec.scala:114:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, mode: String, deltaMb: Double, outcome: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/pipelines/WebhookAutoRunPileupSpec.scala:17:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(before: Vector[Int], after: Vector[Int], capRefusals: Int)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:195:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(accepted: Boolean, message: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:200:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Entry(family: String, name: String, accept: Boolean, fragment: String = "", rewordedFetch: Boolean = false)(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/sources/DatasetWriteSubmitLatencySpec.scala:170:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fixture(write: () => Vector[EvaluatedPipeline.Denied], aiPipelineIds: Vector[PipelineId])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/sources/GoogleSheetsSourceFlowSpec.scala:57:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seen(path: String, query: String, authorization: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSupport.scala:214:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(id: String, outputId: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/workspace/WorkspaceSearchServiceSupport.scala:134:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/services/workspace/WorkspaceTeardownServiceSupport.scala:172:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(id: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/testsupport/AccountDeletionHarness.scala:175:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Account(id: String, email: String, password: String, session: String)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/testsupport/AssistantStandingsFixture.scala:189:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Standings(
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/testsupport/ConverseSocketHarness.scala:79:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Wire(status: Int, headers: Vector[(String, String)], body: String, elapsedMs: Long) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/testsupport/DraftPreviewApiFixture.scala:48:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Preview(status: StatusCode, contentType: String, body: String) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/testsupport/FakeSignInProvider.scala:18:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Consent(challenge: String, redirectUri: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/testsupport/InsightRenderFixture.scala:92:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Fx(pid: PipelineId, owner: String, insight: OutputId, metric: OutputId, dsId: String, stepId: PipelineStepId)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/testsupport/IpLimitTestSupport.scala:17:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Line(level: String, text: String)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/testsupport/NodePayloadFixtures.scala:20:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class PayloadFx(pid: PipelineId, stepId: PipelineStepId, optedOutput: String, plainOutput: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/testsupport/PartDeleteRaceSupport.scala:126:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(p: TwoRootPipeline, stepA: String, outA: String, outRoot1: String, outRoot2: String) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/testsupport/PartDeleteRaceSupport.scala:171:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Delete(label: String, run: Fx => () => Future[Any], emptiesRoot: Boolean)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/testsupport/PartDeleteRaceSupport.scala:219:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Outcome(secondWaited: Boolean, writer: Try[Any], delete: Try[Any])
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/testsupport/ProvenanceFixtures.scala:29:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Built(pipelineId: PipelineId, sources: Vector[DataSource], roots: Vector[PipelineRoot])
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/src/test/scala/com/helio/testsupport/WebhookAutoRunSupport.scala:32:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Row(fireAt: Instant, claimed: Boolean, armedByDelivery: Boolean, notBefore: Option[Instant])
+[warn]                              ^
+[warn] 6 deprecations
+[warn] 151 deprecations (since 1.1.0)
+[warn] 1 deprecation (since 19)
+[warn] 13 deprecations (since 2.13.0)
+[warn] 3 deprecations (since 2.13.2)
+[warn] 2 deprecations (since 2.13.7)
+[warn] 100 warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+23:14:25,339 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+23:14:25,339 |-INFO in ch.qos.logback.classic.util.ContextInitializer@25c28f11 - No custom configurators were discovered as a service.
+23:14:25,339 |-INFO in ch.qos.logback.classic.util.ContextInitializer@25c28f11 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+23:14:25,340 |-INFO in ch.qos.logback.classic.util.ContextInitializer@25c28f11 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+23:14:25,341 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+23:14:25,343 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+23:14:25,381 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+23:14:25,383 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2f466a5d - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+23:14:25,383 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+23:14:25,386 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+23:14:25,388 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2f466a5d - value "plain" substituted for "${LOG_APPENDER}"
+23:14:25,389 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+23:14:25,389 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+23:14:25,389 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+23:14:25,393 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+23:14:25,404 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+23:14:25,404 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+23:14:25,404 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+23:14:25,405 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2f466a5d - value "INFO" substituted for "${LOG_LEVEL}"
+23:14:25,405 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+23:14:25,405 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2f466a5d - value "plain" substituted for "${LOG_APPENDER}"
+23:14:25,405 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+23:14:25,405 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@35183bf8 - End of configuration.
+23:14:25,405 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@1233bb84 - Registering current configuration as safe fallback point
+23:14:25,408 |-INFO in ch.qos.logback.classic.util.ContextInitializer@25c28f11 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 66 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+23:14:25.410 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] AccountDeletionStuckNoticeSpec:
+23:14:26.129 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+23:14:26.150 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+23:14:26.151 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+23:14:26.184 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+23:14:26.190 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+23:14:26.190 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+23:14:26.190 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:14:26.190 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+23:14:26.190 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+23:14:26.190 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:14:26.190 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+23:14:26.190 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:14:26.190 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg8342887316890654041 ... ok
+23:14:26.190 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+23:14:26.190 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+23:14:26.197 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+23:14:26.208 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+23:14:26.214 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+23:14:26.214 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+23:14:26.288 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+23:14:26.489 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+23:14:26.495 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+23:14:26.495 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:14:26.495 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+23:14:26.495 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:14:26.495 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg8342887316890654041 -l logfile start
+23:14:26.495 INFO  [initdb:pid(1203146)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:14:26.495 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 4ad4c726-f576-4d83-9497-40ec6db8b499 initdb completed in 00:00:00.310
+23:14:26.498 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 4ad4c726-f576-4d83-9497-40ec6db8b499 postmaster started as Process[pid=1204519, exitValue="not exited"] on port 33657.  Waiting up to PT10S for server startup to finish.
+23:14:26.514 INFO  [postgres:pid(1204519)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2027-01-01 23:14:26.514 PST [1204533] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:14:26.514 INFO  [postgres:pid(1204519)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 23:14:26.514 PST [1204533] LOG:  listening on IPv6 address "::1", port 33657
+23:14:26.514 INFO  [postgres:pid(1204519)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 23:14:26.514 PST [1204533] LOG:  listening on IPv4 address "127.0.0.1", port 33657
+23:14:26.514 INFO  [postgres:pid(1204519)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 23:14:26.514 PST [1204533] LOG:  listening on Unix socket "/tmp/.s.PGSQL.33657"
+23:14:26.515 INFO  [postgres:pid(1204519)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 23:14:26.515 PST [1204561] LOG:  database system was shut down at 2027-01-01 23:14:26 PST
+23:14:26.517 INFO  [postgres:pid(1204519)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 23:14:26.517 PST [1204533] LOG:  database system is ready to accept connections
+23:14:26.602 INFO  [postgres:pid(1204519)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:14:26.603 INFO  [postgres:pid(1204519)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:14:26.654 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 4ad4c726-f576-4d83-9497-40ec6db8b499 postmaster startup finished in 00:00:00.156
+23:14:26.765 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:33657/postgres?user=helio_owner_test (PostgreSQL 14.10)
+23:14:26.814 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+23:14:26.818 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 174 migrations (execution time 00:00.035s)
+23:14:26.825 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+23:14:26.848 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+23:14:26.856 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+23:14:26.867 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+23:14:26.873 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+23:14:26.878 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+23:14:26.884 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+23:14:26.888 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+23:14:26.893 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+23:14:26.898 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+23:14:26.902 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+23:14:26.907 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+23:14:26.913 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+23:14:26.918 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+23:14:26.922 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+23:14:26.926 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+23:14:26.929 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+23:14:26.932 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+23:14:26.938 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+23:14:26.943 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+23:14:26.947 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+23:14:26.950 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+23:14:26.953 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+23:14:26.956 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+23:14:26.961 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+23:14:26.965 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+23:14:26.970 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+23:14:26.973 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+23:14:26.975 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+23:14:26.979 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+23:14:26.982 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+23:14:26.986 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+23:14:26.989 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+23:14:26.992 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+23:14:26.999 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+23:14:27.011 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+23:14:27.014 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: role "helio_owner_test" is already a member of role "helio_privileged"
+23:14:27.019 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+23:14:27.030 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+23:14:27.040 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+23:14:27.044 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+23:14:27.049 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+23:14:27.050 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+23:14:27.056 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+23:14:27.061 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+23:14:27.065 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+23:14:27.069 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+23:14:27.072 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+23:14:27.075 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+23:14:27.078 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+23:14:27.082 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+23:14:27.084 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+23:14:27.087 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+23:14:27.090 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+23:14:27.092 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+23:14:27.095 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+23:14:27.098 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+23:14:27.101 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+23:14:27.105 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+23:14:27.109 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+23:14:27.111 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+23:14:27.114 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+23:14:27.117 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+23:14:27.120 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+23:14:27.125 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+23:14:27.130 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+23:14:27.134 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+23:14:27.137 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+23:14:27.140 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+23:14:27.143 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+23:14:27.145 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+23:14:27.148 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+23:14:27.150 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+23:14:27.152 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+23:14:27.154 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+23:14:27.156 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+23:14:27.158 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+23:14:27.161 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+23:14:27.164 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+23:14:27.168 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+23:14:27.171 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+23:14:27.175 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+23:14:27.178 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+23:14:27.182 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+23:14:27.186 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+23:14:27.189 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+23:14:27.193 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+23:14:27.195 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+23:14:27.198 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+23:14:27.200 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+23:14:27.202 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+23:14:27.204 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+23:14:27.208 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+23:14:27.214 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+23:14:27.219 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+23:14:27.225 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+23:14:27.230 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+23:14:27.243 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+23:14:27.277 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+23:14:27.280 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+23:14:27.283 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+23:14:27.289 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+23:14:27.301 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+23:14:27.305 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+23:14:27.310 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+23:14:27.315 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+23:14:27.317 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+23:14:27.323 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+23:14:27.325 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+23:14:27.329 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+23:14:27.334 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+23:14:27.337 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+23:14:27.340 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+23:14:27.347 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+23:14:27.352 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+23:14:27.356 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+23:14:27.359 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+23:14:27.368 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+23:14:27.372 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+23:14:27.377 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+23:14:27.385 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+23:14:27.387 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+23:14:27.391 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+23:14:27.394 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+23:14:27.398 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+23:14:27.400 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+23:14:27.400 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+23:14:27.405 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+23:14:27.408 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+23:14:27.410 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+23:14:27.414 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+23:14:27.417 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+23:14:27.419 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+23:14:27.422 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+23:14:27.425 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+23:14:27.427 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+23:14:27.432 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+23:14:27.439 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+23:14:27.445 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+23:14:27.449 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+23:14:27.455 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+23:14:27.462 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+23:14:27.465 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+23:14:27.472 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+23:14:27.475 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+23:14:27.481 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+23:14:27.484 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+23:14:27.487 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+23:14:27.489 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+23:14:27.494 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+23:14:27.499 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+23:14:27.503 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+23:14:27.508 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+23:14:27.512 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+23:14:27.517 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+23:14:27.521 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+23:14:27.523 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+23:14:27.527 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+23:14:27.529 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+23:14:27.531 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+23:14:27.534 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+23:14:27.536 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+23:14:27.540 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+23:14:27.549 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+23:14:27.554 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+23:14:27.556 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+23:14:27.562 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+23:14:27.568 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+23:14:27.570 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+23:14:27.572 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+23:14:27.575 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+23:14:27.582 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "171 - add twitch source"
+23:14:27.589 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "172 - webhook incremental sync"
+23:14:27.593 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "173 - add webhook signing secrets"
+23:14:27.601 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "174 - delete unread node snapshots"
+23:14:27.605 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "175 - add snowflake source type"
+23:14:27.608 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "176 - webhook row keys"
+23:14:27.615 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "177 - add connector oauth sign in"
+23:14:27.623 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "178 - node snapshot versions"
+23:14:27.627 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "179 - live pipeline schedules"
+23:14:27.633 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "180 - sql source sync state"
+23:14:27.637 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "181 - alert inbox entries"
+23:14:27.642 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "182 - add account deletions"
+23:14:27.648 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 174 migrations to schema "public", now at version v182 (execution time 00:00.315s)
+23:14:27.658 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+23:14:27.666 INFO  [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5aac6d5b
+23:14:27.667 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+23:14:27.671 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+23:14:27.674 INFO  [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@233eb140
+23:14:27.674 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+23:14:28.101 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+23:14:28.108 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+23:14:28.157 WARN  [pool-1-thread-1] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+23:14:28.186 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+23:14:28.186 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+23:14:28.186 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+23:14:28.187 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] The owner
+23:14:29.958 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job b02d4a9b-35ed-4c36-8705-a30e65a8bfef failed at step sources on attempt 1 (java.lang.IllegalStateException)
+23:14:29.972 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job b02d4a9b-35ed-4c36-8705-a30e65a8bfef failed at step sources on attempt 2 (java.lang.IllegalStateException)
+23:14:29.978 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job b02d4a9b-35ed-4c36-8705-a30e65a8bfef is 24 hours old and not finished; last failed step: sources
+23:14:29.979 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job b02d4a9b-35ed-4c36-8705-a30e65a8bfef claimed for attempt 3
+23:14:29.992 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job b02d4a9b-35ed-4c36-8705-a30e65a8bfef failed at step sources on attempt 3 (java.lang.IllegalStateException)
+[info] - should get one email after 24 hours about a deletion that keeps failing, and one a day after that *** FAILED ***
+[info]   Vector() had size 0 instead of expected size 1 (AccountDeletionStuckNoticeSpec.scala:124)
+23:14:30.496 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 10de752c-0ef3-4051-aded-4f948b315a4d is 24 hours old and not finished; last failed step: none
+23:14:30.526 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 10de752c-0ef3-4051-aded-4f948b315a4d finished on attempt 2
+[info] - should be told the step of a deletion that hangs without failing *** FAILED ***
+[info]   "" did not include substring "Job: 10de752c-0ef3-4051-aded-4f948b315a4d" (AccountDeletionStuckNoticeSpec.scala:157)
+23:14:31.016 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-6] c.h.s.account.AccountDeletionService - Account deletion job 1cccfc2a-6817-4ca6-8e2b-fe7da1be184e is 24 hours old and not finished; last failed step: none
+23:14:31.017 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 1cccfc2a-6817-4ca6-8e2b-fe7da1be184e is 24 hours old and not finished; last failed step: none
+23:14:31.029 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 1cccfc2a-6817-4ca6-8e2b-fe7da1be184e failed at step sources on attempt 1 (java.lang.IllegalStateException)
+[info] - should get one email when two instances ask at the same moment *** FAILED ***
+[info]   round 1: Vector() had size 0 instead of expected size 1 (AccountDeletionStuckNoticeSpec.scala:168)
+23:14:32.029 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job c2e1cc83-6da8-411c-893a-785572c361d1 is 25 hours old and not finished; last failed step: none
+23:14:32.030 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 68da7e9c-f810-4e27-92ed-b7d172a6a292 is 25 hours old and not finished; last failed step: none
+23:14:32.040 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job c2e1cc83-6da8-411c-893a-785572c361d1 failed at step sources on attempt 1 (java.lang.IllegalStateException)
+[info] - should get one email that lists both of two stuck deletions *** FAILED ***
+[info]   Vector() had size 0 instead of expected size 1 (AccountDeletionStuckNoticeSpec.scala:179)
+23:14:32.520 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 62de2764-eaad-4114-b9dc-46581dc10126 is 25 hours old and not finished; last failed step: none
+23:14:32.530 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 62de2764-eaad-4114-b9dc-46581dc10126 failed at step sources on attempt 1 (java.lang.IllegalStateException)
+[info] - should be tried again after an hour when the email is refused, while the deletion goes on *** FAILED ***
+[info]   Vector() had size 0 instead of expected size 1 (AccountDeletionStuckNoticeSpec.scala:192)
+23:14:32.987 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 4c8acfe0-f3d7-4b28-8f9d-56a8a1b4a672 is 25 hours old and not finished; last failed step: none
+23:14:32.994 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 4c8acfe0-f3d7-4b28-8f9d-56a8a1b4a672 failed at step sources on attempt 1 (java.lang.IllegalStateException)
+23:14:32.998 INFO  [postgres:pid(1204519)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 23:14:32.998 PST [1225408] ERROR:  column "owner_notice_after" does not exist at character 42
+23:14:32.998 INFO  [postgres:pid(1204519)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 23:14:32.998 PST [1225408] STATEMENT:  SELECT coalesce(round(extract(epoch FROM owner_notice_after)), 0)::bigint::text FROM account_deletions WHERE user_id = 'f96d92eb-df8c-40c3-be92-2319ef66f819'
+[info] - should get nothing and have it logged with no email sender, while the deletion goes on *** FAILED ***
+[info]   The code passed to eventually never returned normally. Attempted 195 times over 10.008020239 seconds. Last failure message: ERROR: column "owner_notice_after" does not exist
+[info]     Position: 42. (AccountDeletionStuckNoticeSpec.scala:222)
+23:14:43.488 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 58f3afac-3eb9-48c3-84af-f8b29f6a975a is 25 hours old and not finished; last failed step: none
+23:14:43.493 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 58f3afac-3eb9-48c3-84af-f8b29f6a975a failed at step sources on attempt 1 (java.lang.IllegalStateException)
+[info] - should get nothing and have it logged with no owner address, while the deletion goes on *** FAILED ***
+[info]   The code passed to eventually never returned normally. Attempted 196 times over 10.012807615 seconds. Last failure message: ERROR: column "owner_notice_after" does not exist
+[info]     Position: 42. (AccountDeletionStuckNoticeSpec.scala:222)
+23:14:53.988 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job d0aff1b7-aab0-4f9b-9e98-8404e54db2e4 is 25 hours old and not finished; last failed step: none
+23:14:53.996 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job d0aff1b7-aab0-4f9b-9e98-8404e54db2e4 failed at step sources on attempt 1 (java.lang.IllegalStateException)
+[info] - should wait a day for the next email when the connection fails, while the deletion goes on *** FAILED ***
+[info]   Vector() had size 0 instead of expected size 1 (AccountDeletionStuckNoticeSpec.scala:251)
+23:14:54.453 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job f90674e4-925e-4eff-a9c0-4dc3f510cdf5 is 25 hours old and not finished; last failed step: none
+23:14:54.461 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job f90674e4-925e-4eff-a9c0-4dc3f510cdf5 failed at step sources on attempt 1 (java.lang.IllegalStateException)
+[info] - should wait a day for the next email when the send's future fails, while the deletion goes on *** FAILED ***
+[info]   Vector() had size 0 instead of expected size 1 (AccountDeletionStuckNoticeSpec.scala:251)
+23:14:54.912 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 95081a0b-ca52-4e0d-b49c-dd615f6ccb70 is 25 hours old and not finished; last failed step: none
+23:14:54.921 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 95081a0b-ca52-4e0d-b49c-dd615f6ccb70 failed at step sources on attempt 1 (java.lang.IllegalStateException)
+[info] - should wait a day for the next email when the send throws at the call, while the deletion goes on *** FAILED ***
+[info]   Vector() had size 0 instead of expected size 1 (AccountDeletionStuckNoticeSpec.scala:251)
+23:14:55.380 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-6] c.h.s.account.AccountDeletionService - Account deletion job f678cc98-d56b-4940-beec-44f17556c86f is 25 hours old and not finished; last failed step: none
+23:14:55.394 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-6] c.h.s.account.AccountDeletionService - Account deletion job f678cc98-d56b-4940-beec-44f17556c86f finished on attempt 1
+[info] - should not hold up a deletion when the provider never answers *** FAILED ***
+[info]   Vector() had size 0 instead of expected size 1 (AccountDeletionStuckNoticeSpec.scala:274)
+23:14:55.399 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+23:14:55.401 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+23:14:55.402 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
+23:14:55.403 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
+23:14:55.505 INFO  [pg_ctl:pid(1288613)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:14:55.505 INFO  [pg_ctl:pid(1288613)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:14:55.506 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 4ad4c726-f576-4d83-9497-40ec6db8b499 shut down postmaster in 00:00:00.102
+23:14:55.558 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-6] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] StuckDeletionNoticeSpec:
+[info] The email about a stuck deletion
+[info] - should be the approved text for one job *** FAILED ***
+[info]   "[]" was not equal to "[Helio: an account deletion is stuck]" (StuckDeletionNoticeSpec.scala:24)
+[info] - should list several jobs under one subject that counts them *** FAILED ***
+[info]   "[]" was not equal to "[Helio: 2 account deletions are stuck]" (StuckDeletionNoticeSpec.scala:41)
+[info] - should say the waiting time in whole days and hours *** FAILED ***
+[info]   "" did not include substring "
+[info]   Waiting for: 1 day
+[info]   " (StuckDeletionNoticeSpec.scala:62)
+[info] - should give the date 30 days after the request, in UTC *** FAILED ***
+[info]   "" did not include substring "Must be finished by: 2 March 2027" (StuckDeletionNoticeSpec.scala:70)
+[info] - should say that a job which was never started has no step *** FAILED ***
+[info]   "" did not include substring "
+[info]   Stopped at step: none yet
+[info]   " (StuckDeletionNoticeSpec.scala:76)
+[info] [hel1468-guard] ScalaTest summary: failed=16 aborted=0 unreadable=0
+[info] Run completed in 31 seconds, 444 milliseconds.
+[info] Total number of tests run: 16
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 0, failed 16, canceled 0, ignored 0, pending 0
+[info] *** 16 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.account.StuckDeletionNoticeSpec
+[error] 	com.helio.api.account.AccountDeletionStuckNoticeSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 34 s, cache 92%, 26 disk cache hits, 2 onsite tasks

@@ -16,12 +16,14 @@ import scala.util.control.NonFatal
 /** HEL-562 D7/D12: runs the account deletion jobs, at most one more job per pass and a few at a time per process. Never fails. A job
  *  is retried with growing pauses and no limit; log lines name the job id and the step, never the user or a value. A job that
  *  has not renewed its lease for the lease time gives up its place, so one that hangs for good holds back no other.
+ *  The owner is told by email about a job that stays unfinished ([[StuckDeletionNotice]]).
  *
  *  `afterStep` is for specs that stop a worker between two steps. */
 class AccountDeletionService(
     jobs: AccountDeletionJobRepository,
     steps: AccountDeletionSteps,
     clock: Clock,
+    notice: StuckDeletionNotice,
     leaseSeconds: Long = AccountDeletionService.LeaseSeconds,
     afterStep: String => Future[Unit] = _ => Future.unit
 )(implicit ec: ExecutionContext) {
@@ -33,11 +35,12 @@ class AccountDeletionService(
   private val places          = new ConcurrentHashMap[AnyRef, Instant]()
   private val lastOverdueLog  = new AtomicReference(Instant.EPOCH)
 
-  /** `true` when this pass finished a deletion. The overdue report is made whether or not a job can be claimed, so a job
-   *  that hangs in this process is still reported; and one long job does not hold back the others (a pass claims one more,
-   *  up to [[MaxConcurrentJobs]]). */
+  /** `true` when this pass finished a deletion. The owner's email and the overdue report are made whether or not a job can be
+   *  claimed, so a job that hangs in this process is still reported; and one long job does not hold back the others (a pass
+   *  claims one more, up to [[MaxConcurrentJobs]]). The email comes first, so its step is not one of a try this pass starts. */
   def runPass(): Future[Boolean] =
     Future.unit
+      .flatMap(_ => notice.sendDue())
       .flatMap(_ => reportOverdue())
       .flatMap(_ => claimAndRun())
       .recover { case NonFatal(e) =>
@@ -73,7 +76,7 @@ class AccountDeletionService(
       jobs.olderThan(now.minusSeconds(OverdueSeconds)).map { overdue =>
         if (overdue.nonEmpty) lastOverdueLog.set(now)
         overdue.foreach { case (id, step, requestedAt) =>
-          log.error("Account deletion job {} is {} hours old and not finished; last failed step: {}", id,
+          log.error("Account deletion job {} is {} hours old and not finished; last step: {}", id,
             Long.box(Duration.between(requestedAt, now).toHours), step.getOrElse("none"))
         }
       }
@@ -85,7 +88,7 @@ class AccountDeletionService(
       log.error("Account deletion job {} claimed for attempt {}", job.id, Int.box(job.attempts))
     @volatile var step = "claim"
     val keepLease: () => Future[Unit] = () =>
-      jobs.renew(job, clock.now(), leaseSeconds).flatMap { held =>
+      jobs.renew(job, step, clock.now(), leaseSeconds).flatMap { held =>
         if (held) {
           places.replace(place, clock.now())
           Future.unit

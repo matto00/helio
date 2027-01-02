@@ -22,14 +22,16 @@ should be added here as a new entry rather than documented only in `CLAUDE.md`'s
   sign-in whose email Google reports as verified (`email_verified`) and that matches an entry
   (trimmed, case-insensitive) is created or promoted to the `owner` tier. Password signup and
   password login never grant or promote `owner`, and nothing demotes. The same list is the recipient
-  list for beta-access request notifications (`BetaAccessService`). HEL-1852.
+  list for beta-access request notifications (`BetaAccessService`) and for the daily email about a
+  stuck account deletion (`StuckDeletionNotice`, HEL-2351). HEL-1852.
 - **Where it lives**: Secret Manager secret `helio-owner-emails`, injected as `HELIO_OWNER_EMAILS` by
   `.github/workflows/cd-backend.yml`'s `--update-secrets` and `infra/deploy-backend.sh`'s
   `--set-secrets`. Read by the backend's service account `helio-backend-sa`
   (`roles/secretmanager.secretAccessor` on this secret only). It is never a literal deploy flag: the
   repository is public, and `scripts/check-deploy-env-no-emails.mjs` (CI) fails when an address
   appears in a workflow file or an env-vars flag.
-- **Local dev / CI**: unset, so no one is promoted and beta-access notifications answer `503`.
+- **Local dev / CI**: unset, so no one is promoted, beta-access notifications answer `503`, and a
+  stuck account deletion is only logged.
 - **Rotation**: add a new secret version without echoing it, then roll a new revision (Cloud Run
   resolves `:latest` at revision start):
 
@@ -49,8 +51,9 @@ should be added here as a new entry rather than documented only in `CLAUDE.md`'s
   never logged (redacted from `EmailConfig.toString`).
 - **Partner setting**: `HELIO_EMAIL_FROM`, the sender address (prod: `Helio <noreply@helioapp.dev>`).
   Not a secret; set on the service and in `infra/.env.deploy` (see `infra/.env.deploy.example`).
-  Either one missing degrades `POST /api/beta-access/request` to `503`; the rest of the backend
-  boots normally.
+  Either one missing degrades `POST /api/beta-access/request` to `503` and means no email about a
+  stuck account deletion (an error is logged instead, HEL-2351); the rest of the backend boots
+  normally.
 - **Third setting (HEL-1715)**: `HELIO_APP_URL`, the public frontend origin (`https://helioapp.dev`), from which every
   emailed link is built (never from a request header). Not a secret; set by `cd-backend.yml` and
   `infra/deploy-backend.sh`. Email verification, the welcome email and password reset (HEL-1716) need all three; without a valid
