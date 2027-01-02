@@ -1,0 +1,12 @@
+diff --git a/backend/src/main/scala/com/helio/services/auth/AuthService.scala b/backend/src/main/scala/com/helio/services/auth/AuthService.scala
+--- a/backend/src/main/scala/com/helio/services/auth/AuthService.scala
++++ b/backend/src/main/scala/com/helio/services/auth/AuthService.scala
+@@ -225 +225 @@
+-        audit(None, "auth.login.failed", FailedSignIn.metadata(refusal.code))
++        ()
+diff --git a/backend/src/main/scala/com/helio/services/auth/LoginThrottle.scala b/backend/src/main/scala/com/helio/services/auth/LoginThrottle.scala
+--- a/backend/src/main/scala/com/helio/services/auth/LoginThrottle.scala
++++ b/backend/src/main/scala/com/helio/services/auth/LoginThrottle.scala
+@@ -50 +50 @@
+-          auditService.record(None, None, AuditSource.Ui, "auth.lockout", "user", None, FailedSignIn.metadata(reason, userId))
++          ()

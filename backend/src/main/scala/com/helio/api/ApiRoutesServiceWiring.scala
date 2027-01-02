@@ -25,6 +25,7 @@ import com.helio.services.pipelines.{LiveScheduleAdmission, LiveScheduleConfig, 
 import com.helio.services.hooks.HookTriggerService
 import com.helio.services.patchsets.{RefinementGrounding, RefinementService}
 import com.helio.services.workspace.{WorkspaceContextService, WorkspaceSearchService, WorkspaceTeardownService}
+import com.helio.services.account.ProviderRevocation
 import com.helio.infrastructure.persistence.agents.{AgentMemoryRepository, AgentPreferencesRepository}
 import com.helio.infrastructure.persistence.alerts.{AlertEventRepository, AlertInboxRepository, AlertRuleRepository}
 import com.helio.infrastructure.persistence.auth.{ApiTokenRepository, InviteCodeRepository, McpRefreshFamilyRepository, ResourcePermissionRepository, UserRepository}
@@ -338,6 +339,15 @@ private[api] final class ApiRoutesServiceWiring(
   // `authenticatedRoutes(user)` is a method taking the identity the
   // `authenticate` block below already resolved.
   private[api] val mfaRoutesOpt: Option[MfaRoutes] = mfaServiceOpt.map(new MfaRoutes(_, cookieConfig, clientIpLimiter, clientIp.config))
+
+  // HEL-562: account deletion; the job ends both provider grants through the services their own routes use.
+  private[api] val accountDeletion = new AccountDeletionWiring(
+    core, dbContext, userRepo, pipelineRepo, dataSourceRepo, connectorRepo, fileSystem, cookieConfig,
+    Seq(
+      ProviderRevocation("google-sheets", googleSheetsWiring.service.disconnect(_).map(_ => ())(system.executionContext)),
+      ProviderRevocation("twitch", pipelines.twitch.service.disconnect)
+    )
+  )
 
   private[api] val corsSettings = CorsSettings.defaultSettings
     .withAllowedOrigins(HttpOriginMatcher(corsAllowedOrigins.map(HttpOrigin(_)): _*))

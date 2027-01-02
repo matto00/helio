@@ -1,0 +1,6 @@
+diff --git a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountSharedRowsRepository.scala b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountSharedRowsRepository.scala
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountSharedRowsRepository.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountSharedRowsRepository.scala
+@@ -83 +83 @@
+-            stillRooted.flatMap(rooted => if (rooted) replace else DBIO.successful(()))
++            stillRooted.flatMap(_ => replace)

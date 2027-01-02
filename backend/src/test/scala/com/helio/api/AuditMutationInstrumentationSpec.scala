@@ -211,16 +211,20 @@ class AuditMutationInstrumentationSpec
     "write an auth.login.failed row with no plaintext password/secret in metadata, and no actor" in {
       cleanDb()
       val identifier = "audit-badpw@example.com"
+      var userId = ""
       Post("/api/auth/register", RegisterRequest(identifier, "correctpass123", None)) ~> routesFor() ~> check {
         status shouldBe StatusCodes.Created
+        userId = responseAs[AuthResponse].user.id
       }
       Post("/api/auth/login", LoginRequest(identifier, "wrongpassword")) ~> routesFor() ~> check {
         status shouldBe StatusCodes.Unauthorized
-        val rows = eventuallyAuditRows(r => r.action == "auth.login.failed" && r.metadata.compactPrint.contains(identifier))
+        // HEL-562 D17: the row is found by the account's id; it never holds the typed address.
+        val rows = eventuallyAuditRows(r => r.action == "auth.login.failed" && r.metadata.compactPrint.contains(userId))
         rows should have size 1
         rows.head.actorUserId shouldBe None
         val metadataText = rows.head.metadata.compactPrint
-        metadataText should include(identifier)
+        metadataText should not include identifier
+        metadataText should not include "audit-badpw"
         metadataText should not include "wrongpassword"
         metadataText should not include "correctpass123"
       }

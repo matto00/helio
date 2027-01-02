@@ -356,7 +356,9 @@ object Main {
         insightTickPass = apiRoutes.insightRenderService,
         // HEL-499: same env-sourced limits as the routes' throttle (it only needs the window to judge a row stale).
         loginThrottle = new LoginThrottle(new LoginAttemptRepository(ctx), LoginThrottleConfig.fromEnv(), SystemClock),
-        liveSchedules = liveScheduleWake
+        liveSchedules = liveScheduleWake,
+        // HEL-562: account deletions, one job per tick.
+        accountDeletionService = apiRoutes.accountDeletionJob()
       )
       // HEL-2258: bound BEFORE the first tick is scheduled, so that tick already reaches it.
       liveScheduleWake.start(context, pipelineScheduleRepo, pipelineSchedulerService)

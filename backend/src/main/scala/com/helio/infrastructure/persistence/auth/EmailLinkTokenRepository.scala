@@ -2,6 +2,7 @@ package com.helio.infrastructure.persistence.auth
 
 import com.helio.domain.model.UserId
 import com.helio.infrastructure.persistence.DbContext
+import com.helio.infrastructure.persistence.account.LiveAccountGuard
 import com.helio.infrastructure.persistence.sources.{WebhookSigningSecretDeletion, WebhookTokenRevocation}
 import com.helio.services.auth.{EmailLinkPurpose, LoginThrottle}
 import slick.jdbc.PostgresProfile.api._
@@ -32,7 +33,9 @@ class EmailLinkTokenRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
     val secs          = purpose.lifetime.getSeconds.toDouble
     val window        = limits.windowSeconds.toDouble
     val countConsumed = purpose == EmailLinkPurpose.VerifyEmail
-    val action = lockUser(uid).flatMap {
+    // HEL-562 D4: after the lock, a fresh statement: no link and no mail to an account that has asked to be deleted.
+    val openUser = lockUser(uid).flatMap(email => LiveAccountGuard.open(Seq(uid)).map(open => email.filter(_ => open)))
+    val action = openUser.flatMap {
       case None => DBIO.successful(NoSuchUser: IssueResult)
       case Some(email) =>
         for {

@@ -1,13 +1,12 @@
 package com.helio.services.auth
 
-import com.helio.domain.model.AuditSource
+import com.helio.domain.model.{AuditSource, UserId}
 import com.helio.domain.util.{Clock, EmailNormalizer}
 import com.helio.infrastructure.persistence.auth.LoginAttemptRepository
 import com.helio.infrastructure.persistence.auth.LoginAttemptRepository.{Admitted, Refused}
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
 import org.slf4j.LoggerFactory
-import spray.json.{JsObject, JsString}
 
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
@@ -44,11 +43,11 @@ final class LoginThrottle(
   def cleanupStale(): Future[Int] = repo.cleanupStale(clock.now(), config)
 
   private final class Charged(key: String, email: String, count: Int) extends Attempt {
-    def failed(): Unit =
+    def failed(reason: String, userId: Option[UserId]): Unit =
       if (count >= config.maxFailures) {
         log.warn("Sign-in lockout started for {} after {} failed attempts", maskEmail(email), Int.box(count))
         if (auditService != null)
-          auditService.record(None, None, AuditSource.Ui, "auth.lockout", "user", None, JsObject("identifier" -> JsString(email)))
+          auditService.record(None, None, AuditSource.Ui, "auth.lockout", "user", None, FailedSignIn.metadata(reason, userId))
       }
     def established(): Future[Unit] = swallow("reset", repo.reset(key))
     def challenged(): Future[Unit]  = swallow("refund", repo.refund(key, config))
@@ -63,8 +62,9 @@ object LoginThrottle {
 
   /** How one admitted attempt ended. */
   trait Attempt {
-    /** The credential check failed: the charge stands. Records `auth.lockout` when this failure reached the maximum. */
-    def failed(): Unit
+    /** The credential check failed: the charge stands. Records `auth.lockout` when this failure reached the maximum, with
+     *  the reason ([[FailedSignIn]]) and, where the caller has it, the account (HEL-562 D17: never the address). */
+    def failed(reason: String, userId: Option[UserId]): Unit
     /** A session was established: clear the email's count and lock. */
     def established(): Future[Unit]
     /** A correct password led to an MFA challenge: neither a failure nor a success, so give the charge back. */
@@ -73,7 +73,7 @@ object LoginThrottle {
 
   /** Used when no throttle is wired. */
   object NoAttempt extends Attempt {
-    def failed(): Unit              = ()
+    def failed(reason: String, userId: Option[UserId]): Unit = ()
     def established(): Future[Unit] = Future.unit
     def challenged(): Future[Unit]  = Future.unit
   }

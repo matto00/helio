@@ -1,0 +1,7 @@
+{
+  "status": 409,
+  "body": {
+    "message": "Sign-in did not finish. Try again.",
+    "code": "SIGN_IN_INTERRUPTED"
+  }
+}

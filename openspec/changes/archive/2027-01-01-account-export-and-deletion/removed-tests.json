@@ -1,0 +1,41 @@
+[
+  {
+    "removed": [
+      {
+        "file": "backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthRefusalRoutesSpec.scala",
+        "title": "write exactly one auth.login.failed row with {identifier, reason}, a null actor and no token or sub"
+      }
+    ],
+    "survivor": {
+      "file": "backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthRefusalRoutesSpec.scala",
+      "title": "write exactly one auth.login.failed row with {reason}, a null actor and no address, token or sub"
+    },
+    "fault": "Rewritten for the owner's ruling 3 (the row no longer holds the address). With the audit call of a refused Google sign-in taken out it fails: evidence/red-19.txt, red-mutation-no-audit-row.patch.txt"
+  },
+  {
+    "removed": [
+      {
+        "file": "backend/src/test/scala/com/helio/api/routes/auth/LoginLockoutAuditSpec.scala",
+        "title": "write one auth.lockout audit event with the raw email, after 5 auth.login.failed, and a masked WARN"
+      }
+    ],
+    "survivor": {
+      "file": "backend/src/test/scala/com/helio/api/routes/auth/LoginLockoutAuditSpec.scala",
+      "title": "write one auth.lockout audit event for the account, after 5 auth.login.failed, and a masked WARN"
+    },
+    "fault": "Rewritten for the owner's ruling 3 (the row no longer holds the address). With the auth.lockout write taken out it fails: evidence/red-19.txt, red-mutation-no-audit-row.patch.txt"
+  },
+  {
+    "removed": [
+      {
+        "file": "backend/src/test/scala/com/helio/api/routes/auth/LoginLockoutAuditSpec.scala",
+        "title": "write the lockout with the account email when failed mfa/verify codes reach the maximum"
+      }
+    ],
+    "survivor": {
+      "file": "backend/src/test/scala/com/helio/api/routes/auth/LoginLockoutAuditSpec.scala",
+      "title": "write the lockout for the account when failed mfa/verify codes reach the maximum"
+    },
+    "fault": "Rewritten for the owner's ruling 3 (the row no longer holds the address). With the auth.lockout write taken out it fails: evidence/red-19.txt, red-mutation-no-audit-row.patch.txt"
+  }
+]

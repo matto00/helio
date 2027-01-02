@@ -1,6 +1,7 @@
 package com.helio.infrastructure.persistence.auth
 
 import com.helio.infrastructure.persistence.DbContext
+import com.helio.infrastructure.persistence.account.LiveAccountGuard
 import com.helio.domain.model._
 import slick.jdbc.PostgresProfile.api._
 
@@ -48,9 +49,18 @@ class ResourcePermissionRepository(ctx: DbContext)(implicit ec: ExecutionContext
       createdAt    = p.createdAt
     )
 
-  def insert(permission: ResourcePermission): Future[ResourcePermission] =
-    ctx.withSystemContext(table += domainToRow(permission))
-      .map(_ => permission)
+  /** HEL-562 D4: fails with `AccountClosedException`, writing nothing, when the GRANTER (the resource's owner) or the
+   *  GRANTEE has asked to be deleted. */
+  def insert(permission: ResourcePermission): Future[ResourcePermission] = {
+    val row = domainToRow(permission)
+    val id  = permission.resourceId
+    val granter =
+      if (permission.resourceType == "pipeline") sql"SELECT owner_id::text FROM pipelines WHERE id = $id".as[Option[String]].headOption
+      else sql"SELECT owner_id::text FROM dashboards WHERE id = $id".as[Option[String]].headOption
+    ctx.withSystemContext(
+      granter.flatMap(owner => LiveAccountGuard.whenOpen((owner.flatten.toSeq ++ row.granteeId.map(_.toString)): _*)(table += row))
+    ).map(_ => permission)
+  }
 
   def delete(resourceType: String, resourceId: String, granteeId: UserId): Future[Boolean] =
     ctx.withSystemContext(

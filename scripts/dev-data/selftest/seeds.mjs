@@ -244,6 +244,7 @@ export function seeder(cluster, db) {
         email: "a@example.test",
         expires_at: now,
       });
+      add("account_deletions", { user_id: user, not_before: now });
       add("google_sheets_grant_states", {
         state: id(),
         user_id: user,

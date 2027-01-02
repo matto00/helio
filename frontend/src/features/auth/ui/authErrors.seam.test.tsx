@@ -49,6 +49,7 @@ const unverified = fixture("google-email-unverified");
 const withPassword = fixture("email-registered-with-password");
 const withOtherGoogle = fixture("email-registered-with-other-google");
 const withGoogle = fixture("email-registered-with-google");
+const interrupted = fixture("sign-in-interrupted");
 
 const axiosFailure = (f: Fixture) => ({
   isAxiosError: true,
@@ -92,6 +93,7 @@ describe("auth error seam (shared-test-fixtures/auth-errors)", () => {
     ["GOOGLE_EMAIL_UNVERIFIED", unverified, [withPassword, withOtherGoogle]],
     ["EMAIL_REGISTERED_WITH_PASSWORD", withPassword, [unverified, withOtherGoogle]],
     ["EMAIL_REGISTERED_WITH_OTHER_GOOGLE", withOtherGoogle, [unverified, withPassword]],
+    ["SIGN_IN_INTERRUPTED", interrupted, [unverified, withPassword]],
   ];
 
   it.each(googleCases)(

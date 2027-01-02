@@ -39,7 +39,7 @@ private[api] final class TwitchWiring(
   val driver: TwitchConnectorDriver =
     new TwitchConnectorDriver(tokens, http, clientId, id => featureGate.decide(FeatureFlags.TwitchSource, id))
 
-  private val service = new TwitchGrantService(
+  val service = new TwitchGrantService(
     if (configured && appOrigin.isDefined) Some(TwitchOAuthConfig(clientId, redirectUri)) else None,
     new OAuthGrantStateStore(dbContext, "twitch_grant_states")(ec),
     grants,

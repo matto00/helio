@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/auth/account-deletion-status-response.schema.json",
+  "title": "AccountDeletionStatusResponse",
+  "description": "GET /api/account/deletion (HEL-562): what the confirmation of an account deletion needs. Session only; a personal access token is 403 SESSION_REQUIRED.",
+  "type": "object",
+  "properties": {
+    "passwordRequired": { "type": "boolean" },
+    "codeRequired": { "type": "boolean" },
+    "recentSignInRequired": { "type": "boolean" },
+    "recentSignIn": { "type": "boolean" },
+    "blocked": { "type": "string", "enum": ["last_owner"] }
+  },
+  "required": ["passwordRequired", "codeRequired", "recentSignInRequired", "recentSignIn"],
+  "additionalProperties": false
+}

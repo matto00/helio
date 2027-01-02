@@ -8,8 +8,9 @@ import java.sql.Timestamp
 import java.time.Instant
 import scala.concurrent.{ExecutionContext, Future}
 
-/** One claimed `stored_object_deletions` row: the queue id and the storage key to remove. */
-final case class QueuedObjectDeletion(id: Long, storageKey: String)
+/** One claimed `stored_object_deletions` row: the queue id, the storage key to remove, and (HEL-562, V182) whether the
+ *  key is a file of a deleted account, which a derived copy no longer keeps. */
+final case class QueuedObjectDeletion(id: Long, storageKey: String, ownerGone: Boolean = false)
 
 /** Live queue sizes for the owner admin view: every queued row, and those at the attempt cap (HEL-1531). */
 final case class QueueCounts(queued: Long, stuck: Long)
@@ -70,10 +71,47 @@ class StoredObjectDeletionRepository(ctx: DbContext)(implicit ec: ExecutionConte
               ORDER BY id
               LIMIT $limit
               FOR UPDATE SKIP LOCKED)
-            RETURNING id, storage_key"""
-        .as[(Long, String)]
-    ).map(_.map { case (id, key) => QueuedObjectDeletion(id, key) }.toVector)
+            RETURNING id, storage_key, owner_gone"""
+        .as[(Long, String, Boolean)]
+    ).map(_.map { case (id, key, ownerGone) => QueuedObjectDeletion(id, key, ownerGone) }.toVector)
   }
+
+  /** HEL-562 D13: queues a file of a deleted account for a second pass at `notBefore`, replacing an earlier such row. */
+  def enqueueOwnerGone(keys: Seq[String], notBefore: Instant): Future[Unit] =
+    if (keys.isEmpty) Future.unit
+    else {
+      val ts = Timestamp.from(notBefore)
+      ctx.withSystemContext(
+        DBIO.sequence(keys.distinct.map(k =>
+          sqlu"DELETE FROM stored_object_deletions WHERE storage_key = $k AND owner_gone" andThen
+            sqlu"""INSERT INTO stored_object_deletions (storage_key, source_table, claimed_at, not_before, owner_gone)
+                   VALUES ($k, 'account_deletion', 'infinity', $ts, true)"""
+        ))
+      ).map(_ => ())
+    }
+
+  /** HEL-562 D13: a transcript of a deleted account that no row names: once at `now` and once more at `later`. A key that
+   *  already has its later pass is left alone, so retries of the job do not move it on. */
+  def enqueueOrphan(keys: Seq[String], now: Instant, later: Instant): Future[Unit] =
+    if (keys.isEmpty) Future.unit
+    else {
+      val (nowTs, laterTs) = (Timestamp.from(now), Timestamp.from(later))
+      ctx.withSystemContext(
+        DBIO.sequence(keys.distinct.map(k =>
+          sql"SELECT EXISTS (SELECT 1 FROM stored_object_deletions WHERE storage_key = $k AND owner_gone)".as[Boolean].head.flatMap {
+            case true => DBIO.successful(0)
+            case false =>
+              sqlu"""INSERT INTO stored_object_deletions (storage_key, source_table, claimed_at, not_before, owner_gone)
+                     VALUES ($k, 'account_deletion', 'infinity', $nowTs, false),
+                            ($k, 'account_deletion', 'infinity', $laterTs, true)"""
+          }
+        ))
+      ).map(_ => ())
+    }
+
+  /** Removes every queued row of a key whose object is gone. */
+  def dequeueKey(key: String): Future[Unit] =
+    ctx.withSystemContext(sqlu"DELETE FROM stored_object_deletions WHERE storage_key = $key").map(_ => ())
 
   /** Re-arms rows stuck at the attempt cap whose last attempt is at or before `cutoff` (HEL-1531, design.md D1):
    *  `attempts` back to 0 and the lease cleared, so the normal claim and backoff apply again. A new-style row

@@ -16,6 +16,9 @@ import java.util.UUID
 import scala.concurrent.Future
 import scala.util.{Failure, Success, Try}
 
+/** HEL-562 D9: `deleteUnrooted` found a root left on the source. */
+final class SourceStillRooted extends RuntimeException("a pipeline still has a root on the source")
+
 /** Why `DataSourceRepository.update` wrote nothing. */
 sealed trait DataSourceUpdateRefusal
 
@@ -129,7 +132,13 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
    *  (`app.current_user_id` == `owner_id`), adding a DB-layer backstop.
    *  The app-layer ACL check (`findByIdOwned`) is still performed by callers
    *  before this method is invoked. */
-  def delete(id: DataSourceId, user: AuthenticatedUser): Future[Boolean] = {
+  def delete(id: DataSourceId, user: AuthenticatedUser): Future[Boolean] = deleteOwned(id, user, onlyUnrooted = false)
+
+  /** HEL-562 D9: [[delete]] that fails, writing nothing, when any pipeline still has a root on the source (checked under the
+   *  source row's lock), so the account deletion's cascade can never reach another user's pipeline. */
+  def deleteUnrooted(id: DataSourceId, user: AuthenticatedUser): Future[Boolean] = deleteOwned(id, user, onlyUnrooted = true)
+
+  private def deleteOwned(id: DataSourceId, user: AuthenticatedUser, onlyUnrooted: Boolean): Future[Boolean] = {
     val owned = table.filter(r => r.id === id.value && r.ownerId === UUID.fromString(user.id.value))
     // HEL-1498: the cascade through pipeline_roots reaches the Outputs (and their panels) bound to this source's
     // roots, so once the owner check finds the row, lock those panels in id order before the DELETE.
@@ -142,10 +151,13 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
       case Some((sid, sourceType, config)) =>
         locks.choose(LockSite.SourceDeleteSourceRow, owned.map(_.id).forUpdate.result.map(_ => ()), DBIO.successful(())) andThen
           PanelRowLocks.lockForDeletion(dataSources = Seq(sid)) andThen
-          locks.lockPipelinesRootedOn(LockSite.SourceDelete, Nil, Seq(sid)) andThen
-          // HEL-2271: a signing secret is found through the source's link row, so it goes BEFORE the source does.
-          WebhookSigningSecretDeletion.ofSource(sid) andThen
-          owned.delete.flatMap(n => deleteSourceCredential(n, sourceType, config))
+          locks.lockPipelinesRootedOn(LockSite.SourceDelete, Nil, Seq(sid)).flatMap { rooted =>
+            if (onlyUnrooted && rooted > 0) DBIO.failed(new SourceStillRooted)
+            else
+              // HEL-2271: a signing secret is found through the source's link row, so it goes BEFORE the source does.
+              WebhookSigningSecretDeletion.ofSource(sid) andThen
+                owned.delete.flatMap(n => deleteSourceCredential(n, sourceType, config))
+          }
     }
     ctx.withUserContext(user.id.value)(action.transactionally).map(_ > 0)
   }

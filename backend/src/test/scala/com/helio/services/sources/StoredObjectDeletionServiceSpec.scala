@@ -1,6 +1,8 @@
 package com.helio.services.sources
 
+import ch.qos.logback.classic.Level
 import com.helio.domain.util.Clock
+import com.helio.testsupport.RootLogCapture
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.sources.StoredObjectDeletionRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage, LocalFileSystem}
@@ -165,8 +167,13 @@ class StoredObjectDeletionServiceSpec extends AnyWordSpec with Matchers with Bef
       val id  = image(u, key)
       sql(sqlu"DELETE FROM image_uploads WHERE id = $id")
       fs.failDelete = true
-      try pass() shouldBe 0
-      finally fs.failDelete = false
+      val row = await(db.run(sql"SELECT id::text FROM stored_object_deletions WHERE storage_key = $key".as[String].head))
+      val (_, lines) =
+        try RootLogCapture.during(pass() shouldBe 0, Level.WARN)
+        finally fs.failDelete = false
+      // HEL-562: a key can hold a user id (a transcript's does), so the failure line names the queue row instead.
+      lines.filter(_.contains("Stored-object deletion failed")).mkString should include(row)
+      lines.foreach(_ should not include key)
       present(key) shouldBe true
       queued(key) shouldBe Vector((1, false))
     }

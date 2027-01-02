@@ -47,6 +47,9 @@ export interface AuthState {
    *  route hop to `/login/verify` (component-local state cannot). Cleared on
    *  `verifyMfa` success, `logout`, and `clearAuth`. */
   mfaChallenge: { challengeToken: string } | null;
+  /** HEL-562: this browser just deleted its account; the sign-in page says so until someone signs in. Kept through
+   *  `clearAuth`, which a request still in flight can raise again (401) after the account is gone. */
+  accountDeletedNotice?: boolean;
 }
 
 const initialState: AuthState = {
@@ -235,6 +238,7 @@ const authSlice = createSlice({
           ? { ...incoming, preferences: previous.preferences }
           : incoming;
       state.status = "authenticated";
+      delete state.accountDeletedNotice;
       // Accent is applied by ThemeProvider (fed the resulting currentUser's
       // preference from outside this slice), never as a side effect here --
       // see F-061: a reducer writing DOM tokens directly raced ThemeProvider
@@ -281,6 +285,9 @@ const authSlice = createSlice({
     /** HEL-1577: the session check ended without an answer. Only while it is still the thing deciding (`loading`). */
     setUnavailable(state) {
       if (state.status === "loading") state.status = "unavailable";
+    },
+    noteAccountDeleted(state) {
+      state.accountDeletedNotice = true;
     },
     clearAuth(state) {
       state.currentUser = null;
@@ -377,6 +384,7 @@ export const {
   setAuth,
   setUnavailable,
   clearAuth,
+  noteAccountDeleted,
   applyShellPreferences,
   applyAppearancePreferences,
   applyAssistantModelPreference,
