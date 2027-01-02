@@ -1,0 +1,433 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+23:33:15,614 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+23:33:15,614 |-INFO in ch.qos.logback.classic.util.ContextInitializer@7a837a6f - No custom configurators were discovered as a service.
+23:33:15,614 |-INFO in ch.qos.logback.classic.util.ContextInitializer@7a837a6f - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+23:33:15,614 |-INFO in ch.qos.logback.classic.util.ContextInitializer@7a837a6f - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+23:33:15,616 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+23:33:15,617 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/backend/stuck-account-deletion-message/HEL-2351/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+23:33:15,652 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+23:33:15,654 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@9a24121 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+23:33:15,654 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+23:33:15,656 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+23:33:15,657 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@9a24121 - value "plain" substituted for "${LOG_APPENDER}"
+23:33:15,658 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+23:33:15,658 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+23:33:15,658 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+23:33:15,661 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+23:33:15,672 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+23:33:15,672 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+23:33:15,672 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+23:33:15,672 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@9a24121 - value "INFO" substituted for "${LOG_LEVEL}"
+23:33:15,672 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+23:33:15,672 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@9a24121 - value "plain" substituted for "${LOG_APPENDER}"
+23:33:15,672 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+23:33:15,672 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@2aa0f6d - End of configuration.
+23:33:15,673 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4c76ae0a - Registering current configuration as safe fallback point
+23:33:15,675 |-INFO in ch.qos.logback.classic.util.ContextInitializer@7a837a6f - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 59 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+23:33:15.678 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] AccountDeletionStuckNoticeSpec:
+23:33:16.263 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+23:33:16.274 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+23:33:16.275 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+23:33:16.302 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+23:33:16.308 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+23:33:16.308 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+23:33:16.308 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:33:16.308 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+23:33:16.308 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+23:33:16.308 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:33:16.308 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+23:33:16.308 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:33:16.308 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg2372830013147179374 ... ok
+23:33:16.308 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+23:33:16.308 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+23:33:16.315 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+23:33:16.324 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+23:33:16.331 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+23:33:16.331 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+23:33:16.392 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+23:33:16.584 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+23:33:16.589 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+23:33:16.589 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:33:16.589 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+23:33:16.589 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:33:16.589 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg2372830013147179374 -l logfile start
+23:33:16.589 INFO  [initdb:pid(2373647)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:33:16.589 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 199f9059-3330-492e-baa9-a010a7dc6c3a initdb completed in 00:00:00.286
+23:33:16.592 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 199f9059-3330-492e-baa9-a010a7dc6c3a postmaster started as Process[pid=2373989, exitValue="not exited"] on port 34445.  Waiting up to PT10S for server startup to finish.
+23:33:16.607 INFO  [postgres:pid(2373989)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2027-01-01 23:33:16.607 PST [2373993] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:33:16.608 INFO  [postgres:pid(2373989)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 23:33:16.608 PST [2373993] LOG:  listening on IPv6 address "::1", port 34445
+23:33:16.608 INFO  [postgres:pid(2373989)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 23:33:16.608 PST [2373993] LOG:  listening on IPv4 address "127.0.0.1", port 34445
+23:33:16.608 INFO  [postgres:pid(2373989)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 23:33:16.608 PST [2373993] LOG:  listening on Unix socket "/tmp/.s.PGSQL.34445"
+23:33:16.609 INFO  [postgres:pid(2373989)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 23:33:16.608 PST [2374006] LOG:  database system was shut down at 2027-01-01 23:33:16 PST
+23:33:16.610 INFO  [postgres:pid(2373989)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 23:33:16.610 PST [2373993] LOG:  database system is ready to accept connections
+23:33:16.696 INFO  [postgres:pid(2373989)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:33:16.696 INFO  [postgres:pid(2373989)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:33:16.732 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 199f9059-3330-492e-baa9-a010a7dc6c3a postmaster startup finished in 00:00:00.141
+23:33:16.834 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:34445/postgres?user=helio_owner_test (PostgreSQL 14.10)
+23:33:16.880 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+23:33:16.885 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 175 migrations (execution time 00:00.034s)
+23:33:16.892 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+23:33:16.917 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+23:33:16.921 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+23:33:16.929 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+23:33:16.934 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+23:33:16.939 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+23:33:16.944 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+23:33:16.947 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+23:33:16.951 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+23:33:16.954 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+23:33:16.957 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+23:33:16.960 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+23:33:16.963 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+23:33:16.967 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+23:33:16.970 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+23:33:16.972 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+23:33:16.974 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+23:33:16.977 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+23:33:16.981 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+23:33:16.984 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+23:33:16.987 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+23:33:16.989 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+23:33:16.991 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+23:33:16.993 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+23:33:16.996 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+23:33:16.999 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+23:33:17.001 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+23:33:17.003 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+23:33:17.005 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+23:33:17.008 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+23:33:17.011 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+23:33:17.014 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+23:33:17.017 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+23:33:17.020 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+23:33:17.024 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+23:33:17.030 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+23:33:17.032 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: role "helio_owner_test" is already a member of role "helio_privileged"
+23:33:17.035 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+23:33:17.042 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+23:33:17.049 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+23:33:17.052 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+23:33:17.057 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+23:33:17.058 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+23:33:17.063 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+23:33:17.067 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+23:33:17.072 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+23:33:17.076 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+23:33:17.079 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+23:33:17.081 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+23:33:17.084 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+23:33:17.088 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+23:33:17.091 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+23:33:17.093 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+23:33:17.095 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+23:33:17.098 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+23:33:17.100 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+23:33:17.103 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+23:33:17.105 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+23:33:17.110 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+23:33:17.113 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+23:33:17.115 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+23:33:17.118 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+23:33:17.120 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+23:33:17.123 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+23:33:17.127 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+23:33:17.131 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+23:33:17.135 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+23:33:17.137 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+23:33:17.139 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+23:33:17.141 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+23:33:17.143 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+23:33:17.145 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+23:33:17.147 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+23:33:17.149 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+23:33:17.151 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+23:33:17.152 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+23:33:17.154 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+23:33:17.158 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+23:33:17.160 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+23:33:17.163 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+23:33:17.166 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+23:33:17.169 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+23:33:17.171 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+23:33:17.174 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+23:33:17.177 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+23:33:17.180 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+23:33:17.184 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+23:33:17.186 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+23:33:17.189 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+23:33:17.190 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+23:33:17.192 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+23:33:17.194 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+23:33:17.197 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+23:33:17.202 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+23:33:17.206 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+23:33:17.211 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+23:33:17.214 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+23:33:17.223 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+23:33:17.248 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+23:33:17.251 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+23:33:17.253 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+23:33:17.257 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+23:33:17.268 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+23:33:17.271 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+23:33:17.274 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+23:33:17.279 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+23:33:17.281 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+23:33:17.285 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+23:33:17.288 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+23:33:17.292 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+23:33:17.297 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+23:33:17.298 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+23:33:17.300 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+23:33:17.303 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+23:33:17.306 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+23:33:17.307 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+23:33:17.309 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+23:33:17.315 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+23:33:17.318 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+23:33:17.322 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+23:33:17.326 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+23:33:17.328 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+23:33:17.332 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+23:33:17.334 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+23:33:17.336 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+23:33:17.339 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+23:33:17.339 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+23:33:17.341 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+23:33:17.347 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+23:33:17.349 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+23:33:17.352 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+23:33:17.354 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+23:33:17.356 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+23:33:17.358 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+23:33:17.359 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+23:33:17.361 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+23:33:17.363 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+23:33:17.368 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+23:33:17.371 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+23:33:17.372 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+23:33:17.376 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+23:33:17.381 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+23:33:17.383 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+23:33:17.387 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+23:33:17.389 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+23:33:17.391 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+23:33:17.393 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+23:33:17.394 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+23:33:17.396 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+23:33:17.398 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+23:33:17.402 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+23:33:17.404 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+23:33:17.407 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+23:33:17.409 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+23:33:17.413 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+23:33:17.415 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+23:33:17.416 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+23:33:17.419 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+23:33:17.420 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+23:33:17.421 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+23:33:17.423 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+23:33:17.425 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+23:33:17.429 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+23:33:17.435 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+23:33:17.438 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+23:33:17.440 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+23:33:17.444 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+23:33:17.448 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+23:33:17.449 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+23:33:17.452 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+23:33:17.454 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+23:33:17.458 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "171 - add twitch source"
+23:33:17.463 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "172 - webhook incremental sync"
+23:33:17.466 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "173 - add webhook signing secrets"
+23:33:17.469 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "174 - delete unread node snapshots"
+23:33:17.472 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "175 - add snowflake source type"
+23:33:17.474 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "176 - webhook row keys"
+23:33:17.478 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "177 - add connector oauth sign in"
+23:33:17.484 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "178 - node snapshot versions"
+23:33:17.487 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "179 - live pipeline schedules"
+23:33:17.491 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "180 - sql source sync state"
+23:33:17.494 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "181 - alert inbox entries"
+23:33:17.497 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "182 - add account deletions"
+23:33:17.500 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "183 - add account deletion owner notice"
+23:33:17.503 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 175 migrations to schema "public", now at version v183 (execution time 00:00.194s)
+23:33:17.510 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+23:33:17.518 INFO  [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@33d3393b
+23:33:17.519 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+23:33:17.522 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+23:33:17.525 INFO  [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@67acf770
+23:33:17.525 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+23:33:17.860 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+23:33:17.864 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+23:33:17.903 WARN  [pool-1-thread-1] com.helio.api.ConnectorSignInWiring - Signing in to a provider is unavailable: HELIO_API_URL is not set
+23:33:17.925 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+23:33:17.926 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+23:33:17.926 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+23:33:17.926 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] The owner
+23:33:19.505 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 45774c61-26bc-4f2a-a11d-71b451c44092 failed at step sources on attempt 1 (java.lang.IllegalStateException)
+23:33:19.517 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 45774c61-26bc-4f2a-a11d-71b451c44092 failed at step sources on attempt 2 (java.lang.IllegalStateException)
+23:33:19.526 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 45774c61-26bc-4f2a-a11d-71b451c44092 was accepted
+23:33:19.527 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 45774c61-26bc-4f2a-a11d-71b451c44092 is 24 hours old and not finished; last step: sources
+23:33:19.527 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 45774c61-26bc-4f2a-a11d-71b451c44092 claimed for attempt 3
+23:33:19.538 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 45774c61-26bc-4f2a-a11d-71b451c44092 failed at step sources on attempt 3 (java.lang.IllegalStateException)
+23:33:19.546 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 45774c61-26bc-4f2a-a11d-71b451c44092 is 31 hours old and not finished; last step: sources
+23:33:19.546 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 45774c61-26bc-4f2a-a11d-71b451c44092 claimed for attempt 4
+23:33:19.556 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 45774c61-26bc-4f2a-a11d-71b451c44092 failed at step sources on attempt 4 (java.lang.IllegalStateException)
+23:33:19.558 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 45774c61-26bc-4f2a-a11d-71b451c44092 is 31 hours old and not finished; last step: sources
+23:33:19.559 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 45774c61-26bc-4f2a-a11d-71b451c44092 is 47 hours old and not finished; last step: sources
+23:33:19.559 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 45774c61-26bc-4f2a-a11d-71b451c44092 claimed for attempt 5
+23:33:19.569 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 45774c61-26bc-4f2a-a11d-71b451c44092 failed at step sources on attempt 5 (java.lang.IllegalStateException)
+23:33:19.575 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 45774c61-26bc-4f2a-a11d-71b451c44092 was accepted
+23:33:19.575 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 45774c61-26bc-4f2a-a11d-71b451c44092 is 48 hours old and not finished; last step: sources
+23:33:19.576 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 45774c61-26bc-4f2a-a11d-71b451c44092 claimed for attempt 6
+23:33:19.585 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 45774c61-26bc-4f2a-a11d-71b451c44092 failed at step sources on attempt 6 (java.lang.IllegalStateException)
+[info] - should get one email after 24 hours about a deletion that keeps failing, and one a day after that
+23:33:20.057 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 5711eafa-b9ab-451d-b822-fc3127ab62e2 was accepted
+23:33:20.058 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 5711eafa-b9ab-451d-b822-fc3127ab62e2 is 24 hours old and not finished; last step: providers
+23:33:20.081 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 5711eafa-b9ab-451d-b822-fc3127ab62e2 finished on attempt 2
+[info] - should be told the step of a deletion that hangs without failing
+23:33:20.540 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 4f81f374-117e-4bf0-992d-0e9da821e410 was accepted
+23:33:20.540 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 is 24 hours old and not finished; last step: none
+23:33:20.541 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 is 24 hours old and not finished; last step: none
+23:33:20.551 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 failed at step sources on attempt 1 (java.lang.IllegalStateException)
+23:33:20.553 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 4f81f374-117e-4bf0-992d-0e9da821e410 was accepted
+23:33:20.553 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 is 48 hours old and not finished; last step: sources
+23:33:20.553 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 is 48 hours old and not finished; last step: sources
+23:33:20.562 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 failed at step sources on attempt 2 (java.lang.IllegalStateException)
+23:33:20.562 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 4f81f374-117e-4bf0-992d-0e9da821e410 was accepted
+23:33:20.563 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 is 72 hours old and not finished; last step: sources
+23:33:20.563 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 is 72 hours old and not finished; last step: sources
+23:33:20.563 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 claimed for attempt 3
+23:33:20.570 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 failed at step sources on attempt 3 (java.lang.IllegalStateException)
+23:33:20.571 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 4f81f374-117e-4bf0-992d-0e9da821e410 was accepted
+23:33:20.571 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 is 96 hours old and not finished; last step: sources
+23:33:20.571 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 is 96 hours old and not finished; last step: sources
+23:33:20.571 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 claimed for attempt 4
+23:33:20.578 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 failed at step sources on attempt 4 (java.lang.IllegalStateException)
+23:33:20.579 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 4f81f374-117e-4bf0-992d-0e9da821e410 was accepted
+23:33:20.580 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 is 120 hours old and not finished; last step: sources
+23:33:20.580 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 is 120 hours old and not finished; last step: sources
+23:33:20.580 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 claimed for attempt 5
+23:33:20.587 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 4f81f374-117e-4bf0-992d-0e9da821e410 failed at step sources on attempt 5 (java.lang.IllegalStateException)
+[info] - should get one email when two instances ask at the same moment
+23:33:21.517 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 4c8c2e69-3203-42f7-8e46-517198dd2c38, 2bb35584-c8e2-4a92-879d-57c2e3a03a07 was accepted
+23:33:21.517 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 4c8c2e69-3203-42f7-8e46-517198dd2c38 is 25 hours old and not finished; last step: none
+23:33:21.517 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 2bb35584-c8e2-4a92-879d-57c2e3a03a07 is 25 hours old and not finished; last step: none
+23:33:21.524 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 4c8c2e69-3203-42f7-8e46-517198dd2c38 failed at step sources on attempt 1 (java.lang.IllegalStateException)
+[info] - should get one email that lists both of two stuck deletions
+23:33:21.988 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs ec6b8b93-77d3-46a1-a41a-37b7bde62b54 was not sent; trying again in an hour (provider said no)
+23:33:21.989 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job ec6b8b93-77d3-46a1-a41a-37b7bde62b54 is 25 hours old and not finished; last step: none
+23:33:21.995 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job ec6b8b93-77d3-46a1-a41a-37b7bde62b54 failed at step sources on attempt 1 (java.lang.IllegalStateException)
+23:33:22.012 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job ec6b8b93-77d3-46a1-a41a-37b7bde62b54 failed at step sources on attempt 2 (java.lang.IllegalStateException)
+23:33:22.016 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs ec6b8b93-77d3-46a1-a41a-37b7bde62b54 was not sent; trying again in an hour (provider said no)
+23:33:22.016 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job ec6b8b93-77d3-46a1-a41a-37b7bde62b54 is 26 hours old and not finished; last step: sources
+23:33:22.017 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job ec6b8b93-77d3-46a1-a41a-37b7bde62b54 claimed for attempt 3
+23:33:22.022 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job ec6b8b93-77d3-46a1-a41a-37b7bde62b54 failed at step sources on attempt 3 (java.lang.IllegalStateException)
+23:33:22.027 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs ec6b8b93-77d3-46a1-a41a-37b7bde62b54 was not sent; trying again in an hour (provider said no)
+23:33:22.027 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job ec6b8b93-77d3-46a1-a41a-37b7bde62b54 is 32 hours old and not finished; last step: sources
+23:33:22.027 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job ec6b8b93-77d3-46a1-a41a-37b7bde62b54 claimed for attempt 4
+23:33:22.039 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job ec6b8b93-77d3-46a1-a41a-37b7bde62b54 finished on attempt 4
+[info] - should be tried again after an hour when the email is refused, while the deletion goes on
+23:33:22.478 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 10e9b8d0-d0df-412e-8713-dede0e338161 was not sent; trying again in an hour (email is not set up)
+23:33:22.478 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 10e9b8d0-d0df-412e-8713-dede0e338161 is 25 hours old and not finished; last step: none
+23:33:22.482 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 10e9b8d0-d0df-412e-8713-dede0e338161 failed at step sources on attempt 1 (java.lang.IllegalStateException)
+23:33:22.493 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 10e9b8d0-d0df-412e-8713-dede0e338161 failed at step sources on attempt 2 (java.lang.IllegalStateException)
+23:33:22.493 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 10e9b8d0-d0df-412e-8713-dede0e338161 was not sent; trying again in an hour (email is not set up)
+23:33:22.493 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 10e9b8d0-d0df-412e-8713-dede0e338161 is 26 hours old and not finished; last step: sources
+23:33:22.494 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 10e9b8d0-d0df-412e-8713-dede0e338161 claimed for attempt 3
+23:33:22.498 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 10e9b8d0-d0df-412e-8713-dede0e338161 failed at step sources on attempt 3 (java.lang.IllegalStateException)
+23:33:22.502 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 10e9b8d0-d0df-412e-8713-dede0e338161 was not sent; trying again in an hour (email is not set up)
+23:33:22.502 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 10e9b8d0-d0df-412e-8713-dede0e338161 is 32 hours old and not finished; last step: sources
+23:33:22.503 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 10e9b8d0-d0df-412e-8713-dede0e338161 claimed for attempt 4
+23:33:22.512 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 10e9b8d0-d0df-412e-8713-dede0e338161 finished on attempt 4
+[info] - should get nothing and have it logged with no email sender, while the deletion goes on
+23:33:22.949 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 6e03d91e-67e1-4c18-8126-3445c00e07eb was not sent; trying again in an hour (no owner address is configured)
+23:33:22.950 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 6e03d91e-67e1-4c18-8126-3445c00e07eb is 25 hours old and not finished; last step: none
+23:33:22.954 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 6e03d91e-67e1-4c18-8126-3445c00e07eb failed at step sources on attempt 1 (java.lang.IllegalStateException)
+23:33:22.963 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 6e03d91e-67e1-4c18-8126-3445c00e07eb failed at step sources on attempt 2 (java.lang.IllegalStateException)
+23:33:22.963 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 6e03d91e-67e1-4c18-8126-3445c00e07eb was not sent; trying again in an hour (no owner address is configured)
+23:33:22.963 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 6e03d91e-67e1-4c18-8126-3445c00e07eb is 26 hours old and not finished; last step: sources
+23:33:22.964 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 6e03d91e-67e1-4c18-8126-3445c00e07eb claimed for attempt 3
+23:33:22.967 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 6e03d91e-67e1-4c18-8126-3445c00e07eb failed at step sources on attempt 3 (java.lang.IllegalStateException)
+23:33:22.970 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 6e03d91e-67e1-4c18-8126-3445c00e07eb was not sent; trying again in an hour (no owner address is configured)
+23:33:22.971 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 6e03d91e-67e1-4c18-8126-3445c00e07eb is 32 hours old and not finished; last step: sources
+23:33:22.971 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 6e03d91e-67e1-4c18-8126-3445c00e07eb claimed for attempt 4
+23:33:22.980 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 6e03d91e-67e1-4c18-8126-3445c00e07eb finished on attempt 4
+[info] - should get nothing and have it logged with no owner address, while the deletion goes on
+23:33:23.422 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 565129a4-e2df-4ec1-848a-a3f1ec104ba9 may not have arrived; the next one is in a day (transport failed)
+23:33:23.423 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 565129a4-e2df-4ec1-848a-a3f1ec104ba9 is 25 hours old and not finished; last step: none
+23:33:23.428 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 565129a4-e2df-4ec1-848a-a3f1ec104ba9 failed at step sources on attempt 1 (java.lang.IllegalStateException)
+23:33:23.437 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 565129a4-e2df-4ec1-848a-a3f1ec104ba9 is 48 hours old and not finished; last step: sources
+23:33:23.443 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 565129a4-e2df-4ec1-848a-a3f1ec104ba9 failed at step sources on attempt 2 (java.lang.IllegalStateException)
+23:33:23.447 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 565129a4-e2df-4ec1-848a-a3f1ec104ba9 may not have arrived; the next one is in a day (transport failed)
+23:33:23.447 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 565129a4-e2df-4ec1-848a-a3f1ec104ba9 is 49 hours old and not finished; last step: sources
+23:33:23.447 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 565129a4-e2df-4ec1-848a-a3f1ec104ba9 claimed for attempt 3
+23:33:23.453 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 565129a4-e2df-4ec1-848a-a3f1ec104ba9 failed at step sources on attempt 3 (java.lang.IllegalStateException)
+[info] - should wait a day for the next email when the connection fails, while the deletion goes on
+23:33:23.885 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 390230c8-0420-4fef-b438-415d087775e9 may not have arrived; the next one is in a day (java.lang.IllegalStateException)
+23:33:23.886 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 390230c8-0420-4fef-b438-415d087775e9 is 25 hours old and not finished; last step: none
+23:33:23.891 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 390230c8-0420-4fef-b438-415d087775e9 failed at step sources on attempt 1 (java.lang.IllegalStateException)
+23:33:23.899 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 390230c8-0420-4fef-b438-415d087775e9 is 48 hours old and not finished; last step: sources
+23:33:23.904 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 390230c8-0420-4fef-b438-415d087775e9 failed at step sources on attempt 2 (java.lang.IllegalStateException)
+23:33:23.907 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs 390230c8-0420-4fef-b438-415d087775e9 may not have arrived; the next one is in a day (java.lang.IllegalStateException)
+23:33:23.908 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 390230c8-0420-4fef-b438-415d087775e9 is 49 hours old and not finished; last step: sources
+23:33:23.908 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 390230c8-0420-4fef-b438-415d087775e9 claimed for attempt 3
+23:33:23.912 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 390230c8-0420-4fef-b438-415d087775e9 failed at step sources on attempt 3 (java.lang.IllegalStateException)
+[info] - should wait a day for the next email when the send's future fails, while the deletion goes on
+23:33:24.347 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs fd227186-d8b4-44f3-86cf-1050426bcbf4 may not have arrived; the next one is in a day (java.lang.IllegalStateException)
+23:33:24.348 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job fd227186-d8b4-44f3-86cf-1050426bcbf4 is 25 hours old and not finished; last step: none
+23:33:24.353 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job fd227186-d8b4-44f3-86cf-1050426bcbf4 failed at step sources on attempt 1 (java.lang.IllegalStateException)
+23:33:24.361 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job fd227186-d8b4-44f3-86cf-1050426bcbf4 is 48 hours old and not finished; last step: sources
+23:33:24.367 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job fd227186-d8b4-44f3-86cf-1050426bcbf4 failed at step sources on attempt 2 (java.lang.IllegalStateException)
+23:33:24.370 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs fd227186-d8b4-44f3-86cf-1050426bcbf4 may not have arrived; the next one is in a day (java.lang.IllegalStateException)
+23:33:24.371 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job fd227186-d8b4-44f3-86cf-1050426bcbf4 is 49 hours old and not finished; last step: sources
+23:33:24.371 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job fd227186-d8b4-44f3-86cf-1050426bcbf4 claimed for attempt 3
+23:33:24.376 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job fd227186-d8b4-44f3-86cf-1050426bcbf4 failed at step sources on attempt 3 (java.lang.IllegalStateException)
+[info] - should wait a day for the next email when the send throws at the call, while the deletion goes on
+23:33:24.809 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job da4b7d84-a478-49a6-a86e-7994de78e676 is 25 hours old and not finished; last step: none
+23:33:24.814 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job da4b7d84-a478-49a6-a86e-7994de78e676 failed at step sources on attempt 1 (java.lang.IllegalStateException)
+23:33:24.815 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs da4b7d84-a478-49a6-a86e-7994de78e676 was accepted
+23:33:24.815 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job da4b7d84-a478-49a6-a86e-7994de78e676 is 50 hours old and not finished; last step: sources
+23:33:24.820 WARN  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job da4b7d84-a478-49a6-a86e-7994de78e676 failed at step sources on attempt 2 (java.lang.IllegalStateException)
+23:33:24.821 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.StuckDeletionNotice - Email about stuck account deletion jobs da4b7d84-a478-49a6-a86e-7994de78e676 was not sent; trying again in an hour (provider said no)
+[info] - should keep the next email of a later claim when an earlier send is refused only after it *** FAILED ***
+[info]   60 was not 1440 plus or minus 2 (AccountDeletionStuckNoticeSpec.scala:285)
+23:33:25.760 ERROR [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-5] c.h.s.account.AccountDeletionService - Account deletion job 7630ee35-0565-41b9-bbad-79c284529ec5 is 25 hours old and not finished; last step: none
+23:33:25.771 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] c.h.s.account.AccountDeletionService - Account deletion job 7630ee35-0565-41b9-bbad-79c284529ec5 finished on attempt 1
+[info] - should not hold up a deletion when the provider never answers
+23:33:25.777 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+23:33:25.778 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+23:33:25.778 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
+23:33:25.779 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
+23:33:25.780 INFO  [postgres:pid(2373989)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 23:33:25.780 PST [2373993] LOG:  received fast shutdown request
+23:33:25.780 INFO  [postgres:pid(2373989)] i.z.t.d.p.embedded.EmbeddedPostgres - 2027-01-01 23:33:25.780 PST [2373993] LOG:  aborting any active transactions
+23:33:25.880 INFO  [pg_ctl:pid(2385888)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:33:25.880 INFO  [pg_ctl:pid(2385888)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:33:25.881 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 199f9059-3330-492e-baa9-a010a7dc6c3a shut down postmaster in 00:00:00.101
+23:33:25.927 INFO  [com-helio-api-account-AccountDeletionStuckNoticeSpec-pekko.actor.default-dispatcher-4] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 10 seconds, 941 milliseconds.
+[info] Total number of tests run: 12
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 11, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.account.AccountDeletionStuckNoticeSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 13 s, cache 92%, 26 disk cache hits, 2 onsite tasks

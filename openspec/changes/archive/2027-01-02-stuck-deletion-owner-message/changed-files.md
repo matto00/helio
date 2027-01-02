@@ -1,0 +1,39 @@
+- `backend/src/main/resources/db/migration/V183__add_account_deletion_owner_notice.sql` — nullable column for the next owner email
+- `backend/src/main/scala/com/helio/api/AccountDeletionWiring.scala` — builds the notice from the sender and owner list
+- `backend/src/main/scala/com/helio/api/ApiRoutes.scala` — owner list parameter on the deletion job
+- `backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionJobRepository.scala` — claim and release of notices, renew records the step
+- `backend/src/main/scala/com/helio/infrastructure/persistence/account/README.md` — notice times
+- `backend/src/main/scala/com/helio/services/account/AccountDeletionService.scala` — sends the notice first in a pass, "last step" wording
+- `backend/src/main/scala/com/helio/services/account/README.md` — new class
+- `backend/src/main/scala/com/helio/services/account/StuckDeletionNotice.scala` — the email, its outcomes and log lines
+- `backend/src/test/scala/com/helio/api/account/AccountDeletionCoverageSpec.scala` — job built with the fixed owner list
+- `backend/src/test/scala/com/helio/api/account/AccountDeletionJobSpec.scala` — job built with the fixed owner list
+- `backend/src/test/scala/com/helio/api/account/AccountDeletionOtherUsersSpec.scala` — job built with the fixed owner list
+- `backend/src/test/scala/com/helio/api/account/AccountDeletionOwnedRowsSpec.scala` — job built with the fixed owner list
+- `backend/src/test/scala/com/helio/api/account/AccountDeletionRetrySpec.scala` — fixed owner list, notice for the hand-built job
+- `backend/src/test/scala/com/helio/api/account/AccountDeletionStuckNoticeSpec.scala` — behaviour of the notice on a real database
+- `backend/src/test/scala/com/helio/services/account/StuckDeletionNoticeSpec.scala` — the approved text
+- `backend/src/test/scala/com/helio/testsupport/AccountDeletionHarness.scala` — recording email sender so no spec sends real mail
+- `.claude/skills/helio-env-vars/SKILL.md` — new use of the owner list and email settings
+- `docs/secrets-inventory.md` — new use of the owner list and email settings
+- `openspec/changes/stuck-deletion-owner-message/.openspec.yaml` — change metadata
+- `openspec/changes/stuck-deletion-owner-message/changed-files.md` — this list
+- `openspec/changes/stuck-deletion-owner-message/design.md` — design, D9 names the new spec file
+- `openspec/changes/stuck-deletion-owner-message/proposal.md` — proposal
+- `openspec/changes/stuck-deletion-owner-message/red-run/mutation-1-no-due-condition.diff.txt` — mutation applied
+- `openspec/changes/stuck-deletion-owner-message/red-run/mutation-1-no-due-condition.txt` — its red run
+- `openspec/changes/stuck-deletion-owner-message/red-run/mutation-2-no-release.diff.txt` — mutation applied
+- `openspec/changes/stuck-deletion-owner-message/red-run/mutation-2-no-release.txt` — its red run
+- `openspec/changes/stuck-deletion-owner-message/red-run/mutation-3-no-still-ours.diff.txt` — mutation applied
+- `openspec/changes/stuck-deletion-owner-message/red-run/mutation-3-no-still-ours.txt` — its red run
+- `openspec/changes/stuck-deletion-owner-message/red-run/mutation-4-renew-no-step.diff.txt` — mutation applied
+- `openspec/changes/stuck-deletion-owner-message/red-run/mutation-4-renew-no-step.txt` — its red run
+- `openspec/changes/stuck-deletion-owner-message/red-run/mutation-5-send-awaited.diff.txt` — mutation applied
+- `openspec/changes/stuck-deletion-owner-message/red-run/mutation-5-send-awaited.txt` — its red run
+- `openspec/changes/stuck-deletion-owner-message/red-run/mutation-6-unknown-as-rejected.diff.txt` — mutation applied
+- `openspec/changes/stuck-deletion-owner-message/red-run/mutation-6-unknown-as-rejected.txt` — its red run
+- `openspec/changes/stuck-deletion-owner-message/red-run/new-specs-before-implementation.txt` — red run before the implementation
+- `openspec/changes/stuck-deletion-owner-message/skeptic-design-1.md` — design gate report
+- `openspec/changes/stuck-deletion-owner-message/specs/account-deletion/spec.md` — spec delta
+- `openspec/changes/stuck-deletion-owner-message/tasks.md` — tasks marked done
+- `openspec/changes/stuck-deletion-owner-message/ticket.md` — ticket and owner answers

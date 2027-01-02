@@ -11,7 +11,7 @@ import com.helio.infrastructure.persistence.auth.UserRepository
 import com.helio.infrastructure.persistence.pipelines.PipelineRepository
 import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository, StoredObjectDeletionRepository}
 import com.helio.infrastructure.storage.FileSystem
-import com.helio.services.account.{AccountDeletionRequestService, AccountDeletionService, AccountDeletionSteps, ProviderRevocation}
+import com.helio.services.account.{AccountDeletionRequestService, AccountDeletionService, AccountDeletionSteps, ProviderRevocation, StuckDeletionNotice}
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.server.Route
 
@@ -44,12 +44,17 @@ private[api] final class AccountDeletionWiring(
 
   def routes(user: AuthenticatedUser): Route = httpRoutes.routes(user)
 
-  def job(clock: Clock = SystemClock, afterStep: String => Future[Unit] = _ => Future.unit): AccountDeletionService = {
+  def job(
+      clock: Clock = SystemClock,
+      afterStep: String => Future[Unit] = _ => Future.unit,
+      ownerEmails: Set[String] = core.userTierConfig.ownerEmails
+  ): AccountDeletionService = {
     val steps = new AccountDeletionSteps(
       new AccountOwnedRowsRepository(dbContext), new AccountSharedRowsRepository(dbContext), jobs, pipelineRepo, dataSourceRepo,
       connectorRepo, new StoredObjectDeletionRepository(dbContext), fileSystem, providers, clock, system.classicSystem.scheduler,
       30.seconds
     )
-    new AccountDeletionService(jobs, steps, clock, afterStep = afterStep)
+    val notice = new StuckDeletionNotice(jobs, core.emailProvider.sender, ownerEmails, clock)
+    new AccountDeletionService(jobs, steps, clock, notice, afterStep = afterStep)
   }
 }

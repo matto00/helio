@@ -31,12 +31,13 @@ class AccountDeletionJobRepository(ctx: DbContext, audit: AuditEventRepository)(
     ).map(_.map { case (id, user, attempts, lease) => Job(id, UserId(user), attempts, lease) })
   }
 
-  /** Extends this worker's lease; `false` once another worker has claimed the job (or it is gone). */
-  def renew(job: Job, now: Instant, leaseSeconds: Long): Future[Boolean] = {
+  /** Extends this worker's lease and records the step it is at, so a job that hangs or kills its process names one; `false`
+   *  once another worker has claimed the job (or it is gone). */
+  def renew(job: Job, step: String, now: Instant, leaseSeconds: Long): Future[Boolean] = {
     val untilTs = Timestamp.from(now.plusSeconds(leaseSeconds))
     val (id, lease) = (job.id, job.leaseId)
     ctx.withSystemContext(
-      sqlu"UPDATE account_deletions SET lease_until = $untilTs WHERE id = $id::uuid AND lease_id = $lease::uuid"
+      sqlu"UPDATE account_deletions SET lease_until = $untilTs, last_step = $step WHERE id = $id::uuid AND lease_id = $lease::uuid"
     ).map(_ == 1)
   }
 
@@ -49,7 +50,34 @@ class AccountDeletionJobRepository(ctx: DbContext, audit: AuditEventRepository)(
     ).map(_ => ())
   }
 
-  /** Jobs requested before `cutoff`: (job id, last failed step, request time). */
+  /** Takes the jobs requested at or before `cutoff` that are due for an email and sets the time of their next one, in ONE
+   *  statement: of two instances that ask at once only one gets a job. A row that another transaction holds is skipped, so
+   *  the long last transaction of a job never holds up a pass. Oldest request first. */
+  def claimNotices(cutoff: Instant, now: Instant, nextAt: Instant): Future[Seq[StuckJob]] = {
+    val cutoffTs = Timestamp.from(cutoff)
+    val nowTs    = Timestamp.from(now)
+    val nextTs   = Timestamp.from(nextAt)
+    ctx.withSystemContext(
+      sql"""UPDATE account_deletions SET owner_notice_after = $nextTs
+            WHERE id IN (SELECT id FROM account_deletions
+                         WHERE requested_at <= $cutoffTs AND (owner_notice_after IS NULL OR owner_notice_after <= $nowTs)
+                         FOR UPDATE SKIP LOCKED)
+            RETURNING id::text, last_step, attempts, requested_at"""
+        .as[(String, Option[String], Int, Timestamp)]
+    ).map(_.map { case (id, step, attempts, at) => StuckJob(id, step, attempts, at.toInstant) }.sortBy(j => (j.requestedAt, j.id)))
+  }
+
+  /** Moves the next email of `ids` to `retryAt`, only where it is still the time `claimed` that [[claimNotices]] wrote: a
+   *  later claim stays. `claimed` must have no more than the microseconds Postgres keeps. */
+  def releaseNotices(ids: Seq[String], claimed: Instant, retryAt: Instant): Future[Unit] = {
+    val claimedTs = Timestamp.from(claimed)
+    val retryTs   = Timestamp.from(retryAt)
+    ctx.withSystemContext(DBIO.sequence(ids.map { id =>
+      sqlu"UPDATE account_deletions SET owner_notice_after = $retryTs WHERE id = $id::uuid AND owner_notice_after = $claimedTs"
+    })).map(_ => ())
+  }
+
+  /** Jobs requested before `cutoff`: (job id, last step, request time). */
   def olderThan(cutoff: Instant): Future[Seq[(String, Option[String], Instant)]] = {
     val ts = Timestamp.from(cutoff)
     ctx.withSystemContext(
@@ -78,6 +106,9 @@ class AccountDeletionJobRepository(ctx: DbContext, audit: AuditEventRepository)(
 
 object AccountDeletionJobRepository {
   final case class Job(id: String, userId: UserId, attempts: Int, leaseId: String)
+
+  /** An unfinished job an email names. It holds no user id. */
+  final case class StuckJob(id: String, lastStep: Option[String], attempts: Int, requestedAt: Instant)
 
   final class SourcesRemain extends RuntimeException("the account still owns data sources")
 }

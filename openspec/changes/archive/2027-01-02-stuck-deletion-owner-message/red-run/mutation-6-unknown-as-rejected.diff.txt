@@ -1,0 +1,13 @@
+diff --git a/backend/src/main/scala/com/helio/services/account/StuckDeletionNotice.scala b/backend/src/main/scala/com/helio/services/account/StuckDeletionNotice.scala
+index 0539d76d0..048e68a9b 100644
+--- a/backend/src/main/scala/com/helio/services/account/StuckDeletionNotice.scala
++++ b/backend/src/main/scala/com/helio/services/account/StuckDeletionNotice.scala
+@@ -60,7 +60,7 @@ class StuckDeletionNotice(
+             log.info("Email about stuck account deletion jobs {} was accepted", ids.mkString(", "))
+             Future.unit
+           case Success(Left(EmailSendFailure.Rejected(reason))) => notSent(ids, claimed, reason)
+-          case Success(Left(EmailSendFailure.Unknown(reason)))  => Future.successful(mayHaveArrived(ids, reason))
++          case Success(Left(EmailSendFailure.Unknown(reason)))  => notSent(ids, claimed, reason)
+           case Failure(e)                                       => Future.successful(mayHaveArrived(ids, AccountDeletionService.describe(e)))
+         }
+     }

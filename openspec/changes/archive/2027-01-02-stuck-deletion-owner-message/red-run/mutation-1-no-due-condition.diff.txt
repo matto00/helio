@@ -1,0 +1,13 @@
+diff --git a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionJobRepository.scala b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionJobRepository.scala
+index 7117e59b5..7a096f10d 100644
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionJobRepository.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/account/AccountDeletionJobRepository.scala
+@@ -60,7 +60,7 @@ class AccountDeletionJobRepository(ctx: DbContext, audit: AuditEventRepository)(
+     ctx.withSystemContext(
+       sql"""UPDATE account_deletions SET owner_notice_after = $nextTs
+             WHERE id IN (SELECT id FROM account_deletions
+-                         WHERE requested_at <= $cutoffTs AND (owner_notice_after IS NULL OR owner_notice_after <= $nowTs)
++                         WHERE requested_at <= $cutoffTs
+                          FOR UPDATE SKIP LOCKED)
+             RETURNING id::text, last_step, attempts, requested_at"""
+         .as[(String, Option[String], Int, Timestamp)]

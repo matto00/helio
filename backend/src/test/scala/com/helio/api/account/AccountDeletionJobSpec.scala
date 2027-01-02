@@ -32,21 +32,21 @@ class AccountDeletionJobSpec extends AccountDeletionHarness {
       }))
       seeds.ownFiles.foreach(key => await(files.write(key, "x".getBytes(StandardCharsets.UTF_8))))
       requestDeletion(user)
-      await(api.accountDeletionJob(clock).runPass()) shouldBe false
+      await(deletionJob().runPass()) shouldBe false
 
       // Each instance restarts from the first step and then stops for good behind one step further on: its pass never
       // completes, exactly like a process that died, so only the end of its lease lets the next one in.
       steps.init.foreach { stopAfter =>
         clock.later(11)
         val stopped = Promise[Unit]()
-        val _ = api.accountDeletionJob(clock, step => if (step == stopAfter) { stopped.success(()); Promise[Unit]().future } else Future.unit).runPass()
+        val _ = deletionJob(step => if (step == stopAfter) { stopped.success(()); Promise[Unit]().future } else Future.unit).runPass()
         await(stopped.future)
         // A second instance does not take over while the lease lasts.
-        await(api.accountDeletionJob(clock).runPass()) shouldBe false
+        await(deletionJob().runPass()) shouldBe false
       }
       count(s"account_deletions WHERE user_id = '${user.id}' AND attempts = ${steps.size - 1}") shouldBe 1
       clock.later(11)
-      await(api.accountDeletionJob(clock).runPass()) shouldBe true
+      await(deletionJob().runPass()) shouldBe true
       count(s"users WHERE id = '${user.id}'") shouldBe 0
 
       // A run that was already going writes a file again; the second pass, a day later, removes it.
@@ -63,7 +63,7 @@ class AccountDeletionJobSpec extends AccountDeletionHarness {
       val dashboard = s"""INSERT INTO dashboards (id, name, created_by, created_at, last_updated, appearance, layout, owner_id)
                           VALUES ('late-dash', 'late', '${user.id}', now(), now(), '{}', '{}', '${user.id}') RETURNING id"""
       var made = false
-      val job = api.accountDeletionJob(clock, step => {
+      val job = deletionJob(step => {
         if (step == "rest" && !made) { made = true; text(dashboard) }
         Future.unit
       })
@@ -87,7 +87,7 @@ class AccountDeletionJobSpec extends AccountDeletionHarness {
       (hanging :+ fourth).foreach(requestDeletion)
       val reached = Vector.fill(3)(Promise[Unit]())
       var held    = 0
-      val job = api.accountDeletionJob(clock, step =>
+      val job = deletionJob(step =>
         if (held < 3 && step == "providers") { reached(held).success(()); held += 1; Promise[Unit]().future }
         else Future.unit)
       clock.later(11)

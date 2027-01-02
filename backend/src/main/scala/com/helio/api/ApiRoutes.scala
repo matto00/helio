@@ -268,8 +268,12 @@ final class ApiRoutes(
   val twitchValidationPass: TwitchValidationPass = pipelines.twitch.validationPass
 
   // HEL-562: `Main` runs the deletion job on the scheduler tick; a spec passes its own clock.
-  def accountDeletionJob(clock: Clock = SystemClock, afterStep: String => Future[Unit] = _ => Future.unit): AccountDeletionService =
-    services.accountDeletion.job(clock, afterStep)
+  def accountDeletionJob(
+      clock: Clock = SystemClock,
+      afterStep: String => Future[Unit] = _ => Future.unit,
+      ownerEmails: Set[String] = core.userTierConfig.ownerEmails
+  ): AccountDeletionService =
+    services.accountDeletion.job(clock, afterStep, ownerEmails)
 
   // Evaluated last, exactly as the old `val routes` was the last val of the class body.
   val routes: Route = new ApiRoutesTree(
